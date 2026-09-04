@@ -1,43 +1,391 @@
-import { itemIds } from '@engine/world/config/item-ids';
-import { objectIds } from '@engine/world/config/object-ids';
-import { PlayerChannel } from './player';
+import { Skills } from '@engine/world/actor/skills';
+import { findItem } from '@engine/config/config-handler';
+import { chopChance } from '@plugins/skills/woodcutting/chance';
+import {
+    ALL_TREES,
+    AXES,
+    AXE_ITEM,
+    type Axe,
+    CHOP_CYCLE_TICKS,
+    MACHETE_ITEM,
+    TREES,
+    type Tree,
+    WOODCUTTING_SOUNDS,
+    axeFor,
+} from '@plugins/skills/woodcutting/woodcutting.constants';
+import { filestore } from '@server/game/game-server';
+import type { Clock, Observation, Until } from './clock';
+import { type AnimationView, type Look, PlayerChannel } from './player';
 import { Scene } from './scene';
-import type { Observation } from './time';
 
 /**
- * Phase 3 of the harness design, end to end: the agent spawns a scene, looks, reads a menu, clicks an option,
- * advances a known number of ticks and asserts the outcome — as a player, then verifies as an author.
+ * Woodcutting as a player meets it, tree by tree and axe by axe: what the client is told, when, and what the
+ * server then holds to be true. The Director places the scene; from then on everything goes through the client.
+ *
+ * Trees the Director spawns cover every type for the log, the experience, the sounds, the animation cadence, the
+ * level gate and the stump. Felling and regrowth are also checked against a real map tree, which is how a player
+ * actually meets a falling tree.
  */
-describe('chopping a tree through the client', () => {
+describe('woodcutting', () => {
     const SEED = 1337;
     const PLAYER_AT = { x: 3222, y: 3218 };
     const TREE_AT = { x: 3222, y: 3220 };
-    const TREE = objectIds.tree.normal[0].default;
-    const LOG_BUDGET_TICKS = 40;
+    const TREE = 1276;
 
-    describe('with a bronze axe, next to a tree', () => {
+    const logId = (tag: string): number => findItem(tag)!.gameId;
+
+    /**
+     * Which axe each tree is met with, so that every axe is swung somewhere in the matrix, chosen strong enough
+     * that a log arrives within a sensible number of swings.
+     */
+    const AXE_FOR_TREE: Record<string, number> = {
+        Tree: AXE_ITEM.bronze,
+        'Achey Tree': AXE_ITEM.iron,
+        Oak: AXE_ITEM.black,
+        Willow: AXE_ITEM.mithril,
+        Teak: AXE_ITEM.steel,
+        'Dramen tree': AXE_ITEM.adamant,
+        'Maple tree': AXE_ITEM.rune,
+        'Hollow tree': AXE_ITEM.adamant,
+        Mahogany: AXE_ITEM.rune,
+        Yew: AXE_ITEM.rune,
+        'Magic tree': AXE_ITEM.dragon,
+    };
+
+    const chopOption = (tree: Tree): string => (tree.name === 'Achey Tree' ? 'Chop' : 'Chop down');
+    const firstObject = (tree: Tree): number => [...tree.objects.keys()][0];
+    const expForLevel = (level: number): number => new Skills(null as never).getExpForLevel(level);
+    const messages = (observations: Observation[]): string[] =>
+        observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+    const ofType = (observations: Observation[], type: string): Observation[] => observations.filter(o => o.type === type);
+    const atTick = (observations: Observation[], tick: number): Observation[] => observations.filter(o => Number(o.tick) === tick);
+    const tickOf = (observation: Observation | undefined): number => Number(observation?.tick);
+    const consecutiveDiffs = (ticks: number[]): number[] => ticks.slice(1).map((tick, i) => tick - ticks[i]);
+
+    /**
+     * Mahogany's model is tall enough that its pick point projects above the viewport at the default camera pitch,
+     * so the camera is raised before chopping it. Every other tree is in view as placed.
+     */
+    const needsRaisedCamera = (tree: Tree): boolean => tree.name === 'Mahogany';
+
+    /**
+     * Enough ticks for a log to be all but certain at these odds, generous over the seed's actual run.
+     */
+    const logBudget = (tree: Tree, axe: Axe, level: number): number => {
+        const perSwing = Math.min(chopChance(tree, axe, level), 256) / 256;
+        return Math.ceil(8 / perSwing) * CHOP_CYCLE_TICKS + CHOP_CYCLE_TICKS;
+    };
+
+    describe.each(TREES.map(tree => [tree.name, tree] as const))('a %s, met with the axe it calls for', (_, tree) => {
+        const axe = axeFor(AXE_FOR_TREE[tree.name])!;
+        const stump = tree.objects.get(firstObject(tree));
+        const falls = tree.fallChance === 1;
         let scene: Scene;
-        let player: PlayerChannel;
-        let tree: ReturnType<typeof PlayerChannel.find>;
-        let menu: Awaited<ReturnType<PlayerChannel['menuFor']>>;
+        let found: ReturnType<typeof PlayerChannel.find>;
         let click: Awaited<ReturnType<PlayerChannel['click']>>;
-        let outcome: Awaited<ReturnType<Awaited<ReturnType<Scene['begin']>>['time']['until']>>;
-        let seen: Awaited<ReturnType<PlayerChannel['look']>>;
+        let swing: Until;
+        let log: Until;
+        let animation: AnimationView;
+        let afterwards: Observation[];
         let truth: ReturnType<Scene['truth']>;
+        let logsGained: number;
+        let logName: string;
+        let chopObs: Observation[];
+        let firstSwingTick: number;
+        let logTick: number;
 
         beforeAll(async () => {
             scene = await Scene.create({ seed: SEED });
-            scene.spawnObject({ id: TREE, at: TREE_AT });
-            scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: 40 }, inventory: [itemIds.axes.bronze] });
-            const begun = await scene.begin();
-            player = begun.player;
+            scene.spawnObject({ id: firstObject(tree), at: TREE_AT });
+            scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: tree.level }, inventory: [axe.itemId] });
+            const { player, time } = await scene.begin();
+            if (needsRaisedCamera(tree)) {
+                await player.camera('up', 45);
+            }
 
-            const look = await player.look();
-            tree = PlayerChannel.find(look, 'Tree');
-            menu = await player.menuFor(tree!.ref);
-            click = await player.click(tree!.ref, 'Chop down');
-            outcome = await begun.time.until({ observation: 'inventory.gained', where: { name: 'Logs' }, maxTicks: LOG_BUDGET_TICKS });
-            seen = await player.look();
+            found = PlayerChannel.find(await player.look(), tree.name);
+            click = await player.click(found!.ref, chopOption(tree));
+            swing = await time.until({
+                observation: 'message.ReceiveChatboxMessage',
+                where: { message: 'You swing your axe at the tree.' },
+                maxTicks: 6,
+            });
+            log = await time.until({
+                observation: 'inventory.gained',
+                where: { id: logId(tree.logs!) },
+                maxTicks: logBudget(tree, axe, tree.level),
+            });
+            animation = await player.animation(axe.animationId);
+            afterwards = (await time.advance(CHOP_CYCLE_TICKS * 3)).observations;
+            truth = scene.truth();
+            chopObs = [...swing.observations, ...log.observations];
+            const gained = ofType(log.observations, 'inventory.gained')[0];
+            logsGained = 1 + ofType(afterwards, 'inventory.gained').length;
+            logName = String(gained?.name).toLowerCase();
+            firstSwingTick = tickOf(ofType(swing.observations, 'self.animation').find(o => o.id === axe.animationId));
+            logTick = tickOf(gained);
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('is named and offers its chop option', () => {
+            expect(found?.options).toContain(chopOption(tree));
+        });
+
+        it('is clicked through its menu', () => {
+            expect(click.clicked.target).toBe(tree.name);
+        });
+
+        it('tells the player they are swinging', () => {
+            expect(swing.matched).toBe(true);
+        });
+
+        it('starts the axe animation with the first swing', () => {
+            expect(ofType(swing.observations, 'self.animation').map(o => o.id)).toEqual([axe.animationId]);
+        });
+
+        it('swings the tick after arriving at the tree', () => {
+            const arrival = tickOf(ofType(swing.observations, 'self.moved')[0]);
+            expect(firstSwingTick).toBe(arrival + 1);
+        });
+
+        it('yields the right logs', () => {
+            expect(log.matched).toBe(true);
+        });
+
+        it('swings the axe every four ticks', () => {
+            const ticks = ofType(chopObs, 'self.animation')
+                .filter(o => o.id === axe.animationId && Number(o.tick) <= logTick)
+                .map(o => Number(o.tick));
+            expect(ticks[0]).toBe(firstSwingTick);
+            expect(consecutiveDiffs(ticks)).toEqual(new Array(ticks.length - 1).fill(CHOP_CYCLE_TICKS));
+        });
+
+        it('plays a chop every swing', () => {
+            const ticks = ofType(chopObs, 'message.PlaySound')
+                .filter(o => WOODCUTTING_SOUNDS.CHOP.includes(Number(o.soundId)) && Number(o.tick) <= logTick)
+                .map(o => Number(o.tick));
+            expect(ticks[0]).toBe(firstSwingTick);
+            expect(consecutiveDiffs(ticks)).toEqual(new Array(ticks.length - 1).fill(CHOP_CYCLE_TICKS));
+        });
+
+        it('plays one of the three chop sounds, from the cache', () => {
+            const sound = Number(ofType(swing.observations, 'message.PlaySound')[0].soundId);
+            expect(WOODCUTTING_SOUNDS.CHOP).toContain(sound);
+            expect(filestore.soundStore.getSound(sound)).not.toBeNull();
+        });
+
+        it('swings an animation the client has', () => {
+            expect(animation.exists).toBe(true);
+            expect(animation.cycles).toBeGreaterThan(0);
+        });
+
+        it('says what it got as the logs show', () => {
+            expect(messages(atTick(log.observations, logTick))).toContain(`You get some ${logName}.`);
+        });
+
+        it('sends the right experience with the logs', () => {
+            const skill = ofType(atTick(log.observations, logTick), 'message.UpdateSkill').find(o => o.skillId === 8);
+            expect(skill?.skillExperience).toBe(Math.floor(expForLevel(tree.level) + tree.experience));
+        });
+
+        if (falls) {
+            it('hides the tree as it falls', () => {
+                expect(ofType(atTick(log.observations, logTick), 'message.RemoveObject').length).toBe(1);
+            });
+
+            it('leaves its stump where it stood', () => {
+                expect(ofType(atTick(log.observations, logTick), 'message.CreateObject').map(o => o.id)).toEqual([stump]);
+            });
+
+            it('plays the fall as it falls', () => {
+                expect(ofType(atTick(log.observations, logTick), 'message.PlaySound').map(o => Number(o.soundId))).toContain(
+                    WOODCUTTING_SOUNDS.TREE_FALLS,
+                );
+            });
+
+            it('stops the animation as it falls', () => {
+                expect(ofType(atTick(log.observations, logTick), 'self.animation').map(o => o.id)).toEqual([-1]);
+            });
+
+            it('gives nothing more once fallen', () => {
+                expect(logsGained).toBe(1);
+            });
+        } else {
+            it('keeps standing after a log', () => {
+                expect(ofType(log.observations, 'message.RemoveObject')).toEqual([]);
+            });
+
+            it('swings straight into the next chop', () => {
+                expect(ofType(atTick(log.observations, logTick), 'self.animation').map(o => o.id)).toEqual([axe.animationId]);
+            });
+
+            it('keeps being chopped', () => {
+                expect(ofType(afterwards, 'self.animation').filter(o => o.id === axe.animationId).length).toBe(3);
+            });
+        }
+
+        it('really gave the logs it showed', () => {
+            expect(truth.player.inventory.filter(item => item.itemId === logId(tree.logs!)).length).toBe(logsGained);
+        });
+
+        it('really gave the experience for them', () => {
+            expect(truth.player.skills.woodcutting.exp).toBeCloseTo(expForLevel(tree.level) + logsGained * tree.experience, 5);
+        });
+    });
+
+    describe('the axe swing', () => {
+        let scene: Scene;
+        let animation: AnimationView;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.placePlayer({ at: PLAYER_AT });
+            const { player } = await scene.begin();
+            animation = await player.animation(axeFor(AXE_ITEM.bronze)!.animationId);
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('is shorter than the four-tick cycle, so the player idles between swings', () => {
+            expect(animation.ticks).toBeGreaterThan(1);
+            expect(animation.ticks).toBeLessThan(CHOP_CYCLE_TICKS);
+        });
+    });
+
+    describe('every axe animation', () => {
+        let scene: Scene;
+        let animations: AnimationView[];
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.placePlayer({ at: PLAYER_AT });
+            const { player } = await scene.begin();
+            animations = await Promise.all(AXES.map(axe => player.animation(axe.animationId)));
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('exists in the client cache', () => {
+            expect(animations.map(animation => animation.exists)).toEqual(AXES.map(() => true));
+        });
+    });
+
+    describe.each(TREES.filter(tree => tree.level > 1).map(tree => [tree.name, tree] as const))('a %s, one level short', (_, tree) => {
+        let scene: Scene;
+        let refusal: Until;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.spawnObject({ id: firstObject(tree), at: TREE_AT });
+            scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: tree.level - 1 }, inventory: [AXE_ITEM.bronze] });
+            const { player, time } = await scene.begin();
+            if (needsRaisedCamera(tree)) {
+                await player.camera('up', 45);
+            }
+            const found = PlayerChannel.find(await player.look(), tree.name);
+            await player.click(found!.ref, chopOption(tree));
+            refusal = await time.until({ observation: 'message.ReceiveChatboxMessage', maxTicks: 6 });
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('names the level it takes', () => {
+            expect(messages(refusal.observations)).toEqual([`You need a Woodcutting level of ${tree.level} to chop down this tree.`]);
+        });
+
+        it('never swings', () => {
+            expect(ofType(refusal.observations, 'self.animation')).toEqual([]);
+        });
+    });
+
+    /**
+     * Felling and regrowth against a real map tree, a cache object rather than one the Director spawned, which is
+     * how a player actually meets a falling tree. Two normal trees and an oak stand here in the goblin field east
+     * of Lumbridge.
+     */
+    describe('a real tree, felled and regrown', () => {
+        const STAND = { x: 3264, y: 3224 };
+        const TREE_REF = 'object:1276@3264,3225';
+        const STUMP = 1342;
+        const normal = TREES.find(candidate => candidate.name === 'Tree')!;
+        let scene: Scene;
+        let felled: Until;
+        let regrown: Until;
+        let seen: Look;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.placePlayer({ at: STAND, skills: { woodcutting: 40 }, inventory: [AXE_ITEM.bronze] });
+            const { player, time } = await scene.begin();
+            await player.click(TREE_REF, 'Chop down');
+            felled = await time.until({ observation: 'message.CreateObject', where: { id: STUMP }, maxTicks: 40 });
+            regrown = await time.until({ observation: 'message.CreateObject', where: { id: TREE }, maxTicks: normal.respawn.high + 2 });
+            seen = await player.look(4);
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('leaves a stump when it falls', () => {
+            expect(felled.matched).toBe(true);
+        });
+
+        it('regrows within its respawn window', () => {
+            expect(regrown.matched).toBe(true);
+            expect(regrown.ticksElapsed).toBeGreaterThanOrEqual(normal.respawn.low);
+            expect(regrown.ticksElapsed).toBeLessThanOrEqual(normal.respawn.high + 1);
+        });
+
+        it('can be chopped again once regrown', () => {
+            expect(PlayerChannel.find(seen, 'Tree', 'Chop down')).not.toBeNull();
+        });
+    });
+
+    describe('reaching a new level', () => {
+        const oak = TREES.find(candidate => candidate.name === 'Oak')!;
+        const OAK_REF = 'object:1281@3260,3223';
+        const STAND = { x: 3260, y: 3222 };
+        const LEVEL = 15;
+        let scene: Scene;
+        let levelUp: Observation[] = [];
+        let truth: ReturnType<Scene['truth']>;
+
+        /**
+         * Chops the oak until the level-up lands, waiting for it to regrow and clicking again whenever it falls,
+         * as a player would. The oak is a real map tree so it truly falls and regrows.
+         */
+        const chopUntilLevelUp = async (player: PlayerChannel, time: Clock): Promise<Observation[]> => {
+            await player.click(OAK_REF, 'Chop down');
+            for (let attempt = 0; attempt < 8; attempt++) {
+                const outcome = await time.until({
+                    observation: 'message.UpdateSkill',
+                    where: { skillId: 8, skillLevel: LEVEL + 1 },
+                    maxTicks: 300,
+                });
+                if (outcome.matched) {
+                    return [...outcome.observations, ...(await time.advance(2)).observations];
+                }
+                await time.until({ observation: 'message.CreateObject', where: { id: 1281 }, maxTicks: oak.respawn.high + 2 });
+                await player.click(OAK_REF, 'Chop down');
+            }
+            return [];
+        };
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.placePlayer({ at: STAND, skills: { woodcutting: LEVEL }, inventory: [AXE_ITEM.black] });
+            const { player, time } = await scene.begin();
+            levelUp = await chopUntilLevelUp(player, time);
             truth = scene.truth();
         });
 
@@ -45,60 +393,148 @@ describe('chopping a tree through the client', () => {
             await scene.destroy();
         });
 
-        describe('looking', () => {
-            it('shows the tree where the Director spawned it', () => {
-                expect(tree?.at).toEqual(TREE_AT);
-            });
-
-            it('shows the tree offering Chop down', () => {
-                expect(tree?.options).toContain('Chop down');
-            });
+        it('announces the level in the chatbox the tick after the experience', () => {
+            const skillTick = tickOf(ofType(levelUp, 'message.UpdateSkill').find(o => o.skillLevel === LEVEL + 1));
+            const congratulations = levelUp.find(
+                o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'Congratulations, you just advanced a woodcutting level.',
+            );
+            expect(tickOf(congratulations)).toBe(skillTick + 1);
         });
 
-        describe('the menu the client builds for the tree', () => {
-            it('offers Chop down and Examine', () => {
-                expect(menu.options).toEqual(['Chop down', 'Examine']);
-            });
+        it('opens the level-up dialogue', () => {
+            expect(ofType(levelUp, 'message.SetWidgetText').map(o => o.text)).toContain(`Your woodcutting level is now ${LEVEL + 1}.`);
+            expect(ofType(levelUp, 'message.ShowPermanentChatboxWidget').map(o => o.widgetId)).toContain(177);
         });
 
-        describe('clicking Chop down', () => {
-            it('chose the Chop down row', () => {
-                expect(click.clicked.option).toBe('Chop down');
-            });
+        it('sets off the fireworks', () => {
+            expect(ofType(levelUp, 'self.graphic').map(o => o.id)).toContain(199);
         });
 
-        describe('waiting for logs', () => {
-            it('gets logs within the budget', () => {
-                expect(outcome.matched).toBe(true);
-            });
+        it('really is the new level', () => {
+            expect(truth.player.skills.woodcutting.level).toBe(LEVEL + 1);
+        });
+    });
 
-            it('gets them on a known tick', () => {
-                expect(outcome.ticksElapsed).toBe(7);
-            });
+    describe('with a rune axe wielded and a bronze axe carried', () => {
+        let scene: Scene;
+        let swing: Until;
 
-            it('was told about the swing in the chatbox', () => {
-                expect(
-                    outcome.observations.some(
-                        o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'You swing your axe at the tree.',
-                    ),
-                ).toBe(true);
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.spawnObject({ id: TREE, at: TREE_AT });
+            scene.placePlayer({
+                at: PLAYER_AT,
+                skills: { woodcutting: 41 },
+                inventory: [AXE_ITEM.bronze],
+                equipment: { main_hand: AXE_ITEM.rune },
             });
+            const { player, time } = await scene.begin();
+            const found = PlayerChannel.find(await player.look(), 'Tree');
+            await player.click(found!.ref, 'Chop down');
+            swing = await time.until({ observation: 'self.animation', maxTicks: 6 });
         });
 
-        describe('afterwards, as the player sees it', () => {
-            it('has logs in the inventory', () => {
-                expect(seen.inventory.map(item => item.name)).toContain('Logs');
-            });
+        afterAll(async () => {
+            await scene.destroy();
         });
 
-        describe('afterwards, as the server knows it', () => {
-            it('really has logs in the inventory', () => {
-                expect(truth.player.inventory.map(item => item.itemId)).toContain(itemIds.logs.normal);
-            });
+        it('swings the rune axe', () => {
+            expect(ofType(swing.observations, 'self.animation').map(o => o.id)).toEqual([axeFor(AXE_ITEM.rune)!.animationId]);
+        });
+    });
 
-            it('really gained woodcutting experience', () => {
-                expect(truth.player.skills.woodcutting.exp).toBeGreaterThan(0);
+    describe('with a rune axe carried but not the level for it', () => {
+        let scene: Scene;
+        let swing: Until;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.spawnObject({ id: TREE, at: TREE_AT });
+            scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: 20 }, inventory: [AXE_ITEM.rune, AXE_ITEM.bronze] });
+            const { player, time } = await scene.begin();
+            const found = PlayerChannel.find(await player.look(), 'Tree');
+            await player.click(found!.ref, 'Chop down');
+            swing = await time.until({ observation: 'self.animation', maxTicks: 6 });
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('swings the bronze axe instead', () => {
+            expect(ofType(swing.observations, 'self.animation').map(o => o.id)).toEqual([axeFor(AXE_ITEM.bronze)!.animationId]);
+        });
+    });
+
+    describe('with a full inventory', () => {
+        let scene: Scene;
+        let refusal: Until;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.spawnObject({ id: TREE, at: TREE_AT });
+            scene.placePlayer({
+                at: PLAYER_AT,
+                skills: { woodcutting: 40 },
+                inventory: [AXE_ITEM.bronze, ...new Array(27).fill(logId('rs:logs'))],
             });
+            const { player, time } = await scene.begin();
+            const found = PlayerChannel.find(await player.look(), 'Tree');
+            await player.click(found!.ref, 'Chop down');
+            refusal = await time.until({ observation: 'message.ReceiveChatboxMessage', maxTicks: 6 });
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('is told the inventory is full, in terms of the logs', () => {
+            expect(messages(refusal.observations)).toEqual(['Your inventory is too full to hold any more logs.']);
+        });
+
+        it('never swings', () => {
+            expect(ofType(refusal.observations, 'self.animation')).toEqual([]);
+        });
+    });
+
+    describe('filling the last inventory slot', () => {
+        const willow = TREES.find(candidate => candidate.name === 'Willow')!;
+        let scene: Scene;
+        let log: Until;
+        let after: Observation[];
+        let truth: ReturnType<Scene['truth']>;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.spawnObject({ id: firstObject(willow), at: TREE_AT });
+            scene.placePlayer({
+                at: PLAYER_AT,
+                skills: { woodcutting: 60 },
+                inventory: [AXE_ITEM.rune, ...new Array(26).fill(logId('rs:logs'))],
+            });
+            const { player, time } = await scene.begin();
+            const found = PlayerChannel.find(await player.look(), 'Willow');
+            await player.click(found!.ref, 'Chop down');
+            log = await time.until({ observation: 'inventory.gained', where: { id: logId('rs:willow_logs') }, maxTicks: 120 });
+            after = (await time.advance(CHOP_CYCLE_TICKS * 2)).observations;
+            truth = scene.truth();
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('gets the one log that fits', () => {
+            expect(log.matched).toBe(true);
+        });
+
+        it('fills the inventory exactly, gaining nothing more', () => {
+            expect(truth.player.inventory.length).toBe(28);
+            expect(ofType(after, 'inventory.gained')).toEqual([]);
+        });
+
+        it('stops swinging once there is no room', () => {
+            expect(ofType(after, 'self.animation').map(o => o.id)).not.toContain(axeFor(AXE_ITEM.rune)!.animationId);
         });
     });
 
@@ -107,15 +543,15 @@ describe('chopping a tree through the client', () => {
         let scene: Scene;
         let observations: Observation[] = [];
         let truth: ReturnType<Scene['truth']>;
-        let seen: Awaited<ReturnType<PlayerChannel['look']>>;
+        let seen: Look;
 
         beforeAll(async () => {
             scene = await Scene.create({ seed: SEED });
             scene.spawnObject({ id: TREE, at: TREE_AT });
-            scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: 40 }, inventory: [itemIds.axes.bronze] });
+            scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: 40 }, inventory: [AXE_ITEM.bronze] });
             const { player, time } = await scene.begin();
-            const tree = PlayerChannel.find(await player.look(), 'Tree');
-            await player.click(tree!.ref, 'Chop down');
+            const found = PlayerChannel.find(await player.look(), 'Tree');
+            await player.click(found!.ref, 'Chop down');
             await time.advance(2);
             await player.clickTile(AWAY.x, AWAY.y);
             observations = (await time.advance(10)).observations;
@@ -131,12 +567,16 @@ describe('chopping a tree through the client', () => {
             expect(seen.self.position).toEqual(AWAY);
         });
 
+        it('stops the animation', () => {
+            expect(ofType(observations, 'self.animation').map(o => o.id)).toContain(-1);
+        });
+
         it('never sees logs arrive', () => {
-            expect(observations.filter(o => o.type === 'inventory.gained')).toEqual([]);
+            expect(ofType(observations, 'inventory.gained')).toEqual([]);
         });
 
         it('really has no logs', () => {
-            expect(truth.player.inventory.map(item => item.itemId)).toEqual([itemIds.axes.bronze]);
+            expect(truth.player.inventory.map(item => item.itemId)).toEqual([AXE_ITEM.bronze]);
         });
     });
 
@@ -150,15 +590,14 @@ describe('chopping a tree through the client', () => {
             scene.spawnObject({ id: TREE, at: TREE_AT });
             scene.placePlayer({ at: PLAYER_AT });
             const { player, time } = await scene.begin();
-            const tree = PlayerChannel.find(await player.look(), 'Tree');
+            const found = PlayerChannel.find(await player.look(), 'Tree');
             try {
-                await player.click(tree!.ref, 'Chop');
+                await player.click(found!.ref, 'Chop');
             } catch (error) {
                 refusal = error as Error;
             }
-            await player.click(tree!.ref, 'Chop down');
-            const result = await time.advance(3);
-            chat = result.observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+            await player.click(found!.ref, 'Chop down');
+            chat = messages((await time.advance(3)).observations);
         });
 
         afterAll(async () => {
@@ -171,6 +610,107 @@ describe('chopping a tree through the client', () => {
 
         it('is told by the game that it has no axe', () => {
             expect(chat).toContain('You do not have an axe which you have the woodcutting level to use.');
+        });
+    });
+
+    /**
+     * Karamja jungle is cut with a machete, not an axe: it gives Woodcutting experience and nothing to carry,
+     * offers "Chop-down", and leaves the jungle stump.
+     */
+    describe('jungle, cut with a machete', () => {
+        const jungle = ALL_TREES.find(candidate => candidate.name === 'Jungle Tree')!;
+        const JUNGLE_TREE = 4818;
+        const JUNGLE_STUMP = jungle.objects.get(JUNGLE_TREE);
+        let scene: Scene;
+        let found: ReturnType<typeof PlayerChannel.find>;
+        let swing: Until;
+        let cut: Until;
+        let truth: ReturnType<Scene['truth']>;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.spawnObject({ id: JUNGLE_TREE, at: TREE_AT });
+            scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: jungle.level }, inventory: [MACHETE_ITEM] });
+            const { player, time } = await scene.begin();
+            found = PlayerChannel.find(await player.look(), 'Jungle Tree');
+            await player.click(found!.ref, 'Chop-down');
+            swing = await time.until({
+                observation: 'message.ReceiveChatboxMessage',
+                where: { message: 'You swing your machete at the jungle.' },
+                maxTicks: 6,
+            });
+            cut = await time.until({
+                observation: 'message.ReceiveChatboxMessage',
+                where: { message: 'You cut through the jungle.' },
+                maxTicks: 120,
+            });
+            truth = scene.truth();
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('offers Chop-down', () => {
+            expect(found?.options).toContain('Chop-down');
+        });
+
+        it('is swung at with the machete', () => {
+            expect(swing.matched).toBe(true);
+        });
+
+        it('gives experience and nothing to carry', () => {
+            expect(cut.matched).toBe(true);
+            expect(ofType(cut.observations, 'inventory.gained')).toEqual([]);
+            expect(truth.player.skills.woodcutting.exp).toBeCloseTo(expForLevel(jungle.level) + jungle.experience, 5);
+            expect(truth.player.inventory.map(item => item.itemId)).toEqual([MACHETE_ITEM]);
+        });
+
+        it('leaves the jungle stump', () => {
+            const tick = tickOf(
+                cut.observations.find(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'You cut through the jungle.'),
+            );
+            expect(ofType(atTick(cut.observations, tick), 'message.CreateObject').map(o => o.id)).toEqual([JUNGLE_STUMP]);
+        });
+    });
+
+    describe('jungle without a machete', () => {
+        let scene: Scene;
+        let refusal: Until;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.spawnObject({ id: 4818, at: TREE_AT });
+            scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: 10 }, inventory: [AXE_ITEM.rune] });
+            const { player, time } = await scene.begin();
+            const found = PlayerChannel.find(await player.look(), 'Jungle Tree');
+            await player.click(found!.ref, 'Chop-down');
+            refusal = await time.until({ observation: 'message.ReceiveChatboxMessage', maxTicks: 6 });
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('is refused even with a fine axe in hand', () => {
+            expect(messages(refusal.observations)).toEqual(['You need a machete to cut through the jungle.']);
+            expect(ofType(refusal.observations, 'self.animation')).toEqual([]);
+        });
+    });
+
+    describe('the tree-fall sound', () => {
+        let scene: Scene;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it.failing('is missing from this cache, so the fall is heard as the ore-depleted sound', () => {
+            expect(filestore.soundStore.getSound(WOODCUTTING_SOUNDS.TREE_FALLS)).not.toBeNull();
         });
     });
 });

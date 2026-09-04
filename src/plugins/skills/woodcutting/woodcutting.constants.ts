@@ -1,260 +1,325 @@
-import { randomBetween } from '@engine/util/num';
-import { IHarvestable, WeightedItem } from '@engine/world/config/harvestable-object';
-import { itemIds } from '@engine/world/config/item-ids';
-import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 
-export const WOODCUTTING_SOUNDS = {
-    CHOP: soundIds.axeSwing, // Array of [88, 89, 90]
-    TREE_DEPLETED: soundIds.oreDepeleted, // 3600
-};
+/**
+ * Woodcutting as it stood in late 2006 (revision 435): the axes, the trees and the numbers that tie them together.
+ *
+ * Ids here are literal cache ids kept with the feature, not pulled from the global `@engine/world/config` id lists
+ * (which are being retired). The axe ids match the `rs:*_axe` entries in `data/config/items/equipment/hatchets.json`
+ * and the item names in the cache; the tree and stump ids are the map objects the client renders. Unit tests read
+ * these directly, so they must stay literal.
+ *
+ * Success is rolled once per swing (see `chance.ts`). Each tree carries the odds a bronze axe has at level 1 (`low`)
+ * and at level 99 (`high`), out of 256; every better axe scales both by its `speed`, which is what made the dragon
+ * axe's August 2006 buff a real change independent of its level requirement.
+ */
 
-interface AxeData {
+export interface Axe {
+    /** Cache item id; matches an `rs:*_axe` tag in data/config. */
+    itemId: number;
+    /** Woodcutting level needed to swing it. */
     level: number;
     animationId: number;
-    bonus: number;
+    /** Success-rate multiplier relative to bronze, in quarters: 4 is bronze, 15 is dragon's 3.75. */
+    speed: number;
 }
 
-export const AXES = new Map<number, AxeData>([
-    [itemIds.axes.runite, { level: 41, animationId: 867, bonus: 8 }],
-    [itemIds.axes.adamantite, { level: 31, animationId: 869, bonus: 7 }],
-    [itemIds.axes.mithril, { level: 21, animationId: 871, bonus: 6 }],
-    // [itemIds.axes.black, { level: 11, animationId: 873, bonus: 5 }],
-    [itemIds.axes.steel, { level: 6, animationId: 875, bonus: 4 }],
-    [itemIds.axes.iron, { level: 1, animationId: 877, bonus: 3 }],
-    [itemIds.axes.bronze, { level: 1, animationId: 879, bonus: 2 }],
-]);
+export type Tool = 'axe' | 'machete';
 
-const NORMAL_OBJECTS: Map<number, number> = new Map<number, number>([
-    ...objectIds.tree.normal.map(tree => [tree.default, tree.stump]),
-    ...objectIds.tree.dead.map(tree => [tree.default, tree.stump]),
-] as [number, number][]);
+export interface Tree {
+    /** For messages and for the harness to find it by name. */
+    name: string;
+    /** Standing object id to the stump that replaces it, or null for a tree that never falls. */
+    objects: Map<number, number | null>;
+    /** What cuts it: an axe for timber, a machete for jungle. */
+    tool: Tool;
+    /** Item config id (data/config tag) of what a successful swing yields, or null for jungle that yields nothing. */
+    logs: string | null;
+    level: number;
+    experience: number;
+    /** Odds out of 256 of a log per swing with a bronze axe at level 1 and at level 99. */
+    chance: { low: number; high: number };
+    /** Ticks a stump stands before the tree regrows, chosen uniformly from the range. */
+    respawn: { low: number; high: number };
+    /** Probability that the tree falls after yielding a log. Normal trees always fall; the rest one time in eight. */
+    fallChance: number;
+}
 
-const ACHEY_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.archey.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+/** A roll is made every four ticks, the length of the axe swing. */
+export const CHOP_CYCLE_TICKS = 4;
 
-const OAK_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.oak.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+/** Odds out of 256 that a successful swing also shakes a nest loose. */
+export const NEST_CHANCE = 1 / 256;
 
-const WILLOW_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.willow.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+export const WOODCUTTING_SOUNDS = {
+    CHOP: soundIds.axeSwing,
+    TREE_FALLS: soundIds.oreDepeleted,
+};
 
-const TEAK_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.teak.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+const AXE_SPEED = { BRONZE: 4, IRON: 6, STEEL: 8, BLACK: 9, MITHRIL: 10, ADAMANT: 12, RUNE: 14, DRAGON: 15 } as const;
 
-const DRAMEN_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.dramen.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+/**
+ * The axe cache ids by name, for tests and callers that need one without scanning `AXES`. Matches the
+ * `rs:*_axe` tags in `data/config/items/equipment/hatchets.json`.
+ */
+export const AXE_ITEM = {
+    bronze: 1351,
+    iron: 1349,
+    steel: 1353,
+    black: 1361,
+    mithril: 1355,
+    adamant: 1357,
+    rune: 1359,
+    dragon: 6739,
+} as const;
 
-const MAPLE_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.maple.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+/**
+ * Best first: the first one the player has and can use is the one they swing.
+ */
+export const AXES: readonly Axe[] = [
+    { itemId: 6739, level: 61, animationId: 2846, speed: AXE_SPEED.DRAGON },
+    { itemId: 1359, level: 41, animationId: 867, speed: AXE_SPEED.RUNE },
+    { itemId: 1357, level: 31, animationId: 869, speed: AXE_SPEED.ADAMANT },
+    { itemId: 1355, level: 21, animationId: 871, speed: AXE_SPEED.MITHRIL },
+    { itemId: 1361, level: 11, animationId: 873, speed: AXE_SPEED.BLACK },
+    { itemId: 1353, level: 6, animationId: 875, speed: AXE_SPEED.STEEL },
+    { itemId: 1349, level: 1, animationId: 877, speed: AXE_SPEED.IRON },
+    { itemId: 1351, level: 1, animationId: 879, speed: AXE_SPEED.BRONZE },
+];
 
-const HOLLOW_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.hollow.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+const ALWAYS = { low: 256, high: 256 };
+const FALLS_EVERY_TIME = 1;
+const FALLS_ONE_IN_EIGHT = 1 / 8;
 
-const MAHOGANY_OBJECTS: Map<number, number> = new Map<number, number>([
-    ...objectIds.tree.mahogany.map(tree => [tree.default, tree.stump]),
-] as [number, number][]);
+/**
+ * Standing tree object id to the stump that replaces it. Farming-patch trees share these names but are grown and
+ * cleared by the Farming skill, so they are not here.
+ */
+const NORMAL_TREES: ReadonlyArray<[number, number]> = [
+    [1276, 1342],
+    [1277, 1343],
+    [1278, 1342],
+    [1279, 1345],
+    [1280, 1343],
+    [1315, 1342],
+    [1316, 1355],
+    [1318, 1355],
+    [1319, 1355],
+    [1330, 1357],
+    [1331, 1357],
+    [1332, 1357],
+    [3033, 1345],
+    [3034, 1345],
+    [3879, 3880],
+    [3881, 3880],
+    [3882, 3880],
+    [14308, 1342],
+    [14309, 1342],
+];
 
-const YEW_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.yew.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+const DEAD_TREES: ReadonlyArray<[number, number]> = [
+    [1282, 1347],
+    [1283, 1347],
+    [1284, 1348],
+    [1285, 1349],
+    [1286, 1351],
+    [1289, 1353],
+    [1290, 1354],
+    [1291, 1351],
+    [1365, 1352],
+    [1383, 1358],
+    [1384, 1359],
+    [3035, 1347],
+    [5902, 1347],
+    [5903, 1351],
+    [5904, 1351],
+];
 
-const MAGIC_OBJECTS: Map<number, number> = new Map<number, number>([...objectIds.tree.magic.map(tree => [tree.default, tree.stump])] as [
-    number,
-    number,
-][]);
+const withStumps = (pairs: ReadonlyArray<[number, number]>): Map<number, number | null> => new Map(pairs);
+const noStump = (ids: readonly number[]): Map<number, number | null> => new Map(ids.map(id => [id, null] as [number, number | null]));
 
-const Trees: IHarvestable[] = [
+export const TREES: readonly Tree[] = [
     {
-        objects: NORMAL_OBJECTS,
-        items: 'rs:logs',
+        name: 'Tree',
+        objects: withStumps([...NORMAL_TREES, ...DEAD_TREES]),
+        tool: 'axe',
+        logs: 'rs:logs',
         level: 1,
         experience: 25,
-        respawnLow: 27,
-        respawnHigh: 45,
-        baseChance: 70,
-        break: 100,
+        chance: { low: 64, high: 200 },
+        respawn: { low: 27, high: 45 },
+        fallChance: FALLS_EVERY_TIME,
     },
     {
-        objects: ACHEY_OBJECTS,
-        items: 'rs:achey_logs',
+        name: 'Achey Tree',
+        objects: withStumps([[2023, 3371]]),
+        tool: 'axe',
+        logs: 'rs:achey_logs',
         level: 1,
         experience: 25,
-        respawnLow: 27,
-        respawnHigh: 45,
-        baseChance: 70,
-        break: 100,
+        chance: { low: 64, high: 200 },
+        respawn: { low: 27, high: 45 },
+        fallChance: FALLS_EVERY_TIME,
     },
     {
-        objects: OAK_OBJECTS,
-        items: 'rs:oak_logs',
+        name: 'Oak',
+        objects: withStumps([[1281, 1356]]),
+        tool: 'axe',
+        logs: 'rs:oak_logs',
         level: 15,
         experience: 37.5,
-        respawnLow: 50,
-        respawnHigh: 100,
-        baseChance: 50,
-        break: 100 / 8,
+        chance: { low: 32, high: 100 },
+        respawn: { low: 50, high: 100 },
+        fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
-        objects: WILLOW_OBJECTS,
-        items: 'rs:willow_logs',
+        name: 'Willow',
+        objects: withStumps([
+            [1308, 7399],
+            [5551, 5554],
+            [5552, 5554],
+            [5553, 5554],
+        ]),
+        tool: 'axe',
+        logs: 'rs:willow_logs',
         level: 30,
         experience: 67.5,
-        respawnLow: 50,
-        respawnHigh: 100,
-        baseChance: 30,
-        break: 100 / 8,
+        chance: { low: 16, high: 50 },
+        respawn: { low: 50, high: 100 },
+        fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
-        objects: TEAK_OBJECTS,
-        items: 'rs:teak_logs',
+        name: 'Teak',
+        objects: withStumps([
+            [9036, 9037],
+            [15062, 9037],
+        ]),
+        tool: 'axe',
+        logs: 'rs:teak_logs',
         level: 35,
         experience: 85,
-        respawnLow: 100,
-        respawnHigh: 150,
-        baseChance: 0,
-        break: 100 / 8,
+        chance: { low: 15, high: 47 },
+        respawn: { low: 100, high: 150 },
+        fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
-        objects: DRAMEN_OBJECTS,
-        items: 'rs:dramen_branch', // You'll need to add this to logs.json
+        name: 'Dramen tree',
+        objects: noStump([1292]),
+        tool: 'axe',
+        logs: 'rs:dramen_branch',
         level: 36,
         experience: 0,
-        respawnLow: 0,
-        respawnHigh: 0,
-        baseChance: 100,
-        break: 0,
+        chance: ALWAYS,
+        respawn: { low: 0, high: 0 },
+        fallChance: 0,
     },
     {
-        objects: MAPLE_OBJECTS,
-        items: 'rs:maple_logs',
+        name: 'Maple tree',
+        objects: withStumps([
+            [1307, 7400],
+            [4674, 7400],
+        ]),
+        tool: 'axe',
+        logs: 'rs:maple_logs',
         level: 45,
         experience: 100,
-        respawnLow: 100,
-        respawnHigh: 200,
-        baseChance: 0,
-        break: 100 / 8,
+        chance: { low: 8, high: 25 },
+        respawn: { low: 100, high: 200 },
+        fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
-        objects: HOLLOW_OBJECTS,
-        items: 'rs:bark', // You'll need to add this to logs.json
+        name: 'Hollow tree',
+        objects: withStumps([
+            [2289, 2310],
+            [4060, 4061],
+        ]),
+        tool: 'axe',
+        logs: 'rs:bark',
         level: 45,
         experience: 82.5,
-        respawnLow: 27,
-        respawnHigh: 45,
-        baseChance: 0,
-        break: 100 / 8,
+        chance: { low: 8, high: 25 },
+        respawn: { low: 27, high: 45 },
+        fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
-        objects: MAHOGANY_OBJECTS,
-        items: 'rs:mahogany_logs',
+        name: 'Mahogany',
+        objects: withStumps([[9034, 9035]]),
+        tool: 'axe',
+        logs: 'rs:mahogany_logs',
         level: 50,
         experience: 125,
-        respawnLow: 150,
-        respawnHigh: 250,
-        baseChance: -5,
-        break: 100 / 8,
+        chance: { low: 8, high: 25 },
+        respawn: { low: 150, high: 250 },
+        fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
-        objects: YEW_OBJECTS,
-        items: 'rs:yew_logs',
+        name: 'Yew',
+        objects: withStumps([[1309, 7402]]),
+        tool: 'axe',
+        logs: 'rs:yew_logs',
         level: 60,
         experience: 175,
-        respawnLow: 167,
-        respawnHigh: 300,
-        baseChance: -15,
-        break: 100 / 8,
+        chance: { low: 4, high: 12 },
+        respawn: { low: 167, high: 300 },
+        fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
-        objects: MAGIC_OBJECTS,
-        items: 'rs:magic_logs',
+        name: 'Magic tree',
+        objects: withStumps([[1306, 7401]]),
+        tool: 'axe',
+        logs: 'rs:magic_logs',
         level: 75,
         experience: 250,
-        respawnLow: 200,
-        respawnHigh: 500,
-        baseChance: -25,
-        break: 100 / 8,
-    },
-    {
-        objects: DRAMEN_OBJECTS,
-        items: 'rs:dramen_branch',
-        level: 36,
-        experience: 0,
-        respawnLow: 0,
-        respawnHigh: 0,
-        baseChance: 100,
-        break: 0,
-    },
-    {
-        objects: HOLLOW_OBJECTS,
-        items: 'rs:bark',
-        level: 45,
-        experience: 82.5,
-        respawnLow: 43,
-        respawnHigh: 44,
-        baseChance: 0,
-        break: 100 / 8,
+        chance: { low: 2, high: 6 },
+        respawn: { low: 200, high: 500 },
+        fallChance: FALLS_ONE_IN_EIGHT,
     },
 ];
 
-export function getTreeIds(): number[] {
-    const treeIds: number[] = [];
-    for (const tree of Trees) {
-        for (const [healthy, expired] of tree.objects) {
-            treeIds.push(healthy);
-        }
-    }
-    return treeIds;
-}
-export function getTreeFromHealthy(id: number): IHarvestable {
-    return Trees.find(tree => tree.objects.has(id)) as IHarvestable;
-}
+/** The machete's cache item id; matches `rs:machete` in data/config. */
+export const MACHETE_ITEM = 975;
 
-export function selectWeightedItem(items: string | WeightedItem[]): string {
-    if (typeof items === 'string') {
-        return items;
-    }
-    const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
-    let random = randomBetween(1, totalWeight);
+/**
+ * Karamja jungle, cut with a machete for Woodcutting experience and nothing else. The cache does not say which
+ * jungle objects were light, medium or dense, so all of it is treated as light jungle (level 10, 32 xp). Jungle
+ * trees leave the jungle stump; jungle bushes leave the ordinary tree stump the cache gives them.
+ */
+const JUNGLE: Tree = {
+    name: 'Jungle Tree',
+    objects: withStumps([
+        [2887, 2891],
+        [2889, 2891],
+        [2890, 2891],
+        [4818, 4819],
+        [4820, 4819],
+    ]),
+    tool: 'machete',
+    logs: null,
+    level: 10,
+    experience: 32,
+    chance: { low: 64, high: 200 },
+    respawn: { low: 27, high: 45 },
+    fallChance: FALLS_EVERY_TIME,
+};
 
-    for (const item of items) {
-        random -= item.weight;
-        if (random <= 0) {
-            return item.itemConfigId;
-        }
-    }
+const JUNGLE_BUSH: Tree = {
+    name: 'Jungle Bush',
+    objects: withStumps([
+        [2892, 2891],
+        [2893, 2891],
+    ]),
+    tool: 'machete',
+    logs: null,
+    level: 10,
+    experience: 32,
+    chance: { low: 64, high: 200 },
+    respawn: { low: 27, high: 45 },
+    fallChance: FALLS_EVERY_TIME,
+};
 
-    return items[0].itemConfigId; // Fallback to first item
-}
+export const ALL_TREES: readonly Tree[] = [...TREES, JUNGLE, JUNGLE_BUSH];
 
-export function getPrimaryItem(items: string | WeightedItem[]): string {
-    if (typeof items === 'string') {
-        return items;
-    }
-    const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
-    let random = randomBetween(1, totalWeight);
+export const treeIds = (): number[] => ALL_TREES.flatMap(tree => [...tree.objects.keys()]);
 
-    for (const item of items) {
-        random -= item.weight;
-        if (random <= 0) {
-            return item.itemConfigId;
-        }
-    }
+export const treeFor = (objectId: number): Tree | undefined => ALL_TREES.find(tree => tree.objects.has(objectId));
 
-    return items[0].itemConfigId; // Fallback to first item
-}
+export const axeFor = (itemId: number): Axe | undefined => AXES.find(axe => axe.itemId === itemId);

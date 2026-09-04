@@ -1,0 +1,62 @@
+{
+    "presets": {
+        "rs:birds_nest": {
+            "tradable": true,
+            "weight": 0.02
+        }
+    },
+    "rs:birds_nest_red_egg": {
+        "extends": "rs:birds_nest",
+        "game_id": 5070,
+        "examine": "A birds nest containing a red egg."
+    },
+    "rs:birds_nest_green_egg": {
+        "extends": "rs:birds_nest",
+        "game_id": 5071,
+        "examine": "A birds nest containing a green egg."
+    },
+    "rs:birds_nest_blue_egg": {
+        "extends": "rs:birds_nest",
+        "game_id": 5072,
+        "examine": "A birds nest containing a blue egg."
+    },
+    "rs:birds_nest_seeds": {
+        "extends": "rs:birds_nest",
+        "game_id": 5073,
+        "examine": "A birds nest containing seeds."
+    },
+    "rs:birds_nest_ring": {
+        "extends": "rs:birds_nest",
+        "game_id": 5074,
+        "examine": "A birds nest containing a ring."
+    },
+    "rs:birds_nest_empty": {
+        "extends": "rs:birds_nest",
+        "game_id": 5075,
+        "examine": "An empty birds nest."
+    },
+    "rs:birds_egg_red": {
+        "game_id": 5076,
+        "examine": "A bird's egg, red.",
+        "tradable": true,
+        "weight": 0.05
+    },
+    "rs:birds_egg_green": {
+        "game_id": 5077,
+        "examine": "A bird's egg, green.",
+        "tradable": true,
+        "weight": 0.05
+    },
+    "rs:birds_egg_blue": {
+        "game_id": 5078,
+        "examine": "A bird's egg, blue.",
+        "tradable": true,
+        "weight": 0.05
+    },
+    "rs:machete": {
+        "game_id": 975,
+        "examine": "A short blade for cutting through jungle.",
+        "tradable": true,
+        "weight": 1.8
+    }
+}

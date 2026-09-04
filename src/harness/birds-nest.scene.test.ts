@@ -1,0 +1,144 @@
+import { findItem } from '@engine/config/config-handler';
+import { RING_NEST_CONTENTS, SEED_NEST_CONTENTS } from '@plugins/skills/woodcutting/birds-nest.constants';
+import type { Observation, Until } from './clock';
+import { PlayerChannel } from './player';
+import { Scene } from './scene';
+
+/**
+ * Searching bird's nests through the client: the nest is right-clicked in the inventory, "Search" is chosen, and
+ * what was inside appears while the nest is left empty in its slot. Also checks that the nest, egg, seed and ring
+ * definitions the plugin names in data/config resolve to the cache items they claim to be.
+ */
+describe("bird's nests", () => {
+    const SEED = 1337;
+    const AT = { x: 3222, y: 3218 };
+    const gameId = (tag: string): number => findItem(tag)!.gameId;
+    const ofType = (observations: Observation[], type: string): Observation[] => observations.filter(o => o.type === type);
+    const messages = (observations: Observation[]): string[] =>
+        observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+
+    describe('the definitions the plugin relies on', () => {
+        let scene: Scene;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('name the five nests and the empty one by their cache ids', () => {
+            expect(
+                [
+                    'rs:birds_nest_red_egg',
+                    'rs:birds_nest_green_egg',
+                    'rs:birds_nest_blue_egg',
+                    'rs:birds_nest_seeds',
+                    'rs:birds_nest_ring',
+                    'rs:birds_nest_empty',
+                ].map(gameId),
+            ).toEqual([5070, 5071, 5072, 5073, 5074, 5075]);
+        });
+
+        it('name the three eggs', () => {
+            expect(['rs:birds_egg_red', 'rs:birds_egg_green', 'rs:birds_egg_blue'].map(gameId)).toEqual([5076, 5077, 5078]);
+        });
+
+        it('name every seed a nest can hold, as a real cache item', () => {
+            for (const entry of SEED_NEST_CONTENTS) {
+                const item = findItem(entry.item);
+                expect(item).not.toBeNull();
+                expect(item!.name.toLowerCase()).toMatch(/seed|acorn/);
+            }
+        });
+
+        it('name every ring a nest can hold, as a real cache item', () => {
+            for (const entry of RING_NEST_CONTENTS) {
+                const item = findItem(entry.item);
+                expect(item).not.toBeNull();
+                expect(item!.name.toLowerCase()).toContain('ring');
+            }
+        });
+    });
+
+    describe.each([
+        ['a red egg', 'rs:birds_nest_red_egg', ['rs:birds_egg_red']],
+        ['seeds', 'rs:birds_nest_seeds', SEED_NEST_CONTENTS.map(entry => entry.item)],
+        ['a ring', 'rs:birds_nest_ring', RING_NEST_CONTENTS.map(entry => entry.item)],
+    ] as const)('a nest holding %s', (_, nestTag, possibleContents) => {
+        let scene: Scene;
+        let menu: Awaited<ReturnType<PlayerChannel['menuFor']>>;
+        let searched: Until;
+        let truth: ReturnType<Scene['truth']>;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.placePlayer({ at: AT, inventory: [gameId(nestTag)] });
+            const { player, time } = await scene.begin();
+            menu = await player.menuFor('item:0');
+            await player.click('item:0', 'Search');
+            searched = await time.until({ observation: 'inventory.gained', where: { id: gameId('rs:birds_nest_empty') }, maxTicks: 4 });
+            truth = scene.truth();
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('offers Search in the inventory', () => {
+            expect(menu.options).toContain('Search');
+        });
+
+        it('is left empty in its own slot', () => {
+            expect(searched.matched).toBe(true);
+            const emptied = ofType(searched.observations, 'inventory.gained').find(o => o.id === gameId('rs:birds_nest_empty'));
+            expect(emptied?.slot).toBe(0);
+        });
+
+        it('gives up what it held', () => {
+            const gained = ofType(searched.observations, 'inventory.gained').map(o => Number(o.id));
+            const contents = possibleContents.map(gameId);
+            expect(gained.some(id => contents.includes(id))).toBe(true);
+        });
+
+        it('says what was taken', () => {
+            expect(messages(searched.observations).some(text => /^You take an? .+ out of the nest\.$/.test(text))).toBe(true);
+        });
+
+        it('really holds the empty nest and the contents', () => {
+            const held = truth.player.inventory.map(item => item.itemId);
+            expect(held).toContain(gameId('rs:birds_nest_empty'));
+            expect(held.some(id => possibleContents.map(gameId).includes(id))).toBe(true);
+            expect(held).not.toContain(gameId(nestTag));
+        });
+    });
+
+    describe('a nest searched with no room for its contents', () => {
+        let scene: Scene;
+        let outcome: Until;
+        let truth: ReturnType<Scene['truth']>;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.placePlayer({ at: AT, inventory: [gameId('rs:birds_nest_ring'), ...new Array(27).fill(gameId('rs:logs'))] });
+            const { player, time } = await scene.begin();
+            await player.click('item:0', 'Search');
+            outcome = await time.until({ observation: 'message.ReceiveChatboxMessage', maxTicks: 4 });
+            truth = scene.truth();
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('is refused', () => {
+            expect(messages(outcome.observations)).toEqual(["You don't have enough inventory space to take what's in the nest."]);
+        });
+
+        it('keeps the nest untouched', () => {
+            expect(truth.player.inventory[0].itemId).toBe(gameId('rs:birds_nest_ring'));
+            expect(ofType(outcome.observations, 'inventory.gained')).toEqual([]);
+        });
+    });
+});

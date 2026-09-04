@@ -1,0 +1,182 @@
+import {
+    ALL_TREES,
+    AXES,
+    AXE_ITEM,
+    CHOP_CYCLE_TICKS,
+    MACHETE_ITEM,
+    NEST_CHANCE,
+    TREES,
+    axeFor,
+    treeFor,
+    treeIds,
+} from './woodcutting.constants';
+
+describe('the axes', () => {
+    it('are the eight of late 2006, best first', () => {
+        expect(AXES.map(axe => axe.itemId)).toEqual([
+            AXE_ITEM.dragon,
+            AXE_ITEM.rune,
+            AXE_ITEM.adamant,
+            AXE_ITEM.mithril,
+            AXE_ITEM.black,
+            AXE_ITEM.steel,
+            AXE_ITEM.iron,
+            AXE_ITEM.bronze,
+        ]);
+    });
+
+    it('need the levels of late 2006, with the dragon axe at 61 since August', () => {
+        expect(AXES.map(axe => axe.level)).toEqual([61, 41, 31, 21, 11, 6, 1, 1]);
+    });
+
+    it('are the real axes, not the battleaxes', () => {
+        expect(AXE_ITEM.iron).toBe(1349);
+        expect(AXE_ITEM.steel).toBe(1353);
+    });
+
+    it('each swing their own animation', () => {
+        expect(new Set(AXES.map(axe => axe.animationId)).size).toBe(AXES.length);
+    });
+
+    it('get faster from bronze to dragon', () => {
+        const speeds = [...AXES].reverse().map(axe => axe.speed);
+        expect([...speeds].sort((a, b) => a - b)).toEqual(speeds);
+    });
+
+    it('find an axe by item', () => {
+        expect(axeFor(AXE_ITEM.black)?.level).toBe(11);
+        expect(axeFor(1363)).toBeUndefined();
+    });
+});
+
+describe('the trees', () => {
+    const byName = Object.fromEntries(TREES.map(tree => [tree.name, tree]));
+
+    it('need the levels of late 2006', () => {
+        expect(Object.fromEntries(TREES.map(tree => [tree.name, tree.level]))).toEqual({
+            Tree: 1,
+            'Achey Tree': 1,
+            Oak: 15,
+            Willow: 30,
+            Teak: 35,
+            'Dramen tree': 36,
+            'Maple tree': 45,
+            'Hollow tree': 45,
+            Mahogany: 50,
+            Yew: 60,
+            'Magic tree': 75,
+        });
+    });
+
+    it('give the experience of late 2006', () => {
+        expect(Object.fromEntries(TREES.map(tree => [tree.name, tree.experience]))).toEqual({
+            Tree: 25,
+            'Achey Tree': 25,
+            Oak: 37.5,
+            Willow: 67.5,
+            Teak: 85,
+            'Dramen tree': 0,
+            'Maple tree': 100,
+            'Hollow tree': 82.5,
+            Mahogany: 125,
+            Yew: 175,
+            'Magic tree': 250,
+        });
+    });
+
+    it('name a log for every tree', () => {
+        expect(TREES.map(tree => tree.logs)).toEqual([
+            'rs:logs',
+            'rs:achey_logs',
+            'rs:oak_logs',
+            'rs:willow_logs',
+            'rs:teak_logs',
+            'rs:dramen_branch',
+            'rs:maple_logs',
+            'rs:bark',
+            'rs:mahogany_logs',
+            'rs:yew_logs',
+            'rs:magic_logs',
+        ]);
+    });
+
+    it('always fell a normal tree and one in eight of the rest', () => {
+        expect(byName.Tree.fallChance).toBe(1);
+        expect(byName['Achey Tree'].fallChance).toBe(1);
+        expect(byName.Oak.fallChance).toBe(1 / 8);
+        expect(byName['Magic tree'].fallChance).toBe(1 / 8);
+    });
+
+    it('never fell the dramen tree', () => {
+        expect(byName['Dramen tree'].fallChance).toBe(0);
+    });
+
+    it('list each standing tree once', () => {
+        const ids = treeIds();
+        expect(new Set(ids).size).toBe(ids.length);
+    });
+
+    it('map every tree that falls to a stump', () => {
+        for (const tree of TREES.filter(candidate => candidate.fallChance > 0)) {
+            for (const stump of tree.objects.values()) {
+                expect(stump).toBeGreaterThan(0);
+            }
+        }
+    });
+
+    it('lists the dramen tree, which has no stump', () => {
+        expect(byName['Dramen tree'].objects.get(1292)).toBeNull();
+    });
+
+    it('include dead trees as normal trees', () => {
+        expect(treeFor(1282)?.name).toBe('Tree');
+    });
+
+    it('leave farming patch trees to Farming', () => {
+        expect(treeFor(8467)).toBeUndefined();
+        expect(treeFor(8487)).toBeUndefined();
+    });
+
+    it('know nothing of a stump', () => {
+        expect(treeFor(1342)).toBeUndefined();
+    });
+});
+
+describe('the jungle', () => {
+    const jungle = ALL_TREES.filter(tree => tree.tool === 'machete');
+
+    it('is the jungle trees and bushes, cut with a machete', () => {
+        expect(jungle.map(tree => tree.name)).toEqual(['Jungle Tree', 'Jungle Bush']);
+        expect(MACHETE_ITEM).toBe(975);
+    });
+
+    it('is level 10 light jungle worth 32 experience, yielding nothing to carry', () => {
+        for (const tree of jungle) {
+            expect(tree.level).toBe(10);
+            expect(tree.experience).toBe(32);
+            expect(tree.logs).toBeNull();
+        }
+    });
+
+    it('is found by its object ids and always falls to a stump', () => {
+        expect(treeFor(4818)?.name).toBe('Jungle Tree');
+        expect(treeFor(2892)?.name).toBe('Jungle Bush');
+        expect(treeFor(4818)?.objects.get(4818)).toBe(4819);
+        expect(jungle.every(tree => tree.fallChance === 1)).toBe(true);
+    });
+
+    it('is not among the timber trees', () => {
+        expect(TREES.every(tree => tree.tool === 'axe' && tree.logs !== null)).toBe(true);
+        expect(treeIds()).toContain(4818);
+    });
+});
+
+describe('the cycle', () => {
+    it('is one swing every four ticks', () => {
+        expect(CHOP_CYCLE_TICKS).toBe(4);
+    });
+
+    it('shakes a nest loose one log in 256', () => {
+        expect(NEST_CHANCE).toBe(1 / 256);
+    });
+});

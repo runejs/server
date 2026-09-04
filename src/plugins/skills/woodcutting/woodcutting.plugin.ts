@@ -1,177 +1,186 @@
-import { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
-import { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random, randomBetween } from '@engine/util/rng';
-import { Player } from '@engine/world/actor/player/player';
-import { Skill } from '@engine/world/actor/skills';
+import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import { Position } from '@engine/world/position';
+import { rollBirdsNestType } from '@engine/world/skill-util/harvest-roll';
+import type { LandscapeObject } from '@runejs/filestore';
+import { bestAxe } from './axes';
+import { isCurrentChop, startChop } from './current-chop';
+import { rollChop } from './chance';
 import {
     AXES,
+    type Axe,
+    CHOP_CYCLE_TICKS,
+    MACHETE_ITEM,
+    NEST_CHANCE,
+    type Tree,
     WOODCUTTING_SOUNDS,
-    getPrimaryItem,
-    getTreeFromHealthy,
-    getTreeIds,
-    selectWeightedItem,
-} from '@plugins/skills/woodcutting/woodcutting.constants';
-import { LandscapeObject } from '@runejs/filestore';
+    treeFor,
+    treeIds,
+} from './woodcutting.constants';
 
-const getBestAxe = (player: Player): number | null => {
-    const availableAxes = [...AXES.entries()]
-        .filter(([axeId, data]) => player.hasItemInInventory(axeId) || player.isItemEquipped(axeId))
-        .filter(([axeId, data]) => player.skills.hasLevel(Skill.WOODCUTTING, data.level))
-        .sort(([, a], [, b]) => b.bonus - a.bonus);
+/**
+ * A machete swung at jungle: it has no level of its own, and cuts as a bronze axe would.
+ */
+const MACHETE: Axe = { itemId: MACHETE_ITEM, level: 1, animationId: 879, speed: AXES[AXES.length - 1].speed };
 
-    if (availableAxes.length === 0) {
-        player.sendMessage('You do not have an axe which you have the woodcutting level to use.');
+/**
+ * What the player will cut this tree with: the best axe they carry or wield and have the level to swing, or the
+ * machete for jungle. Null, with the reason sent, when they have nothing that will do.
+ */
+const bestTool = (player: Player, tree: Tree): Axe | null => {
+    if (tree.tool === 'machete') {
+        if (player.hasItemOnPerson(MACHETE_ITEM)) {
+            return MACHETE;
+        }
+        player.sendMessage('You need a machete to cut through the jungle.');
         return null;
     }
-
-    return availableAxes[0][0];
-};
-
-const handleSoundCycle = (player: Player, startTick: number): void => {
-    const currentTick = player.tickQueue.currentTick;
-    const relativeTick = (currentTick - startTick) % 3;
-    const chopSound = WOODCUTTING_SOUNDS.CHOP[Math.floor(random() * WOODCUTTING_SOUNDS.CHOP.length)];
-    const volumes = [8, 0, 18]; // third, second, first chop
-    player.playSound(chopSound, volumes[relativeTick]);
-};
-
-const checkTreeDepletion = (player: Player, tree: LandscapeObject): boolean => {
-    const treeData = getTreeFromHealthy(tree.objectId);
-    if (!treeData) return true;
-
-    const depletionChance = treeData.break / 100;
-
-    if (random() < depletionChance) {
-        const respawnTicks = randomBetween(treeData.respawnLow, treeData.respawnHigh);
-        // Scale by player count in area
-        // const scaledTicks = Math.ceil(respawnTicks * (1 + player.region.playerCount * 0.1));
-        const scaledTicks = respawnTicks;
-
-        player.playSound(WOODCUTTING_SOUNDS.TREE_DEPLETED, 10);
-
-        const brokenId = treeData.objects.get(tree.objectId);
-
-        if (brokenId) {
-            // await tree.transform(tree.nextStage, scaledTicks);
-            player.instance.replaceGameObject(brokenId, tree, scaledTicks);
-        }
-
-        return true;
+    const axe = bestAxe(player);
+    if (!axe) {
+        player.sendMessage('You do not have an axe which you have the woodcutting level to use.');
     }
-    return false;
+    return axe;
 };
 
-const calculateSuccess = (player: Player, tree: LandscapeObject, axe: number): boolean => {
-    const treeData = getTreeFromHealthy(tree.objectId);
-    const axeData = AXES.get(axe);
-    if (!treeData || !axeData) return false;
+const logsName = (tree: Tree): string => (tree.logs ? (findItem(tree.logs)?.name.toLowerCase() ?? 'logs') : 'logs');
 
-    const playerLevel = player.skills.getLevel('woodcutting');
-    // const low = treeData.baseChance + axeData.bonus;
-    const high = treeData.baseChance + axeData.bonus;
-
-    return random() * high < playerLevel + axeData.bonus;
+const stillStanding = (player: Player, tree: LandscapeObject): boolean => {
+    const { mods } = player.instance.getTileModifications(new Position(tree.x, tree.y, tree.level));
+    return !mods.hiddenObjects.some(hidden => hidden.objectId === tree.objectId);
 };
 
-const startWoodcutting = async (details: ObjectInteractionAction): Promise<void> => {
-    const { player, object: tree } = details;
+const chopSound = (): number => WOODCUTTING_SOUNDS.CHOP[Math.floor(random() * WOODCUTTING_SOUNDS.CHOP.length)];
 
-    const treeData = getTreeFromHealthy(tree.objectId);
-    if (!treeData) return;
+/**
+ * A nest lands at the player's feet, theirs alone for a while as any drop is.
+ */
+const dropNest = (player: Player): void => {
+    player.instance.spawnWorldItem(rollBirdsNestType(), player.position, { owner: player, expires: NEST_LIFETIME_TICKS });
+    player.sendMessage("A bird's nest falls out of the tree.");
+};
 
-    // Initial requirements check
-    if (player.skills.getLevel('woodcutting') < treeData.level) {
-        player.sendMessage(`You need a Woodcutting level of ${treeData.level} to chop this tree.`);
+const NEST_LIFETIME_TICKS = 200;
+
+/**
+ * The tree falls: a stump stands in its place until it regrows.
+ */
+const fell = (player: Player, tree: LandscapeObject, treeData: Tree): void => {
+    const stump = treeData.objects.get(tree.objectId);
+    if (!stump) {
         return;
     }
+    player.playSound(WOODCUTTING_SOUNDS.TREE_FALLS);
+    player.instance.replaceGameObject(stump, tree, randomBetween(treeData.respawn.low, treeData.respawn.high));
+};
 
-    const axe = getBestAxe(player);
-    if (!axe) return;
-    // Request a STRONG type tick to clear any existing woodcutting tasks
-    await player.tickQueue.requestTicks({
-        ticks: 0,
-        type: QueueType.STRONG,
-    });
+/**
+ * One swing after another, four ticks each, until the inventory fills, the tree falls, or something interrupts
+ * the player. Every swing re-sends the axe animation, which is exactly as long as the cycle, and plays a chop.
+ */
+const chop = async (player: Player, tree: LandscapeObject, treeData: Tree, axe: Axe, generation: number): Promise<void> => {
+    while (stillStanding(player, tree)) {
+        if (treeData.logs && player.inventory.isFull()) {
+            player.sendMessage(`Your inventory is too full to hold any more ${logsName(treeData)}.`);
+            break;
+        }
 
-    // Initial setup
-    const startTick = player.tickQueue.currentTick;
-    player.sendMessage('You swing your axe at the tree.');
+        player.playAnimation(axe.animationId);
+        player.playSound(chopSound());
 
-    const axeData = AXES.get(axe);
-    if (axeData) {
-        player.playAnimation(axeData.animationId);
-    }
-    const chopTree = async (): Promise<void> => {
-        // Check if we can still chop
-        if (player.inventory.isFull()) {
-            player.sendMessage(
-                `Your inventory is too full to hold any more ${findItem(getPrimaryItem(treeData.items))?.name.toLowerCase()}.`,
-            );
+        try {
+            await player.tickQueue.requestTicks({ ticks: CHOP_CYCLE_TICKS, type: QueueType.WEAK });
+        } catch {
+            break;
+        }
+        if (!isCurrentChop(player, generation)) {
             return;
         }
 
-        // Play animation every 4 ticks
-        if ((player.tickQueue.currentTick - startTick) % 2 === 0) {
-            const axeData = AXES.get(axe);
-            if (axeData) player.playAnimation(axeData.animationId);
+        if (!stillStanding(player, tree) || !rollChop(treeData, axe, player.skills.getLevel('woodcutting'))) {
+            continue;
         }
 
-        // Handle sound cycle every 3 ticks
-        handleSoundCycle(player, startTick);
-
-        try {
-            // Wait for woodcutting timer with proper queue type
-            await player.tickQueue.requestTicks({
-                ticks: 3,
-                type: QueueType.WEAK, // Explicitly specify WEAK type for skilling
-                useGlobalTimer: true,
-            });
-
-            // Check for success
-            if (calculateSuccess(player, tree, axe)) {
-                const loot = selectWeightedItem(treeData.items);
-                // Give logs and xp
-                if (player.giveItem(loot)) {
-                    player.skills.addExp('woodcutting', treeData.experience);
-                    player.sendMessage(`You get some ${findItem(loot)?.name.toLowerCase()}.`);
-                }
-
-                // Check for depletion
-                if (checkTreeDepletion(player, tree)) {
-                    player.playAnimation(null);
-                    return;
-                }
+        if (treeData.logs) {
+            if (!player.giveItem(treeData.logs)) {
+                continue;
             }
-
-            // Recursively continue chopping
-            await chopTree();
-        } catch (error) {
-            // Handle interruption
-            player.playAnimation(null);
+            player.sendMessage(`You get some ${logsName(treeData)}.`);
+            if (random() < NEST_CHANCE) {
+                dropNest(player);
+            }
+        } else {
+            player.sendMessage('You cut through the jungle.');
         }
-    };
+        player.skills.addExp('woodcutting', treeData.experience);
 
-    // Start the chopping cycle
-    await chopTree();
+        if (random() < treeData.fallChance) {
+            fell(player, tree, treeData);
+            break;
+        }
+    }
+
+    player.stopAnimation();
 };
 
-export default (<ContentPlugin>{
+/**
+ * Clicking "Chop down" and using an axe on the tree both start here.
+ */
+const startWoodcutting = async ({ player, object: tree }: { player: Player; object: LandscapeObject }): Promise<void> => {
+    const treeData = treeFor(tree.objectId);
+    if (!treeData) {
+        return;
+    }
+
+    if (player.skills.getLevel('woodcutting') < treeData.level) {
+        player.sendMessage(
+            treeData.tool === 'machete'
+                ? `You need a Woodcutting level of ${treeData.level} to cut through this jungle.`
+                : `You need a Woodcutting level of ${treeData.level} to chop down this tree.`,
+        );
+        return;
+    }
+
+    const axe = bestTool(player, treeData);
+    if (!axe) {
+        return;
+    }
+
+    if (treeData.logs && player.inventory.isFull()) {
+        player.sendMessage(`Your inventory is too full to hold any more ${logsName(treeData)}.`);
+        return;
+    }
+
+    // A second click supersedes any chop already under way, so it restarts rather than doubles up.
+    const generation = startChop(player);
+
+    player.sendMessage(treeData.tool === 'machete' ? 'You swing your machete at the jungle.' : 'You swing your axe at the tree.');
+    await chop(player, tree, treeData, axe, generation);
+};
+
+/**
+ * Achey trees offer "Chop", jungle offers "Chop-down", every other tree offers "Chop down".
+ */
+const CHOP_OPTIONS = ['chop down', 'chop', 'chop-down'];
+
+export default {
     pluginId: 'rs:woodcutting',
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: getTreeIds(),
-            options: ['chop down'],
-            handler: async details => startWoodcutting(details),
+            objectIds: treeIds(),
+            options: CHOP_OPTIONS,
+            handler: startWoodcutting,
             walkTo: true,
         },
         {
             type: 'item_on_object',
-            objectIds: getTreeIds(),
-            itemIds: [...AXES.keys()],
-            handler: async details => startWoodcutting(details),
+            objectIds: treeIds(),
+            itemIds: [...AXES.map(axe => axe.itemId), MACHETE_ITEM],
+            handler: startWoodcutting,
+            walkTo: true,
         },
     ],
-});
+} as ContentPlugin;

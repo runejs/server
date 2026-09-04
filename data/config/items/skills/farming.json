@@ -1,0 +1,73 @@
+{
+    "presets": {
+        "rs:tree_seed": {
+            "tradable": true,
+            "weight": 0
+        }
+    },
+    "rs:acorn": {
+        "extends": "rs:tree_seed",
+        "game_id": 5312,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:willow_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5313,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:maple_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5314,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:yew_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5315,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:magic_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5316,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:apple_tree_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5283,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:banana_tree_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5284,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:orange_tree_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5285,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:curry_tree_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5286,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:pineapple_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5287,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:papaya_tree_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5288,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:palm_tree_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5289,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    },
+    "rs:calquat_tree_seed": {
+        "extends": "rs:tree_seed",
+        "game_id": 5290,
+        "examine": "Plant this in a plantpot of soil to grow a sapling."
+    }
+}

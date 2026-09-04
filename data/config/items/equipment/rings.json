@@ -1,0 +1,38 @@
+{
+    "presets": {
+        "rs:plain_ring": {
+            "tradable": true,
+            "weight": 0.006,
+            "equippable": true,
+            "equipment_data": {
+                "equipment_slot": "ring"
+            }
+        }
+    },
+
+    "rs:gold_ring": {
+        "extends": "rs:plain_ring",
+        "game_id": 1635,
+        "examine": "A valuable ring."
+    },
+    "rs:sapphire_ring": {
+        "extends": "rs:plain_ring",
+        "game_id": 1637,
+        "examine": "A valuable ring."
+    },
+    "rs:emerald_ring": {
+        "extends": "rs:plain_ring",
+        "game_id": 1639,
+        "examine": "A valuable ring."
+    },
+    "rs:ruby_ring": {
+        "extends": "rs:plain_ring",
+        "game_id": 1641,
+        "examine": "A valuable ring."
+    },
+    "rs:diamond_ring": {
+        "extends": "rs:plain_ring",
+        "game_id": 1643,
+        "examine": "A valuable ring."
+    }
+}
