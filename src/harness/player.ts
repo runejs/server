@@ -1,3 +1,4 @@
+import { resolve } from 'path';
 import type { ClientProcess } from './client/client-process';
 
 export interface Position {
@@ -85,8 +86,103 @@ export interface Menu {
     menu: MenuRow[];
 }
 
+export interface AnimationView {
+    id: number;
+    exists: boolean;
+    frameCount: number;
+    frameLengths: number[];
+    /** Client cycles of 20 ms, summed over the frames. */
+    cycles: number;
+    /** The same in server ticks of 600 ms. */
+    ticks: number;
+}
+
+export type CameraTurn = 'left' | 'right' | 'up' | 'down';
+
+export interface CameraView {
+    yaw: number;
+    pitch: number;
+    loops: number;
+}
+
 export interface Click extends Menu {
     clicked: MenuRow;
+}
+
+export interface WidgetView {
+    ref: string;
+    id: number;
+    index: number;
+    parent: number;
+    type: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    /** Inside its parents' bounds and not hidden: somewhere the mouse can reach. */
+    visible: boolean;
+    hidden?: boolean;
+    text?: string;
+    /** The text's colour as six hex digits. */
+    color?: string;
+    /** How wide the client draws the text, in its font; wider than `width` means the client clips it. */
+    textWidth?: number;
+    /** Inside its bounds but in a layer the client only shows while the mouse is over it. */
+    hoverOnly?: boolean;
+    option?: string;
+    buttonType?: number;
+    contentType?: number;
+    itemId?: number;
+    items?: InventoryItem[];
+    scrollY?: number;
+    scrollableHeight?: number;
+}
+
+export type InterfaceArea = 'fullscreen' | 'screen' | 'tabArea' | 'dialogue' | 'chatbox';
+
+export interface Interfaces {
+    interfaces: Look['interfaces'];
+    widgets: Partial<Record<InterfaceArea, WidgetView[]>>;
+}
+
+export interface TabOpened {
+    tab: number;
+    screen: Position;
+}
+
+export interface MapEntry {
+    glyph: string;
+    ref: string;
+    name: string | null;
+    at: Position;
+    options: string[];
+    /** The player could stand on the tile or right next to it without opening anything. */
+    reachable: boolean;
+}
+
+export interface WorldMap {
+    self: Position;
+    level: number;
+    radius: number;
+    /** Two lines labelling the columns: the last two digits of every fifth x, and their ticks. */
+    xRuler: string[];
+    /** One line per row, north first, each prefixed with its y coordinate. */
+    lines: string[];
+    legend: MapEntry[];
+    reachableTiles: number;
+    key: string;
+}
+
+export interface WalkResult {
+    requested: Position;
+    from: Position;
+    targetReachable: boolean;
+    /** Whether a walk was sent; false when already standing on the tile or no route at all exists. */
+    sent: boolean;
+    destination: Position | null;
+    exact: boolean;
+    /** The closed door or gate nearest the target that the player can get to, when the target is out of reach. */
+    blockedBy?: { ref: string; name: string; at: Position; tilesFromTarget: number } | null;
 }
 
 /**
@@ -111,10 +207,44 @@ export class PlayerChannel {
     }
 
     /**
-     * Chooses `option` from the entity's menu. Rejects if the option is not offered, naming what was.
+     * Chooses `option` from the entity's menu, or its first option when none is named, as a left click would.
+     * Rejects if the option is not offered, naming what was.
      */
-    public click(entity: string, option: string): Promise<Click> {
-        return this.client.call<Click>('click', { entity, option });
+    public click(entity: string, option?: string): Promise<Click> {
+        return this.client.call<Click>('click', option === undefined ? { entity } : { entity, option });
+    }
+
+    /**
+     * Every widget of every open interface, laid out where the client draws it, with its text. This is how a
+     * dialogue, a quest journal or a side tab is read, and where `widget:<id>` references come from.
+     */
+    public interfaces(): Promise<Interfaces> {
+        return this.client.call<Interfaces>('interface');
+    }
+
+    /**
+     * The scene around the player as text, from the client's own collision map: walls, doors and gates, actors,
+     * items, and which tiles can be reached on foot from where the player stands.
+     */
+    public map(radius?: number): Promise<WorldMap> {
+        return this.client.call<WorldMap>('map', radius === undefined ? {} : { radius });
+    }
+
+    /**
+     * Walks to a tile by the client's own pathfinder, as a click on that tile would, at any distance within the
+     * loaded scene. An unreachable target is answered with the nearest tile the route can end on and the closed door
+     * or gate to open next.
+     */
+    public walkTo(x: number, y: number): Promise<WalkResult> {
+        return this.client.call<WalkResult>('walk_to', { x, y });
+    }
+
+    /**
+     * Opens a side tab by clicking its button. The tabs are numbered as the client numbers them: 3 is the
+     * inventory, 2 the quest list.
+     */
+    public openTab(tab: number): Promise<TabOpened> {
+        return this.client.call<TabOpened>('tab', { tab });
     }
 
     /**
@@ -141,10 +271,37 @@ export class PlayerChannel {
     }
 
     /**
-     * Writes the current frame as a PNG. Evidence, not an oracle.
+     * Turns the camera by holding an arrow key for a number of client loops, as a person would. The client's view
+     * reaches only a few tiles south of the player until it is turned, and the menu can only be read for what the
+     * view shows.
+     */
+    public camera(turn: CameraTurn, loops?: number): Promise<CameraView> {
+        return this.client.call<CameraView>('camera', loops === undefined ? { turn } : { turn, loops });
+    }
+
+    /**
+     * What the client's cache says about an animation sequence: whether it exists and how long it runs. A player
+     * cannot see this directly, but it is the client's own data, and it is what makes an animation observation
+     * checkable against the cadence the server sends it at.
+     */
+    public animation(id: number): Promise<AnimationView> {
+        return this.client.call<AnimationView>('animation', { id });
+    }
+
+    /**
+     * What the client holds for a player variable: the value its interfaces render from, such as the quest points
+     * behind "Quest Points: %1".
+     */
+    public varp(index: number): Promise<{ index: number; value: number }> {
+        return this.client.call('varp', { index });
+    }
+
+    /**
+     * Writes the current frame as a PNG. Evidence, not an oracle. The path is resolved here because the client
+     * process has a working directory of its own.
      */
     public async screenshot(path: string): Promise<string> {
-        const result = await this.client.call<{ path: string }>('screenshot', { path });
+        const result = await this.client.call<{ path: string }>('screenshot', { path: resolve(path) });
         return result.path;
     }
 

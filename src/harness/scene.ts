@@ -76,6 +76,10 @@ export class Scene {
         return this.options.seed;
     }
 
+    public get username(): string {
+        return HARNESS_USERNAME;
+    }
+
     public async spawnNpc(npcKey: string | number, at: { x: number; y: number; level?: number }, face: Direction = 'SOUTH') {
         this.assertNotBegun('spawnNpc');
         return this.harness.world.spawnNpc(npcKey, new Position(at.x, at.y, at.level ?? 0), face);

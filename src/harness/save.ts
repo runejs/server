@@ -1,6 +1,7 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
 
+import { type EquipmentSlot, equipmentIndex } from '@engine/config/item-config';
 import { Rights } from '@engine/world/actor/player/player';
 import { type PlayerSave, defaultAppearance, defaultSettings } from '@engine/world/actor/player/player-data';
 import { type SkillName, Skills } from '@engine/world/actor/skills';
@@ -16,18 +17,29 @@ export interface PlayerPlacement {
      * Inventory contents, slot by slot from the first. A bare number is one of that item.
      */
     inventory?: Array<number | Item>;
+    /**
+     * Worn items by slot. A bare number is one of that item.
+     */
+    equipment?: Partial<Record<EquipmentSlot, number | Item>>;
     rights?: 'user' | 'admin';
+    /**
+     * Quest progress the account logs in with, by quest id: a stage number, or 'complete'.
+     */
+    quests?: { [questId: string]: number | 'complete' };
 }
 
 const DEFAULT_SPAWN = { x: 3231, y: 3239, level: 0 };
 const INVENTORY_SIZE = 28;
+const EQUIPMENT_SIZE = 14;
+
+const asItem = (item: number | Item): Item => (typeof item === 'number' ? { itemId: item, amount: 1 } : item);
 
 /**
  * Writes a save for `username` built from the placement, so the account logs in as a returning player, already
  * placed, and never sees the character-design screen. Everything not placed is what a brand-new player gets.
  */
 export const writePlacedSave = (saveDir: string, username: string, placement: PlayerPlacement): string => {
-    const { at, skills: skillLevels, inventory, rights } = placement;
+    const { at, skills: skillLevels, inventory, equipment, rights, quests } = placement;
 
     const skills = new Skills(null as never);
     for (const [skill, level] of Object.entries(skillLevels ?? {})) {
@@ -41,8 +53,13 @@ export const writePlacedSave = (saveDir: string, username: string, placement: Pl
         if (slot >= INVENTORY_SIZE) {
             throw new Error(`The inventory holds ${INVENTORY_SIZE} items; ${inventory!.length} were placed.`);
         }
-        items[slot] = typeof item === 'number' ? { itemId: item, amount: 1 } : item;
+        items[slot] = asItem(item);
     });
+
+    const worn: (Item | null)[] = new Array(EQUIPMENT_SIZE).fill(null);
+    for (const [slot, item] of Object.entries(equipment ?? {})) {
+        worn[equipmentIndex(slot as EquipmentSlot)] = asItem(item!);
+    }
 
     const save: PlayerSave = {
         username,
@@ -53,11 +70,16 @@ export const writePlacedSave = (saveDir: string, username: string, placement: Pl
         appearance: defaultAppearance(),
         inventory: items,
         bank: [],
-        equipment: [],
+        equipment: worn,
         skills: skills.values,
         settings: defaultSettings(),
         savedMetadata: { tutorialProgress: 0, tutorialComplete: true },
-        questList: [],
+        questList: Object.entries(quests ?? {}).map(([questId, progress]) => ({
+            questId,
+            progress,
+            complete: progress === 'complete',
+            metadata: {},
+        })),
         musicTracks: [],
         achievements: [],
         friendsList: [],

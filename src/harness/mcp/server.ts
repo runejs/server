@@ -1,4 +1,5 @@
-import { createWriteStream, fstatSync } from 'fs';
+import { createWriteStream, fstatSync, mkdirSync } from 'fs';
+import { resolve } from 'path';
 import type { Writable } from 'stream';
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -22,6 +23,7 @@ import { Scene } from '../scene';
  */
 
 const MCP_OUTPUT_FD = 3;
+const SCREENSHOT_DIR = resolve('.harness', 'screenshots');
 
 const position = z.object({ x: z.number().int(), y: z.number().int(), level: z.number().int().optional() });
 
@@ -61,6 +63,23 @@ class Session {
         return this.live.username;
     }
 
+    /**
+     * The account this session plays as, whichever kind of session it is.
+     */
+    public get username(): string {
+        return this.live?.username ?? this.director.username;
+    }
+
+    /**
+     * Where a screenshot goes when no path is given: one directory for the whole checkout, named by account and
+     * time, so several agents' evidence sits side by side without overwriting.
+     */
+    public defaultScreenshotPath(): string {
+        mkdirSync(SCREENSHOT_DIR, { recursive: true });
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+        return resolve(SCREENSHOT_DIR, `${this.username}-${stamp}.png`);
+    }
+
     public get channels(): { player: PlayerChannel; time: Clock } {
         if (!this.player || !this.time) {
             throw new Error('No player yet. Call scene_begin or live_connect first.');
@@ -83,8 +102,8 @@ class Session {
         host?: string;
         gamePort: number;
         adminPort?: number;
-        username: string;
-        password: string;
+        username?: string;
+        password?: string;
     }): Promise<void> {
         this.assertIdle();
         this.live = await LiveSession.connect({ ...options, log: line => process.stderr.write(`${line}\n`) });
@@ -211,18 +230,18 @@ export const createHarnessServer = (): McpServer => {
         'live_connect',
         {
             description:
-                "Attach to a server that is already running and ticking on its own, as a second player. Needs an existing account. With adminPort set (the server's adminPort config), the admin_* tools become available.",
+                "Attach to a server that is already running and ticking on its own, as another player. With adminPort set (the server's adminPort config) the admin_* tools become available and the account is created if it is missing; username then defaults to this Claude Code session's own account, so several agents can share one server. Without adminPort, username must name an existing account.",
             inputSchema: {
                 host: z.string().optional(),
                 gamePort: z.number().int(),
                 adminPort: z.number().int().optional(),
-                username: z.string(),
-                password: z.string(),
+                username: z.string().optional(),
+                password: z.string().optional(),
             },
         },
         async options => {
             await session.connect(options);
-            return json(await session.channels.player.look());
+            return json({ username: session.liveUsername, ...(await session.channels.player.look()) });
         },
     );
 
@@ -341,10 +360,51 @@ export const createHarnessServer = (): McpServer => {
     server.registerTool(
         'player_click',
         {
-            description: "Player. Choose an option from the entity's menu. Fails, naming the offered options, if it is not there.",
-            inputSchema: { entity: z.string(), option: z.string() },
+            description:
+                "Player. Choose an option from the entity's menu, or its first option when none is given (a left click). Fails, naming the offered options, if it is not there. Entities: npc:, object:, item: (inventory slot, inventory tab must be open), widget: (from player_interface).",
+            inputSchema: { entity: z.string(), option: z.string().optional() },
         },
         async ({ entity, option }) => json(await session.channels.player.click(entity, option)),
+    );
+
+    server.registerTool(
+        'player_interface',
+        {
+            description:
+                'Player. Every widget of every open interface (screen, tab area, dialogue, chatbox) with its text, position and options. Read dialogues, journals and tabs here; click a widget with player_click on its widget:<id> ref.',
+            inputSchema: {},
+        },
+        async () => json(await session.channels.player.interfaces()),
+    );
+
+    server.registerTool(
+        'player_map',
+        {
+            description:
+                "Player. Text map of the scene around the player from the client's own collision map: walls, closed (D) and open (d) doors and gates, NPCs, items, objects, and which tiles are reachable on foot (.) versus not (~). Orientation and route planning; use screenshots only to validate.",
+            inputSchema: { radius: z.number().int().min(1).max(40).optional() },
+        },
+        async ({ radius }) => json(await session.channels.player.map(radius)),
+    );
+
+    server.registerTool(
+        'player_walk_to',
+        {
+            description:
+                "Player. Walk to a tile by the client's own pathfinder, at any distance in the loaded scene. If the tile is unreachable the walk ends on the nearest tile it can and blockedBy names the closed door or gate to open next.",
+            inputSchema: { x: z.number().int(), y: z.number().int() },
+        },
+        async ({ x, y }) => json(await session.channels.player.walkTo(x, y)),
+    );
+
+    server.registerTool(
+        'player_tab',
+        {
+            description:
+                'Player. Open a side tab by clicking its button: 0 combat, 1 skills, 2 quests, 3 inventory, 4 equipment, 5 prayer, 6 magic, 8 friends, 9 ignore, 10 logout, 11 settings, 12 emotes, 13 music.',
+            inputSchema: { tab: z.number().int().min(0).max(13) },
+        },
+        async ({ tab }) => json(await session.channels.player.openTab(tab)),
     );
 
     server.registerTool(
@@ -374,9 +434,33 @@ export const createHarnessServer = (): McpServer => {
     );
 
     server.registerTool(
+        'player_camera',
+        {
+            description:
+                'Player. Turn the camera by holding an arrow key for some client loops (30 is one tick). The view shows only a few tiles south of the player until turned.',
+            inputSchema: { turn: z.enum(['left', 'right', 'up', 'down']), loops: z.number().int().min(1).optional() },
+        },
+        async ({ turn, loops }) => json(await session.channels.player.camera(turn, loops)),
+    );
+
+    server.registerTool(
+        'player_animation',
+        {
+            description:
+                "Player. What the client's cache holds for an animation sequence id: whether it exists, its frames, and its length in ticks.",
+            inputSchema: { id: z.number().int() },
+        },
+        async ({ id }) => json(await session.channels.player.animation(id)),
+    );
+
+    server.registerTool(
         'player_screenshot',
-        { description: 'Player. Write the current frame as a PNG. Evidence, not an oracle.', inputSchema: { path: z.string() } },
-        async ({ path }) => json({ path: await session.channels.player.screenshot(path) }),
+        {
+            description:
+                'Player. Write the current frame as a PNG. Evidence, not an oracle. Without a path it goes to .harness/screenshots/<account>-<time>.png.',
+            inputSchema: { path: z.string().optional() },
+        },
+        async ({ path }) => json({ path: await session.channels.player.screenshot(path ?? session.defaultScreenshotPath()) }),
     );
 
     server.registerTool(
