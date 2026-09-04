@@ -5,7 +5,7 @@
     "main": "dist/index.js",
     "scripts": {
         "start": "npm run build && concurrently \"npm run build:watch\" \"npm run start:infra\" \"npm run start:game\"",
-        "start:game": "nodemon --delay 5000ms --max-old-space-size=2048 dist/server/runner.js -- -game",
+        "start:game": "nodemon --watch dist --delay 5000ms --max-old-space-size=2048 dist/server/runner.js -- -game",
         "start:game:dev": "npm run build && concurrently \"npm run build:watch\" \"npm run start:game\"",
         "start:login": "node --max-old-space-size=1024 dist/server/runner.js -- -login",
         "start:update": "node --max-old-space-size=1024 dist/server/runner.js -- -update",
