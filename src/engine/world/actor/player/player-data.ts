@@ -6,7 +6,15 @@ import type { SkillValue } from '@engine/world/actor/skills';
 import type { Item } from '@engine/world/items/item';
 import { MusicPlayerLoopMode, MusicPlayerMode } from '@engine/world/sound/music';
 import { logger } from '@runejs/common';
+import { serverConfig } from '@server/game/game-server';
 import type { Player } from './player';
+
+/**
+ * Where player saves live: the configured path, or the repository default when no config has been loaded.
+ */
+const saveFilePath = (username: string): string => {
+    return join(serverConfig?.playerSavePath || join('data', 'saves'), username.toLowerCase() + '.json');
+};
 
 export interface Appearance {
     gender: number;
@@ -110,8 +118,7 @@ export const validateSettings = (player: Player): void => {
 };
 
 export function savePlayerData(player: Player): boolean {
-    const fileName = player.username.toLowerCase() + '.json';
-    const filePath = join('data/saves', fileName);
+    const filePath = saveFilePath(player.username);
 
     const playerSave: PlayerSave = {
         username: player.username,
@@ -152,14 +159,11 @@ export function savePlayerData(player: Player): boolean {
 }
 
 export function playerExists(username: string): boolean {
-    const fileName = username.toLowerCase() + '.json';
-    const filePath = join('data/saves', fileName);
-    return existsSync(filePath);
+    return existsSync(saveFilePath(username));
 }
 
 export function loadPlayerSave(username: string): PlayerSave | null {
-    const fileName = username.toLowerCase() + '.json';
-    const filePath = join('data/saves', fileName);
+    const filePath = saveFilePath(username);
 
     if (!existsSync(filePath)) {
         return null;
