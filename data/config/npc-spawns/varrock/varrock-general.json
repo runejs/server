@@ -52,5 +52,11 @@
         "spawn_x": 3187,
         "spawn_y": 3423,
         "movement_radius": 3
+    },
+    {
+        "npc": "rs:sawmill_operator",
+        "spawn_x": 3302,
+        "spawn_y": 3492,
+        "movement_radius": 1
     }
 ]

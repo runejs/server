@@ -37,5 +37,8 @@
     },
     "rs:master_smithing_tutor": {
         "game_id": 4905
+    },
+    "rs:sawmill_operator": {
+        "game_id": 4250
     }
 }

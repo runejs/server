@@ -1,0 +1,28 @@
+{
+    "presets": {
+        "rs:plank_base": {
+            "tradable": true,
+            "weight": 0.9
+        }
+    },
+    "rs:plank": {
+        "extends": "rs:plank_base",
+        "game_id": 960,
+        "examine": "A plank of wood."
+    },
+    "rs:oak_plank": {
+        "extends": "rs:plank_base",
+        "game_id": 8778,
+        "examine": "A plank of oak."
+    },
+    "rs:teak_plank": {
+        "extends": "rs:plank_base",
+        "game_id": 8780,
+        "examine": "A plank of teak."
+    },
+    "rs:mahogany_plank": {
+        "extends": "rs:plank_base",
+        "game_id": 8782,
+        "examine": "A plank of mahogany."
+    }
+}
