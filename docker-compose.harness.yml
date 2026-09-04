@@ -1,0 +1,15 @@
+# Runs the server in Docker with the harness's admin channel reachable from this machine only.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.harness.yml up -d --build
+#
+# The config comes from .harness/docker-config (generated, git-ignored) rather than ./config, so the checked-in
+# and personal configs stay untouched. Saves and the cache are the same directories as a local run.
+services:
+  runejs_game_server:
+    volumes:
+      - ./data:/usr/src/app/data
+      - ./cache:/usr/src/app/cache
+      - ./.harness/docker-config:/usr/src/app/config
+    ports:
+      - "43594:43594"
+      - "127.0.0.1:43590:43590"

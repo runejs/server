@@ -137,16 +137,17 @@ const serve = (socket: Socket): void => {
 };
 
 /**
- * Opens the admin channel on the loopback interface only. Anything that can reach it owns the world.
+ * Opens the admin channel, on the loopback interface unless told otherwise. Anything that can reach it owns
+ * the world, so a container that binds wider should publish the port to the host's loopback only.
  */
-export const startAdminServer = (port: number): Promise<Server> =>
+export const startAdminServer = (port: number, host: string = '127.0.0.1'): Promise<Server> =>
     new Promise((resolve, reject) => {
         const server = createServer(serve);
         server.once('error', reject);
-        server.listen(port, '127.0.0.1', () => {
+        server.listen(port, host, () => {
             const address = server.address();
             const bound = address && typeof address !== 'string' ? address.port : port;
-            logger.warn(`Admin channel listening @ 127.0.0.1:${bound} — privileged, loopback only.`);
+            logger.warn(`Admin channel listening @ ${host}:${bound} — privileged; whoever reaches it owns the world.`);
             resolve(server);
         });
     });

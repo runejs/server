@@ -97,3 +97,15 @@ that port owns the world. `LiveSession` in `live.ts` and `AdminClient` are the i
 
 The account used must already exist on the server, or the character-design screen will sit over the game view on
 first login.
+
+### Running the server in Docker with the admin channel
+
+```
+docker compose -f docker-compose.yml -f docker-compose.harness.yml up -d --build
+```
+
+The override mounts `.harness/docker-config` as the server's config directory (a copy of the example config with
+`adminPort` 43590 and `adminHost` 0.0.0.0, generated once) and publishes 43594 for clients and 43590 on the
+host's loopback only. Saves and the cache are the same `data/` and `cache/` as a local run. A windowed client with
+the default config connects to it as usual; `live_connect { gamePort: 43594, adminPort: 43590, ... }` attaches the
+harness.

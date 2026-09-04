@@ -23,7 +23,7 @@ export async function launchGameServer(): Promise<void> {
     openGatewayServer(serverConfig.host, serverConfig.port);
 
     if (serverConfig.adminPort) {
-        await startAdminServer(serverConfig.adminPort);
+        await startAdminServer(serverConfig.adminPort, serverConfig.adminHost);
     }
 
     watchSource('src/').subscribe(() => world.saveOnlinePlayers());

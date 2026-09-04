@@ -18,7 +18,11 @@ export interface GameServerConfig {
     playerSavePath?: string;
     cacheDir?: string;
     /**
-     * Loopback port for the privileged admin channel. Unset means the channel is never opened.
+     * Port for the privileged admin channel. Unset means the channel is never opened.
      */
     adminPort?: number;
+    /**
+     * Interface the admin channel binds. Defaults to loopback; a container publishes it to the host's loopback.
+     */
+    adminHost?: string;
 }
