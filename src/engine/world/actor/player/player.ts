@@ -40,6 +40,7 @@ import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
 import type { QuadtreeKey } from '@engine/world/world';
+import { questPointsFor } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
 import { Subject } from 'rxjs';
@@ -493,13 +494,7 @@ export class Player extends Actor {
      * Fetches the player's number of quest points based off of their completed quests.
      */
     public getQuestPoints(): number {
-        let questPoints = 0;
-
-        if (this.quests && this.quests.length !== 0) {
-            this.quests.filter(quest => quest.complete).forEach(quest => (questPoints += questMap[quest.questId]?.points || 0));
-        }
-
-        return questPoints;
+        return questPointsFor(this.quests ?? [], questMap);
     }
 
     /**
@@ -560,7 +555,9 @@ export class Player extends Actor {
         } else if (!playerQuest.complete && progress === 'complete') {
             playerQuest.complete = true;
             playerQuest.progress = 'complete';
-            this.outgoingPackets.updateClientConfig(widgetScripts.questPoints, questData.points + this.getQuestPoints());
+            // The quest is complete already, so the total includes its points; adding them again showed 2 for a
+            // first one-point quest.
+            this.outgoingPackets.updateClientConfig(widgetScripts.questPoints, this.getQuestPoints());
             this.modifyWidget(widgets.questReward, { childId: 2, text: `You have completed ${questData.name}!` });
             this.modifyWidget(widgets.questReward, {
                 childId: 8,

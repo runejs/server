@@ -5,6 +5,12 @@ import { questMap } from '@engine/plugins/loader';
 import { wrapText } from '@engine/util/strings';
 import type { Quest } from '@engine/world/actor/player/quest';
 
+/**
+ * The width of the journal's text lines (widget 275's line children), which is what the client clips to. Wrapping
+ * any wider loses both ends of a long line, since the lines are centred.
+ */
+const JOURNAL_TEXT_WIDTH = 331;
+
 export const handler: buttonActionHandler = async ({ player, buttonId }) => {
     const quest = Object.values<Quest>(questMap).find(quest => quest.questTabId === buttonId);
     if (!quest) {
@@ -47,7 +53,7 @@ export const handler: buttonActionHandler = async ({ player, buttonId }) => {
 
     let lines: string[];
     if (text) {
-        lines = wrapText(text as string, 395);
+        lines = wrapText(text as string, JOURNAL_TEXT_WIDTH);
     } else {
         lines = ['Invalid Quest Stage'];
     }

@@ -1,4 +1,11 @@
-import type { QuestCompletion, QuestJournalHandler } from '@engine/config/quest-config';
+import type { PlayerQuest, QuestCompletion, QuestJournalHandler } from '@engine/config/quest-config';
+
+/**
+ * The quest points a player has earned: one entry per completed quest, worth what its definition says. Quests the
+ * loaded plugins no longer know about count for nothing rather than failing.
+ */
+export const questPointsFor = (quests: PlayerQuest[], definitions: { [questId: string]: Pick<Quest, 'points'> | undefined }): number =>
+    quests.filter(quest => quest.complete).reduce((points, quest) => points + (definitions[quest.questId]?.points ?? 0), 0);
 
 export class Quest {
     public id: string;
