@@ -1,9 +1,15 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
-import { randomBetween } from '@engine/util/num';
+import { randomBetween } from '@engine/util/rng';
+import { schedule } from '@engine/world/task';
 import type { SkillName } from '@engine/world/actor/skills';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
+
+/**
+ * How long a food's clock runs after a bite. While it runs, nothing else on the same clock can be eaten.
+ */
+const EAT_CLOCK_TICKS = 3;
 
 export const action: itemInteractionActionHandler = details => {
     const { player, itemId, itemSlot, itemDetails } = details;
@@ -49,14 +55,10 @@ export const action: itemInteractionActionHandler = details => {
 
     details.player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, details.player.inventory);
 
-    // this used to use `setTimeout` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    details.player.sendMessage('[debug] see issue #417');
-    // Set a timeout so player cant spam eat
-    // player.metadata[clock] = true;
-    // setTimeout(() => {
-    //     player.metadata[clock] = false;
-    // }, World.TICK_LENGTH * 3);
+    player.metadata[clock] = true;
+    schedule(EAT_CLOCK_TICKS).then(() => {
+        player.metadata[clock] = false;
+    });
 
     if (itemDetails.metadata.consume_effects.energy) {
         // TODO: Give player run energy
