@@ -58,3 +58,16 @@ from state diffs: `inventory.gained`, `inventory.lost`, `self.moved`.
 One JSON object per line each way over a loopback socket, answered in order on the client's game thread:
 `status`, `loop`, `draw`, `login`, `tick`, `look`, `menu`, `click`, `click_tile`, `screenshot`, `quit`. The
 process prints `HARNESS_PORT=<n>` once it listens.
+
+## MCP
+
+`npm run harness:mcp` serves the same three surfaces to an MCP host over stdio, one tool per method: `scene_*`,
+`player_*`, `time_*`. It is deliberately thin; anything that needed logic of its own would belong in `Scene`,
+`PlayerChannel` or `Lockstep`. Register it with, for example:
+
+```
+claude mcp add runejs-harness -- npm --prefix /path/to/server run -s harness:mcp
+```
+
+The game server logs to file descriptor 1, so the script hands the MCP transport descriptor 3 and sends
+everything else to stderr.
