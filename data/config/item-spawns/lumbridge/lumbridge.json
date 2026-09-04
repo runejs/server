@@ -30,5 +30,10 @@
         "spawn_x": 3231,
         "spawn_y": 3301,
         "instance": "player"
+    },
+    {
+        "item": "rs:pot",
+        "spawn_x": 3211,
+        "spawn_y": 3212
     }
 ]

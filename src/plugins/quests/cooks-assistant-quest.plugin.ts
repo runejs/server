@@ -18,7 +18,9 @@ const journalHandler: QuestJournalHandler = {
 
         const quest = player.getQuest('rs:cooks_assistant');
 
-        if (player.hasItemInInventory(itemIds.bucketOfMilk) || quest.metadata.givenMilk) {
+        if (quest.metadata.givenMilk) {
+            questLog += `@str@I have given the cook a bucket of milk.@end@\n`;
+        } else if (player.hasItemInInventory(itemIds.bucketOfMilk)) {
             questLog += `I have found a <col=800000>bucket of milk</col> to give to the cook.\n`;
         } else {
             questLog +=
@@ -26,7 +28,9 @@ const journalHandler: QuestJournalHandler = {
                 `of Lumbridge, I should make sure I take an empty bucket with me.\n`;
         }
 
-        if (player.hasItemInInventory(itemIds.potOfFlour) || quest.metadata.givenFlour) {
+        if (quest.metadata.givenFlour) {
+            questLog += `@str@I have given the cook a pot of flour.@end@\n`;
+        } else if (player.hasItemInInventory(itemIds.potOfFlour)) {
             questLog += `I have found a <col=800000>pot of flour</col> to give to the cook.\n`;
         } else {
             questLog +=
@@ -34,7 +38,9 @@ const journalHandler: QuestJournalHandler = {
                 `west of Lumbridge, I should take an empty pot with me.\n`;
         }
 
-        if (player.hasItemInInventory(itemIds.egg) || quest.metadata.givenEgg) {
+        if (quest.metadata.givenEgg) {
+            questLog += `@str@I have given the cook an egg.@end@`;
+        } else if (player.hasItemInInventory(itemIds.egg)) {
             questLog += `I have found an <col=800000>egg</col> to give to the cook.\n`;
         } else {
             questLog +=
@@ -138,10 +144,10 @@ const startQuestAction: npcInteractionActionHandler = details => {
                     player => [Emote.HAPPY, `Nice hat!`],
                     cook => [Emote.SKEPTICAL, `Err thank you. It's a pretty ordinary cooks hat really.`],
                     player => [Emote.HAPPY, `Still, suits you. The trousers are pretty special too.`],
-                    cook => [Emote.SKEPTICAL, `It's all standard cook's issue uniform...`],
+                    cook => [Emote.SKEPTICAL, `Its all standard cook's issue uniform...`],
                     player => [
                         Emote.POMPOUS,
-                        `The whole hat, apron, striped trousers ensemble - it works. It makes you ` + `look like a real cook.`,
+                        `The whole hat, apron, stripey trousers ensemble - it works. It make you ` + `looks like a real cook.`,
                     ],
                     cook => [
                         Emote.ANGRY,
@@ -214,7 +220,6 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
 
     for (const ingredient of ingredients) {
         if (quest.metadata[ingredient.attr]) {
-            quest.metadata.ingredientCount++;
             continue;
         }
 
