@@ -7,6 +7,8 @@ import type { Direction } from '@engine/world/direction';
 import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
 import { activeWorld } from '@engine/world';
+import { playerExists, saveDirectory } from '@engine/world/actor/player/player-data';
+import { type PlayerPlacement, writePlacedSave } from '@harness/save';
 import { playerTruth } from '@harness/truth';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -18,6 +20,9 @@ import type { LandscapeObject } from '@runejs/filestore';
  * `{ id, error }`. It exists so that a harness, or a person with a second client, can set up and verify a situation
  * on a server that is ticking normally. It never speaks the game protocol and it is only opened when
  * `adminPort` is configured.
+ *
+ * `ensure_account` writes a placed save for a name that has none, so a harness can log in as a fresh account
+ * without meeting the character-design screen; an existing account is left exactly as it is.
  */
 
 interface AdminRequest {
@@ -30,11 +35,15 @@ type Tile = { x: number; y: number; level?: number };
 
 const position = (at: Tile): Position => new Position(at.x, at.y, at.level ?? 0);
 
-const requirePlayer = (username: unknown): Player => {
-    if (typeof username !== 'string') {
+const requireUsername = (username: unknown): string => {
+    if (typeof username !== 'string' || username.trim().length === 0) {
         throw new Error('username is required');
     }
-    const player = activeWorld.findPlayer(username);
+    return username;
+};
+
+const requirePlayer = (username: unknown): Player => {
+    const player = activeWorld.findPlayer(requireUsername(username));
     if (!player) {
         throw new Error(`No player named ${username} is online`);
     }
@@ -117,6 +126,15 @@ export const handleAdminRequest = async (request: AdminRequest): Promise<unknown
             const player = requirePlayer(request.username);
             player.logout();
             return { kicked: player.username };
+        }
+        case 'ensure_account': {
+            const username = requireUsername(request.username);
+            if (playerExists(username)) {
+                return { username, created: false };
+            }
+            const { at, skills, inventory, equipment, rights } = request as PlayerPlacement;
+            writePlacedSave(saveDirectory(), username, { at, skills, inventory, equipment, rights });
+            return { username, created: true };
         }
         default:
             throw new Error(`Unknown op: ${String(request.op)}`);

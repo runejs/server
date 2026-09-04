@@ -10,7 +10,9 @@ import { type Advance, type Clock, type Observation, type Until, type UntilOptio
 import { ensureClientCache } from './client/client-cache';
 import { writeClientConfig } from './client/client-config';
 import { ClientProcess } from './client/client-process';
+import { sessionUsername } from './identity';
 import { PlayerChannel } from './player';
+import type { PlayerPlacement } from './save';
 import type { PlayerTruth } from './truth';
 
 /**
@@ -134,6 +136,14 @@ export class AdminClient {
         return this.call('kick', { username });
     }
 
+    /**
+     * Makes sure `username` can log in as a returning player: writes a placed save if there is none, and leaves an
+     * existing account untouched.
+     */
+    public ensureAccount(username: string, placement: PlayerPlacement = {}): Promise<{ username: string; created: boolean }> {
+        return this.call('ensure_account', { username, ...placement });
+    }
+
     public close(): void {
         this.socket.destroy();
     }
@@ -165,8 +175,16 @@ export interface LiveOptions {
      * The server's admin channel, if it has one configured. Without it there is no Director: only the player.
      */
     adminPort?: number;
-    username: string;
-    password: string;
+    /**
+     * The account to log in as. Defaults to this Claude Code session's own account (`sessionUsername()`), which is
+     * created through the admin channel when it does not exist yet. Without an admin channel the account has to
+     * be named here and already exist on the server.
+     */
+    username?: string;
+    /**
+     * Defaults to the username.
+     */
+    password?: string;
     log?: (line: string) => void;
 }
 
@@ -182,41 +200,86 @@ export class LiveSession {
     ) {}
 
     /**
-     * Launches a live client against a running server and logs it in. The account must already exist, or be one
-     * the server will create without a character-design step; a brand-new account's design screen would otherwise
-     * sit over the game view.
+     * Launches a live client against a running server and logs it in.
+     *
+     * The admin channel, when there is one, is opened first so the account can be created before the client
+     * tries to log in as it; a brand-new account's character-design screen would otherwise sit over the game
+     * view. Without an admin channel the account must exist already.
      */
     public static async connect(options: LiveOptions): Promise<LiveSession> {
         const host = options.host ?? '127.0.0.1';
+        const log = options.log ?? (() => undefined);
+        const username = options.username ?? sessionUsername();
+        const password = options.password ?? username;
+
+        const admin = options.adminPort !== undefined ? await AdminClient.connect(options.adminPort, host) : null;
+        try {
+            await LiveSession.ensureAccount(admin, username, options.username !== undefined, log);
+        } catch (error) {
+            admin?.close();
+            throw error;
+        }
+
         const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));
         const configDir = mkdtempSync(join(tmpdir(), 'runejs-live-'));
-        const configPath = writeClientConfig(configDir, {
-            serverAddress: host,
-            gamePort: options.gamePort,
-            cacheDir,
-            username: options.username,
-            password: options.password,
-        });
+        const configPath = writeClientConfig(configDir, { serverAddress: host, gamePort: options.gamePort, cacheDir, username, password });
 
-        const client = await ClientProcess.launch({ configPath, realtime: true, log: options.log });
+        let client: ClientProcess | null = null;
         try {
+            client = await ClientProcess.launch({ configPath, realtime: true, log: options.log });
             await LiveSession.waitFor(client, status => status.gameStatus === LOGIN_SCREEN, STARTUP_TIMEOUT_MS, 'reach the login screen');
             await client.call('login');
             await LiveSession.waitFor(client, status => status.inGame, LOGIN_TIMEOUT_MS, 'enter the game');
         } catch (error) {
-            await client.close();
+            admin?.close();
+            await client?.close();
             throw error;
         }
 
-        const admin = options.adminPort !== undefined ? await AdminClient.connect(options.adminPort, host) : null;
         const time = new LiveClock(client);
         await time.advance(1);
-        return new LiveSession(client, options.username, new PlayerChannel(client), time, admin);
+        return new LiveSession(client, username, new PlayerChannel(client), time, admin);
     }
 
     public async disconnect(): Promise<void> {
         this.admin?.close();
         await this.client.close();
+    }
+
+    /**
+     * Creates the account through the admin channel when there is one. A server built before the channel learned
+     * `ensure_account` answers "Unknown op"; a named account is then taken to exist, as it must without any admin
+     * channel at all, and only a nameless connect is refused.
+     */
+    private static async ensureAccount(
+        admin: AdminClient | null,
+        username: string,
+        named: boolean,
+        log: (line: string) => void,
+    ): Promise<void> {
+        const cannotCreate = admin ? "the server's admin channel predates ensure_account" : 'the server has no admin channel';
+        const refuseNameless = () =>
+            new Error(`live_connect needs a username that already exists on the server: ${cannotCreate}, so none can be created.`);
+
+        if (!admin) {
+            if (!named) {
+                throw refuseNameless();
+            }
+            return;
+        }
+
+        try {
+            const account = await admin.ensureAccount(username);
+            log(`Live account ${username}${account.created ? ' created' : ''}.`);
+        } catch (error) {
+            if (!/Unknown op/.test((error as Error).message)) {
+                throw error;
+            }
+            if (!named) {
+                throw refuseNameless();
+            }
+            log(`Account ${username} is taken to exist: ${cannotCreate}.`);
+        }
     }
 
     private static async waitFor(

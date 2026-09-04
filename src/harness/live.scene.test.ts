@@ -13,6 +13,10 @@ describe('a live client on a real-time server with an admin channel', () => {
 
     let harness: HarnessWorld;
     let session: LiveSession;
+    let second: LiveSession;
+    let online: string[];
+    let secondTruth: Awaited<ReturnType<NonNullable<LiveSession['admin']>['truth']>>;
+    let secondSeen: Awaited<ReturnType<LiveSession['player']['look']>>;
     let tickBefore: number;
     let advanced: Awaited<ReturnType<LiveSession['time']['advance']>>;
     let seen: Awaited<ReturnType<LiveSession['player']['look']>>;
@@ -36,9 +40,15 @@ describe('a live client on a real-time server with an admin channel', () => {
 
         await session.admin!.giveItem(USERNAME, itemIds.logs.normal);
         gained = await session.time.until({ observation: 'inventory.gained', where: { name: 'Logs' }, maxTicks: 5 });
+
+        second = await LiveSession.connect({ gamePort: harness.gamePort, adminPort: harness.adminPort! });
+        online = (await second.admin!.status()).players.map(player => player.username);
+        secondTruth = await second.admin!.truth(second.username);
+        secondSeen = await second.player.look(0);
     });
 
     afterAll(async () => {
+        await second.disconnect();
         await session.disconnect();
         await harness.close();
     });
@@ -72,6 +82,25 @@ describe('a live client on a real-time server with an admin channel', () => {
         it('shows up in the client within a tick or two', () => {
             expect(gained.matched).toBe(true);
             expect(gained.ticksElapsed).toBeLessThanOrEqual(2);
+        });
+    });
+
+    describe('a second session that names no account', () => {
+        it("logs in as this session's own agent account", () => {
+            expect(second.username).toMatch(/^claude[a-z0-9]{4}$/);
+        });
+
+        it('is online alongside the first', () => {
+            expect(online).toEqual(expect.arrayContaining([USERNAME, second.username]));
+        });
+
+        it('was created at the default spawn, as a returning player', () => {
+            expect(secondTruth.player.position).toEqual({ x: 3231, y: 3239, level: 0 });
+        });
+
+        it('sees the game and not the character-design screen', () => {
+            expect(secondSeen.interfaces.screen).toBeNull();
+            expect(secondSeen.self.position).toEqual({ x: 3231, y: 3239 });
         });
     });
 });

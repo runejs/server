@@ -12,9 +12,9 @@ import type { Player } from './player';
 /**
  * Where player saves live: the configured path, or the repository default when no config has been loaded.
  */
-const saveFilePath = (username: string): string => {
-    return join(serverConfig?.playerSavePath || join('data', 'saves'), username.toLowerCase() + '.json');
-};
+export const saveDirectory = (): string => serverConfig?.playerSavePath || join('data', 'saves');
+
+const saveFilePath = (username: string): string => join(saveDirectory(), username.toLowerCase() + '.json');
 
 export interface Appearance {
     gender: number;
