@@ -3,16 +3,14 @@ import { createConnection } from 'net';
 
 import { logger } from '@runejs/common';
 import { ByteBuffer } from '@runejs/common';
-import { SocketServer, parseServerConfig } from '@runejs/common/net';
+import { SocketServer } from '@runejs/common/net';
 import { LoginResponseCode } from '@runejs/login-server';
 
 import { Isaac } from '@engine/net/isaac';
 import { activeWorld } from '@engine/world';
 import { Player } from '@engine/world/actor/player/player';
-import type { GameServerConfig } from '@server/game/game-server-config';
+import { serverConfig } from '@server/game/game-server';
 import { GameServerConnection } from '@server/game/game-server-connection';
-
-const serverConfig = parseServerConfig<GameServerConfig>();
 
 export type ServerType = 'game_server' | 'login_server' | 'update_server';
 

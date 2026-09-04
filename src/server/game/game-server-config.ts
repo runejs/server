@@ -15,4 +15,6 @@ export interface GameServerConfig {
     tutorialEnabled: boolean;
     adminDropsEnabled: boolean;
     bypassTeleportRequirements?: boolean;
+    playerSavePath?: string;
+    cacheDir?: string;
 }

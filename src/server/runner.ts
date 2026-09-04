@@ -5,7 +5,7 @@ import { activeWorld } from '@engine/world';
 import { logger } from '@runejs/common';
 import { launchLoginServer } from '@runejs/login-server';
 import { launchUpdateServer } from '@runejs/update-server';
-import { launchGameServer } from '@server/game/game-server';
+import { launchGameServer } from '@server/game/launch';
 
 const shutdownEvents = [
     'SIGHUP',
