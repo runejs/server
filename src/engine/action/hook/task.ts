@@ -1,5 +1,3 @@
-import type { Subscription } from 'rxjs';
-import { lastValueFrom, timer } from 'rxjs';
 import { v4 } from 'uuid';
 
 import { logger } from '@runejs/common';
@@ -10,6 +8,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { schedule } from '@engine/world/task';
 import { World } from '@engine/world/world';
 
 export type TaskSessionData = { [key: string]: any };
@@ -27,10 +26,12 @@ export interface HookTask<T = any> {
     activate: <Q = T>(task: TaskExecutor<Q>, iteration?: number) => void | undefined | boolean | Promise<void | undefined | boolean>;
     onComplete?: <Q = T>(task: TaskExecutor<Q>, iteration?: number) => void | Promise<void>;
     delay?: number; // # of ticks before execution
-    delayMs?: number; // # of milliseconds before execution
+    delayMs?: number; // # of milliseconds before execution, rounded up to whole ticks
     interval?: number; // # of ticks between loop intervals (defaults to single run task)
-    intervalMs?: number; // # of milliseconds between loop intervals (defaults to single run task)
+    intervalMs?: number; // # of milliseconds between loop intervals, rounded up to whole ticks (defaults to single run task)
 }
+
+const millisToTicks = (millis: number): number => Math.max(1, Math.ceil(millis / World.TICK_LENGTH));
 
 // T = current action info (ButtonAction, MoveItemAction, etc)
 export class TaskExecutor<T> {
@@ -40,7 +41,6 @@ export class TaskExecutor<T> {
     public session: TaskSessionData = {}; // a session store to use for the lifetime of the task
 
     private iteration: number = 0;
-    private intervalSubscription: Subscription;
 
     public constructor(
         public readonly actor: Actor,
@@ -54,29 +54,17 @@ export class TaskExecutor<T> {
     public async run(): Promise<void> {
         this.running = true;
 
-        if (!!this.task.delay || !!this.task.delayMs) {
-            await lastValueFrom(timer(this.task.delayMs !== undefined ? this.task.delayMs : this.task.delay! * World.TICK_LENGTH));
+        const delayTicks = this.delayTicks;
+        if (delayTicks > 0) {
+            await schedule(delayTicks);
         }
 
-        if (!!this.task.interval || !!this.task.intervalMs) {
-            // Looping execution task
-            const intervalMs = this.task.intervalMs !== undefined ? this.task.intervalMs : this.task.interval! * World.TICK_LENGTH;
-
-            await new Promise<void>(resolve => {
-                this.intervalSubscription = timer(0, intervalMs).subscribe(
-                    async () => {
-                        if (!(await this.execute())) {
-                            this.intervalSubscription?.unsubscribe();
-                            resolve();
-                        }
-                    },
-                    error => {
-                        logger.error(error);
-                        resolve();
-                    },
-                    () => resolve(),
-                );
-            });
+        const intervalTicks = this.intervalTicks;
+        if (intervalTicks > 0) {
+            // Looping execution task: runs at once, then again every `intervalTicks` until it declines to continue
+            while (await this.execute()) {
+                await schedule(intervalTicks);
+            }
         } else {
             // Single execution task
             await this.execute();
@@ -138,7 +126,6 @@ export class TaskExecutor<T> {
 
     public async stop(): Promise<void> {
         this.running = false;
-        this.intervalSubscription?.unsubscribe();
 
         if (this.task?.onComplete) {
             await this.task.onComplete(this, this.iteration);
@@ -157,5 +144,21 @@ export class TaskExecutor<T> {
 
     public get valid(): boolean {
         return !!this.task?.activate && !!this.actionData;
+    }
+
+    private get delayTicks(): number {
+        if (this.task.delayMs !== undefined) {
+            return millisToTicks(this.task.delayMs);
+        }
+
+        return this.task.delay || 0;
+    }
+
+    private get intervalTicks(): number {
+        if (this.task.intervalMs !== undefined) {
+            return millisToTicks(this.task.intervalMs);
+        }
+
+        return this.task.interval || 0;
     }
 }

@@ -93,13 +93,11 @@ export type PlayerMetadata = {
     lastSpawnedScenery: LandscapeObject;
 
     /**
-     * The timestamp of the last time the player lit a fire.
+     * The world tick on which the player last lit a fire.
      *
      * Used to prevent the player from lighting fires too quickly.
-     *
-     * TODO (jameskmonger) this should not be using Dates for timing and will be converted in the new task system
      */
-    lastFire: number;
+    lastFireTick: number;
 
     /**
      * The ID of the player's currently open skill guide.

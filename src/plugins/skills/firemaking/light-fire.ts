@@ -1,4 +1,5 @@
 import { randomBetween } from '@engine/util/num';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { itemIds } from '@engine/world/config/item-ids';
 import { objectIds } from '@engine/world/config/object-ids';
@@ -73,6 +74,6 @@ export const lightFire = (player: Player, position: Position, worldItemLog: Worl
     });
 
     player.face(position, false);
-    player.metadata.lastFire = Date.now();
+    player.metadata.lastFireTick = activeWorld.currentTick;
     player.busy = false;
 };

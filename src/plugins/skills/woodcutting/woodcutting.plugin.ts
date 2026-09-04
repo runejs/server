@@ -1,7 +1,7 @@
 import { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
 import { ContentPlugin } from '@engine/plugins/plugin.types';
-import { randomBetween } from '@engine/util/num';
+import { random, randomBetween } from '@engine/util/rng';
 import { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -32,7 +32,7 @@ const getBestAxe = (player: Player): number | null => {
 const handleSoundCycle = (player: Player, startTick: number): void => {
     const currentTick = player.tickQueue.currentTick;
     const relativeTick = (currentTick - startTick) % 3;
-    const chopSound = WOODCUTTING_SOUNDS.CHOP[Math.floor(Math.random() * WOODCUTTING_SOUNDS.CHOP.length)];
+    const chopSound = WOODCUTTING_SOUNDS.CHOP[Math.floor(random() * WOODCUTTING_SOUNDS.CHOP.length)];
     const volumes = [8, 0, 18]; // third, second, first chop
     player.playSound(chopSound, volumes[relativeTick]);
 };
@@ -43,7 +43,7 @@ const checkTreeDepletion = (player: Player, tree: LandscapeObject): boolean => {
 
     const depletionChance = treeData.break / 100;
 
-    if (Math.random() < depletionChance) {
+    if (random() < depletionChance) {
         const respawnTicks = randomBetween(treeData.respawnLow, treeData.respawnHigh);
         // Scale by player count in area
         // const scaledTicks = Math.ceil(respawnTicks * (1 + player.region.playerCount * 0.1));
@@ -72,7 +72,7 @@ const calculateSuccess = (player: Player, tree: LandscapeObject, axe: number): b
     // const low = treeData.baseChance + axeData.bonus;
     const high = treeData.baseChance + axeData.bonus;
 
-    return Math.random() * high < playerLevel + axeData.bonus;
+    return random() * high < playerLevel + axeData.bonus;
 };
 
 const startWoodcutting = async (details: ObjectInteractionAction): Promise<void> => {

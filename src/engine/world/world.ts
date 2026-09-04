@@ -26,6 +26,7 @@ import type { ConstructedRegion } from '@engine/world/map/region';
 import { getTemplateLocalX, getTemplateLocalY } from '@engine/world/map/region';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
+import { IntervalTickDriver, type TickDriver } from '@engine/world/tick-driver';
 import { isPlayer } from './actor/util';
 
 export interface QuadtreeKey {
@@ -53,10 +54,29 @@ export class World {
     public readonly globalInstance = new WorldInstance(v4());
     public readonly tickComplete: Subject<void> = new Subject<void>();
     private readonly scheduler = new TaskScheduler();
+    private readonly tickDriver: TickDriver;
+
+    /**
+     * How many ticks this world has completed. This is the game's clock: every tick-scheduled event is
+     * expressed against it, and a test harness reads it to know exactly where the world stands.
+     */
+    private _currentTick: number = 0;
 
     private readonly debugCycleDuration: boolean = process.argv.indexOf('-tickTime') !== -1;
 
-    public constructor() {
+    /**
+     * @param tickDriver Decides when ticks happen. Defaults to a real-time driver on `TICK_LENGTH`; a harness
+     *                   passes a `ManualTickDriver` and advances the world by hand.
+     */
+    public constructor(tickDriver?: TickDriver) {
+        this.tickDriver =
+            tickDriver ??
+            new IntervalTickDriver(
+                World.TICK_LENGTH,
+                this.debugCycleDuration
+                    ? (duration, delay) => logger.info(`World tick completed in ${duration} ms, next tick in ${delay} ms.`)
+                    : undefined,
+            );
         this.scenerySpawns = parseScenerySpawns();
         this.playerTree = new Quadtree<QuadtreeKey>({
             width: 10000,
@@ -66,8 +86,6 @@ export class World {
             width: 10000,
             height: 10000,
         });
-
-        this.setupWorldTick();
     }
 
     public async startup(): Promise<void> {
@@ -76,9 +94,11 @@ export class World {
         this.spawnGlobalNpcs();
         this.spawnWorldItems();
         this.spawnScenery();
+        this.tickDriver.start(() => this.worldTick());
     }
 
     public shutdown(): void {
+        this.tickDriver.stop();
         this.kickAllPlayers();
         logger.info(`Shutting down world...`);
     }
@@ -452,11 +472,6 @@ export class World {
         this.scenerySpawns.forEach(locationObject => this.globalInstance.spawnGameObject(locationObject));
     }
 
-    public async setupWorldTick(): Promise<void> {
-        await schedule(1);
-        this.worldTick();
-    }
-
     public generateFakePlayers(): void {
         const x: number = 3222;
         const y: number = 3222;
@@ -490,43 +505,47 @@ export class World {
         }
     }
 
+    /**
+     * Runs exactly one world tick: world tasks first, then every actor's tick, update and reset phases.
+     *
+     * The actor phases are skipped while nobody is online, but the clock still advances and `tickComplete`
+     * still fires, so tick-scheduled events keep their timing regardless of who is watching.
+     *
+     * The tick driver decides when the next one starts.
+     */
     public async worldTick(): Promise<void> {
-        const hrStart = Date.now();
-
         this.scheduler.tick();
 
         const activePlayers: Player[] = this.playerList.filter(player => player !== null);
 
-        if (activePlayers.length === 0) {
-            return Promise.resolve().then(() => {
-                setTimeout(async () => this.worldTick(), World.TICK_LENGTH); //TODO: subtract processing time
-            });
+        if (activePlayers.length !== 0) {
+            const activeNpcs: Npc[] = this.npcList.filter(npc => npc !== null);
+
+            await Promise.all([...activePlayers.map(async player => player.tick()), ...activeNpcs.map(async npc => npc.tick())]);
+            await Promise.all(activePlayers.map(async player => player.update()));
+            await Promise.all([...activePlayers.map(async player => player.reset()), ...activeNpcs.map(async npc => npc.reset())]);
         }
 
-        const activeNpcs: Npc[] = this.npcList.filter(npc => npc !== null);
-
-        await Promise.all([...activePlayers.map(async player => player.tick()), ...activeNpcs.map(async npc => npc.tick())]);
-        await Promise.all(activePlayers.map(async player => player.update()));
-        await Promise.all([...activePlayers.map(async player => player.reset()), ...activeNpcs.map(async npc => npc.reset())]);
-
-        const hrEnd = Date.now();
-        const duration = hrEnd - hrStart;
-        const delay = Math.max(World.TICK_LENGTH - duration, 0);
-
-        if (this.debugCycleDuration) {
-            logger.info(`World tick completed in ${duration} ms, next tick in ${delay} ms.`);
-        }
-
-        setTimeout(async () => this.worldTick(), delay);
+        this._currentTick++;
         this.tickComplete.next();
-        return Promise.resolve();
+    }
+
+    public get currentTick(): number {
+        return this._currentTick;
     }
 
     public async nextTick(): Promise<void> {
-        await lastValueFrom(this.tickComplete.asObservable().pipe(take(1)));
+        await this.ticks(1);
     }
 
+    /**
+     * Resolves once `count` more ticks have completed. Resolves immediately for a count of zero or less.
+     */
     public async ticks(count: number): Promise<void> {
+        if (count <= 0) {
+            return;
+        }
+
         await lastValueFrom(this.tickComplete.asObservable().pipe(take(count)));
     }
 

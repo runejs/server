@@ -4,12 +4,14 @@ import { QueueableTask } from '@engine/action/pipe/task/queueable-task';
 import type { DefensiveBonuses, OffensiveBonuses, SkillBonuses } from '@engine/config/item-config';
 import type { Task } from '@engine/task/task';
 import { TaskScheduler } from '@engine/task/task-scheduler';
+import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { directionFromIndex } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import { logger } from '@runejs/common';
 import { Subject } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
@@ -22,6 +24,11 @@ import { isNpc } from './util';
 import { WalkingQueue } from './walking-queue';
 import { RequestTickOptions, TickQueue } from '@engine/world/actor/tick-queue';
 import { DelayManager } from '@engine/world/actor/delay-manager';
+
+/**
+ * How long an actor keeps facing another actor before the face flag clears on its own: roughly twenty seconds.
+ */
+const FACE_ACTOR_AUTO_CLEAR_TICKS = 33;
 
 export type ActorType = 'player' | 'npc';
 
@@ -293,9 +300,7 @@ export abstract class Actor {
             this.metadata.faceActorClearedByWalking = clearedByWalking;
 
             if (autoClear) {
-                setTimeout(() => {
-                    this.clearFaceActor();
-                }, 20000);
+                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => this.clearFaceActor());
             }
         }
 
@@ -404,7 +409,7 @@ export abstract class Actor {
             }
         }
 
-        const movementChance = Math.floor(Math.random() * 10);
+        const movementChance = Math.floor(random() * 10);
 
         if (movementChance < 7) {
             return;
@@ -418,11 +423,11 @@ export abstract class Actor {
             px = this.position.x;
             py = this.position.y;
 
-            const moveXChance = Math.floor(Math.random() * 10);
+            const moveXChance = Math.floor(random() * 10);
 
             if (moveXChance > 6) {
-                const moveXAmount = Math.floor(Math.random() * 5);
-                const moveXMod = Math.floor(Math.random() * 2);
+                const moveXAmount = Math.floor(random() * 5);
+                const moveXMod = Math.floor(random() * 2);
 
                 if (moveXMod === 0) {
                     px -= moveXAmount;
@@ -431,11 +436,11 @@ export abstract class Actor {
                 }
             }
 
-            const moveYChance = Math.floor(Math.random() * 10);
+            const moveYChance = Math.floor(random() * 10);
 
             if (moveYChance > 6) {
-                const moveYAmount = Math.floor(Math.random() * 5);
-                const moveYMod = Math.floor(Math.random() * 2);
+                const moveYAmount = Math.floor(random() * 5);
+                const moveYMod = Math.floor(random() * 2);
 
                 if (moveYMod === 0) {
                     py -= moveYAmount;

@@ -2,6 +2,7 @@ import EventEmitter from 'events';
 import { findItem, findNpc } from '@engine/config/config-handler';
 import type { NpcCombatAnimations, NpcDetails } from '@engine/config/npc-config';
 import type { NpcSpawn } from '@engine/config/npc-spawn-config';
+import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
@@ -350,5 +351,5 @@ export function calculateNpcDrops(player: Player, npcDetails: NpcDetails): { ite
  */
 
 function getRandomInt(max, min = 1): number {
-    return Math.floor(Math.random() * max) + min;
+    return Math.floor(random() * max) + min;
 }

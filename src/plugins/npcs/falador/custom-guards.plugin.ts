@@ -1,10 +1,10 @@
 import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import { findNpc } from '@engine/config/config-handler';
-import { randomBetween } from '@engine/util/num';
+import { random, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { World } from '@engine/world/world';
+import { schedule } from '@engine/world/task';
 
 const npcs = ['rs:guard:0', 'rs:guard:1'];
 const npcObjects = npcs.map(sNpc => findNpc(sNpc));
@@ -133,7 +133,7 @@ function startIdleDialogueTree(npc: Npc, closeNpc: Npc, dialogueTree: DialogueNp
     closeNpc.busy = true;
     npc.face(closeNpc);
     closeNpc.face(npc);
-    setTimeout(() => doDialogue(npc, closeNpc, 0, dialogueTree), 3 * World.TICK_LENGTH);
+    schedule(3).then(() => doDialogue(npc, closeNpc, 0, dialogueTree));
 }
 function doDialogue(a: Npc, b: Npc, dialogueIndex: number, dialogueTree: DialogueNpcTree[]) {
     a.stopAnimation();
@@ -158,11 +158,11 @@ function doDialogue(a: Npc, b: Npc, dialogueIndex: number, dialogueTree: Dialogu
     if (currentDialogue.b_anim) {
         b.playAnimation(currentDialogue.b_anim);
     }
-    setTimeout(() => doDialogue(a, b, dialogueIndex + 1, dialogueTree), 5 * World.TICK_LENGTH);
+    schedule(5).then(() => doDialogue(a, b, dialogueIndex + 1, dialogueTree));
 }
 
 const npcIdleAction = (npc: Npc) => {
-    if (Math.random() >= 0.14) {
+    if (random() >= 0.14) {
         const currentLocation = new Position(npc.position);
         const closeNpcs = activeWorld.findNearbyNpcs(currentLocation, 4);
         for (const closeNpc of closeNpcs) {

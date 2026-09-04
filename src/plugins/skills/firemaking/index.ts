@@ -1,5 +1,6 @@
 import type { ItemOnItemActionHook, itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
 import type { ItemOnWorldItemActionHook } from '@engine/action/pipe/item-on-world-item.action';
+import { activeWorld } from '@engine/world';
 import { itemIds } from '@engine/world/config/item-ids';
 import { canChain } from './chance';
 import { FIREMAKING_LOGS } from './data';
@@ -12,7 +13,10 @@ import { canLightFireAtCurrentPosition, lightFire } from './light-fire';
 const tinderboxOnLogHandler: itemOnItemActionHandler = details => {
     const { player, usedItem, usedWithItem, usedSlot, usedWithSlot } = details;
 
-    if (player.metadata.lastFire && Date.now() - player.metadata.lastFire < 600) {
+    const ticksSinceLastFire =
+        player.metadata.lastFireTick === undefined ? Number.POSITIVE_INFINITY : activeWorld.currentTick - player.metadata.lastFireTick;
+
+    if (ticksSinceLastFire < 1) {
         return;
     }
 
@@ -39,11 +43,7 @@ const tinderboxOnLogHandler: itemOnItemActionHandler = details => {
     const worldItemLog = player.instance.spawnWorldItem(log, player.position, { owner: player, expires: 300 });
 
     // TODO (jameskmonger) chaining functionality needs documentation, I can't find anything about it online
-    if (
-        player.metadata.lastFire &&
-        Date.now() - player.metadata.lastFire < 1200 &&
-        canChain(skillInfo.requiredLevel, player.skills.firemaking.level)
-    ) {
+    if (ticksSinceLastFire < 2 && canChain(skillInfo.requiredLevel, player.skills.firemaking.level)) {
         lightFire(player, player.position, worldItemLog, skillInfo.experienceGained);
     } else {
         player.sendMessage('You attempt to light the logs.');

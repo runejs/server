@@ -1,5 +1,6 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
+import { random } from '@engine/util/rng';
 import { itemIds } from '@engine/world/config/item-ids';
 
 export const action: objectInteractionActionHandler = details => {
@@ -7,8 +8,7 @@ export const action: objectInteractionActionHandler = details => {
     details.player.busy = true;
     details.player.playAnimation(827);
 
-    const random = Math.floor(Math.random() * veggies.length);
-    const pickedItem = findItem(veggies[random])!;
+    const pickedItem = findItem(veggies[Math.floor(random() * veggies.length)])!;
 
     details.player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, details.player.inventory);
 

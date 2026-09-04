@@ -32,6 +32,11 @@ interface ItemSpawnConfig {
 /**
  * A game world chunk that is tied to a specific instance.
  */
+/**
+ * How long a dropped item stays visible only to the player who dropped it before everyone can see it.
+ */
+const OWNED_ITEM_REVEAL_TICKS = 100;
+
 export interface InstancedChunk {
     /**
      * A specific instanced game chunk's collision map.
@@ -131,14 +136,14 @@ export class WorldInstance {
         instancedChunk.mods.set(position.key, mods);
 
         if (owner) {
-            setTimeout(() => {
+            schedule(OWNED_ITEM_REVEAL_TICKS).then(() => {
                 if (worldItem.removed) {
                     return;
                 }
 
                 this.worldItemAdded(worldItem, owner);
                 worldItem.owner = undefined;
-            }, 100 * World.TICK_LENGTH);
+            });
         } else {
             this.worldItemAdded(worldItem);
         }
@@ -146,13 +151,13 @@ export class WorldInstance {
         if (expires) {
             // If the world item is set to expire, set up a timeout to remove it from the game world after the
             // specified number of game cycles.
-            setTimeout(() => {
+            schedule(expires).then(() => {
                 if (worldItem.removed) {
                     return;
                 }
 
                 this.despawnWorldItem(worldItem);
-            }, expires * World.TICK_LENGTH);
+            });
         }
 
         return worldItem;
