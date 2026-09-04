@@ -125,6 +125,14 @@ export class PlayerChannel {
     }
 
     /**
+     * Walks to a tile by clicking it on the minimap, for distances the viewport cannot show. The tile must be within
+     * the minimap's reach, roughly eighteen tiles.
+     */
+    public clickMinimap(x: number, y: number): Promise<{ screen: Position; target: Position }> {
+        return this.client.call('click_minimap', { x, y });
+    }
+
+    /**
      * Writes the current frame as a PNG. Evidence, not an oracle.
      */
     public async screenshot(path: string): Promise<string> {

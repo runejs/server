@@ -200,6 +200,16 @@ export const createHarnessServer = (): McpServer => {
     );
 
     server.registerTool(
+        'player_click_minimap',
+        {
+            description:
+                'Player. Walk to a tile by clicking it on the minimap; reaches about eighteen tiles, beyond what the viewport shows.',
+            inputSchema: { x: z.number().int(), y: z.number().int() },
+        },
+        async ({ x, y }) => json(await session.channels.player.clickMinimap(x, y)),
+    );
+
+    server.registerTool(
         'player_screenshot',
         { description: 'Player. Write the current frame as a PNG. Evidence, not an oracle.', inputSchema: { path: z.string() } },
         async ({ path }) => json({ path: await session.channels.player.screenshot(path) }),
@@ -232,6 +242,10 @@ export const createHarnessServer = (): McpServer => {
 };
 
 if (require.main === module) {
+    // An MCP host stops this process with a signal; turning it into a normal exit lets the scene's children go too.
+    for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
+        process.on(signal, () => process.exit(0));
+    }
     const server = createHarnessServer();
     server.connect(new StdioServerTransport(process.stdin, mcpOutput())).catch(error => {
         process.stderr.write(`${error?.stack || error}\n`);

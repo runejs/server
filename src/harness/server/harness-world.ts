@@ -48,6 +48,8 @@ const launchPackagedServer = (name: 'login' | 'update', configDir: string, log: 
             stdio: ['ignore', 'pipe', 'pipe'],
         });
 
+        dieWithParent(child);
+
         const timer = setTimeout(() => {
             child.kill();
             reject(new Error(`The ${name} server did not start within ${CHILD_START_TIMEOUT_MS} ms.`));
@@ -70,6 +72,20 @@ const launchPackagedServer = (name: 'login' | 'update', configDir: string, log: 
             reject(new Error(`The ${name} server exited with code ${code}.`));
         });
     });
+
+/**
+ * A child that outlives this process would keep its ports and never be found again, so it goes down with us even
+ * when nobody gets to call close(), such as when an MCP host restarts the server.
+ */
+export const dieWithParent = (child: ChildProcess): void => {
+    const kill = () => {
+        if (child.exitCode === null) {
+            child.kill('SIGKILL');
+        }
+    };
+    process.once('exit', kill);
+    child.once('exit', () => process.off('exit', kill));
+};
 
 const stopChild = (child: ChildProcess): Promise<void> =>
     new Promise(resolvePromise => {

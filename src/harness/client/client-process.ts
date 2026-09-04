@@ -3,6 +3,7 @@ import { readdirSync } from 'fs';
 import { createConnection, type Socket } from 'net';
 import { join, resolve } from 'path';
 import { createInterface } from 'readline';
+import { dieWithParent } from '../server/harness-world';
 
 /**
  * Where the 435 client checkout lives. Defaults to a sibling of the server checkout.
@@ -65,6 +66,8 @@ export class ClientProcess {
             ['-Djava.awt.headless=true', `-Drunejs.client.config=${options.configPath}`, '-cp', jar, 'org.runejs.harness.HarnessMain', '0'],
             { cwd: clientDirectory(), stdio: ['ignore', 'pipe', 'pipe'] },
         );
+
+        dieWithParent(child);
 
         const log = options.log ?? (() => undefined);
         createInterface({ input: child.stderr! }).on('line', log);
