@@ -28,6 +28,7 @@
         "fin": "npm run typecheck && npm run lint:fin && npm run format:fin && npm run test:fin",
         "test": "jest",
         "test:fin": "jest --silent --reporters=\"summary\"",
+        "test:scene": "jest --config jest.scene.config.ts",
         "typecheck": "tsc -p ./ --noEmit"
     },
     "repository": {

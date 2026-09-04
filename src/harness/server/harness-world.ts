@@ -1,0 +1,158 @@
+import { type ChildProcess, spawn } from 'child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs';
+import type { Server } from 'net';
+import { tmpdir } from 'os';
+import { join, resolve } from 'path';
+
+import { loadPackets } from '@engine/net/inbound-packet-handler';
+import { seedRandom, unseedRandom } from '@engine/util/rng';
+import { activateGameWorld } from '@engine/world';
+import { ManualTickDriver } from '@engine/world/tick-driver';
+import type { World } from '@engine/world/world';
+import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
+import { freePort } from '../util/ports';
+
+export interface HarnessWorldOptions {
+    /**
+     * Seed for every gameplay roll in this world.
+     */
+    seed: number;
+    /**
+     * Where the login and update servers' output goes. Defaults to being discarded.
+     */
+    log?: (line: string) => void;
+}
+
+export interface HarnessWorld {
+    readonly world: World;
+    readonly tickDriver: ManualTickDriver;
+    readonly gamePort: number;
+    readonly workDir: string;
+    readonly saveDir: string;
+    close(): Promise<void>;
+}
+
+const SERVER_ROOT = resolve('.');
+const CHILD_START_TIMEOUT_MS = 20000;
+
+/**
+ * Starts a child process running one of the packaged servers against the harness config directory, and resolves
+ * once it reports that it is listening.
+ */
+const launchPackagedServer = (name: 'login' | 'update', configDir: string, log: (line: string) => void): Promise<ChildProcess> =>
+    new Promise((resolvePromise, reject) => {
+        const packageName = name === 'login' ? '@runejs/login-server' : '@runejs/update-server';
+        const fn = name === 'login' ? 'launchLoginServer' : 'launchUpdateServer';
+        const child = spawn(process.execPath, ['-e', `require('${packageName}').${fn}(${JSON.stringify(configDir)})`], {
+            cwd: SERVER_ROOT,
+            stdio: ['ignore', 'pipe', 'pipe'],
+        });
+
+        const timer = setTimeout(() => {
+            child.kill();
+            reject(new Error(`The ${name} server did not start within ${CHILD_START_TIMEOUT_MS} ms.`));
+        }, CHILD_START_TIMEOUT_MS);
+
+        const watch = (chunk: Buffer) => {
+            const text = chunk.toString();
+            text.split('\n')
+                .filter(line => line.length > 0)
+                .forEach(log);
+            if (text.includes('listening @')) {
+                clearTimeout(timer);
+                resolvePromise(child);
+            }
+        };
+        child.stdout!.on('data', watch);
+        child.stderr!.on('data', watch);
+        child.on('exit', code => {
+            clearTimeout(timer);
+            reject(new Error(`The ${name} server exited with code ${code}.`));
+        });
+    });
+
+const stopChild = (child: ChildProcess): Promise<void> =>
+    new Promise(resolvePromise => {
+        if (child.exitCode !== null) {
+            resolvePromise();
+            return;
+        }
+        child.once('exit', () => resolvePromise());
+        child.kill();
+    });
+
+/**
+ * Boots a complete game server for one scene: the world in this process under a manual tick driver and a seeded
+ * RNG, the gateway on a free port, and the login and update servers as child processes on free ports of their own.
+ *
+ * Nothing here reads or writes the checked-in configuration or the real player saves. Everything lives in a
+ * temporary directory that `close()` leaves behind for inspection.
+ */
+export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<HarnessWorld> => {
+    const log = options.log ?? (() => undefined);
+    const workDir = mkdtempSync(join(tmpdir(), 'runejs-harness-'));
+    const configDir = join(workDir, 'config');
+    const saveDir = join(workDir, 'saves');
+    mkdirSync(configDir);
+    mkdirSync(saveDir);
+
+    const [gamePort, loginPort, updatePort] = await Promise.all([freePort(), freePort(), freePort()]);
+
+    const baseConfig = JSON.parse(readFileSync(join(SERVER_ROOT, 'config', 'server-config.example.json'), 'utf8'));
+    const config = {
+        ...baseConfig,
+        configDir,
+        cacheDir: join(SERVER_ROOT, 'cache'),
+        host: '127.0.0.1',
+        port: gamePort,
+        loginServerHost: '127.0.0.1',
+        loginServerPort: loginPort,
+        updateServerHost: '127.0.0.1',
+        updateServerPort: updatePort,
+        playerSavePath: saveDir,
+        checkCredentials: true,
+        showWelcome: false,
+        tutorialEnabled: false,
+    };
+    writeFileSync(join(configDir, 'server-config.json'), JSON.stringify(config, null, 4));
+    copyFileSync(join(SERVER_ROOT, 'config', 'file-names.properties'), join(configDir, 'file-names.properties'));
+
+    const [loginServer, updateServer] = await Promise.all([
+        launchPackagedServer('login', configDir, log),
+        launchPackagedServer('update', configDir, log),
+    ]);
+
+    let gateway: Server | null = null;
+    try {
+        if (!(await setupConfig(configDir))) {
+            throw new Error('The harness server configuration could not be loaded.');
+        }
+        await loadPackets();
+        seedRandom(options.seed);
+
+        const tickDriver = new ManualTickDriver();
+        const world = await activateGameWorld(tickDriver);
+        gateway = openGatewayServer(serverConfig.host, serverConfig.port);
+
+        return {
+            world,
+            tickDriver,
+            gamePort,
+            workDir,
+            saveDir,
+            close: async () => {
+                world.shutdown();
+                unseedRandom();
+                await Promise.all([
+                    new Promise<void>(resolvePromise => gateway!.close(() => resolvePromise())),
+                    stopChild(loginServer),
+                    stopChild(updateServer),
+                ]);
+            },
+        };
+    } catch (error) {
+        gateway?.close();
+        await Promise.all([stopChild(loginServer), stopChild(updateServer)]);
+        throw error;
+    }
+};

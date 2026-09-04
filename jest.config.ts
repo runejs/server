@@ -162,6 +162,9 @@ export default {
     // The glob patterns Jest uses to detect test files
     testMatch: ['**/*.test.ts'],
 
+    // Scene tests need a built client and a built server; they run through jest.scene.config.ts instead
+    testPathIgnorePatterns: ['/node_modules/', '\\.scene\\.test\\.ts$'],
+
     // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
     // testPathIgnorePatterns: [
     //   "\\\\node_modules\\\\"

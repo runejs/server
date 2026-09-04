@@ -1,3 +1,5 @@
+import type { Server } from 'net';
+
 import { logger } from '@runejs/common';
 import { SocketServer, parseServerConfig } from '@runejs/common/net';
 import { Filestore } from '@runejs/filestore';
@@ -16,8 +18,8 @@ export let serverConfig: GameServerConfig;
  */
 export let filestore: Filestore;
 
-export const openGatewayServer = (host: string, port: number): void => {
-    SocketServer.launch<GatewayServer>('Game Gateway Server', host, port, socket => new GatewayServer(socket));
+export const openGatewayServer = (host: string, port: number): Server => {
+    return SocketServer.launch<GatewayServer>('Game Gateway Server', host, port, socket => new GatewayServer(socket));
 };
 
 /**
