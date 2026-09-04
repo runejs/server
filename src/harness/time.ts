@@ -43,11 +43,15 @@ const IO_WAIT_TIMEOUT_MS = 15000;
 /**
  * The scene's clock. One `advance(1)` is one server tick and thirty client loop iterations, in lockstep:
  *
- * 1. the client waits until every byte the server has written so far has arrived, then runs its thirty loops;
- * 2. the server waits until every byte the client has written has arrived and been handled, then ticks once.
+ * 1. the server ticks once;
+ * 2. the client waits until every byte the server has written so far has arrived, then runs its thirty loops,
+ *    reading that tick's output and sending whatever input it has;
+ * 3. the server waits until every byte the client wrote has arrived and been handled, ready for the next tick.
  *
- * Both waits are for delivery, never for time. Given the same seed and the same inputs, both sides pass through
- * exactly the same states in exactly the same order, however fast or slow the machine is.
+ * The server goes first so that after every `advance` the client's view and the server's truth describe the same
+ * tick, and every observation carries the tick that produced it. Both waits are for delivery, never for time.
+ * Given the same seed and the same inputs, both sides pass through exactly the same states in exactly the same
+ * order, however fast or slow the machine is.
  */
 export class Lockstep {
     public constructor(
@@ -94,14 +98,14 @@ export class Lockstep {
         return this.client.call<ClientTickResult>('tick', {
             loops: LOOPS_PER_SERVER_TICK,
             awaitBytes: socket ? socket.bytesWritten : 0,
-            serverTick: this.world.currentTick + 1,
+            serverTick: this.world.currentTick,
         });
     }
 
     private async step(): Promise<Observation[]> {
+        await this.tickDriver.advance(1);
         const result = await this.clientStep();
         await this.awaitServerReceived(result.bytesSent);
-        await this.tickDriver.advance(1);
         return result.observations;
     }
 

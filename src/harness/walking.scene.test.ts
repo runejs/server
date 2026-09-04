@@ -13,6 +13,9 @@ describe('walking by the minimap', () => {
     let player: PlayerChannel;
     let click: Awaited<ReturnType<PlayerChannel['clickMinimap']>>;
     let arrived: { x: number; y: number };
+    let arrivedServer: { x: number; y: number; level: number };
+    let midwayClient: { x: number; y: number };
+    let midwayServer: { x: number; y: number; level: number };
     let ticksWalking: number;
 
     beforeAll(async () => {
@@ -21,9 +24,13 @@ describe('walking by the minimap', () => {
         const begun = await scene.begin();
         player = begun.player;
         click = await player.clickMinimap(TARGET.x, TARGET.y);
-        const walk = await begun.time.advance(12);
-        ticksWalking = walk.observations.filter(o => o.type === 'self.moved').length;
+        const firstLeg = await begun.time.advance(3);
+        midwayClient = (await player.look()).self.position;
+        midwayServer = scene.truth().player.position;
+        const secondLeg = await begun.time.advance(9);
+        ticksWalking = [...firstLeg.observations, ...secondLeg.observations].filter(o => o.type === 'self.moved').length;
         arrived = (await player.look()).self.position;
+        arrivedServer = scene.truth().player.position;
     });
 
     afterAll(async () => {
@@ -43,5 +50,13 @@ describe('walking by the minimap', () => {
 
     it('takes one tick per tile', () => {
         expect(ticksWalking).toBe(6);
+    });
+
+    it('is where the server says it is once it has arrived', () => {
+        expect({ x: arrivedServer.x, y: arrivedServer.y }).toEqual(arrived);
+    });
+
+    it('is where the server says it is while still walking', () => {
+        expect({ x: midwayServer.x, y: midwayServer.y }).toEqual(midwayClient);
     });
 });

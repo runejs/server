@@ -29,10 +29,11 @@ client cache is built once from `cache/` into `.harness/client-cache`.
 
 ## Lockstep
 
-A server tick is 600 ms and the client loop runs every 20 ms, so `advance(1)` is exactly thirty client loop
-iterations plus one server tick. Neither side waits on the wall clock. The client waits until every byte the server
-has written so far has arrived, runs its thirty loops, and flushes; the server waits until every byte the client
-wrote has arrived and been handled, then ticks. Byte counts come from the socket on the server side and from
+A server tick is 600 ms and the client loop runs every 20 ms, so `advance(1)` is exactly one server tick followed
+by thirty client loop iterations. Neither side waits on the wall clock. The server ticks; the client waits until
+every byte the server has written so far has arrived, runs its thirty loops reading that tick's output, and
+flushes; the server waits until every byte the client wrote has arrived and been handled before its next tick.
+Server first means that after every `advance` the client's view and `truth()` describe the same tick. Byte counts come from the socket on the server side and from
 `GameSocket` on the client side. Logging in and loading a region are paced by I/O, so the server is not ticked
 during them; the world advances a fixed number of ticks before `begin()` returns, which is what makes two runs from
 one seed agree tick for tick (`lockstep.scene.test.ts`).
