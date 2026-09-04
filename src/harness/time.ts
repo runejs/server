@@ -28,6 +28,8 @@ export interface Until extends Advance {
 interface ClientTickResult {
     gameStatus: number;
     inGame: boolean;
+    loops: number;
+    error: string | null;
     tick: number;
     bytesSent: number;
     bytesReceived: number;

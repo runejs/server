@@ -50,8 +50,12 @@ const HARNESS_USERNAME = 'harness';
 const HARNESS_PASSWORD = 'harness';
 const DEFAULT_SPAWN = { x: 3231, y: 3239, level: 0 };
 const INVENTORY_SIZE = 28;
-const STARTUP_STEP_BUDGET = 400;
-const LOGIN_STEP_BUDGET = 200;
+/**
+ * Starting up and logging in are paced by I/O to the update and login servers, not by ticks, so these budgets are
+ * deliberately generous: a cold client needs a few hundred steps just to check its cache against the update server.
+ */
+const STARTUP_STEP_BUDGET = 3000;
+const LOGIN_STEP_BUDGET = 600;
 const SETTLE_TICKS = 1;
 const LOGIN_SCREEN = 10;
 const REGION_LOADING = 25;
@@ -60,6 +64,8 @@ const FIRST_SYNC_TICK_BUDGET = 5;
 interface ClientStatus {
     gameStatus: number;
     inGame: boolean;
+    loops: number;
+    error: string | null;
 }
 
 /**
@@ -194,16 +200,19 @@ export class Scene {
     }
 
     private async reachLoginScreen(time: Lockstep): Promise<void> {
+        let status: ClientStatus | null = null;
         for (let i = 0; i < STARTUP_STEP_BUDGET; i++) {
-            const status = await time.clientStep();
+            status = await time.clientStep();
             if (status.gameStatus === LOGIN_SCREEN) {
                 return;
             }
             if (status.gameStatus >= 1000) {
-                throw new Error('The client failed to start.');
+                throw new Error(`The client failed to start: ${status.error ?? 'unknown error'}.`);
             }
         }
-        throw new Error(`The client did not reach the login screen within ${STARTUP_STEP_BUDGET} steps.`);
+        throw new Error(
+            `The client did not reach the login screen within ${STARTUP_STEP_BUDGET} steps; last status ${JSON.stringify(status)}.`,
+        );
     }
 
     /**
