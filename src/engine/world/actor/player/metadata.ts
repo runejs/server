@@ -47,6 +47,15 @@ export type PlayerMetadata = {
     lastOpenedShopKey: string;
 
     /**
+     * Where the player is in making a canoe: the station they are at (an index into the river's stations) and,
+     * once shaped, which canoe. Cleared when the canoe sinks at its destination.
+     */
+    canoe: {
+        station: number;
+        type?: number;
+    };
+
+    /**
      * A subscription to the player's "widget closed" events.
      *
      * Used to remove a player from a shop when they close the shop's widget.

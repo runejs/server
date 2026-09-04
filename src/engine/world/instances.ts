@@ -334,7 +334,18 @@ export class WorldInstance {
 
         const { chunk: instancedChunk, mods } = this.getTileModifications(position);
 
-        if (mods.spawnedObjects.find(o => o.x === object.x && o.y === object.y && o.level === object.level && o.type === object.type)) {
+        // The same object spawned twice is a no-op; a different object of the same type on the same tile is a
+        // replacement (a stump over a felled tree, a door swung open) and must go through.
+        if (
+            mods.spawnedObjects.find(
+                o =>
+                    o.objectId === object.objectId &&
+                    o.x === object.x &&
+                    o.y === object.y &&
+                    o.level === object.level &&
+                    o.type === object.type,
+            )
+        ) {
             return;
         }
 

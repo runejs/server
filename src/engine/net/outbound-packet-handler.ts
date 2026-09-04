@@ -16,6 +16,15 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { serverConfig } from '@server/game/game-server';
 
 /**
+ * How the client draws the minimap: as usual, drawn but not clickable, or blacked out as during a cutscene.
+ */
+export enum MinimapState {
+    NORMAL = 0,
+    UNCLICKABLE = 1,
+    BLACK = 2,
+}
+
+/**
  * A helper class for sending various network packets back to the game client.
  */
 export class OutboundPacketHandler {
@@ -35,6 +44,12 @@ export class OutboundPacketHandler {
 
     public resetCamera(): void {
         this.queue(new Packet(7));
+    }
+
+    public setMinimapState(state: MinimapState): void {
+        const packet = new Packet(235);
+        packet.put(state);
+        this.queue(packet);
     }
 
     public snapCameraTo(position: Position, height: number, speed: number, acceleration: number): void {
@@ -306,7 +321,9 @@ export class OutboundPacketHandler {
         }
         metadata.configs[configId] = value;
 
-        if (value > 128) {
+        // A config packs several varbits into one signed 32-bit word, so a value using the top lane is negative and
+        // needs the full-width packet as much as a large positive one does.
+        if (value < 0 || value > 128) {
             packet = new Packet(2);
             packet.put(value, 'INT');
             packet.put(configId, 'SHORT');

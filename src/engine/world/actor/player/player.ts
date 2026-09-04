@@ -446,25 +446,30 @@ export class Player extends Actor {
 
         return new Promise<void>(resolve => {
             this.walkingQueue.process();
-
-            if (this.updateFlags.mapRegionUpdateRequired) {
-                if (this.position.x >= 6400) {
-                    // Custom map drawing area is anywhere x >= 6400 on the map
-                    if (this.metadata.customMap) {
-                        this.outgoingPackets.constructMapRegion(this.metadata.customMap);
-                    } else {
-                        logger.warn(`Player ${this.username} is in custom map area but has no custom map set.`);
-                    }
-                } else {
-                    this.outgoingPackets.updateCurrentMapChunk();
-                }
-            }
-
             resolve();
         });
     }
 
+    /**
+     * Sends the map region if one is due, then the sync packets. The region goes out here rather than in
+     * `tick()` because a teleport can happen after `tick()` has run, from a tick-queue continuation or a hook
+     * that resolves later in the same tick: the sync encoder would still mark the movement as a region change,
+     * but the client would never be sent the region, and `reset()` would then drop the flag.
+     */
     public async update(): Promise<void> {
+        if (this.updateFlags.mapRegionUpdateRequired) {
+            if (this.position.x >= 6400) {
+                // Custom map drawing area is anywhere x >= 6400 on the map
+                if (this.metadata.customMap) {
+                    this.outgoingPackets.constructMapRegion(this.metadata.customMap);
+                } else {
+                    logger.warn(`Player ${this.username} is in custom map area but has no custom map set.`);
+                }
+            } else {
+                this.outgoingPackets.updateCurrentMapChunk();
+            }
+        }
+
         await Promise.all([this.playerUpdateTask.execute(), this.npcUpdateTask.execute()]);
     }
 
