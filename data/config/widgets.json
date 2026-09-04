@@ -114,5 +114,71 @@
         "christmas": 23,
         "killcount": 24
     },
-    "whatWouldYouLikeToSpin": 459
+    "whatWouldYouLikeToSpin": 459,
+    "canoe": {
+        "shape": {
+            "widgetId": 52,
+            "canoes": {
+                "log": {
+                    "litLayer": 8,
+                    "dimLayer": null,
+                    "buttons": [
+                        8,
+                        24
+                    ]
+                },
+                "dugout": {
+                    "litLayer": 6,
+                    "dimLayer": 32,
+                    "buttons": [
+                        6,
+                        37,
+                        32
+                    ]
+                },
+                "stableDugout": {
+                    "litLayer": 3,
+                    "dimLayer": 35,
+                    "buttons": [
+                        3,
+                        38,
+                        35
+                    ]
+                },
+                "waka": {
+                    "litLayer": 13,
+                    "dimLayer": 29,
+                    "buttons": [
+                        13,
+                        39,
+                        29
+                    ]
+                }
+            }
+        },
+        "destination": {
+            "widgetId": 53,
+            "travel": {
+                "lumbridge": [
+                    32,
+                    11
+                ],
+                "championsGuild": [
+                    33,
+                    13
+                ],
+                "barbarianVillage": [
+                    34,
+                    15
+                ],
+                "edgeville": [
+                    39,
+                    38
+                ],
+                "wilderness": [
+                    35
+                ]
+            }
+        }
+    }
 }
