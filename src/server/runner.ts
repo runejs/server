@@ -51,6 +51,17 @@ shutdownEvents.forEach(signal =>
 
 initErrorHandling();
 
+// A crash would otherwise take every online player's unsaved progress with it: shutting the world down logs
+// them all out, and logging out is what writes a save.
+process.on('uncaughtException', error => {
+    logger.error(`Uncaught exception: ${error?.stack || error}`);
+    if (running && type === 'game') {
+        running = false;
+        activeWorld?.shutdown();
+    }
+    process.exit(1);
+});
+
 if (type === 'game') {
     launchGameServer();
 } else if (type === 'login') {
