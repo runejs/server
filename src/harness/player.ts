@@ -133,6 +133,14 @@ export class PlayerChannel {
     }
 
     /**
+     * Says something in public chat by typing it and pressing Enter. Text starting with "::" is a command, as it
+     * would be for a person; the server decides whether this account may run it.
+     */
+    public say(text: string): Promise<{ said: string }> {
+        return this.client.call('say', { text });
+    }
+
+    /**
      * Writes the current frame as a PNG. Evidence, not an oracle.
      */
     public async screenshot(path: string): Promise<string> {

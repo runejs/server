@@ -355,6 +355,16 @@ export const createHarnessServer = (): McpServer => {
     );
 
     server.registerTool(
+        'player_say',
+        {
+            description:
+                'Player. Say something in public chat, by typing it. "::command" is sent as a command; the server decides whether this account may run it.',
+            inputSchema: { text: z.string().min(1).max(80) },
+        },
+        async ({ text }) => json(await session.channels.player.say(text)),
+    );
+
+    server.registerTool(
         'player_screenshot',
         { description: 'Player. Write the current frame as a PNG. Evidence, not an oracle.', inputSchema: { path: z.string() } },
         async ({ path }) => json({ path: await session.channels.player.screenshot(path) }),
