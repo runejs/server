@@ -7,9 +7,10 @@ import { z } from 'zod';
 
 import type { SkillName } from '@engine/world/actor/skills';
 import type { Direction } from '@engine/world/direction';
+import type { Clock } from '../clock';
+import { type AdminClient, LiveSession } from '../live';
 import type { PlayerChannel } from '../player';
 import { Scene } from '../scene';
-import type { Lockstep } from '../time';
 
 /**
  * The MCP face of the harness: one tool per method on the Director, the Player channel and the clock, nothing
@@ -26,10 +27,15 @@ const position = z.object({ x: z.number().int(), y: z.number().int(), level: z.n
 
 const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });
 
+/**
+ * One session at a time: either a lockstep scene owned by this process, or a live client attached to a server
+ * that ticks on its own. The Player channel and the clock look the same to the agent either way.
+ */
 class Session {
     private scene: Scene | null = null;
+    private live: LiveSession | null = null;
     private player: PlayerChannel | null = null;
-    private time: Lockstep | null = null;
+    private time: Clock | null = null;
 
     public get director(): Scene {
         if (!this.scene) {
@@ -38,17 +44,32 @@ class Session {
         return this.scene;
     }
 
-    public get channels(): { player: PlayerChannel; time: Lockstep } {
+    public get admin(): AdminClient {
+        if (!this.live) {
+            throw new Error('Not attached to a live server. Call live_connect first.');
+        }
+        if (!this.live.admin) {
+            throw new Error('The live server has no admin channel; live_connect was called without adminPort.');
+        }
+        return this.live.admin;
+    }
+
+    public get liveUsername(): string {
+        if (!this.live) {
+            throw new Error('Not attached to a live server. Call live_connect first.');
+        }
+        return this.live.username;
+    }
+
+    public get channels(): { player: PlayerChannel; time: Clock } {
         if (!this.player || !this.time) {
-            throw new Error('The scenario has not begun. Call scene_begin first.');
+            throw new Error('No player yet. Call scene_begin or live_connect first.');
         }
         return { player: this.player, time: this.time };
     }
 
     public async create(seed: number): Promise<void> {
-        if (this.scene) {
-            throw new Error('A scene already exists. Call scene_destroy first.');
-        }
+        this.assertIdle();
         this.scene = await Scene.create({ seed, log: line => process.stderr.write(`${line}\n`) });
     }
 
@@ -58,12 +79,34 @@ class Session {
         this.time = time;
     }
 
+    public async connect(options: {
+        host?: string;
+        gamePort: number;
+        adminPort?: number;
+        username: string;
+        password: string;
+    }): Promise<void> {
+        this.assertIdle();
+        this.live = await LiveSession.connect({ ...options, log: line => process.stderr.write(`${line}\n`) });
+        this.player = this.live.player;
+        this.time = this.live.time;
+    }
+
     public async destroy(): Promise<void> {
         const scene = this.scene;
+        const live = this.live;
         this.scene = null;
+        this.live = null;
         this.player = null;
         this.time = null;
         await scene?.destroy();
+        await live?.disconnect();
+    }
+
+    private assertIdle(): void {
+        if (this.scene || this.live) {
+            throw new Error('A session already exists. Call scene_destroy or live_disconnect first.');
+        }
     }
 }
 
@@ -163,6 +206,108 @@ export const createHarnessServer = (): McpServer => {
         await session.destroy();
         return json({ destroyed: true });
     });
+
+    server.registerTool(
+        'live_connect',
+        {
+            description:
+                "Attach to a server that is already running and ticking on its own, as a second player. Needs an existing account. With adminPort set (the server's adminPort config), the admin_* tools become available.",
+            inputSchema: {
+                host: z.string().optional(),
+                gamePort: z.number().int(),
+                adminPort: z.number().int().optional(),
+                username: z.string(),
+                password: z.string(),
+            },
+        },
+        async options => {
+            await session.connect(options);
+            return json(await session.channels.player.look());
+        },
+    );
+
+    server.registerTool('live_disconnect', { description: 'Log the live client out and detach.', inputSchema: {} }, async () => {
+        await session.destroy();
+        return json({ disconnected: true });
+    });
+
+    server.registerTool(
+        'admin_status',
+        { description: "Admin. The live server's current tick and who is online.", inputSchema: {} },
+        async () => json(await session.admin.status()),
+    );
+
+    server.registerTool(
+        'admin_truth',
+        {
+            description: 'Admin. Server-side state of a player on the live server; defaults to the harness player.',
+            inputSchema: { username: z.string().optional() },
+        },
+        async ({ username }) => json(await session.admin.truth(username ?? session.liveUsername)),
+    );
+
+    server.registerTool(
+        'admin_spawn_npc',
+        {
+            description: 'Admin. Spawn an NPC by key or game id at a tile on the live server.',
+            inputSchema: { npc: z.union([z.string(), z.number().int()]), at: position, face: z.string().optional() },
+        },
+        async ({ npc, at, face }) => json(await session.admin.spawnNpc(npc, at, face)),
+    );
+
+    server.registerTool(
+        'admin_spawn_object',
+        {
+            description: 'Admin. Spawn a landscape object by game id at a tile on the live server.',
+            inputSchema: {
+                id: z.number().int(),
+                at: position,
+                type: z.number().int().optional(),
+                orientation: z.number().int().optional(),
+            },
+        },
+        async object => json(await session.admin.spawnObject(object)),
+    );
+
+    server.registerTool(
+        'admin_give_item',
+        {
+            description: "Admin. Put an item in a player's inventory; defaults to the harness player.",
+            inputSchema: {
+                username: z.string().optional(),
+                item: z.union([z.number().int(), z.object({ itemId: z.number().int(), amount: z.number().int() })]),
+            },
+        },
+        async ({ username, item }) => json(await session.admin.giveItem(username ?? session.liveUsername, item)),
+    );
+
+    server.registerTool(
+        'admin_set_skill',
+        {
+            description: "Admin. Set a player's skill level; defaults to the harness player.",
+            inputSchema: { username: z.string().optional(), skill: z.string(), level: z.number().int().min(1).max(99) },
+        },
+        async ({ username, skill, level }) =>
+            json(await session.admin.setSkill(username ?? session.liveUsername, skill as SkillName, level)),
+    );
+
+    server.registerTool(
+        'admin_teleport',
+        {
+            description: 'Admin. Teleport a player to a tile; defaults to the harness player.',
+            inputSchema: { username: z.string().optional(), at: position },
+        },
+        async ({ username, at }) => json(await session.admin.teleport(username ?? session.liveUsername, at)),
+    );
+
+    server.registerTool(
+        'admin_message',
+        {
+            description: 'Admin. Send a chatbox message to a player, e.g. to tell a person watching in another client what to try.',
+            inputSchema: { username: z.string(), text: z.string() },
+        },
+        async ({ username, text }) => json(await session.admin.message(username, text)),
+    );
 
     server.registerTool(
         'player_look',

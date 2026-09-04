@@ -17,4 +17,8 @@ export interface GameServerConfig {
     bypassTeleportRequirements?: boolean;
     playerSavePath?: string;
     cacheDir?: string;
+    /**
+     * Loopback port for the privileged admin channel. Unset means the channel is never opened.
+     */
+    adminPort?: number;
 }

@@ -3,27 +3,9 @@ import type { ManualTickDriver } from '@engine/world/tick-driver';
 import type { World } from '@engine/world/world';
 import type { ClientProcess } from './client/client-process';
 
-export interface Observation {
-    tick: number;
-    type: string;
-    [field: string]: unknown;
-}
+import { type Advance, type Clock, type Observation, type Until, type UntilOptions, advanceUntil } from './clock';
 
-export interface Advance {
-    tick: number;
-    observations: Observation[];
-}
-
-export interface UntilOptions {
-    observation: string;
-    where?: Record<string, unknown>;
-    maxTicks: number;
-}
-
-export interface Until extends Advance {
-    matched: boolean;
-    ticksElapsed: number;
-}
+export type { Advance, Observation, Until, UntilOptions } from './clock';
 
 interface ClientTickResult {
     gameStatus: number;
@@ -53,7 +35,7 @@ const IO_WAIT_TIMEOUT_MS = 15000;
  * Given the same seed and the same inputs, both sides pass through exactly the same states in exactly the same
  * order, however fast or slow the machine is.
  */
-export class Lockstep {
+export class Lockstep implements Clock {
     public constructor(
         private readonly world: World,
         private readonly tickDriver: ManualTickDriver,
@@ -73,20 +55,8 @@ export class Lockstep {
         return { tick: this.world.currentTick, observations };
     }
 
-    /**
-     * Advances one tick at a time until an observation of the given type (and fields) appears, or the budget is
-     * spent. `ticksElapsed` is the number that makes a good hard assertion afterwards.
-     */
-    public async until(options: UntilOptions): Promise<Until> {
-        const observations: Observation[] = [];
-        for (let elapsed = 1; elapsed <= options.maxTicks; elapsed++) {
-            const stepObservations = await this.step();
-            observations.push(...stepObservations);
-            if (stepObservations.some(observation => matches(observation, options))) {
-                return { matched: true, ticksElapsed: elapsed, tick: this.world.currentTick, observations };
-            }
-        }
-        return { matched: false, ticksElapsed: options.maxTicks, tick: this.world.currentTick, observations };
+    public until(options: UntilOptions): Promise<Until> {
+        return advanceUntil(async () => ({ tick: this.world.currentTick, observations: await this.step() }), options);
     }
 
     /**
@@ -131,13 +101,3 @@ export class Lockstep {
         });
     }
 }
-
-const matches = (observation: Observation, options: UntilOptions): boolean => {
-    if (observation.type !== options.observation) {
-        return false;
-    }
-    if (!options.where) {
-        return true;
-    }
-    return Object.entries(options.where).every(([key, value]) => observation[key] === value);
-};

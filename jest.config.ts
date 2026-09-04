@@ -35,6 +35,7 @@ export default {
         '@engine/(.*)': '<rootDir>/src/engine/$1',
         '@server/(.*)': '<rootDir>/src/server/$1',
         '@plugins/(.*)': '<rootDir>/src/plugins/$1',
+        '@harness/(.*)': '<rootDir>/src/harness/$1',
     },
 
     // Indicates which provider should be used to instrument code for coverage

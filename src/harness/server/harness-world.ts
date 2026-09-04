@@ -7,8 +7,9 @@ import { join, resolve } from 'path';
 import { loadPackets } from '@engine/net/inbound-packet-handler';
 import { seedRandom, unseedRandom } from '@engine/util/rng';
 import { activateGameWorld } from '@engine/world';
-import { ManualTickDriver } from '@engine/world/tick-driver';
-import type { World } from '@engine/world/world';
+import { IntervalTickDriver, ManualTickDriver, type TickDriver } from '@engine/world/tick-driver';
+import { World } from '@engine/world/world';
+import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
 import { freePort } from '../util/ports';
 
@@ -18,6 +19,15 @@ export interface HarnessWorldOptions {
      */
     seed: number;
     /**
+     * `manual` (the default) ticks only when the harness says so; `realtime` ticks on the normal 600 ms timer, the
+     * way a server a person plays on does.
+     */
+    clock?: 'manual' | 'realtime';
+    /**
+     * Also open the privileged admin channel on a free loopback port.
+     */
+    admin?: boolean;
+    /**
      * Where the login and update servers' output goes. Defaults to being discarded.
      */
     log?: (line: string) => void;
@@ -25,8 +35,15 @@ export interface HarnessWorldOptions {
 
 export interface HarnessWorld {
     readonly world: World;
-    readonly tickDriver: ManualTickDriver;
+    /**
+     * Present only for a manual clock.
+     */
+    readonly tickDriver: ManualTickDriver | null;
     readonly gamePort: number;
+    /**
+     * Present only when the admin channel was requested.
+     */
+    readonly adminPort: number | null;
     readonly workDir: string;
     readonly saveDir: string;
     close(): Promise<void>;
@@ -146,14 +163,19 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         await loadPackets();
         seedRandom(options.seed);
 
-        const tickDriver = new ManualTickDriver();
+        const manual = options.clock !== 'realtime' ? new ManualTickDriver() : null;
+        const tickDriver: TickDriver = manual ?? new IntervalTickDriver(World.TICK_LENGTH);
         const world = await activateGameWorld(tickDriver);
         gateway = openGatewayServer(serverConfig.host, serverConfig.port);
 
+        const adminPort = options.admin ? await freePort() : null;
+        const admin = adminPort !== null ? await startAdminServer(adminPort) : null;
+
         return {
             world,
-            tickDriver,
+            tickDriver: manual,
             gamePort,
+            adminPort,
             workDir,
             saveDir,
             close: async () => {
@@ -161,6 +183,7 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
                 unseedRandom();
                 await Promise.all([
                     new Promise<void>(resolvePromise => gateway!.close(() => resolvePromise())),
+                    admin ? new Promise<void>(resolvePromise => admin.close(() => resolvePromise())) : Promise.resolve(),
                     stopChild(loginServer),
                     stopChild(updateServer),
                 ]);

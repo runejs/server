@@ -11,7 +11,8 @@
         "paths": {
             "@engine/*": ["./engine/*"],
             "@plugins/*": ["./plugins/*"],
-            "@server/*": ["./server/*"]
+            "@server/*": ["./server/*"],
+            "@harness/*": ["./harness/*"]
         },
         "parser": {
             "syntax": "typescript",

@@ -32,6 +32,11 @@ export const clientJar = (): string => {
 export interface ClientProcessOptions {
     configPath: string;
     /**
+     * Run the client loop on its own at 20 ms, for a server that ticks by itself. Default: lockstep, the loop
+     * runs only when told to.
+     */
+    realtime?: boolean;
+    /**
      * Where the client's stdout and stderr go. Defaults to being discarded.
      */
     log?: (line: string) => void;
@@ -63,7 +68,15 @@ export class ClientProcess {
         const jar = clientJar();
         const child = spawn(
             'java',
-            ['-Djava.awt.headless=true', `-Drunejs.client.config=${options.configPath}`, '-cp', jar, 'org.runejs.harness.HarnessMain', '0'],
+            [
+                '-Djava.awt.headless=true',
+                `-Drunejs.client.config=${options.configPath}`,
+                '-cp',
+                jar,
+                'org.runejs.harness.HarnessMain',
+                '0',
+                ...(options.realtime ? ['--realtime'] : []),
+            ],
             { cwd: clientDirectory(), stdio: ['ignore', 'pipe', 'pipe'] },
         );
 

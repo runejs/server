@@ -1,0 +1,235 @@
+import { mkdtempSync } from 'fs';
+import { createConnection, type Socket } from 'net';
+import { tmpdir } from 'os';
+import { join, resolve } from 'path';
+import { createInterface } from 'readline';
+
+import type { SkillName } from '@engine/world/actor/skills';
+import type { Item } from '@engine/world/items/item';
+import { type Advance, type Clock, type Observation, type Until, type UntilOptions, advanceUntil } from './clock';
+import { ensureClientCache } from './client/client-cache';
+import { writeClientConfig } from './client/client-config';
+import { ClientProcess } from './client/client-process';
+import { PlayerChannel } from './player';
+import type { PlayerTruth } from './truth';
+
+/**
+ * Live mode: the same headless client and the same Player channel, against a server that ticks on its own,
+ * such as the one a person is playing on in a window next door. Time is measured in real server ticks, counted
+ * from the sync updates the server sends at the end of every tick, so observations stay tick-tagged.
+ */
+
+const LOGIN_SCREEN = 10;
+const POLL_MS = 100;
+const STARTUP_TIMEOUT_MS = 90000;
+const LOGIN_TIMEOUT_MS = 30000;
+
+interface LiveStatus {
+    gameStatus: number;
+    inGame: boolean;
+    tick: number;
+    error: string | null;
+}
+
+interface LiveTickResult extends LiveStatus {
+    observations: Observation[];
+}
+
+export class LiveClock implements Clock {
+    private lastTick = 0;
+
+    public constructor(private readonly client: ClientProcess) {}
+
+    public get tick(): number {
+        return this.lastTick;
+    }
+
+    /**
+     * Waits for the server to complete `ticks` more ticks, then reports what the client observed meanwhile.
+     */
+    public async advance(ticks: number = 1): Promise<Advance> {
+        const result = await this.client.call<LiveTickResult>('tick', { ticks });
+        this.lastTick = result.tick;
+        return { tick: result.tick, observations: result.observations };
+    }
+
+    public until(options: UntilOptions): Promise<Until> {
+        return advanceUntil(() => this.advance(1), options);
+    }
+}
+
+/**
+ * The privileged admin channel of a running server, as the Director's methods.
+ */
+export class AdminClient {
+    private readonly pending = new Map<number, { resolve: (value: any) => void; reject: (error: Error) => void }>();
+    private nextId = 1;
+
+    private constructor(private readonly socket: Socket) {
+        createInterface({ input: socket }).on('line', line => this.receive(line));
+        socket.on('close', () => {
+            for (const waiting of this.pending.values()) {
+                waiting.reject(new Error('The admin connection closed.'));
+            }
+            this.pending.clear();
+        });
+    }
+
+    public static connect(port: number, host: string = '127.0.0.1'): Promise<AdminClient> {
+        return new Promise((resolvePromise, reject) => {
+            const socket = createConnection({ host, port });
+            socket.setNoDelay(true);
+            socket.once('connect', () => resolvePromise(new AdminClient(socket)));
+            socket.once('error', reject);
+        });
+    }
+
+    public call<T = any>(op: string, params: Record<string, unknown> = {}): Promise<T> {
+        const id = this.nextId++;
+        return new Promise<T>((resolvePromise, reject) => {
+            this.pending.set(id, { resolve: resolvePromise, reject });
+            this.socket.write(`${JSON.stringify({ id, op, ...params })}\n`);
+        });
+    }
+
+    public status(): Promise<{
+        tick: number;
+        players: Array<{ username: string; position: { x: number; y: number; level: number }; rights: string }>;
+    }> {
+        return this.call('status');
+    }
+
+    public truth(username: string): Promise<PlayerTruth> {
+        return this.call('truth', { username });
+    }
+
+    public spawnNpc(npc: string | number, at: { x: number; y: number; level?: number }, face?: string) {
+        return this.call('spawn_npc', { npc, at, face });
+    }
+
+    public spawnObject(object: { id: number; at: { x: number; y: number; level?: number }; type?: number; orientation?: number }) {
+        return this.call('spawn_object', object);
+    }
+
+    public giveItem(username: string, item: number | Item) {
+        return this.call('give_item', { username, item });
+    }
+
+    public setSkill(username: string, skill: SkillName, level: number) {
+        return this.call('set_skill', { username, skill, level });
+    }
+
+    public teleport(username: string, at: { x: number; y: number; level?: number }) {
+        return this.call('teleport', { username, at });
+    }
+
+    public message(username: string, text: string) {
+        return this.call('message', { username, text });
+    }
+
+    public close(): void {
+        this.socket.destroy();
+    }
+
+    private receive(line: string): void {
+        let parsed: { id?: number; result?: unknown; error?: string };
+        try {
+            parsed = JSON.parse(line);
+        } catch {
+            return;
+        }
+        const waiting = parsed.id === undefined ? undefined : this.pending.get(parsed.id);
+        if (!waiting) {
+            return;
+        }
+        this.pending.delete(parsed.id!);
+        if (parsed.error !== undefined) {
+            waiting.reject(new Error(parsed.error));
+        } else {
+            waiting.resolve(parsed.result);
+        }
+    }
+}
+
+export interface LiveOptions {
+    host?: string;
+    gamePort: number;
+    /**
+     * The server's admin channel, if it has one configured. Without it there is no Director: only the player.
+     */
+    adminPort?: number;
+    username: string;
+    password: string;
+    log?: (line: string) => void;
+}
+
+const sleep = (ms: number) => new Promise<void>(resolvePromise => setTimeout(resolvePromise, ms));
+
+export class LiveSession {
+    private constructor(
+        private readonly client: ClientProcess,
+        public readonly username: string,
+        public readonly player: PlayerChannel,
+        public readonly time: LiveClock,
+        public readonly admin: AdminClient | null,
+    ) {}
+
+    /**
+     * Launches a live client against a running server and logs it in. The account must already exist, or be one
+     * the server will create without a character-design step; a brand-new account's design screen would otherwise
+     * sit over the game view.
+     */
+    public static async connect(options: LiveOptions): Promise<LiveSession> {
+        const host = options.host ?? '127.0.0.1';
+        const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));
+        const configDir = mkdtempSync(join(tmpdir(), 'runejs-live-'));
+        const configPath = writeClientConfig(configDir, {
+            serverAddress: host,
+            gamePort: options.gamePort,
+            cacheDir,
+            username: options.username,
+            password: options.password,
+        });
+
+        const client = await ClientProcess.launch({ configPath, realtime: true, log: options.log });
+        try {
+            await LiveSession.waitFor(client, status => status.gameStatus === LOGIN_SCREEN, STARTUP_TIMEOUT_MS, 'reach the login screen');
+            await client.call('login');
+            await LiveSession.waitFor(client, status => status.inGame, LOGIN_TIMEOUT_MS, 'enter the game');
+        } catch (error) {
+            await client.close();
+            throw error;
+        }
+
+        const admin = options.adminPort !== undefined ? await AdminClient.connect(options.adminPort, host) : null;
+        const time = new LiveClock(client);
+        await time.advance(1);
+        return new LiveSession(client, options.username, new PlayerChannel(client), time, admin);
+    }
+
+    public async disconnect(): Promise<void> {
+        this.admin?.close();
+        await this.client.close();
+    }
+
+    private static async waitFor(
+        client: ClientProcess,
+        done: (status: LiveStatus) => boolean,
+        timeoutMs: number,
+        what: string,
+    ): Promise<void> {
+        const deadline = Date.now() + timeoutMs;
+        let status: LiveStatus | null = null;
+        while (Date.now() < deadline) {
+            status = await client.call<LiveStatus>('status');
+            if (done(status)) {
+                return;
+            }
+            if (status.gameStatus >= 1000) {
+                throw new Error(`The client failed: ${status.error ?? 'unknown error'}.`);
+            }
+            await sleep(POLL_MS);
+        }
+        throw new Error(`The live client did not ${what} within ${timeoutMs} ms; last status ${JSON.stringify(status)}.`);
+    }
+}

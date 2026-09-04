@@ -1,0 +1,152 @@
+import { type Server, type Socket, createServer } from 'net';
+import { createInterface } from 'readline';
+
+import { type Player, Rights } from '@engine/world/actor/player/player';
+import type { SkillName } from '@engine/world/actor/skills';
+import type { Direction } from '@engine/world/direction';
+import type { Item } from '@engine/world/items/item';
+import { Position } from '@engine/world/position';
+import { activeWorld } from '@engine/world';
+import { playerTruth } from '@harness/truth';
+import { logger } from '@runejs/common';
+import type { LandscapeObject } from '@runejs/filestore';
+
+/**
+ * A privileged, loopback-only channel into a running game world: the Director's powers, against live players.
+ *
+ * One JSON object per line each way. A request is `{ id, op, ...params }`; the reply is `{ id, result }` or
+ * `{ id, error }`. It exists so that a harness, or a person with a second client, can set up and verify a situation
+ * on a server that is ticking normally. It never speaks the game protocol and it is only opened when
+ * `adminPort` is configured.
+ */
+
+interface AdminRequest {
+    id?: number;
+    op?: string;
+    [param: string]: unknown;
+}
+
+type Tile = { x: number; y: number; level?: number };
+
+const position = (at: Tile): Position => new Position(at.x, at.y, at.level ?? 0);
+
+const requirePlayer = (username: unknown): Player => {
+    if (typeof username !== 'string') {
+        throw new Error('username is required');
+    }
+    const player = activeWorld.findPlayer(username);
+    if (!player) {
+        throw new Error(`No player named ${username} is online`);
+    }
+    return player;
+};
+
+const requireTile = (at: unknown): Tile => {
+    const tile = at as Tile | undefined;
+    if (!tile || typeof tile.x !== 'number' || typeof tile.y !== 'number') {
+        throw new Error('at must be { x, y, level? }');
+    }
+    return tile;
+};
+
+export const handleAdminRequest = async (request: AdminRequest): Promise<unknown> => {
+    switch (request.op) {
+        case 'status':
+            return {
+                tick: activeWorld.currentTick,
+                players: activeWorld.playerList
+                    .filter(player => player !== null)
+                    .map(player => ({
+                        username: player.username,
+                        position: { x: player.position.x, y: player.position.y, level: player.position.level },
+                        rights: Rights[player.rights],
+                    })),
+            };
+        case 'truth':
+            return playerTruth(requirePlayer(request.username));
+        case 'spawn_npc': {
+            const npc = await activeWorld.spawnNpc(
+                request.npc as string | number,
+                position(requireTile(request.at)),
+                ((request.face as string | undefined) ?? 'SOUTH') as Direction,
+            );
+            return { index: npc.worldIndex, id: npc.id, key: npc.key };
+        }
+        case 'spawn_object': {
+            const at = requireTile(request.at);
+            const object = {
+                objectId: request.id as number,
+                x: at.x,
+                y: at.y,
+                level: at.level ?? 0,
+                type: (request.type as number | undefined) ?? 10,
+                orientation: (request.orientation as number | undefined) ?? 0,
+            } as LandscapeObject;
+            activeWorld.globalInstance.spawnGameObject(object);
+            return object;
+        }
+        case 'give_item': {
+            const player = requirePlayer(request.username);
+            const item = request.item as number | Item;
+            if (!player.giveItem(item)) {
+                throw new Error(`${player.username}'s inventory is full`);
+            }
+            return playerTruth(player).player.inventory;
+        }
+        case 'set_skill': {
+            const player = requirePlayer(request.username);
+            const skill = request.skill as SkillName;
+            const level = request.level as number;
+            const exp = player.skills.getExpForLevel(level);
+            player.skills.setLevel(skill, level);
+            player.skills.setExp(skill, exp);
+            player.outgoingPackets.updateSkill(player.skills.getSkillId(skill), level, exp);
+            return { skill, level, exp };
+        }
+        case 'teleport': {
+            const player = requirePlayer(request.username);
+            player.teleport(position(requireTile(request.at)));
+            return playerTruth(player).player.position;
+        }
+        case 'message': {
+            const player = requirePlayer(request.username);
+            player.sendMessage(String(request.text ?? ''));
+            return { sent: true };
+        }
+        default:
+            throw new Error(`Unknown op: ${String(request.op)}`);
+    }
+};
+
+const serve = (socket: Socket): void => {
+    socket.setNoDelay(true);
+    createInterface({ input: socket }).on('line', async line => {
+        if (line.trim().length === 0) {
+            return;
+        }
+        let request: AdminRequest = {};
+        try {
+            request = JSON.parse(line);
+            const result = await handleAdminRequest(request);
+            socket.write(`${JSON.stringify({ id: request.id, result })}\n`);
+        } catch (error) {
+            socket.write(`${JSON.stringify({ id: request.id, error: (error as Error).message })}\n`);
+        }
+    });
+    socket.on('error', error => logger.warn(`Admin connection error: ${error.message}`));
+};
+
+/**
+ * Opens the admin channel on the loopback interface only. Anything that can reach it owns the world.
+ */
+export const startAdminServer = (port: number): Promise<Server> =>
+    new Promise((resolve, reject) => {
+        const server = createServer(serve);
+        server.once('error', reject);
+        server.listen(port, '127.0.0.1', () => {
+            const address = server.address();
+            const bound = address && typeof address !== 'string' ? address.port : port;
+            logger.warn(`Admin channel listening @ 127.0.0.1:${bound} — privileged, loopback only.`);
+            resolve(server);
+        });
+    });

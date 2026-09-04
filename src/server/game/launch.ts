@@ -1,6 +1,7 @@
 import { loadPackets } from '@engine/net/inbound-packet-handler';
 import { watchForChanges, watchSource } from '@engine/util/watch';
 import { activateGameWorld } from '@engine/world';
+import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
 
 /**
@@ -20,6 +21,10 @@ export async function launchGameServer(): Promise<void> {
     }
 
     openGatewayServer(serverConfig.host, serverConfig.port);
+
+    if (serverConfig.adminPort) {
+        await startAdminServer(serverConfig.adminPort);
+    }
 
     watchSource('src/').subscribe(() => world.saveOnlinePlayers());
     watchForChanges('dist/plugins/', /[/\\]plugins[/\\]/);

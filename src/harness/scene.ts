@@ -1,11 +1,8 @@
-import { mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync } from 'fs';
 import { join, resolve } from 'path';
 
-import { type Player, Rights } from '@engine/world/actor/player/player';
-import { type PlayerSave, defaultAppearance, defaultSettings } from '@engine/world/actor/player/player-data';
-import { type SkillName, Skills, skillDetails } from '@engine/world/actor/skills';
+import type { Player } from '@engine/world/actor/player/player';
 import type { Direction } from '@engine/world/direction';
-import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -14,7 +11,9 @@ import { writeClientConfig } from './client/client-config';
 import { ClientProcess } from './client/client-process';
 import { PlayerChannel } from './player';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
+import { type PlayerPlacement, writePlacedSave } from './save';
 import { Lockstep } from './time';
+import { type PlayerTruth, playerTruth } from './truth';
 
 export interface SceneOptions {
     seed: number;
@@ -24,32 +23,12 @@ export interface SceneOptions {
     log?: (line: string) => void;
 }
 
-export interface PlayerPlacement {
-    at?: { x: number; y: number; level?: number };
-    /**
-     * Skill levels; experience is set to the minimum for each level.
-     */
-    skills?: Partial<Record<SkillName, number>>;
-    /**
-     * Inventory contents, slot by slot from the first. A bare number is one of that item.
-     */
-    inventory?: Array<number | Item>;
-    rights?: 'user' | 'admin';
-}
+export type { PlayerPlacement } from './save';
 
-export interface SceneTruth {
-    tick: number;
-    player: {
-        position: { x: number; y: number; level: number };
-        inventory: Array<{ slot: number; itemId: number; amount: number }>;
-        skills: Record<string, { level: number; exp: number }>;
-    };
-}
+export type SceneTruth = PlayerTruth;
 
 const HARNESS_USERNAME = 'harness';
 const HARNESS_PASSWORD = 'harness';
-const DEFAULT_SPAWN = { x: 3231, y: 3239, level: 0 };
-const INVENTORY_SIZE = 28;
 /**
  * Starting up and logging in are paced by I/O to the update and login servers, not by ticks, so these budgets are
  * deliberately generous: a cold client needs a few hundred steps just to check its cache against the update server.
@@ -138,7 +117,7 @@ export class Scene {
         this.assertNotBegun('begin');
         this.begun = true;
 
-        this.writeSave();
+        writePlacedSave(this.harness.saveDir, HARNESS_USERNAME, this.placement);
         const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));
         const clientDir = join(this.harness.workDir, 'client');
         mkdirSync(clientDir, { recursive: true });
@@ -151,7 +130,7 @@ export class Scene {
         });
 
         this.client = await ClientProcess.launch({ configPath, log: this.options.log });
-        const time = new Lockstep(this.harness.world, this.harness.tickDriver, this.client, () => this.serverPlayer()?.socket ?? null);
+        const time = new Lockstep(this.harness.world, this.harness.tickDriver!, this.client, () => this.serverPlayer()?.socket ?? null);
 
         await this.reachLoginScreen(time);
         await this.client.call('login');
@@ -170,23 +149,7 @@ export class Scene {
         if (!player) {
             throw new Error('The harness player is not in the world.');
         }
-        const skills: SceneTruth['player']['skills'] = {};
-        player.skills.values.forEach((value, index) => {
-            const detail = skillDetails[index];
-            if (detail) {
-                skills[detail.name.toLowerCase()] = { level: value.level, exp: value.exp };
-            }
-        });
-        return {
-            tick: this.harness.world.currentTick,
-            player: {
-                position: { x: player.position.x, y: player.position.y, level: player.position.level },
-                inventory: player.inventory.items
-                    .map((item, slot) => (item ? { slot, itemId: item.itemId, amount: item.amount } : null))
-                    .filter((item): item is { slot: number; itemId: number; amount: number } => item !== null),
-                skills,
-            },
-        };
+        return playerTruth(player);
     }
 
     public async destroy(): Promise<void> {
@@ -244,50 +207,6 @@ export class Scene {
             }
         }
         throw new Error(`The client had not ${what} within ${LOGIN_STEP_BUDGET} steps.`);
-    }
-
-    /**
-     * The harness account's save, built from the placement. Everything not placed is what a brand-new player gets.
-     */
-    private writeSave(): void {
-        const { at, skills: skillLevels, inventory, rights } = this.placement;
-
-        const skills = new Skills(null as never);
-        for (const [skill, level] of Object.entries(skillLevels ?? {})) {
-            const skillName = skill as SkillName;
-            skills.setLevel(skillName, level!);
-            skills.setExp(skillName, skills.getExpForLevel(level!));
-        }
-
-        const items: (Item | null)[] = new Array(INVENTORY_SIZE).fill(null);
-        (inventory ?? []).forEach((item, slot) => {
-            if (slot >= INVENTORY_SIZE) {
-                throw new Error(`The inventory holds ${INVENTORY_SIZE} items; ${inventory!.length} were placed.`);
-            }
-            items[slot] = typeof item === 'number' ? { itemId: item, amount: 1 } : item;
-        });
-
-        const save: PlayerSave = {
-            username: HARNESS_USERNAME,
-            passwordHash: '',
-            rights: rights === 'admin' ? Rights.ADMIN : Rights.USER,
-            position: { x: at?.x ?? DEFAULT_SPAWN.x, y: at?.y ?? DEFAULT_SPAWN.y, level: at?.level ?? DEFAULT_SPAWN.level },
-            lastLogin: { date: new Date(), address: '127.0.0.1' },
-            appearance: defaultAppearance(),
-            inventory: items,
-            bank: [],
-            equipment: [],
-            skills: skills.values,
-            settings: defaultSettings(),
-            savedMetadata: { tutorialProgress: 0, tutorialComplete: true },
-            questList: [],
-            musicTracks: [],
-            achievements: [],
-            friendsList: [],
-            ignoreList: [],
-        };
-
-        writeFileSync(join(this.harness.saveDir, `${HARNESS_USERNAME}.json`), JSON.stringify(save, null, 4));
     }
 
     private assertNotBegun(action: string): void {
