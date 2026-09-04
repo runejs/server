@@ -127,6 +127,13 @@ export class AdminClient {
         return this.call('message', { username, text });
     }
 
+    /**
+     * Logs a player out server-side, which also clears a ghost left by a client that died without disconnecting.
+     */
+    public kick(username: string) {
+        return this.call('kick', { username });
+    }
+
     public close(): void {
         this.socket.destroy();
     }

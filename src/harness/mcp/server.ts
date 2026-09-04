@@ -310,6 +310,15 @@ export const createHarnessServer = (): McpServer => {
     );
 
     server.registerTool(
+        'admin_kick',
+        {
+            description: 'Admin. Log a player out server-side; clears a ghost left by a client that died without disconnecting.',
+            inputSchema: { username: z.string() },
+        },
+        async ({ username }) => json(await session.admin.kick(username)),
+    );
+
+    server.registerTool(
         'player_look',
         {
             description:

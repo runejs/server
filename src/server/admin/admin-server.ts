@@ -113,6 +113,11 @@ export const handleAdminRequest = async (request: AdminRequest): Promise<unknown
             player.sendMessage(String(request.text ?? ''));
             return { sent: true };
         }
+        case 'kick': {
+            const player = requirePlayer(request.username);
+            player.logout();
+            return { kicked: player.username };
+        }
         default:
             throw new Error(`Unknown op: ${String(request.op)}`);
     }
