@@ -1,0 +1,113 @@
+import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
+import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { itemIds } from '@engine/world/config/item-ids';
+import { action as pullLever, FLOUR_BIN_CONFIG } from './hopper-controls.plugin';
+import { action as fillHopper, MILL_FLOUR, MILL_GRAIN } from './hopper.plugin';
+
+/**
+ * The mill in the order a player uses it: grain into the hopper upstairs, pull the lever, flour waits in the bin.
+ */
+describe('the mill', () => {
+    const hopper = { objectId: 2714, x: 3166, y: 3307, level: 2 };
+    const controls = { objectId: 2718, x: 3166, y: 3305, level: 2 };
+
+    let harness: ReturnType<typeof createPlayerHarness>;
+
+    const useGrainOnHopper = () =>
+        fillHopper({
+            player: harness.player,
+            object: hopper,
+            objectConfig: { name: 'Hopper' },
+            item: { itemId: itemIds.grain, amount: 1 },
+            position: harness.player.position,
+        } as unknown as ItemOnObjectAction);
+
+    const operate = () =>
+        pullLever({
+            player: harness.player,
+            object: controls,
+            objectConfig: { name: 'Hopper controls' },
+            position: harness.player.position,
+            option: 'operate',
+        } as unknown as ObjectInteractionAction);
+
+    beforeEach(() => {
+        harness = createPlayerHarness({ inventory: [itemIds.grain] });
+    });
+
+    describe('grain used on the hopper', () => {
+        beforeEach(async () => {
+            useGrainOnHopper();
+            await harness.advance(1);
+        });
+
+        it('takes the grain a tick later', () => {
+            expect(harness.carried()).toEqual([]);
+        });
+
+        it('remembers the grain in the hopper', () => {
+            expect(harness.player.savedMetadata[MILL_GRAIN]).toBe(1);
+        });
+
+        it('tells the player to pull the lever', () => {
+            expect(harness.player.sendMessage).toHaveBeenCalledWith(
+                'You put the grain in the hopper. You should now pull the lever nearby to operate',
+            );
+        });
+
+        it('leaves the player free to move on', () => {
+            expect(harness.delayManager.isDelayed()).toBe(false);
+        });
+    });
+
+    describe('grain used on a hopper that already holds some', () => {
+        beforeEach(async () => {
+            harness.player.savedMetadata[MILL_GRAIN] = 1;
+            useGrainOnHopper();
+            await harness.advance(1);
+        });
+
+        it('keeps the grain', () => {
+            expect(harness.carried()).toEqual([itemIds.grain]);
+        });
+
+        it('says so', () => {
+            expect(harness.player.sendMessage).toHaveBeenCalledWith('There is already grain in the hopper.');
+        });
+    });
+
+    describe('the lever with grain in the hopper', () => {
+        beforeEach(async () => {
+            useGrainOnHopper();
+            await harness.advance(1);
+            operate();
+            await harness.advance(1);
+        });
+
+        it('turns the grain into flour waiting in the bin', () => {
+            expect(harness.player.savedMetadata[MILL_FLOUR]).toBe(1);
+            expect(harness.player.savedMetadata[MILL_GRAIN]).toBe(0);
+        });
+
+        it('shows the flour in the bin', () => {
+            expect(harness.player.outgoingPackets.updateClientConfig).toHaveBeenCalledWith(FLOUR_BIN_CONFIG, 1);
+        });
+
+        it('describes the grain sliding down', () => {
+            expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the hopper. The grain slide down the chute.');
+        });
+    });
+
+    describe('the lever with an empty hopper', () => {
+        beforeEach(async () => {
+            operate();
+            await harness.advance(1);
+        });
+
+        it('does nothing interesting', () => {
+            expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the hopper. Nothing interesting happens.');
+            expect(harness.player.savedMetadata[MILL_FLOUR]).toBeUndefined();
+        });
+    });
+});

@@ -1,47 +1,74 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
+import { random, randomBetween } from '@engine/util/rng';
+import type { Npc } from '@engine/world/actor/npc';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { itemIds } from '@engine/world/config/item-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 
-const initAction: npcInitActionHandler = ({ npc }) => {
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    // setInterval(() => {
-    //     if(Math.random() >= 0.66) {
-    //         npc.say(`Baa!`);
-    //         npc.playSound(soundIds.sheepBaa, 4);
-    //     }
-    // }, (Math.floor(Math.random() * 20) + 10) * World.TICK_LENGTH);
+/**
+ * Shearing takes a tick, during which the player is delayed; the sheep gets away one time in three.
+ */
+const SHEAR_TICKS = 1;
+const ESCAPE_CHANCE = 1 / 3;
+const ESCAPE_STEPS = 5;
+/**
+ * A shorn sheep grows its wool back after this many ticks; a sheep bleats about this often, one time in three.
+ */
+const WOOL_MIN_TICKS = 10;
+const WOOL_MAX_TICKS = 29;
+const BLEAT_CHANCE = 1 / 3;
+
+/**
+ * An NPC's own scripts run on its queue, so a wait ends with the NPC: the queue rejects when it is destroyed.
+ */
+const npcWait = async (npc: Npc, ticks: number): Promise<boolean> => {
+    try {
+        await npc.tickQueue.requestTicks({ ticks });
+        return npc.exists;
+    } catch {
+        return false;
+    }
 };
 
-export const shearAction: itemOnNpcActionHandler = ({ player, npc }) => {
-    player.busy = true;
+/**
+ * Every so often a sheep bleats, each at its own rhythm, for as long as it exists.
+ */
+export const bleat = async (npc: Npc): Promise<void> => {
+    while (await npcWait(npc, randomBetween(WOOL_MIN_TICKS, WOOL_MAX_TICKS))) {
+        if (random() < BLEAT_CHANCE) {
+            npc.say(`Baa!`);
+            npc.playSound(soundIds.sheepBaa, 4);
+        }
+    }
+};
+
+const initAction: npcInitActionHandler = ({ npc }) => {
+    bleat(npc);
+};
+
+export const shearAction: itemOnNpcActionHandler = async ({ player, npc }) => {
     player.playAnimation(animationIds.shearSheep);
     player.playSound(soundIds.shearSheep, 5);
-    // set to face position, so it does not look weird when the player walk away
+    // Face the player so it does not look odd once they walk away.
     npc.face(player.position);
+    player.delayManager.applyDelay(SHEAR_TICKS);
+    await player.tickQueue.requestTicks({ ticks: SHEAR_TICKS });
 
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    player.sendMessage('[debug] see issue #417');
-    // setTimeout(() => {
-    //     if(Math.random() >= 0.66) {
-    //         player.sendMessage('The sheep manages to get away from you!');
-    //         npc.forceMovement(player.faceDirection, 5);
-    //     } else {
-    //         player.sendMessage('You get some wool.');
-    //         player.giveItem(itemIds.wool);
-    //         npc.say('Baa!');
-    //         npc.playSound(soundIds.sheepBaa, 4);
-    //         npc.transformInto('rs:naked_sheep');
+    if (random() < ESCAPE_CHANCE) {
+        player.sendMessage('The sheep manages to get away from you!');
+        npc.forceMovement(player.faceDirection, ESCAPE_STEPS);
+        return;
+    }
 
-    //         setTimeout(() => {
-    //             npc.transformInto('rs:sheep');
-    //         }, (Math.floor(Math.random() * 20) + 10) * World.TICK_LENGTH);
-    //     }
-    //     player.busy = false;
-    // }, World.TICK_LENGTH);
+    player.sendMessage('You get some wool.');
+    player.giveItem(itemIds.wool);
+    npc.say('Baa!');
+    npc.playSound(soundIds.sheepBaa, 4);
+    npc.transformInto('rs:naked_sheep');
+    if (await npcWait(npc, randomBetween(WOOL_MIN_TICKS, WOOL_MAX_TICKS))) {
+        npc.transformInto('rs:sheep');
+    }
 };
 
 export default {

@@ -3,32 +3,30 @@ import { findItem } from '@engine/config/config-handler';
 import { getAllOreIds, getOreFromRock } from '@engine/world/config/harvestable-object';
 import { soundIds } from '@engine/world/config/sound-ids';
 
-const action: objectInteractionActionHandler = details => {
-    details.player.sendMessage('You examine the rock for ores.');
-    details.player.face(details.position);
-    const ore = getOreFromRock(details.object.objectId);
-    details.player.playSound(soundIds.oreEmpty, 7, 0);
+/**
+ * Examining a rock takes a few ticks, during which the player is delayed, before the answer comes.
+ */
+const PROSPECT_TICKS = 3;
 
+const action: objectInteractionActionHandler = async details => {
+    const { player } = details;
+    const ore = getOreFromRock(details.object.objectId);
     const itemConfigId = typeof ore.items === 'string' ? ore.items : ore.items[0].itemConfigId;
     const oreItem = findItem(itemConfigId);
 
     if (!oreItem) {
-        details.player.sendMessage('Sorry, something went wrong. Please report this to a developer.');
+        player.sendMessage('Sorry, something went wrong. Please report this to a developer.');
         return;
     }
 
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    details.player.sendMessage('[debug] see issue #417');
-    // setTimeout(() => {
-    //     if (!ore) {
-    //         details.player.sendMessage('There is current no ore available in this rock.');
-    //         return;
-    //     }
-    //     const oreName = oreItem.name.toLowerCase().replace(' ore', '');
+    player.sendMessage('You examine the rock for ores.');
+    player.face(details.position);
+    player.playSound(soundIds.oreEmpty, 7, 0);
+    player.delayManager.applyDelay(PROSPECT_TICKS);
+    await player.tickQueue.requestTicks({ ticks: PROSPECT_TICKS });
 
-    //     details.player.sendMessage(`This rock contains ${oreName}.`);
-    // }, World.TICK_LENGTH * 3);
+    const oreName = oreItem.name.toLowerCase().replace(' ore', '');
+    player.sendMessage(`This rock contains ${oreName}.`);
 };
 
 export default {

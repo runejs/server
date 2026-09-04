@@ -1,32 +1,28 @@
-import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { objectIds } from '@engine/world/config/object-ids';
 
-export const enterDungeon: objectInteractionActionHandler = details => {
-    const loc = details.player.position.clone();
-    loc.y += 6400;
-    details.player.playAnimation(animationIds.climbLadder);
+/**
+ * The dungeon lies 6400 tiles north of the overworld in the map, as it does in the cache.
+ */
+const DUNGEON_OFFSET_Y = 6400;
+/**
+ * Climbing plays the animation for a tick, during which the player is delayed, before arriving at the other end.
+ */
+const CLIMB_TICKS = 1;
 
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    details.player.sendMessage('[debug] see issue #417');
-    // setTimeout(() => {
-    //     details.player.teleport(loc);
-    // }, World.TICK_LENGTH);
+const climb = async ({ player }: ObjectInteractionAction, offsetY: number): Promise<void> => {
+    const destination = player.position.clone();
+    destination.y += offsetY;
+    player.playAnimation(animationIds.climbLadder);
+    player.delayManager.applyDelay(CLIMB_TICKS);
+    await player.tickQueue.requestTicks({ ticks: CLIMB_TICKS });
+    player.teleport(destination);
 };
 
-export const exitDungeon: objectInteractionActionHandler = details => {
-    const loc = details.player.position.clone();
-    loc.y -= 6400;
-    details.player.playAnimation(animationIds.climbLadder);
+export const enterDungeon: objectInteractionActionHandler = details => climb(details, DUNGEON_OFFSET_Y);
 
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    details.player.sendMessage('[debug] see issue #417');
-    // setTimeout(() => {
-    //     details.player.teleport(loc);
-    // }, World.TICK_LENGTH);
-};
+export const exitDungeon: objectInteractionActionHandler = details => climb(details, -DUNGEON_OFFSET_Y);
 
 export default {
     pluginId: 'rs:taverly_dungeon_ladder',

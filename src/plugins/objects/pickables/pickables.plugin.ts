@@ -1,53 +1,59 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
+import { random } from '@engine/util/rng';
 import { itemIds } from '@engine/world/config/item-ids';
 import { logger } from '@runejs/common';
 
-export const action: objectInteractionActionHandler = details => {
-    details.player.busy = true;
-    details.player.playAnimation(827);
-    let itemId: number;
-    let prefix = 'some';
-    switch (details.objectConfig.name) {
+const PICK_ANIMATION = 827;
+const PICK_SOUND = 2581;
+/**
+ * Picking takes one tick, during which the player is delayed: input is ignored and the crop cannot be picked
+ * twice, exactly as a normal delay behaves (see `docs/delays.md`).
+ */
+const PICK_TICKS = 1;
+/**
+ * How long a picked crop stays gone. Flax is the exception: it usually stays, and vanishes one time in ten.
+ */
+const REGROW_TICKS = 30;
+const FLAX_DEPLETION_CHANCE = 0.1;
+
+const pickable = (objectName: string | null | undefined): { itemId: number; prefix: string } => {
+    switch (objectName) {
         case 'Wheat':
-            itemId = itemIds.grain;
-            break;
+            return { itemId: itemIds.grain, prefix: 'some' };
         case 'Onion':
-            itemId = itemIds.onion;
-            prefix = 'an';
-            break;
+            return { itemId: itemIds.onion, prefix: 'an' };
         case 'Potato':
-            prefix = 'a';
-            itemId = itemIds.potato;
-            break;
+            return { itemId: itemIds.potato, prefix: 'a' };
         case 'Flax':
-            itemId = itemIds.flax;
-            break;
-        case 'Cabbage':
+            return { itemId: itemIds.flax, prefix: 'some' };
         default:
-            itemId = itemIds.cabbage;
-            break;
+            return { itemId: itemIds.cabbage, prefix: 'some' };
     }
+};
+
+export const action: objectInteractionActionHandler = async details => {
+    const { player, objectConfig, object, option } = details;
+    const { itemId, prefix } = pickable(objectConfig.name);
     const pickedItem = findItem(itemId);
 
     if (!pickedItem) {
         logger.warn(`Could not find item for pickable with id ${itemId}`);
-        details.player.busy = false;
         return;
     }
 
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    details.player.sendMessage('[debug] see issue #417');
-    // setTimeout(() => {
-    //     details.player.sendMessage(`You ${details.option} the ${(details.objectConfig.name || '').toLowerCase()} and receive ${prefix} ${pickedItem.name.toLowerCase()}.`);
-    //     details.player.playSound(2581, 7);
-    //     if (details.objectConfig.name !== 'Flax' || Math.floor(Math.random() * 10) === 1) {
-    //         details.player.instance.hideGameObjectTemporarily(details.object, 30);
-    //     }
-    //     details.player.giveItem(pickedItem.gameId);
-    //     details.player.busy = false;
-    // }, World.TICK_LENGTH);
+    player.playAnimation(PICK_ANIMATION);
+    player.delayManager.applyDelay(PICK_TICKS);
+    await player.tickQueue.requestTicks({ ticks: PICK_TICKS });
+
+    player.sendMessage(
+        `You ${option} the ${(objectConfig.name || '').toLowerCase()} and receive ${prefix} ${pickedItem.name.toLowerCase()}.`,
+    );
+    player.playSound(PICK_SOUND, 7);
+    if (objectConfig.name !== 'Flax' || random() < FLAX_DEPLETION_CHANCE) {
+        player.instance.hideGameObjectTemporarily(object, REGROW_TICKS);
+    }
+    player.giveItem(pickedItem.gameId);
 };
 
 export default {

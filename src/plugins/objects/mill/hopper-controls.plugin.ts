@@ -1,28 +1,38 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { MILL_FLOUR, MILL_GRAIN } from './hopper.plugin';
 
-export const action: objectInteractionActionHandler = details => {
-    details.player.busy = true;
-    details.player.playAnimation(3571);
-    details.player.playSound(2400, 5);
-    details.player.personalInstance.replaceGameObject(2722, details.object, 1);
+const OPERATE_ANIMATION = 3571;
+const OPERATE_SOUND = 2400;
+const LEVER_PULLED_OBJECT = 2722;
+/**
+ * Pulling the lever takes a tick, during which the player is delayed.
+ */
+const OPERATE_TICKS = 1;
+/**
+ * The client config the flour bin's model reads: 1 shows flour in it, 0 shows it empty.
+ */
+export const FLOUR_BIN_CONFIG = 695;
 
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    details.player.sendMessage('[debug] see issue #417');
-    // setTimeout(() => {
-    //     if (details.player.savedMetadata['mill-grain'] && details.player.savedMetadata['mill-grain'] >= 1) {
-    //         details.player.sendMessage(`You operate the hopper. The grain slide down the chute.`);
-    //         if (!details.player.savedMetadata['mill-flour']) {
-    //             details.player.savedMetadata['mill-flour'] = 0;
-    //         }
-    //         details.player.savedMetadata['mill-flour'] += details.player.savedMetadata['mill-grain'];
-    //         details.player.savedMetadata['mill-grain'] = 0;
-    //         details.player.outgoingPackets.updateClientConfig(695, 1);
-    //     } else {
-    //         details.player.sendMessage(`You operate the hopper. Nothing interesting happens.`);
-    //     }
-    //     details.player.busy = false;
-    // }, World.TICK_LENGTH);
+/**
+ * Whatever grain the player had in the hopper becomes flour waiting in the bin below.
+ */
+export const action: objectInteractionActionHandler = async details => {
+    const { player } = details;
+    player.playAnimation(OPERATE_ANIMATION);
+    player.playSound(OPERATE_SOUND, 5);
+    player.personalInstance.replaceGameObject(LEVER_PULLED_OBJECT, details.object, 1);
+    player.delayManager.applyDelay(OPERATE_TICKS);
+    await player.tickQueue.requestTicks({ ticks: OPERATE_TICKS });
+
+    const grain = player.savedMetadata[MILL_GRAIN] || 0;
+    if (grain < 1) {
+        player.sendMessage(`You operate the hopper. Nothing interesting happens.`);
+        return;
+    }
+    player.sendMessage(`You operate the hopper. The grain slide down the chute.`);
+    player.savedMetadata[MILL_FLOUR] = (player.savedMetadata[MILL_FLOUR] || 0) + grain;
+    player.savedMetadata[MILL_GRAIN] = 0;
+    player.outgoingPackets.updateClientConfig(FLOUR_BIN_CONFIG, 1);
 };
 
 export default {

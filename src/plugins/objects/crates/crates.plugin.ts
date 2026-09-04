@@ -1,27 +1,35 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem, widgets } from '@engine/config/config-handler';
+import { findItem } from '@engine/config/config-handler';
 import { random } from '@engine/util/rng';
 import { itemIds } from '@engine/world/config/item-ids';
 
-export const action: objectInteractionActionHandler = details => {
-    const veggies = [itemIds.onion, itemIds.grain, itemIds.cabbage];
-    details.player.busy = true;
-    details.player.playAnimation(827);
+const SEARCH_ANIMATION = 827;
+const FOUND_SOUND = 2581;
+/**
+ * Rummaging takes a tick, during which the player is delayed.
+ */
+const SEARCH_TICKS = 1;
+const REFILL_TICKS = 60;
+const VEGGIES = [itemIds.onion, itemIds.grain, itemIds.cabbage];
 
-    const pickedItem = findItem(veggies[Math.floor(random() * veggies.length)])!;
+/**
+ * Searching a crate turns up one vegetable; the crate is then empty for a while.
+ */
+export const action: objectInteractionActionHandler = async details => {
+    const { player, object } = details;
+    const pickedItem = findItem(VEGGIES[Math.floor(random() * VEGGIES.length)]);
+    if (!pickedItem) {
+        return;
+    }
 
-    details.player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, details.player.inventory);
+    player.playAnimation(SEARCH_ANIMATION);
+    player.delayManager.applyDelay(SEARCH_TICKS);
+    await player.tickQueue.requestTicks({ ticks: SEARCH_TICKS });
 
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    details.player.sendMessage('[debug] see issue #417');
-    // setTimeout(() => {
-    //     details.player.sendMessage(`You found a ${pickedItem.name.toLowerCase()} chest!.`);
-    //     details.player.playSound(2581, 7);
-    //     details.player.instance.hideGameObjectTemporarily(details.object, 60);
-    //     details.player.giveItem(pickedItem.gameId);
-    //     details.player.busy = false;
-    // }, World.TICK_LENGTH);
+    player.sendMessage(`You found a ${pickedItem.name.toLowerCase()} chest!.`);
+    player.playSound(FOUND_SOUND, 7);
+    player.instance.hideGameObjectTemporarily(object, REFILL_TICKS);
+    player.giveItem(pickedItem.gameId);
 };
 
 export default {
