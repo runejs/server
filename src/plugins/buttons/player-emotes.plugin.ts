@@ -1,5 +1,6 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { widgets } from '@engine/config/config-handler';
+import { reactNearby } from '@engine/world/actor/ambient/runner';
 import type { Player } from '@engine/world/actor/player/player';
 import { itemIds } from '@engine/world/config/item-ids';
 
@@ -180,6 +181,7 @@ export const handler: buttonActionHandler = details => {
         }
 
         player.playAnimation(emote.animationId);
+        reactNearby(player, emote.animationId);
 
         if (emote.graphicId !== undefined) {
             player.playGraphics({ id: emote.graphicId, height: 0 });

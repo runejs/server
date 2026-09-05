@@ -4,10 +4,16 @@ import type { DialogueGraph } from '@engine/world/actor/ambient/conversation';
  * Emotes the guards use, as the 2006 client names them.
  */
 export const EMOTE = {
+    yes: 855,
     think: 857,
+    bow: 858,
     angry: 859,
     cry: 860,
     laugh: 861,
+    cheer: 862,
+    wave: 863,
+    clap: 865,
+    dance: 866,
     yawn: 2111,
     salute: 2112,
     shrug: 2113,
@@ -311,6 +317,123 @@ export const GUARD_TOPICS: Record<string, DialogueGraph> = {
             theHand: { speaker: 'a', say: 'The hand. In your pocket.', next: [{ to: 'oh', weight: 1 }] },
             oh: { speaker: 'b', say: 'Oh. That.', animation: EMOTE.shrug, next: [] },
             nothing: { speaker: 'a', say: 'Nothing. Forget it.', face: 'away', next: [] },
+        },
+    },
+
+    /*
+     * Stories, told a chapter at a time. Each chapter's last beat marks it, and the next chapter is offered only
+     * after the mark, and only some minutes later, so the story unfolds for whoever keeps watching.
+     */
+
+    /** Ned, who is never seen and always asleep. */
+    ned1: {
+        start: 'seenNed',
+        beats: {
+            seenNed: { speaker: 'a', say: 'Seen Ned?', next: [{ to: 'asleep', weight: 1 }] },
+            asleep: { speaker: 'b', say: 'Asleep.', next: [{ to: 'again', weight: 1 }] },
+            again: { speaker: 'a', say: 'Again.', animation: EMOTE.shrug, next: [{ to: 'restingHisEyes', weight: 1 }] },
+            restingHisEyes: { speaker: 'b', say: "He says he's resting his eyes.", mark: 'ned1', next: [] },
+        },
+    },
+    ned2: {
+        start: 'stillResting',
+        beats: {
+            stillResting: { speaker: 'a', say: "Ned's eyes are still resting.", next: [{ to: 'sinceTuesday', weight: 1 }] },
+            sinceTuesday: { speaker: 'b', say: 'Since Tuesday.', next: [{ to: 'nedThink', weight: 1 }] },
+            nedThink: { speaker: 'a', animation: EMOTE.think, next: [{ to: 'putANote', weight: 1 }] },
+            putANote: { speaker: 'b', say: 'I put a note on him.', mark: 'ned2', next: [] },
+        },
+    },
+    ned3: {
+        start: 'noteIsGone',
+        beats: {
+            noteIsGone: { speaker: 'a', say: "The note's gone.", next: [{ to: 'nedStillThere', weight: 1 }] },
+            nedStillThere: { speaker: 'b', say: "Ned's still there.", next: [{ to: 'whoTookTheNote', weight: 1 }] },
+            whoTookTheNote: {
+                speaker: 'a',
+                say: 'So who took the note?',
+                next: [
+                    { to: 'noteShrug', weight: 1 },
+                    { to: 'theThieves', weight: 1 },
+                ],
+            },
+            noteShrug: { speaker: 'b', animation: EMOTE.shrug, mark: 'ned3', next: [] },
+            theThieves: { speaker: 'b', say: 'The thieves.', next: [{ to: 'thievesLaugh', weight: 1 }] },
+            thievesLaugh: { speaker: 'a', animation: EMOTE.laugh, mark: 'ned3', next: [] },
+        },
+    },
+    ned4: {
+        start: 'nedWokeUp',
+        beats: {
+            nedWokeUp: { speaker: 'a', say: 'Ned woke up.', next: [{ to: 'nedDidWhat', weight: 1 }] },
+            nedDidWhat: { speaker: 'b', say: 'Ned did what?', animation: EMOTE.panic, next: [{ to: 'askedTheYear', weight: 1 }] },
+            askedTheYear: { speaker: 'a', say: 'Asked what year it was.', next: [{ to: 'whatDidYouTellHim', weight: 1 }] },
+            whatDidYouTellHim: { speaker: 'b', say: 'What did you tell him?', next: [{ to: 'theTruth', weight: 1 }] },
+            theTruth: { speaker: 'a', say: 'The truth. He went back to sleep.', mark: 'ned4', next: [] },
+        },
+    },
+
+    /** The captain's inspection, which is always Friday. Told by a veteran to the recruit. */
+    inspection1: {
+        start: 'inspectingFriday',
+        beats: {
+            inspectingFriday: { speaker: 'a', say: "Captain's inspecting Friday.", next: [{ to: 'whichFriday', weight: 1 }] },
+            whichFriday: { speaker: 'b', say: 'Sir! Which Friday?', animation: EMOTE.salute, next: [{ to: 'aFriday', weight: 1 }] },
+            aFriday: { speaker: 'a', say: 'A Friday.', mark: 'inspection1', next: [] },
+        },
+    },
+    inspection2: {
+        start: 'polishedYourBoots',
+        beats: {
+            polishedYourBoots: { speaker: 'a', say: 'Polished your boots?', next: [{ to: 'twice', weight: 1 }] },
+            twice: { speaker: 'b', say: 'Twice, sir.', next: [{ to: 'polishThemAgain', weight: 1 }] },
+            polishThemAgain: { speaker: 'a', say: 'Polish them again.', mood: { b: -0.1 }, mark: 'inspection2', next: [] },
+        },
+    },
+    inspection3: {
+        start: 'postponed',
+        beats: {
+            postponed: { speaker: 'a', say: "Inspection's postponed.", next: [{ to: 'untilWhen', weight: 1 }] },
+            untilWhen: { speaker: 'b', say: 'Until when, sir?', next: [{ to: 'friday', weight: 1 }] },
+            friday: {
+                speaker: 'a',
+                say: 'Friday.',
+                mark: 'inspection3',
+                next: [
+                    { to: 'fridayCry', weight: 1 },
+                    { to: 'fridayThink', weight: 1 },
+                ],
+            },
+            fridayCry: { speaker: 'b', animation: EMOTE.cry, next: [] },
+            fridayThink: { speaker: 'b', animation: EMOTE.think, hold: 6, next: [] },
+        },
+    },
+    inspection4: {
+        start: 'wasThereEver',
+        beats: {
+            wasThereEver: { speaker: 'b', say: 'Sir, was there ever an inspection?', next: [{ to: 'longPause', weight: 1 }] },
+            longPause: { speaker: 'a', face: 'away', hold: 8, next: [{ to: 'no', weight: 1 }] },
+            no: { speaker: 'a', say: 'No.', next: [{ to: 'ohInspection', weight: 1 }] },
+            ohInspection: { speaker: 'b', say: 'Oh.', next: [{ to: 'bootsLookGood', weight: 1 }] },
+            bootsLookGood: { speaker: 'a', say: 'Boots look good, though.', mood: { b: 0.3 }, mark: 'inspection4', next: [] },
+        },
+    },
+
+    /** A bet about the road. */
+    bet1: {
+        start: 'betAStew',
+        beats: {
+            betAStew: { speaker: 'a', say: 'Bet you a stew nobody passes before noon.', next: [{ to: 'done', weight: 1 }] },
+            done: { speaker: 'b', say: 'Done.', mark: 'bet1', next: [] },
+        },
+    },
+    bet2: {
+        start: 'someonePassed',
+        beats: {
+            someonePassed: { speaker: 'a', say: 'Someone passed.', next: [{ to: 'wasItNoon', weight: 1 }] },
+            wasItNoon: { speaker: 'b', say: 'Was it noon?', next: [{ to: 'nearEnough', weight: 1 }] },
+            nearEnough: { speaker: 'a', say: 'Near enough.', next: [{ to: 'notNearEnough', weight: 1 }] },
+            notNearEnough: { speaker: 'b', say: 'Not near enough.', animation: EMOTE.angry, mark: 'bet2', next: [] },
         },
     },
 };

@@ -28,6 +28,10 @@ export interface Beat {
      */
     mood?: { a?: number; b?: number };
     /**
+     * Marks set on both sides when the beat is spoken; a story's next chapter is gated on the last one's mark.
+     */
+    mark?: string | string[];
+    /**
      * Ways onward. None: the conversation ends here.
      */
     next: Weighted<string>[];
@@ -53,6 +57,7 @@ export interface Party {
     wait(ticks: number): Promise<void>;
     face(target: Npc | 'away' | 'player'): void;
     nudgeMood(by: number): void;
+    mark(name: string): void;
 }
 
 export class Interrupted extends Error {
@@ -205,6 +210,10 @@ export class Conversation {
         }
         if (beat.mood?.b) {
             this.b.nudgeMood(beat.mood.b);
+        }
+        for (const mark of beat.mark === undefined ? [] : Array.isArray(beat.mark) ? beat.mark : [beat.mark]) {
+            this.a.mark(mark);
+            this.b.mark(mark);
         }
     }
 }

@@ -30,7 +30,19 @@ export type StateDefinition =
     | { kind: 'post'; wait: [number, number] }
     | { kind: 'fidget'; beats: Weighted<SoloBeat[]>[] }
     | { kind: 'patrol'; points: { x: number; y: number }[]; pause: [number, number] }
-    | { kind: 'notice'; within: number; lines: string[]; chance: number; hold: number; again: number }
+    | {
+          kind: 'notice';
+          within: number;
+          lines: string[];
+          chance: number;
+          hold: number;
+          again: number;
+          /**
+           * Lines for a player the character has noticed at least `after` times before; the highest that applies
+           * wins. The more a player hangs about, the more the character has to say about it.
+           */
+          familiar?: { after: number; lines: string[] }[];
+      }
     | { kind: 'hail'; within: number; who?: string[]; topics: Weighted<string>[] }
     | { kind: 'salute'; within: number; who: string[]; beat: SoloBeat };
 
@@ -51,6 +63,11 @@ export interface CharacterSheet {
     states: Record<string, State>;
     topics: Record<string, DialogueGraph>;
     breakOff: string[];
+    /**
+     * What the character does when a player nearby plays an emote, by animation id. An empty sequence is a way
+     * of doing nothing, weighted against the rest.
+     */
+    reactions?: Record<number, Weighted<SoloBeat[]>[]>;
     /**
      * How much of the distance to neutral a mood recovers after each state.
      */
@@ -89,6 +106,16 @@ const BACK_OF = Object.fromEntries(Object.entries(LEFT_OF).map(([from, to]) => [
  */
 const WALK_PATIENCE_TICKS = 20;
 
+/**
+ * How long a character ignores a player's further emotes after answering one.
+ */
+const REACT_AGAIN_TICKS = 50;
+
+/**
+ * How near a player has to be for a character to answer their emote.
+ */
+const REACT_TILES = 3;
+
 const runners = new WeakMap<Npc, AmbientRunner>();
 
 /**
@@ -109,6 +136,9 @@ export class AmbientRunner {
     private readonly cooldowns = new Cooldowns();
     private readonly marks = new Map<string, number>();
     private readonly noticed = new Map<Player, number>();
+    private readonly noticedTimes = new Map<Player, number>();
+    private readonly reactedAt = new Map<Player, number>();
+    private reaction: { beats: SoloBeat[]; player: Player } | null = null;
     private readonly front: Direction;
     private readonly roll: () => number;
 
@@ -262,7 +292,31 @@ export class AmbientRunner {
             face: target =>
                 target === 'away' ? this.look('back') : target === 'player' ? this.look('player') : this.npc.face(target, false),
             nudgeMood: by => this.nudgeMood(by),
+            mark: name => this.mark(name),
         };
+    }
+
+    /**
+     * A player nearby played an emote. A character with nothing better to do answers it as its sheet says, once
+     * per player for a while.
+     */
+    public react(animationId: number, player: Player): void {
+        const ways = this.sheet.reactions?.[animationId];
+        if (!ways || !this.available || this.reaction) {
+            return;
+        }
+        const last = this.reactedAt.get(player);
+        if (last !== undefined && this.now - last < REACT_AGAIN_TICKS) {
+            return;
+        }
+        this.reactedAt.set(player, this.now);
+
+        const chosen = pick(ways, this.context, this.cooldowns, this.now, this.roll);
+        if (!chosen || chosen.to.length === 0) {
+            return;
+        }
+        this.reaction = { beats: chosen.to, player };
+        this.interruptWait('reaction');
     }
 
     private async loop(): Promise<void> {
@@ -290,6 +344,20 @@ export class AmbientRunner {
                 if (!(error instanceof Interrupted)) {
                     throw error;
                 }
+            }
+
+            const reaction = this.reaction;
+            if (reaction) {
+                this.reaction = null;
+                this.npc.face(reaction.player, false);
+                try {
+                    await this.perform(reaction.beats);
+                } catch (error) {
+                    if (!(error instanceof Interrupted)) {
+                        throw error;
+                    }
+                }
+                this.look('front');
             }
 
             if (state.mark) {
@@ -391,10 +459,15 @@ export class AmbientRunner {
             return;
         }
 
+        const times = this.noticedTimes.get(player) ?? 0;
         this.noticed.set(player, this.now);
+        this.noticedTimes.set(player, times + 1);
         this.npc.face(player, false);
-        if (state.lines.length > 0 && this.roll() < state.chance) {
-            this.npc.say(state.lines[this.between(0, state.lines.length - 1)]);
+
+        const tier = [...(state.familiar ?? [])].sort((a, b) => b.after - a.after).find(candidate => times >= candidate.after);
+        const lines = tier?.lines ?? state.lines;
+        if (lines.length > 0 && this.roll() < state.chance) {
+            this.npc.say(lines[this.between(0, lines.length - 1)]);
         }
         await this.wait(state.hold);
     }
@@ -529,4 +602,18 @@ export const startAmbient = (npc: Npc, sheet: CharacterSheet, providers?: Ambien
     const runner = new AmbientRunner(npc, sheet, providers);
     runner.start();
     return runner;
+};
+
+/**
+ * Lets every background character near a player answer the emote the player just played.
+ */
+export const reactNearby = (player: Player, animationId: number): void => {
+    const near = activeWorld.findNearbyNpcs(player.position, REACT_TILES * 2 + 1, player.instance.instanceId);
+    for (const npc of near) {
+        const runner = ambientOf(npc);
+        const close = Math.max(Math.abs(npc.position.x - player.position.x), Math.abs(npc.position.y - player.position.y)) <= REACT_TILES;
+        if (runner && close) {
+            runner.react(animationId, player);
+        }
+    }
 };

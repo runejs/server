@@ -30,6 +30,7 @@ const party = (character: ReturnType<typeof createCharacter>, wait: (ticks: numb
     wait,
     face: jest.fn(),
     nudgeMood: by => moods.push(by),
+    mark: jest.fn(),
 });
 
 describe('a conversation', () => {

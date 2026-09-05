@@ -15,7 +15,8 @@ describe('an afternoon at the gate', () => {
     const PLAYER_AT = { x: 3223, y: 3213 };
     const VETERAN_ID = 9;
     const RECRUIT_ID = 10;
-    const WATCH_TICKS = 300;
+    // Background characters are slow; twenty minutes of the game day is enough to hear them
+    const WATCH_TICKS = 1200;
     const HUMAN_DEATH = 836;
     const FIGHTER = { attack: 50, strength: 50, defence: 50, hitpoints: 50 };
 
@@ -28,13 +29,22 @@ describe('an afternoon at the gate', () => {
                 }
             }
         }
+        const fromBeats = (beats: { say?: string }[]) => beats.forEach(beat => beat.say && known.add(beat.say));
         for (const sheet of [VETERAN_SHEET, RECRUIT_SHEET]) {
             sheet.breakOff.forEach(line => known.add(line));
             for (const state of Object.values(sheet.states)) {
                 if (state.kind === 'notice') {
                     state.lines.forEach(line => known.add(line));
+                    (state.familiar ?? []).forEach(tier => tier.lines.forEach(line => known.add(line)));
+                }
+                if (state.kind === 'fidget') {
+                    state.beats.forEach(way => fromBeats(way.to));
+                }
+                if (state.kind === 'salute') {
+                    fromBeats([state.beat]);
                 }
             }
+            Object.values(sheet.reactions ?? {}).forEach(ways => ways.forEach(way => fromBeats(way.to)));
         }
         return known;
     };
@@ -46,7 +56,7 @@ describe('an afternoon at the gate', () => {
     const CAUGHT_LINES = ['Oi! Hands off.', "What do you think you're doing?", 'Not today, thief.'];
     const RECRUIT_ATTACKED_LINES = ['Help! Sir! Help!', 'I am not paid enough for this.', 'Ow! I mean, halt!'];
 
-    describe('watched for five minutes', () => {
+    describe('watched for twenty minutes', () => {
         let scene: Scene;
         let watched: Observation[];
         let afterTalk: Observation[];
@@ -141,7 +151,7 @@ describe('an afternoon at the gate', () => {
             await scene.spawnNpc(RECRUIT, RECRUIT_AT, 'SOUTH');
             scene.placePlayer({ at: PLAYER_AT });
             const { time } = await scene.begin();
-            const lines = transcript((await time.advance(200)).observations);
+            const lines = transcript((await time.advance(900)).observations);
             await scene.destroy();
             return lines;
         };

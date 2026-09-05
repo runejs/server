@@ -18,6 +18,8 @@ export type Condition =
     | { mood: MoodRange }
     | { notSince: string; ticks: number }
     | { since: string; ticks: number }
+    | { after: string }
+    | { before: string }
     | { hour: { from: number; to: number } }
     | { said: string }
     | { notSaid: string };
@@ -81,6 +83,12 @@ export const holds = (condition: Condition, context: ConditionContext): boolean 
     }
     if ('since' in condition) {
         return context.ticksSince(condition.since) < condition.ticks;
+    }
+    if ('after' in condition) {
+        return context.ticksSince(condition.after) !== Number.POSITIVE_INFINITY;
+    }
+    if ('before' in condition) {
+        return context.ticksSince(condition.before) === Number.POSITIVE_INFINITY;
     }
     if ('hour' in condition) {
         return context.hour !== null && hourWithin(context.hour, condition.hour);

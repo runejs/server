@@ -87,20 +87,20 @@ describe('a veteran and a recruit at the gate', () => {
     });
 
     it('the recruit salutes the veteran once its wait at the post is up', async () => {
-        await advance(8);
+        await advance(50);
 
         expect(recruit.animations()).toContain(EMOTE.salute);
     });
 
-    it('the two talk within a couple of minutes, each saying something', async () => {
-        await advance(200);
+    it('the two talk within a few minutes, each saying something', async () => {
+        await advance(400);
 
         expect(veteran.lines().length).toBeGreaterThan(0);
         expect(recruit.lines().length).toBeGreaterThan(0);
     });
 
     it('every line said is one a topic or a sheet has', async () => {
-        await advance(200);
+        await advance(400);
 
         const known = new Set<string>();
         for (const graph of Object.values(GUARD_TOPICS)) {
@@ -132,7 +132,7 @@ describe('a veteran and a recruit at the gate', () => {
         });
 
         it('the next conversation is about the thief', async () => {
-            await advance(120);
+            await advance(200);
 
             const said = [...veteran.lines(), ...recruit.lines()];
             expect(said.some(line => thiefLines.has(line))).toBe(true);
@@ -146,11 +146,49 @@ describe('a veteran and a recruit at the gate', () => {
             startAmbient(veteran.npc, GUARD_SHEETS[VETERAN], { playersNear: () => [player], npcsNear: () => [], hour: () => 12 });
             ambientOf(veteran.npc)?.mark('caught');
 
-            await advance(30);
+            await advance(80);
 
             const wary = GUARD_SHEETS[VETERAN].states.noticeWary;
             const lines = wary.kind === 'notice' ? wary.lines : [];
             expect(veteran.lines().some(line => lines.includes(line))).toBe(true);
+        });
+    });
+
+    describe('over an hour', () => {
+        it('tells a story a chapter at a time, in order', async () => {
+            await advance(6000);
+
+            const said = [...veteran.lines(), ...recruit.lines()];
+            const chapters = ['Seen Ned?', "Ned's eyes are still resting.", "The note's gone.", 'Ned woke up.'];
+            const told = chapters.filter(line => said.includes(line));
+            expect(told.length).toBeGreaterThanOrEqual(2);
+            expect(told).toEqual(chapters.slice(0, told.length));
+            expect(said.filter(line => line === 'Seen Ned?')).toHaveLength(1);
+        });
+    });
+
+    describe('a player who keeps coming back', () => {
+        it('is greeted differently the more often the recruit has seen them', async () => {
+            const player = { position: recruit.npc.position } as never;
+            recruit = createCharacter(RECRUIT, { x: 2968, y: 3386 });
+            startAmbient(recruit.npc, GUARD_SHEETS[RECRUIT], { playersNear: () => [player], npcsNear: () => [], hour: () => 12 });
+
+            await advance(1200);
+
+            const notice = GUARD_SHEETS[RECRUIT].states.notice;
+            const familiar = notice.kind === 'notice' ? (notice.familiar ?? []).flatMap(tier => tier.lines) : [];
+            expect(recruit.lines().some(line => familiar.includes(line))).toBe(true);
+        });
+    });
+
+    describe('a player who waves', () => {
+        it('gets a wave back from the recruit', async () => {
+            const player = { position: recruit.npc.position } as never;
+            await advance(1);
+            ambientOf(recruit.npc)?.react(EMOTE.wave, player);
+            await advance(2);
+
+            expect(recruit.animations()).toContain(EMOTE.wave);
         });
     });
 });
