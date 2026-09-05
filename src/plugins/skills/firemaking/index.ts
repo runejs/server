@@ -4,7 +4,7 @@ import { activeWorld } from '@engine/world';
 import { itemIds } from '@engine/world/config/item-ids';
 import { canChain } from './chance';
 import { FIREMAKING_LOGS } from './data';
-import { runFiremakingTask } from './firemaking-task';
+import { attemptToLight } from './light-attempt';
 import { canLightFireAtCurrentPosition, lightFire } from './light-fire';
 
 /**
@@ -48,7 +48,7 @@ const tinderboxOnLogHandler: itemOnItemActionHandler = details => {
     } else {
         player.sendMessage('You attempt to light the logs.');
 
-        runFiremakingTask(player, worldItemLog);
+        attemptToLight(player, worldItemLog);
     }
 };
 
@@ -70,7 +70,7 @@ export default {
             type: 'item_on_world_item',
             items: FIREMAKING_LOGS.map(log => ({ item: itemIds.tinderbox, worldItem: log.logItem.gameId })),
             handler: ({ player, usedWithItem }) => {
-                runFiremakingTask(player, usedWithItem);
+                attemptToLight(player, usedWithItem);
             },
         } as ItemOnWorldItemActionHook,
     ],

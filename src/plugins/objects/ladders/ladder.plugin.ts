@@ -1,7 +1,4 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { ActorTask } from '@engine/task/impl/actor-task';
-import { ActorTeleportTask } from '@engine/task/impl/actor-teleport-task';
-import type { Actor } from '@engine/world/actor/actor';
 import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
@@ -11,7 +8,12 @@ const validate: (level: number) => boolean = level => {
     return planes.min <= level && level <= planes.max;
 }; //TODO: prevent no-clipping.
 
-export const action: objectInteractionActionHandler = details => {
+/**
+ * Climbing plays the animation for a tick, during which the player is delayed, before arriving at the other end.
+ */
+const CLIMB_TICKS = 1;
+
+export const action: objectInteractionActionHandler = async details => {
     const { player, option } = details;
 
     const ladderObjectName = details.objectConfig.name || '';
@@ -27,22 +29,14 @@ export const action: objectInteractionActionHandler = details => {
                     `Climb down the ${ladderObjectName.toLowerCase()}.`,
                 ]),
             )
-            .then(d => {
+            .then(async d => {
                 d.close();
                 switch (d.action) {
                     case 1:
                     case 2:
-                        player.enqueueTask(
-                            class LadderTask extends ActorTask {
-                                constructor(actor: Actor) {
-                                    super(actor, { repeat: false, immediate: false });
-                                }
-
-                                execute() {
-                                    action({ ...details, option: `climb-${d.action === 1 ? 'up' : 'down'}` });
-                                }
-                            },
-                        );
+                        // The climb starts the tick after the choice, once the dialogue has closed
+                        await player.tickQueue.requestTicks({ ticks: 1 });
+                        action({ ...details, option: `climb-${d.action === 1 ? 'up' : 'down'}` });
                         return;
                 }
             });
@@ -68,7 +62,8 @@ export const action: objectInteractionActionHandler = details => {
         player.playAnimation(up ? 828 : 827);
     }
     player.sendMessage(`You climb ${option.slice(6)} the ${ladderObjectName.toLowerCase()}.`);
-    player.enqueueTask(ActorTeleportTask, [newPosition]);
+    await player.delayManager.applyDelay(CLIMB_TICKS);
+    player.teleport(newPosition);
 };
 
 export default {

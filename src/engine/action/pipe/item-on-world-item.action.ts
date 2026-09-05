@@ -77,7 +77,7 @@ const itemOnWorldItemActionPipe = (
     usedContainerId: number,
     usedSlot: number,
 ): RunnableHooks<ItemOnWorldItemAction> | null => {
-    if (player.busy) {
+    if (player.delayManager.isDelayed()) {
         return null;
     }
 

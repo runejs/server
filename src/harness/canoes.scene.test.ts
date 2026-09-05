@@ -1,7 +1,14 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { Skills } from '@engine/world/actor/skills';
 import { AXE_ITEM } from '@plugins/skills/woodcutting/woodcutting.constants';
-import { CANOE_STATIONS, CANOE_TYPES, PADDLE_ANIMATION, PUSH_ANIMATION, RIDE, SHAPE_WIDGET } from '@plugins/skills/woodcutting/canoes/canoes.constants';
+import {
+    CANOE_STATIONS,
+    CANOE_TYPES,
+    PADDLE_ANIMATION,
+    PUSH_ANIMATION,
+    RIDE,
+    SHAPE_WIDGET,
+} from '@plugins/skills/woodcutting/canoes/canoes.constants';
 import type { Clock, Observation, Until } from './clock';
 import { type Look, PlayerChannel, type WidgetView } from './player';
 import { Scene } from './scene';
@@ -232,7 +239,9 @@ describe('canoes', () => {
         it('sees the banks drift past', () => {
             const rushes = ofType(arrived.observations, 'message.UpdateNPCs');
             expect(rushes.length).toBeGreaterThan(0);
-            expect(arrived.observations.some(o => o.type === 'self.moved' && JSON.stringify(o.to) === JSON.stringify(CHAMPIONS_GUILD.arrive))).toBe(true);
+            expect(
+                arrived.observations.some(o => o.type === 'self.moved' && JSON.stringify(o.to) === JSON.stringify(CHAMPIONS_GUILD.arrive)),
+            ).toBe(true);
         });
 
         it("really lands on the bank at the Champions' Guild", () => {
@@ -312,7 +321,9 @@ describe('canoes', () => {
             await player.click(await stationRef(player), 'Shape-Canoe');
             await time.until({ observation: 'message.ShowScreenWidget', where: { widgetId: SHAPE_WIDGET }, maxTicks: 8 });
             await time.advance(1);
-            layers = Object.values((await player.interfaces()).widgets).flat().filter((widget): widget is WidgetView => widget !== undefined);
+            layers = Object.values((await player.interfaces()).widgets)
+                .flat()
+                .filter((widget): widget is WidgetView => widget !== undefined);
         });
 
         afterAll(async () => {

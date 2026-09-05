@@ -7,7 +7,6 @@ import { Position } from '@engine/world/position';
 import { rollBirdsNestType } from '@engine/world/skill-util/harvest-roll';
 import type { LandscapeObject } from '@runejs/filestore';
 import { bestAxe } from './axes';
-import { isCurrentChop, startChop } from './current-chop';
 import { rollChop } from './chance';
 import {
     AXES,
@@ -80,7 +79,7 @@ const fell = (player: Player, tree: LandscapeObject, treeData: Tree): void => {
  * One swing after another, four ticks each, until the inventory fills, the tree falls, or something interrupts
  * the player. Every swing re-sends the axe animation, which is exactly as long as the cycle, and plays a chop.
  */
-const chop = async (player: Player, tree: LandscapeObject, treeData: Tree, axe: Axe, generation: number): Promise<void> => {
+const chop = async (player: Player, tree: LandscapeObject, treeData: Tree, axe: Axe): Promise<void> => {
     while (stillStanding(player, tree)) {
         if (treeData.logs && player.inventory.isFull()) {
             player.sendMessage(`Your inventory is too full to hold any more ${logsName(treeData)}.`);
@@ -94,9 +93,6 @@ const chop = async (player: Player, tree: LandscapeObject, treeData: Tree, axe: 
             await player.tickQueue.requestTicks({ ticks: CHOP_CYCLE_TICKS, type: QueueType.WEAK });
         } catch {
             break;
-        }
-        if (!isCurrentChop(player, generation)) {
-            return;
         }
 
         if (!stillStanding(player, tree) || !rollChop(treeData, axe, player.skills.getLevel('woodcutting'))) {
@@ -153,11 +149,8 @@ const startWoodcutting = async ({ player, object: tree }: { player: Player; obje
         return;
     }
 
-    // A second click supersedes any chop already under way, so it restarts rather than doubles up.
-    const generation = startChop(player);
-
     player.sendMessage(treeData.tool === 'machete' ? 'You swing your machete at the jungle.' : 'You swing your axe at the tree.');
-    await chop(player, tree, treeData, axe, generation);
+    await chop(player, tree, treeData, axe);
 };
 
 /**

@@ -11,7 +11,6 @@ import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { bestAxe } from '../axes';
-import { isCurrentChop, startChop } from '../current-chop';
 import { rollChop } from '../chance';
 import { CHOP_CYCLE_TICKS, TREES, WOODCUTTING_SOUNDS } from '../woodcutting.constants';
 import {
@@ -79,7 +78,6 @@ const chopDown: objectInteractionActionHandler = async ({ player, object }) => {
         return;
     }
 
-    const generation = startChop(player);
     player.sendMessage('You swing your axe at the tree.');
 
     for (;;) {
@@ -89,9 +87,6 @@ const chopDown: objectInteractionActionHandler = async ({ player, object }) => {
             await player.tickQueue.requestTicks({ ticks: CHOP_CYCLE_TICKS, type: QueueType.WEAK });
         } catch {
             player.stopAnimation();
-            return;
-        }
-        if (!isCurrentChop(player, generation)) {
             return;
         }
         if (rollChop(STATION_ODDS, axe, player.skills.getLevel('woodcutting'))) {

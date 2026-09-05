@@ -57,7 +57,7 @@ const itemOnPlayerActionPipe = (
     itemWidgetId: number,
     itemContainerId: number,
 ): void => {
-    if (player.busy) {
+    if (player.delayManager.isDelayed()) {
         return;
     }
 

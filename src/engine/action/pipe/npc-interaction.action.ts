@@ -50,7 +50,7 @@ const npcInteractionActionPipe = (
     position: Position,
     option: string,
 ): RunnableHooks<NpcInteractionAction> | null => {
-    if (player.busy) {
+    if (player.delayManager.isDelayed()) {
         return null;
     }
 

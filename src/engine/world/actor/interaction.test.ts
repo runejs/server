@@ -13,7 +13,6 @@ jest.mock('@engine/world/map/object-footprint', () => {
     };
 });
 
-
 /**
  * An actor over a real tick queue and delay manager that can be walked by hand, with the interaction ticked
  * after movement, as `Actor.tick()` does.

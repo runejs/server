@@ -4,12 +4,12 @@ import { widgets } from '@engine/config/config-handler';
 import { findItem } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { itemIds } from '@engine/world/config/item-ids';
 import { Position } from '@engine/world/position';
 import { anvilIds, bars, smithables, widgetItems } from '@plugins/skills/smithing/forging-constants';
 import type { Smithable } from '@plugins/skills/smithing/forging-types';
 import { logger } from '@runejs/common';
-import { ForgingTask } from './forging-task';
 
 /**
  * Get the item ids of all the smithable items, as a flat array.
@@ -19,6 +19,45 @@ import { ForgingTask } from './forging-task';
  * @returns A flat array of item ids, e.g. [ bronze_dagger_id, iron_dagger_id, ...]
  * @remarks This is used to check if the player has the correct item in their inventory.
  */
+/**
+ * One item every four ticks, with the hammer animation each time.
+ */
+export const FORGE_CYCLE_TICKS = 4;
+const HAMMER_ANIMATION = 898;
+
+const hasIngredients = (player: Player, smithable: Smithable): boolean =>
+    smithable.ingredient.amount <= player.inventory.findAll(smithable.ingredient.itemId).length;
+
+/**
+ * Item after item, four ticks apart, until the asked-for amount is made, the bars run out, or something
+ * interrupts the player.
+ */
+export const forge = async (player: Player, smithable: Smithable, amount: number): Promise<void> => {
+    for (let forged = 0; forged < amount; forged++) {
+        if (!hasIngredients(player, smithable)) {
+            break;
+        }
+
+        player.playAnimation(HAMMER_ANIMATION);
+
+        for (let i = 0; i < smithable.ingredient.amount; i++) {
+            player.inventory.removeFirst(smithable.ingredient.itemId);
+        }
+
+        player.inventory.add({ itemId: smithable.item.itemId, amount: smithable.item.amount });
+        player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+        player.skills.addExp(Skill.SMITHING, smithable.experience);
+
+        if (forged + 1 < amount) {
+            try {
+                await player.tickQueue.requestTicks({ ticks: FORGE_CYCLE_TICKS, type: QueueType.WEAK });
+            } catch {
+                break;
+            }
+        }
+    }
+};
+
 const mapSmithableItemIdsToFlatArray = (input: Map<string, Map<string, Smithable>>) => {
     const result: number[] = [];
     input.forEach(type => {
@@ -218,7 +257,7 @@ export default {
                     return;
                 }
 
-                player.enqueueTask(ForgingTask, [smithable, wantedAmount]);
+                forge(player, smithable, wantedAmount);
             },
         } as ItemInteractionActionHook,
     ],

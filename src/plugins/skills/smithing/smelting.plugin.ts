@@ -4,12 +4,72 @@ import type {
     ObjectInteractionActionHook,
     objectInteractionActionHandler,
 } from '@engine/action/pipe/object-interaction.action';
-import { widgets } from '@engine/config/config-handler';
+import { findItem, widgets } from '@engine/config/config-handler';
 import { colors } from '@engine/util/colors';
+import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { QueueType } from '@engine/world/actor/tick-queue';
+import { animationIds } from '@engine/world/config/animation-ids';
 import { objectIds } from '@engine/world/config/object-ids';
+import { soundIds } from '@engine/world/config/sound-ids';
 import { widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
-import { SmeltingTask } from './smelting-task';
+import { take } from 'rxjs/operators';
+import type { Smeltable } from './smelting-types';
+
+/**
+ * One bar every three ticks.
+ */
+export const SMELT_CYCLE_TICKS = 3;
+
+const hasMaterials = (player: Player, smeltable: Smeltable): boolean =>
+    smeltable.bar.ingredients.every(item => {
+        const itemIndex = player.inventory.findIndex(item);
+        return itemIndex !== -1 && player.inventory.amountInStack(itemIndex) >= item.amount;
+    });
+
+/**
+ * Bar after bar, three ticks apart, until the asked-for amount is made, the ore runs out, or something interrupts
+ * the player.
+ */
+export const smelt = async (player: Player, smeltable: Smeltable, amount: number): Promise<void> => {
+    const { bar } = smeltable;
+    const barItem = findItem(bar.barId);
+    if (!barItem) {
+        player.sendMessage(`Could not find item with id ${bar.barId}. Please tell a dev.`);
+        return;
+    }
+
+    for (let smelted = 0; smelted < amount; smelted++) {
+        if (!hasMaterials(player, smeltable)) {
+            player.sendMessage(`You don't have enough ${barItem.name.toLowerCase()}.`, true);
+            break;
+        }
+
+        if (!player.skills.hasLevel(Skill.SMITHING, bar.requiredLevel)) {
+            player.sendMessage(`You need a smithing level of ${bar.requiredLevel} to smelt ${barItem.name.toLowerCase()}s.`, true);
+            break;
+        }
+
+        for (const item of bar.ingredients) {
+            for (let i = 0; i < item.amount; i++) {
+                player.removeFirstItem(item.itemId);
+            }
+        }
+
+        player.giveItem(bar.barId);
+        player.skills.addExp(Skill.SMITHING, bar.experience);
+        player.playAnimation(animationIds.smelting);
+        player.outgoingPackets.playSound(soundIds.smelting, 5);
+
+        if (smelted + 1 < amount) {
+            try {
+                await player.tickQueue.requestTicks({ ticks: SMELT_CYCLE_TICKS, type: QueueType.WEAK });
+            } catch {
+                break;
+            }
+        }
+    }
+};
 
 export const openSmeltingInterface: objectInteractionActionHandler = details => {
     details.player.interfaceState.openWidget(widgets.furnace.widgetId, {
@@ -63,20 +123,19 @@ export const buttonClicked: buttonActionHandler = details => {
     details.player.interfaceState.closeAllSlots();
 
     if (!smeltable.takesInput) {
-        details.player.enqueueTask(SmeltingTask, [smeltable, smeltable.count]);
+        smelt(details.player, smeltable, smeltable.count);
         return;
     }
 
-    const numericInputSpinSubscription = details.player.numericInputEvent.subscribe(number => {
-        actionCancelledSpinSubscription?.unsubscribe();
-        numericInputSpinSubscription?.unsubscribe();
+    const numericInputSubscription = details.player.numericInputEvent.subscribe(number => {
+        interruptedSubscription.unsubscribe();
+        numericInputSubscription.unsubscribe();
 
-        details.player.enqueueTask(SmeltingTask, [smeltable, number]);
+        smelt(details.player, smeltable, number);
     });
 
-    const actionCancelledSpinSubscription = details.player.actionsCancelled.subscribe(() => {
-        actionCancelledSpinSubscription?.unsubscribe();
-        numericInputSpinSubscription?.unsubscribe();
+    const interruptedSubscription = details.player.interrupted$.pipe(take(1)).subscribe(() => {
+        numericInputSubscription.unsubscribe();
     });
 
     details.player.outgoingPackets.showNumberInputDialogue();

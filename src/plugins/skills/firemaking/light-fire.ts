@@ -75,5 +75,4 @@ export const lightFire = (player: Player, position: Position, worldItemLog: Worl
 
     player.face(position, false);
     player.metadata.lastFireTick = activeWorld.currentTick;
-    player.busy = false;
 };

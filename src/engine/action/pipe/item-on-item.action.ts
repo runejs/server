@@ -57,7 +57,7 @@ const itemOnItemActionPipe = (
     usedWithSlot: number,
     usedWithWidgetId: number,
 ): RunnableHooks<ItemOnItemAction> | null => {
-    if (player.busy) {
+    if (player.delayManager.isDelayed()) {
         return null;
     }
 
