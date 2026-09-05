@@ -308,14 +308,24 @@ export class PlayerChannel {
     /**
      * Finds the first entity in a look whose name matches and which offers `option`, or null.
      */
+    /**
+     * The nearest entity of that name, offering that option if one is given, which is the one a person would
+     * click. The client lists entities in scene order, and the farthest match can sit at the edge of the view
+     * where its menu depends on the camera having settled.
+     */
     public static find(look: Look, name: string, option?: string): EntityView | null {
+        const distance = (entity: EntityView): number =>
+            Math.max(Math.abs(entity.at.x - look.self.position.x), Math.abs(entity.at.y - look.self.position.y));
+
         return (
-            look.entities.find(
-                entity =>
-                    entity.name !== null &&
-                    entity.name.toLowerCase() === name.toLowerCase() &&
-                    (option === undefined || entity.options.some(offered => offered.toLowerCase() === option.toLowerCase())),
-            ) ?? null
+            look.entities
+                .filter(
+                    entity =>
+                        entity.name !== null &&
+                        entity.name.toLowerCase() === name.toLowerCase() &&
+                        (option === undefined || entity.options.some(offered => offered.toLowerCase() === option.toLowerCase())),
+                )
+                .sort((a, b) => distance(a) - distance(b))[0] ?? null
         );
     }
 }
