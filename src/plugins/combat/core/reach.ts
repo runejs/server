@@ -1,5 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { isNpc } from '@engine/world/actor/util';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { npcDetailsOf } from './npc-details';
 
@@ -15,8 +16,9 @@ export const footprintOf = (actor: Actor): number => {
 
 /**
  * Whether the attacker can hit the target with a weapon of the given range. Melee, range one, needs a tile
- * orthogonally adjacent to the target's footprint: never a diagonal. A longer reach counts any tile within that
- * many of the footprint.
+ * orthogonally adjacent to the target's footprint: never a diagonal. A longer reach, a halberd's two or a
+ * bow's seven, counts any tile within that many of the footprint with a clear line of sight to it: a fence
+ * is no cover from an arrow, a wall is.
  */
 export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boolean => {
     if (attacker.position.level !== target.position.level) {
@@ -45,8 +47,13 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
         );
         return attacker.pathfinding.canMoveTo(attacker.position, beside);
     }
-    return Math.max(dx, dy) <= range;
+    return Math.max(dx, dy) <= range && hasLineOfSight(attacker.position, target.position, footprintOf(attacker), size, attacker.instance);
 };
+
+/**
+ * Reach by range alone, as `withinMeleeReach` reads it: the name says which weapons use it.
+ */
+export const withinReach = withinMeleeReach;
 
 const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(value, max));
 

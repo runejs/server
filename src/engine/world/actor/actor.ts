@@ -155,6 +155,8 @@ export abstract class Actor {
             skill: {
                 strength: 0,
                 prayer: 0,
+                ranged_strength: 0,
+                magic_damage: 0,
             },
         };
     }

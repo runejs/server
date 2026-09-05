@@ -71,29 +71,54 @@ export const npcMeleeRoll = (npc: Npc): MeleeRoll => {
 };
 
 /**
- * Resolves a melee swing into the hit to queue: accuracy and maximum hit through the modifier hooks, the roll
- * against the defender, then uniform damage on a success. A success that rolls zero is a blue splat too.
+ * A player's shot in their selected style: the ranged level under the stance, the bow's ranged bonus for
+ * accuracy, and the ammunition's ranged strength for the maximum hit.
  */
-export const resolveMelee = async (attacker: Actor, defender: Actor, swing: MeleeRoll): Promise<PendingHit> => {
-    const accuracy = Math.floor(swing.attackRoll * (await modifier('accuracy', 'melee', swing.attackType, attacker, defender)));
+export const playerRangedRoll = (player: Player): MeleeRoll => {
+    const { style } = selectedStyle(player);
+    const effective = effectiveLevel(player.skills.ranged.level, stanceBonus(style.stance).attack);
+    return {
+        attackRoll: roll(effective, player.bonuses.offensive.ranged ?? 0),
+        maxHit: maxHit(effective, player.bonuses.skill.ranged_strength ?? 0),
+        attackType: 'ranged',
+        stance: style.stance,
+    };
+};
+
+/**
+ * Resolves a swing or a shot into the hit to queue: accuracy and maximum hit through the modifier hooks, the
+ * roll against the defender, then uniform damage on a success. A success that rolls zero is a blue splat too.
+ * The delay is how many ticks the hit takes to arrive: none for a blade, the flight for an arrow.
+ */
+export const resolveSwing = async (
+    attacker: Actor,
+    defender: Actor,
+    swing: MeleeRoll,
+    combatType: CombatType,
+    delay = 0,
+): Promise<PendingHit> => {
+    const accuracy = Math.floor(swing.attackRoll * (await modifier('accuracy', combatType, swing.attackType, attacker, defender)));
     const defence = Math.floor(
-        defenceRoll(defender, swing.attackType) * (await modifier('defence', 'melee', swing.attackType, attacker, defender)),
+        defenceRoll(defender, swing.attackType) * (await modifier('defence', combatType, swing.attackType, attacker, defender)),
     );
-    const max = Math.floor(swing.maxHit * (await modifier('maxHit', 'melee', swing.attackType, attacker, defender)));
+    const max = Math.floor(swing.maxHit * (await modifier('maxHit', combatType, swing.attackType, attacker, defender)));
 
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
     if (randomBetween(0, accuracy) > randomBetween(0, defence)) {
-        damage = Math.floor(randomBetween(0, max) * (await modifier('damage', 'melee', swing.attackType, attacker, defender)));
+        damage = Math.floor(randomBetween(0, max) * (await modifier('damage', combatType, swing.attackType, attacker, defender)));
     }
 
     return {
         source: attacker,
         damage,
         kind: damage > 0 ? 'hit' : 'miss',
-        combatType: 'melee',
+        combatType,
         attackType: swing.attackType,
         stance: swing.stance,
-        delay: 0,
+        delay,
     };
 };
+
+export const resolveMelee = (attacker: Actor, defender: Actor, swing: MeleeRoll): Promise<PendingHit> =>
+    resolveSwing(attacker, defender, swing, 'melee');

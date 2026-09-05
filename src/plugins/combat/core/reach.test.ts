@@ -1,10 +1,13 @@
 import type { Actor } from '@engine/world/actor/actor';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { meleeApproachTiles, withinMeleeReach } from './reach';
 
 jest.mock('./npc-details', () => ({
     npcDetailsOf: (npc: { key: string }) => (npc.key === 'rs:giant' ? { rendering: { boundary: 2 } } : { rendering: { boundary: 1 } }),
 }));
+
+jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: jest.fn(() => true) }));
 
 const actor = (x: number, y: number, overrides: Partial<Actor> & { key?: string } = {}) => {
     const canMoveTo = jest.fn((_from: Position, _to: Position) => true);
@@ -92,5 +95,10 @@ describe('a halberd, reaching two tiles', () => {
         expect(withinMeleeReach(actor(3201, 3201).actor, goblin, 2)).toBe(true);
         expect(withinMeleeReach(actor(3202, 3200).actor, goblin, 2)).toBe(true);
         expect(withinMeleeReach(actor(3203, 3200).actor, goblin, 2)).toBe(false);
+    });
+
+    it('should need a line of sight, as an arrow does', () => {
+        (hasLineOfSight as jest.Mock).mockReturnValueOnce(false);
+        expect(withinMeleeReach(actor(3202, 3200).actor, goblin, 2)).toBe(false);
     });
 });

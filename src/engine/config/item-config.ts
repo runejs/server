@@ -99,6 +99,15 @@ export interface WeaponAnimations {
 export interface WeaponInfo {
     style: WeaponStyle;
     animations?: WeaponAnimations;
+    /**
+     * How many tiles away the weapon reaches: one for most melee weapons, two for a halberd, seven for most
+     * bows and ten for longbows. Beyond one tile a clear line of sight is needed as well.
+     */
+    attack_range?: number;
+    /**
+     * The group tag of the ammunition a ranged weapon fires from the quiver, e.g. `arrows`.
+     */
+    ammunition?: string;
 }
 
 export interface ItemMetadata {

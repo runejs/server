@@ -16,6 +16,8 @@ export interface PendingHit extends CombatHit {
     source: Actor | null;
     // Ticks until it lands: none for melee, more for a projectile the further it flies
     delay: number;
+    // Runs as it lands, before content hears of it: an arrow falls where it struck
+    landed?: () => void;
 }
 
 const splatType = (kind: CombatHit['kind']): DamageType => {
@@ -110,8 +112,10 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
         combatStateOf(hit.source).lastCombatTick = hit.source.tickQueue.currentTick;
     }
 
-    const { source, delay: _delay, ...landed } = hit;
-    const action: CombatHitAction = { hit: landed, source, target };
+    hit.landed?.();
+
+    const { source, delay: _delay, landed: _landed, ...struck } = hit;
+    const action: CombatHitAction = { hit: struck, source, target };
     await target.actionPipeline.call('combat_hit', action);
 
     if (remaining === 0 && !state.dying) {

@@ -10,17 +10,18 @@ const STYLE_EXPERIENCE = 4;
 const HITPOINTS_EXPERIENCE = 4 / 3;
 
 /**
- * A player's melee hit trains the skill their stance favours; a controlled stance shares it three ways.
+ * A player's hit trains the skill their stance favours: a controlled stance shares it three ways, and
+ * longrange shares it between ranged and defence.
  */
 const grant: combatHitActionHandler = ({ hit, source }) => {
     const player = source as Player;
-    if (hit.damage === 0 || hit.combatType !== 'melee') {
+    if (hit.damage === 0 || hit.combatType === 'magic') {
         return;
     }
 
     switch (hit.stance) {
         case 'accurate':
-            player.skills.addExp(Skill.ATTACK, STYLE_EXPERIENCE * hit.damage);
+            player.skills.addExp(hit.combatType === 'ranged' ? Skill.RANGED : Skill.ATTACK, STYLE_EXPERIENCE * hit.damage);
             break;
         case 'aggressive':
             player.skills.addExp(Skill.STRENGTH, STYLE_EXPERIENCE * hit.damage);

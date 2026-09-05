@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying, underAttackBy } from './core/combat-state';
 import { npcDetailsOf } from './core/npc-details';
-import { melee } from './core/strategies/melee';
+import { playerStrategy } from './core/strategies/player';
 
 /**
  * The Attack option on an NPC: the player fights it with whatever they wield.
@@ -27,7 +27,7 @@ const attack: npcInteractionActionHandler = ({ player, npc }) => {
         player.sendMessage('Someone else is fighting that.');
         return;
     }
-    startCombat(player, npc, melee);
+    startCombat(player, npc, playerStrategy(player));
 };
 
 /**
@@ -41,10 +41,11 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     // The flinch: a player hit while their timer is up swings back after half their weapon's rate
     const state = combatStateOf(player);
     const now = player.tickQueue.currentTick;
+    const strategy = playerStrategy(player);
     if (now >= state.nextAttackTick) {
-        state.nextAttackTick = now + Math.floor(melee.speed(player) / 2);
+        state.nextAttackTick = now + Math.floor(strategy.speed(player) / 2);
     }
-    startCombat(player, source, melee);
+    startCombat(player, source, strategy);
 };
 
 const plugin: ContentPlugin = {

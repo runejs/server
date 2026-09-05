@@ -1,0 +1,135 @@
+import { activeWorld } from '@engine/world';
+import type { WorldInstance } from '@engine/world/instances';
+import { Position } from '@engine/world/position';
+
+/**
+ * The collision map's bits for what blocks sight and projectiles: the wall and occupant bits shifted up by
+ * nine, which the map sets for walls and objects the cache marks impenetrable. A fence blocks walking but not
+ * an arrow; a wall blocks both.
+ */
+const SIGHT_WALL_NORTH = 0x400;
+const SIGHT_WALL_EAST = 0x1000;
+const SIGHT_WALL_SOUTH = 0x4000;
+const SIGHT_WALL_WEST = 0x10000;
+const SIGHT_OCCUPANT = 0x20000;
+
+const SIGHT_BLOCKED_WEST = SIGHT_WALL_WEST | SIGHT_OCCUPANT;
+const SIGHT_BLOCKED_EAST = SIGHT_WALL_EAST | SIGHT_OCCUPANT;
+const SIGHT_BLOCKED_SOUTH = SIGHT_WALL_SOUTH | SIGHT_OCCUPANT;
+const SIGHT_BLOCKED_NORTH = SIGHT_WALL_NORTH | SIGHT_OCCUPANT;
+
+const TILE_SHIFT = 16;
+const HALF_TILE = 1 << (TILE_SHIFT - 1);
+
+/**
+ * The collision bits of a tile in an instance: the instance's own where it has any, else the world's.
+ */
+const flaggedAt = (instance: WorldInstance, x: number, y: number, level: number, mask: number): boolean => {
+    const chunk = activeWorld.chunkManager.getChunkForWorldPosition(new Position(x, y, level));
+    const localX = x - chunk.collisionMap.insetX;
+    const localY = y - chunk.collisionMap.insetY;
+    const instanced = instance.getInstancedChunk(chunk.position.x, chunk.position.y, chunk.position.level).collisionMap.adjacency[localX]?.[
+        localY
+    ];
+    const global = chunk.collisionMap.adjacency[localX]?.[localY];
+    const flags = instanced ?? global ?? 0;
+    return (flags & mask) !== 0;
+};
+
+/**
+ * The edge of a footprint nearest the other: the anchor when the other lies that way, else the far edge.
+ */
+const nearestEdge = (from: number, towards: number, size: number): number => (from >= towards ? from : from + size - 1);
+
+/**
+ * Whether an arrow or a spell can travel from one actor's footprint to another's: the game's ray cast, a
+ * step at a time along the longer axis, refusing at the first tile edge marked as blocking sight. The last
+ * tile is the target's own, so an occupant there is not in the way.
+ *
+ * @see LinePathFinder in the 2004scape engine, which this follows.
+ */
+export const hasLineOfSight = (
+    from: Position,
+    to: Position,
+    fromSize = 1,
+    toSize = 1,
+    instance: WorldInstance = activeWorld.globalInstance,
+): boolean => {
+    if (from.level !== to.level) {
+        return false;
+    }
+    const level = from.level;
+    const startX = nearestEdge(from.x, to.x, fromSize);
+    const startY = nearestEdge(from.y, to.y, fromSize);
+    const endX = nearestEdge(to.x, from.x, toSize);
+    const endY = nearestEdge(to.y, from.y, toSize);
+    if (startX === endX && startY === endY) {
+        return true;
+    }
+
+    const deltaX = endX - startX;
+    const deltaY = endY - startY;
+    const absX = Math.abs(deltaX);
+    const absY = Math.abs(deltaY);
+    const east = deltaX >= 0;
+    const north = deltaY >= 0;
+    // Entering a tile from the west means its west edge must be clear, and so on
+    let xFlags = east ? SIGHT_BLOCKED_WEST : SIGHT_BLOCKED_EAST;
+    let yFlags = north ? SIGHT_BLOCKED_SOUTH : SIGHT_BLOCKED_NORTH;
+
+    if (absX > absY) {
+        const stepX = east ? 1 : -1;
+        const offsetY = north ? 0 : -1;
+        let scaledY = (startY << TILE_SHIFT) + HALF_TILE + offsetY;
+        const tangent = ((deltaY << TILE_SHIFT) / absX) | 0;
+        let x = startX;
+        while (x !== endX) {
+            x += stepX;
+            const y = scaledY >> TILE_SHIFT;
+            if (x === endX && y === endY) {
+                xFlags &= ~SIGHT_OCCUPANT;
+            }
+            if (flaggedAt(instance, x, y, level, xFlags)) {
+                return false;
+            }
+            scaledY += tangent;
+            const nextY = scaledY >> TILE_SHIFT;
+            if (nextY !== y) {
+                if (x === endX && nextY === endY) {
+                    yFlags &= ~SIGHT_OCCUPANT;
+                }
+                if (flaggedAt(instance, x, nextY, level, yFlags)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    const stepY = north ? 1 : -1;
+    const offsetX = east ? 0 : -1;
+    let scaledX = (startX << TILE_SHIFT) + HALF_TILE + offsetX;
+    const tangent = ((deltaX << TILE_SHIFT) / absY) | 0;
+    let y = startY;
+    while (y !== endY) {
+        y += stepY;
+        const x = scaledX >> TILE_SHIFT;
+        if (x === endX && y === endY) {
+            yFlags &= ~SIGHT_OCCUPANT;
+        }
+        if (flaggedAt(instance, x, y, level, yFlags)) {
+            return false;
+        }
+        scaledX += tangent;
+        const nextX = scaledX >> TILE_SHIFT;
+        if (nextX !== x) {
+            if (nextX === endX && y === endY) {
+                xFlags &= ~SIGHT_OCCUPANT;
+            }
+            if (flaggedAt(instance, nextX, y, level, xFlags)) {
+                return false;
+            }
+        }
+    }
+    return true;
+};

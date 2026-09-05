@@ -1,4 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
+import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Position } from '@engine/world/position';
 
 /**
@@ -29,9 +30,10 @@ export interface AttackStrategy {
      */
     speed(attacker: Actor): number;
     /**
-     * One swing: the animation, the rolls, and the hits queued on the target.
+     * One swing: the animation, the rolls, and the hits queued on the target. Returning `false` ends the fight,
+     * as an archer's does with the quiver empty.
      */
-    perform(attacker: Actor, target: Actor): void | Promise<void>;
+    perform(attacker: Actor, target: Actor): InteractionOutcome | Promise<InteractionOutcome>;
     /**
      * Called once when the fight ends for the attacker, however it ends.
      */

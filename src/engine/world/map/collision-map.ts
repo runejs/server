@@ -49,6 +49,10 @@ export class CollisionMap {
             return;
         }
 
+        // The cache's opcode 18, which the filestore stores as `walkable = false`, marks what an arrow can pass:
+        // railings, gates, low walls. Everything else that is solid blocks sight and projectiles as well as walking
+        const blocksProjectiles = objectDetails.walkable !== false;
+
         if (objectDetails.solid) {
             if (objectType === 22) {
                 if (objectDetails.hasOptions) {
@@ -61,14 +65,14 @@ export class CollisionMap {
                     objectDetails.rendering.sizeX,
                     objectDetails.rendering.sizeY,
                     objectOrientation,
-                    objectDetails.nonWalkable,
+                    blocksProjectiles,
                     mark,
                 );
             } else if (objectType >= 0 && objectType <= 3) {
                 if (mark) {
-                    this.markWall(x, y, objectType, objectOrientation, objectDetails.nonWalkable);
+                    this.markWall(x, y, objectType, objectOrientation, blocksProjectiles);
                 } else {
-                    this.unmarkWall(x, y, objectType, objectOrientation, objectDetails.nonWalkable);
+                    this.unmarkWall(x, y, objectType, objectOrientation, blocksProjectiles);
                 }
             }
         }

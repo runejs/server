@@ -161,14 +161,16 @@ same keys, and an item written with them will not need touching.
 
 ## Fields to write now for later
 
-None of these is read yet. Writing them now means the item is finished when the feature lands.
+The ranged fields are read since the ranged plugins landed; the rest are not yet. Writing them now means the
+item is finished when the feature lands.
 
 | Field | For | Shape |
 |---|---|---|
-| `skill_bonuses.ranged_strength` | ranged | The wiki's "Ranged strength" for ammunition and thrown weapons |
+| `skill_bonuses.ranged_strength` | ranged, read | The wiki's "Ranged strength" for ammunition and thrown weapons; summed over worn items into the max hit |
 | `skill_bonuses.magic_damage` | magic | Percent, as on the wiki |
-| `weapon_info.attack_range` | halberds, bows, spells | Tiles: 2 for a halberd, 7 for most bows, 10 for longbows and longrange |
-| `weapon_info.ammunition` | bows, crossbows | The `groups` tag the ammunition carries, e.g. `"arrows"`; ammunition items carry `equipment_slot: "quiver"` and that tag, with `requirements.skills.ranged` for the arrow's own level |
+| `weapon_info.attack_range` | every weapon, read | Tiles: 1 when absent (the tile beside the target), 2 for a halberd, 7 for most bows, 10 for longbows; longrange adds 2. Beyond 1 a clear line of sight is needed too, so a halberd or a bow reaches over a fence but not through a wall |
+| `weapon_info.ammunition` | bows, crossbows, read | The `groups` tag the ammunition carries, e.g. `"arrows"`; ammunition items carry `equipment_slot: "quiver"` and that tag, with `requirements.skills.ranged` for the arrow's own level, which may not exceed the bow's |
+| `metadata.projectile` | ammunition, read | `{ "launch": 19, "travel": 10 }`: the graphic played over the archer and the one that flies, from the cache's spot animations (bronze 19/10, iron 18/9, steel 20/11, mithril 21/12, adamant 22/13, rune 24/15). The plain arrow's when absent |
 | `weapon_info.autocast` | magic staffs | `true` on staffs that can autocast |
 | `metadata.rune_substitute` | elemental staffs | `"air"`, `"water"`, `"earth"`, `"fire"`, or a list |
 | `weapon_info.special_attack` | weapons with a special | `{ "energy": 25, "key": "rs:dragon_dagger" }`; the key names the plugin that implements it |

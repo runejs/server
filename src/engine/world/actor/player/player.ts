@@ -28,6 +28,7 @@ import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
+import { questPointsFor } from '@engine/world/actor/player/quest';
 import { itemIds } from '@engine/world/config/item-ids';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -40,7 +41,6 @@ import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
 import type { QuadtreeKey } from '@engine/world/world';
-import { questPointsFor } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
 import { Subject } from 'rxjs';
@@ -1290,7 +1290,9 @@ export class Player extends Actor {
         }
 
         if (skillBonuses) {
-            ['strength', 'prayer'].forEach(bonus => (this.bonuses.skill[bonus] += !skillBonuses[bonus] ? 0 : skillBonuses[bonus]));
+            ['strength', 'prayer', 'ranged_strength', 'magic_damage'].forEach(
+                bonus => (this.bonuses.skill[bonus] += !skillBonuses[bonus] ? 0 : skillBonuses[bonus]),
+            );
         }
     }
 
