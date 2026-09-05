@@ -23,7 +23,7 @@ export interface SearchHit {
     name: string;
     members: boolean;
     stackable: boolean;
-    value: number;
+    value?: number;
     configured: { key: string; file: string }[];
 }
 

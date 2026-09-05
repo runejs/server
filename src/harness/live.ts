@@ -6,7 +6,7 @@ import { createInterface } from 'readline';
 
 import type { SkillName } from '@engine/world/actor/skills';
 import type { Item } from '@engine/world/items/item';
-import { ensureClientCache } from './client/client-cache';
+import { ensureClientCache, serverCacheDir } from './client/client-cache';
 import { writeClientConfig } from './client/client-config';
 import { ClientProcess } from './client/client-process';
 import { type Advance, type Clock, type Observation, type Until, type UntilOptions, advanceUntil } from './clock';
@@ -225,7 +225,7 @@ export class LiveSession {
             throw error;
         }
 
-        const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));
+        const cacheDir = ensureClientCache(serverCacheDir(), resolve('.harness', 'client-cache'));
         const configDir = mkdtempSync(join(tmpdir(), 'runejs-live-'));
         const configPath = writeClientConfig(configDir, { serverAddress: host, gamePort: options.gamePort, cacheDir, username, password });
 

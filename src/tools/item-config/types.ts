@@ -25,7 +25,8 @@ export interface CacheItem {
     gameId: number;
     name: string | null;
     stackable?: boolean;
-    value: number;
+    /** Absent when the file has no value opcode; the client then uses 1. */
+    value?: number;
     members?: boolean;
     tradable?: boolean;
     widgetOptions?: string[];

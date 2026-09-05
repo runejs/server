@@ -7,7 +7,7 @@ import type { Direction } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 
-import { ensureClientCache } from './client/client-cache';
+import { ensureClientCache, serverCacheDir } from './client/client-cache';
 import { writeClientConfig } from './client/client-config';
 import { ClientProcess } from './client/client-process';
 import { PlayerChannel } from './player';
@@ -177,7 +177,7 @@ export class Scene {
         if (this.secondPlacement && !this.secondPlacement.newPlayer) {
             writePlacedSave(this.harness.saveDir, SECOND_USERNAME, this.secondPlacement);
         }
-        const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));
+        const cacheDir = ensureClientCache(serverCacheDir(), resolve('.harness', 'client-cache'));
 
         this.client = await this.launchClient('client', HARNESS_USERNAME, cacheDir);
         const links: ClientLink[] = [{ client: this.client, socket: () => this.serverPlayer(HARNESS_USERNAME)?.socket ?? null }];

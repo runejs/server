@@ -12,6 +12,7 @@ import { World } from '@engine/world/world';
 import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
 import { freePort } from '../util/ports';
+import { serverCacheDir } from '../client/client-cache';
 
 export interface HarnessWorldOptions {
     /**
@@ -135,7 +136,7 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
     const config = {
         ...baseConfig,
         configDir,
-        cacheDir: join(SERVER_ROOT, 'cache'),
+        cacheDir: serverCacheDir(),
         host: '127.0.0.1',
         port: gamePort,
         loginServerHost: '127.0.0.1',
