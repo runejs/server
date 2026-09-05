@@ -23,6 +23,10 @@ export interface PlayerPlacement {
     equipment?: Partial<Record<EquipmentSlot, number | Item>>;
     rights?: 'user' | 'admin';
     /**
+     * Run energy as a whole percentage; full when not given.
+     */
+    runEnergy?: number;
+    /**
      * Settings the account logs in with; whatever is not given is the default. `runEnabled` is the one a
      * scene usually wants.
      */
@@ -44,7 +48,7 @@ const asItem = (item: number | Item): Item => (typeof item === 'number' ? { item
  * placed, and never sees the character-design screen. Everything not placed is what a brand-new player gets.
  */
 export const writePlacedSave = (saveDir: string, username: string, placement: PlayerPlacement): string => {
-    const { at, skills: skillLevels, inventory, equipment, rights, quests, settings: settingOverrides } = placement;
+    const { at, skills: skillLevels, inventory, equipment, rights, quests, settings: settingOverrides, runEnergy } = placement;
 
     const skills = new Skills(null as never);
     for (const [skill, level] of Object.entries(skillLevels ?? {})) {
@@ -79,6 +83,7 @@ export const writePlacedSave = (saveDir: string, username: string, placement: Pl
         skills: skills.values,
         settings: { ...defaultSettings(), ...settingOverrides },
         savedMetadata: { tutorialProgress: 0, tutorialComplete: true },
+        runEnergy: runEnergy === undefined ? undefined : runEnergy * 100,
         questList: Object.entries(quests ?? {}).map(([questId, progress]) => ({
             questId,
             progress,

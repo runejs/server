@@ -73,6 +73,8 @@ export interface PlayerSave {
     skills: SkillValue[];
     settings: PlayerSettings;
     savedMetadata: { [key: string]: any };
+    /** Run energy in hundredths of a percent, 0 to 10000; an older save without it logs in full. */
+    runEnergy?: number;
     questList: PlayerQuest[];
     musicTracks: Array<number>;
     achievements: string[];
@@ -142,6 +144,7 @@ export function savePlayerData(player: Player): boolean {
         skills: player.skills.values,
         settings: player.settings,
         savedMetadata: player.savedMetadata,
+        runEnergy: player.runEnergy,
         questList: player.quests,
         musicTracks: player.musicTracks,
         achievements: player.achievements,

@@ -1,0 +1,88 @@
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * Run energy: running spends it, standing brings it back, and the whip's Energy Drain takes a tenth of another
+ * player's and gives it to the wielder.
+ */
+const named = (name: string) => (entity: { type: string; name: string | null }) =>
+    entity.type === 'player' && entity.name?.toLowerCase() === name;
+
+describe('running and resting', () => {
+    const SEED = 51;
+    const START = { x: 3090, y: 3530 };
+    const ENERGY = 50;
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: START, runEnergy: ENERGY, settings: { runEnabled: true } });
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('spends energy while running and earns it back standing still', async () => {
+        expect(scene.truth().player.runEnergy).toBe(ENERGY);
+        await player.walkTo(START.x, START.y + 18);
+        await time.advance(10);
+        expect(scene.truth().player.position.y).toBe(START.y + 18);
+        const afterRun = scene.truth().player.runEnergy;
+        expect(afterRun).toBeLessThan(ENERGY);
+
+        await time.advance(25);
+        expect(scene.truth().player.runEnergy).toBeGreaterThan(afterRun);
+    });
+});
+
+describe('the whip on another player', () => {
+    const SEED = 52;
+    const FIRST = { x: 3090, y: 3530 };
+    const SECOND = { x: 3092, y: 3530 };
+    const SKILLS = { attack: 70, strength: 60, hitpoints: 60 };
+    const ABYSSAL_WHIP = 4151;
+    const WHIP_TAB = 93;
+    const SPECIAL_BUTTON = 8;
+    const FIRST_ENERGY = 50;
+    const SECOND_ENERGY = 80;
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: FIRST, skills: SKILLS, equipment: { main_hand: ABYSSAL_WHIP }, runEnergy: FIRST_ENERGY });
+        scene.placeSecondPlayer({ at: SECOND, skills: SKILLS, runEnergy: SECOND_ENERGY, settings: { autoRetaliateEnabled: false } });
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes a tenth of the struck player run energy and gives it to the wielder', async () => {
+        const other = (await player.look(3)).entities.find(named(scene.secondUsername))!;
+        const second = () => scene.truthOf(scene.secondUsername).player.runEnergy;
+        // The special can miss; the bar holds two
+        for (let attempt = 0; attempt < 2 && second() === SECOND_ENERGY; attempt++) {
+            await player.openTab(0);
+            await time.advance(1);
+            await player.click(`widget:${(WHIP_TAB << 16) | SPECIAL_BUTTON}`);
+            await player.click(other.ref, 'Attack');
+            await time.advance(4);
+        }
+        expect(second()).toBe(SECOND_ENERGY - 10);
+        expect(scene.truth().player.runEnergy).toBe(FIRST_ENERGY + 10);
+    });
+});

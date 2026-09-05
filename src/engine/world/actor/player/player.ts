@@ -55,6 +55,14 @@ import type { SendMessageOptions } from './model';
 import { NpcSyncTask } from './sync/npc-sync-task';
 import { PlayerSyncTask } from './sync/player-sync-task';
 
+/**
+ * Run energy is kept in hundredths of a percent, as the game keeps it.
+ */
+export const FULL_RUN_ENERGY = 10000;
+const RUN_ENERGY_COST = 67;
+const RUN_ENERGY_RECOVERY = 8;
+const RUN_WEIGHT_CAP_KG = 64;
+
 export const playerOptions: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }[] = [
     {
         // The client itself puts Attack on the left click for players of no higher combat level
@@ -130,6 +138,7 @@ export class Player extends Actor {
      * flags the appearance.
      */
     public headIcon: number = -1;
+    private _runEnergy: number = FULL_RUN_ENERGY;
     /**
      * The skull over a player who attacked another unprovoked; -1 for none.
      */
@@ -441,10 +450,54 @@ export class Player extends Actor {
 
     public async tick(): Promise<void> {
         super.tick();
+        this.updateRunEnergy();
 
         return new Promise<void>(resolve => {
             resolve();
         });
+    }
+
+    /**
+     * Run energy, in hundredths of a percent. A tick spent running costs 67 plus up to another 67 at 64 kg
+     * carried; any other tick gives back eight plus a sixth of the agility level, as the game had it. At
+     * nothing left the run setting goes off and the client is told.
+     */
+    public get runEnergy(): number {
+        return this._runEnergy;
+    }
+
+    private updateRunEnergy(): void {
+        const ran = this.runDirection !== -1;
+        if (ran) {
+            const weight = Math.min(Math.max(this._carryWeight, 0), RUN_WEIGHT_CAP_KG);
+            this.setRunEnergy(this._runEnergy - (RUN_ENERGY_COST + Math.floor((RUN_ENERGY_COST * weight) / RUN_WEIGHT_CAP_KG)));
+        } else if (this._runEnergy < FULL_RUN_ENERGY) {
+            this.setRunEnergy(this._runEnergy + RUN_ENERGY_RECOVERY + Math.floor(this.skills.agility.levelForExp / 6));
+        }
+    }
+
+    /**
+     * Sets the run energy, tells the client when the whole percentage changes, and turns running off at none.
+     */
+    public setRunEnergy(energy: number): void {
+        const before = this._runEnergy;
+        this._runEnergy = Math.max(0, Math.min(FULL_RUN_ENERGY, Math.floor(energy)));
+        if (Math.floor(before / 100) !== Math.floor(this._runEnergy / 100)) {
+            this.outgoingPackets.updateRunEnergy(Math.floor(this._runEnergy / 100));
+        }
+        if (this._runEnergy === 0 && this.settings.runEnabled) {
+            this.settings.runEnabled = false;
+            this.outgoingPackets.updateClientConfig(widgetScripts.runMode, 0);
+        }
+    }
+
+    /**
+     * Takes run energy away, as the whip's special does, and says how much actually went.
+     */
+    public drainRunEnergy(amount: number): number {
+        const before = this._runEnergy;
+        this.setRunEnergy(before - amount);
+        return before - this._runEnergy;
     }
 
     /**
@@ -841,6 +894,11 @@ export class Player extends Actor {
         }
 
         const config = settingsMappings[buttonId];
+        if (config.setting === 'runEnabled' && config.value && this._runEnergy < 100) {
+            // Out of breath: the client lit the button, so it has to be put out again
+            this.outgoingPackets.updateClientConfig(widgetScripts.runMode, 0);
+            return;
+        }
         this.settings[config.setting] = config.value;
     }
 
@@ -1314,6 +1372,9 @@ export class Player extends Actor {
         if (!firstTimePlayer) {
             if (playerSave.savedMetadata) {
                 this.savedMetadata = playerSave.savedMetadata;
+            }
+            if (typeof playerSave.runEnergy === 'number') {
+                this._runEnergy = Math.max(0, Math.min(FULL_RUN_ENERGY, playerSave.runEnergy));
             }
 
             // Existing player logging in

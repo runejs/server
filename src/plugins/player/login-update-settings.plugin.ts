@@ -15,6 +15,7 @@ export const handler: playerInitActionHandler = ({ player }) => {
     player.outgoingPackets.updateClientConfig(widgetScripts.soundEffectVolume, settings.soundEffectVolume);
     player.outgoingPackets.updateClientConfig(widgetScripts.areaEffectVolume, settings.areaEffectVolume);
     player.outgoingPackets.updateClientConfig(widgetScripts.runMode, settings.runEnabled ? 1 : 0);
+    player.outgoingPackets.updateRunEnergy(Math.floor(player.runEnergy / 100));
     player.outgoingPackets.updateClientConfig(widgetScripts.autoRetaliate, settings.autoRetaliateEnabled ? 0 : 1);
     player.outgoingPackets.updateClientConfig(widgetScripts.attackStyle, settings.attackStyle);
     player.outgoingPackets.updateClientConfig(widgetScripts.bankInsertMode, settings.bankInsertMode);

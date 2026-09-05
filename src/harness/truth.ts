@@ -34,6 +34,8 @@ export interface PlayerTruth {
         position: { x: number; y: number; level: number };
         inventory: Array<{ slot: number; itemId: number; amount: number }>;
         skills: Record<string, { level: number; exp: number }>;
+        /** Run energy as a whole percentage */
+        runEnergy: number;
         combat: {
             inCombat: boolean;
             dying: boolean;
@@ -92,6 +94,7 @@ export const playerTruth = (player: Player): PlayerTruth => {
                 .map((item, slot) => (item ? { slot, itemId: item.itemId, amount: item.amount } : null))
                 .filter((item): item is { slot: number; itemId: number; amount: number } => item !== null),
             skills,
+            runEnergy: Math.floor(player.runEnergy / 100),
             combat: {
                 inCombat: inCombat(player),
                 dying: isDying(player),

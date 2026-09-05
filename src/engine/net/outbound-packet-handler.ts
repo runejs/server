@@ -723,6 +723,15 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /**
+     * The run energy the client shows, as a whole percentage.
+     */
+    public updateRunEnergy(percent: number): void {
+        const packet = new Packet(18);
+        packet.put(Math.max(0, Math.min(100, percent)));
+        this.queue(packet);
+    }
+
     public updatePlayerOption(option: string, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
         const packet = new Packet(223, PacketType.DYNAMIC_SMALL);
         packet.putString(!option ? 'hidden' : option);
