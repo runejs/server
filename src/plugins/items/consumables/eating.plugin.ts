@@ -1,8 +1,8 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { randomBetween } from '@engine/util/rng';
-import { schedule } from '@engine/world/task';
 import type { SkillName } from '@engine/world/actor/skills';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 
@@ -56,9 +56,12 @@ export const action: itemInteractionActionHandler = details => {
     details.player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, details.player.inventory);
 
     player.metadata[clock] = true;
-    schedule(EAT_CLOCK_TICKS).then(() => {
-        player.metadata[clock] = false;
-    });
+    player.tickQueue.requestTicks({ ticks: EAT_CLOCK_TICKS, type: QueueType.SOFT }).then(
+        () => {
+            player.metadata[clock] = false;
+        },
+        () => undefined,
+    );
 
     if (itemDetails.metadata.consume_effects.energy) {
         // TODO: Give player run energy

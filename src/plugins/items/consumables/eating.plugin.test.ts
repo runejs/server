@@ -1,0 +1,55 @@
+import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
+import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { action } from './eating.plugin';
+
+jest.mock('@engine/config/config-handler', () => ({ findItem: () => null, widgets: { inventory: 149 } }));
+
+const BREAD = 2309;
+
+const bread = {
+    gameId: BREAD,
+    name: 'Bread',
+    consumable: true,
+    metadata: { consume_effects: { clock: 'food' } },
+};
+
+describe('eating bread', () => {
+    let harness: ReturnType<typeof createPlayerHarness>;
+    let items: ({ itemId: number; amount: number } | null)[];
+
+    const eat = (slot: number) =>
+        action({ player: harness.player, itemId: BREAD, itemSlot: slot, itemDetails: bread } as unknown as ItemInteractionAction);
+
+    beforeEach(() => {
+        harness = createPlayerHarness();
+        items = [
+            { itemId: BREAD, amount: 1 },
+            { itemId: BREAD, amount: 1 },
+        ];
+        Object.assign(harness.player, {
+            metadata: {},
+            inventory: { items },
+            outgoingPackets: { sendUpdateAllWidgetItems: jest.fn() },
+        });
+        eat(0);
+    });
+
+    it('takes the bread', () => {
+        expect(items[0]).toBeNull();
+        expect(harness.player.playAnimation).toHaveBeenCalled();
+    });
+
+    it('refuses a second bite while the clock runs', async () => {
+        await harness.advance(2);
+        eat(1);
+
+        expect(items[1]).not.toBeNull();
+    });
+
+    it('allows the next bite once the clock has run', async () => {
+        await harness.advance(3);
+        eat(1);
+
+        expect(items[1]).toBeNull();
+    });
+});

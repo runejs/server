@@ -4,12 +4,11 @@ import { random, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { schedule } from '@engine/world/task';
 
 const npcs = ['rs:guard:0', 'rs:guard:1'];
 const npcObjects = npcs.map(sNpc => findNpc(sNpc));
 
-interface DialogueNpcTree {
+export interface DialogueNpcTree {
     a?: string;
     b?: string;
     a_anim?: number;
@@ -125,65 +124,95 @@ const dialogueTrees: DialogueNpcTree[][] = [
     ],
 ];
 
-function startIdleDialogueTree(npc: Npc, closeNpc: Npc, dialogueTree: DialogueNpcTree[]) {
-    if (npc.busy || closeNpc.busy) {
-        return;
-    }
-    npc.busy = true;
-    closeNpc.busy = true;
-    npc.face(closeNpc);
-    closeNpc.face(npc);
-    schedule(3).then(() => doDialogue(npc, closeNpc, 0, dialogueTree));
-}
-function doDialogue(a: Npc, b: Npc, dialogueIndex: number, dialogueTree: DialogueNpcTree[]) {
-    a.stopAnimation();
-    b.stopAnimation();
-    if (dialogueIndex > dialogueTree.length - 1 || !a.exists || !b.exists) {
-        a.busy = false;
-        b.busy = false;
-        a.clearFaceActor();
-        b.clearFaceActor();
-        return;
-    }
-    const currentDialogue = dialogueTree[dialogueIndex];
-    if (currentDialogue.a) {
-        a.say(currentDialogue.a);
-    }
-    if (currentDialogue.b) {
-        b.say(currentDialogue.b);
-    }
-    if (currentDialogue.a_anim) {
-        a.playAnimation(currentDialogue.a_anim);
-    }
-    if (currentDialogue.b_anim) {
-        b.playAnimation(currentDialogue.b_anim);
-    }
-    schedule(5).then(() => doDialogue(a, b, dialogueIndex + 1, dialogueTree));
-}
+/**
+ * Guards deep in conversation. A guard talks to one other at a time and is not drawn into another chat.
+ */
+const talking = new WeakSet<Npc>();
 
-const npcIdleAction = (npc: Npc) => {
-    if (random() >= 0.14) {
-        const currentLocation = new Position(npc.position);
-        const closeNpcs = activeWorld.findNearbyNpcs(currentLocation, 4);
-        for (const closeNpc of closeNpcs) {
-            if (closeNpc === npc) {
-                continue;
+const DIALOGUE_START_TICKS = 3;
+const DIALOGUE_LINE_TICKS = 5;
+const IDLE_MIN_TICKS = 10;
+const IDLE_MAX_TICKS = 29;
+const CHAT_CHANCE = 0.14;
+
+/**
+ * A wait on the NPC's own queue, which ends with the NPC: the queue rejects when it is destroyed.
+ */
+const npcWait = async (npc: Npc, ticks: number): Promise<boolean> => {
+    try {
+        await npc.tickQueue.requestTicks({ ticks });
+        return npc.exists;
+    } catch {
+        return false;
+    }
+};
+
+/**
+ * Two guards face each other and trade the lines of a tree, one every few ticks.
+ */
+export const chat = async (a: Npc, b: Npc, dialogueTree: DialogueNpcTree[]): Promise<void> => {
+    talking.add(a);
+    talking.add(b);
+    a.face(b);
+    b.face(a);
+
+    try {
+        if (!(await npcWait(a, DIALOGUE_START_TICKS)) || !b.exists) {
+            return;
+        }
+
+        for (const line of dialogueTree) {
+            a.stopAnimation();
+            b.stopAnimation();
+            if (line.a) {
+                a.say(line.a);
             }
-            if (npcObjects.find(oNpc => oNpc.gameId === closeNpc.id)) {
-                if (closeNpc.busy) {
-                    continue;
-                }
-                startIdleDialogueTree(npc, closeNpc, dialogueTrees[randomBetween(0, dialogueTrees.length - 1)]);
+            if (line.b) {
+                b.say(line.b);
+            }
+            if (line.a_anim) {
+                a.playAnimation(line.a_anim);
+            }
+            if (line.b_anim) {
+                b.playAnimation(line.b_anim);
+            }
+
+            if (!(await npcWait(a, DIALOGUE_LINE_TICKS)) || !b.exists) {
                 return;
             }
+        }
+
+        a.stopAnimation();
+        b.stopAnimation();
+    } finally {
+        talking.delete(a);
+        talking.delete(b);
+        a.clearFaceActor();
+        b.clearFaceActor();
+    }
+};
+
+/**
+ * Every so often a guard looks for another guard nearby and, one time in seven, strikes up a conversation.
+ */
+const idle = async (npc: Npc): Promise<void> => {
+    while (await npcWait(npc, randomBetween(IDLE_MIN_TICKS, IDLE_MAX_TICKS))) {
+        if (random() >= CHAT_CHANCE || talking.has(npc)) {
+            continue;
+        }
+
+        const closeNpcs = activeWorld.findNearbyNpcs(new Position(npc.position), 4);
+        const other = closeNpcs.find(
+            closeNpc => closeNpc !== npc && !talking.has(closeNpc) && npcObjects.some(oNpc => oNpc.gameId === closeNpc.id),
+        );
+        if (other) {
+            await chat(npc, other, dialogueTrees[randomBetween(0, dialogueTrees.length - 1)]);
         }
     }
 };
 
 const guardInitAction: npcInitActionHandler = ({ npc }) => {
-    // this used to use `setInterval` but will need rewriting to be synced with ticks
-    // see https://github.com/runejs/server/issues/417
-    // setInterval(() => npcIdleAction(npc), (Math.floor(Math.random() * 20) + 10) * World.TICK_LENGTH);
+    idle(npc);
 };
 
 export default {
