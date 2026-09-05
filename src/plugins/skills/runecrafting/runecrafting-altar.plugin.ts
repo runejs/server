@@ -1,8 +1,8 @@
 import type { ItemOnObjectAction, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
-import { itemIds } from '@engine/world/config/item-ids';
 import type { Item } from '@engine/world/items/item';
 /**
  * @Author NickNick
@@ -26,12 +26,12 @@ const enterAltar: itemOnObjectActionHandler = (details: ItemOnObjectAction) => {
         return;
     }
 
-    if (item.itemId === itemIds.talismans.elemental) {
+    if (item.itemId === gameId('rs:elemental_talisman')) {
         if (
-            rune.talisman.id === itemIds.talismans.air ||
-            rune.talisman.id === itemIds.talismans.water ||
-            rune.talisman.id === itemIds.talismans.earth ||
-            rune.talisman.id === itemIds.talismans.fire
+            rune.talisman.id === gameId('rs:air_talisman') ||
+            rune.talisman.id === gameId('rs:water_talisman') ||
+            rune.talisman.id === gameId('rs:earth_talisman') ||
+            rune.talisman.id === gameId('rs:fire_talisman')
         ) {
             finishEnterAltar(player, item, altar);
             return;

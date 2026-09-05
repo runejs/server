@@ -1,7 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
-import { itemIds } from '@engine/world/config/item-ids';
 
 const talkToBartender: npcInteractionActionHandler = details => {
     const { player, npc } = details;
@@ -16,8 +16,8 @@ const talkToBartender: npcInteractionActionHandler = details => {
                     player => [Emote.HAPPY, `A glass of your finest ale please.`],
                     bartender => [Emote.HAPPY, `No problemo. That'll be 2 coins.`],
                     execute(() => {
-                        const index = player.inventory.findIndex(itemIds.coins);
-                        const hasCoins = player.inventory.has(itemIds.coins);
+                        const index = player.inventory.findIndex(gameId('rs:coins'));
+                        const hasCoins = player.inventory.has(gameId('rs:coins'));
 
                         if (!hasCoins) {
                             dialogue(
@@ -38,13 +38,13 @@ const talkToBartender: npcInteractionActionHandler = details => {
                             player.inventory.remove(index);
                             if (amount - 2 !== 0) {
                                 player.inventory.add({
-                                    itemId: itemIds.coins,
+                                    itemId: gameId('rs:coins'),
                                     amount: amount - 2,
                                 });
                             }
 
                             // Give the beer.
-                            player.inventory.add(itemIds.beer);
+                            player.inventory.add(gameId('rs:beer'));
                             player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
                         }
                     }),
@@ -106,8 +106,8 @@ const talkToCook: npcInteractionActionHandler = details => {
                         `I suppose I could sell you some cabbage, if you're willing to pay for it. Cabbage is good for you.`,
                     ],
                     execute(() => {
-                        const hasCoins = player.inventory.has(itemIds.coins);
-                        const index = player.inventory.findIndex(itemIds.coins);
+                        const hasCoins = player.inventory.has(gameId('rs:coins'));
+                        const index = player.inventory.findIndex(gameId('rs:coins'));
 
                         // The player doesn't have any coins.
                         if (!hasCoins) {
@@ -141,13 +141,13 @@ const talkToCook: npcInteractionActionHandler = details => {
                                                 player.inventory.remove(index);
                                                 if (amount - 2 !== 0) {
                                                     player.inventory.add({
-                                                        itemId: itemIds.coins,
+                                                        itemId: gameId('rs:coins'),
                                                         amount: amount - 2,
                                                     });
                                                 }
 
                                                 // Give the cabbage.
-                                                player.inventory.add(itemIds.cabbage);
+                                                player.inventory.add(gameId('rs:cabbage'));
                                                 player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
                                             }),
                                             cook => [

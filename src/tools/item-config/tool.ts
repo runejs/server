@@ -4,6 +4,7 @@ import { join } from 'path';
 import type { ItemDetails, WeaponAnimations, WeaponStyle } from '@engine/config/item-config';
 import { type Draft, draftItem } from './draft';
 import { type ImportSummary, importCache } from './import-cache';
+import { type RenameRequest, type RenameResult, renameKey } from './rename-key';
 import { ConfigFolder, ConfiguredItems, WikiSource, configuredKeys } from './sources';
 import type { CacheItem, CombatStyles, ConfiguredEntry, ScanResult, WikiItem } from './types';
 import { type Finding, validateScan } from './validate';
@@ -139,6 +140,10 @@ export class ItemConfigTool {
 
     public write(request: WriteRequest): WriteResult {
         return writeItem(this.folder, this.folder.scan(), request);
+    }
+
+    public rename(request: RenameRequest): RenameResult {
+        return renameKey(this.folder, this.registryPath, request);
     }
 
     public validate(): { findings: Finding[]; files: number; items: number; presets: number } {

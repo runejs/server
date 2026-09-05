@@ -2,7 +2,10 @@ import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
 import { dataPath } from '@engine/config/data-dir';
+import { useItemRegistry } from '@engine/config/item-keys';
 import { ItemRegistry } from '@engine/config/item-registry';
+
+export { gameId } from '@engine/config/item-keys';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
 import { loadItemSpawnConfigurations } from '@engine/config/item-spawn-config';
 import type { MusicTrack } from '@engine/config/music-regions-config';
@@ -64,6 +67,7 @@ export async function loadGameConfigurations(): Promise<void> {
     itemRegistry = ItemRegistry.load(itemRegistryPath(), {
         readonly: process.env.RUNEJS_REGISTRY_READONLY === '1' || Boolean(process.env.CI),
     });
+    useItemRegistry(itemRegistry);
     const registered = itemRegistry.size;
     const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations(dataPath('config', 'items'), itemRegistry);
     if (itemRegistry.size !== registered) {

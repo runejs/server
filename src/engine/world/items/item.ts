@@ -1,4 +1,5 @@
 import { findItem, itemMap, widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { ParentWidget, StaticItemWidget, WidgetBase } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 
@@ -63,7 +64,13 @@ export const getItemOption = (itemId: number, optionNumber: number, widget: { wi
     return option;
 };
 
-export function parseItemId(item: number | Item): number {
+/**
+ * The id of an item given as an id, a key, or an Item.
+ */
+export function parseItemId(item: number | string | Item): number {
+    if (typeof item === 'string') {
+        return gameId(item);
+    }
     return typeof item !== 'number' ? item.itemId : item;
 }
 

@@ -1,6 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
-import { itemIds } from '@engine/world/config/item-ids';
 import plugin from './cooks-assistant-quest.plugin';
+import { gameId } from '@engine/config/item-keys';
 
 /**
  * The journal during the quest, as the 2006 game wrote it: an ingredient still to find, one found and carried,
@@ -26,7 +26,7 @@ describe("the Cook's Assistant journal while the quest is under way", () => {
     });
 
     describe('with the milk in the inventory', () => {
-        const journal = journalAt50(playerWith([itemIds.bucketOfMilk], {}));
+        const journal = journalAt50(playerWith([gameId('rs:bucket_of_milk')], {}));
 
         it('says the milk is found and to be given', () => {
             expect(journal).toContain('I have found a <col=800000>bucket of milk</col> to give to the cook.');

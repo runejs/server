@@ -80,6 +80,16 @@ export const createItemConfigServer = (tool: ItemConfigTool): McpServer => {
     );
 
     server.registerTool(
+        'item_rename',
+        {
+            description:
+                'Give an item a new key, keeping its id: the registry, its derived keys (notes, stack sizes, variations) and stack_variants references follow, and the entry can move to another file. Code, shops and other configs that name the old key are not changed.',
+            inputSchema: { from: z.string(), to: z.string(), file: z.string().optional() },
+        },
+        async ({ from, to, file }) => json(tool.rename({ from, to, file })),
+    );
+
+    server.registerTool(
         'item_validate',
         {
             description:

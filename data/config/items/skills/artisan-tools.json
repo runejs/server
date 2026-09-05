@@ -1,34 +1,4 @@
 {
-    "rs:shears": {
-        "examine": "For shearing sheep.",
-        "tradable": true,
-        "weight": 0.113,
-        "cache": {
-            "name": "Shears",
-            "members": true,
-            "model": {
-                "inventory": 2620,
-                "zoom": 710,
-                "rotation_x": 300,
-                "rotation_y": 136,
-                "offset_y": 15
-            },
-            "wear": {
-                "male": [
-                    525,
-                    -1,
-                    -1
-                ],
-                "female": [
-                    525,
-                    -1,
-                    -1
-                ],
-                "male_offset": 0,
-                "female_offset": 6
-            }
-        }
-    },
     "rs:chisel": {
         "examine": "Good for detailed Crafting.",
         "tradable": true,
@@ -174,6 +144,63 @@
                 "offset_x": 1,
                 "offset_y": -2
             }
+        }
+    },
+    "rs:shears:5603": {
+        "examine": "For shearing sheep.",
+        "tradable": true,
+        "weight": 0.113,
+        "cache": {
+            "name": "Shears",
+            "members": true,
+            "model": {
+                "inventory": 2620,
+                "zoom": 710,
+                "rotation_x": 300,
+                "rotation_y": 136,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    525,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    525,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:shears": {
+        "cache": {
+            "name": "Shears",
+            "model": {
+                "inventory": 2620,
+                "zoom": 710,
+                "rotation_x": 300,
+                "rotation_y": 136,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    525,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    525,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

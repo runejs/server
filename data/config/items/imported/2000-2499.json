@@ -2502,7 +2502,7 @@
             "noted": true
         }
     },
-    "rs:premade_c_t_batta": {
+    "rs:premade_c_plus_t_batta": {
         "cache": {
             "name": "Premade c+t batta",
             "value": 120,
@@ -3009,7 +3009,7 @@
             "noted": true
         }
     },
-    "rs:cheese_tom_batta": {
+    "rs:cheese_plus_tom_batta": {
         "cache": {
             "name": "Cheese+tom batta",
             "value": 2,

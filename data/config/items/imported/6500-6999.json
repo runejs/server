@@ -1841,7 +1841,7 @@
             "noted": true
         }
     },
-    "rs:white_dagger_p:6595": {
+    "rs:white_dagger_p_plus": {
         "cache": {
             "name": "White dagger(p+)",
             "value": 240,
@@ -1899,7 +1899,7 @@
             "noted": true
         }
     },
-    "rs:white_dagger_p:6597": {
+    "rs:white_dagger_p_plus_plus": {
         "cache": {
             "name": "White dagger(p++)",
             "value": 240,

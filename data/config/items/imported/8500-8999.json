@@ -7676,7 +7676,7 @@
             "noted": true
         }
     },
-    "rs:bone_dagger_p:8876": {
+    "rs:bone_dagger_p_plus": {
         "cache": {
             "name": "Bone dagger (p+)",
             "value": 2000,
@@ -7711,7 +7711,7 @@
             "noted": true
         }
     },
-    "rs:bone_dagger_p:8878": {
+    "rs:bone_dagger_p_plus_plus": {
         "cache": {
             "name": "Bone dagger (p++)",
             "value": 2000,

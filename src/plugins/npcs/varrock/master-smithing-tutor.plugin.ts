@@ -1,7 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { Emote, dialogue, execute, goto } from '@engine/world/actor/dialogue';
-import { itemIds } from '@engine/world/config/item-ids';
 
 const talkTo: npcInteractionActionHandler = details => {
     const { player, npc } = details;
@@ -16,7 +16,7 @@ const talkTo: npcInteractionActionHandler = details => {
                     (player, tag_how_to_train) => [Emote.WONDERING, `How can I train my smithing?`],
                     tutor => [Emote.GENERIC, `To be able to smith anything, you're going to need one of these beauties.`],
                     execute(() => {
-                        player.inventory.add(itemIds.hammer);
+                        player.inventory.add(gameId('rs:hammer'));
                         player.sendMessage('The Master Smithing Tutor gives you a hammer.', true);
                         player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
                     }),

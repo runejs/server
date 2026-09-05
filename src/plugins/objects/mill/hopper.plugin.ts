@@ -1,5 +1,5 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/item-keys';
 
 const FILL_ANIMATION = 3572;
 const FILL_SOUND = 2576;
@@ -26,7 +26,7 @@ export const action: itemOnObjectActionHandler = async details => {
     player.playSound(FILL_SOUND, 5);
     await player.delayManager.applyDelay(FILL_TICKS);
 
-    if (player.removeFirstItem(itemIds.grain) === -1) {
+    if (player.removeFirstItem(gameId('rs:grain')) === -1) {
         return;
     }
     player.sendMessage(`You put the grain in the hopper. You should now pull the lever nearby to operate`);
@@ -40,7 +40,7 @@ export default {
         {
             type: 'item_on_object',
             objectIds: [2714, 2717],
-            itemIds: [itemIds.grain],
+            itemIds: [gameId('rs:grain')],
             walkTo: true,
             handler: action,
         },

@@ -1,6 +1,6 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/item-keys';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 
@@ -17,7 +17,7 @@ export const action: itemInteractionActionHandler = details => {
 
     inventory.remove(itemSlot);
     player.playSound(soundIds.potContentModified, 5);
-    player.giveItem(itemIds.pot);
+    player.giveItem(gameId('rs:pot'));
 };
 
 export default {
@@ -27,7 +27,7 @@ export default {
             type: 'item_interaction',
             widgets: widgets.inventory,
             options: 'empty',
-            itemIds: [itemIds.potOfFlour],
+            itemIds: [gameId('rs:pot_of_flour')],
             handler: action,
             cancelOtherActions: false,
         },

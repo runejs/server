@@ -2,6 +2,7 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment-change.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { findNpc, widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { questDialogueActionFactory } from '@engine/config/quest-config';
 import { tabIndex } from '@engine/interface/interface-state';
@@ -184,8 +185,8 @@ const trainingSwordEquipAction: equipmentChangeActionHandler = async ({ player, 
     const progress = player.getQuest('tyn:goblin_diplomacy').progress;
 
     if (progress === 85) {
-        const swordEquipped = player.isItemEquipped('rs:training_sword');
-        const shieldEquipped = player.isItemEquipped('rs:training_shield');
+        const swordEquipped = player.isItemEquipped(gameId('rs:training_sword'));
+        const shieldEquipped = player.isItemEquipped(gameId('rs:training_shield'));
 
         if ((itemDetails.key === 'rs:training_sword' && shieldEquipped) || (itemDetails.key === 'rs:training_shield' && swordEquipped)) {
             player.setQuestProgress('tyn:goblin_diplomacy', 90);
@@ -213,7 +214,7 @@ const QUEST = new Quest({
     onComplete: {
         questCompleteWidget: {
             rewardText: ['A training sword & shield'],
-            itemId: 9703,
+            itemId: gameId('rs:training_sword'),
             modelZoom: 200,
             modelRotationX: 0,
             modelRotationY: 180,

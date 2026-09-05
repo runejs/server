@@ -699,7 +699,7 @@
             }
         }
     },
-    "rs:bronze_bolts_p": {
+    "rs:bronze_bolts_p_plus": {
         "cache": {
             "name": "Bronze bolts(p+)",
             "value": 3,
@@ -758,7 +758,7 @@
             ]
         }
     },
-    "rs:bronze_bolts_p:6062": {
+    "rs:bronze_bolts_p_plus_plus": {
         "cache": {
             "name": "Bronze bolts(p++)",
             "value": 3,

@@ -1,7 +1,7 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import { findItem } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { itemIds } from '@engine/world/config/item-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { logger } from '@runejs/common';
 
@@ -17,7 +17,7 @@ export const handler: itemOnObjectActionHandler = details => {
         return;
     }
 
-    if (item.itemId !== itemIds.bucket && WellIds.indexOf(objectConfig.gameId) > -1) {
+    if (item.itemId !== gameId('rs:bucket') && WellIds.indexOf(objectConfig.gameId) > -1) {
         player.sendMessage(`If I drop my ${itemDef.name.toLowerCase()} down there, I don't think I'm likely to get it back.`);
         return;
     }
@@ -26,11 +26,11 @@ export const handler: itemOnObjectActionHandler = details => {
     player.playSound(soundIds.fillContainerWithWater, 7);
     player.removeFirstItem(item.itemId);
     switch (item.itemId) {
-        case itemIds.bucket:
-            player.giveItem(itemIds.bucketOfWater);
+        case gameId('rs:bucket'):
+            player.giveItem(gameId('rs:bucket_of_water'));
             break;
-        case itemIds.jug:
-            player.giveItem(itemIds.jugOfWater);
+        case gameId('rs:jug'):
+            player.giveItem(gameId('rs:jug_of_water'));
             break;
     }
 
@@ -48,7 +48,7 @@ export default {
         {
             type: 'item_on_object',
             objectIds: [...FountainIds, ...WellIds, ...SinkIds],
-            itemIds: [itemIds.bucket, itemIds.jug],
+            itemIds: [gameId('rs:bucket'), gameId('rs:jug')],
             walkTo: true,
             handler,
         },

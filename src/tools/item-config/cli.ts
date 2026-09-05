@@ -11,6 +11,7 @@ import { ItemConfigTool } from './tool';
  *   items inspect <id or key> [--wiki]            cache record, file entry, loader result, optionally the wiki record
  *   items draft <id> [--key rs:x] [--extends rs:preset]
  *   items write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace]
+ *   items rename <rs:old> <rs:new> [--file <path.json>]  new key, same id; derived keys and references follow
  *   items validate
  *   items import-cache                             one-time: move the 435 cache's items into config and seed the registry
  *   items presets
@@ -23,6 +24,7 @@ const USAGE = `usage: items <search|wiki|inspect|draft|write|validate|presets|fi
   inspect <id or key> [--wiki]
   draft <id> [--key rs:x] [--extends rs:preset[,rs:other]]
   write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace]
+  rename <rs:old> <rs:new> [--file <path.json>]
   validate
   import-cache
   presets
@@ -124,6 +126,11 @@ export const run = async (argv: string[]): Promise<unknown> => {
                 replace: flags.replace === true,
             });
         }
+        case 'rename':
+            if (!positional[0] || !positional[1]) {
+                throw new Error('rename needs the old and the new key.');
+            }
+            return tool.rename({ from: positional[0], to: positional[1], file: text(flags, 'file') });
         case 'validate':
             return tool.validate();
         case 'import-cache':

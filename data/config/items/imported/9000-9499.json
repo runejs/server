@@ -7744,7 +7744,7 @@
             ]
         }
     },
-    "rs:blurite_bolts_p:9293": {
+    "rs:blurite_bolts_p_plus": {
         "cache": {
             "name": "Blurite bolts(p+)",
             "stackable": true,
@@ -7802,7 +7802,7 @@
             ]
         }
     },
-    "rs:iron_bolts_p:9294": {
+    "rs:iron_bolts_p_plus": {
         "cache": {
             "name": "Iron bolts(p+)",
             "stackable": true,
@@ -7860,7 +7860,7 @@
             ]
         }
     },
-    "rs:steel_bolts_p:9295": {
+    "rs:steel_bolts_p_plus": {
         "cache": {
             "name": "Steel bolts(p+)",
             "stackable": true,
@@ -7918,7 +7918,7 @@
             ]
         }
     },
-    "rs:mithril_bolts_p:9296": {
+    "rs:mithril_bolts_p_plus": {
         "cache": {
             "name": "Mithril bolts(p+)",
             "stackable": true,
@@ -7976,7 +7976,7 @@
             ]
         }
     },
-    "rs:addy_bolts_p:9297": {
+    "rs:addy_bolts_p_plus": {
         "cache": {
             "name": "Addy bolts(p+)",
             "stackable": true,
@@ -8034,7 +8034,7 @@
             ]
         }
     },
-    "rs:runite_bolts_p:9298": {
+    "rs:runite_bolts_p_plus": {
         "cache": {
             "name": "Runite bolts(p+)",
             "stackable": true,
@@ -8092,7 +8092,7 @@
             ]
         }
     },
-    "rs:silver_bolts_p:9299": {
+    "rs:silver_bolts_p_plus": {
         "cache": {
             "name": "Silver bolts(p+)",
             "stackable": true,
@@ -8150,7 +8150,7 @@
             ]
         }
     },
-    "rs:blurite_bolts_p:9300": {
+    "rs:blurite_bolts_p_plus_plus": {
         "cache": {
             "name": "Blurite bolts(p++)",
             "stackable": true,
@@ -8208,7 +8208,7 @@
             ]
         }
     },
-    "rs:iron_bolts_p:9301": {
+    "rs:iron_bolts_p_plus_plus": {
         "cache": {
             "name": "Iron bolts(p++)",
             "stackable": true,
@@ -8266,7 +8266,7 @@
             ]
         }
     },
-    "rs:steel_bolts_p:9302": {
+    "rs:steel_bolts_p_plus_plus": {
         "cache": {
             "name": "Steel bolts(p++)",
             "stackable": true,
@@ -8324,7 +8324,7 @@
             ]
         }
     },
-    "rs:mithril_bolts_p:9303": {
+    "rs:mithril_bolts_p_plus_plus": {
         "cache": {
             "name": "Mithril bolts(p++)",
             "stackable": true,
@@ -8382,7 +8382,7 @@
             ]
         }
     },
-    "rs:addy_bolts_p:9304": {
+    "rs:addy_bolts_p_plus_plus": {
         "cache": {
             "name": "Addy bolts(p++)",
             "stackable": true,
@@ -8440,7 +8440,7 @@
             ]
         }
     },
-    "rs:runite_bolts_p:9305": {
+    "rs:runite_bolts_p_plus_plus": {
         "cache": {
             "name": "Runite bolts(p++)",
             "stackable": true,
@@ -8498,7 +8498,7 @@
             ]
         }
     },
-    "rs:silver_bolts_p:9306": {
+    "rs:silver_bolts_p_plus_plus": {
         "cache": {
             "name": "Silver bolts(p++)",
             "stackable": true,

@@ -554,45 +554,6 @@
             ]
         }
     },
-    "rs:iron_fire_arrows:2533": {
-        "cache": {
-            "name": "Iron fire arrows",
-            "value": 10,
-            "stackable": true,
-            "members": true,
-            "inventory_options": [
-                null,
-                "Wield",
-                null,
-                null,
-                null
-            ],
-            "model": {
-                "inventory": 698,
-                "zoom": 1330,
-                "rotation_x": 192,
-                "rotation_y": 240
-            },
-            "stack_variants": [
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_2",
-                    "amount": 2
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_3",
-                    "amount": 3
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_4",
-                    "amount": 4
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_5",
-                    "amount": 5
-                }
-            ]
-        }
-    },
     "rs:steel_fire_arrows": {
         "cache": {
             "name": "Steel fire arrows",
@@ -627,45 +588,6 @@
                 },
                 {
                     "item": "rs:bronze_fire_arrows:stack_5",
-                    "amount": 5
-                }
-            ]
-        }
-    },
-    "rs:steel_fire_arrows:2535": {
-        "cache": {
-            "name": "Steel fire arrows",
-            "value": 10,
-            "stackable": true,
-            "members": true,
-            "inventory_options": [
-                null,
-                "Wield",
-                null,
-                null,
-                null
-            ],
-            "model": {
-                "inventory": 698,
-                "zoom": 1330,
-                "rotation_x": 192,
-                "rotation_y": 240
-            },
-            "stack_variants": [
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_2",
-                    "amount": 2
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_3",
-                    "amount": 3
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_4",
-                    "amount": 4
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_5",
                     "amount": 5
                 }
             ]
@@ -710,45 +632,6 @@
             ]
         }
     },
-    "rs:mithril_fire_arrows:2537": {
-        "cache": {
-            "name": "Mithril fire arrows",
-            "value": 10,
-            "stackable": true,
-            "members": true,
-            "inventory_options": [
-                null,
-                "Wield",
-                null,
-                null,
-                null
-            ],
-            "model": {
-                "inventory": 698,
-                "zoom": 1330,
-                "rotation_x": 192,
-                "rotation_y": 240
-            },
-            "stack_variants": [
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_2",
-                    "amount": 2
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_3",
-                    "amount": 3
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_4",
-                    "amount": 4
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_5",
-                    "amount": 5
-                }
-            ]
-        }
-    },
     "rs:addy_fire_arrows": {
         "cache": {
             "name": "Addy fire arrows",
@@ -788,45 +671,6 @@
             ]
         }
     },
-    "rs:addy_fire_arrows:2539": {
-        "cache": {
-            "name": "Addy fire arrows",
-            "value": 10,
-            "stackable": true,
-            "members": true,
-            "inventory_options": [
-                null,
-                "Wield",
-                null,
-                null,
-                null
-            ],
-            "model": {
-                "inventory": 698,
-                "zoom": 1330,
-                "rotation_x": 192,
-                "rotation_y": 240
-            },
-            "stack_variants": [
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_2",
-                    "amount": 2
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_3",
-                    "amount": 3
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_4",
-                    "amount": 4
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_5",
-                    "amount": 5
-                }
-            ]
-        }
-    },
     "rs:rune_fire_arrows": {
         "cache": {
             "name": "Rune fire arrows",
@@ -861,45 +705,6 @@
                 },
                 {
                     "item": "rs:bronze_fire_arrows:stack_5",
-                    "amount": 5
-                }
-            ]
-        }
-    },
-    "rs:rune_fire_arrows:2541": {
-        "cache": {
-            "name": "Rune fire arrows",
-            "value": 10,
-            "stackable": true,
-            "members": true,
-            "inventory_options": [
-                null,
-                "Wield",
-                null,
-                null,
-                null
-            ],
-            "model": {
-                "inventory": 698,
-                "zoom": 1330,
-                "rotation_x": 192,
-                "rotation_y": 240
-            },
-            "stack_variants": [
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_2",
-                    "amount": 2
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_3",
-                    "amount": 3
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_4",
-                    "amount": 4
-                },
-                {
-                    "item": "rs:bronze_fire_arrows:942:stack_5",
                     "amount": 5
                 }
             ]
@@ -955,7 +760,7 @@
             }
         }
     },
-    "rs:bronze_fire_arrows:942:stack_2": {
+    "rs:bronze_fire_arrows_lit:stack_2": {
         "cache": {
             "stackable": true,
             "model": {
@@ -966,7 +771,7 @@
             }
         }
     },
-    "rs:bronze_fire_arrows:942:stack_3": {
+    "rs:bronze_fire_arrows_lit:stack_3": {
         "cache": {
             "stackable": true,
             "model": {
@@ -978,7 +783,7 @@
             }
         }
     },
-    "rs:bronze_fire_arrows:942:stack_4": {
+    "rs:bronze_fire_arrows_lit:stack_4": {
         "cache": {
             "stackable": true,
             "model": {
@@ -990,7 +795,7 @@
             }
         }
     },
-    "rs:bronze_fire_arrows:942:stack_5": {
+    "rs:bronze_fire_arrows_lit:stack_5": {
         "cache": {
             "stackable": true,
             "model": {
@@ -10591,6 +10396,201 @@
                 "female_offset": 0
             },
             "noted": true
+        }
+    },
+    "rs:iron_fire_arrows_lit": {
+        "cache": {
+            "name": "Iron fire arrows",
+            "value": 10,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 698,
+                "zoom": 1330,
+                "rotation_x": 192,
+                "rotation_y": 240
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
+    },
+    "rs:steel_fire_arrows_lit": {
+        "cache": {
+            "name": "Steel fire arrows",
+            "value": 10,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 698,
+                "zoom": 1330,
+                "rotation_x": 192,
+                "rotation_y": 240
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
+    },
+    "rs:mithril_fire_arrows_lit": {
+        "cache": {
+            "name": "Mithril fire arrows",
+            "value": 10,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 698,
+                "zoom": 1330,
+                "rotation_x": 192,
+                "rotation_y": 240
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
+    },
+    "rs:addy_fire_arrows_lit": {
+        "cache": {
+            "name": "Addy fire arrows",
+            "value": 10,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 698,
+                "zoom": 1330,
+                "rotation_x": 192,
+                "rotation_y": 240
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
+    },
+    "rs:rune_fire_arrows_lit": {
+        "cache": {
+            "name": "Rune fire arrows",
+            "value": 10,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 698,
+                "zoom": 1330,
+                "rotation_x": 192,
+                "rotation_y": 240
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:bronze_fire_arrows_lit:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     }
 }

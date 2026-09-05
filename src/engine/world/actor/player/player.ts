@@ -15,6 +15,7 @@ import {
     npcIdMap,
     widgets,
 } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
 import { equipmentIndex, getEquipmentSlot } from '@engine/config/item-config';
 import type { NpcDetails } from '@engine/config/npc-config';
@@ -33,7 +34,6 @@ import type { Appearance, PlayerSettings } from '@engine/world/actor/player/play
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { questPointsFor } from '@engine/world/actor/player/quest';
 import type { Arena, PrivateArena } from '@engine/world/arena';
-import { itemIds } from '@engine/world/config/item-ids';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
 import type { TileModifications } from '@engine/world/instances';
@@ -899,7 +899,7 @@ export class Player extends Actor {
         }
     }
 
-    public removeFirstItem(item: number | Item): number {
+    public removeFirstItem(item: number | string | Item): number {
         const slot = this.inventory.removeFirst(item);
 
         if (slot === -1) {
@@ -911,7 +911,7 @@ export class Player extends Actor {
     }
 
     public hasCoins(amount: number): number {
-        return this.inventory.items.findIndex(item => item !== null && item.itemId === itemIds.coins && item.amount >= amount);
+        return this.inventory.items.findIndex(item => item !== null && item.itemId === gameId('rs:coins') && item.amount >= amount);
     }
 
     public removeItem(slot: number): void {
@@ -929,7 +929,7 @@ export class Player extends Actor {
         return true;
     }
 
-    public hasItemOnPerson(item: number | Item): boolean {
+    public hasItemOnPerson(item: number | string | Item): boolean {
         return this.hasItemInInventory(item) || this.isItemEquipped(item);
     }
 

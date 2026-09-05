@@ -1,6 +1,6 @@
-import { itemIds } from '@engine/world/config/item-ids';
 import { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { gameId } from '@engine/config/item-keys';
 
 /**
  * Picking wheat in the field by Mill Lane Mill: the crop yields grain a tick later, and the player is free to
@@ -55,7 +55,7 @@ describe('picking wheat', () => {
     });
 
     it('holds the grain server-side too', () => {
-        expect(serverInventory.some(item => item?.itemId === itemIds.grain)).toBe(true);
+        expect(serverInventory.some(item => item?.itemId === gameId('rs:grain'))).toBe(true);
     });
 
     it('can walk away afterwards', () => {

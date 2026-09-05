@@ -2802,33 +2802,6 @@
             "noted": true
         }
     },
-    "rs:shears:1735": {
-        "cache": {
-            "name": "Shears",
-            "model": {
-                "inventory": 2620,
-                "zoom": 710,
-                "rotation_x": 300,
-                "rotation_y": 136,
-                "offset_y": 15
-            },
-            "wear": {
-                "male": [
-                    525,
-                    -1,
-                    -1
-                ],
-                "female": [
-                    525,
-                    -1,
-                    -1
-                ],
-                "male_offset": 0,
-                "female_offset": 6
-            },
-            "noted": true
-        }
-    },
     "rs:wool": {
         "cache": {
             "name": "Wool",

@@ -38,6 +38,7 @@ const NAMED_OTHERWISE: Array<[keys: string[], reason: string]> = [
         'grimy herbs: the cache calls every one "Herb"',
     ],
     [['rs:vial:water'], 'the vial of water is the vial item water variation'],
+    [['rs:shears:5603'], 'the Recruitment Drive pair; rs:shears is the shears the general store sells (1735)'],
     [
         [
             'rs:bones_burnt',

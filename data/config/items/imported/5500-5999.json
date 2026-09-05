@@ -1699,7 +1699,7 @@
             ]
         }
     },
-    "rs:bronze_arrow_p": {
+    "rs:bronze_arrow_p_plus": {
         "cache": {
             "name": "Bronze arrow(p+)",
             "value": 1,
@@ -1750,7 +1750,7 @@
             ]
         }
     },
-    "rs:iron_arrow_p": {
+    "rs:iron_arrow_p_plus": {
         "cache": {
             "name": "Iron arrow(p+)",
             "value": 3,
@@ -1801,7 +1801,7 @@
             ]
         }
     },
-    "rs:steel_arrow_p": {
+    "rs:steel_arrow_p_plus": {
         "cache": {
             "name": "Steel arrow(p+)",
             "value": 12,
@@ -1848,7 +1848,7 @@
             ]
         }
     },
-    "rs:mithril_arrow_p": {
+    "rs:mithril_arrow_p_plus": {
         "cache": {
             "name": "Mithril arrow(p+)",
             "value": 32,
@@ -1899,7 +1899,7 @@
             ]
         }
     },
-    "rs:adamant_arrow_p": {
+    "rs:adamant_arrow_p_plus": {
         "cache": {
             "name": "Adamant arrow(p+)",
             "value": 80,
@@ -1950,7 +1950,7 @@
             ]
         }
     },
-    "rs:rune_arrow_p": {
+    "rs:rune_arrow_p_plus": {
         "cache": {
             "name": "Rune arrow(p+)",
             "value": 400,
@@ -2001,7 +2001,7 @@
             ]
         }
     },
-    "rs:bronze_arrow_p:5622": {
+    "rs:bronze_arrow_p_plus_plus": {
         "cache": {
             "name": "Bronze arrow(p++)",
             "value": 1,
@@ -2052,7 +2052,7 @@
             ]
         }
     },
-    "rs:iron_arrow_p:5623": {
+    "rs:iron_arrow_p_plus_plus": {
         "cache": {
             "name": "Iron arrow(p++)",
             "value": 3,
@@ -2103,7 +2103,7 @@
             ]
         }
     },
-    "rs:steel_arrow_p:5624": {
+    "rs:steel_arrow_p_plus_plus": {
         "cache": {
             "name": "Steel arrow(p++)",
             "value": 12,
@@ -2150,7 +2150,7 @@
             ]
         }
     },
-    "rs:mithril_arrow_p:5625": {
+    "rs:mithril_arrow_p_plus_plus": {
         "cache": {
             "name": "Mithril arrow(p++)",
             "value": 32,
@@ -2201,7 +2201,7 @@
             ]
         }
     },
-    "rs:adam_arrow_p": {
+    "rs:adam_arrow_p_plus_plus": {
         "cache": {
             "name": "Adam arrow(p++)",
             "value": 80,
@@ -2252,7 +2252,7 @@
             ]
         }
     },
-    "rs:rune_arrow_p:5627": {
+    "rs:rune_arrow_p_plus_plus": {
         "cache": {
             "name": "Rune arrow(p++)",
             "value": 400,
@@ -2303,7 +2303,7 @@
             ]
         }
     },
-    "rs:bronze_dart_p": {
+    "rs:bronze_dart_p_plus": {
         "cache": {
             "name": "Bronze dart(p+)",
             "value": 1,
@@ -2354,7 +2354,7 @@
             ]
         }
     },
-    "rs:iron_dart_p": {
+    "rs:iron_dart_p_plus": {
         "cache": {
             "name": "Iron dart(p+)",
             "value": 2,
@@ -2401,7 +2401,7 @@
             ]
         }
     },
-    "rs:steel_dart_p": {
+    "rs:steel_dart_p_plus": {
         "cache": {
             "name": "Steel dart(p+)",
             "value": 10,
@@ -2448,7 +2448,7 @@
             ]
         }
     },
-    "rs:black_dart_p:5631": {
+    "rs:black_dart_p_plus": {
         "cache": {
             "name": "Black dart(p+)",
             "value": 18,
@@ -2495,7 +2495,7 @@
             ]
         }
     },
-    "rs:mithril_dart_p": {
+    "rs:mithril_dart_p_plus": {
         "cache": {
             "name": "Mithril dart(p+)",
             "value": 25,
@@ -2542,7 +2542,7 @@
             ]
         }
     },
-    "rs:adamant_dart_p": {
+    "rs:adamant_dart_p_plus": {
         "cache": {
             "name": "Adamant dart(p+)",
             "value": 65,
@@ -2589,7 +2589,7 @@
             ]
         }
     },
-    "rs:rune_dart_p": {
+    "rs:rune_dart_p_plus": {
         "cache": {
             "name": "Rune dart(p+)",
             "value": 350,
@@ -2636,7 +2636,7 @@
             ]
         }
     },
-    "rs:bronze_dart_p:5635": {
+    "rs:bronze_dart_p_plus_plus": {
         "cache": {
             "name": "Bronze dart(p++)",
             "value": 1,
@@ -2687,7 +2687,7 @@
             ]
         }
     },
-    "rs:iron_dart_p:5636": {
+    "rs:iron_dart_p_plus_plus": {
         "cache": {
             "name": "Iron dart(p++)",
             "value": 2,
@@ -2734,7 +2734,7 @@
             ]
         }
     },
-    "rs:steel_dart_p:5637": {
+    "rs:steel_dart_p_plus_plus": {
         "cache": {
             "name": "Steel dart(p++)",
             "value": 10,
@@ -2781,7 +2781,7 @@
             ]
         }
     },
-    "rs:black_dart_p:5638": {
+    "rs:black_dart_p_plus_plus": {
         "cache": {
             "name": "Black dart(p++)",
             "value": 18,
@@ -2828,7 +2828,7 @@
             ]
         }
     },
-    "rs:mithril_dart_p:5639": {
+    "rs:mithril_dart_p_plus_plus": {
         "cache": {
             "name": "Mithril dart(p++)",
             "value": 25,
@@ -2875,7 +2875,7 @@
             ]
         }
     },
-    "rs:adamant_dart_p:5640": {
+    "rs:adamant_dart_p_plus_plus": {
         "cache": {
             "name": "Adamant dart(p++)",
             "value": 65,
@@ -2922,7 +2922,7 @@
             ]
         }
     },
-    "rs:rune_dart_p:5641": {
+    "rs:rune_dart_p_plus_plus": {
         "cache": {
             "name": "Rune dart(p++)",
             "value": 350,
@@ -2969,7 +2969,7 @@
             ]
         }
     },
-    "rs:bronze_javelin_p": {
+    "rs:bronze_javelin_p_plus": {
         "cache": {
             "name": "Bronze javelin(p+)",
             "value": 4,
@@ -3012,7 +3012,7 @@
             ]
         }
     },
-    "rs:iron_javelin_p": {
+    "rs:iron_javelin_p_plus": {
         "cache": {
             "name": "Iron javelin(p+)",
             "value": 6,
@@ -3055,7 +3055,7 @@
             ]
         }
     },
-    "rs:steel_javelin_p": {
+    "rs:steel_javelin_p_plus": {
         "cache": {
             "name": "Steel javelin(p+)",
             "value": 24,
@@ -3092,7 +3092,7 @@
             }
         }
     },
-    "rs:mithril_javelin_p": {
+    "rs:mithril_javelin_p_plus": {
         "cache": {
             "name": "Mithril javelin(p+)",
             "value": 64,
@@ -3135,7 +3135,7 @@
             ]
         }
     },
-    "rs:addy_javelin_p": {
+    "rs:addy_javelin_p_plus": {
         "cache": {
             "name": "Addy javelin(p+)",
             "value": 160,
@@ -3178,7 +3178,7 @@
             ]
         }
     },
-    "rs:rune_javelin_p": {
+    "rs:rune_javelin_p_plus": {
         "cache": {
             "name": "Rune javelin(p+)",
             "value": 400,
@@ -3221,7 +3221,7 @@
             ]
         }
     },
-    "rs:bronze_jav_n_p": {
+    "rs:bronze_jav_n_p_plus_plus": {
         "cache": {
             "name": "Bronze jav'n(p++)",
             "value": 4,
@@ -3264,7 +3264,7 @@
             ]
         }
     },
-    "rs:iron_javelin_p:5649": {
+    "rs:iron_javelin_p_plus_plus": {
         "cache": {
             "name": "Iron javelin(p++)",
             "value": 6,
@@ -3307,7 +3307,7 @@
             ]
         }
     },
-    "rs:steel_javelin_p:5650": {
+    "rs:steel_javelin_p_plus_plus": {
         "cache": {
             "name": "Steel javelin(p++)",
             "value": 24,
@@ -3344,7 +3344,7 @@
             }
         }
     },
-    "rs:mithril_javelin_p:5651": {
+    "rs:mithril_javelin_p_plus_plus": {
         "cache": {
             "name": "Mithril javelin(p++)",
             "value": 64,
@@ -3387,7 +3387,7 @@
             ]
         }
     },
-    "rs:addy_javelin_p:5652": {
+    "rs:addy_javelin_p_plus_plus": {
         "cache": {
             "name": "Addy javelin(p++)",
             "value": 160,
@@ -3430,7 +3430,7 @@
             ]
         }
     },
-    "rs:rune_javelin_p:5653": {
+    "rs:rune_javelin_p_plus_plus": {
         "cache": {
             "name": "Rune javelin(p++)",
             "value": 400,
@@ -3473,7 +3473,7 @@
             ]
         }
     },
-    "rs:bronze_knife_p": {
+    "rs:bronze_knife_p_plus": {
         "cache": {
             "name": "Bronze knife(p+)",
             "value": 1,
@@ -3521,7 +3521,7 @@
             ]
         }
     },
-    "rs:iron_knife_p": {
+    "rs:iron_knife_p_plus": {
         "cache": {
             "name": "Iron knife(p+)",
             "value": 3,
@@ -3569,7 +3569,7 @@
             ]
         }
     },
-    "rs:steel_knife_p": {
+    "rs:steel_knife_p_plus": {
         "cache": {
             "name": "Steel knife(p+)",
             "value": 10,
@@ -3613,7 +3613,7 @@
             ]
         }
     },
-    "rs:mithril_knife_p": {
+    "rs:mithril_knife_p_plus": {
         "cache": {
             "name": "Mithril knife(p+)",
             "value": 27,
@@ -3661,7 +3661,7 @@
             ]
         }
     },
-    "rs:black_knife_p": {
+    "rs:black_knife_p_plus": {
         "cache": {
             "name": "Black knife(p+)",
             "value": 18,
@@ -3709,7 +3709,7 @@
             ]
         }
     },
-    "rs:adamant_knife_p": {
+    "rs:adamant_knife_p_plus": {
         "cache": {
             "name": "Adamant knife(p+)",
             "value": 66,
@@ -3757,7 +3757,7 @@
             ]
         }
     },
-    "rs:rune_knife_p": {
+    "rs:rune_knife_p_plus": {
         "cache": {
             "name": "Rune knife(p+)",
             "value": 166,
@@ -3805,7 +3805,7 @@
             ]
         }
     },
-    "rs:bronze_knife_p:5661": {
+    "rs:bronze_knife_p_plus_plus": {
         "cache": {
             "name": "Bronze knife(p++)",
             "value": 1,
@@ -3853,7 +3853,7 @@
             ]
         }
     },
-    "rs:iron_knife_p:5662": {
+    "rs:iron_knife_p_plus_plus": {
         "cache": {
             "name": "Iron knife(p++)",
             "value": 3,
@@ -3901,7 +3901,7 @@
             ]
         }
     },
-    "rs:steel_knife_p:5663": {
+    "rs:steel_knife_p_plus_plus": {
         "cache": {
             "name": "Steel knife(p++)",
             "value": 10,
@@ -3945,7 +3945,7 @@
             ]
         }
     },
-    "rs:mithril_knife_p:5664": {
+    "rs:mithril_knife_p_plus_plus": {
         "cache": {
             "name": "Mithril knife(p++)",
             "value": 27,
@@ -3993,7 +3993,7 @@
             ]
         }
     },
-    "rs:black_knife_p:5665": {
+    "rs:black_knife_p_plus_plus": {
         "cache": {
             "name": "Black knife(p++)",
             "value": 18,
@@ -4041,7 +4041,7 @@
             ]
         }
     },
-    "rs:addy_knife_p": {
+    "rs:addy_knife_p_plus_plus": {
         "cache": {
             "name": "Addy knife(p++)",
             "value": 66,
@@ -4089,7 +4089,7 @@
             ]
         }
     },
-    "rs:rune_knife_p:5667": {
+    "rs:rune_knife_p_plus_plus": {
         "cache": {
             "name": "Rune knife(p++)",
             "value": 166,
@@ -4137,7 +4137,7 @@
             ]
         }
     },
-    "rs:iron_dagger_p": {
+    "rs:iron_dagger_p_plus": {
         "cache": {
             "name": "Iron dagger(p+)",
             "value": 35,
@@ -4195,7 +4195,7 @@
             "noted": true
         }
     },
-    "rs:bronze_dagger_p": {
+    "rs:bronze_dagger_p_plus": {
         "cache": {
             "name": "Bronze dagger(p+)",
             "value": 10,
@@ -4253,7 +4253,7 @@
             "noted": true
         }
     },
-    "rs:steel_dagger_p": {
+    "rs:steel_dagger_p_plus": {
         "cache": {
             "name": "Steel dagger(p+)",
             "value": 125,
@@ -4295,7 +4295,7 @@
             "noted": true
         }
     },
-    "rs:mithril_dagger_p": {
+    "rs:mithril_dagger_p_plus": {
         "cache": {
             "name": "Mithril dagger(p+)",
             "value": 325,
@@ -4353,7 +4353,7 @@
             "noted": true
         }
     },
-    "rs:adam_dagger_p": {
+    "rs:adam_dagger_p_plus": {
         "cache": {
             "name": "Adam dagger(p+)",
             "value": 800,
@@ -4411,7 +4411,7 @@
             "noted": true
         }
     },
-    "rs:rune_dagger_p": {
+    "rs:rune_dagger_p_plus": {
         "cache": {
             "name": "Rune dagger(p+)",
             "value": 8000,
@@ -4469,7 +4469,7 @@
             "noted": true
         }
     },
-    "rs:black_dagger_p": {
+    "rs:black_dagger_p_plus": {
         "cache": {
             "name": "Black dagger(p+)",
             "value": 240,
@@ -4527,7 +4527,7 @@
             "noted": true
         }
     },
-    "rs:poison_dagger_p": {
+    "rs:poison_dagger_p_plus": {
         "cache": {
             "name": "Poison dagger(p+)",
             "value": 565,
@@ -4563,7 +4563,7 @@
             "noted": true
         }
     },
-    "rs:iron_dagger_p:5686": {
+    "rs:iron_dagger_p_plus_plus": {
         "cache": {
             "name": "Iron dagger(p++)",
             "value": 35,
@@ -4621,7 +4621,7 @@
             "noted": true
         }
     },
-    "rs:br_ze_dagger_p": {
+    "rs:br_ze_dagger_p_plus_plus": {
         "cache": {
             "name": "Br'ze dagger(p++)",
             "value": 10,
@@ -4679,7 +4679,7 @@
             "noted": true
         }
     },
-    "rs:steel_dagger_p:5690": {
+    "rs:steel_dagger_p_plus_plus": {
         "cache": {
             "name": "Steel dagger(p++)",
             "value": 125,
@@ -4721,7 +4721,7 @@
             "noted": true
         }
     },
-    "rs:mithril_dagger_p:5692": {
+    "rs:mithril_dagger_p_plus_plus": {
         "cache": {
             "name": "Mithril dagger(p++)",
             "value": 325,
@@ -4779,7 +4779,7 @@
             "noted": true
         }
     },
-    "rs:adam_dagger_p:5694": {
+    "rs:adam_dagger_p_plus_plus": {
         "cache": {
             "name": "Adam dagger(p++)",
             "value": 800,
@@ -4837,7 +4837,7 @@
             "noted": true
         }
     },
-    "rs:rune_dagger_p:5696": {
+    "rs:rune_dagger_p_plus_plus": {
         "cache": {
             "name": "Rune dagger(p++)",
             "value": 8000,
@@ -4895,7 +4895,7 @@
             "noted": true
         }
     },
-    "rs:black_dagger_p:5700": {
+    "rs:black_dagger_p_plus_plus": {
         "cache": {
             "name": "Black dagger(p++)",
             "value": 240,
@@ -4953,7 +4953,7 @@
             "noted": true
         }
     },
-    "rs:poison_dagger_p:5702": {
+    "rs:poison_dagger_p_plus_plus": {
         "cache": {
             "name": "Poison dagger(p++)",
             "value": 565,
@@ -4989,7 +4989,7 @@
             "noted": true
         }
     },
-    "rs:bronze_spear_p": {
+    "rs:bronze_spear_p_plus": {
         "cache": {
             "name": "Bronze spear(p+)",
             "value": 26,
@@ -5037,7 +5037,7 @@
             "noted": true
         }
     },
-    "rs:iron_spear_p": {
+    "rs:iron_spear_p_plus": {
         "cache": {
             "name": "Iron spear(p+)",
             "value": 91,
@@ -5085,7 +5085,7 @@
             "noted": true
         }
     },
-    "rs:steel_spear_p": {
+    "rs:steel_spear_p_plus": {
         "cache": {
             "name": "Steel spear(p+)",
             "value": 325,
@@ -5133,7 +5133,7 @@
             "noted": true
         }
     },
-    "rs:mithril_spear_p": {
+    "rs:mithril_spear_p_plus": {
         "cache": {
             "name": "Mithril spear(p+)",
             "value": 845,
@@ -5181,7 +5181,7 @@
             "noted": true
         }
     },
-    "rs:adamant_spear_p": {
+    "rs:adamant_spear_p_plus": {
         "cache": {
             "name": "Adamant spear(p+)",
             "value": 2080,
@@ -5229,7 +5229,7 @@
             "noted": true
         }
     },
-    "rs:rune_spear_p": {
+    "rs:rune_spear_p_plus": {
         "cache": {
             "name": "Rune spear(p+)",
             "value": 20800,
@@ -5277,7 +5277,7 @@
             "noted": true
         }
     },
-    "rs:dragon_spear_p": {
+    "rs:dragon_spear_p_plus": {
         "cache": {
             "name": "Dragon spear(p+)",
             "value": 62400,
@@ -5321,7 +5321,7 @@
             "noted": true
         }
     },
-    "rs:bronze_spear_p:5718": {
+    "rs:bronze_spear_p_plus_plus": {
         "cache": {
             "name": "Bronze spear(p++)",
             "value": 26,
@@ -5369,7 +5369,7 @@
             "noted": true
         }
     },
-    "rs:iron_spear_p:5720": {
+    "rs:iron_spear_p_plus_plus": {
         "cache": {
             "name": "Iron spear(p++)",
             "value": 91,
@@ -5417,7 +5417,7 @@
             "noted": true
         }
     },
-    "rs:steel_spear_p:5722": {
+    "rs:steel_spear_p_plus_plus": {
         "cache": {
             "name": "Steel spear(p++)",
             "value": 325,
@@ -5465,7 +5465,7 @@
             "noted": true
         }
     },
-    "rs:mithril_spear_p:5724": {
+    "rs:mithril_spear_p_plus_plus": {
         "cache": {
             "name": "Mithril spear(p++)",
             "value": 845,
@@ -5513,7 +5513,7 @@
             "noted": true
         }
     },
-    "rs:adam_spear_p": {
+    "rs:adam_spear_p_plus_plus": {
         "cache": {
             "name": "Adam spear(p++)",
             "value": 2080,
@@ -5561,7 +5561,7 @@
             "noted": true
         }
     },
-    "rs:rune_spear_p:5728": {
+    "rs:rune_spear_p_plus_plus": {
         "cache": {
             "name": "Rune spear(p++)",
             "value": 20800,
@@ -5609,7 +5609,7 @@
             "noted": true
         }
     },
-    "rs:dragon_spear_p:5730": {
+    "rs:dragon_spear_p_plus_plus": {
         "cache": {
             "name": "Dragon spear(p++)",
             "value": 62400,
@@ -5678,7 +5678,7 @@
             "noted": true
         }
     },
-    "rs:black_spear_p:5734": {
+    "rs:black_spear_p_plus": {
         "cache": {
             "name": "Black spear(p+)",
             "value": 750,
@@ -5726,7 +5726,7 @@
             "noted": true
         }
     },
-    "rs:black_spear_p:5736": {
+    "rs:black_spear_p_plus_plus": {
         "cache": {
             "name": "Black spear(p++)",
             "value": 750,
@@ -8228,7 +8228,7 @@
             ]
         }
     },
-    "rs:weapon_poison:5937": {
+    "rs:weapon_poison_plus": {
         "cache": {
             "name": "Weapon poison(+)",
             "value": 14,
@@ -8283,7 +8283,7 @@
             ]
         }
     },
-    "rs:weapon_poison:5940": {
+    "rs:weapon_poison_plus_plus": {
         "cache": {
             "name": "Weapon poison(++)",
             "value": 14,
@@ -8338,7 +8338,7 @@
             ]
         }
     },
-    "rs:antidote_4": {
+    "rs:antidote_plus_4": {
         "cache": {
             "name": "Antidote+(4)",
             "value": 14,
@@ -8366,7 +8366,7 @@
             "noted": true
         }
     },
-    "rs:antidote_3": {
+    "rs:antidote_plus_3": {
         "cache": {
             "name": "Antidote+(3)",
             "value": 14,
@@ -8394,7 +8394,7 @@
             "noted": true
         }
     },
-    "rs:antidote_2": {
+    "rs:antidote_plus_2": {
         "cache": {
             "name": "Antidote+(2)",
             "value": 14,
@@ -8422,7 +8422,7 @@
             "noted": true
         }
     },
-    "rs:antidote_1": {
+    "rs:antidote_plus_1": {
         "cache": {
             "name": "Antidote+(1)",
             "value": 14,
@@ -8477,7 +8477,7 @@
             ]
         }
     },
-    "rs:antidote_4:5952": {
+    "rs:antidote_plus_plus_4": {
         "cache": {
             "name": "Antidote++(4)",
             "value": 14,
@@ -8505,7 +8505,7 @@
             "noted": true
         }
     },
-    "rs:antidote_3:5954": {
+    "rs:antidote_plus_plus_3": {
         "cache": {
             "name": "Antidote++(3)",
             "value": 14,
@@ -8533,7 +8533,7 @@
             "noted": true
         }
     },
-    "rs:antidote_2:5956": {
+    "rs:antidote_plus_plus_2": {
         "cache": {
             "name": "Antidote++(2)",
             "value": 14,
@@ -8561,7 +8561,7 @@
             "noted": true
         }
     },
-    "rs:antidote_1:5958": {
+    "rs:antidote_plus_plus_1": {
         "cache": {
             "name": "Antidote++(1)",
             "value": 14,

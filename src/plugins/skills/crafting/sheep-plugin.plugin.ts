@@ -3,8 +3,8 @@ import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import { random, randomBetween } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { itemIds } from '@engine/world/config/item-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
+import { gameId } from '@engine/config/item-keys';
 
 /**
  * Shearing takes a tick, during which the player is delayed; the sheep gets away one time in three.
@@ -61,7 +61,7 @@ export const shearAction: itemOnNpcActionHandler = async ({ player, npc }) => {
     }
 
     player.sendMessage('You get some wool.');
-    player.giveItem(itemIds.wool);
+    player.giveItem(gameId('rs:wool'));
     npc.say('Baa!');
     npc.playSound(soundIds.sheepBaa, 4);
     npc.transformInto('rs:naked_sheep');
@@ -81,7 +81,7 @@ export default {
         {
             type: 'item_on_npc',
             npcs: 'rs:sheep',
-            itemIds: [itemIds.shears, itemIds.recruitmentDrive.shears],
+            itemIds: [gameId('rs:shears'), gameId('rs:shears:5603')],
             walkTo: true,
             handler: shearAction,
         },

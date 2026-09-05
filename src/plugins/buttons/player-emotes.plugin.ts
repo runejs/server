@@ -2,7 +2,8 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { widgets } from '@engine/config/config-handler';
 import { reactNearby } from '@engine/world/actor/ambient/runner';
 import type { Player } from '@engine/world/actor/player/player';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/config-handler';
+import { SKILL_CAPES } from '@plugins/items/capes/skillcape-keys';
 
 interface Emote {
     animationId: number;
@@ -15,47 +16,50 @@ interface SkillcapeEmote extends Emote {
     itemIds: Array<number>;
 }
 
-const { skillCapes } = itemIds;
+const cape = (skill: string): number[] => {
+    const { untrimmed, trimmed } = SKILL_CAPES[skill];
+    return trimmed ? [gameId(untrimmed), gameId(trimmed)] : [gameId(untrimmed)];
+};
 
 export const skillCapeEmotes: SkillcapeEmote[] = [
-    { animationId: 4959, name: 'Attack', itemIds: [skillCapes.attack.untrimmed, skillCapes.attack.trimmed], graphicId: 823 },
-    { animationId: 4981, name: 'Strength', itemIds: [skillCapes.strength.untrimmed, skillCapes.strength.trimmed], graphicId: 828 },
-    { animationId: 4961, name: 'Defence', itemIds: [skillCapes.defence.untrimmed, skillCapes.defence.trimmed], graphicId: 824 },
-    { animationId: 4973, name: 'Ranged', itemIds: [skillCapes.ranged.untrimmed, skillCapes.ranged.trimmed], graphicId: 832 },
-    { animationId: 4979, name: 'Prayer', itemIds: [skillCapes.prayer.untrimmed, skillCapes.prayer.trimmed], graphicId: 829 },
-    { animationId: 4939, name: 'Magic', itemIds: [skillCapes.magic.untrimmed, skillCapes.magic.trimmed], graphicId: 813 },
+    { animationId: 4959, name: 'Attack', itemIds: cape('attack'), graphicId: 823 },
+    { animationId: 4981, name: 'Strength', itemIds: cape('strength'), graphicId: 828 },
+    { animationId: 4961, name: 'Defence', itemIds: cape('defence'), graphicId: 824 },
+    { animationId: 4973, name: 'Ranged', itemIds: cape('ranged'), graphicId: 832 },
+    { animationId: 4979, name: 'Prayer', itemIds: cape('prayer'), graphicId: 829 },
+    { animationId: 4939, name: 'Magic', itemIds: cape('magic'), graphicId: 813 },
     {
         animationId: 4947,
         name: 'Runecrafting',
-        itemIds: [skillCapes.runecrafting.untrimmed, skillCapes.runecrafting.trimmed],
+        itemIds: cape('runecrafting'),
         graphicId: 817,
     },
     {
         animationId: 4971,
         name: 'Constitution',
-        itemIds: [skillCapes.constitution.untrimmed, skillCapes.constitution.trimmed],
+        itemIds: cape('constitution'),
         graphicId: 833,
     },
-    { animationId: 4977, name: 'Agility', itemIds: [skillCapes.agility.untrimmed, skillCapes.agility.trimmed], graphicId: 830 },
-    { animationId: 4969, name: 'Herblore', itemIds: [skillCapes.herblore.untrimmed, skillCapes.herblore.trimmed], graphicId: 835 },
-    { animationId: 4965, name: 'Thieving', itemIds: [skillCapes.thieving.untrimmed, skillCapes.thieving.trimmed], graphicId: 826 },
-    { animationId: 4949, name: 'Crafting', itemIds: [skillCapes.crafting.untrimmed, skillCapes.crafting.trimmed], graphicId: 818 },
-    { animationId: 4937, name: 'Fletching', itemIds: [skillCapes.fletching.untrimmed, skillCapes.fletching.trimmed], graphicId: 812 },
-    { animationId: 4967, name: 'Slayer', itemIds: [skillCapes.slayer.untrimmed, skillCapes.slayer.trimmed], graphicId: 827 },
+    { animationId: 4977, name: 'Agility', itemIds: cape('agility'), graphicId: 830 },
+    { animationId: 4969, name: 'Herblore', itemIds: cape('herblore'), graphicId: 835 },
+    { animationId: 4965, name: 'Thieving', itemIds: cape('thieving'), graphicId: 826 },
+    { animationId: 4949, name: 'Crafting', itemIds: cape('crafting'), graphicId: 818 },
+    { animationId: 4937, name: 'Fletching', itemIds: cape('fletching'), graphicId: 812 },
+    { animationId: 4967, name: 'Slayer', itemIds: cape('slayer'), graphicId: 827 },
     {
         animationId: 4953,
         name: 'Construction',
-        itemIds: [skillCapes.construction.untrimmed, skillCapes.construction.trimmed],
+        itemIds: cape('construction'),
         graphicId: 820,
     },
-    { animationId: 4941, name: 'Mining', itemIds: [skillCapes.mining.untrimmed, skillCapes.mining.trimmed], graphicId: 814 },
-    { animationId: 4943, name: 'Smithing', itemIds: [skillCapes.smithing.untrimmed, skillCapes.smithing.trimmed], graphicId: 815 },
-    { animationId: 4951, name: 'Fishing', itemIds: [skillCapes.fishing.untrimmed, skillCapes.fishing.trimmed], graphicId: 819 },
-    { animationId: 4955, name: 'Cooking', itemIds: [skillCapes.cooking.untrimmed, skillCapes.cooking.trimmed], graphicId: 821 },
-    { animationId: 4975, name: 'Firemaking', itemIds: [skillCapes.firemaking.untrimmed, skillCapes.firemaking.trimmed], graphicId: 831 },
-    { animationId: 4957, name: 'Woodcutting', itemIds: [skillCapes.woodcutting.untrimmed, skillCapes.woodcutting.trimmed], graphicId: 822 },
-    { animationId: 4963, name: 'Farming', itemIds: [skillCapes.farming.untrimmed, skillCapes.farming.trimmed], graphicId: 825 },
-    { animationId: 4945, name: 'Quest point', itemIds: [skillCapes.questpoint.untrimmed], graphicId: 816 },
+    { animationId: 4941, name: 'Mining', itemIds: cape('mining'), graphicId: 814 },
+    { animationId: 4943, name: 'Smithing', itemIds: cape('smithing'), graphicId: 815 },
+    { animationId: 4951, name: 'Fishing', itemIds: cape('fishing'), graphicId: 819 },
+    { animationId: 4955, name: 'Cooking', itemIds: cape('cooking'), graphicId: 821 },
+    { animationId: 4975, name: 'Firemaking', itemIds: cape('firemaking'), graphicId: 831 },
+    { animationId: 4957, name: 'Woodcutting', itemIds: cape('woodcutting'), graphicId: 822 },
+    { animationId: 4963, name: 'Farming', itemIds: cape('farming'), graphicId: 825 },
+    { animationId: 4945, name: 'Quest point', itemIds: cape('questpoint'), graphicId: 816 },
 ];
 
 export const emotes: { [key: number]: Emote } = {

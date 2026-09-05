@@ -34,11 +34,7 @@ export const ensureClientCache = (serverCacheDir: string, clientCacheDir: string
     for (const name of files) {
         const source = join(serverCacheDir, name);
         const target = join(clientCacheDir, name);
-        if (
-            existsSync(target) &&
-            statSync(target).size === statSync(source).size &&
-            digest(target) === digest(source)
-        ) {
+        if (existsSync(target) && statSync(target).size === statSync(source).size && digest(target) === digest(source)) {
             continue;
         }
 

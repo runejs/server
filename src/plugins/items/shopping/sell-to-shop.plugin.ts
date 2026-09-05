@@ -1,6 +1,6 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findShop, widgets } from '@engine/config/config-handler';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/item-keys';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 
 export const handler: itemInteractionActionHandler = details => {
@@ -87,7 +87,7 @@ export const handler: itemInteractionActionHandler = details => {
 
         if (coinsIndex === -1) {
             coinsIndex = inventory.getFirstOpenSlot();
-            inventory.set(coinsIndex, { itemId: itemIds.coins, amount: sellPrice });
+            inventory.set(coinsIndex, { itemId: gameId('rs:coins'), amount: sellPrice });
         } else {
             // TODO (Jameskmonger) consider being explicit to prevent dupes
             inventory.items[coinsIndex]!.amount += sellPrice;

@@ -305,23 +305,23 @@ export abstract class Actor {
         this.bank.remove(slot);
     }
 
-    public giveItem(item: number | Item): boolean {
+    public giveItem(item: number | string | Item): boolean {
         return this.inventory.add(item) !== null;
     }
 
-    public giveBankItem(item: number | Item): boolean {
+    public giveBankItem(item: number | string | Item): boolean {
         return this.bank.add(item) !== null;
     }
 
-    public hasItemInInventory(item: number | Item): boolean {
+    public hasItemInInventory(item: number | string | Item): boolean {
         return this.inventory.has(item);
     }
 
-    public hasItemInBank(item: number | Item): boolean {
+    public hasItemInBank(item: number | string | Item): boolean {
         return this.bank.has(item);
     }
 
-    public hasItemOnPerson(item: number | Item): boolean {
+    public hasItemOnPerson(item: number | string | Item): boolean {
         return this.hasItemInInventory(item);
     }
 

@@ -1,7 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
-import { itemIds } from '@engine/world/config/item-ids';
 import { logger } from '@runejs/common';
 
 const PICK_ANIMATION = 827;
@@ -20,15 +20,15 @@ const FLAX_DEPLETION_CHANCE = 0.1;
 const pickable = (objectName: string | null | undefined): { itemId: number; prefix: string } => {
     switch (objectName) {
         case 'Wheat':
-            return { itemId: itemIds.grain, prefix: 'some' };
+            return { itemId: gameId('rs:grain'), prefix: 'some' };
         case 'Onion':
-            return { itemId: itemIds.onion, prefix: 'an' };
+            return { itemId: gameId('rs:onion'), prefix: 'an' };
         case 'Potato':
-            return { itemId: itemIds.potato, prefix: 'a' };
+            return { itemId: gameId('rs:potato'), prefix: 'a' };
         case 'Flax':
-            return { itemId: itemIds.flax, prefix: 'some' };
+            return { itemId: gameId('rs:flax'), prefix: 'some' };
         default:
-            return { itemId: itemIds.cabbage, prefix: 'some' };
+            return { itemId: gameId('rs:cabbage'), prefix: 'some' };
     }
 };
 

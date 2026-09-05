@@ -1,12 +1,12 @@
 import { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { itemIds } from '@engine/world/config/item-ids';
 import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { logger } from '@runejs/common';
@@ -26,32 +26,32 @@ interface SpinnableButton {
 }
 
 const ballOfWool: Spinnable = {
-    input: itemIds.wool,
-    output: itemIds.ballOfWool,
+    input: gameId('rs:wool'),
+    output: gameId('rs:ball_of_wool'),
     experience: 2.5,
     requiredLevel: 1,
 };
 const bowString: Spinnable = {
-    input: itemIds.flax,
-    output: itemIds.bowstring,
+    input: gameId('rs:flax'),
+    output: gameId('rs:bow_string'),
     experience: 15,
     requiredLevel: 10,
 };
 const rootsCbowString: Spinnable = {
-    input: [itemIds.roots.oak, itemIds.roots.willow, itemIds.roots.maple, itemIds.roots.yew],
-    output: itemIds.crossbowString,
+    input: [gameId('rs:oak_roots'), gameId('rs:maple_roots'), gameId('rs:maple_roots'), gameId('rs:yew_roots')],
+    output: gameId('rs:crossbow_string'),
     experience: 15,
     requiredLevel: 10,
 };
 const sinewCbowString: Spinnable = {
-    input: itemIds.sinew,
-    output: itemIds.crossbowString,
+    input: gameId('rs:sinew'),
+    output: gameId('rs:crossbow_string'),
     experience: 15,
     requiredLevel: 10,
 };
 const magicAmuletString: Spinnable = {
-    input: itemIds.roots.magic,
-    output: itemIds.magicString,
+    input: gameId('rs:magic_roots'),
+    output: gameId('rs:magic_string'),
     experience: 30,
     requiredLevel: 19,
 };

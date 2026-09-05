@@ -49,6 +49,7 @@ describe('itemKey', () => {
         expect(itemKey('Iron dagger')).toBe('rs:iron_dagger');
         expect(itemKey("Nulodion's notes")).toBe('rs:nulodion_s_notes');
         expect(itemKey('Rune 2h sword')).toBe('rs:rune_2h_sword');
+        expect(itemKey('Bronze arrow(p++)')).toBe('rs:bronze_arrow_p_plus_plus');
     });
 });
 

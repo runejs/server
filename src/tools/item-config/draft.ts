@@ -69,6 +69,7 @@ const METALS = ['bronze', 'iron', 'steel', 'black', 'white', 'mithril', 'adamant
 export const itemKey = (name: string): string => {
     const words = name
         .toLowerCase()
+        .replace(/\+/g, ' plus ')
         .replace(/[^a-z0-9]+/g, '_')
         .replace(/^_+|_+$/g, '');
     return `rs:${words}`;

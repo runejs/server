@@ -24,7 +24,9 @@ describe('an item written in config reaches the client', () => {
         dataDir = mkdtempSync(join(tmpdir(), 'runejs-data-'));
         cpSync('data', dataDir, { recursive: true });
         // A new item with the bronze dagger's models, registered on boot with the next free id.
-        const daggers = JSON.parse(readFileSync(join(dataDir, 'config', 'items', 'equipment', 'standard-metals', 'bronze-weapons.json'), 'utf8'));
+        const daggers = JSON.parse(
+            readFileSync(join(dataDir, 'config', 'items', 'equipment', 'standard-metals', 'bronze-weapons.json'), 'utf8'),
+        );
         const { model, wear } = daggers['rs:bronze_dagger'].cache;
         writeFileSync(
             join(dataDir, 'config', 'items', 'harness.json'),
@@ -36,7 +38,10 @@ describe('an item written in config reaches the client', () => {
         );
 
         scene = await Scene.create({ seed: SEED, dataDir, builtCacheDir: join(dataDir, 'build'), clientCache: 'source' });
-        scene.placePlayer({ at: AT, inventory: [findItem('rs:harness_test_item')!.gameId, findItem('rs:harness_test_item:noted')!.gameId] });
+        scene.placePlayer({
+            at: AT,
+            inventory: [findItem('rs:harness_test_item')!.gameId, findItem('rs:harness_test_item:noted')!.gameId],
+        });
         const { player, time } = await scene.begin();
         await time.advance(1);
         look = await player.look();

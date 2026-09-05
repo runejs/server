@@ -228,7 +228,10 @@ export class LiveSession {
         // The running server serves the cache it built; the client starts from that when it exists, and from the
         // source otherwise, in which case the update server brings it up to date.
         const built = resolve('.cache', 'build');
-        const cacheDir = ensureClientCache(existsSync(join(built, 'main_file_cache.dat2')) ? built : serverCacheDir(), resolve('.harness', 'client-cache'));
+        const cacheDir = ensureClientCache(
+            existsSync(join(built, 'main_file_cache.dat2')) ? built : serverCacheDir(),
+            resolve('.harness', 'client-cache'),
+        );
         const configDir = mkdtempSync(join(tmpdir(), 'runejs-live-'));
         const configPath = writeClientConfig(configDir, { serverAddress: host, gamePort: options.gamePort, cacheDir, username, password });
 
