@@ -3,6 +3,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
 import { revive } from './core/death';
+import { dropOnDeath } from './core/death-drops';
 
 /**
  * Where a dead player comes back: Lumbridge, by the castle.
@@ -10,11 +11,13 @@ import { revive } from './core/death';
 const RESPAWN = new Position(3222, 3218, 0);
 
 /**
- * The respawn: the player comes back in Lumbridge with every stat at its level and full hitpoints. Nothing is
- * dropped yet; what is kept and lost on death comes later, once the loop has been stable for a while.
+ * The respawn: the player comes back in Lumbridge with every stat at its level and full hitpoints, keeping the
+ * three priciest units of what they had (four under Protect Item); the rest lies where they died, with bones.
  */
 const respawn: playerDeathActionHandler = ({ player }) => {
     player.sendMessage('Oh dear, you are dead!');
+    // What they carried and wore falls where they fell, but for the priciest few
+    dropOnDeath(player, player.position.copy());
 
     player.skills.values.forEach((value, skillId) => {
         if (!value || skillId === Skill.HITPOINTS) {
