@@ -202,7 +202,7 @@ export class Skills extends SkillShortcuts {
         const melee = (this.attack.level + this.strength.level) * 0.325;
         const ranger = this.ranged.level * 0.4875;
         const mage = this.magic.level * 0.4875;
-        return combatLevel + Math.max(melee, Math.max(ranger, mage));
+        return Math.floor(combatLevel + Math.max(melee, Math.max(ranger, mage)));
     }
 
     public getLevel(skill: number | SkillName, ignoreLevelModifications: boolean = false): number {

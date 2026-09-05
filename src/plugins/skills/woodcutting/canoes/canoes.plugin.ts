@@ -6,7 +6,7 @@ import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { SidebarTab, defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
-import { updateCombatStyleWidget } from '@plugins/combat/combat-styles.plugin';
+import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
@@ -239,7 +239,7 @@ const ride = async (player: Player, scene: typeof RIDE.river | typeof RIDE.cave,
         player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
         defaultPlayerTabWidgets().forEach((widgetId, tab) => {
             if (tab === SidebarTab.COMBAT) {
-                updateCombatStyleWidget(player);
+                showAttackStyleTab(player);
             } else {
                 player.setSidebarWidget(tab, widgetId);
             }

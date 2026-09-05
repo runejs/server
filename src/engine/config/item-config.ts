@@ -108,7 +108,6 @@ export interface SkillBonuses {
 
 export interface WeaponInfo {
     style: WeaponStyle;
-    playerAnimations: any;
 }
 
 export interface ItemMetadata {

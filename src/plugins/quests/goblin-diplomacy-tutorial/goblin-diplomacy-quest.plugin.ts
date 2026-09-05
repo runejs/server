@@ -12,7 +12,7 @@ import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
-import { updateCombatStyleWidget } from '@plugins/combat/combat-styles.plugin';
+import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
 import { serverConfig } from '@server/game/game-server';
 import { Subject } from 'rxjs';
 import { take } from 'rxjs/operators';
@@ -77,7 +77,7 @@ export function unlockAvailableTabs(player: Player, availableTabs?: number): voi
     }
 
     if (doCombatStyleTab) {
-        updateCombatStyleWidget(player);
+        showAttackStyleTab(player);
     }
 }
 

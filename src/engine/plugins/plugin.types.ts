@@ -163,12 +163,6 @@ export interface MagicOnNpcHook extends BaseHook {
     spellIds?: number | number[];
 }
 
-// Prayer hook type
-export interface PrayerHook extends BaseHook {
-    type: 'prayer';
-    prayers?: number | number[];
-}
-
 // Union of all possible hook types
 export type PluginHook =
     | ObjectInteractionHook
@@ -191,8 +185,7 @@ export type PluginHook =
     | PlayerCommandHook
     | PlayerInteractionHook
     | RegionChangeHook
-    | EquipmentChangeHook
-    | PrayerHook;
+    | EquipmentChangeHook;
 
 // Main plugin type
 export interface ContentPlugin {

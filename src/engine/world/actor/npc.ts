@@ -1,18 +1,11 @@
-import EventEmitter from 'events';
-import { findItem, findNpc } from '@engine/config/config-handler';
-import type { NpcCombatAnimations, NpcDetails } from '@engine/config/npc-config';
+import { findNpc } from '@engine/config/config-handler';
+import type { NpcDetails } from '@engine/config/npc-config';
 import type { NpcSpawn } from '@engine/config/npc-spawn-config';
-import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
-import type { Player } from '@engine/world/actor/player/player';
-import { isPlayer } from '@engine/world/actor/util';
-import { animationIds } from '@engine/world/config/animation-ids';
-import { soundIds } from '@engine/world/config/sound-ids';
 import { directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Position } from '@engine/world/position';
 import type { QuadtreeKey } from '@engine/world/world';
-import { logger } from '@runejs/common';
 import { filestore } from '@server/game/game-server';
 import { v4 } from 'uuid';
 import { Actor } from './actor';
@@ -31,16 +24,17 @@ export class Npc extends Actor {
     public readonly childrenIds?: number[];
     public parent?: Npc;
     public id: number;
-    public animations: NpcCombatAnimations & {
+    /**
+     * The movement animations from the cache definition. Combat animations are content: they are read from the
+     * server config by whatever makes the NPC fight.
+     */
+    public animations: {
         walk?: number;
         turnAround?: number;
         turnLeft?: number;
         turnRight?: number;
         stand?: number;
     };
-    //ToDo: this should either be calculated by the level or from a config
-    public experienceValue: number = 10;
-    public npcEvents: EventEmitter = new EventEmitter();
 
     private _name: string;
     private _combatLevel: number;
@@ -76,7 +70,6 @@ export class Npc extends Actor {
         } else {
             this.id = npcDetails.gameId;
             this._combatLevel = npcDetails.combatLevel;
-            this.animations = npcDetails.combatAnimations || {};
             this.options = npcDetails.options || [];
 
             if (npcDetails.skills) {
@@ -105,9 +98,8 @@ export class Npc extends Actor {
             };
         } else {
             this._name = 'Unknown';
+            this.animations = {};
         }
-
-        this.npcEvents.on('death', this.processDeath);
     }
 
     public async init(): Promise<void> {
@@ -122,46 +114,6 @@ export class Npc extends Actor {
         await this.actionPipeline.call('npc_init', { npc: this });
 
         this._initialized = true;
-    }
-
-    //This is useful so that we can tie into things like "spell casts" or events, or traps, etc to finish quests or whatever
-    public async processDeath(assailant: Actor, defender: Actor): Promise<void> {
-        return new Promise<void>(resolve => {
-            const deathPosition = defender.position;
-
-            let deathAnim: number = animationIds.death;
-            deathAnim = findNpc((defender as Npc).id).combatAnimations?.death || animationIds.death;
-
-            defender.playAnimation(deathAnim);
-            activeWorld.playLocationSound(deathPosition, defender.instance.instanceId, soundIds.npc.human.maleDeath, 5);
-            const npcDetails = findNpc((defender as Npc).id);
-
-            if (!npcDetails.dropTable) {
-                return;
-            }
-
-            if (isPlayer(assailant)) {
-                const itemDrops = calculateNpcDrops(assailant, npcDetails);
-                itemDrops.forEach(drop => {
-                    const droppedItem = findItem(drop.itemKey);
-
-                    if (!droppedItem) {
-                        logger.error(`Unable to find item with key: ${drop.itemKey}`);
-                        return;
-                    }
-
-                    if (!drop.amount) {
-                        logger.error(`Unable to drop item with key: ${drop.itemKey} - no amount specified`);
-                        return;
-                    }
-
-                    activeWorld.globalInstance.spawnWorldItem({ itemId: droppedItem.gameId, amount: drop.amount }, deathPosition, {
-                        owner: assailant,
-                        expires: 300,
-                    });
-                });
-            }
-        });
     }
 
     public withinBounds(x: number, y: number): boolean {
@@ -299,55 +251,4 @@ export class Npc extends Actor {
     public get instanceId(): string | null {
         return this.instance?.instanceId ?? null;
     }
-}
-
-/**
- * A basic attempt at handling the odds of receiving an item from an NPCs DropTable.
- *
- * This method gets the odds defined in the DropTable, and rolls a random number to see if the odds are met.
- * Also checks whether or not the drop has a quest requirement, and accounts for that.
- *
- * @param player The player receiving the drop.
- * @param npcDetails The NpcDetails of the NPC that contains the DropTable data.
- */
-export function calculateNpcDrops(player: Player, npcDetails: NpcDetails): { itemKey: string; amount?: number }[] {
-    const itemDrops: { itemKey: string; amount?: number }[] = [];
-    const npcDropTable = npcDetails.dropTable;
-    if (!npcDropTable) {
-        return itemDrops;
-    }
-
-    npcDropTable.forEach(drop => {
-        let meetsQuestRequirements = true;
-        if (drop.questRequirement) {
-            meetsQuestRequirements = player.getQuest(drop.questRequirement.questId).progress === drop.questRequirement.stage;
-        }
-        drop.amount = drop.amount || 1;
-        drop.amountMax = drop.amountMax || 1;
-
-        let odds: { numerator: number; denominator: number };
-        if (drop.frequency === 'always') {
-            odds = { numerator: 1, denominator: 1 };
-        } else {
-            const dividedFrequency = drop.frequency.split('/');
-            odds = { numerator: Number(dividedFrequency[0]), denominator: Number(dividedFrequency[1]) };
-        }
-        const randomNumber = getRandomInt(odds.denominator);
-        if (randomNumber === 1 && meetsQuestRequirements) {
-            const randomNumberOfItems = getRandomInt(drop.amountMax, drop.amount);
-            itemDrops.push({ itemKey: drop.itemKey, amount: randomNumberOfItems });
-        }
-    });
-
-    return itemDrops;
-}
-
-/**
- * Generates a random integer between a maximum and minimum value.
- * @param max The largest value to generate to.
- * @param min The smallest value to generate from.
- */
-
-function getRandomInt(max, min = 1): number {
-    return Math.floor(random() * max) + min;
 }

@@ -27,8 +27,7 @@ export type ActionType =
     | 'player_command'
     | 'player_interaction'
     | 'region_change'
-    | 'equipment_change'
-    | 'prayer';
+    | 'equipment_change';
 
 /**
  * The definition for the actual action pipe handler function.

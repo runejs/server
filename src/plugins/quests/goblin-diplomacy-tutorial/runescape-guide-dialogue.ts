@@ -2,7 +2,7 @@ import type { QuestDialogueHandler } from '@engine/config/quest-config';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
-import { updateCombatStyleWidget } from '@plugins/combat/combat-styles.plugin';
+import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
 
 export const runescapeGuideDialogueHandler: QuestDialogueHandler = {
     5: async (player: Player, npc) => {
@@ -39,7 +39,7 @@ export const runescapeGuideDialogueHandler: QuestDialogueHandler = {
                                     player.setSidebarWidget(tabIndex, widgetId);
                                 }
                             });
-                            updateCombatStyleWidget(player);
+                            showAttackStyleTab(player);
                             player.metadata.blockObjectInteractions = false;
                         }),
                     ],
