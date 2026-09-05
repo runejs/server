@@ -2,10 +2,10 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment-change.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { findItem } from '@engine/config/config-handler';
+import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { SidebarTab } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { serverConfig } from '@server/game/game-server';
 import { attackStyleTables, selectStyle, selectedStyle } from './core/attack-styles';
 

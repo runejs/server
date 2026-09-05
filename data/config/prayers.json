@@ -1,0 +1,251 @@
+{
+    "widget": 271,
+    "prayers": [
+        {
+            "key": "thick_skin",
+            "name": "Thick Skin",
+            "button": 0,
+            "varp": 83,
+            "level": 1,
+            "drain": 3,
+            "group": "defence",
+            "boost": { "skill": "defence", "multiplier": 1.05 }
+        },
+        {
+            "key": "burst_of_strength",
+            "name": "Burst of Strength",
+            "button": 1,
+            "varp": 84,
+            "level": 4,
+            "drain": 3,
+            "group": "strength",
+            "boost": { "skill": "strength", "multiplier": 1.05 }
+        },
+        {
+            "key": "clarity_of_thought",
+            "name": "Clarity of Thought",
+            "button": 2,
+            "varp": 85,
+            "level": 7,
+            "drain": 3,
+            "group": "attack",
+            "boost": { "skill": "attack", "multiplier": 1.05 }
+        },
+        {
+            "key": "rock_skin",
+            "name": "Rock Skin",
+            "button": 3,
+            "varp": 86,
+            "level": 10,
+            "drain": 6,
+            "group": "defence",
+            "boost": { "skill": "defence", "multiplier": 1.1 }
+        },
+        {
+            "key": "superhuman_strength",
+            "name": "Superhuman Strength",
+            "button": 4,
+            "varp": 87,
+            "level": 13,
+            "drain": 6,
+            "group": "strength",
+            "boost": { "skill": "strength", "multiplier": 1.1 }
+        },
+        {
+            "key": "improved_reflexes",
+            "name": "Improved Reflexes",
+            "button": 5,
+            "varp": 88,
+            "level": 16,
+            "drain": 6,
+            "group": "attack",
+            "boost": { "skill": "attack", "multiplier": 1.1 }
+        },
+        {
+            "key": "rapid_restore",
+            "name": "Rapid Restore",
+            "button": 6,
+            "varp": 89,
+            "level": 19,
+            "drain": 1,
+            "group": "rapid_restore",
+            "effect": "rapid_restore"
+        },
+        {
+            "key": "rapid_heal",
+            "name": "Rapid Heal",
+            "button": 7,
+            "varp": 90,
+            "level": 22,
+            "drain": 2,
+            "group": "rapid_heal",
+            "effect": "rapid_heal"
+        },
+        {
+            "key": "protect_item",
+            "name": "Protect Item",
+            "button": 8,
+            "varp": 91,
+            "level": 25,
+            "drain": 2,
+            "group": "protect_item",
+            "effect": "protect_item"
+        },
+        {
+            "key": "steel_skin",
+            "name": "Steel Skin",
+            "button": 9,
+            "varp": 92,
+            "level": 28,
+            "drain": 12,
+            "group": "defence",
+            "boost": { "skill": "defence", "multiplier": 1.15 }
+        },
+        {
+            "key": "ultimate_strength",
+            "name": "Ultimate Strength",
+            "button": 10,
+            "varp": 93,
+            "level": 31,
+            "drain": 12,
+            "group": "strength",
+            "boost": { "skill": "strength", "multiplier": 1.15 }
+        },
+        {
+            "key": "incredible_reflexes",
+            "name": "Incredible Reflexes",
+            "button": 11,
+            "varp": 94,
+            "level": 34,
+            "drain": 12,
+            "group": "attack",
+            "boost": { "skill": "attack", "multiplier": 1.15 }
+        },
+        {
+            "key": "protect_from_magic",
+            "name": "Protect from Magic",
+            "button": 12,
+            "varp": 95,
+            "level": 37,
+            "drain": 12,
+            "group": "overhead",
+            "protects": "magic",
+            "headIcon": 2
+        },
+        {
+            "key": "protect_from_missiles",
+            "name": "Protect from Missiles",
+            "button": 13,
+            "varp": 96,
+            "level": 40,
+            "drain": 12,
+            "group": "overhead",
+            "protects": "ranged",
+            "headIcon": 1
+        },
+        {
+            "key": "protect_from_melee",
+            "name": "Protect from Melee",
+            "button": 14,
+            "varp": 97,
+            "level": 43,
+            "drain": 12,
+            "group": "overhead",
+            "protects": "melee",
+            "headIcon": 0
+        },
+        {
+            "key": "retribution",
+            "name": "Retribution",
+            "button": 15,
+            "varp": 98,
+            "level": 46,
+            "drain": 3,
+            "group": "overhead",
+            "effect": "retribution",
+            "headIcon": 3
+        },
+        {
+            "key": "redemption",
+            "name": "Redemption",
+            "button": 16,
+            "varp": 99,
+            "level": 49,
+            "drain": 6,
+            "group": "overhead",
+            "effect": "redemption",
+            "headIcon": 5
+        },
+        {
+            "key": "smite",
+            "name": "Smite",
+            "button": 17,
+            "varp": 100,
+            "level": 52,
+            "drain": 18,
+            "group": "overhead",
+            "effect": "smite",
+            "headIcon": 4
+        },
+        {
+            "key": "sharp_eye",
+            "name": "Sharp Eye",
+            "button": 36,
+            "varp": 862,
+            "level": 8,
+            "drain": 3,
+            "group": "ranged",
+            "boost": { "skill": "ranged", "multiplier": 1.05 }
+        },
+        {
+            "key": "hawk_eye",
+            "name": "Hawk Eye",
+            "button": 38,
+            "varp": 863,
+            "level": 26,
+            "drain": 6,
+            "group": "ranged",
+            "boost": { "skill": "ranged", "multiplier": 1.1 }
+        },
+        {
+            "key": "eagle_eye",
+            "name": "Eagle Eye",
+            "button": 40,
+            "varp": 864,
+            "level": 44,
+            "drain": 12,
+            "group": "ranged",
+            "boost": { "skill": "ranged", "multiplier": 1.15 }
+        },
+        {
+            "key": "mystic_will",
+            "name": "Mystic Will",
+            "button": 42,
+            "varp": 865,
+            "level": 9,
+            "drain": 3,
+            "group": "magic",
+            "boost": { "skill": "magic", "multiplier": 1.05 }
+        },
+        {
+            "key": "mystic_lore",
+            "name": "Mystic Lore",
+            "button": 44,
+            "varp": 866,
+            "level": 27,
+            "drain": 6,
+            "group": "magic",
+            "boost": { "skill": "magic", "multiplier": 1.1 }
+        },
+        {
+            "key": "mystic_might",
+            "name": "Mystic Might",
+            "button": 46,
+            "varp": 867,
+            "level": 45,
+            "drain": 12,
+            "group": "magic",
+            "boost": { "skill": "magic", "multiplier": 1.15 }
+        }
+    ]
+}

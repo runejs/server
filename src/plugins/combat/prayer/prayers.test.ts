@@ -1,0 +1,228 @@
+import type { Player } from '@engine/world/actor/player/player';
+import { Skill } from '@engine/world/actor/skills';
+import { createCombatActor } from '../core/_testing';
+import {
+    activatePrayer,
+    activePrayers,
+    deactivateAllPrayers,
+    drainResistance,
+    isPraying,
+    prayAtAltar,
+    prayerByKey,
+    prayerMultiplier,
+    prayers,
+    protectsFrom,
+    togglePrayer,
+} from './prayers';
+
+jest.mock('@engine/config/config-handler', () => ({ findItem: jest.fn(), findNpc: jest.fn() }));
+
+const prayer = (key: string) => {
+    const found = prayerByKey(key);
+    if (!found) {
+        throw new Error(`No prayer ${key}`);
+    }
+    return found;
+};
+
+const priest = (level = 52) => {
+    const built = createCombatActor('player');
+    Object.assign(built.actor, { headIcon: -1 });
+    built.actor.skills.setExp(Skill.PRAYER, built.actor.skills.getExpForLevel(level));
+    built.actor.skills.setLevel(Skill.PRAYER, level);
+    return { ...built, player: built.actor as unknown as Player };
+};
+
+describe('the prayer table', () => {
+    it('should have a button, a varp and a level for every prayer, none of them shared', () => {
+        expect(new Set(prayers.map(prayer => prayer.button)).size).toBe(prayers.length);
+        expect(new Set(prayers.map(prayer => prayer.varp)).size).toBe(prayers.length);
+        expect(prayers.every(prayer => prayer.level >= 1)).toBe(true);
+    });
+
+    it('should put the eighteen standard prayers on varps 83 to 100 in tab order', () => {
+        for (let i = 0; i < 18; i++) {
+            expect(prayers[i].button).toBe(i);
+            expect(prayers[i].varp).toBe(83 + i);
+        }
+    });
+});
+
+describe('turning a prayer on', () => {
+    let who: ReturnType<typeof priest>;
+
+    beforeEach(() => {
+        who = priest();
+    });
+
+    it('should light it on the tab and give its boost', () => {
+        activatePrayer(who.player, prayer('thick_skin'));
+
+        expect(isPraying(who.player, 'thick_skin')).toBe(true);
+        expect(who.player.outgoingPackets.updateClientConfig).toHaveBeenCalledWith(83, 1);
+        expect(prayerMultiplier(who.player, 'defence')).toBeCloseTo(1.05);
+    });
+
+    it('should turn off the others of its group', () => {
+        activatePrayer(who.player, prayer('thick_skin'));
+        activatePrayer(who.player, prayer('steel_skin'));
+
+        expect(isPraying(who.player, 'thick_skin')).toBe(false);
+        expect(isPraying(who.player, 'steel_skin')).toBe(true);
+        expect(who.player.outgoingPackets.updateClientConfig).toHaveBeenCalledWith(83, 0);
+        expect(prayerMultiplier(who.player, 'defence')).toBeCloseTo(1.15);
+    });
+
+    it('should leave prayers of other groups on', () => {
+        activatePrayer(who.player, prayer('thick_skin'));
+        activatePrayer(who.player, prayer('burst_of_strength'));
+
+        expect(activePrayers(who.player).map(prayer => prayer.key)).toEqual(['thick_skin', 'burst_of_strength']);
+    });
+
+    it('should refuse below the level, saying so, and leave the tab dark', () => {
+        const novice = priest(10);
+
+        expect(activatePrayer(novice.player, prayer('protect_from_melee'))).toBe(false);
+        expect(novice.actor.sendMessage).toHaveBeenCalledWith('You need a Prayer level of 43 to use Protect from Melee.', true);
+        expect(novice.player.outgoingPackets.updateClientConfig).toHaveBeenCalledWith(97, 0);
+    });
+
+    it('should refuse with no points left, saying so only when the level would allow the prayer', () => {
+        who.player.skills.setLevel(Skill.PRAYER, 0);
+
+        expect(activatePrayer(who.player, prayer('thick_skin'))).toBe(false);
+        expect(who.actor.sendMessage).toHaveBeenCalledWith('You need to recharge your prayer at an altar.');
+
+        const novice = priest(10);
+        novice.player.skills.setLevel(Skill.PRAYER, 0);
+        expect(activatePrayer(novice.player, prayer('protect_from_melee'))).toBe(false);
+        expect(novice.actor.sendMessage).not.toHaveBeenCalled();
+    });
+
+    it('should show a protection prayer over the head, and clear it when it goes', () => {
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        expect(who.player.headIcon).toBe(0);
+        expect(protectsFrom(who.player, 'melee')).toBe(true);
+        expect(protectsFrom(who.player, 'ranged')).toBe(false);
+
+        togglePrayer(who.player, prayer('protect_from_melee'));
+        expect(who.player.headIcon).toBe(-1);
+    });
+});
+
+describe('the drain', () => {
+    let who: ReturnType<typeof priest>;
+
+    beforeEach(() => {
+        who = priest(52);
+    });
+
+    it('should resist sixty plus twice the prayer bonus', () => {
+        expect(drainResistance(who.player)).toBe(60);
+        who.player.bonuses.skill.prayer = 5;
+        expect(drainResistance(who.player)).toBe(70);
+    });
+
+    it('should take a point from Thick Skin every twenty ticks', async () => {
+        activatePrayer(who.player, prayer('thick_skin'));
+
+        await who.advance(19);
+        expect(who.player.skills.prayer.level).toBe(52);
+
+        await who.advance(1);
+        expect(who.player.skills.prayer.level).toBe(51);
+        expect(who.player.outgoingPackets.updateSkill).toHaveBeenCalledWith(Skill.PRAYER, 51, expect.anything());
+
+        await who.advance(20);
+        expect(who.player.skills.prayer.level).toBe(50);
+    });
+
+    it('should take a point from Protect from Melee every five ticks', async () => {
+        activatePrayer(who.player, prayer('protect_from_melee'));
+
+        await who.advance(5);
+
+        expect(who.player.skills.prayer.level).toBe(51);
+    });
+
+    it('should end every prayer when the points run out, and say so', async () => {
+        who.player.skills.setLevel(Skill.PRAYER, 1);
+        activatePrayer(who.player, prayer('protect_from_melee'));
+
+        await who.advance(5);
+
+        expect(who.player.skills.prayer.level).toBe(0);
+        expect(isPraying(who.player, 'protect_from_melee')).toBe(false);
+        expect(who.player.headIcon).toBe(-1);
+        expect(who.actor.sendMessage).toHaveBeenCalledWith('You have run out of prayer points, you must recharge at an altar.');
+    });
+
+    it('should stop when the last prayer is turned off, and not take a point for it', async () => {
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        await who.advance(4);
+        deactivateAllPrayers(who.player);
+
+        await who.advance(10);
+
+        expect(who.player.skills.prayer.level).toBe(52);
+    });
+
+    it('should start a fresh timer when a prayer is flicked off and on, so flicking inside it costs nothing', async () => {
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        await who.advance(4);
+        togglePrayer(who.player, prayer('protect_from_melee'));
+        togglePrayer(who.player, prayer('protect_from_melee'));
+
+        await who.advance(4);
+        expect(who.player.skills.prayer.level).toBe(52);
+
+        await who.advance(1);
+        expect(who.player.skills.prayer.level).toBe(51);
+    });
+
+    it('should keep the timer when one of several prayers goes off', async () => {
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        activatePrayer(who.player, prayer('thick_skin'));
+        await who.advance(4);
+        togglePrayer(who.player, prayer('thick_skin'));
+
+        await who.advance(1);
+
+        expect(who.player.skills.prayer.level).toBe(51);
+    });
+
+    it('should wait behind a modal interface, as a normal timer does', async () => {
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        who.player.interfaceState.hasModalOpen = jest.fn(() => true);
+
+        await who.advance(8);
+        expect(who.player.skills.prayer.level).toBe(52);
+
+        who.player.interfaceState.hasModalOpen = jest.fn(() => false);
+        await who.advance(1);
+        expect(who.player.skills.prayer.level).toBe(51);
+    });
+});
+
+describe('praying at an altar', () => {
+    it('should bring the points back to the level', () => {
+        const who = priest(30);
+        who.player.skills.setLevel(Skill.PRAYER, 4);
+
+        prayAtAltar(who.player, 645);
+
+        expect(who.player.skills.prayer.level).toBe(30);
+        expect(who.actor.playAnimation).toHaveBeenCalledWith(645);
+        expect(who.actor.sendMessage).toHaveBeenCalledWith('You recharge your prayer points.');
+    });
+
+    it('should say so when already full', () => {
+        const who = priest(30);
+
+        prayAtAltar(who.player, 645);
+
+        expect(who.actor.sendMessage).toHaveBeenCalledWith('You already have full prayer points.');
+        expect(who.actor.playAnimation).not.toHaveBeenCalled();
+    });
+});

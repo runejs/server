@@ -61,6 +61,8 @@ export interface Look {
         animation: number | null;
         name: string | null;
         facing: { type: 'npc' | 'player'; index: number } | null;
+        /** The prayer icon over the player's head, or null for none */
+        headIcon: number | null;
     };
     inventory: InventoryItem[];
     skills: Record<string, SkillView>;

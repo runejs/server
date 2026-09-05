@@ -1,6 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
-import { isPlayer } from '@engine/world/actor/util';
 import { Skill } from '@engine/world/actor/skills';
+import { isPlayer } from '@engine/world/actor/util';
 
 /**
  * How many ticks after their last swing or the last hit on them an actor still counts as in combat.

@@ -1,5 +1,6 @@
 import type { Chunk } from '@engine/world/map/chunk';
 import type { Position } from '@engine/world/position';
+import type { PrayerState } from '@plugins/combat/prayer/prayers';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Subject, Subscription } from 'rxjs';
 
@@ -112,6 +113,11 @@ export type PlayerMetadata = {
      * The ID of the player's currently open skill guide.
      */
     activeSkillGuide: number;
+
+    /**
+     * What the player is praying and how far the drain has run. Owned by the prayer plugin.
+     */
+    prayers: PrayerState;
 
     /**
      * Whether or not the player is casting a spell that immobilizes them.

@@ -124,6 +124,11 @@ export class Player extends Actor {
     public trackedPlayers: Player[];
     public trackedNpcs: Npc[];
     public savedMetadata: { [key: string]: any } = {};
+    /**
+     * The sprite drawn over the player's head, as a protection prayer shows; -1 for none. Content sets it and
+     * flags the appearance.
+     */
+    public headIcon: number = -1;
     public sessionMetadata: { [key: string]: any } = {};
     public quests: PlayerQuest[] = [];
     public musicTracks: Array<number> = [0, 400, 547, 321];

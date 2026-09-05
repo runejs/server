@@ -4,6 +4,7 @@ import { skillDetails } from '@engine/world/actor/skills';
 import { isNpc } from '@engine/world/actor/util';
 import { activeWorld } from '@engine/world';
 import { hitpointsOf, inCombat, isDying, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { activePrayers } from '@plugins/combat/prayer/prayers';
 
 /**
  * How far around the player `truth()` reports NPCs: the loaded scene, roughly.
@@ -29,6 +30,7 @@ export interface PlayerTruth {
         inventory: Array<{ slot: number; itemId: number; amount: number }>;
         skills: Record<string, { level: number; exp: number }>;
         combat: { inCombat: boolean; dying: boolean; target: string | null; hitpoints: number; maxHitpoints: number };
+        prayers: string[];
     };
     npcs: NpcTruth[];
 }
@@ -78,6 +80,7 @@ export const playerTruth = (player: Player): PlayerTruth => {
                 hitpoints: hitpointsOf(player),
                 maxHitpoints: maxHitpointsOf(player),
             },
+            prayers: activePrayers(player).map(prayer => prayer.key),
         },
         npcs,
     };

@@ -1,5 +1,6 @@
 import type { ConstructedRegion } from '@engine/world/map/region';
 import type { CombatState } from '@plugins/combat/core/combat-state';
+import type { RegenerationState } from '@plugins/combat/core/regeneration';
 import type { Position } from '../position';
 import type { Actor } from './actor';
 
@@ -51,4 +52,9 @@ export type ActorMetadata = {
      * plugins; the engine only names the shape.
      */
     combat: CombatState;
+
+    /**
+     * The runs of the actor's regeneration timers. Owned by the combat plugins.
+     */
+    regeneration: RegenerationState;
 };

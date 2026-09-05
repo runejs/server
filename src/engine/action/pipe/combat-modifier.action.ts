@@ -20,10 +20,10 @@ export type AttackType = 'stab' | 'slash' | 'crush' | 'ranged' | 'magic';
 export type Stance = 'accurate' | 'aggressive' | 'defensive' | 'controlled' | 'rapid' | 'longrange' | 'autocast';
 
 /**
- * The points in a roll at which content may adjust the outcome: the accuracy roll, the maximum hit, and the
- * damage about to be dealt (where a protection prayer multiplies by zero).
+ * The points in a roll at which content may adjust the outcome: the attacker's accuracy roll, the defender's
+ * defence roll, the maximum hit, and the damage about to be dealt.
  */
-export type CombatStage = 'accuracy' | 'maxHit' | 'damage';
+export type CombatStage = 'accuracy' | 'defence' | 'maxHit' | 'damage';
 
 /**
  * Defines a combat modifier hook: content that scales a roll, such as a prayer, a potion effect or a piece of

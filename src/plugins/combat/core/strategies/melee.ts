@@ -1,8 +1,8 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
-import type { Position } from '@engine/world/position';
 import { isPlayer } from '@engine/world/actor/util';
+import type { Position } from '@engine/world/position';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
 import { meleeApproachTiles, withinMeleeReach } from '../reach';

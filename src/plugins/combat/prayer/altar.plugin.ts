@@ -1,0 +1,24 @@
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { prayAtAltar } from './prayers';
+
+/**
+ * The altars with a Pray-at option in the 435 cache: churches and chapels across the free world.
+ */
+const ALTARS = [409, 2640, 4008, 6552, 8749, 10639, 10640];
+
+/**
+ * The player's praying animation.
+ */
+const PRAY = 645;
+
+const pray: objectInteractionActionHandler = ({ player }) => {
+    prayAtAltar(player, PRAY);
+};
+
+const plugin: ContentPlugin = {
+    pluginId: 'rs:prayer_altar',
+    hooks: [{ type: 'object_interaction', objectIds: ALTARS, options: 'pray-at', walkTo: true, handler: pray }],
+};
+
+export default plugin;

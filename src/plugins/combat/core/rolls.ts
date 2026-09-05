@@ -75,12 +75,15 @@ export const npcMeleeRoll = (npc: Npc): MeleeRoll => {
  * against the defender, then uniform damage on a success. A success that rolls zero is a blue splat too.
  */
 export const resolveMelee = async (attacker: Actor, defender: Actor, swing: MeleeRoll): Promise<PendingHit> => {
-    const accuracy = swing.attackRoll * (await modifier('accuracy', 'melee', swing.attackType, attacker, defender));
+    const accuracy = Math.floor(swing.attackRoll * (await modifier('accuracy', 'melee', swing.attackType, attacker, defender)));
+    const defence = Math.floor(
+        defenceRoll(defender, swing.attackType) * (await modifier('defence', 'melee', swing.attackType, attacker, defender)),
+    );
     const max = Math.floor(swing.maxHit * (await modifier('maxHit', 'melee', swing.attackType, attacker, defender)));
 
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
-    if (randomBetween(0, Math.floor(accuracy)) > randomBetween(0, defenceRoll(defender, swing.attackType))) {
+    if (randomBetween(0, accuracy) > randomBetween(0, defence)) {
         damage = Math.floor(randomBetween(0, max) * (await modifier('damage', 'melee', swing.attackType, attacker, defender)));
     }
 
