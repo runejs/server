@@ -1,4 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
+import type { Position } from '@engine/world/position';
 
 /**
  * How an attacker fights: melee with the wielded weapon, an NPC with its config, later a bow or a spell. The
@@ -9,6 +10,10 @@ export interface AttackStrategy {
      * Whether the attacker can hit the target from where they stand.
      */
     reach(attacker: Actor, target: Actor): boolean;
+    /**
+     * The tiles to walk to when out of reach, best first; none to route to the target itself.
+     */
+    approach?(attacker: Actor, target: Actor): Position[];
     /**
      * Ticks between swings.
      */

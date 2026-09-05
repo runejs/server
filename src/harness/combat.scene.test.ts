@@ -115,3 +115,46 @@ describe('fighting a goblin with a bronze dagger', () => {
         expect(truth.npcs.find(npc => npc.index === goblin.worldIndex)).toBeUndefined();
     });
 });
+
+/**
+ * Melee reach is orthogonal: a player who walks to a goblin must end beside it, never on a diagonal corner and
+ * never on its tile, or the fight never starts.
+ */
+describe('walking to a goblin that stands off the diagonal', () => {
+    const SEED = 12;
+    const BRONZE_DAGGER = 1205;
+    const PLAYER = { x: 3222, y: 3218 };
+    const GOBLIN_TILE = { x: 3225, y: 3221 };
+
+    let scene: Scene;
+    let goblin: Npc;
+    let firstHit: Observation | undefined;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: PLAYER, skills: { attack: 10, strength: 10 }, equipment: { main_hand: BRONZE_DAGGER } });
+        goblin = await scene.spawnNpc('rs:goblin', GOBLIN_TILE);
+        const { player, time } = await scene.begin();
+
+        const look = await player.look(5);
+        const view = look.entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin');
+        await player.click(view!.ref, 'Attack');
+        const until = await time.until({ observation: 'npc.hit', where: { index: goblin.worldIndex }, maxTicks: 15 });
+        firstHit = until.observations.find(observation => observation.type === 'npc.hit');
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('reaches the goblin and lands the first hit', () => {
+        expect(firstHit).toBeDefined();
+    });
+
+    it('stands orthogonally beside it, not on a corner or on its tile', () => {
+        const { position } = scene.truth().player;
+        const dx = Math.abs(position.x - GOBLIN_TILE.x);
+        const dy = Math.abs(position.y - GOBLIN_TILE.y);
+        expect(dx + dy).toBe(1);
+    });
+});

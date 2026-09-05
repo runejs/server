@@ -1,9 +1,10 @@
 import { randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
+import type { Position } from '@engine/world/position';
 import { queueHit } from '../hits';
 import { npcDetailsOf } from '../npc-details';
-import { withinMeleeReach } from '../reach';
+import { meleeApproachTiles, withinMeleeReach } from '../reach';
 import { npcMeleeRoll, resolveMelee } from '../rolls';
 import type { AttackStrategy } from '../strategy';
 
@@ -22,6 +23,8 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
 
     return {
         reach: (attacker: Actor, target: Actor): boolean => withinMeleeReach(attacker, target, range),
+
+        approach: (attacker: Actor, target: Actor): Position[] => (range === 1 ? meleeApproachTiles(attacker, target) : []),
 
         speed: (): number => speed,
 

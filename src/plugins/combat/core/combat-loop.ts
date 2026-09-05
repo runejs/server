@@ -31,6 +31,7 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
         repeat: true,
         arriveDelay: false,
         reach: actor => strategy.reach(actor, target),
+        approach: actor => strategy.approach?.(actor, target) ?? [],
         run: () => {
             if (state.target !== target || isDying(target)) {
                 end();

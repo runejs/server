@@ -1,5 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { isNpc } from '@engine/world/actor/util';
+import { Position } from '@engine/world/position';
 import { npcDetailsOf } from './npc-details';
 
 /**
@@ -36,4 +37,21 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
         return dx + dy === 1;
     }
     return Math.max(dx, dy) <= range;
+};
+
+/**
+ * The tiles a melee attacker can swing from: those orthogonally beside the target's footprint, nearest to the
+ * attacker first. A route to the target itself may end on a diagonal or on top of the target, which is no
+ * good; a route to one of these ends in reach.
+ */
+export const meleeApproachTiles = (attacker: Actor, target: Actor): Position[] => {
+    const size = footprintOf(target);
+    const { x, y, level } = target.position;
+    const tiles: Position[] = [];
+    for (let i = 0; i < size; i++) {
+        tiles.push(new Position(x - 1, y + i, level), new Position(x + size, y + i, level));
+        tiles.push(new Position(x + i, y - 1, level), new Position(x + i, y + size, level));
+    }
+    const distance = (tile: Position): number => Math.abs(tile.x - attacker.position.x) + Math.abs(tile.y - attacker.position.y);
+    return tiles.sort((a, b) => distance(a) - distance(b));
 };

@@ -33,6 +33,12 @@ export interface InteractionRequest {
      */
     reach?: (actor: Actor, target: InteractionTarget) => boolean;
     /**
+     * Where to walk when the target is out of reach, in order of preference: the first tile a route reaches is
+     * taken. Melee names the tiles beside the target, since a route to the target itself may end on a diagonal
+     * or on the target's own tile. Without it the actor routes to the target.
+     */
+    approach?: (actor: Actor, target: InteractionTarget) => Position[];
+    /**
      * Whether arriving delays the actor for a tick when they moved on the way, which is what lines an
      * action's animation up with the last step. Defaults to true; doors, ladders and combat pass false.
      */
@@ -77,6 +83,10 @@ export class Interaction {
     private lastRunTick: number = Number.NEGATIVE_INFINITY;
     private stalledTicks: number = 0;
     private reached: boolean = false;
+    /**
+     * Where a moving target stood when the route to it was planned; a move since means a new route.
+     */
+    private plannedFor: Position | null = null;
     private readonly subscriptions: Subscription[];
 
     constructor(private readonly actor: Actor) {
@@ -100,6 +110,7 @@ export class Interaction {
         };
         this.stalledTicks = 0;
         this.reached = false;
+        this.plannedFor = null;
         this.lastRunTick = Number.NEGATIVE_INFINITY;
 
         if (this.withinReach()) {
@@ -121,6 +132,7 @@ export class Interaction {
     public cancel(): void {
         this.current = null;
         this.reached = false;
+        this.plannedFor = null;
     }
 
     public get active(): boolean {
@@ -240,27 +252,56 @@ export class Interaction {
     }
 
     /**
-     * Re-routes when the way there has run out before reaching the target, which happens when the target
-     * moves, and gives up after a while when there is no way there at all.
+     * Keeps the actor heading for the target: a new route every tick a moving target has moved, a new route
+     * when the old one has run out short, and giving up after a while when there is no way there at all.
      */
     private keepWalking(current: ActiveInteraction): void {
         const movedThisTick = this.lastMovedTick === this.actor.tickQueue.currentTick;
         if (movedThisTick) {
             this.stalledTicks = 0;
+        }
+
+        const chasing = current.target.kind === 'actor';
+        if (chasing && this.targetMovedSincePlanned(current.target)) {
+            this.walkTowards();
+            if (!movedThisTick && !this.actor.walkingQueue.moving() && ++this.stalledTicks >= STALLED_TICKS) {
+                this.giveUp();
+            }
             return;
         }
 
-        if (this.actor.walkingQueue.moving()) {
+        if (movedThisTick || this.actor.walkingQueue.moving()) {
             return;
         }
 
         // Something that does not move has no better route next tick; a moving target is re-routed to for a while
-        if (current.target.kind !== 'actor' || ++this.stalledTicks >= STALLED_TICKS) {
+        if (!chasing || ++this.stalledTicks >= STALLED_TICKS) {
             this.giveUp();
             return;
         }
 
         this.walkTowards();
+    }
+
+    private targetMovedSincePlanned(target: InteractionTarget): boolean {
+        if (target.kind !== 'actor') {
+            return false;
+        }
+        return this.plannedFor === null || !this.plannedFor.equals(target.actor.position);
+    }
+
+    /**
+     * Routes to the first of the tiles a way can be found to.
+     */
+    private walkToOneOf(tiles: Position[], searchRadius: number): boolean {
+        for (const tile of tiles) {
+            this.actor.walkingQueue.clear();
+            this.actor.pathfinding.walkTo(tile, { pathingSearchRadius: searchRadius });
+            if (this.actor.walkingQueue.moving()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private giveUp(): void {
@@ -284,12 +325,18 @@ export class Interaction {
         }
 
         const distance = Math.floor(this.actor.position.distanceBetween(destination));
+        const searchRadius = Math.max(16, distance + 2);
+
         if (target.kind === 'actor') {
-            this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: distance + 2, ignoreDestination: true });
+            this.plannedFor = destination.copy();
+            if (this.walkToOneOf(current.approach?.(this.actor, target) ?? [], searchRadius)) {
+                return;
+            }
+            this.actor.walkingQueue.clear();
+            this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius, ignoreDestination: true });
             return;
         }
 
-        const searchRadius = Math.max(16, distance + 2);
         this.actor.walkingQueue.clear();
         this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius });
         if (target.kind !== 'object' || this.actor.walkingQueue.moving()) {
@@ -297,15 +344,13 @@ export class Interaction {
         }
 
         // No route ends at the anchor of an object whose footprint boxes it in; route to a tile beside it instead
-        for (const tile of tilesAround(objectFootprint(target.object), this.actor.position)) {
-            const beside = destination.copy();
-            beside.x = tile.x;
-            beside.y = tile.y;
-            this.actor.pathfinding.walkTo(beside, { pathingSearchRadius: searchRadius });
-            if (this.actor.walkingQueue.moving()) {
-                return;
-            }
-        }
+        const beside = tilesAround(objectFootprint(target.object), this.actor.position).map(tile => {
+            const position = destination.copy();
+            position.x = tile.x;
+            position.y = tile.y;
+            return position;
+        });
+        this.walkToOneOf(beside, searchRadius);
     }
 
     private face(target: InteractionTarget): void {

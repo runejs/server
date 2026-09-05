@@ -1,10 +1,11 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Position } from '@engine/world/position';
 import { isPlayer } from '@engine/world/actor/util';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit } from '../hits';
-import { withinMeleeReach } from '../reach';
+import { meleeApproachTiles, withinMeleeReach } from '../reach';
 import { playerMeleeRoll, resolveMelee } from '../rolls';
 import type { AttackStrategy } from '../strategy';
 
@@ -24,6 +25,8 @@ const weaponSpeedOf = (player: Player): number => {
  */
 export const melee: AttackStrategy = {
     reach: (attacker: Actor, target: Actor): boolean => withinMeleeReach(attacker, target, 1),
+
+    approach: (attacker: Actor, target: Actor): Position[] => meleeApproachTiles(attacker, target),
 
     speed: (attacker: Actor): number => (isPlayer(attacker) ? weaponSpeedOf(attacker) : DEFAULT_WEAPON_SPEED),
 
