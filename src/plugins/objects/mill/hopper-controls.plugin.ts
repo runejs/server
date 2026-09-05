@@ -21,8 +21,7 @@ export const action: objectInteractionActionHandler = async details => {
     player.playAnimation(OPERATE_ANIMATION);
     player.playSound(OPERATE_SOUND, 5);
     player.personalInstance.replaceGameObject(LEVER_PULLED_OBJECT, details.object, 1);
-    player.delayManager.applyDelay(OPERATE_TICKS);
-    await player.tickQueue.requestTicks({ ticks: OPERATE_TICKS });
+    await player.delayManager.applyDelay(OPERATE_TICKS);
 
     const grain = player.savedMetadata[MILL_GRAIN] || 0;
     if (grain < 1) {

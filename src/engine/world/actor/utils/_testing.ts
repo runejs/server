@@ -52,9 +52,12 @@ export function flushPromises(): Promise<void> {
  * Builds a fake actor wired up with a real TickQueue and a real DelayManager, for testing the
  * two together rather than in isolation.
  *
- * `advance` mirrors `Actor.tick()`, which decrements delays before processing the queue, and then
+ * `advance` mirrors `Actor.tick()`, which counts delays down before processing the queue, and then
  * lets promise callbacks run so a script awaiting a task can queue its next one — which is how the
  * game loop behaves across ticks.
+ *
+ * `duringTick` runs inside the first tick, after the delay has counted down and before the queue is
+ * processed, which is where an interaction acts on arrival.
  */
 export function createActorHarness(type: ActorType = 'player') {
     const mock = createMockActor(type);
@@ -66,14 +69,15 @@ export function createActorHarness(type: ActorType = 'player') {
 
     const { delayManager } = actor;
 
-    const tick = (): void => {
+    const tick = (duringTick?: () => void): void => {
         delayManager.tick();
+        duringTick?.();
         tickQueue.tick();
     };
 
-    const advance = async (ticks = 1): Promise<void> => {
+    const advance = async (ticks = 1, duringTick?: () => void): Promise<void> => {
         for (let i = 0; i < ticks; i++) {
-            tick();
+            tick(i === 0 ? duringTick : undefined);
             await flushPromises();
         }
     };

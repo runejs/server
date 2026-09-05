@@ -15,8 +15,7 @@ const climb = async ({ player }: ObjectInteractionAction, offsetY: number): Prom
     const destination = player.position.clone();
     destination.y += offsetY;
     player.playAnimation(animationIds.climbLadder);
-    player.delayManager.applyDelay(CLIMB_TICKS);
-    await player.tickQueue.requestTicks({ ticks: CLIMB_TICKS });
+    await player.delayManager.applyDelay(CLIMB_TICKS);
     player.teleport(destination);
 };
 

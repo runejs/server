@@ -43,8 +43,7 @@ export const action: objectInteractionActionHandler = async details => {
     }
 
     player.playAnimation(PICK_ANIMATION);
-    player.delayManager.applyDelay(PICK_TICKS);
-    await player.tickQueue.requestTicks({ ticks: PICK_TICKS });
+    await player.delayManager.applyDelay(PICK_TICKS);
 
     player.sendMessage(
         `You ${option} the ${(objectConfig.name || '').toLowerCase()} and receive ${prefix} ${pickedItem.name.toLowerCase()}.`,

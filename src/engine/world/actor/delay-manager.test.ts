@@ -1,6 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { DelayManager, DelayType } from '@engine/world/actor/delay-manager';
-import { createMockActor } from '@engine/world/actor/utils/_testing';
+import { createMockActor, flushPromises, track } from '@engine/world/actor/utils/_testing';
 
 describe('DelayManager', () => {
     let actor: Actor;
@@ -123,6 +123,64 @@ describe('DelayManager', () => {
             delayManager.applyArriveDelay();
 
             expect(delayManager.getDelayType()).toBe(DelayType.ARRIVE);
+        });
+    });
+
+    describe('a script awaiting its delay', () => {
+        it('should not resume while ticks remain', async () => {
+            const resumed = track(delayManager.applyDelay(2));
+
+            delayManager.tick();
+            await flushPromises();
+
+            expect(resumed.resolved).toBe(false);
+        });
+
+        it('should resume the tick the delay ends', async () => {
+            const resumed = track(delayManager.applyDelay(2));
+
+            delayManager.tick();
+            delayManager.tick();
+            await flushPromises();
+
+            expect(resumed.resolved).toBe(true);
+        });
+
+        it('should resume at once for a zero tick delay', async () => {
+            const resumed = track(delayManager.applyDelay(0));
+
+            await flushPromises();
+
+            expect(resumed.resolved).toBe(true);
+        });
+
+        it('should wait for the longer delay when one is applied on top', async () => {
+            const resumed = track(delayManager.applyDelay(1));
+            delayManager.applyDelay(3);
+
+            delayManager.tick();
+            await flushPromises();
+
+            expect(resumed.resolved).toBe(false);
+        });
+
+        it('should resume when a zero tick delay cuts the current one short', async () => {
+            const resumed = track(delayManager.applyDelay(5));
+            delayManager.applyDelay(0);
+
+            await flushPromises();
+
+            expect(resumed.resolved).toBe(true);
+        });
+
+        it('should be rejected when the actor is destroyed', async () => {
+            const resumed = track(delayManager.applyDelay(5));
+
+            delayManager.destroy();
+            await flushPromises();
+
+            expect(resumed.rejected).toBe(true);
+            expect(delayManager.isDelayed()).toBe(false);
         });
     });
 

@@ -23,8 +23,7 @@ export const action: objectInteractionActionHandler = async details => {
     }
 
     player.playAnimation(SEARCH_ANIMATION);
-    player.delayManager.applyDelay(SEARCH_TICKS);
-    await player.tickQueue.requestTicks({ ticks: SEARCH_TICKS });
+    await player.delayManager.applyDelay(SEARCH_TICKS);
 
     player.sendMessage(`You found a ${pickedItem.name.toLowerCase()} chest!.`);
     player.playSound(FOUND_SOUND, 7);

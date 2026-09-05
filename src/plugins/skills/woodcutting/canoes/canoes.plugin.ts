@@ -219,8 +219,8 @@ const paddleCanoe: objectInteractionActionHandler = ({ player, object }) => {
 const ride = async (player: Player, scene: typeof RIDE.river | typeof RIDE.cave, type: CanoeType): Promise<void> => {
     const { boat } = scene;
     // A normal delay, as for a teleport: the player's own input is ignored for the trip, while the SOFT waits
-    // below still run under it (TIMING-PIPELINES-PROPOSAL.md, section 3C).
-    player.delayManager.applyDelay(PADDLE_TICKS + 1);
+    // below still run under it (TIMING-PIPELINES-PROPOSAL.md, section 3C). It ends with the last wait.
+    player.delayManager.applyDelay(PADDLE_TICKS);
     setVarbit(player, RIDE.canoeVarbit, CANOE_TYPES.indexOf(type) + 1);
     player.outgoingPackets.setMinimapState(MinimapState.BLACK);
     defaultPlayerTabWidgets().forEach((_, tab) => player.setSidebarWidget(tab, null));
@@ -260,7 +260,15 @@ const placeScenery = async (player: Player, scene: typeof RIDE.river | typeof RI
     let kind = 0;
     for (const dx of RIDE.bankOffsets) {
         const npcId = scene.scenery[kind++ % scene.scenery.length];
-        placed.push(await activeWorld.spawnNpc(npcId, new Position(scene.boat.x + dx, scene.boat.y + RIDE.sceneryAhead, 0), 'SOUTH', 0, player.instance.instanceId));
+        placed.push(
+            await activeWorld.spawnNpc(
+                npcId,
+                new Position(scene.boat.x + dx, scene.boat.y + RIDE.sceneryAhead, 0),
+                'SOUTH',
+                0,
+                player.instance.instanceId,
+            ),
+        );
     }
     return placed;
 };

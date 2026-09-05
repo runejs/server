@@ -24,8 +24,7 @@ export const action: itemOnObjectActionHandler = async details => {
 
     player.playAnimation(FILL_ANIMATION);
     player.playSound(FILL_SOUND, 5);
-    player.delayManager.applyDelay(FILL_TICKS);
-    await player.tickQueue.requestTicks({ ticks: FILL_TICKS });
+    await player.delayManager.applyDelay(FILL_TICKS);
 
     if (player.removeFirstItem(itemIds.grain) === -1) {
         return;

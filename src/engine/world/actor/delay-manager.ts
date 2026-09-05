@@ -26,6 +26,11 @@ export enum DelayType {
  * - Blocks most interface interactions
  * - Allows some predetermined movement to continue
  *
+ * Delays count down at the start of the actor's tick, before the queue is processed. A delay of `n` applied
+ * during tick N holds the actor through the `n` input windows that follow, and a script awaiting it resumes at
+ * the start of tick N+n, before that tick's queue runs. That is the shape of `p_delay`: the delay pauses the
+ * script that set it, and the script is resumed when the delay ends at the start of the tick.
+ *
  * @see {@link https://osrs-docs.com/docs/mechanics/delays/} - OSRS Delay System
  */
 export class DelayManager {
@@ -37,6 +42,9 @@ export class DelayManager {
 
     /** Tick when current delay started */
     private delayStartTick: number = 0;
+
+    /** Scripts waiting for the current delay to end */
+    private waiters: { resolve: () => void; reject: (reason: string) => void }[] = [];
 
     constructor(private actor: Actor) {}
 
@@ -53,15 +61,28 @@ export class DelayManager {
     }
 
     /**
-     * Apply a normal delay for a specified duration
+     * Apply a normal delay for a specified duration.
+     *
      * @param ticks Number of ticks to delay for
+     * @returns A promise that resolves once the delay has ended, in the tick it ends, so a script can
+     *          `await` its own delay and carry on the moment the actor is free. Resolves at once for a
+     *          non-positive duration and rejects if the actor is destroyed first.
      */
-    public applyDelay(ticks: number): void {
+    public applyDelay(ticks: number): Promise<void> {
         // Override any current delay. A non-positive duration clears the delay outright rather
         // than leaving a type behind with no ticks, which would block every later arrive delay.
         this.currentDelay = ticks > 0 ? DelayType.NORMAL : null;
         this.delayTicks = Math.max(ticks, 0);
         this.delayStartTick = this.actor.tickQueue.currentTick;
+
+        if (this.delayTicks === 0) {
+            this.release();
+            return Promise.resolve();
+        }
+
+        return new Promise<void>((resolve, reject) => {
+            this.waiters.push({ resolve, reject });
+        });
     }
 
     /**
@@ -72,6 +93,7 @@ export class DelayManager {
             this.delayTicks--;
             if (this.delayTicks === 0) {
                 this.currentDelay = null;
+                this.release();
             }
         }
     }
@@ -95,5 +117,29 @@ export class DelayManager {
      */
     public getRemainingTicks(): number {
         return this.delayTicks;
+    }
+
+    /**
+     * Ends every delay for good: scripts waiting on one are rejected so their cleanup runs.
+     */
+    public destroy(): void {
+        this.currentDelay = null;
+        this.delayTicks = 0;
+        const waiters = this.waiters;
+        this.waiters = [];
+        for (const waiter of waiters) {
+            waiter.reject('Actor destroyed');
+        }
+    }
+
+    /**
+     * Lets every script waiting on the delay continue.
+     */
+    private release(): void {
+        const waiters = this.waiters;
+        this.waiters = [];
+        for (const waiter of waiters) {
+            waiter.resolve();
+        }
     }
 }

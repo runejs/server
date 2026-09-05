@@ -16,7 +16,7 @@ describe('TickQueue scenarios', () => {
     let delayManager: DelayManager;
     let movementEvent: Subject<void>;
     let hasModalOpenMock: jest.Mock;
-    let advance: (ticks?: number) => Promise<void>;
+    let advance: (ticks?: number, duringTick?: () => void) => Promise<void>;
 
     beforeEach(() => {
         ({ tickQueue, delayManager, movementEvent, hasModalOpenMock, advance } = createActorHarness('player'));
@@ -193,7 +193,8 @@ describe('TickQueue scenarios', () => {
 
     describe('teleporting', () => {
         // docs/delays.md: a Falador teleport causes a three tick delay, during which queues do not
-        // get processed.
+        // get processed. Applied between ticks, it holds the next two queue passes and ends at the start of
+        // the third.
         it('should block a queued action for the length of the delay', async () => {
             const acted = jest.fn();
             tickQueue.requestTicks({ ticks: 0, type: QueueType.NORMAL }).then(acted);
@@ -212,6 +213,20 @@ describe('TickQueue scenarios', () => {
             await advance(3);
 
             expect(acted).toHaveBeenCalled();
+        });
+
+        // docs/delays.md: delays pause the script that set them, and the script is resumed when the delay
+        // ends at the start of the tick.
+        it('should resume the teleporting script the tick the delay ends', async () => {
+            const landed = jest.fn();
+            delayManager.applyDelay(3).then(landed);
+
+            await advance(2);
+            expect(landed).not.toHaveBeenCalled();
+
+            await advance(1);
+            expect(landed).toHaveBeenCalled();
+            expect(delayManager.isDelayed()).toBe(false);
         });
 
         describe('and the player changes window mode mid teleport', () => {
@@ -251,19 +266,29 @@ describe('TickQueue scenarios', () => {
 
     describe('arriving at a rock to mine it', () => {
         // docs/delays.md: arriving delays the player for one server tick, and any input during that
-        // tick is ignored.
-        //
-        // Actor.tick() decrements delays before processing the queue, so a one tick delay applied
-        // during tick N has already expired by the time tick N+1 processes the queue. The arrive
-        // delay therefore blocks nothing.
-        it.failing('should ignore a queued action on the tick it arrives', async () => {
+        // tick is ignored. The interaction notices the arrival inside the tick, before the queue runs.
+        it('should ignore a queued action on the tick it arrives', async () => {
             const acted = jest.fn();
-            delayManager.applyArriveDelay();
             tickQueue.requestTicks({ ticks: 0, type: QueueType.NORMAL }).then(acted);
 
-            await advance(1);
+            await advance(1, () => delayManager.applyArriveDelay());
 
             expect(acted).not.toHaveBeenCalled();
+        });
+
+        it('should still be delayed for input until the next tick', async () => {
+            await advance(1, () => delayManager.applyArriveDelay());
+
+            expect(delayManager.isDelayed()).toBe(true);
+        });
+
+        it('should run the queued action on the tick after arriving', async () => {
+            const acted = jest.fn();
+            tickQueue.requestTicks({ ticks: 0, type: QueueType.NORMAL }).then(acted);
+
+            await advance(2, () => delayManager.applyArriveDelay());
+
+            expect(acted).toHaveBeenCalled();
         });
     });
 });

@@ -523,13 +523,16 @@ export abstract class Actor {
 
         this.scheduler.clear();
         this.tickQueue.destroy();
+        this.delayManager.destroy();
     }
 
     protected tick() {
-        // Process delays first
+        // Delays count down at the start of the tick, so a delay applied during a tick holds through the
+        // input window that follows it, and a script awaiting its own delay resumes at the start of the
+        // tick the delay ends, before the queue runs
         this.delayManager.tick();
 
-        // Only process queue if not delayed
+        // A delayed actor skips everything in the queue but soft tasks
         this.tickQueue.tick();
 
         // Always process scheduler since it may have soft tasks

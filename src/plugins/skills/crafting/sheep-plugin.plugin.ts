@@ -52,8 +52,7 @@ export const shearAction: itemOnNpcActionHandler = async ({ player, npc }) => {
     player.playSound(soundIds.shearSheep, 5);
     // Face the player so it does not look odd once they walk away.
     npc.face(player.position);
-    player.delayManager.applyDelay(SHEAR_TICKS);
-    await player.tickQueue.requestTicks({ ticks: SHEAR_TICKS });
+    await player.delayManager.applyDelay(SHEAR_TICKS);
 
     if (random() < ESCAPE_CHANCE) {
         player.sendMessage('The sheep manages to get away from you!');
