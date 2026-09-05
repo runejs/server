@@ -1150,13 +1150,18 @@ export class Player extends Actor {
     }
 
     private inventoryUpdated(event: ContainerUpdateEvent): void {
-        if (event.type === 'CLEAR_ALL') {
+        if (event.type === 'CLEAR_ALL' || event.type === 'SET_ALL' || event.type === 'SWAP') {
             this.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, this.inventory);
         } else if (event.type === 'ADD') {
             if (event.slot !== undefined && event.item !== undefined) {
                 this.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, event.slot, event.item);
             } else {
                 logger.error(`Inventory update event was missing slot or item.`, event);
+            }
+        } else if (event.type === 'SET' || event.type === 'REMOVE' || event.type === 'UPDATE_AMOUNT') {
+            // A stack that changed size, or a slot emptied: the client is shown the slot as it is now
+            if (event.slot !== undefined) {
+                this.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, event.slot, this.inventory.items[event.slot] ?? null);
             }
         }
         this.updateCarryWeight();

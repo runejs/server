@@ -1,0 +1,127 @@
+{
+    "widget": 192,
+    "animation": 711,
+    "splash": 85,
+    "spells": [
+        {
+            "key": "rs:wind_strike",
+            "name": "Wind Strike",
+            "button": 0,
+            "level": 1,
+            "runes": { "rs:air_rune": 1, "rs:mind_rune": 1 },
+            "experience": 5.5,
+            "maxHit": 2,
+            "graphics": { "cast": 90, "projectile": 91, "impact": 92 }
+        },
+        {
+            "key": "rs:water_strike",
+            "name": "Water Strike",
+            "button": 2,
+            "level": 5,
+            "runes": { "rs:water_rune": 1, "rs:air_rune": 1, "rs:mind_rune": 1 },
+            "experience": 7.5,
+            "maxHit": 4,
+            "graphics": { "cast": 93, "projectile": 94, "impact": 95 }
+        },
+        {
+            "key": "rs:earth_strike",
+            "name": "Earth Strike",
+            "button": 4,
+            "level": 9,
+            "runes": { "rs:earth_rune": 2, "rs:air_rune": 1, "rs:mind_rune": 1 },
+            "experience": 9.5,
+            "maxHit": 6,
+            "graphics": { "cast": 96, "projectile": 97, "impact": 98 }
+        },
+        {
+            "key": "rs:fire_strike",
+            "name": "Fire Strike",
+            "button": 6,
+            "level": 13,
+            "runes": { "rs:fire_rune": 3, "rs:air_rune": 2, "rs:mind_rune": 1 },
+            "experience": 11.5,
+            "maxHit": 8,
+            "graphics": { "cast": 99, "projectile": 100, "impact": 101 }
+        },
+        {
+            "key": "rs:wind_bolt",
+            "name": "Wind Bolt",
+            "button": 8,
+            "level": 17,
+            "runes": { "rs:air_rune": 2, "rs:chaos_rune": 1 },
+            "experience": 13.5,
+            "maxHit": 9,
+            "graphics": { "cast": 117, "projectile": 118, "impact": 119 }
+        },
+        {
+            "key": "rs:water_bolt",
+            "name": "Water Bolt",
+            "button": 11,
+            "level": 23,
+            "runes": { "rs:water_rune": 2, "rs:air_rune": 2, "rs:chaos_rune": 1 },
+            "experience": 16.5,
+            "maxHit": 10,
+            "graphics": { "cast": 120, "projectile": 121, "impact": 122 }
+        },
+        {
+            "key": "rs:earth_bolt",
+            "name": "Earth Bolt",
+            "button": 14,
+            "level": 29,
+            "runes": { "rs:earth_rune": 3, "rs:air_rune": 2, "rs:chaos_rune": 1 },
+            "experience": 19.5,
+            "maxHit": 11,
+            "graphics": { "cast": 123, "projectile": 124, "impact": 125 }
+        },
+        {
+            "key": "rs:fire_bolt",
+            "name": "Fire Bolt",
+            "button": 17,
+            "level": 35,
+            "runes": { "rs:fire_rune": 4, "rs:air_rune": 3, "rs:chaos_rune": 1 },
+            "experience": 22.5,
+            "maxHit": 12,
+            "graphics": { "cast": 126, "projectile": 127, "impact": 128 }
+        },
+        {
+            "key": "rs:wind_blast",
+            "name": "Wind Blast",
+            "button": 20,
+            "level": 41,
+            "runes": { "rs:air_rune": 3, "rs:death_rune": 1 },
+            "experience": 25.5,
+            "maxHit": 13,
+            "graphics": { "cast": 132, "projectile": 133, "impact": 134 }
+        },
+        {
+            "key": "rs:water_blast",
+            "name": "Water Blast",
+            "button": 23,
+            "level": 47,
+            "runes": { "rs:water_rune": 3, "rs:air_rune": 3, "rs:death_rune": 1 },
+            "experience": 28.5,
+            "maxHit": 14,
+            "graphics": { "cast": 135, "projectile": 136, "impact": 137 }
+        },
+        {
+            "key": "rs:earth_blast",
+            "name": "Earth Blast",
+            "button": 25,
+            "level": 53,
+            "runes": { "rs:earth_rune": 4, "rs:air_rune": 3, "rs:death_rune": 1 },
+            "experience": 31.5,
+            "maxHit": 15,
+            "graphics": { "cast": 138, "projectile": 139, "impact": 140 }
+        },
+        {
+            "key": "rs:fire_blast",
+            "name": "Fire Blast",
+            "button": 29,
+            "level": 59,
+            "runes": { "rs:fire_rune": 5, "rs:air_rune": 4, "rs:death_rune": 1 },
+            "experience": 34.5,
+            "maxHit": 16,
+            "graphics": { "cast": 129, "projectile": 130, "impact": 131 }
+        }
+    ]
+}

@@ -25,17 +25,40 @@ const modifier = async (
 };
 
 /**
- * The defender's roll against a melee attack of the given type: a player's defence under their stance, an
- * NPC's defence level and configured bonus.
+ * The style bonus every spell has, as the game gives magic one.
+ */
+const MAGIC_STYLE_BONUS = 1;
+
+/**
+ * The defender's roll against an attack of the given type: a player's defence under their stance, an NPC's
+ * defence level and configured bonus. Against magic a player defends with seven parts magic to three parts
+ * defence, and an NPC with its magic level, both against the magic defence bonus.
  */
 const defenceRoll = (defender: Actor, attackType: AttackType): number => {
     if (isPlayer(defender)) {
+        if (attackType === 'magic') {
+            const magic = effectiveLevel(defender.skills.magic.level, 0) - 8;
+            const defence = effectiveLevel(defender.skills.defence.level, 0) - 8;
+            return roll(Math.floor((7 * magic + 3 * defence) / 10) + 8, defender.bonuses.defensive.magic ?? 0);
+        }
         const stance = stanceBonus(selectedStyle(defender).style.stance);
         return roll(effectiveLevel(defender.skills.defence.level, stance.defence), defender.bonuses.defensive[attackType] ?? 0);
     }
     const details = isNpc(defender) ? npcDetailsOf(defender) : null;
-    return roll(npcEffectiveLevel(defender.skills.defence.level), details?.defensiveStats?.[attackType] ?? 0);
+    const level = attackType === 'magic' ? defender.skills.magic.level : defender.skills.defence.level;
+    return roll(npcEffectiveLevel(level), details?.defensiveStats?.[attackType] ?? 0);
 };
+
+/**
+ * A player's spell: the magic level under prayer with the style bonus of one every spell has, against the
+ * worn magic attack bonus; the maximum hit is the spell's own.
+ */
+export const playerMagicRoll = (player: Player, maxHit: number): MeleeRoll => ({
+    attackRoll: roll(effectiveLevel(player.skills.magic.level, MAGIC_STYLE_BONUS), player.bonuses.offensive.magic ?? 0),
+    maxHit,
+    attackType: 'magic',
+    stance: selectedStyle(player).style.stance === 'defensive' ? 'defensive' : 'autocast',
+});
 
 export interface MeleeRoll {
     attackRoll: number;
@@ -119,7 +142,8 @@ export const resolveSwing = async (
 
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
-    if (randomBetween(0, accuracy) > randomBetween(0, defence)) {
+    const accurate = randomBetween(0, accuracy) > randomBetween(0, defence);
+    if (accurate) {
         damage = Math.floor(randomBetween(0, max) * (await modifier('damage', combatType, swing.attackType, attacker, defender)));
     }
 
@@ -131,6 +155,7 @@ export const resolveSwing = async (
         attackType: swing.attackType,
         stance: swing.stance,
         delay,
+        accurate,
     };
 };
 

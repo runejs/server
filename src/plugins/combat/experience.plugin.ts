@@ -15,7 +15,19 @@ const HITPOINTS_EXPERIENCE = 4 / 3;
  */
 const grant: combatHitActionHandler = ({ hit, source }) => {
     const player = source as Player;
-    if (hit.damage === 0 || hit.combatType === 'magic') {
+    if (hit.damage === 0) {
+        return;
+    }
+
+    if (hit.combatType === 'magic') {
+        // Two magic a point, or a third less with a point of defence when cast on a defensive style
+        if (hit.stance === 'defensive') {
+            player.skills.addExp(Skill.MAGIC, (STYLE_EXPERIENCE / 3) * hit.damage);
+            player.skills.addExp(Skill.DEFENCE, (STYLE_EXPERIENCE / 4) * hit.damage);
+        } else {
+            player.skills.addExp(Skill.MAGIC, (STYLE_EXPERIENCE / 2) * hit.damage);
+        }
+        player.skills.addExp(Skill.HITPOINTS, HITPOINTS_EXPERIENCE * hit.damage);
         return;
     }
 

@@ -18,6 +18,10 @@ export interface PendingHit extends CombatHit {
     delay: number;
     // Runs as it lands, before content hears of it: an arrow falls where it struck
     landed?: () => void;
+    // Whether the target shows a splat; a spell that splashes shows its splash instead
+    splat?: boolean;
+    // Whether the accuracy roll succeeded: a success may still roll no damage, which is a zero, not a miss
+    accurate?: boolean;
 }
 
 const splatType = (kind: CombatHit['kind']): DamageType => {
@@ -102,7 +106,9 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const remaining = before - damage;
     hit = { ...hit, damage };
     setHitpoints(target, remaining);
-    showSplat(target, hit, remaining);
+    if (hit.splat !== false) {
+        showSplat(target, hit, remaining);
+    }
 
     if (hit.source) {
         const now = target.tickQueue.currentTick;
@@ -114,7 +120,7 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
 
     hit.landed?.();
 
-    const { source, delay: _delay, landed: _landed, ...struck } = hit;
+    const { source, delay: _delay, landed: _landed, splat: _splat, accurate: _accurate, ...struck } = hit;
     const action: CombatHitAction = { hit: struck, source, target };
     await target.actionPipeline.call('combat_hit', action);
 

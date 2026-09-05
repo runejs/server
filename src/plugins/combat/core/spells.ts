@@ -1,0 +1,119 @@
+import { findItem } from '@engine/config/config-handler';
+import type { Player } from '@engine/world/actor/player/player';
+import * as table from '../../../../data/config/combat-spells.json';
+import { wieldedWeapon } from './weapons';
+
+/**
+ * A combat spell of the standard spellbook, as `data/config/combat-spells.json` writes it.
+ */
+export interface CombatSpell {
+    key: string;
+    name: string;
+    // The child of the spellbook that casts it
+    button: number;
+    level: number;
+    // Item keys of the runes it takes, and how many of each
+    runes: Record<string, number>;
+    // Magic experience for the cast itself, before the damage's
+    experience: number;
+    maxHit: number;
+    // The graphic over the caster, the one that flies, and the one on the target
+    graphics: { cast: number; projectile: number; impact: number };
+}
+
+const config = table as unknown as { widget: number; animation: number; splash: number; spells: CombatSpell[] };
+
+export const SPELLBOOK_WIDGET = config.widget;
+export const CAST_ANIMATION = config.animation;
+export const SPLASH_GRAPHIC = config.splash;
+export const combatSpells: readonly CombatSpell[] = config.spells;
+
+export const spellByButton = (button: number): CombatSpell | undefined => combatSpells.find(spell => spell.button === button);
+export const spellByKey = (key: string): CombatSpell | undefined => combatSpells.find(spell => spell.key === key);
+
+/**
+ * The rune an elemental staff stands in for, by the element its config names.
+ */
+const RUNE_OF_ELEMENT: Record<string, string> = {
+    air: 'rs:air_rune',
+    water: 'rs:water_rune',
+    earth: 'rs:earth_rune',
+    fire: 'rs:fire_rune',
+};
+
+/**
+ * The runes the staff in hand supplies, as item keys.
+ */
+const suppliedByStaff = (player: Player): Set<string> => {
+    const substitutes = wieldedWeapon(player)?.metadata?.rune_substitute;
+    const elements = Array.isArray(substitutes) ? substitutes : typeof substitutes === 'string' ? [substitutes] : [];
+    return new Set(elements.map(element => RUNE_OF_ELEMENT[String(element)]).filter((key): key is string => key !== undefined));
+};
+
+/**
+ * The runes the player must actually carry for a spell: everything the staff does not supply.
+ */
+export const runesNeeded = (player: Player, spell: CombatSpell): Array<{ key: string; itemId: number; amount: number }> => {
+    const supplied = suppliedByStaff(player);
+    const needed: Array<{ key: string; itemId: number; amount: number }> = [];
+    for (const [key, amount] of Object.entries(spell.runes)) {
+        if (supplied.has(key)) {
+            continue;
+        }
+        const item = findItem(key);
+        if (item) {
+            needed.push({ key, itemId: item.gameId, amount });
+        }
+    }
+    return needed;
+};
+
+/**
+ * The rune's name as the game says it in the message: "Air", not "Air rune".
+ */
+const runeName = (key: string): string => {
+    const name = findItem(key)?.name ?? key;
+    return name.replace(/ rune$/i, '');
+};
+
+/**
+ * Whether the player can cast the spell now, saying why not: the level first, then each rune in turn.
+ */
+export const canCast = (player: Player, spell: CombatSpell): boolean => {
+    if (player.skills.magic.level < spell.level) {
+        player.sendMessage('Your Magic level is not high enough for this spell.');
+        return false;
+    }
+    for (const rune of runesNeeded(player, spell)) {
+        if (player.inventory.amount(rune.itemId) < rune.amount) {
+            player.sendMessage(`You do not have enough ${runeName(rune.key)} Runes to cast this spell.`);
+            return false;
+        }
+    }
+    return true;
+};
+
+/**
+ * Takes the spell's runes from the inventory, stack by stack.
+ */
+export const consumeRunes = (player: Player, spell: CombatSpell): void => {
+    for (const rune of runesNeeded(player, spell)) {
+        let remaining = rune.amount;
+        for (const slot of player.inventory.findAll(rune.itemId)) {
+            if (remaining <= 0) {
+                break;
+            }
+            const stack = player.inventory.items[slot];
+            if (!stack) {
+                continue;
+            }
+            const taken = Math.min(stack.amount, remaining);
+            remaining -= taken;
+            if (stack.amount > taken) {
+                player.inventory.set(slot, { itemId: stack.itemId, amount: stack.amount - taken });
+            } else {
+                player.inventory.remove(slot);
+            }
+        }
+    }
+};
