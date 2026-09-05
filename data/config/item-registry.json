@@ -1,9 +1,11 @@
 {
     "next_id": 9932,
     "versions": {
-        "items": 130
+        "items": 131
     },
-    "hash": {},
+    "hash": {
+        "items": "356bfbafa0292c2aecad952993e716b48eed5e68"
+    },
     "ids": {
         "rs:dwarf_remains": 0,
         "rs:toolkit": 1,

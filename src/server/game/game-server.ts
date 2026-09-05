@@ -4,7 +4,16 @@ import { logger } from '@runejs/common';
 import { SocketServer, parseServerConfig } from '@runejs/common/net';
 import { Filestore } from '@runejs/filestore';
 
-import { loadCoreConfigurations, loadGameConfigurations, xteaRegions } from '@engine/config/config-handler';
+import { buildCache } from '@engine/cache/build-cache';
+import {
+    itemMap,
+    itemRegistry,
+    loadCoreConfigurations,
+    loadGameConfigurations,
+    saveItemRegistryIfDirty,
+    xteaRegions,
+} from '@engine/config/config-handler';
+import { setDataDir } from '@engine/config/data-dir';
 import type { GameServerConfig } from '@server/game/game-server-config';
 import { GatewayServer } from '@server/gateway/gateway-server';
 
@@ -17,6 +26,8 @@ export let serverConfig: GameServerConfig;
  * The singleton instance referencing the game's asset file store.
  */
 export let filestore: Filestore;
+
+export const DEFAULT_BUILT_CACHE_DIR = '.cache/build';
 
 export const openGatewayServer = (host: string, port: number): Server => {
     return SocketServer.launch<GatewayServer>('Game Gateway Server', host, port, socket => new GatewayServer(socket));
@@ -33,9 +44,22 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         return false;
     }
 
+    setDataDir(serverConfig.dataDir || 'data');
     await loadCoreConfigurations();
-    filestore = new Filestore(serverConfig.cacheDir || 'cache', { xteas: xteaRegions });
+
+    // The source cache is what config does not describe: this server reads NPCs, objects and maps from it. The
+    // item group is built from the loaded items into the cache the update server serves; items are never read from
+    // a cache here.
+    const sourceCacheDir = serverConfig.cacheDir || 'cache';
+    filestore = new Filestore(sourceCacheDir, { xteas: xteaRegions });
 
     await loadGameConfigurations();
+    buildCache({
+        sourceCacheDir,
+        builtCacheDir: serverConfig.builtCacheDir || DEFAULT_BUILT_CACHE_DIR,
+        items: itemMap,
+        registry: itemRegistry,
+    });
+    saveItemRegistryIfDirty();
     return true;
 }

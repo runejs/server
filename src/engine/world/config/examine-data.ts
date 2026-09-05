@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { logger } from '@runejs/common';
 import { JSON_SCHEMA, load } from 'js-yaml';
+import { dataPath } from '@engine/config/data-dir';
 
 interface Examine {
     id: number;
@@ -14,7 +15,7 @@ export class ExamineCache {
 
     public constructor() {
         logger.info('Parsing examine data...');
-        this.items = parseData('data/config/examine-item-data.yaml');
+        this.items = parseData(dataPath('config', 'examine-item-data.yaml'));
         this.npcs = new Map<number, Examine>();
         this.objects = new Map<number, Examine>();
     }

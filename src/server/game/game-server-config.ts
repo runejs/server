@@ -16,7 +16,12 @@ export interface GameServerConfig {
     adminDropsEnabled: boolean;
     bypassTeleportRequirements?: boolean;
     playerSavePath?: string;
+    /** The source cache: every index the config does not describe. Read, never written. */
     cacheDir?: string;
+    /** Where the cache built from config is written and served from. Defaults to `.cache/build`. */
+    builtCacheDir?: string;
+    /** The server's data directory. Defaults to `data`. */
+    dataDir?: string;
     /**
      * Port for the privileged admin channel. Unset means the channel is never opened.
      */

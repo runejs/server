@@ -1,6 +1,7 @@
 import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
+import { dataPath } from '@engine/config/data-dir';
 import { ItemRegistry } from '@engine/config/item-registry';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
 import { loadItemSpawnConfigurations } from '@engine/config/item-spawn-config';
@@ -26,7 +27,7 @@ export let itemGroupMap: Record<string, Record<string, boolean>>;
 export let itemIdMap: { [key: number]: string };
 export let itemRegistry: ItemRegistry;
 
-const ITEM_REGISTRY_PATH = 'data/config/item-registry.json';
+const itemRegistryPath = (): string => dataPath('config', 'item-registry.json');
 export let objectMap: { [key: number]: ObjectConfig };
 export let itemPresetMap: ItemPresetConfiguration;
 export let npcMap: { [key: string]: NpcDetails };
@@ -43,28 +44,38 @@ export const musicRegionMap = new Map<number, number>();
 export const widgets: { [key: string]: any } = require('../../../data/config/widgets.json');
 
 export async function loadCoreConfigurations(): Promise<void> {
-    xteaRegions = await loadXteaRegionFiles('data/config/xteas');
+    xteaRegions = await loadXteaRegionFiles(dataPath('config', 'xteas'));
+}
+
+/**
+ * Writes the registry when the loader assigned an id or the build recorded a version, and says so.
+ */
+export function saveItemRegistryIfDirty(): void {
+    if (itemRegistry?.dirty) {
+        itemRegistry.save(itemRegistryPath());
+        logger.info(`Saved ${itemRegistryPath()}.`);
+    }
 }
 
 export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
     // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
-    itemRegistry = ItemRegistry.load(ITEM_REGISTRY_PATH, {
+    itemRegistry = ItemRegistry.load(itemRegistryPath(), {
         readonly: process.env.RUNEJS_REGISTRY_READONLY === '1' || Boolean(process.env.CI),
     });
     const registered = itemRegistry.size;
-    const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations('data/config/items/', itemRegistry);
-    if (itemRegistry.dirty) {
-        itemRegistry.save(ITEM_REGISTRY_PATH);
-        logger.info(`Assigned ids to ${itemRegistry.size - registered} new items and saved ${ITEM_REGISTRY_PATH}.`);
+    const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations(dataPath('config', 'items'), itemRegistry);
+    if (itemRegistry.size !== registered) {
+        logger.info(`Assigned ids to ${itemRegistry.size - registered} new items.`);
     }
+    saveItemRegistryIfDirty();
     itemMap = items;
     itemGroupMap = itemGroups;
     itemIdMap = itemIds;
     itemPresetMap = itemPresets;
 
-    newPlayerKit = loadNewPlayerKit('data/config/new-player.json', {
+    newPlayerKit = loadNewPlayerKit(dataPath('config', 'new-player.json'), {
         keyToId: key => (itemMap[key] ?? itemMap[`${key}:0`])?.gameId ?? null,
         idExists: id => itemIdMap[id] !== undefined,
         stackable: id => !!findItem(id)?.stackable,
@@ -74,17 +85,17 @@ export async function loadGameConfigurations(): Promise<void> {
         },
     });
 
-    const { npcs, npcIds, npcPresets } = await loadNpcConfigurations('data/config/npcs/');
+    const { npcs, npcIds, npcPresets } = await loadNpcConfigurations(dataPath('config', 'npcs'));
     npcMap = npcs;
     npcIdMap = npcIds;
     npcPresetMap = npcPresets;
 
-    npcSpawns = await loadNpcSpawnConfigurations('data/config/npc-spawns/');
+    npcSpawns = await loadNpcSpawnConfigurations(dataPath('config', 'npc-spawns'));
     musicRegions = await loadMusicRegionConfigurations();
     musicRegions.forEach(song => song.regionIds.forEach(region => musicRegionMap.set(region, song.songId)));
-    itemSpawns = await loadItemSpawnConfigurations('data/config/item-spawns/');
+    itemSpawns = await loadItemSpawnConfigurations(dataPath('config', 'item-spawns'));
 
-    shopMap = await loadShopConfigurations('data/config/shops/');
+    shopMap = await loadShopConfigurations(dataPath('config', 'shops'));
 
     objectMap = {};
 
