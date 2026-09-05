@@ -12,7 +12,11 @@
                     "stage": 50
                 }
             },
-            { "itemKey": "rs:bones", "frequency": "always", "amount": 1 }
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
         ],
         "skills": {
             "hitpoints": 1
@@ -20,5 +24,43 @@
     },
     "rs:dromunds_cat": {
         "game_id": 2140
+    },
+    "rs:scorpion": {
+        "game_id": 107,
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 17,
+            "attack": 11,
+            "strength": 12,
+            "defence": 11
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 15,
+            "crush": 15,
+            "magic": 0,
+            "ranged": 5
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 3
+        },
+        "animations": {
+            "attack": 248,
+            "defend": 247,
+            "death": 251
+        },
+        "metadata": {
+            "level": 14,
+            "wikiId": "Scorpion"
+        }
     }
 }

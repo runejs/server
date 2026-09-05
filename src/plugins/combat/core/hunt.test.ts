@@ -1,0 +1,91 @@
+import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { createCombatActor } from './_testing';
+import { combatStateOf } from './combat-state';
+import { huntTargets, startHunting } from './hunt';
+
+const nearby: Player[] = [];
+
+jest.mock('@engine/config/config-handler', () => ({ findItem: jest.fn(), findNpc: jest.fn(() => ({ combat: { type: 'melee' } })) }));
+jest.mock('@engine/world', () => ({ activeWorld: { findNearbyPlayers: () => nearby } }));
+jest.mock('@engine/util/rng', () => ({ random: () => 0, randomBetween: (min: number) => min }));
+
+const scorpion = () => {
+    const built = createCombatActor('npc', 'rs:scorpion');
+    Object.assign(built.actor, {
+        combatLevel: 14,
+        instance: { instanceId: 'global' },
+        exists: true,
+        initialPosition: new Position(3200, 3200, 0),
+    });
+    return built;
+};
+
+const player = (x: number, y: number, combatLevel = 3) => {
+    const built = createCombatActor('player');
+    built.actor.position = new Position(x, y, 0);
+    Object.assign(built.actor.skills, { getCombatLevel: () => combatLevel });
+    return built;
+};
+
+describe('a scorpion hunting', () => {
+    let npc: ReturnType<typeof scorpion>;
+
+    beforeEach(() => {
+        nearby.length = 0;
+        npc = scorpion();
+    });
+
+    it('should find a weak player within its range', () => {
+        nearby.push(player(3203, 3201).actor as unknown as Player);
+
+        expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(1);
+    });
+
+    it('should not find a player beyond its range, on another level, or too strong', () => {
+        nearby.push(player(3204, 3200).actor as unknown as Player, player(3201, 3201, 29).actor as unknown as Player);
+        const upstairs = player(3201, 3200).actor as unknown as Player;
+        upstairs.position = new Position(3201, 3200, 1);
+        nearby.push(upstairs);
+
+        expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(0);
+    });
+
+    it('should not find a player someone else is fighting', () => {
+        const victim = player(3201, 3200);
+        combatStateOf(victim.actor).attackers.set({} as Actor, victim.tickQueue.currentTick);
+        nearby.push(victim.actor as unknown as Player);
+
+        expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(0);
+    });
+
+    describe('every tick', () => {
+        it('should start a fight with the first player it finds, then stop looking', async () => {
+            startHunting(npc.actor as unknown as Npc, 3);
+            await npc.advance(1);
+            expect(npc.actor.interact).not.toHaveBeenCalled();
+
+            nearby.push(player(3201, 3200).actor as unknown as Player);
+            await npc.advance(1);
+
+            expect(npc.actor.haltRandomMovement).toHaveBeenCalled();
+            expect(npc.actor.interact).toHaveBeenCalledTimes(1);
+            await npc.advance(2);
+            expect(npc.actor.interact).toHaveBeenCalledTimes(1);
+        });
+
+        it('should not look while it was in a fight in the last eight ticks', async () => {
+            startHunting(npc.actor as unknown as Npc, 3);
+            nearby.push(player(3201, 3200).actor as unknown as Player);
+            combatStateOf(npc.actor).lastCombatTick = npc.tickQueue.currentTick;
+
+            await npc.advance(7);
+            expect(npc.actor.interact).not.toHaveBeenCalled();
+
+            await npc.advance(2);
+            expect(npc.actor.interact).toHaveBeenCalledTimes(1);
+        });
+    });
+});

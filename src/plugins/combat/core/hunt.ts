@@ -1,0 +1,58 @@
+import { random } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { startCombat } from './combat-loop';
+import { inCombat, isDying, underAttackBy } from './combat-state';
+import { npcStrategy } from './strategies/npc';
+
+/**
+ * The players an aggressive NPC would go for: within its hunt range on its own level, not dying, no stronger
+ * than twice its own level, and not fighting anyone else, since combat is single-way. The game rolls the same
+ * checks every tick for every NPC with a hunt mode.
+ */
+export const huntTargets = (npc: Npc, radius: number): Player[] => {
+    const box = radius * 2 + 1;
+    return activeWorld.findNearbyPlayers(npc.position, box, npc.instance.instanceId).filter(player => {
+        if (player.position.level !== npc.position.level || isDying(player)) {
+            return false;
+        }
+        const dx = Math.abs(player.position.x - npc.position.x);
+        const dy = Math.abs(player.position.y - npc.position.y);
+        if (Math.max(dx, dy) > radius) {
+            return false;
+        }
+        if (player.skills.getCombatLevel() > npc.combatLevel * 2) {
+            return false;
+        }
+        return underAttackBy(player).every(attacker => attacker === npc);
+    });
+};
+
+/**
+ * Keeps an aggressive NPC looking for someone to attack, every tick it has nothing else to do, for as long as
+ * it is in the world. A hit or a fight within the last eight ticks pauses the search, as the game's
+ * "not in combat" check does; finding someone starts the fight, and the search resumes when the fight ends.
+ */
+export const startHunting = (npc: Npc, radius: number): void => {
+    const hunt = async (): Promise<void> => {
+        while (npc.exists) {
+            try {
+                await npc.tickQueue.requestTicks({ ticks: 1 });
+            } catch {
+                return;
+            }
+            if (npc.interaction.active || isDying(npc) || inCombat(npc)) {
+                continue;
+            }
+            const targets = huntTargets(npc, radius);
+            if (targets.length === 0) {
+                continue;
+            }
+            const target = targets[Math.floor(random() * targets.length)];
+            npc.haltRandomMovement();
+            startCombat(npc, target, npcStrategy(npc));
+        }
+    };
+    hunt();
+};

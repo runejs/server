@@ -283,3 +283,110 @@ describe('running behind a fence from a goblin', () => {
         expect(afterTheRetreat.filter(observation => observation.type === 'self.hit' && observation.tick > lastTick - 8)).toHaveLength(0);
     });
 });
+
+/**
+ * Dying: a player with one hitpoint stands where a scorpion will find them. The death animation plays on the
+ * tick the killing hit lands, "Oh dear, you are dead!" is said, and the player is back in Lumbridge with full
+ * hitpoints and nothing lost.
+ */
+describe('dying to a scorpion', () => {
+    const SEED = 15;
+    const DEATH = 836;
+    const START = { x: 3226, y: 3221 };
+    const SCORPION_TILE = { x: 3223, y: 3221 };
+    const RESPAWN = { x: 3222, y: 3218, level: 0 };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let died: Observation[] = [];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: START, skills: { hitpoints: 1 } });
+        await scene.spawnNpc('rs:scorpion', SCORPION_TILE);
+        const begun = await scene.begin();
+        player = begun.player;
+        died = (await begun.time.until({ observation: 'self.animation', where: { id: DEATH }, maxTicks: 60 })).observations;
+        await begun.time.advance(8);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('plays the death animation on the tick the killing hit lands', () => {
+        const death = died.find(observation => observation.type === 'self.animation' && observation.id === DEATH);
+        const killingHit = died.filter(observation => observation.type === 'self.hit' && Number(observation.hitpoints) === 0).pop();
+        expect(death).toBeDefined();
+        expect(killingHit?.tick).toBe(death!.tick);
+    });
+
+    it('is told', async () => {
+        const { chat } = await player.look(1);
+        expect(chat.some(line => line.text === 'Oh dear, you are dead!')).toBe(true);
+    });
+
+    it('comes back in Lumbridge with full hitpoints and no fight', () => {
+        const truth = scene.truth();
+        expect(truth.player.position).toEqual(RESPAWN);
+        expect(truth.player.combat.hitpoints).toBe(truth.player.combat.maxHitpoints);
+        expect(truth.player.combat.dying).toBe(false);
+        expect(truth.player.combat.target).toBeNull();
+    });
+});
+
+/**
+ * Aggression: a scorpion goes for a weak player who comes within its hunt range, without being attacked first.
+ * The scorpion is two tiles wide, so this is also the footprint reach: it stops beside the player, never on a
+ * corner.
+ */
+describe('a scorpion that sees a weak player', () => {
+    const SEED = 16;
+    const SCORPION_ATTACK = 248;
+    const START = { x: 3223, y: 3221 };
+    const SCORPION_TILE = { x: 3226, y: 3221 };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let scorpion: Npc;
+    let firstHit: Observation | undefined;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: START });
+        scorpion = await scene.spawnNpc('rs:scorpion', SCORPION_TILE);
+        const begun = await scene.begin();
+        player = begun.player;
+        const until = await begun.time.until({ observation: 'self.hit', maxTicks: 20 });
+        firstHit = until.observations.find(observation => observation.type === 'self.hit');
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('has attack, block and death animations the client knows', async () => {
+        for (const id of [SCORPION_ATTACK, 247, 251]) {
+            expect((await player.animation(id)).exists).toBe(true);
+        }
+    });
+
+    it('comes over and attacks unprovoked', () => {
+        expect(firstHit).toBeDefined();
+        const chaser = scene.truth().npcs.find(npc => npc.index === scorpion.worldIndex);
+        expect(chaser?.target).toBe('harness');
+    });
+
+    it('stands orthogonally beside the player with its two-tile footprint', () => {
+        const chaser = scene.truth().npcs.find(npc => npc.index === scorpion.worldIndex);
+        const { position } = scene.truth().player;
+        const dx = Math.max(chaser!.position.x - position.x, 0, position.x - (chaser!.position.x + 1));
+        const dy = Math.max(chaser!.position.y - position.y, 0, position.y - (chaser!.position.y + 1));
+        expect(dx + dy).toBe(1);
+    });
+
+    it('is faced by the player who fights back', async () => {
+        const look = await player.look(3);
+        expect(look.self.facing).toEqual({ type: 'npc', index: scorpion.worldIndex });
+    });
+});

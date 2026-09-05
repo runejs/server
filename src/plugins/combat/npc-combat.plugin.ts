@@ -4,15 +4,27 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Npc } from '@engine/world/actor/npc';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
+import { startHunting } from './core/hunt';
 import { npcDetailsOf } from './core/npc-details';
 import { npcStrategy, retaliationDelay } from './core/strategies/npc';
 
 /**
- * An NPC with a combat block enters the world at full hitpoints, and remembers what full is.
+ * How far an aggressive NPC looks for players when its config does not say.
  */
-const rememberFullHitpoints: npcInitActionHandler = ({ npc }) => {
-    if (npcDetailsOf(npc)?.combat) {
-        combatStateOf(npc).maxHitpoints = npc.skills.hitpoints.level;
+const DEFAULT_AGGRESSION_RADIUS = 3;
+
+/**
+ * An NPC with a combat block enters the world at full hitpoints, and remembers what full is. An aggressive one
+ * starts looking for players.
+ */
+const enterTheWorld: npcInitActionHandler = ({ npc }) => {
+    const combat = npcDetailsOf(npc)?.combat;
+    if (!combat) {
+        return;
+    }
+    combatStateOf(npc).maxHitpoints = npc.skills.hitpoints.level;
+    if (combat.aggressive) {
+        startHunting(npc, combat.aggressionRadius ?? DEFAULT_AGGRESSION_RADIUS);
     }
 };
 
@@ -35,7 +47,7 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:npc_combat',
     hooks: [
-        { type: 'npc_init', handler: rememberFullHitpoints },
+        { type: 'npc_init', handler: enterTheWorld },
         { type: 'combat_hit', targets: 'npc', handler: retaliate },
     ],
 };
