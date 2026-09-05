@@ -1,9 +1,12 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { playerDeathActionHandler } from '@engine/action/pipe/player-death.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { hitpointsOf } from '../core/combat-state';
+import { redeem, retribute, smite } from './overheads';
 import { PRAYER_WIDGET, deactivateAllPrayers, prayerByButton, prayerMultiplier, prayers, protectsFrom, togglePrayer } from './prayers';
 
 /**
@@ -27,6 +30,20 @@ const onLogin: playerInitActionHandler = ({ player }) => {
 
 const onDeath: playerDeathActionHandler = ({ player }) => {
     deactivateAllPrayers(player);
+};
+
+/**
+ * The effects that ride on a landed hit: the attacker's Smite on the struck player's prayer, the struck player's
+ * Redemption when the hit leaves them low, and their Retribution when it leaves them nothing. Retribution runs
+ * here rather than at the respawn because the hit is where the attackers are still known: the respawn wipes
+ * them, and the death takes its ticks first.
+ */
+const onHit: combatHitActionHandler = ({ hit, source, target }) => {
+    smite(source, target, hit.damage);
+    redeem(target);
+    if (isPlayer(target) && hitpointsOf(target) === 0) {
+        retribute(target);
+    }
 };
 
 /**
@@ -68,6 +85,7 @@ const plugin: ContentPlugin = {
         { type: 'button', widgetIds: [PRAYER_WIDGET], buttonIds: prayers.map(prayer => prayer.button), handler: onPrayerButton },
         { type: 'player_init', handler: onLogin },
         { type: 'player_death', handler: onDeath },
+        { type: 'combat_hit', handler: onHit },
         { type: 'combat_modifier', stages: 'accuracy', handler: accuracy },
         { type: 'combat_modifier', stages: 'maxHit', handler: maxHit },
         { type: 'combat_modifier', stages: 'defence', handler: defence },

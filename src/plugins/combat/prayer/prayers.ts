@@ -170,13 +170,21 @@ const drain = async (player: Player, run: number): Promise<void> => {
         }
         const lost = Math.floor(state.drainCounter / resistance);
         state.drainCounter -= lost * resistance;
-        const points = Math.max(0, player.skills.prayer.level - lost);
-        player.skills.setLevel(Skill.PRAYER, points);
-        player.outgoingPackets.updateSkill(Skill.PRAYER, points, player.skills.prayer.exp);
-        if (points === 0) {
-            player.sendMessage('You have run out of prayer points, you must recharge at an altar.');
-            deactivateAllPrayers(player);
-        }
+        takePrayerPoints(player, lost);
+    }
+};
+
+/**
+ * Takes prayer points, from the drain or from an effect such as Smite; at none left every prayer ends with the
+ * game's message.
+ */
+export const takePrayerPoints = (player: Player, points: number): void => {
+    const left = Math.max(0, player.skills.prayer.level - points);
+    player.skills.setLevel(Skill.PRAYER, left);
+    player.outgoingPackets.updateSkill(Skill.PRAYER, left, player.skills.prayer.exp);
+    if (left === 0) {
+        player.sendMessage('You have run out of prayer points, you must recharge at an altar.');
+        deactivateAllPrayers(player);
     }
 };
 
