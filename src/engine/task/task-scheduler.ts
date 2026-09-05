@@ -89,6 +89,25 @@ export class TaskScheduler {
     }
 
     /**
+     * Stops every task in a stack group, running and pending.
+     */
+    public stopGroup(stackGroup: string): void {
+        this.runningTasks = this.runningTasks.filter(task => {
+            if (task.stackGroup !== stackGroup) {
+                return true;
+            }
+            task.stop();
+            return false;
+        });
+
+        for (const task of this.pendingTasks.items) {
+            if (task.stackGroup === stackGroup) {
+                task.stop();
+            }
+        }
+    }
+
+    /**
      * Clear all tasks from the scheduler.
      */
     public clear(): void {

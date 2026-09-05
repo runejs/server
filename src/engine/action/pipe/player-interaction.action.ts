@@ -2,7 +2,6 @@ import type { RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
-import { WalkToActorPluginTask } from '@engine/action/pipe/task/walk-to-actor-plugin-task';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 
@@ -64,7 +63,14 @@ const playerInteractionActionPipe = (
     const walkToPlugins = matchingHooks.filter(plugin => plugin.walkTo);
 
     if (walkToPlugins.length > 0) {
-        player.enqueueBaseTask(new WalkToActorPluginTask(walkToPlugins, player, 'otherPlayer', otherPlayer, {}));
+        player.interact({
+            target: { kind: 'actor', actor: otherPlayer },
+            run: () => {
+                for (const plugin of walkToPlugins) {
+                    plugin.handler?.({ player, otherPlayer, position: otherPlayer.position });
+                }
+            },
+        });
 
         return null;
     }

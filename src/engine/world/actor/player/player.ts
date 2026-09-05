@@ -445,7 +445,6 @@ export class Player extends Actor {
         super.tick();
 
         return new Promise<void>(resolve => {
-            this.walkingQueue.process();
             resolve();
         });
     }

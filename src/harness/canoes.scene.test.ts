@@ -17,7 +17,9 @@ describe('canoes', () => {
     const LUMBRIDGE = CANOE_STATIONS[0];
     const CHAMPIONS_GUILD = CANOE_STATIONS[1];
     const BARBARIAN_VILLAGE = CANOE_STATIONS[2];
-    const BESIDE_THE_STATION = { x: LUMBRIDGE.at.x, y: LUMBRIDGE.at.y - 2 };
+    // On the east bank beside the fallen trunk. The tiles south of the station are the River Lum: standing there
+    // only ever worked because nothing checked that the player could reach the station.
+    const BESIDE_THE_STATION = { x: LUMBRIDGE.at.x + 2, y: LUMBRIDGE.at.y };
     /**
      * The client names the station by the stage it currently draws (a standing tree, a shaped canoe, ...), so it
      * is found by where it stands rather than by one id.

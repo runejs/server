@@ -2,7 +2,7 @@ import type { Direction } from '@engine/world/direction';
 import { directionData } from '@engine/world/direction';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
-import { filestore } from '@server/game/game-server';
+import { objectFootprint } from '@engine/world/map/object-footprint';
 
 const directionDeltaX = [-1, 0, 1, -1, 1, -1, 0, 1];
 const directionDeltaY = [1, 1, 1, 0, 0, -1, -1, -1];
@@ -54,30 +54,7 @@ export class Position {
             const yDiff = Math.abs(this.y - target.y);
             return xDiff <= minimumDistance && yDiff <= minimumDistance;
         } else {
-            const definition = filestore.configStore.objectStore.getObject(target.objectId);
-
-            if (!definition) {
-                logger.warn(`Object with id ${target.objectId} does not exist in the object store.`);
-            }
-
-            const occupantX = target.x;
-            const occupantY = target.y;
-            let width = definition?.rendering?.sizeX || 1;
-            let height = definition?.rendering?.sizeY || 1;
-
-            if (width === undefined || width === null || width < 1) {
-                width = 1;
-            }
-            if (height === undefined || height === null || height < 1) {
-                height = 1;
-            }
-
-            // Handle orientation
-            if (target.orientation === 1 || target.orientation === 3) {
-                const off = width;
-                width = height;
-                height = off;
-            }
+            const { x: occupantX, y: occupantY, width, height } = objectFootprint(target);
 
             // Check if we're adjacent to any part of the object
             for (let x = occupantX; x < occupantX + width; x++) {

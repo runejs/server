@@ -190,7 +190,6 @@ export class Npc extends Actor {
         super.tick();
 
         return new Promise<void>(resolve => {
-            this.walkingQueue.process();
             resolve();
         });
     }

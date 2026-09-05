@@ -2,7 +2,7 @@ import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
-import { WalkToObjectPluginTask } from '@engine/action/pipe/task/walk-to-object-plugin-task';
+import { objectSize } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
@@ -94,15 +94,23 @@ const itemOnObjectActionPipe = (
     const walkToPlugins = matchingHooks.filter(plugin => plugin.walkTo);
 
     if (walkToPlugins.length > 0) {
-        player.enqueueBaseTask(
-            new WalkToObjectPluginTask<ItemOnObjectAction>(walkToPlugins, player, landscapeObject, {
-                objectConfig,
-                item,
-                itemWidgetId,
-                itemContainerId,
-                cacheOriginal,
-            }),
-        );
+        player.interact({
+            target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
+            run: () => {
+                for (const plugin of walkToPlugins) {
+                    plugin.handler?.({
+                        player,
+                        object: landscapeObject,
+                        objectConfig,
+                        position,
+                        item,
+                        itemWidgetId,
+                        itemContainerId,
+                        cacheOriginal,
+                    });
+                }
+            },
+        });
 
         return null;
     }

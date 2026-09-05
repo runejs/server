@@ -4,6 +4,7 @@ import { QueueableTask } from '@engine/action/pipe/task/queueable-task';
 import type { DefensiveBonuses, OffensiveBonuses, SkillBonuses } from '@engine/config/item-config';
 import type { Task } from '@engine/task/task';
 import { TaskScheduler } from '@engine/task/task-scheduler';
+import { TaskStackGroup } from '@engine/task/types';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { directionFromIndex } from '@engine/world/direction';
@@ -24,6 +25,7 @@ import { isNpc } from './util';
 import { WalkingQueue } from './walking-queue';
 import { RequestTickOptions, TickQueue } from '@engine/world/actor/tick-queue';
 import { DelayManager } from '@engine/world/actor/delay-manager';
+import { Interaction, type InteractionRequest } from '@engine/world/actor/interaction';
 import type { Interruption } from '@engine/world/actor/interruption';
 
 /**
@@ -55,6 +57,11 @@ export abstract class Actor {
     public readonly interrupted$: Observable<Interruption> = this.interruptions.asObservable();
 
     public readonly tickQueue: TickQueue = new TickQueue(this);
+
+    /**
+     * What the actor is walking to and will act on when they get there.
+     */
+    public readonly interaction: Interaction = new Interaction(this);
 
     /**
      * The map of available metadata for this actor.
@@ -116,6 +123,19 @@ export abstract class Actor {
     }
 
     /**
+     * Walks the actor to something and acts on it when they get there, replacing whatever they were doing.
+     */
+    public interact(request: InteractionRequest): void {
+        if (!this.active) {
+            return;
+        }
+
+        this.interrupt('interaction');
+        this.scheduler.stopGroup(TaskStackGroup.ACTION);
+        this.interaction.start(request);
+    }
+
+    /**
      * Instantiate a task with the Actor instance and a set of arguments.
      *
      * @param taskClass The task class to instantiate. Must be a subclass of {@link Task}
@@ -173,6 +193,7 @@ export abstract class Actor {
      * @param newPosition The actor's new position.
      */
     public teleport(newPosition: Position): void {
+        this.interaction.cancel();
         this.walkingQueue.clear();
         this.metadata['lastPosition'] = this.position.copy();
         this.position = newPosition;
@@ -224,25 +245,6 @@ export abstract class Actor {
         this.pathfinding.walkTo(desiredPosition, {
             pathingSearchRadius: distance + 2,
             ignoreDestination,
-        });
-
-        return true;
-    }
-
-    public async moveTo(target: Actor): Promise<boolean> {
-        if (this.position.level !== target.position.level) {
-            return false;
-        }
-
-        const distance = Math.floor(this.position.distanceBetween(target.position));
-        if (distance > 16) {
-            this.clearFaceActor();
-            return false;
-        }
-
-        this.pathfinding.walkTo(target.position, {
-            pathingSearchRadius: distance + 2,
-            ignoreDestination: true,
         });
 
         return true;
@@ -541,6 +543,7 @@ export abstract class Actor {
         this.scheduler.clear();
         this.tickQueue.destroy();
         this.delayManager.destroy();
+        this.interaction.destroy();
     }
 
     protected tick() {
@@ -554,6 +557,11 @@ export abstract class Actor {
 
         // Always process scheduler since it may have soft tasks
         this.scheduler.tick();
+
+        this.walkingQueue.process();
+
+        // After moving, so that arriving and acting happen in the same tick as the last step
+        this.interaction.tick();
     }
 
     /**

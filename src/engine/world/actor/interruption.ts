@@ -7,8 +7,9 @@
  *
  * @see {@link https://osrs-docs.com/docs/mechanics/queues/#weak}
  */
-export type Interruption = 'movement';
+export type Interruption = 'movement' | 'interaction';
 
 export const INTERRUPTION_REASONS: { [key in Interruption]: string } = {
     movement: 'Movement interrupted action',
+    interaction: 'Interaction interrupted action',
 };

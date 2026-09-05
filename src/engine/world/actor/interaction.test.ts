@@ -1,0 +1,280 @@
+import type { Actor } from '@engine/world/actor/actor';
+import { Interaction, type InteractionRequest } from '@engine/world/actor/interaction';
+import { createActorHarness, flushPromises } from '@engine/world/actor/utils/_testing';
+import type { WorldItem } from '@engine/world/items/world-item';
+import { Position } from '@engine/world/position';
+import type { LandscapeObject } from '@runejs/filestore';
+
+jest.mock('@engine/world/map/object-footprint', () => {
+    const actual = jest.requireActual('@engine/world/map/object-footprint');
+    return {
+        ...actual,
+        objectFootprint: (object: { x: number; y: number; level: number }) => ({ ...object, width: 5, height: 2 }),
+    };
+});
+
+
+/**
+ * An actor over a real tick queue and delay manager that can be walked by hand, with the interaction ticked
+ * after movement, as `Actor.tick()` does.
+ */
+function createInteractionHarness() {
+    const harness = createActorHarness('player');
+    const steps: Position[] = [];
+    /**
+     * Plans a route straight along the y axis that stops one tile short of the destination, as a route to an
+     * occupied tile does.
+     */
+    const walkTo = jest.fn((destination: Position) => {
+        steps.length = 0;
+        const from = actor.position;
+        const direction = Math.sign(destination.y - from.y);
+        for (let y = from.y + direction; y !== destination.y; y += direction) {
+            steps.push(new Position(from.x, y, from.level));
+        }
+    });
+    const face = jest.fn();
+    const sendMessage = jest.fn();
+
+    const actor = Object.assign(harness.actor, {
+        position: new Position(3200, 3200, 0),
+        pathfinding: { walkTo },
+        face,
+        sendMessage,
+        active: true,
+    }) as unknown as Actor & { position: Position };
+    Object.assign(actor.walkingQueue, {
+        moving: () => steps.length > 0,
+        clear: () => {
+            steps.length = 0;
+        },
+    });
+
+    const interaction = new Interaction(actor);
+    Object.assign(actor, { interaction });
+
+    /**
+     * One tick of the actor: delays, queue, then a step along the planned route, then the interaction.
+     */
+    const advance = async (ticks = 1): Promise<void> => {
+        for (let i = 0; i < ticks; i++) {
+            harness.tick();
+            const step = steps.shift();
+            if (step) {
+                actor.position = step;
+                harness.movementEvent.next();
+            }
+            interaction.tick();
+            await flushPromises();
+        }
+    };
+
+    const start = (overrides: Partial<InteractionRequest> = {}) => {
+        const run = jest.fn();
+        interaction.start({ target: { kind: 'position', position: new Position(3200, 3204, 0) }, run, ...overrides });
+        return run;
+    };
+
+    return { ...harness, actor, interaction, advance, start, walkTo, face, sendMessage, steps };
+}
+
+describe('an interaction', () => {
+    let harness: ReturnType<typeof createInteractionHarness>;
+
+    beforeEach(() => {
+        harness = createInteractionHarness();
+    });
+
+    afterEach(() => {
+        harness.interaction.destroy();
+    });
+
+    describe('with the target already in reach', () => {
+        it('should not walk', () => {
+            harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });
+
+            expect(harness.walkTo).not.toHaveBeenCalled();
+        });
+
+        it('should act on the next tick, with no arrive delay', async () => {
+            const run = harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalled();
+            expect(harness.delayManager.isDelayed()).toBe(false);
+        });
+
+        it('should face the target', async () => {
+            harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });
+
+            await harness.advance(1);
+
+            expect(harness.face).toHaveBeenCalledWith(new Position(3201, 3200, 0));
+        });
+    });
+
+    describe('with the target four tiles away', () => {
+        it('should walk towards it', () => {
+            harness.start();
+
+            expect(harness.walkTo).toHaveBeenCalledWith(new Position(3200, 3204, 0), expect.anything());
+        });
+
+        it('should not act before arriving', async () => {
+            const run = harness.start();
+
+            await harness.advance(2);
+
+            expect(run).not.toHaveBeenCalled();
+        });
+
+        describe('on the tick it arrives', () => {
+            it('should apply the arrive delay rather than acting at once', async () => {
+                const run = harness.start();
+                harness.steps.splice(0, harness.steps.length, new Position(3200, 3203, 0));
+
+                await harness.advance(1);
+
+                expect(run).not.toHaveBeenCalled();
+                expect(harness.delayManager.isDelayed()).toBe(true);
+            });
+
+            it('should act the tick after, once the delay ends', async () => {
+                const run = harness.start();
+                harness.steps.splice(0, harness.steps.length, new Position(3200, 3203, 0));
+
+                await harness.advance(2);
+
+                expect(run).toHaveBeenCalled();
+                expect(harness.delayManager.isDelayed()).toBe(false);
+            });
+
+            it('should act at once when the arrive delay is declined', async () => {
+                const run = harness.start({ arriveDelay: false });
+                harness.steps.splice(0, harness.steps.length, new Position(3200, 3203, 0));
+
+                await harness.advance(1);
+
+                expect(run).toHaveBeenCalled();
+            });
+        });
+    });
+
+    describe('when the player walks off on their own', () => {
+        it('should be dropped', async () => {
+            const run = harness.start();
+
+            harness.interrupted.next('movement');
+            harness.steps.splice(0, harness.steps.length, new Position(3200, 3203, 0));
+            await harness.advance(3);
+
+            expect(run).not.toHaveBeenCalled();
+            expect(harness.interaction.active).toBe(false);
+        });
+    });
+
+    describe('when another interaction is started', () => {
+        it('should replace the first', async () => {
+            const first = harness.start();
+            const second = harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });
+
+            await harness.advance(1);
+
+            expect(first).not.toHaveBeenCalled();
+            expect(second).toHaveBeenCalled();
+        });
+    });
+
+    describe('with a ground item that is picked up first', () => {
+        it('should be dropped without acting', async () => {
+            const item = { position: new Position(3200, 3204, 0), removed: false } as WorldItem;
+            const run = harness.start({ target: { kind: 'item', item } });
+
+            item.removed = true;
+            harness.steps.splice(0, harness.steps.length, new Position(3200, 3203, 0));
+            await harness.advance(2);
+
+            expect(run).not.toHaveBeenCalled();
+            expect(harness.interaction.active).toBe(false);
+        });
+    });
+
+    describe('with no way to the target', () => {
+        beforeEach(() => {
+            harness.walkTo.mockImplementation(() => undefined);
+        });
+
+        it('should keep trying for a while', async () => {
+            harness.start();
+
+            await harness.advance(5);
+
+            expect(harness.interaction.active).toBe(true);
+            expect(harness.sendMessage).not.toHaveBeenCalled();
+        });
+
+        it('should give up and say so', async () => {
+            const run = harness.start();
+
+            await harness.advance(10);
+
+            expect(run).not.toHaveBeenCalled();
+            expect(harness.interaction.active).toBe(false);
+            expect(harness.sendMessage).toHaveBeenCalledWith("I can't reach that!");
+        });
+    });
+
+    describe('with another actor as the target', () => {
+        it('should walk again when the route runs out short of them', async () => {
+            const other = { position: new Position(3200, 3204, 0) } as Actor;
+            harness.start({ target: { kind: 'actor', actor: other } });
+            harness.steps.splice(0, harness.steps.length, new Position(3200, 3201, 0));
+
+            await harness.advance(2);
+
+            expect(harness.walkTo).toHaveBeenCalledTimes(2);
+        });
+
+        it('should face them on arrival', async () => {
+            const other = { position: new Position(3201, 3200, 0) } as Actor;
+            harness.start({ target: { kind: 'actor', actor: other } });
+
+            await harness.advance(1);
+
+            expect(harness.face).toHaveBeenCalledWith(other, false);
+        });
+    });
+
+    describe('with a wide object whose anchor cannot be routed to', () => {
+        const station = { objectId: 12163, x: 3200, y: 3204, level: 0, type: 10, orientation: 0 } as LandscapeObject;
+
+        beforeEach(() => {
+            harness.walkTo.mockImplementation((destination: Position) => {
+                harness.steps.length = 0;
+                if (destination.y === 3204) {
+                    return;
+                }
+                harness.steps.push(new Position(destination.x, destination.y, destination.level));
+            });
+        });
+
+        it('should route to a tile beside the footprint instead', () => {
+            harness.start({ target: { kind: 'object', object: station, position: new Position(3200, 3204, 0) } });
+
+            expect(harness.walkTo).toHaveBeenLastCalledWith(new Position(3200, 3203, 0), expect.anything());
+            expect(harness.steps).toHaveLength(1);
+        });
+    });
+
+    describe('once destroyed', () => {
+        it('should not act', async () => {
+            const run = harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });
+            harness.interaction.destroy();
+
+            await harness.advance(1);
+
+            expect(run).not.toHaveBeenCalled();
+        });
+    });
+});

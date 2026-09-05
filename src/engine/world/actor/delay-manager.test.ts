@@ -52,6 +52,17 @@ describe('DelayManager', () => {
             });
         });
 
+        describe('and a script awaits it', () => {
+            it('should resume the tick the delay ends', async () => {
+                const resumed = track(delayManager.applyArriveDelay());
+
+                delayManager.tick();
+                await flushPromises();
+
+                expect(resumed.resolved).toBe(true);
+            });
+        });
+
         describe('and another arrive delay is applied', () => {
             it('should not extend the existing delay', () => {
                 delayManager.applyArriveDelay();

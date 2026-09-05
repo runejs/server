@@ -2,7 +2,6 @@ import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
-import { WalkToObjectPluginTask } from '@engine/action/pipe/task/walk-to-object-plugin-task';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
@@ -41,6 +40,14 @@ export interface ObjectInteractionAction {
     // The option that the player used (ie "cut" tree, or "smelt" furnace).
     option: string;
 }
+
+/**
+ * The footprint of an object as its config draws it, for facing its middle on arrival.
+ */
+export const objectSize = (objectConfig: ObjectConfig): { x: number; y: number } => ({
+    x: objectConfig.rendering?.sizeX || 1,
+    y: objectConfig.rendering?.sizeY || 1,
+});
 
 /**
  * The pipe that the game engine hands object actions off to.
@@ -85,7 +92,14 @@ const objectInteractionActionPipe = (
     const walkToPlugins = matchingHooks.filter(plugin => plugin.walkTo);
 
     if (walkToPlugins.length > 0) {
-        player.enqueueBaseTask(new WalkToObjectPluginTask(walkToPlugins, player, landscapeObject, { objectConfig, cacheOriginal, option }));
+        player.interact({
+            target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
+            run: () => {
+                for (const plugin of walkToPlugins) {
+                    plugin.handler?.({ player, object: landscapeObject, objectConfig, position, option, cacheOriginal });
+                }
+            },
+        });
 
         return null;
     }

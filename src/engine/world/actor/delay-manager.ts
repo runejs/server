@@ -49,15 +49,19 @@ export class DelayManager {
     constructor(private actor: Actor) {}
 
     /**
-     * Apply an arrive delay (1 tick) to synchronize with movement
+     * Apply an arrive delay (1 tick) to synchronize with movement. A delay already running is left as it is.
+     *
+     * @returns A promise that resolves once the actor is free again, as {@link applyDelay} does.
      */
-    public applyArriveDelay(): void {
+    public applyArriveDelay(): Promise<void> {
         // Only apply if no current delay
         if (!this.currentDelay) {
             this.currentDelay = DelayType.ARRIVE;
             this.delayTicks = 1;
             this.delayStartTick = this.actor.tickQueue.currentTick;
         }
+
+        return this.whenFree();
     }
 
     /**
@@ -77,6 +81,17 @@ export class DelayManager {
 
         if (this.delayTicks === 0) {
             this.release();
+        }
+
+        return this.whenFree();
+    }
+
+    /**
+     * Resolves once the actor is free of delays: at once when not delayed, otherwise at the start of the tick
+     * the current delay ends.
+     */
+    public whenFree(): Promise<void> {
+        if (this.delayTicks === 0) {
             return Promise.resolve();
         }
 

@@ -1,0 +1,272 @@
+import { activeWorld } from '@engine/world';
+import type { Actor } from '@engine/world/actor/actor';
+import { isPlayer } from '@engine/world/actor/util';
+import { objectFootprint, tilesAround } from '@engine/world/map/object-footprint';
+import type { WorldItem } from '@engine/world/items/world-item';
+import type { Position } from '@engine/world/position';
+import { logger } from '@runejs/common';
+import type { LandscapeObject } from '@runejs/filestore';
+import type { Subscription } from 'rxjs';
+
+/**
+ * What an actor is walking to before acting on it.
+ */
+export type InteractionTarget =
+    | { kind: 'object'; object: LandscapeObject; position: Position; size?: { x: number; y: number } }
+    | { kind: 'item'; item: WorldItem }
+    | { kind: 'actor'; actor: Actor }
+    | { kind: 'position'; position: Position };
+
+export interface InteractionRequest {
+    target: InteractionTarget;
+    /**
+     * Runs once the actor is within reach of the target.
+     */
+    run: () => void | Promise<void>;
+    /**
+     * How many tiles away still counts as reached. Defaults to one, adjacent.
+     */
+    distance?: number;
+    /**
+     * Whether arriving delays the actor for a tick when they moved on the way, which is what lines an
+     * action's animation up with the last step. Defaults to true; doors and ladders pass false.
+     */
+    arriveDelay?: boolean;
+}
+
+/**
+ * How many ticks an interaction may spend not moving and not in reach before it is given up.
+ */
+const STALLED_TICKS = 10;
+
+/**
+ * The actor's current interaction: the one thing they are walking to and will act on when they get there.
+ *
+ * An actor has at most one. Starting another replaces it, and anything the actor does on their own initiative
+ * (see {@link Actor.interrupted$}) drops it. Every tick, after movement has been processed, the interaction
+ * checks whether the target is still there and whether the actor is within reach; on arrival it faces the
+ * target, applies the arrive delay if the actor moved this tick or last, and runs the action once the actor is
+ * free.
+ *
+ * This is the OSRS shape: an interaction is not a queued script but a per-actor slot processed each tick, and
+ * the arrive delay is what makes the first swing of an axe land the tick after the player stops.
+ *
+ * @see {@link https://osrs-docs.com/docs/mechanics/delays/#arrive-delay}
+ */
+export class Interaction {
+    private current: Required<InteractionRequest> | null = null;
+    private lastMovedTick: number = Number.NEGATIVE_INFINITY;
+    private stalledTicks: number = 0;
+    private readonly subscriptions: Subscription[];
+
+    constructor(private readonly actor: Actor) {
+        this.subscriptions = [
+            this.actor.walkingQueue.movementEvent.subscribe(() => {
+                this.lastMovedTick = this.actor.tickQueue.currentTick;
+            }),
+            this.actor.interrupted$.subscribe(() => this.cancel()),
+        ];
+    }
+
+    /**
+     * Makes this the actor's interaction, replacing any other, and starts them walking towards it.
+     */
+    public start(request: InteractionRequest): void {
+        this.current = {
+            distance: 1,
+            arriveDelay: true,
+            ...request,
+        };
+        this.stalledTicks = 0;
+
+        if (this.withinReach()) {
+            // Already there: whatever walk was under way is abandoned
+            this.actor.walkingQueue.clear();
+        } else {
+            this.walkTowards();
+        }
+    }
+
+    /**
+     * Drops the current interaction, if any. The actor keeps walking wherever they were going.
+     */
+    public cancel(): void {
+        this.current = null;
+    }
+
+    public get active(): boolean {
+        return this.current !== null;
+    }
+
+    /**
+     * Runs after the actor's movement for the tick has been processed.
+     */
+    public tick(): void {
+        const current = this.current;
+        if (!current) {
+            return;
+        }
+
+        if (!this.targetPresent(current.target)) {
+            this.cancel();
+            return;
+        }
+
+        if (!this.withinReach()) {
+            this.keepWalking(current);
+            return;
+        }
+
+        this.current = null;
+        this.face(current.target);
+
+        const tick = this.actor.tickQueue.currentTick;
+        const movedRecently = tick - this.lastMovedTick <= 1;
+        if (current.arriveDelay && movedRecently) {
+            this.actor.delayManager.applyArriveDelay().then(() => this.run(current));
+        } else {
+            this.run(current);
+        }
+    }
+
+    public destroy(): void {
+        this.current = null;
+        for (const subscription of this.subscriptions) {
+            subscription.unsubscribe();
+        }
+    }
+
+    private run(request: InteractionRequest): void {
+        try {
+            const outcome = request.run();
+            if (outcome instanceof Promise) {
+                outcome.catch(error => logger.error('Error running interaction', error));
+            }
+        } catch (error) {
+            logger.error('Error running interaction', error);
+        }
+    }
+
+    private withinReach(): boolean {
+        const current = this.current;
+        if (!current) {
+            return false;
+        }
+
+        const { target, distance } = current;
+        if (target.kind === 'object') {
+            return this.actor.position.withinInteractionDistance(target.object, distance);
+        }
+
+        return this.actor.position.withinInteractionDistance(this.targetPosition(target), distance);
+    }
+
+    /**
+     * Re-routes when the way there has run out before reaching the target, which happens when the target
+     * moves, and gives up after a while when there is no way there at all.
+     */
+    private keepWalking(current: Required<InteractionRequest>): void {
+        const movedThisTick = this.lastMovedTick === this.actor.tickQueue.currentTick;
+        if (movedThisTick) {
+            this.stalledTicks = 0;
+            return;
+        }
+
+        if (this.actor.walkingQueue.moving()) {
+            return;
+        }
+
+        this.stalledTicks++;
+        if (this.stalledTicks >= STALLED_TICKS) {
+            this.cancel();
+            if (isPlayer(this.actor)) {
+                this.actor.sendMessage("I can't reach that!");
+            }
+            return;
+        }
+
+        this.walkTowards();
+    }
+
+    private walkTowards(): void {
+        const current = this.current;
+        if (!current) {
+            return;
+        }
+
+        const { target } = current;
+        const destination = this.targetPosition(target);
+        if (destination.level !== this.actor.position.level) {
+            this.cancel();
+            return;
+        }
+
+        const distance = Math.floor(this.actor.position.distanceBetween(destination));
+        if (target.kind === 'actor') {
+            this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: distance + 2, ignoreDestination: true });
+            return;
+        }
+
+        const searchRadius = Math.max(16, distance + 2);
+        this.actor.walkingQueue.clear();
+        this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius });
+        if (target.kind !== 'object' || this.actor.walkingQueue.moving()) {
+            return;
+        }
+
+        // No route ends at the anchor of an object whose footprint boxes it in; route to a tile beside it instead
+        for (const tile of tilesAround(objectFootprint(target.object), this.actor.position)) {
+            const beside = destination.copy();
+            beside.x = tile.x;
+            beside.y = tile.y;
+            this.actor.pathfinding.walkTo(beside, { pathingSearchRadius: searchRadius });
+            if (this.actor.walkingQueue.moving()) {
+                return;
+            }
+        }
+    }
+
+    private face(target: InteractionTarget): void {
+        if (target.kind === 'actor') {
+            this.actor.face(target.actor, false);
+            return;
+        }
+
+        if (target.kind === 'object') {
+            const size = target.size ?? { x: 1, y: 1 };
+            const centre = target.position.copy();
+            centre.x += Math.floor(size.x / 2);
+            centre.y += Math.floor(size.y / 2);
+            this.actor.face(centre);
+            return;
+        }
+
+        this.actor.face(this.targetPosition(target));
+    }
+
+    private targetPosition(target: InteractionTarget): Position {
+        switch (target.kind) {
+            case 'object':
+                return target.position;
+            case 'item':
+                return target.item.position;
+            case 'actor':
+                return target.actor.position;
+            case 'position':
+                return target.position;
+        }
+    }
+
+    private targetPresent(target: InteractionTarget): boolean {
+        switch (target.kind) {
+            case 'object':
+                return activeWorld.findObjectAtLocation(this.actor, target.object.objectId, target.position).object !== null;
+            case 'item':
+                return !target.item.removed;
+            case 'actor':
+                return !!target.actor.position && target.actor.position.level === this.actor.position.level;
+            case 'position':
+                return true;
+        }
+    }
+}

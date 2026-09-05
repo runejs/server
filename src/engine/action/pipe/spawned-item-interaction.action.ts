@@ -2,7 +2,6 @@ import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { numberHookFilter, questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
-import { WalkToItemPluginTask } from '@engine/action/pipe/task/walk-to-item-plugin-task';
 import { findItem } from '@engine/config/config-handler';
 import type { ItemDetails } from '@engine/config/item-config';
 import type { Player } from '@engine/world/actor/player/player';
@@ -91,7 +90,14 @@ const spawnedItemInteractionPipe = (
     const walkToPlugins = matchingHooks.filter(plugin => plugin.walkTo);
 
     if (walkToPlugins.length > 0) {
-        player.enqueueBaseTask(new WalkToItemPluginTask(walkToPlugins, player, worldItem, itemDetails));
+        player.interact({
+            target: { kind: 'item', item: worldItem },
+            run: () => {
+                for (const plugin of walkToPlugins) {
+                    plugin.handler?.({ player, worldItem, itemDetails });
+                }
+            },
+        });
 
         return null;
     }
