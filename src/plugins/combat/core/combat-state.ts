@@ -1,6 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { Skill } from '@engine/world/actor/skills';
-import { isPlayer } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 
 /**
  * How many ticks after their last swing or the last hit on them an actor still counts as in combat.
@@ -52,7 +52,7 @@ export const underAttackBy = (actor: Actor): Actor[] => {
     const now = actor.tickQueue.currentTick;
     const attackers: Actor[] = [];
     for (const [attacker, tick] of combatStateOf(actor).attackers) {
-        if (now - tick < IN_COMBAT_TICKS) {
+        if (now - tick < IN_COMBAT_TICKS && !isDying(attacker) && !(isNpc(attacker) && !attacker.exists)) {
             attackers.push(attacker);
         }
     }

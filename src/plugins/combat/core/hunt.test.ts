@@ -55,7 +55,7 @@ describe('a scorpion hunting', () => {
 
     it('should not find a player someone else is fighting', () => {
         const victim = player(3201, 3200);
-        combatStateOf(victim.actor).attackers.set({} as Actor, victim.tickQueue.currentTick);
+        combatStateOf(victim.actor).attackers.set(createCombatActor('npc').actor, victim.tickQueue.currentTick);
         nearby.push(victim.actor as unknown as Player);
 
         expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(0);

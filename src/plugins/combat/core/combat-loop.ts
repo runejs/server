@@ -1,4 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
+import { ambientOf } from '@engine/world/actor/ambient/runner';
+import { isNpc } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
 import { combatStateOf, isDying } from './combat-state';
 import type { AttackStrategy } from './strategy';
@@ -24,6 +26,10 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             state.target = null;
         }
         strategy.ended?.(attacker);
+        // A background character picks its business back up once the fight is over
+        if (isNpc(attacker)) {
+            ambientOf(attacker)?.resume();
+        }
     };
 
     attacker.interact({
@@ -63,6 +69,10 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
     }
 
     state.target = target;
+    // A background character drops what it was doing for the fight
+    if (isNpc(attacker)) {
+        ambientOf(attacker)?.pause();
+    }
     // Whatever the attacker does next on their own initiative drops the interaction, and with it the fight
     attacker.interrupted$.pipe(take(1)).subscribe(end);
 };

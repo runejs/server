@@ -1,5 +1,45 @@
 {
     "rs:guard": {
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 19,
+            "strength": 18,
+            "defence": 14
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 25,
+            "crush": 19,
+            "magic": -4,
+            "ranged": 20
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "animations": {
+            "attack": 412,
+            "defend": 404,
+            "death": 836
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "metadata": {
+            "level": 21,
+            "wikiId": "Guard"
+        },
         "variations": [
             {
                 "suffix": 0,

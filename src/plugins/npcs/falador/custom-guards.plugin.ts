@@ -1,11 +1,14 @@
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { ambientOf, startAmbient } from '@engine/world/actor/ambient/runner';
-import { worldClock } from '@plugins/world/world-clock.plugin';
 import { SeededRandomSource, currentSeed, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import { ambientOf, startAmbient } from '@engine/world/actor/ambient/runner';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { isPlayer } from '@engine/world/actor/util';
+import { IN_COMBAT_TICKS } from '@plugins/combat/core/combat-state';
+import { worldClock } from '@plugins/world/world-clock.plugin';
 import { GUARD_SHEETS, RECRUIT, VETERAN } from './guards.characters';
 import { EMOTE } from './guards.topics';
 
@@ -124,28 +127,24 @@ const pickpocket: npcInteractionActionHandler = async ({ player, npc }) => {
     }
 };
 
-/**
- * A swing at a guard.
- *
- * TODO combat: there is no NPC combat, so the guard cannot fight back or be hurt. It reacts, remembers, and the
- *      guards talk about it; the swing itself lands on nothing.
- */
-const attack: npcInteractionActionHandler = async ({ player, npc }) => {
-    const runner = ambientOf(npc);
-    runner?.pause();
-    npc.face(player, false);
-    say(npc, ATTACKED_LINES);
-    npc.playAnimation(EMOTE.angry);
-    player.sendMessage('The guard raises his shield. You think better of it.');
-    remember(npc, 'attacked', 'sawAttack');
+const lastCry = new WeakMap<Npc, number>();
 
-    try {
-        await npc.tickQueue.requestTicks({ ticks: CAUGHT_TICKS });
-    } catch {
+/**
+ * A blow from a player. The fight itself is the combat plugins' business: the guard fights back, and its sheet
+ * waits until the fight is over. Here it cries out once per fight and remembers, so the guards talk about it.
+ */
+const struck: combatHitActionHandler = ({ source, target }) => {
+    if (!source || !isPlayer(source)) {
         return;
-    } finally {
-        runner?.resume();
     }
+    const npc = target as Npc;
+    const now = npc.tickQueue.currentTick;
+    if (now - (lastCry.get(npc) ?? Number.NEGATIVE_INFINITY) < IN_COMBAT_TICKS) {
+        return;
+    }
+    lastCry.set(npc, now);
+    say(npc, ATTACKED_LINES);
+    remember(npc, 'attacked', 'sawAttack');
 };
 
 export default {
@@ -164,11 +163,10 @@ export default {
             handler: pickpocket,
         },
         {
-            type: 'npc_interaction',
+            type: 'combat_hit',
             npcs: npcs,
-            options: 'attack',
-            walkTo: true,
-            handler: attack,
+            targets: 'npc',
+            handler: struck,
         },
     ],
 };

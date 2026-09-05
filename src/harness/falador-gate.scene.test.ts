@@ -16,6 +16,8 @@ describe('an afternoon at the gate', () => {
     const VETERAN_ID = 9;
     const RECRUIT_ID = 10;
     const WATCH_TICKS = 300;
+    const HUMAN_DEATH = 836;
+    const FIGHTER = { attack: 50, strength: 50, defence: 50, hitpoints: 50 };
 
     const knownLines = (): Set<string> => {
         const known = new Set<string>();
@@ -57,7 +59,8 @@ describe('an afternoon at the gate', () => {
             scene = await Scene.create({ seed: SEED, hour: 14 });
             await scene.spawnNpc(VETERAN, VETERAN_AT, 'SOUTH');
             await scene.spawnNpc(RECRUIT, RECRUIT_AT, 'SOUTH');
-            scene.placePlayer({ at: PLAYER_AT });
+            // Strong enough to beat a level-21 guard bare-handed, since the swing at the recruit is a real fight
+            scene.placePlayer({ at: PLAYER_AT, skills: FIGHTER });
             const { player, time } = await scene.begin();
 
             watched = (await time.advance(WATCH_TICKS)).observations;
@@ -71,7 +74,8 @@ describe('an afternoon at the gate', () => {
 
             const recruit = (await player.look()).entities.find(entity => entity.type === 'npc' && entity.id === RECRUIT_ID);
             await player.click(recruit!.ref, 'Attack');
-            attacked = (await time.advance(12)).observations;
+            attacked = (await time.until({ observation: 'npc.animation', where: { id: RECRUIT_ID, animation: HUMAN_DEATH }, maxTicks: 60 }))
+                .observations;
             attackedChat = (await player.look(0)).chat.map(line => line.text);
             afterTalk = (await time.advance(WATCH_TICKS)).observations;
         });
@@ -111,16 +115,19 @@ describe('an afternoon at the gate', () => {
             expect(caughtChat).toContain('The guard catches your hand.');
         });
 
-        it('has the recruit cry out when swung at, and the player think better of it', () => {
+        it('has the recruit cry out when struck, fight back, and fall', () => {
             const said = chat(attacked)
                 .filter(o => o.id === RECRUIT_ID)
                 .map(o => String(o.text));
             expect(said.some(line => RECRUIT_ATTACKED_LINES.includes(line))).toBe(true);
-            expect(attackedChat).toContain('The guard raises his shield. You think better of it.');
+            expect(attackedChat.some(line => line.includes('think better'))).toBe(false);
+            expect(attacked.some(o => o.type === 'self.hit')).toBe(true);
+            expect(animations(attacked).some(o => o.id === RECRUIT_ID && o.animation === HUMAN_DEATH)).toBe(true);
         });
 
-        it('carries on with the banter afterwards', () => {
+        it('carries on with the banter afterwards, once the recruit is back at its post', () => {
             expect(chat(afterTalk).length).toBeGreaterThan(0);
+            expect(chat(afterTalk).some(o => o.id === RECRUIT_ID)).toBe(true);
         });
     });
 
