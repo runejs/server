@@ -3,7 +3,7 @@ import { join } from 'path';
 
 import { type EquipmentSlot, equipmentIndex } from '@engine/config/item-config';
 import { Rights } from '@engine/world/actor/player/player';
-import { type PlayerSave, defaultAppearance, defaultSettings } from '@engine/world/actor/player/player-data';
+import { type PlayerSave, type PlayerSettings, defaultAppearance, defaultSettings } from '@engine/world/actor/player/player-data';
 import { type SkillName, Skills } from '@engine/world/actor/skills';
 import type { Item } from '@engine/world/items/item';
 
@@ -23,6 +23,11 @@ export interface PlayerPlacement {
     equipment?: Partial<Record<EquipmentSlot, number | Item>>;
     rights?: 'user' | 'admin';
     /**
+     * Settings the account logs in with; whatever is not given is the default. `runEnabled` is the one a
+     * scene usually wants.
+     */
+    settings?: Partial<PlayerSettings>;
+    /**
      * Quest progress the account logs in with, by quest id: a stage number, or 'complete'.
      */
     quests?: { [questId: string]: number | 'complete' };
@@ -39,7 +44,7 @@ const asItem = (item: number | Item): Item => (typeof item === 'number' ? { item
  * placed, and never sees the character-design screen. Everything not placed is what a brand-new player gets.
  */
 export const writePlacedSave = (saveDir: string, username: string, placement: PlayerPlacement): string => {
-    const { at, skills: skillLevels, inventory, equipment, rights, quests } = placement;
+    const { at, skills: skillLevels, inventory, equipment, rights, quests, settings: settingOverrides } = placement;
 
     const skills = new Skills(null as never);
     for (const [skill, level] of Object.entries(skillLevels ?? {})) {
@@ -72,7 +77,7 @@ export const writePlacedSave = (saveDir: string, username: string, placement: Pl
         bank: [],
         equipment: worn,
         skills: skills.values,
-        settings: defaultSettings(),
+        settings: { ...defaultSettings(), ...settingOverrides },
         savedMetadata: { tutorialProgress: 0, tutorialComplete: true },
         questList: Object.entries(quests ?? {}).map(([questId, progress]) => ({
             questId,

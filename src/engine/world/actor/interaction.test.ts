@@ -24,6 +24,7 @@ function createInteractionHarness() {
      * Plans a route straight along the y axis that stops one tile short of the destination, as a route to an
      * occupied tile does.
      */
+    const canMoveTo = jest.fn((_from: Position, _to: Position) => true);
     const walkTo = jest.fn((destination: Position) => {
         steps.length = 0;
         const from = actor.position;
@@ -37,7 +38,7 @@ function createInteractionHarness() {
 
     const actor = Object.assign(harness.actor, {
         position: new Position(3200, 3200, 0),
-        pathfinding: { walkTo },
+        pathfinding: { walkTo, canMoveTo },
         face,
         sendMessage,
         active: true,
@@ -47,6 +48,10 @@ function createInteractionHarness() {
         clear: () => {
             steps.length = 0;
         },
+        add: (x: number, y: number) => {
+            steps.push(new Position(x, y, actor.position.level));
+        },
+        valid: false,
     });
 
     const interaction = new Interaction(actor);
@@ -74,7 +79,7 @@ function createInteractionHarness() {
         return run;
     };
 
-    return { ...harness, actor, interaction, advance, start, walkTo, face, sendMessage, steps };
+    return { ...harness, actor, interaction, advance, start, walkTo, canMoveTo, face, sendMessage, steps };
 }
 
 describe('an interaction', () => {
@@ -409,6 +414,40 @@ describe('an interaction', () => {
             await harness.advance(2);
 
             expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.interaction.active).toBe(false);
+        });
+    });
+
+    describe('pursuing another actor directly, as an NPC does', () => {
+        it('should step straight at them, a tile a tick, without a route', async () => {
+            const other = { position: new Position(3203, 3203, 0) } as Actor;
+            harness.start({ target: { kind: 'actor', actor: other }, pursuit: 'direct', repeat: true });
+
+            await harness.advance(1);
+
+            expect(harness.walkTo).not.toHaveBeenCalled();
+            expect(harness.actor.position).toEqual(new Position(3201, 3201, 0));
+        });
+
+        it('should square up beside them rather than step onto their tile', async () => {
+            const other = { position: new Position(3201, 3201, 0) } as Actor;
+            harness.start({ target: { kind: 'actor', actor: other }, pursuit: 'direct', repeat: true, reach: () => false });
+
+            await harness.advance(1);
+
+            expect(harness.actor.position).toEqual(new Position(3201, 3200, 0));
+        });
+
+        it('should stop at a fence and give up after a while, rather than go round', async () => {
+            const other = { position: new Position(3204, 3200, 0) } as Actor;
+            harness.canMoveTo.mockReturnValue(false);
+            const run = harness.start({ target: { kind: 'actor', actor: other }, pursuit: 'direct', repeat: true });
+
+            await harness.advance(10);
+
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+            expect(harness.walkTo).not.toHaveBeenCalled();
+            expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
         });
     });

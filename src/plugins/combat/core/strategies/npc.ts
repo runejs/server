@@ -26,6 +26,8 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
 
         approach: (attacker: Actor, target: Actor): Position[] => (range === 1 ? meleeApproachTiles(attacker, target) : []),
 
+        pursuit: 'direct',
+
         speed: (): number => speed,
 
         perform: async (attacker: Actor, target: Actor): Promise<void> => {

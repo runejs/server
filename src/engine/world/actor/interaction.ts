@@ -3,7 +3,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { objectFootprint, tilesAround } from '@engine/world/map/object-footprint';
 import type { WorldItem } from '@engine/world/items/world-item';
-import type { Position } from '@engine/world/position';
+import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Subscription } from 'rxjs';
@@ -39,6 +39,12 @@ export interface InteractionRequest {
      */
     approach?: (actor: Actor, target: InteractionTarget) => Position[];
     /**
+     * How the actor goes after another actor. `route` finds a way, as a player's click does. `direct` steps
+     * straight at the target one tile a tick and stops when something is in the way, which is how the game's
+     * NPCs pursue and why a fence is a safe spot from them. Defaults to `route`.
+     */
+    pursuit?: 'route' | 'direct';
+    /**
      * Whether arriving delays the actor for a tick when they moved on the way, which is what lines an
      * action's animation up with the last step. Defaults to true; doors, ladders and combat pass false.
      */
@@ -56,7 +62,7 @@ export interface InteractionRequest {
  */
 export type InteractionOutcome = void | boolean;
 
-type ActiveInteraction = InteractionRequest & { distance: number; arriveDelay: boolean; repeat: boolean };
+type ActiveInteraction = InteractionRequest & { distance: number; arriveDelay: boolean; repeat: boolean; pursuit: 'route' | 'direct' };
 
 /**
  * How many ticks an interaction with a moving target may spend not moving and not in reach before it is given up.
@@ -106,6 +112,7 @@ export class Interaction {
             distance: 1,
             arriveDelay: true,
             repeat: false,
+            pursuit: 'route',
             ...request,
         };
         this.stalledTicks = 0;
@@ -262,7 +269,7 @@ export class Interaction {
         }
 
         const chasing = current.target.kind === 'actor';
-        if (chasing && this.targetMovedSincePlanned(current.target)) {
+        if (chasing && (current.pursuit === 'direct' || this.targetMovedSincePlanned(current.target))) {
             this.walkTowards();
             if (!movedThisTick && !this.actor.walkingQueue.moving() && ++this.stalledTicks >= STALLED_TICKS) {
                 this.giveUp();
@@ -329,6 +336,10 @@ export class Interaction {
 
         if (target.kind === 'actor') {
             this.plannedFor = destination.copy();
+            if (current.pursuit === 'direct') {
+                this.stepTowards(target.actor);
+                return;
+            }
             if (this.walkToOneOf(current.approach?.(this.actor, target) ?? [], searchRadius)) {
                 return;
             }
@@ -351,6 +362,41 @@ export class Interaction {
             return position;
         });
         this.walkToOneOf(beside, searchRadius);
+    }
+
+    /**
+     * One tile straight at the target: the diagonal when both axes differ, else along whichever axis does,
+     * never onto the target's own tile, and only where the step is open. Beside the target on a diagonal, the
+     * actor squares up to an orthogonal tile instead.
+     */
+    private stepTowards(target: Actor): void {
+        const from = this.actor.position;
+        const to = target.position;
+        const dx = Math.sign(to.x - from.x);
+        const dy = Math.sign(to.y - from.y);
+        const besideOnDiagonal = Math.abs(to.x - from.x) === 1 && Math.abs(to.y - from.y) === 1;
+
+        const steps: [number, number][] = [];
+        if (dx !== 0 && dy !== 0 && !besideOnDiagonal) {
+            steps.push([dx, dy]);
+        }
+        if (dx !== 0) {
+            steps.push([dx, 0]);
+        }
+        if (dy !== 0) {
+            steps.push([0, dy]);
+        }
+
+        this.actor.walkingQueue.clear();
+        for (const [stepX, stepY] of steps) {
+            const step = new Position(from.x + stepX, from.y + stepY, from.level);
+            if (step.equals(to) || !this.actor.pathfinding.canMoveTo(from, step)) {
+                continue;
+            }
+            this.actor.walkingQueue.valid = true;
+            this.actor.walkingQueue.add(step.x, step.y);
+            return;
+        }
     }
 
     private face(target: InteractionTarget): void {

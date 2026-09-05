@@ -209,3 +209,64 @@ describe('a goblin on the other side of a fence', () => {
         }
     });
 });
+
+/**
+ * The other side of the fence: an NPC pursues by stepping straight at its target, sidestepping when the step is
+ * blocked, and never finds a way round. A running player who gets a fence between them and a goblin leaves it
+ * pacing on its own side, which is a safe spot. The fence is spawned for the scene so the geometry is known:
+ * five wall segments down the west edge of the goblin's column.
+ */
+describe('running behind a fence from a goblin', () => {
+    const SEED = 14;
+    const BRONZE_DAGGER = 1205;
+    const FENCE = 2068;
+    const FENCE_COLUMN = 3224;
+    const BEHIND_THE_FENCE = { x: 3222, y: 3218 };
+    const GOBLIN_TILE = { x: FENCE_COLUMN, y: 3218 };
+
+    let scene: Scene;
+    let goblin: Npc;
+    let afterTheRetreat: Observation[] = [];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({
+            at: BEHIND_THE_FENCE,
+            skills: { attack: 10, strength: 10 },
+            equipment: { main_hand: BRONZE_DAGGER },
+            settings: { runEnabled: true },
+        });
+        goblin = await scene.spawnNpc('rs:goblin', GOBLIN_TILE);
+        for (let y = GOBLIN_TILE.y - 2; y <= GOBLIN_TILE.y + 2; y++) {
+            // A wall on the west edge of each tile in the column: between the goblin's side and the player's
+            scene.spawnObject({ id: FENCE, at: { x: FENCE_COLUMN, y }, type: 0, orientation: 0 });
+        }
+        const { player, time } = await scene.begin();
+
+        const look = await player.look(3);
+        const view = look.entities.find(entity => entity.type === 'npc' && entity.at.x === GOBLIN_TILE.x && entity.at.y === GOBLIN_TILE.y);
+        await player.click(view!.ref, 'Attack');
+        await time.until({ observation: 'self.hit', maxTicks: 20 });
+
+        await player.walkTo(BEHIND_THE_FENCE.x, BEHIND_THE_FENCE.y);
+        afterTheRetreat = (await time.advance(20)).observations;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('went round the fence to land the first hit, and ran back behind it', () => {
+        expect(scene.truth().player.position).toEqual({ ...BEHIND_THE_FENCE, level: 0 });
+    });
+
+    it('leaves the goblin on its own side of the fence', () => {
+        const chaser = scene.truth().npcs.find(npc => npc.index === goblin.worldIndex);
+        expect(chaser?.position.x).toBeGreaterThanOrEqual(FENCE_COLUMN);
+    });
+
+    it('is not hit again once behind the fence', () => {
+        const lastTick = scene.truth().tick;
+        expect(afterTheRetreat.filter(observation => observation.type === 'self.hit' && observation.tick > lastTick - 8)).toHaveLength(0);
+    });
+});

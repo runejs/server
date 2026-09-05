@@ -15,6 +15,11 @@ export interface AttackStrategy {
      */
     approach?(attacker: Actor, target: Actor): Position[];
     /**
+     * How the attacker goes after the target: a found route, or straight at it stopping at obstacles. NPCs
+     * pursue directly, which is what makes a fence a safe spot. Defaults to a route.
+     */
+    pursuit?: 'route' | 'direct';
+    /**
      * Ticks between swings.
      */
     speed(attacker: Actor): number;
