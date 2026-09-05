@@ -1,4 +1,4 @@
-import { random, randomBetween } from '@engine/util/rng';
+import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -64,6 +64,11 @@ export interface AmbientProviders {
     hour?: () => number | null;
     playersNear?: (npc: Npc, tiles: number) => Player[];
     npcsNear?: (npc: Npc, tiles: number) => Npc[];
+    /**
+     * A number in [0, 1) for every choice the character makes. A character given a stream of its own does not
+     * shift the rolls of everything else in the world. Defaults to the game's source.
+     */
+    random?: () => number;
 }
 
 const LEFT_OF: Record<Direction, Direction> = {
@@ -105,6 +110,7 @@ export class AmbientRunner {
     private readonly marks = new Map<string, number>();
     private readonly noticed = new Map<Player, number>();
     private readonly front: Direction;
+    private readonly roll: () => number;
 
     constructor(
         public readonly npc: Npc,
@@ -112,6 +118,7 @@ export class AmbientRunner {
         private readonly providers: AmbientProviders = {},
     ) {
         this.state = sheet.start;
+        this.roll = providers.random ?? random;
         this.front = (Object.keys(directionData) as Direction[]).find(key => directionData[key].index === npc.faceDirection) ?? 'SOUTH';
         runners.set(npc, this);
     }
@@ -176,6 +183,13 @@ export class AmbientRunner {
 
     public mark(name: string): void {
         this.marks.set(name, this.now);
+    }
+
+    /**
+     * An integer between `min` and `max`, both inclusive, from the character's own stream.
+     */
+    private between(min: number, max: number): number {
+        return Math.floor(this.roll() * (max - min + 1) + min);
     }
 
     public nudgeMood(by: number): void {
@@ -291,7 +305,7 @@ export class AmbientRunner {
                 continue;
             }
 
-            this.state = pick(state.edges, this.context, this.cooldowns, this.now)?.to ?? this.sheet.start;
+            this.state = pick(state.edges, this.context, this.cooldowns, this.now, this.roll)?.to ?? this.sheet.start;
         }
     }
 
@@ -299,10 +313,10 @@ export class AmbientRunner {
         switch (state.kind) {
             case 'post':
                 this.look('front');
-                await this.wait(randomBetween(state.wait[0], state.wait[1]));
+                await this.wait(this.between(state.wait[0], state.wait[1]));
                 return;
             case 'fidget': {
-                const sequence = pick(state.beats, this.context, this.cooldowns, this.now);
+                const sequence = pick(state.beats, this.context, this.cooldowns, this.now, this.roll);
                 if (sequence) {
                     await this.perform(sequence.to);
                 }
@@ -350,7 +364,7 @@ export class AmbientRunner {
             target.x += point.x;
             target.y += point.y;
             if (await this.walkTo(target)) {
-                await this.wait(randomBetween(pause[0], pause[1]));
+                await this.wait(this.between(pause[0], pause[1]));
             }
         }
         await this.walkTo(home.copy());
@@ -379,8 +393,8 @@ export class AmbientRunner {
 
         this.noticed.set(player, this.now);
         this.npc.face(player, false);
-        if (state.lines.length > 0 && random() < state.chance) {
-            this.npc.say(state.lines[randomBetween(0, state.lines.length - 1)]);
+        if (state.lines.length > 0 && this.roll() < state.chance) {
+            this.npc.say(state.lines[this.between(0, state.lines.length - 1)]);
         }
         await this.wait(state.hold);
     }
@@ -392,7 +406,7 @@ export class AmbientRunner {
             return;
         }
 
-        const topic = pick(state.topics, this.context, this.cooldowns, this.now);
+        const topic = pick(state.topics, this.context, this.cooldowns, this.now, this.roll);
         const graph = topic ? this.sheet.topics[topic.to] : undefined;
         if (!graph) {
             return;
@@ -406,7 +420,7 @@ export class AmbientRunner {
         }
 
         const conversation = new Conversation(this.party, partnerRunner.party, graph, (ways, said) =>
-            pick(ways, { ...this.context, said }, this.cooldowns, this.now),
+            pick(ways, { ...this.context, said }, this.cooldowns, this.now, this.roll),
         );
         this.conversation = conversation;
         partnerRunner.join(conversation);
@@ -447,7 +461,7 @@ export class AmbientRunner {
     private breakOffLine(speaker: Party): string | undefined {
         const runner = ambientOf(speaker.npc);
         const lines = runner ? runner.sheet.breakOff : this.sheet.breakOff;
-        return lines.length > 0 ? lines[randomBetween(0, lines.length - 1)] : undefined;
+        return lines.length > 0 ? lines[this.between(0, lines.length - 1)] : undefined;
     }
 
     private look(where: Look): void {

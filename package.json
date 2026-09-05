@@ -28,7 +28,7 @@
         "fin": "npm run typecheck && npm run lint:fin && npm run format:fin && npm run test:fin",
         "test": "jest",
         "test:fin": "jest --silent --reporters=\"summary\"",
-        "test:scene": "jest --config jest.scene.config.ts",
+        "test:scene": "for f in src/harness/*.scene.test.ts; do jest --config jest.scene.config.ts \"$f\" || exit 1; done",
         "harness:mcp": "node dist/harness/mcp/server.js 3>&1 1>&2",
         "typecheck": "tsc -p ./ --noEmit"
     },

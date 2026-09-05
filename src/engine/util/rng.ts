@@ -34,12 +34,14 @@ export class SeededRandomSource implements RandomSource {
 }
 
 let source: RandomSource = wallClockSource;
+let seed: number | null = null;
 
 /**
  * Routes all subsequent rolls through a generator seeded with `seed`.
  */
-export const seedRandom = (seed: number): void => {
-    source = new SeededRandomSource(seed);
+export const seedRandom = (newSeed: number): void => {
+    source = new SeededRandomSource(newSeed);
+    seed = newSeed;
 };
 
 /**
@@ -47,7 +49,14 @@ export const seedRandom = (seed: number): void => {
  */
 export const unseedRandom = (): void => {
     source = wallClockSource;
+    seed = null;
 };
+
+/**
+ * The seed the source was last given, or `null` when unseeded. Content that wants a stream of its own, so its
+ * rolls do not shift everyone else's, derives one from this.
+ */
+export const currentSeed = (): number | null => seed;
 
 /**
  * A number in the half-open range [0, 1) — the drop-in replacement for `Math.random()`.

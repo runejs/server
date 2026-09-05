@@ -87,7 +87,7 @@ describe('a veteran and a recruit at the gate', () => {
     });
 
     it('the recruit salutes the veteran once its wait at the post is up', async () => {
-        await advance(6);
+        await advance(8);
 
         expect(recruit.animations()).toContain(EMOTE.salute);
     });

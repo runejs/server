@@ -2,7 +2,7 @@ import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { ambientOf, startAmbient } from '@engine/world/actor/ambient/runner';
 import { worldClock } from '@plugins/world/world-clock.plugin';
-import { randomBetween } from '@engine/util/rng';
+import { SeededRandomSource, currentSeed, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -17,12 +17,30 @@ const npcs = [VETERAN, RECRUIT];
 const PICKPOCKET_ANIMATION = 881;
 
 /**
+ * A stream of rolls for one guard, from the world's seed and the guard's post, so that a seeded world replays the
+ * guards exactly and the guards' choices never shift the rolls of anything else in it. Unseeded, the game's own.
+ */
+const rollsFor = (npc: Npc): (() => number) | undefined => {
+    const seed = currentSeed();
+    if (seed === null) {
+        return undefined;
+    }
+
+    let hash = 0x811c9dc5;
+    for (const character of `${seed}:${npc.key}:${npc.initialPosition.x}:${npc.initialPosition.y}`) {
+        hash = Math.imul(hash ^ character.charCodeAt(0), 0x01000193);
+    }
+    const source = new SeededRandomSource(hash >>> 0);
+    return () => source.next();
+};
+
+/**
  * A guard becomes a background character on the sheet for its rank, on the world's clock.
  */
 const guardInitAction: npcInitActionHandler = ({ npc }) => {
     const sheet = GUARD_SHEETS[npc.key];
     if (sheet) {
-        startAmbient(npc, sheet, { hour: () => worldClock.hour() });
+        startAmbient(npc, sheet, { hour: () => worldClock.hour(), random: rollsFor(npc) });
     }
 };
 

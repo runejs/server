@@ -111,7 +111,13 @@ export class Cooldowns {
  * Chooses among the ways whose conditions hold and whose cooldowns have passed, by weight, through the seeded
  * random source. Returns `null` when none can be taken.
  */
-export const pick = <T>(ways: Weighted<T>[], context: ConditionContext, cooldowns: Cooldowns, now: number): Weighted<T> | null => {
+export const pick = <T>(
+    ways: Weighted<T>[],
+    context: ConditionContext,
+    cooldowns: Cooldowns,
+    now: number,
+    roll: () => number = random,
+): Weighted<T> | null => {
     const open = ways.filter(
         way => way.weight > 0 && cooldowns.ready(way, now) && (way.when ?? []).every(condition => holds(condition, context)),
     );
@@ -120,10 +126,10 @@ export const pick = <T>(ways: Weighted<T>[], context: ConditionContext, cooldown
         return null;
     }
 
-    let roll = random() * total;
+    let remaining = roll() * total;
     for (const way of open) {
-        roll -= way.weight;
-        if (roll < 0) {
+        remaining -= way.weight;
+        if (remaining < 0) {
             cooldowns.take(way, now);
             return way;
         }
