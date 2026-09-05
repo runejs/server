@@ -33,6 +33,8 @@ export interface EntityView {
     chat?: string | null;
     /** An actor's health bar, known to the client only once it has seen the actor hit */
     hitpoints?: { current: number; max: number } | null;
+    /** Whom the actor has been told to face, held by the client until cleared */
+    facing?: { type: 'npc' | 'player'; index: number } | null;
     placement?: string;
 }
 
@@ -53,7 +55,13 @@ export interface ChatLine {
 
 export interface Look {
     status: number;
-    self: { position: Position; level: number; animation: number | null; name: string | null };
+    self: {
+        position: Position;
+        level: number;
+        animation: number | null;
+        name: string | null;
+        facing: { type: 'npc' | 'player'; index: number } | null;
+    };
     inventory: InventoryItem[];
     skills: Record<string, SkillView>;
     entities: EntityView[];

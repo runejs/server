@@ -34,12 +34,14 @@ function createInteractionHarness() {
         }
     });
     const face = jest.fn();
+    const clearFaceActor = jest.fn();
     const sendMessage = jest.fn();
 
     const actor = Object.assign(harness.actor, {
         position: new Position(3200, 3200, 0),
         pathfinding: { walkTo, canMoveTo },
         face,
+        clearFaceActor,
         sendMessage,
         active: true,
     }) as unknown as Actor & { position: Position };
@@ -79,7 +81,7 @@ function createInteractionHarness() {
         return run;
     };
 
-    return { ...harness, actor, interaction, advance, start, walkTo, canMoveTo, face, sendMessage, steps };
+    return { ...harness, actor, interaction, advance, start, walkTo, canMoveTo, face, clearFaceActor, sendMessage, steps };
 }
 
 describe('an interaction', () => {
@@ -368,12 +370,45 @@ describe('an interaction', () => {
             expect(harness.interaction.active).toBe(true);
         });
 
-        it('should face the target once, on arrival', async () => {
+        it('should face a position once, on arrival', async () => {
             harness.start({ target: inReach, repeat: true, arriveDelay: false });
 
             await harness.advance(3);
 
             expect(harness.face).toHaveBeenCalledTimes(1);
+        });
+
+        describe('against another actor', () => {
+            const other = { position: new Position(3200, 3204, 0) } as Actor;
+
+            it('should face them from the start, held through steps and time', async () => {
+                harness.start({ target: { kind: 'actor', actor: other }, repeat: true, arriveDelay: false });
+
+                await harness.advance(3);
+
+                expect(harness.face).toHaveBeenCalledTimes(1);
+                expect(harness.face).toHaveBeenCalledWith(other, false, false, false);
+                expect(harness.clearFaceActor).not.toHaveBeenCalled();
+            });
+
+            it('should stop facing them when it ends', async () => {
+                const run = harness.start({ target: { kind: 'actor', actor: other }, repeat: true, arriveDelay: false });
+                run.mockReturnValue(false);
+                harness.steps.splice(0, harness.steps.length, new Position(3200, 3203, 0));
+
+                await harness.advance(2);
+
+                expect(harness.interaction.active).toBe(false);
+                expect(harness.clearFaceActor).toHaveBeenCalledTimes(1);
+            });
+
+            it('should stop facing them when the actor does something else', () => {
+                harness.start({ target: { kind: 'actor', actor: other }, repeat: true, arriveDelay: false });
+
+                harness.interrupted.next('movement');
+
+                expect(harness.clearFaceActor).toHaveBeenCalledTimes(1);
+            });
         });
 
         it('should end when the handler returns false', async () => {

@@ -101,6 +101,11 @@ export class Interaction {
      * Where a moving target stood when the route to it was planned; a move since means a new route.
      */
     private plannedFor: Position | null = null;
+    /**
+     * Whether the actor is being held facing another actor for the life of the interaction, as the game holds
+     * a combatant on its target, rather than facing it once on arrival and letting a step or time clear it.
+     */
+    private holdingFace: boolean = false;
     private readonly subscriptions: Subscription[];
 
     constructor(private readonly actor: Actor) {
@@ -131,9 +136,11 @@ export class Interaction {
         if (this.withinReach()) {
             // Already there: whatever walk was under way is abandoned
             this.actor.walkingQueue.clear();
+            this.holdFace();
             return;
         }
 
+        this.holdFace();
         this.walkTowards();
         if (request.target.kind !== 'actor' && !this.actor.walkingQueue.moving()) {
             // No route to something that does not move: say so at once rather than trying again for ten ticks
@@ -148,6 +155,7 @@ export class Interaction {
         this.current = null;
         this.reached = false;
         this.plannedFor = null;
+        this.releaseFace();
     }
 
     public get active(): boolean {
@@ -198,6 +206,7 @@ export class Interaction {
     }
 
     public destroy(): void {
+        this.releaseFace();
         this.current = null;
         for (const subscription of this.subscriptions) {
             subscription.unsubscribe();
@@ -418,9 +427,31 @@ export class Interaction {
         }
     }
 
+    /**
+     * A repeating interaction with another actor keeps the actor facing them from the moment it starts until it
+     * ends: no clearing on a step, no clearing on a timer. The client holds the face-entity it was last sent.
+     */
+    private holdFace(): void {
+        const current = this.current;
+        if (!current?.repeat || current.target.kind !== 'actor') {
+            return;
+        }
+        this.actor.face(current.target.actor, false, false, false);
+        this.holdingFace = true;
+    }
+
+    private releaseFace(): void {
+        if (this.holdingFace) {
+            this.holdingFace = false;
+            this.actor.clearFaceActor();
+        }
+    }
+
     private face(target: InteractionTarget): void {
         if (target.kind === 'actor') {
-            this.actor.face(target.actor, false);
+            if (!this.holdingFace) {
+                this.actor.face(target.actor, false);
+            }
             return;
         }
 

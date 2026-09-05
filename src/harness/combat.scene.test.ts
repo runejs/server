@@ -26,6 +26,7 @@ describe('fighting a goblin with a bronze dagger', () => {
     let time: Lockstep;
     let goblin: Npc;
     let goblinView: EntityView | undefined;
+    let midFight: Awaited<ReturnType<PlayerChannel['look']>>;
     const observed: Observation[] = [];
 
     const record = (observations: Observation[]): void => {
@@ -50,6 +51,7 @@ describe('fighting a goblin with a bronze dagger', () => {
 
         record((await time.until({ observation: 'npc.hit', where: { index: goblin.worldIndex }, maxTicks: 10 })).observations);
         record((await time.until({ observation: 'self.hit', maxTicks: 12 })).observations);
+        midFight = await player.look(3);
         record((await time.until({ observation: 'npc.animation', where: { animation: GOBLIN_DEATH }, maxTicks: 80 })).observations);
         record((await time.advance(5)).observations);
     }, 180_000);
@@ -89,6 +91,17 @@ describe('fighting a goblin with a bronze dagger', () => {
         expect(hitBack).toBeDefined();
         expect(hitBack.tick).toBe(goblinSwing!.tick);
         expect(hitBack.maxHitpoints).toBe(10);
+    });
+
+    it('faces the goblin, and the goblin faces back, while the fight is on', () => {
+        const goblinMidFight = midFight.entities.find(entity => entity.type === 'npc' && entity.index === goblin.worldIndex);
+        expect(midFight.self.facing).toEqual({ type: 'npc', index: goblin.worldIndex });
+        expect(goblinMidFight?.facing?.type).toBe('player');
+    });
+
+    it('faces nothing once the goblin is gone', async () => {
+        const look = await player.look(3);
+        expect(look.self.facing).toBeNull();
     });
 
     it('sees the goblin die, on the same tick every run of this seed', () => {
