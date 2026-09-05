@@ -23,25 +23,32 @@ const LOOPS_PER_SERVER_TICK = 30;
 const IO_WAIT_TIMEOUT_MS = 15000;
 
 /**
- * The scene's clock. One `advance(1)` is one server tick and thirty client loop iterations, in lockstep:
- *
- * 1. the server ticks once;
- * 2. the client waits until every byte the server has written so far has arrived, then runs its thirty loops,
- *    reading that tick's output and sending whatever input it has;
- * 3. the server waits until every byte the client wrote has arrived and been handled, ready for the next tick.
- *
- * The server goes first so that after every `advance` the client's view and the server's truth describe the same
- * tick, and every observation carries the tick that produced it. Both waits are for delivery, never for time.
- * Given the same seed and the same inputs, both sides pass through exactly the same states in exactly the same
- * order, however fast or slow the machine is.
+ * A client the clock steps: its command channel and the socket the server holds for its player, once logged in.
+ */
+export interface ClientLink {
+    client: ClientProcess;
+    socket: () => Socket | null;
+}
+
+/**
+ * The lockstep clock: one server tick, then every client's loops, each paced by the bytes the server has
+ * written to it and the bytes the server has read back. Observations come from the first client, the scene's
+ * player; the others' latest are kept for a scene that wants both sides of an exchange.
  */
 export class Lockstep implements Clock {
+    private readonly links: ClientLink[];
+    /**
+     * The observations of every client from the last step, in client order.
+     */
+    public lastObservations: Observation[][] = [];
+
     public constructor(
         private readonly world: World,
         private readonly tickDriver: ManualTickDriver,
-        private readonly client: ClientProcess,
-        private readonly playerSocket: () => Socket | null,
-    ) {}
+        clients: ClientLink | ClientLink[],
+    ) {
+        this.links = Array.isArray(clients) ? clients : [clients];
+    }
 
     public get tick(): number {
         return this.world.currentTick;
@@ -55,6 +62,18 @@ export class Lockstep implements Clock {
         return { tick: this.world.currentTick, observations };
     }
 
+    /**
+     * Advances, returning every client's observations in client order rather than the first's alone.
+     */
+    public async advanceAll(ticks: number = 1): Promise<Observation[][]> {
+        const all: Observation[][] = this.links.map(() => []);
+        for (let i = 0; i < ticks; i++) {
+            await this.step();
+            this.lastObservations.forEach((observations, index) => all[index].push(...observations));
+        }
+        return all;
+    }
+
     public until(options: UntilOptions): Promise<Until> {
         return advanceUntil(async () => ({ tick: this.world.currentTick, observations: await this.step() }), options);
     }
@@ -63,9 +82,10 @@ export class Lockstep implements Clock {
      * The client half of a step on its own: thirty loops with no server tick. Used before the player is in the
      * world, while the client is still starting up and logging in.
      */
-    public async clientStep(): Promise<ClientTickResult> {
-        const socket = this.playerSocket();
-        return this.client.call<ClientTickResult>('tick', {
+    public async clientStep(index = 0): Promise<ClientTickResult> {
+        const link = this.links[index];
+        const socket = link.socket();
+        return link.client.call<ClientTickResult>('tick', {
             loops: LOOPS_PER_SERVER_TICK,
             awaitBytes: socket ? socket.bytesWritten : 0,
             serverTick: this.world.currentTick,
@@ -74,17 +94,20 @@ export class Lockstep implements Clock {
 
     private async step(): Promise<Observation[]> {
         await this.tickDriver.advance(1);
-        const result = await this.clientStep();
-        await this.awaitServerReceived(result.bytesSent);
-        return result.observations;
+        this.lastObservations = [];
+        for (let index = 0; index < this.links.length; index++) {
+            const result = await this.clientStep(index);
+            await this.awaitServerReceived(this.links[index], result.bytesSent);
+            this.lastObservations.push(result.observations);
+        }
+        return this.lastObservations[0] ?? [];
     }
 
-    private awaitServerReceived(target: number): Promise<void> {
-        const socket = this.playerSocket();
+    private awaitServerReceived(link: ClientLink, target: number): Promise<void> {
+        const socket = link.socket();
         if (!socket || socket.bytesRead >= target) {
             return Promise.resolve();
         }
-
         return new Promise((resolve, reject) => {
             const timer = setTimeout(() => {
                 socket.off('data', check);

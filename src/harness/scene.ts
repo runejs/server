@@ -13,7 +13,7 @@ import { ClientProcess } from './client/client-process';
 import { PlayerChannel } from './player';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type PlayerPlacement, writePlacedSave } from './save';
-import { Lockstep } from './time';
+import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
 
 export interface SceneOptions {
@@ -34,6 +34,10 @@ export type SceneTruth = PlayerTruth;
 
 const HARNESS_USERNAME = 'harness';
 const HARNESS_PASSWORD = 'harness';
+/**
+ * The second player a scene may place, for exchanges between two players.
+ */
+const SECOND_USERNAME = 'harness2';
 /**
  * Starting up and logging in are paced by I/O to the update and login servers, not by ticks, so these budgets are
  * deliberately generous: a cold client needs a few hundred steps just to check its cache against the update server.
@@ -61,6 +65,8 @@ interface ClientStatus {
 export class Scene {
     private placement: PlayerPlacement = {};
     private client: ClientProcess | null = null;
+    private secondPlacement: PlayerPlacement | null = null;
+    private secondClient: ClientProcess | null = null;
     private begun = false;
 
     private constructor(
@@ -93,6 +99,10 @@ export class Scene {
 
     public get username(): string {
         return HARNESS_USERNAME;
+    }
+
+    public get secondUsername(): string {
+        return SECOND_USERNAME;
     }
 
     public async spawnNpc(npcKey: string | number, at: { x: number; y: number; level?: number }, face: Direction = 'SOUTH') {
@@ -129,34 +139,59 @@ export class Scene {
     }
 
     /**
+     * Places a second player, driven by a second client through `begin()`'s `second` channel: for scenes where two
+     * players meet, fight or trade. Observations from the clock are the first player's; `time.advanceAll` gives both.
+     */
+    public placeSecondPlayer(placement: PlayerPlacement): void {
+        this.assertNotBegun('placeSecondPlayer');
+        this.secondPlacement = placement;
+    }
+
+    /**
      * Launches the client, logs it in, applies the player placement, and hands over the Player channel and the
      * clock. The Director is closed from here on.
      */
-    public async begin(): Promise<{ player: PlayerChannel; time: Lockstep }> {
+    public async begin(): Promise<{ player: PlayerChannel; time: Lockstep; second?: PlayerChannel }> {
         this.assertNotBegun('begin');
         this.begun = true;
-
         writePlacedSave(this.harness.saveDir, HARNESS_USERNAME, this.placement);
+        if (this.secondPlacement) {
+            writePlacedSave(this.harness.saveDir, SECOND_USERNAME, this.secondPlacement);
+        }
         const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));
-        const clientDir = join(this.harness.workDir, 'client');
+
+        this.client = await this.launchClient('client', HARNESS_USERNAME, cacheDir);
+        const links: ClientLink[] = [{ client: this.client, socket: () => this.serverPlayer(HARNESS_USERNAME)?.socket ?? null }];
+        if (this.secondPlacement) {
+            this.secondClient = await this.launchClient('client-2', SECOND_USERNAME, cacheDir);
+            links.push({ client: this.secondClient, socket: () => this.serverPlayer(SECOND_USERNAME)?.socket ?? null });
+        }
+        const time = new Lockstep(this.harness.world, this.harness.tickDriver!, links);
+
+        for (let index = 0; index < links.length; index++) {
+            await this.reachLoginScreen(time, index);
+            await links[index].client.call('login');
+            await this.reachGame(time, index);
+        }
+        await time.advance(SETTLE_TICKS);
+        return {
+            player: new PlayerChannel(this.client),
+            time,
+            second: this.secondClient ? new PlayerChannel(this.secondClient) : undefined,
+        };
+    }
+
+    private async launchClient(folder: string, username: string, cacheDir: string): Promise<ClientProcess> {
+        const clientDir = join(this.harness.workDir, folder);
         mkdirSync(clientDir, { recursive: true });
         const configPath = writeClientConfig(clientDir, {
             serverAddress: '127.0.0.1',
             gamePort: this.harness.gamePort,
             cacheDir,
-            username: HARNESS_USERNAME,
+            username,
             password: HARNESS_PASSWORD,
         });
-
-        this.client = await ClientProcess.launch({ configPath, log: this.options.log });
-        const time = new Lockstep(this.harness.world, this.harness.tickDriver!, this.client, () => this.serverPlayer()?.socket ?? null);
-
-        await this.reachLoginScreen(time);
-        await this.client.call('login');
-        await this.reachGame(time);
-        await time.advance(SETTLE_TICKS);
-
-        return { player: new PlayerChannel(this.client), time };
+        return ClientProcess.launch({ configPath, log: this.options.log });
     }
 
     /**
@@ -164,9 +199,16 @@ export class Scene {
      * verify as an author.
      */
     public truth(): SceneTruth {
-        const player = this.serverPlayer();
+        return this.truthOf(HARNESS_USERNAME);
+    }
+
+    /**
+     * The server's view of a named player of the scene: the first, or the second.
+     */
+    public truthOf(username: string): SceneTruth {
+        const player = this.serverPlayer(username);
         if (!player) {
-            throw new Error('The harness player is not in the world.');
+            throw new Error(`The harness player ${username} is not in the world.`);
         }
         return playerTruth(player);
     }
@@ -174,17 +216,27 @@ export class Scene {
     public async destroy(): Promise<void> {
         await this.client?.close();
         this.client = null;
+        await this.secondClient?.close();
+        this.secondClient = null;
         await this.harness.close();
     }
 
-    private serverPlayer(): Player | null {
-        return this.harness.world.findPlayer(HARNESS_USERNAME);
+    private serverPlayer(username: string = HARNESS_USERNAME): Player | null {
+        return this.harness.world.findPlayer(username);
     }
 
-    private async reachLoginScreen(time: Lockstep): Promise<void> {
+    private clientAt(index: number): ClientProcess {
+        const client = index === 0 ? this.client : this.secondClient;
+        if (!client) {
+            throw new Error(`There is no client ${index} in this scene.`);
+        }
+        return client;
+    }
+
+    private async reachLoginScreen(time: Lockstep, index: number): Promise<void> {
         let status: ClientStatus | null = null;
         for (let i = 0; i < STARTUP_STEP_BUDGET; i++) {
-            status = await time.clientStep();
+            status = await time.clientStep(index);
             if (status.gameStatus === LOGIN_SCREEN) {
                 return;
             }
@@ -203,21 +255,26 @@ export class Scene {
      * client has its region does the world advance, and then only as many ticks as it takes for the first player
      * sync to arrive, which is the same number every run.
      */
-    private async reachGame(time: Lockstep): Promise<void> {
-        let status = await this.stepClientUntil(time, result => result.gameStatus >= REGION_LOADING, 'received its region');
+    private async reachGame(time: Lockstep, index: number): Promise<void> {
+        let status = await this.stepClientUntil(time, index, result => result.gameStatus >= REGION_LOADING, 'received its region');
         for (let ticks = 0; ticks < FIRST_SYNC_TICK_BUDGET; ticks++) {
             if (status.inGame) {
                 return;
             }
             await time.advance(1);
-            status = await this.client!.call<ClientStatus>('status');
+            status = await this.clientAt(index).call<ClientStatus>('status');
         }
         throw new Error(`The client did not enter the game within ${FIRST_SYNC_TICK_BUDGET} ticks of loading its region.`);
     }
 
-    private async stepClientUntil(time: Lockstep, done: (status: ClientStatus) => boolean, what: string): Promise<ClientStatus> {
+    private async stepClientUntil(
+        time: Lockstep,
+        index: number,
+        done: (status: ClientStatus) => boolean,
+        what: string,
+    ): Promise<ClientStatus> {
         for (let i = 0; i < LOGIN_STEP_BUDGET; i++) {
-            const status = await time.clientStep();
+            const status = await time.clientStep(index);
             if (done(status)) {
                 return status;
             }
