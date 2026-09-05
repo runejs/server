@@ -2,7 +2,8 @@
     "presets": {
         "rs:human_male": {
             "killable": true,
-            "respawn_time": 3,
+            "respawn_time": 25,
+            "combat": { "type": "melee", "attack_type": "crush" },
             "skills": {
                 "hitpoints": 7
             },
@@ -19,7 +20,7 @@
             "animations": {
                 "attack": 422,
                 "defend": 424,
-                "death": 512
+                "death": 836
             },
             "drop_table": [
                 { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },

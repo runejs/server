@@ -169,11 +169,11 @@ export const findNpc = (inputKey: number | string): NpcDetails => {
         }
     }
 
-    // Otherwise we got a string identifier for the npcs
-    let npc = npcMap[inputKey];
+    // A game id resolves to its key; a key is looked up as it is, then as its first variation
+    const key = typeof inputKey === 'number' ? npcIdMap[inputKey] : inputKey;
+    let npc = npcMap[key];
     if (!npc) {
-        // Try fetching variation with suffix 0
-        npc = npcMap[`${npc}:0`];
+        npc = npcMap[`${key}:0`];
     }
 
     if (!npc) {

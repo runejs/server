@@ -1,5 +1,5 @@
 import type { QuestRequirement } from '@engine/action/hook/action-hook';
-import type { CombatType } from '@engine/action/pipe/combat-modifier.action';
+import type { AttackType, CombatType } from '@engine/action/pipe/combat-modifier.action';
 import type { DefensiveBonuses } from '@engine/config/item-config';
 import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
@@ -45,6 +45,8 @@ export interface NpcPresetConfiguration {
  */
 export interface NpcCombatServerConfig {
     type?: CombatType;
+    // The equipment bonus the NPC's melee rolls against on its target; crush when unset
+    attack_type?: AttackType;
     // Whether the NPC attacks players in range on its own
     aggressive?: boolean;
     // How far, in tiles, an aggressive NPC looks for players
@@ -59,6 +61,7 @@ export interface NpcCombatServerConfig {
 
 export interface NpcCombatConfig {
     type: CombatType;
+    attackType: AttackType;
     aggressive: boolean;
     aggressionRadius?: number;
     attackRange: number;
@@ -126,6 +129,7 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
         combat: config.combat
             ? {
                   type: config.combat.type ?? 'melee',
+                  attackType: config.combat.attack_type ?? 'crush',
                   aggressive: config.combat.aggressive ?? false,
                   aggressionRadius: config.combat.aggression_radius,
                   attackRange: config.combat.attack_range ?? 1,

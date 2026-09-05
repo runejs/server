@@ -1,4 +1,5 @@
 import type { ConstructedRegion } from '@engine/world/map/region';
+import type { CombatState } from '@plugins/combat/core/combat-state';
 import type { Position } from '../position';
 import type { Actor } from './actor';
 
@@ -44,4 +45,10 @@ export type ActorMetadata = {
      * Set to true if the actor is currently teleporting.
      */
     teleporting: boolean;
+
+    /**
+     * Who the actor is fighting, when they may next swing, who has hit them and how hard. Owned by the combat
+     * plugins; the engine only names the shape.
+     */
+    combat: CombatState;
 };

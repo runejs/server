@@ -1,0 +1,117 @@
+import type { Npc } from '@engine/world/actor/npc';
+import type { Observation } from './clock';
+import type { EntityView, PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * The first fight: a bronze dagger against a Lumbridge goblin, watched through the client. The goblin has
+ * five hitpoints; at attack and strength 10 on the accurate stance the player hits at most 2, so the fight is
+ * a handful of swings.
+ */
+describe('fighting a goblin with a bronze dagger', () => {
+    const SEED = 11;
+    const BRONZE_DAGGER = 1205;
+    const BONES = 526;
+    const STAB = 400;
+    const GOBLIN_ATTACKS = [310, 309];
+    const GOBLIN_DEATH = 313;
+    const PLAYER = { x: 3222, y: 3218 };
+    const GOBLIN_TILE = { x: 3223, y: 3218 };
+    /** Where seed 11 lands the killing blow; the rolls are the seed's, so any other tick is a change in the engine */
+    const DEATH_TICK = 19;
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let goblin: Npc;
+    let goblinView: EntityView | undefined;
+    const observed: Observation[] = [];
+
+    const record = (observations: Observation[]): void => {
+        observed.push(...observations);
+    };
+    const of = (type: string, where: Record<string, unknown> = {}): Observation[] =>
+        observed.filter(
+            observation => observation.type === type && Object.entries(where).every(([key, value]) => observation[key] === value),
+        );
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: PLAYER, skills: { attack: 10, strength: 10 }, equipment: { main_hand: BRONZE_DAGGER } });
+        goblin = await scene.spawnNpc('rs:goblin', GOBLIN_TILE);
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+
+        const look = await player.look(3);
+        goblinView = look.entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin');
+        await player.click(goblinView!.ref, 'Attack');
+
+        record((await time.until({ observation: 'npc.hit', where: { index: goblin.worldIndex }, maxTicks: 10 })).observations);
+        record((await time.until({ observation: 'self.hit', maxTicks: 12 })).observations);
+        record((await time.until({ observation: 'npc.animation', where: { animation: GOBLIN_DEATH }, maxTicks: 80 })).observations);
+        record((await time.advance(5)).observations);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('offers Attack on the goblin', () => {
+        expect(goblinView?.options).toContain('Attack');
+    });
+
+    it('swings with the dagger on the tick the first hit lands', () => {
+        const firstHit = of('npc.hit')[0];
+        expect(firstHit).toBeDefined();
+        expect(of('self.animation', { id: STAB, tick: firstHit.tick })).toHaveLength(1);
+    });
+
+    it('shows the goblin a health bar out of five', () => {
+        const firstHit = of('npc.hit')[0];
+        expect(firstHit.maxHitpoints).toBe(5);
+        expect(firstHit.hitpoints).toBe(5 - Number(firstHit.damage));
+    });
+
+    it('swings every four ticks', () => {
+        const ticks = of('self.animation', { id: STAB }).map(observation => observation.tick);
+        expect(ticks.length).toBeGreaterThanOrEqual(2);
+        for (let i = 1; i < ticks.length; i++) {
+            expect(ticks[i] - ticks[i - 1]).toBe(4);
+        }
+    });
+
+    it('is hit back by the goblin on the tick it swings', () => {
+        const goblinSwing = of('npc.animation').find(observation => GOBLIN_ATTACKS.includes(Number(observation.animation)));
+        const hitBack = of('self.hit')[0];
+        expect(goblinSwing).toBeDefined();
+        expect(hitBack).toBeDefined();
+        expect(hitBack.tick).toBe(goblinSwing!.tick);
+        expect(hitBack.maxHitpoints).toBe(10);
+    });
+
+    it('sees the goblin die, on the same tick every run of this seed', () => {
+        const deaths = of('npc.animation', { animation: GOBLIN_DEATH });
+        expect(deaths).toHaveLength(1);
+        expect(deaths[0].tick).toBe(DEATH_TICK);
+    });
+
+    it('finds bones where the goblin stood', async () => {
+        const look = await player.look(3);
+        const bones = look.groundItems.find(item => item.id === BONES);
+        expect(bones?.at).toEqual(GOBLIN_TILE);
+    });
+
+    it('has earned attack and hitpoints experience', () => {
+        const { skills } = scene.truth().player;
+        expect(skills.attack.exp).toBeGreaterThan(1154);
+        expect(skills.hitpoints.exp).toBeGreaterThan(1154);
+    });
+
+    it('is out of the fight once the goblin is gone', () => {
+        const truth = scene.truth();
+        expect(truth.player.combat.target).toBeNull();
+        expect(truth.npcs.find(npc => npc.index === goblin.worldIndex)).toBeUndefined();
+    });
+});

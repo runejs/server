@@ -2,7 +2,7 @@ import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
-import type { AttackType, CombatType } from '@engine/action/pipe/combat-modifier.action';
+import type { AttackType, CombatType, Stance } from '@engine/action/pipe/combat-modifier.action';
 import type { Actor, ActorType } from '@engine/world/actor/actor';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 
@@ -16,6 +16,8 @@ export interface CombatHit {
     kind: 'hit' | 'miss' | 'poison';
     combatType?: CombatType;
     attackType?: AttackType;
+    // The stance the attacker used, which decides the experience a player earns for the hit
+    stance?: Stance;
 }
 
 /**

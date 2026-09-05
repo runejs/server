@@ -1,0 +1,58 @@
+import type { Actor } from '@engine/world/actor/actor';
+import { take } from 'rxjs/operators';
+import { combatStateOf, isDying } from './combat-state';
+import type { AttackStrategy } from './strategy';
+
+/**
+ * Makes the target the attacker's interaction and keeps swinging at it: every tick the attacker is within the
+ * strategy's reach and their attack timer allows, the strategy performs a swing. The fight ends when the target
+ * dies, when the attacker does something else, or when the target cannot be reached for a while.
+ */
+export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStrategy): void => {
+    const state = combatStateOf(attacker);
+    if (state.dying || isDying(target)) {
+        return;
+    }
+
+    let ended = false;
+    const end = (): void => {
+        if (ended) {
+            return;
+        }
+        ended = true;
+        if (state.target === target) {
+            state.target = null;
+        }
+        strategy.ended?.(attacker);
+    };
+
+    attacker.interact({
+        target: { kind: 'actor', actor: target },
+        repeat: true,
+        arriveDelay: false,
+        reach: actor => strategy.reach(actor, target),
+        run: () => {
+            if (state.target !== target || isDying(target)) {
+                end();
+                return false;
+            }
+
+            const now = attacker.tickQueue.currentTick;
+            if (now < state.nextAttackTick) {
+                return;
+            }
+            state.nextAttackTick = now + strategy.speed(attacker);
+            state.lastCombatTick = now;
+            return strategy.perform(attacker, target);
+        },
+    });
+
+    if (!attacker.interaction.active) {
+        // Refused: the attacker is delayed or gone
+        return;
+    }
+
+    state.target = target;
+    // Whatever the attacker does next on their own initiative drops the interaction, and with it the fight
+    attacker.interrupted$.pipe(take(1)).subscribe(end);
+};

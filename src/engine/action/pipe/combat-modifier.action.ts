@@ -15,6 +15,11 @@ export type CombatType = 'melee' | 'ranged' | 'magic';
 export type AttackType = 'stab' | 'slash' | 'crush' | 'ranged' | 'magic';
 
 /**
+ * The attack style's stance: what it favours and which skill it trains.
+ */
+export type Stance = 'accurate' | 'aggressive' | 'defensive' | 'controlled' | 'rapid' | 'longrange' | 'autocast';
+
+/**
  * The points in a roll at which content may adjust the outcome: the accuracy roll, the maximum hit, and the
  * damage about to be dealt (where a protection prayer multiplies by zero).
  */

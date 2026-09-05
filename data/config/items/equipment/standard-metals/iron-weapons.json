@@ -21,7 +21,8 @@
                 "strength": 13
             },
             "weapon_info": {
-                "style": "axe"
+                "style": "axe",
+                "animations": { "attack": { "slash": 395, "crush": 401 }, "block": 397 }
             }
         }
     }

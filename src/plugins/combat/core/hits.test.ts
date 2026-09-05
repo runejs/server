@@ -1,0 +1,166 @@
+import { DamageType } from '@engine/world/actor/update-flags';
+import { flushPromises } from '@engine/world/actor/utils/_testing';
+import { createCombatActor } from './_testing';
+import { combatStateOf, hitpointsOf } from './combat-state';
+import { type PendingHit, land, queueHit } from './hits';
+
+jest.mock('@engine/config/config-handler', () => ({
+    findItem: jest.fn(),
+    findNpc: jest.fn((key: string) =>
+        key === 'rs:goblin' ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3 } } : undefined,
+    ),
+}));
+
+describe('a hit on a goblin', () => {
+    let goblin: ReturnType<typeof createCombatActor>;
+    let player: ReturnType<typeof createCombatActor>;
+    const hit = (overrides: Partial<PendingHit> = {}): PendingHit => ({
+        source: player.actor,
+        damage: 2,
+        kind: 'hit',
+        combatType: 'melee',
+        attackType: 'stab',
+        delay: 0,
+        ...overrides,
+    });
+
+    beforeEach(() => {
+        goblin = createCombatActor('npc');
+        player = createCombatActor('player');
+        goblin.actor.skills.setLevel('hitpoints', 5);
+        combatStateOf(goblin.actor).maxHitpoints = 5;
+    });
+
+    describe('when it lands', () => {
+        beforeEach(async () => {
+            await land(goblin.actor, hit());
+        });
+
+        it('should take the hitpoints', () => {
+            expect(hitpointsOf(goblin.actor)).toBe(3);
+        });
+
+        it('should show a red splat with the health bar', () => {
+            expect(goblin.actor.updateFlags.damage).toEqual({
+                damageDealt: 2,
+                damageType: DamageType.DAMAGE,
+                remainingHitpoints: 3,
+                maxHitpoints: 5,
+            });
+        });
+
+        it('should play the block animation', () => {
+            expect(goblin.actor.playAnimation).toHaveBeenCalledWith(312);
+        });
+
+        it('should credit the source and put both in combat', () => {
+            const state = combatStateOf(goblin.actor);
+            expect(state.damageLog.get(player.actor)).toBe(2);
+            expect(state.attackers.has(player.actor)).toBe(true);
+            expect(state.lastCombatTick).toBe(goblin.tickQueue.currentTick);
+            expect(combatStateOf(player.actor).lastCombatTick).toBe(player.tickQueue.currentTick);
+        });
+
+        it('should tell content through combat_hit', () => {
+            expect(goblin.actor.actionPipeline.call).toHaveBeenCalledWith(
+                'combat_hit',
+                expect.objectContaining({ source: player.actor, target: goblin.actor, hit: expect.objectContaining({ damage: 2 }) }),
+            );
+        });
+    });
+
+    describe('when the goblin is already animating', () => {
+        it('should not replace the animation with the block', async () => {
+            goblin.actor.updateFlags.animation = { id: 310 };
+
+            await land(goblin.actor, hit());
+
+            expect(goblin.actor.playAnimation).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('a miss', () => {
+        it('should show a blue zero and take nothing', async () => {
+            await land(goblin.actor, hit({ damage: 0, kind: 'miss' }));
+
+            expect(hitpointsOf(goblin.actor)).toBe(5);
+            expect(goblin.actor.updateFlags.damage?.damageType).toBe(DamageType.NO_DAMAGE);
+        });
+    });
+
+    describe('two hits in one tick', () => {
+        beforeEach(async () => {
+            await land(goblin.actor, hit({ damage: 1 }));
+            await land(goblin.actor, hit({ damage: 1 }));
+        });
+
+        it('should take both at once', () => {
+            expect(hitpointsOf(goblin.actor)).toBe(3);
+        });
+
+        it('should show the second splat a tick later, since an NPC shows one at a time', async () => {
+            expect(goblin.actor.updateFlags.damage?.remainingHitpoints).toBe(4);
+
+            goblin.actor.updateFlags.reset();
+            await goblin.advance(1);
+
+            expect(goblin.actor.updateFlags.damage?.remainingHitpoints).toBe(3);
+        });
+    });
+
+    describe('queued with no delay', () => {
+        it('should land at once, without waiting for the goblin to tick', async () => {
+            queueHit(goblin.actor, hit());
+
+            await flushPromises();
+
+            expect(hitpointsOf(goblin.actor)).toBe(3);
+        });
+    });
+
+    describe('queued with a delay of one', () => {
+        it('should land on the next tick, even while the goblin is delayed', async () => {
+            goblin.delayManager.applyDelay(5);
+            queueHit(goblin.actor, hit({ delay: 1 }));
+
+            await flushPromises();
+            expect(hitpointsOf(goblin.actor)).toBe(5);
+
+            await goblin.advance(1);
+            expect(hitpointsOf(goblin.actor)).toBe(3);
+        });
+    });
+
+    describe('that takes the last hitpoint', () => {
+        beforeEach(async () => {
+            await land(goblin.actor, hit({ damage: 5 }));
+        });
+
+        it('should start the death: dying, held, playing the death animation', () => {
+            expect(hitpointsOf(goblin.actor)).toBe(0);
+            expect(combatStateOf(goblin.actor).dying).toBe(true);
+            expect(goblin.delayManager.isDelayed()).toBe(true);
+            expect(goblin.actor.playAnimation).toHaveBeenLastCalledWith(313);
+            expect(goblin.actor.interaction.cancel).toHaveBeenCalled();
+        });
+
+        it('should ignore a further hit', async () => {
+            await land(goblin.actor, hit({ damage: 1 }));
+
+            expect(combatStateOf(goblin.actor).damageLog.get(player.actor)).toBe(5);
+        });
+
+        it('should tell content and remove the goblin once the death ticks have passed', async () => {
+            await goblin.advance(2);
+            expect(goblin.actor.actionPipeline.call).not.toHaveBeenCalledWith('npc_death', expect.anything());
+
+            await goblin.advance(1);
+
+            expect(goblin.actor.actionPipeline.call).toHaveBeenCalledWith(
+                'npc_death',
+                expect.objectContaining({ npc: goblin.actor, killer: player.actor }),
+            );
+            expect(goblin.actor.kill).toHaveBeenCalledWith(true);
+        });
+    });
+});

@@ -1,0 +1,113 @@
+import type { CombatHit, CombatHitAction } from '@engine/action/pipe/combat-hit.action';
+import type { Actor } from '@engine/world/actor/actor';
+import { QueueType } from '@engine/world/actor/tick-queue';
+import { DamageType } from '@engine/world/actor/update-flags';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { logger } from '@runejs/common';
+import { blockAnimationFor } from './attack-styles';
+import { combatStateOf, hitpointsOf, maxHitpointsOf, setHitpoints, topDamageDealer } from './combat-state';
+import { die } from './death';
+import { npcDetailsOf } from './npc-details';
+
+/**
+ * A hit on its way to a target.
+ */
+export interface PendingHit extends CombatHit {
+    source: Actor | null;
+    // Ticks until it lands: none for melee, more for a projectile the further it flies
+    delay: number;
+}
+
+const splatType = (kind: CombatHit['kind']): DamageType => {
+    switch (kind) {
+        case 'hit':
+            return DamageType.DAMAGE;
+        case 'poison':
+            return DamageType.POISON;
+        default:
+            return DamageType.NO_DAMAGE;
+    }
+};
+
+/**
+ * Delivers a hit. Melee, with no delay, lands at once: in the same tick as the swing, before the sync, whether
+ * the target's own queue has run this tick or not. A projectile's hit goes on the target's queue as a soft
+ * script, the way the game does: it lands when the target's queue runs, through delays and modal interfaces
+ * alike, and is dropped if the target leaves the world first.
+ */
+export const queueHit = (target: Actor, hit: PendingHit): void => {
+    if (hit.delay <= 0) {
+        land(target, hit).catch(error => logger.error('Error landing a hit', error));
+        return;
+    }
+    target.tickQueue.requestTicks({ ticks: hit.delay, type: QueueType.SOFT }).then(
+        () => land(target, hit),
+        () => undefined,
+    );
+};
+
+/**
+ * Shows the splat and the health bar. The client draws two a tick on a player and one on an NPC; a hit that
+ * finds no free slot keeps its damage and shows its splat on the next tick.
+ */
+const showSplat = (target: Actor, hit: PendingHit, remaining: number): void => {
+    const type = splatType(hit.kind);
+    const max = maxHitpointsOf(target);
+    const slot = target.updateFlags.addDamage(hit.damage, type, remaining, max);
+    if (slot === 'first' || (slot === 'second' && !isNpc(target))) {
+        return;
+    }
+    target.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT }).then(
+        () => target.updateFlags.addDamage(hit.damage, type, hitpointsOf(target), max),
+        () => undefined,
+    );
+};
+
+const blockAnimationOf = (target: Actor): number | undefined => {
+    if (isPlayer(target)) {
+        return blockAnimationFor(target);
+    }
+    if (isNpc(target)) {
+        return npcDetailsOf(target)?.combatAnimations?.defend;
+    }
+    return undefined;
+};
+
+/**
+ * Lands a hit: takes the hitpoints, shows the splat, credits the source, plays the block unless the target
+ * is animating already, tells content through `combat_hit`, and starts the death when nothing is left.
+ */
+export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
+    const state = combatStateOf(target);
+    if (state.dying) {
+        return;
+    }
+
+    const remaining = Math.max(0, hitpointsOf(target) - hit.damage);
+    setHitpoints(target, remaining);
+    showSplat(target, hit, remaining);
+
+    if (hit.source) {
+        const now = target.tickQueue.currentTick;
+        state.attackers.set(hit.source, now);
+        state.damageLog.set(hit.source, (state.damageLog.get(hit.source) ?? 0) + hit.damage);
+        state.lastCombatTick = now;
+        combatStateOf(hit.source).lastCombatTick = hit.source.tickQueue.currentTick;
+    }
+
+    if (target.updateFlags.animation === null) {
+        const block = blockAnimationOf(target);
+        if (block !== undefined) {
+            target.playAnimation(block);
+        }
+    }
+
+    const { source, delay: _delay, ...landed } = hit;
+    const action: CombatHitAction = { hit: landed, source, target };
+    await target.actionPipeline.call('combat_hit', action);
+
+    if (remaining === 0 && !state.dying) {
+        // The death runs for its own ticks; the hit that caused it has landed
+        die(target, topDamageDealer(state)).catch(error => logger.error('Error running a death', error));
+    }
+};

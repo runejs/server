@@ -1,0 +1,84 @@
+import type { NpcDeathAction } from '@engine/action/pipe/npc-death.action';
+import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action';
+import type { Actor } from '@engine/world/actor/actor';
+import { QueueType } from '@engine/world/actor/tick-queue';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { combatStateOf, maxHitpointsOf, setHitpoints } from './combat-state';
+import { npcDetailsOf } from './npc-details';
+
+/**
+ * The player death sequence, and how long it plays before the respawn.
+ */
+export const PLAYER_DEATH_ANIMATION = 836;
+const PLAYER_DEATH_TICKS = 7;
+
+/**
+ * How long an NPC lies dead before it is removed, when its config does not say.
+ */
+const NPC_DEATH_TICKS = 3;
+
+const deathTicksFor = (actor: Actor): number => {
+    if (isNpc(actor)) {
+        return npcDetailsOf(actor)?.combat?.deathTicks ?? NPC_DEATH_TICKS;
+    }
+    return PLAYER_DEATH_TICKS;
+};
+
+const deathAnimationFor = (actor: Actor): number => {
+    if (isNpc(actor)) {
+        return npcDetailsOf(actor)?.combatAnimations?.death ?? PLAYER_DEATH_ANIMATION;
+    }
+    return PLAYER_DEATH_ANIMATION;
+};
+
+/**
+ * Kills the actor: they stop what they are doing, are held for the length of the death animation, and then
+ * content is told through `npc_death` or `player_death`. An NPC is removed afterwards and respawns on its
+ * timer; a player is left to the death plugin to revive.
+ */
+export const die = async (actor: Actor, killer: Actor | null): Promise<void> => {
+    const state = combatStateOf(actor);
+    if (state.dying) {
+        return;
+    }
+    state.dying = true;
+    state.target = null;
+
+    actor.interaction.cancel();
+    actor.walkingQueue.clear();
+    const ticks = deathTicksFor(actor);
+    actor.delayManager.applyDelay(ticks);
+    actor.playAnimation(deathAnimationFor(actor));
+
+    try {
+        await actor.tickQueue.requestTicks({ ticks, type: QueueType.SOFT });
+    } catch {
+        // The actor left the world mid-death: nothing to finish
+        return;
+    }
+
+    if (isNpc(actor)) {
+        const action: NpcDeathAction = { npc: actor, killer, damageLog: state.damageLog };
+        await actor.actionPipeline.call('npc_death', action);
+        actor.kill(true);
+        return;
+    }
+
+    if (isPlayer(actor)) {
+        const action: PlayerDeathAction = { player: actor, killer };
+        await actor.actionPipeline.call('player_death', action);
+    }
+};
+
+/**
+ * Brings the actor back with full hitpoints and a clean slate of attackers.
+ */
+export const revive = (actor: Actor): void => {
+    const state = combatStateOf(actor);
+    state.dying = false;
+    state.target = null;
+    state.attackers.clear();
+    state.damageLog.clear();
+    state.lastCombatTick = Number.NEGATIVE_INFINITY;
+    setHitpoints(actor, maxHitpointsOf(actor));
+};

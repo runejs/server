@@ -1,6 +1,25 @@
+import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { skillDetails } from '@engine/world/actor/skills';
+import { isNpc } from '@engine/world/actor/util';
 import { activeWorld } from '@engine/world';
+import { hitpointsOf, inCombat, isDying, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+
+/**
+ * How far around the player `truth()` reports NPCs: the loaded scene, roughly.
+ */
+const NPC_TRUTH_DISTANCE = 33;
+
+export interface NpcTruth {
+    key: string;
+    index: number;
+    position: { x: number; y: number; level: number };
+    hitpoints: number;
+    maxHitpoints: number;
+    dying: boolean;
+    /** The key of the actor the NPC is fighting, or the player's name */
+    target: string | null;
+}
 
 export interface PlayerTruth {
     tick: number;
@@ -9,11 +28,20 @@ export interface PlayerTruth {
         position: { x: number; y: number; level: number };
         inventory: Array<{ slot: number; itemId: number; amount: number }>;
         skills: Record<string, { level: number; exp: number }>;
+        combat: { inCombat: boolean; dying: boolean; target: string | null; hitpoints: number; maxHitpoints: number };
     };
+    npcs: NpcTruth[];
 }
 
+const targetName = (target: Actor | null): string | null => {
+    if (!target) {
+        return null;
+    }
+    return isNpc(target) ? target.key : (target as Player).username;
+};
+
 /**
- * Server-side state of a player, for the author's assertion after the player has acted.
+ * Server-side state of a player and the NPCs around them, for the author's assertion after the player has acted.
  */
 export const playerTruth = (player: Player): PlayerTruth => {
     const skills: PlayerTruth['player']['skills'] = {};
@@ -24,6 +52,16 @@ export const playerTruth = (player: Player): PlayerTruth => {
         }
     });
 
+    const npcs = activeWorld.findNearbyNpcs(player.position, NPC_TRUTH_DISTANCE, player.instance.instanceId).map<NpcTruth>(npc => ({
+        key: npc.key,
+        index: npc.worldIndex,
+        position: { x: npc.position.x, y: npc.position.y, level: npc.position.level },
+        hitpoints: hitpointsOf(npc),
+        maxHitpoints: maxHitpointsOf(npc),
+        dying: isDying(npc),
+        target: targetName(npc.metadata.combat?.target ?? null),
+    }));
+
     return {
         tick: activeWorld.currentTick,
         player: {
@@ -33,6 +71,14 @@ export const playerTruth = (player: Player): PlayerTruth => {
                 .map((item, slot) => (item ? { slot, itemId: item.itemId, amount: item.amount } : null))
                 .filter((item): item is { slot: number; itemId: number; amount: number } => item !== null),
             skills,
+            combat: {
+                inCombat: inCombat(player),
+                dying: isDying(player),
+                target: targetName(player.metadata.combat?.target ?? null),
+                hitpoints: hitpointsOf(player),
+                maxHitpoints: maxHitpointsOf(player),
+            },
         },
+        npcs,
     };
 };

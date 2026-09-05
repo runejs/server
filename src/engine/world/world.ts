@@ -43,6 +43,12 @@ export interface QuadtreeKey {
  */
 const DEFAULT_NPC_RESPAWN_TICKS = 25;
 
+/**
+ * Resolves once every promise continuation queued so far has run: a macrotask turn, after which the microtask
+ * queue has drained however deep the chains were.
+ */
+const settled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
+
 export class World {
     public static readonly MAX_PLAYERS = 1600;
     public static readonly MAX_NPCS = 30000;
@@ -527,6 +533,12 @@ export class World {
             const activeNpcs: Npc[] = this.npcList.filter(npc => npc !== null);
 
             await Promise.all([...activePlayers.map(async player => player.tick()), ...activeNpcs.map(async npc => npc.tick())]);
+
+            // State changed by a continuation in this tick is synced in this tick: a script that resumed from
+            // the queue or an interaction handler may still be a few promise hops from its effect, so let every
+            // pending continuation finish before the sync reads the update flags
+            await settled();
+
             await Promise.all(activePlayers.map(async player => player.update()));
             await Promise.all([...activePlayers.map(async player => player.reset()), ...activeNpcs.map(async npc => npc.reset())]);
         }

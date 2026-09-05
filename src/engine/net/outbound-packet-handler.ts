@@ -617,7 +617,8 @@ export class OutboundPacketHandler {
         const packet = new Packet(34);
         packet.put(level);
         packet.put(skillId);
-        packet.put(exp, 'INT', 'LITTLE_ENDIAN');
+        // Experience is kept to the fraction (a hit gives a third of a point to hitpoints); the client shows whole points
+        packet.put(Math.floor(exp), 'INT', 'LITTLE_ENDIAN');
 
         this.queue(packet);
     }

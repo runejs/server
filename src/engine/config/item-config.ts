@@ -24,28 +24,6 @@ export type WeaponStyle =
     | 'unarmed'
     | 'whip';
 
-export const weaponWidgetIds: Record<WeaponStyle, number> = {
-    axe: 75,
-    hammer: 76,
-    bow: 77,
-    claws: 78,
-    crossbow: 79,
-    gun: 80,
-    slash_sword: 81,
-    '2h_sword': 82,
-    pickaxe: 83,
-    halberd: 84,
-    polestaff: 85,
-    scythe: 86,
-    spear: 87,
-    mace: 88,
-    dagger: 89,
-    magical_staff: 90,
-    darts: 91,
-    unarmed: 92,
-    whip: 93,
-};
-
 export type EquipmentSlot =
     | 'head'
     | 'back'

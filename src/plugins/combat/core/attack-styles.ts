@@ -1,0 +1,111 @@
+import type { AttackType, Stance } from '@engine/action/pipe/combat-modifier.action';
+import { findItem } from '@engine/config/config-handler';
+import type { WeaponAnimations, WeaponStyle } from '@engine/config/item-config';
+import type { Player } from '@engine/world/actor/player/player';
+import * as tables from '../../../../data/config/combat-styles.json';
+
+/**
+ * One button on a weapon's combat tab: the stance it sets, the bonus it rolls against, and the animation key
+ * looked up in the weapon's animations.
+ */
+export interface AttackStyle {
+    name: string;
+    // The child of the weapon's widget that selects this style
+    button: number;
+    // The value of varp 43 that shows this style selected; also the style's index in its table
+    varp: number;
+    stance: Stance;
+    attackType: AttackType;
+    animation: string;
+}
+
+/**
+ * A weapon style's combat tab, as read from `data/config/combat-styles.json`.
+ */
+export interface AttackStyleTable {
+    widget: number;
+    // The child of the widget that toggles auto-retaliate
+    retaliateButton: number;
+    // Animations for styles no item carries, which is to say unarmed
+    animations?: WeaponAnimations;
+    styles: AttackStyle[];
+}
+
+export const attackStyleTables = tables as unknown as Record<WeaponStyle, AttackStyleTable>;
+
+/**
+ * The bonus a stance adds to an effective level: accurate to attack, aggressive to strength, defensive to
+ * defence, controlled one to each. Rapid and longrange are ranged stances and add nothing to melee.
+ */
+export const stanceBonus = (stance: Stance): { attack: number; strength: number; defence: number } => {
+    switch (stance) {
+        case 'accurate':
+            return { attack: 3, strength: 0, defence: 0 };
+        case 'aggressive':
+            return { attack: 0, strength: 3, defence: 0 };
+        case 'defensive':
+            return { attack: 0, strength: 0, defence: 3 };
+        case 'controlled':
+            return { attack: 1, strength: 1, defence: 1 };
+        case 'longrange':
+            return { attack: 0, strength: 0, defence: 3 };
+        default:
+            return { attack: 0, strength: 0, defence: 0 };
+    }
+};
+
+const UNARMED_ANIMATIONS: WeaponAnimations = attackStyleTables.unarmed.animations ?? { attack: { punch: 422 }, block: 424 };
+
+/**
+ * The weapon style of what the player wields; unarmed when nothing is wielded or the weapon has no style.
+ */
+export const weaponStyleOf = (player: Player): WeaponStyle => {
+    const wielded = player.getEquippedItem('main_hand');
+    const style = wielded ? findItem(wielded.itemId)?.equipmentData?.weaponInfo?.style : undefined;
+    return style && attackStyleTables[style] ? style : 'unarmed';
+};
+
+/**
+ * The animations the player's weapon gives them, or the unarmed set.
+ */
+export const weaponAnimationsOf = (player: Player): WeaponAnimations => {
+    const wielded = player.getEquippedItem('main_hand');
+    const animations = wielded ? findItem(wielded.itemId)?.equipmentData?.weaponInfo?.animations : undefined;
+    return animations ?? UNARMED_ANIMATIONS;
+};
+
+export interface SelectedStyle {
+    weaponStyle: WeaponStyle;
+    table: AttackStyleTable;
+    style: AttackStyle;
+}
+
+/**
+ * The style the player fights with: the one they chose for this weapon style, or the first when they have not
+ * chosen or chose for another weapon style.
+ */
+export const selectedStyle = (player: Player): SelectedStyle => {
+    const weaponStyle = weaponStyleOf(player);
+    const table = attackStyleTables[weaponStyle];
+    const saved = player.savedMetadata.combatStyle as [WeaponStyle, number] | undefined;
+    const index = saved && saved[0] === weaponStyle && table.styles[saved[1]] ? saved[1] : 0;
+    return { weaponStyle, table, style: table.styles[index] };
+};
+
+/**
+ * Remembers a style choice; the next swing uses it.
+ */
+export const selectStyle = (player: Player, weaponStyle: WeaponStyle, index: number): void => {
+    player.savedMetadata.combatStyle = [weaponStyle, index];
+    player.settings.attackStyle = attackStyleTables[weaponStyle].styles[index].varp;
+};
+
+/**
+ * The animation for a swing in the given style, or the first the weapon has when the style names none.
+ */
+export const attackAnimationFor = (player: Player, style: AttackStyle): number => {
+    const animations = weaponAnimationsOf(player);
+    return animations.attack[style.animation] ?? Object.values(animations.attack)[0] ?? UNARMED_ANIMATIONS.attack.punch;
+};
+
+export const blockAnimationFor = (player: Player): number => weaponAnimationsOf(player).block ?? UNARMED_ANIMATIONS.block;

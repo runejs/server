@@ -31,6 +31,8 @@ export interface EntityView {
     animation?: number | null;
     /** What an NPC is saying overhead, while the line is still up */
     chat?: string | null;
+    /** An actor's health bar, known to the client only once it has seen the actor hit */
+    hitpoints?: { current: number; max: number } | null;
     placement?: string;
 }
 
