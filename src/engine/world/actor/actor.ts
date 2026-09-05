@@ -1,10 +1,6 @@
 import type { ActionCancelType } from '@engine/action/action-pipeline';
 import { ActionPipeline } from '@engine/action/action-pipeline';
-import { QueueableTask } from '@engine/action/pipe/task/queueable-task';
 import type { DefensiveBonuses, OffensiveBonuses, SkillBonuses } from '@engine/config/item-config';
-import type { Task } from '@engine/task/task';
-import { TaskScheduler } from '@engine/task/task-scheduler';
-import { TaskStackGroup } from '@engine/task/types';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { directionFromIndex } from '@engine/world/direction';
@@ -81,7 +77,6 @@ export abstract class Actor {
     public pathfinding: Pathfinding = new Pathfinding(this);
     public lastMovementPosition: Position;
 
-    protected randomMovementInterval;
     protected _instance: WorldInstance | null = null;
 
     /**
@@ -102,8 +97,6 @@ export abstract class Actor {
     private _runDirection: number;
     private _faceDirection: number;
     private _bonuses: { offensive: OffensiveBonuses; defensive: DefensiveBonuses; skill: SkillBonuses };
-
-    private readonly scheduler = new TaskScheduler();
 
     protected constructor(actorType: ActorType) {
         this.type = actorType;
@@ -131,61 +124,7 @@ export abstract class Actor {
         }
 
         this.interrupt('interaction');
-        this.scheduler.stopGroup(TaskStackGroup.ACTION);
         this.interaction.start(request);
-    }
-
-    /**
-     * Instantiate a task with the Actor instance and a set of arguments.
-     *
-     * @param taskClass The task class to instantiate. Must be a subclass of {@link Task}
-     * @param args The arguments to pass to the task constructor
-     *
-     * If the task has a stack type of `NEVER`, other tasks in the same {@link TaskStackGroup} will be cancelled.
-     */
-    public enqueueTask(taskClass: new (actor: Actor) => Task, ...args: never[]): void;
-    public enqueueTask<T1, T2, T3, T4, T5, T6>(
-        taskClass: new (actor: Actor, arg1: T1, arg2: T2, arg3: T3, arg4: T4, arg5: T5, arg6: T6) => Task,
-        args: [T1, T2, T3, T4, T5, T6],
-    ): void;
-    public enqueueTask<T1, T2, T3, T4, T5>(
-        taskClass: new (actor: Actor, arg1: T1, arg2: T2, arg3: T3, arg4: T4, arg5: T5) => Task,
-        args: [T1, T2, T3, T4, T5],
-    ): void;
-    public enqueueTask<T1, T2, T3, T4>(
-        taskClass: new (actor: Actor, arg1: T1, arg2: T2, arg3: T3, arg4: T4) => Task,
-        args: [T1, T2, T3, T4],
-    ): void;
-    public enqueueTask<T1, T2, T3>(taskClass: new (actor: Actor, arg1: T1, arg2: T2, arg3: T3) => Task, args: [T1, T2, T3]): void;
-    public enqueueTask<T1, T2>(taskClass: new (actor: Actor, arg1: T1, arg2: T2) => Task, args: [T1, T2]): void;
-    public enqueueTask<T1>(taskClass: new (actor: Actor, arg1: T1) => Task, args: [T1]): void;
-    public enqueueTask<T>(taskClass: new (actor: Actor, ...args: T[]) => Task, args: T[]): void {
-        if (!this.active) {
-            logger.warn(`Attempted to instantiate task for inactive actor`);
-            return;
-        }
-
-        if (args) {
-            this.enqueueBaseTask(new taskClass(this, ...args));
-        } else {
-            this.enqueueBaseTask(new taskClass(this));
-        }
-    }
-
-    /**
-     * Adds a task to the actor's scheduler queue. These tasks will be stopped when they become inactive.
-     *
-     * If the task has a stack type of `NEVER`, other tasks in the same group will be cancelled.
-     *
-     * @param task The task to add
-     */
-    public enqueueBaseTask(task: Task): void {
-        if (!this.active) {
-            logger.warn(`Attempted to enqueue task for  inactive actor`);
-            return;
-        }
-
-        this.scheduler.enqueue(task);
     }
 
     /**
@@ -397,22 +336,22 @@ export abstract class Actor {
         return true;
     }
 
+    /**
+     * Wanders at random, a step considered every tick, for as long as the actor is in the world.
+     */
     public initiateRandomMovement(): void {
-        this.enqueueBaseTask(
-            new QueueableTask(
-                [],
-                this,
-                () => {
-                    this.moveSomewhere();
-                    return {
-                        callbackResult: true,
-                        shouldContinueLooping: true,
-                    };
-                },
-                null,
-                null,
-            ),
-        );
+        const wander = async (): Promise<void> => {
+            while (this.active) {
+                this.moveSomewhere();
+                try {
+                    await this.tickQueue.requestTicks({ ticks: 1 });
+                } catch {
+                    return;
+                }
+            }
+        };
+
+        wander();
     }
 
     public moveSomewhere(): void {
@@ -540,7 +479,6 @@ export abstract class Actor {
     protected destroy() {
         this.active = false;
 
-        this.scheduler.clear();
         this.tickQueue.destroy();
         this.delayManager.destroy();
         this.interaction.destroy();
@@ -554,9 +492,6 @@ export abstract class Actor {
 
         // A delayed actor skips everything in the queue but soft tasks
         this.tickQueue.tick();
-
-        // Always process scheduler since it may have soft tasks
-        this.scheduler.tick();
 
         this.walkingQueue.process();
 

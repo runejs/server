@@ -1,4 +1,3 @@
-import { QueueableTask } from '@engine/action/pipe/task/queueable-task';
 import { startsWithVowel } from '@engine/util/strings';
 import type { Player } from '@engine/world/actor/player/player';
 import { gfxIds } from '@engine/world/config/gfx-ids';
@@ -266,23 +265,14 @@ export class Skills extends SkillShortcuts {
                  * dialogue being shown after other events get processed on the
                  * tick that the xp drop occurred.
                  */
-                this.actor.enqueueBaseTask(
-                    new QueueableTask(
-                        [],
-                        this.actor,
-                        () => {
-                            (this.actor as Player).sendMessage(
-                                `Congratulations, you just advanced a ` + `${achievementDetails.name.toLowerCase()} level.`,
-                            );
-                            this.showLevelUpDialogue(skill, finalLevel);
-                            return {
-                                callbackResult: false,
-                                shouldContinueLooping: false,
-                            };
-                        },
-                        null,
-                        null,
-                    ),
+                this.actor.tickQueue.requestTicks({ ticks: 1 }).then(
+                    () => {
+                        (this.actor as Player).sendMessage(
+                            `Congratulations, you just advanced a ${achievementDetails.name.toLowerCase()} level.`,
+                        );
+                        this.showLevelUpDialogue(skill, finalLevel);
+                    },
+                    () => undefined,
                 );
             }
         }

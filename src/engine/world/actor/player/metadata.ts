@@ -119,5 +119,4 @@ export type PlayerMetadata = {
      * case for this is to prevent the player from teleporting multiple times
      * before the teleport animation finishes (it takes a few ticks).
      */
-    castingStationarySpell: boolean;
 };

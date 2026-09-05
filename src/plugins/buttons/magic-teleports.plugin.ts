@@ -1,10 +1,9 @@
-import type { TaskExecutor } from '@engine/action/hook/task';
 import type { ButtonAction, ButtonActionHook } from '@engine/action/pipe/button.action';
-import { QueueableTask } from '@engine/action/pipe/task/queueable-task';
 import { widgets } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { gfxIds } from '@engine/world/config/gfx-ids';
 import { itemIds } from '@engine/world/config/item-ids';
@@ -124,61 +123,6 @@ const buttonIds: number[] = [
     Teleports.Ape_atoll,
 ];
 
-function queueTeleport(player: Player, pos: Position) {
-    player.enqueueBaseTask(
-        new QueueableTask(
-            [],
-            player,
-            () => {
-                player.teleport(pos);
-                player.metadata.castingStationarySpell = false;
-                return {
-                    callbackResult: false,
-                    shouldContinueLooping: false,
-                };
-            },
-            null,
-            null,
-        ),
-    );
-}
-
-/**
- * Casts the home teleport spell (not their player owned home).
- *
- * @param elapsedTicks A counter of the number of elapsed ticks since the
- * teleport started. Used to increment through the teleporting animation up
- * until the actual teleport occurs.
- * @returns `true` once the teleport finishes, `false` until it finishes
- */
-function homeTeleport(player: Player, elapsedTicks: number): boolean {
-    if (elapsedTicks === 0) {
-        player.playAnimation(animationIds.homeTeleportDraw);
-        player.playGraphics({ id: gfxIds.homeTeleportDraw, delay: 0, height: 0 });
-        player.outgoingPackets.playSound(soundIds.homeTeleportDraw, 10);
-    } else if (elapsedTicks === 7) {
-        player.playAnimation(animationIds.homeTeleportSit);
-        player.playGraphics({ id: gfxIds.homeTeleportFullDrawnCircle, delay: 0, height: 0 });
-        player.outgoingPackets.playSound(soundIds.homeTeleportSit, 10);
-    } else if (elapsedTicks === 12) {
-        player.playAnimation(animationIds.homeTeleportPullOutAndReadBook);
-        player.playGraphics({ id: gfxIds.homeTeleportPullOutBook, delay: 0, height: 0 });
-        player.outgoingPackets.playSound(soundIds.homeTeleportPullOutBook, 10);
-    } else if (elapsedTicks === 16) {
-        player.playAnimation(animationIds.homeTeleportReadBookAndGlowCircle);
-        player.playGraphics({ id: gfxIds.homeTeleportCircleGlow, delay: 0, height: 0 });
-        player.outgoingPackets.playSound(soundIds.homeTeleportCircleGlowAndTeleport, 10);
-    } else if (elapsedTicks === 20) {
-        player.playAnimation(animationIds.homeTeleport);
-        player.playGraphics({ id: gfxIds.homeTeleport, delay: 0, height: 0 });
-    } else if (elapsedTicks === 22) {
-        queueTeleport(player, TeleportLocations[Teleports.Home]);
-        return true;
-    }
-
-    return false;
-}
-
 type MagicCost = Record<number, number>;
 
 /**
@@ -264,95 +208,107 @@ function expenseMagic(player: Player, cost: MagicCost): boolean {
     return true;
 }
 
-function genericTeleport(player: Player, elapsedTicks: number, target: Position, teleportId?: number): boolean {
-    if (elapsedTicks === 0) {
-        player.playAnimation(animationIds.teleport);
-        player.outgoingPackets.playSound(soundIds.teleport, 10);
-        player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
-    } else if (elapsedTicks === 3) {
-        switch (teleportId) {
-            case Teleports.House: {
-                openHouse(player);
-                break;
-            }
-            default: {
-                queueTeleport(player, target);
+/**
+ * A teleport spell holds the player for this many ticks before they arrive.
+ */
+const TELEPORT_TICKS = 3;
 
-                // warning: undefined xp values cause the xp to reset to 0,
-                // so make sure to always assert that it's defined
-                if (teleportId && TeleportXP[teleportId]) {
-                    player.enqueueBaseTask(
-                        new QueueableTask(
-                            [],
-                            player,
-                            () => {
-                                player.skills.addExp(Skill.MAGIC, TeleportXP[teleportId]);
-                                return { callbackResult: false, shouldContinueLooping: false };
-                            },
-                            null,
-                            null,
-                        ),
-                    );
-                }
-                break;
-            }
-        }
-        player.playAnimation(animationIds.reset);
-        return true;
-    }
-
-    return false;
-}
+/**
+ * The home teleport's stages, by the tick each begins on, and the tick the player leaves. Until then a player
+ * who walks off or starts something else interrupts it.
+ */
+const HOME_TELEPORT_STAGES: { at: number; animation: number; graphic: number; sound?: number }[] = [
+    { at: 0, animation: animationIds.homeTeleportDraw, graphic: gfxIds.homeTeleportDraw, sound: soundIds.homeTeleportDraw },
+    { at: 7, animation: animationIds.homeTeleportSit, graphic: gfxIds.homeTeleportFullDrawnCircle, sound: soundIds.homeTeleportSit },
+    {
+        at: 12,
+        animation: animationIds.homeTeleportPullOutAndReadBook,
+        graphic: gfxIds.homeTeleportPullOutBook,
+        sound: soundIds.homeTeleportPullOutBook,
+    },
+    {
+        at: 16,
+        animation: animationIds.homeTeleportReadBookAndGlowCircle,
+        graphic: gfxIds.homeTeleportCircleGlow,
+        sound: soundIds.homeTeleportCircleGlowAndTeleport,
+    },
+    { at: 20, animation: animationIds.homeTeleport, graphic: gfxIds.homeTeleport },
+];
+const HOME_TELEPORT_TICKS = 22;
 
 const insufficient = 'You do not have enough runes to cast this spell.';
+const alreadyTeleporting = 'You are already teleporting.';
 
-const activate = (task: TaskExecutor<ButtonAction>, elapsedTicks: number = 0) => {
-    const { player, buttonId } = task.actionData;
+const homeTeleporting = new WeakSet<Player>();
 
-    let completed: boolean = false;
+/**
+ * Casts the home teleport spell (not their player owned home).
+ */
+const homeTeleport = async (player: Player): Promise<void> => {
+    if (homeTeleporting.has(player)) {
+        player.sendMessage(alreadyTeleporting);
+        return;
+    }
 
-    switch (buttonId) {
-        case Teleports.Home:
-            completed = homeTeleport(player, elapsedTicks);
-            break;
-        case Teleports.Varrock:
-        case Teleports.Lumbridge:
-        case Teleports.Falador:
-        case Teleports.House:
-        case Teleports.Camelot:
-        case Teleports.Ardougne:
-        case Teleports.Watchtower:
-        case Teleports.Trollheim:
-        case Teleports.Ape_atoll: {
-            if (elapsedTicks === 0) {
-                // prevents the player from spamming the spell
-                if (player.metadata?.castingStationarySpell) {
-                    player.sendMessage('You are already teleporting.');
-                    task.stop();
-                    return;
-                }
-
-                player.metadata.castingStationarySpell = true;
-
-                if (!serverConfig.bypassTeleportRequirements && !expenseMagic(player, MagicCosts[buttonId])) {
-                    player.sendMessage(insufficient);
-                    completed = true;
-                    break;
-                }
-
-                player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    homeTeleporting.add(player);
+    try {
+        let tick = 0;
+        for (const stage of HOME_TELEPORT_STAGES) {
+            if (stage.at > tick) {
+                await player.tickQueue.requestTicks({ ticks: stage.at - tick, type: QueueType.WEAK });
+                tick = stage.at;
             }
-
-            completed = genericTeleport(player, elapsedTicks, TeleportLocations[buttonId], buttonId);
-
-            break;
+            player.playAnimation(stage.animation);
+            player.playGraphics({ id: stage.graphic, delay: 0, height: 0 });
+            if (stage.sound !== undefined) {
+                player.outgoingPackets.playSound(stage.sound, 10);
+            }
         }
+        await player.tickQueue.requestTicks({ ticks: HOME_TELEPORT_TICKS - tick, type: QueueType.WEAK });
+    } catch {
+        player.stopAnimation();
+        return;
+    } finally {
+        homeTeleporting.delete(player);
     }
 
-    if (completed) {
-        player.metadata.castingStationarySpell = false;
-        task.stop();
+    player.teleport(TeleportLocations[Teleports.Home]);
+};
+
+/**
+ * Casts a teleport spell: the runes go, the player is held for the cast, then arrives with the experience.
+ */
+const castTeleport = async (player: Player, spell: Teleports): Promise<void> => {
+    if (player.delayManager.isDelayed()) {
+        player.sendMessage(alreadyTeleporting);
+        return;
     }
+
+    if (!serverConfig.bypassTeleportRequirements && !expenseMagic(player, MagicCosts[spell])) {
+        player.sendMessage(insufficient);
+        return;
+    }
+
+    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    player.playAnimation(animationIds.teleport);
+    player.outgoingPackets.playSound(soundIds.teleport, 10);
+    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
+
+    try {
+        await player.delayManager.applyDelay(TELEPORT_TICKS);
+    } catch {
+        return;
+    }
+
+    player.playAnimation(animationIds.reset);
+
+    if (spell === Teleports.House) {
+        openHouse(player);
+        return;
+    }
+
+    player.teleport(TeleportLocations[spell]);
+    player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
 };
 
 export default {
@@ -362,10 +318,8 @@ export default {
             type: 'button',
             widgetId: 192,
             buttonIds: buttonIds,
-            task: {
-                activate,
-                interval: 1,
-            },
+            handler: ({ player, buttonId }: ButtonAction) =>
+                buttonId === Teleports.Home ? homeTeleport(player) : castTeleport(player, buttonId as Teleports),
         } as ButtonActionHook,
     ],
 };

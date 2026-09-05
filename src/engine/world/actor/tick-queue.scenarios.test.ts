@@ -28,7 +28,7 @@ describe('TickQueue scenarios', () => {
         const chop = (log: number[], swings = 3) =>
             (async () => {
                 for (let swing = 0; swing < swings; swing++) {
-                    await tickQueue.requestTicks({ ticks: 3, type: QueueType.WEAK, useGlobalTimer: true });
+                    await tickQueue.requestTicks({ ticks: 3, type: QueueType.WEAK });
                     log.push(swing);
                 }
             })();

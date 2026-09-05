@@ -177,7 +177,6 @@ export class Npc extends Actor {
         this.destroy();
 
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removeNpc(this);
-        clearInterval(this.randomMovementInterval);
         activeWorld.deregisterNpc(this);
 
         if (respawn) {

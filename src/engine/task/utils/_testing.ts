@@ -1,5 +1,4 @@
 import { Task } from '../task';
-import type { TaskBreakType } from '../types';
 import { TaskStackGroup, TaskStackType } from '../types';
 
 export function createMockTask(
@@ -7,7 +6,6 @@ export function createMockTask(
     stackType: TaskStackType = TaskStackType.STACK,
     stackGroup: string = TaskStackGroup.ACTION,
     immediate: boolean = false,
-    breakTypes: TaskBreakType[] = [],
     repeat: boolean = true,
 ) {
     const executeMock = jest.fn();
@@ -18,7 +16,6 @@ export function createMockTask(
                 stackType,
                 stackGroup,
                 immediate,
-                breakTypes,
                 repeat,
             });
         }

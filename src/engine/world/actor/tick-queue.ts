@@ -1,7 +1,6 @@
 import { Actor } from '@engine/world/actor/actor';
 import { INTERRUPTION_REASONS } from '@engine/world/actor/interruption';
 import { Player } from '@engine/world/actor/player/player';
-import { ActionTimer } from '@engine/world/actor/timing/action-timer';
 import { isPlayer } from '@engine/world/actor/util';
 import type { Subscription } from 'rxjs';
 
@@ -48,12 +47,6 @@ export interface RequestTickOptions {
      * @default QueueType.NORMAL
      */
     type?: QueueType;
-
-    /**
-     * Whether to use the global action timer that can be manipulated
-     * @default false
-     */
-    useGlobalTimer?: boolean;
 }
 
 /**
@@ -72,8 +65,6 @@ export interface TickTask {
     type: QueueType;
     /** Tick number when task was started */
     startTick: number;
-
-    useGlobalTimer?: boolean;
 
     /** Set once the task's promise has been rejected, so it can be dropped from the queue */
     rejected?: boolean;
@@ -95,7 +86,6 @@ export interface TickTask {
  *
  * @see {@link https://osrs-docs.com/docs/mechanics/queues/} - OSRS Queue Documentation
  * @see {@link https://osrs-docs.com/docs/mechanics/delays/} - OSRS Delay System
- * TODO: @see {@link https://oldschool.runescape.wiki/w/Tick_manipulation}
  */
 
 export class TickQueue {
@@ -103,7 +93,6 @@ export class TickQueue {
     public currentTick: number = 0;
     /** List of queued tasks */
     private tasks: TickTask[] = [];
-    private actionTimer = new ActionTimer();
     private readonly interruptions: Subscription;
     /**
      * Creates a new TickQueue for the given actor
@@ -159,7 +148,7 @@ export class TickQueue {
      * ```
      */
     public async requestTicks(options: RequestTickOptions): Promise<void> {
-        const { ticks, type = QueueType.NORMAL, useGlobalTimer = false } = options;
+        const { ticks, type = QueueType.NORMAL } = options;
 
         // Handle STRONG tasks entering queue
         if (type === QueueType.STRONG) {
@@ -176,10 +165,6 @@ export class TickQueue {
         if (type === QueueType.SOFT && isPlayer(this.actor)) {
             // Force close modal interfaces immediately
             this.actor.interfaceState.closeAllSlots();
-        }
-
-        if (useGlobalTimer) {
-            this.actionTimer.setTimer(ticks);
         }
 
         let resolveFunc: () => void;
@@ -199,7 +184,6 @@ export class TickQueue {
             reject: rejectFunc!,
             type,
             startTick: this.currentTick,
-            useGlobalTimer,
         };
 
         this.tasks.push(task);
@@ -217,8 +201,6 @@ export class TickQueue {
      */
     public tick(): void {
         this.currentTick++;
-
-        this.actionTimer.tick();
 
         // A strong task present at the start of the tick clears any queued weak tasks
         if (this.hasStrongTask()) {
@@ -261,16 +243,7 @@ export class TickQueue {
     }
 
     private shouldCompleteTask(task: TickTask): boolean {
-        const elapsed = this.currentTick - task.startTick;
-        if (elapsed < task.ticks) {
-            return false;
-        }
-
-        if (task.useGlobalTimer) {
-            return !this.actionTimer.isActive();
-        }
-
-        return true;
+        return this.currentTick - task.startTick >= task.ticks;
     }
 
     /**

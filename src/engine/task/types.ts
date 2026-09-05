@@ -30,18 +30,6 @@ export enum TaskStackGroup {
 }
 
 /**
- * An enum to control the different breaking modes for tasks.
- *
- * @author jameskmonger
- */
-export enum TaskBreakType {
-    /**
-     * This task gets stopped when the player moves
-     */
-    ON_MOVE,
-}
-
-/**
  * The configuration options for a Task.
  *
  * All options are optional as they have default values.
@@ -59,11 +47,6 @@ export type TaskConfig = Partial<
          * The stack group for this task.
          */
         stackGroup: string;
-
-        /**
-         * Conditions under which the task should be broken.
-         */
-        breakTypes: TaskBreakType[];
 
         /**
          * The number of ticks between each execution of the task.

@@ -1,14 +1,6 @@
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { TaskExecutor } from '@engine/action/hook/task';
 import type { Actor } from '@engine/world/actor/actor';
-import { isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
-import type { Subscription } from 'rxjs';
-
-/**
- * The priority of an queueable action within the pipeline.
- */
-export type ActionStrength = 'weak' | 'normal' | 'strong';
 
 /**
  * Content action type definitions.
@@ -37,17 +29,6 @@ export type ActionType =
     | 'region_change'
     | 'equipment_change'
     | 'prayer';
-
-export const gentleActions: ActionType[] = [
-    'button',
-    'widget_interaction',
-    'player_init',
-    'npc_init',
-    'move_item',
-    'item_swap',
-    'player_command',
-    'region_change',
-];
 
 /**
  * Methods in which action hooks in progress may be cancelled.
@@ -81,13 +62,7 @@ export interface RunnableHooks<T = any> {
 export class ActionPipeline {
     private static pipes = new Map<string, ActionPipeHandler>();
 
-    private runningTasks: TaskExecutor<any>[] = [];
-    private canceling: boolean = false;
-    private movementSubscription: Subscription;
-
-    public constructor(public readonly actor: Actor) {
-        this.movementSubscription = this.actor.walkingQueue.movementQueued$.subscribe(async () => this.cancelRunningTasks());
-    }
+    public constructor(public readonly actor: Actor) {}
 
     public static getPipe(action: ActionType): ActionPipeHandler | null {
         return ActionPipeline.pipes.get(action) || null;
@@ -95,10 +70,6 @@ export class ActionPipeline {
 
     public static register(action: ActionType, actionPipeHandlerFn: ActionPipeHandler): void {
         ActionPipeline.pipes.set(action.toString(), actionPipeHandlerFn);
-    }
-
-    public shutdown(): void {
-        this.movementSubscription.unsubscribe();
     }
 
     public async call(action: ActionType, ...args: any[]): Promise<void> {
@@ -115,43 +86,19 @@ export class ActionPipeline {
         }
     }
 
-    public async cancelRunningTasks(): Promise<void> {
-        if (this.canceling || !this.runningTasks || this.runningTasks.length === 0) {
-            return;
-        }
-
-        this.canceling = true;
-
-        for (const runningTask of this.runningTasks) {
-            if (runningTask.running) {
-                await runningTask.stop();
-            }
-        }
-
-        // Remove all tasks
-        this.runningTasks = [];
-        this.canceling = false;
-    }
-
-    private async runActionHandler(actionHandler: any, args: any[]): Promise<void> {
-        const runnableHooks: RunnableHooks | null | undefined = await actionHandler(...args);
+    private async runActionHandler(actionHandler: ActionPipeHandler, args: any[]): Promise<void> {
+        const runnableHooks = (await actionHandler(...args)) as RunnableHooks | null | undefined;
 
         if (!runnableHooks?.hooks || runnableHooks.hooks.length === 0) {
             return;
         }
 
-        for (let i = 0; i < runnableHooks.hooks.length; i++) {
-            const hook = runnableHooks.hooks[i];
-            if (!hook) {
+        for (const hook of runnableHooks.hooks) {
+            if (!hook?.handler) {
                 continue;
             }
 
-            // Some actions are non-cancelling
-            if (gentleActions.indexOf(hook.type) === -1) {
-                await this.cancelRunningTasks();
-            }
-
-            await this.runHook(hook, runnableHooks.action);
+            await hook.handler(runnableHooks.action);
             if (!hook.multi) {
                 // If the highest priority hook does not allow other hooks
                 // to run during this same action, then return here to break
@@ -159,37 +106,5 @@ export class ActionPipeline {
                 return;
             }
         }
-    }
-
-    private async runHook(actionHook: ActionHook, action: any): Promise<void> {
-        const { handler, task } = actionHook;
-
-        if (task) {
-            // Schedule task-based hook
-            const taskExecutor = new TaskExecutor(this.actor, task, actionHook, action);
-            this.runningTasks.push(taskExecutor);
-
-            // Run the task until complete
-            await taskExecutor.run();
-
-            // Cleanup and remove the task once completed
-            const taskIdx = this.runningTasks.findIndex(task => task.taskId === taskExecutor.taskId);
-            if (taskIdx !== -1) {
-                this.runningTasks.splice(taskIdx, 1);
-            }
-        } else if (handler) {
-            // Run basic hook
-            await handler(action);
-        }
-    }
-
-    public get paused(): boolean {
-        if (isPlayer(this.actor)) {
-            if (this.actor.interfaceState.widgetOpen()) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

@@ -1,5 +1,4 @@
-import type { ActionStrength, ActionType } from '@engine/action/action-pipeline';
-import type { HookTask } from '@engine/action/hook/task';
+import type { ActionType } from '@engine/action/action-pipeline';
 import type { QuestKey } from '@engine/config/quest-config';
 import { actionHookMap } from '@engine/plugins/loader';
 
@@ -22,14 +21,10 @@ export interface ActionHook<A = any, H = any> {
     multi?: boolean;
     // The action's priority over other actions
     priority?: number;
-    // The strength of the action hook
-    strength?: ActionStrength;
     // [optional] Quest requirements that must be completed in order to run this hook
     questRequirement?: QuestRequirement;
     // [optional] The action function to be performed
     handler?: H;
-    // [optional] The task to be performed
-    task?: HookTask<A>;
 }
 
 /**

@@ -355,7 +355,6 @@ export class Player extends Actor {
         this.actionsCancelled.complete();
         this.walkingQueue.movementEvent.complete();
         this.walkingQueue.movementQueued.complete();
-        this.actionPipeline.shutdown();
         this.outgoingPackets.logout();
         this.instance = null;
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this);

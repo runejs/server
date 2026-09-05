@@ -1,33 +1,24 @@
-import type { TaskExecutor } from '@engine/action/hook/task';
 import type { MagicOnNPCAction, MagicOnNPCActionHook } from '@engine/action/pipe/magic-on-npc.action';
-import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
 
 const buttonIds: number[] = [
     0, // Home Teleport
 ];
 
-function attack_target(player: Player, elapsedTicks: number): boolean {
-    logger.info('attacking?');
-    return true;
-}
-
 const spells = ['Wind Strike', 'Confuse', 'Water Strike', 'unknown?', 'Earth Strike'];
-export const activate = (task: TaskExecutor<MagicOnNPCAction>, elapsedTicks: number = 0) => {
-    const { npc, player, widgetId, buttonId } = task.actionData;
 
-    const attackerX = player.position.x;
-    const attackerY = player.position.y;
-    const victimX = npc.position.x;
-    const victimY = npc.position.y;
-    const offsetX = victimY - attackerY;
-    const offsetY = victimX - attackerX;
+/**
+ * A placeholder: the projectile is sent and nothing else happens. Magic combat is not implemented.
+ */
+const castOnNpc = ({ npc, player, buttonId }: MagicOnNPCAction): void => {
+    const offsetX = npc.position.y - player.position.y;
+    const offsetY = npc.position.x - player.position.x;
 
     player.walkingQueue.clear();
 
-    //npc world index would be -1 for players
+    // npc world index would be -1 for players
     player.outgoingPackets.sendProjectile(player.position, offsetX, offsetY, 250, 40, 36, 100, npc.worldIndex + 1, 1);
-    console.info(`${player.username} smites ${npc.name} with ${spells[buttonId]}`);
+    logger.info(`${player.username} smites ${npc.name} with ${spells[buttonId]}`);
 };
 
 export default {
@@ -36,9 +27,6 @@ export default {
         type: 'magic_on_npc',
         widgetId: 192,
         buttonIds: buttonIds,
-        task: {
-            activate,
-            interval: 0,
-        },
+        handler: castOnNpc,
     } as MagicOnNPCActionHook,
 };

@@ -291,39 +291,6 @@ describe('TickQueue', () => {
         });
     });
 
-    describe('when using the global timer', () => {
-        it('should not complete the task while the timer is still active', async () => {
-            const task = track(queue.requestTicks({ ticks: 2, useGlobalTimer: true }));
-
-            queue.tick();
-            await flushPromises();
-
-            expect(task.resolved).toBe(false);
-        });
-
-        it('should complete the task once the timer has run down', async () => {
-            const task = track(queue.requestTicks({ ticks: 2, useGlobalTimer: true }));
-
-            queue.tick();
-            queue.tick();
-            await flushPromises();
-
-            expect(task.resolved).toBe(true);
-        });
-
-        describe('and a second task overwrites the shared timer', () => {
-            it('should hold back the first task past its own tick count', async () => {
-                const first = track(queue.requestTicks({ ticks: 1, useGlobalTimer: true }));
-                track(queue.requestTicks({ ticks: 5, useGlobalTimer: true }));
-
-                queue.tick();
-                await flushPromises();
-
-                expect(first.resolved).toBe(false);
-            });
-        });
-    });
-
     describe('when the actor is destroyed', () => {
         it('should reject every queued task', async () => {
             const first = track(queue.requestTicks({ ticks: 5 }));
@@ -386,35 +353,6 @@ describe('TickQueue', () => {
                 await flushPromises();
 
                 expect([first.resolved, second.resolved]).toEqual([true, false]);
-            });
-        });
-
-        // "While timers continue to tick down, they will pause once the timer reaches 0, until the
-        // delay ends. It is unable to execute the script behind the timer itself while a delay
-        // exists." See docs/delays.md.
-        describe('when a global timer task is delayed', () => {
-            it('should not execute until the delay ends', async () => {
-                isDelayedMock.mockReturnValue(true);
-                const task = track(queue.requestTicks({ ticks: 1, useGlobalTimer: true }));
-
-                queue.tick();
-                queue.tick();
-                queue.tick();
-                await flushPromises();
-
-                expect(task.resolved).toBe(false);
-            });
-
-            it('should execute once the delay ends', async () => {
-                isDelayedMock.mockReturnValue(true);
-                const task = track(queue.requestTicks({ ticks: 1, useGlobalTimer: true }));
-
-                queue.tick();
-                isDelayedMock.mockReturnValue(false);
-                queue.tick();
-                await flushPromises();
-
-                expect(task.resolved).toBe(true);
             });
         });
     });

@@ -6,7 +6,6 @@ describe('Task', () => {
     // stacking mechanics are tested in the scheduler
     const stackType = TaskStackType.NEVER;
     const stackGroup = 'foo';
-    const breakType = [];
 
     describe('when interval is 0', () => {
         const interval = 0;
@@ -20,7 +19,7 @@ describe('Task', () => {
         describe('and repeat is true', () => {
             const repeat = false;
             beforeEach(() => {
-                ({ task, executeMock } = createMockTask(interval, stackType, stackGroup, immediate, breakType, repeat));
+                ({ task, executeMock } = createMockTask(interval, stackType, stackGroup, immediate, repeat));
             });
 
             describe('when ticked once', () => {
@@ -48,7 +47,7 @@ describe('Task', () => {
         describe('and repeat is false', () => {
             const repeat = false;
             beforeEach(() => {
-                ({ task, executeMock } = createMockTask(interval, stackType, stackGroup, immediate, breakType, repeat));
+                ({ task, executeMock } = createMockTask(interval, stackType, stackGroup, immediate, repeat));
             });
 
             describe('when ticked once', () => {
@@ -87,7 +86,7 @@ describe('Task', () => {
             const immediate = true;
 
             beforeEach(() => {
-                ({ task, executeMock } = createMockTask(interval, stackType, stackGroup, immediate, breakType, repeat));
+                ({ task, executeMock } = createMockTask(interval, stackType, stackGroup, immediate, repeat));
             });
 
             describe('when ticked once', () => {
@@ -117,7 +116,7 @@ describe('Task', () => {
             const immediate = false;
 
             beforeEach(() => {
-                ({ task, executeMock } = createMockTask(interval, stackType, stackGroup, immediate, breakType, repeat));
+                ({ task, executeMock } = createMockTask(interval, stackType, stackGroup, immediate, repeat));
             });
 
             describe('when ticked once', () => {

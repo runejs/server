@@ -1,4 +1,4 @@
-import type { TaskBreakType, TaskConfig } from './types';
+import type { TaskConfig } from './types';
 import { TaskStackGroup, TaskStackType } from './types';
 
 const DEFAULT_TASK_CONFIG: Required<TaskConfig> = {
@@ -6,7 +6,6 @@ const DEFAULT_TASK_CONFIG: Required<TaskConfig> = {
     stackType: TaskStackType.STACK,
     stackGroup: TaskStackGroup.ACTION,
     immediate: false,
-    breakTypes: [],
     repeat: true,
 };
 
@@ -52,11 +51,6 @@ export abstract class Task {
     public readonly stackGroup: string;
 
     /**
-     * Conditions under which the task should be broken.
-     */
-    public readonly breakTypes: TaskBreakType[];
-
-    /**
      * The number of ticks between each execution of the task.
      */
     private interval: number;
@@ -85,7 +79,6 @@ export abstract class Task {
 
         const immediate = readConfigValue('immediate', config);
         this.ticksRemaining = immediate ? 0 : this.interval;
-        this.breakTypes = readConfigValue('breakTypes', config);
         this.repeat = readConfigValue('repeat', config);
     }
 
@@ -98,17 +91,6 @@ export abstract class Task {
      *              https://github.com/microsoft/TypeScript/issues/21388#issuecomment-360214959
      */
     public abstract execute(): void;
-
-    /**
-     * Whether this task breaks on the specified {@link TaskBreakType}.
-     *
-     * @param breakType the break type to check
-     *
-     * @returns true if the task breaks on the specified break type
-     */
-    public breaksOn(breakType: TaskBreakType): boolean {
-        return this.breakTypes.includes(breakType);
-    }
 
     /**
      * Stop the task from executing.
