@@ -1,9 +1,11 @@
 import type { magiconnpcActionHandler } from '@engine/action/pipe/magic-on-npc.action';
+import type { magicOnPlayerActionHandler } from '@engine/action/pipe/magic-on-player.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { inMultiwayArea } from './core/areas';
 import { startCombat } from './core/combat-loop';
 import { isDying, underAttackBy } from './core/combat-state';
 import { npcDetailsOf } from './core/npc-details';
+import { canAttackPlayer, pvpStrategy } from './core/pvp';
 import { SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
 import { magic } from './core/strategies/magic';
 
@@ -35,9 +37,23 @@ const cast: magiconnpcActionHandler = ({ player, npc, buttonId }) => {
     startCombat(player, npc, magic(spell));
 };
 
+/**
+ * A combat spell cast on another player: the Wilderness rules, then one cast under them.
+ */
+const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, buttonId }) => {
+    const spell = spellByButton(buttonId);
+    if (!spell || !canCast(player, spell) || !canAttackPlayer(player, otherPlayer)) {
+        return;
+    }
+    startCombat(player, otherPlayer, pvpStrategy(player, otherPlayer, magic(spell)));
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:combat_magic',
-    hooks: [{ type: 'magic_on_npc', widgetIds: [SPELLBOOK_WIDGET], handler: cast }],
+    hooks: [
+        { type: 'magic_on_npc', widgetIds: [SPELLBOOK_WIDGET], handler: cast },
+        { type: 'magic_on_player', widgetIds: [SPELLBOOK_WIDGET], handler: castOnPlayer },
+    ],
 };
 
 export default plugin;

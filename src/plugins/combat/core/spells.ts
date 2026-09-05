@@ -1,5 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
+import type { SkillName } from '@engine/world/actor/skills';
 import * as table from '../../../../data/config/combat-spells.json';
 import { wieldedWeapon } from './weapons';
 
@@ -16,9 +17,18 @@ export interface CombatSpell {
     runes: Record<string, number>;
     // Magic experience for the cast itself, before the damage's
     experience: number;
-    maxHit: number;
+    // The most the spell can hit; a spell without one does no damage and shows no splat, only its effect
+    maxHit?: number;
+    // The cast animation when it is not the book's usual one
+    animation?: number;
     // The graphic over the caster, the one that flies, and the one on the target
     graphics: { cast: number; projectile: number; impact: number };
+    // A curse: the skill it lowers, by a constant plus a percentage of the target's base level
+    drain?: { skill: SkillName; constant: number; percent: number };
+    // A binding: how many ticks the target is held for
+    freeze?: number;
+    // Whether a staff may be set to cast it; the curses and bindings cannot
+    autocast?: boolean;
 }
 
 const config = table as unknown as { widget: number; animation: number; splash: number; spells: CombatSpell[] };
@@ -27,6 +37,11 @@ export const SPELLBOOK_WIDGET = config.widget;
 export const CAST_ANIMATION = config.animation;
 export const SPLASH_GRAPHIC = config.splash;
 export const combatSpells: readonly CombatSpell[] = config.spells;
+
+/**
+ * The spells a staff may autocast, in the order the autocast list shows them.
+ */
+export const autocastSpells: readonly CombatSpell[] = combatSpells.filter(spell => spell.autocast !== false);
 
 export const spellByButton = (button: number): CombatSpell | undefined => combatSpells.find(spell => spell.button === button);
 export const spellByKey = (key: string): CombatSpell | undefined => combatSpells.find(spell => spell.key === key);

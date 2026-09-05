@@ -42,6 +42,7 @@ export abstract class Actor {
     public readonly bank: ItemContainer = new ItemContainer(376);
     public readonly actionPipeline = new ActionPipeline(this);
     public readonly delayManager = new DelayManager(this);
+    private frozenUntil = Number.NEGATIVE_INFINITY;
 
     private readonly interruptions = new Subject<Interruption>();
 
@@ -321,12 +322,29 @@ export abstract class Actor {
     }
 
     public canMove(): boolean {
-        if (this.delayManager.isDelayed()) {
+        if (this.delayManager.isDelayed() || this.isFrozen()) {
             return false;
         }
-        // In the future, there will undoubtedly be various reasons for the
-        // actor to not be able to move, but for now we are returning true.
         return true;
+    }
+
+    /**
+     * Holds the actor where they stand for the given ticks, as a binding spell does. They may still act and
+     * fight; only their feet are held.
+     */
+    public freeze(ticks: number): void {
+        this.frozenUntil = this.tickQueue.currentTick + ticks;
+    }
+
+    public isFrozen(): boolean {
+        return this.tickQueue.currentTick < this.frozenUntil;
+    }
+
+    /**
+     * The tick the actor may move again after a freeze; the actor is frozen while the current tick is below it.
+     */
+    public get frozenUntilTick(): number {
+        return this.frozenUntil;
     }
 
     /**

@@ -11,6 +11,7 @@ import type { ItemOnPlayerActionHook } from '@engine/action/pipe/item-on-player.
 import type { ItemOnWorldItemActionHook } from '@engine/action/pipe/item-on-world-item.action';
 import type { ItemSwapActionHook } from '@engine/action/pipe/item-swap.action';
 import type { MagicOnNPCActionHook } from '@engine/action/pipe/magic-on-npc.action';
+import type { MagicOnPlayerActionHook } from '@engine/action/pipe/magic-on-player.action';
 import type { MoveItemActionHook } from '@engine/action/pipe/move-item.action';
 import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
 import type { NpcInitActionHook } from '@engine/action/pipe/npc-init.action';
@@ -50,6 +51,7 @@ export type PluginHook =
     | HookOf<'move_item', MoveItemActionHook>
     | HookOf<'spawned_item_interaction', SpawnedItemInteractionHook>
     | HookOf<'magic_on_npc', MagicOnNPCActionHook>
+    | HookOf<'magic_on_player', MagicOnPlayerActionHook>
     | HookOf<'player_init', PlayerInitActionHook>
     | HookOf<'player_command', PlayerCommandActionHook>
     | HookOf<'player_interaction', PlayerInteractionActionHook>

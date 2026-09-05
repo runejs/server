@@ -2,7 +2,7 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { showAttackStyleTab } from './attack-styles.plugin';
 import { AUTOCAST_CANCEL, AUTOCAST_CHOICE_WIDGET, setAutocast } from './core/autocast';
-import { canCast, combatSpells } from './core/spells';
+import { autocastSpells, canCast } from './core/spells';
 
 /**
  * The spell list a staff's Spell style opens: its buttons are the combat spells in spellbook order, and
@@ -14,7 +14,7 @@ const choose: buttonActionHandler = ({ player, buttonId }) => {
         showAttackStyleTab(player);
         return;
     }
-    const spell = combatSpells[buttonId];
+    const spell = autocastSpells[buttonId];
     if (!spell || !canCast(player, spell)) {
         return;
     }

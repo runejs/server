@@ -3,6 +3,7 @@ import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import { Skill } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
 import { clearAutocast } from '../autocast';
+import { applySpellEffects, spellEffectAllowed } from '../effects';
 import { magicHitDelay } from '../formulas';
 import { queueHit } from '../hits';
 import { fireProjectile } from '../projectiles';
@@ -31,8 +32,9 @@ const IMPACT_HEIGHT = 124;
  * One cast of a spell at a target: walk to within ten tiles with a line of sight, take the runes, play the
  * cast, send the projectile, and queue the hit for its flight. A failed roll is a splash: the splash graphic
  * on the target and no splat, but the target is attacked all the same and fights back. A roll that succeeds
- * but does no damage is a zero, shown as one. Without autocast a cast is one
- * cast, so the fight ends with it.
+ * but does no damage is a zero, shown as one. A curse or a binding has no damage to show: on a successful roll
+ * its effect takes at once, as the game applies it, and the target shows only the impact graphic. Without
+ * autocast a cast is one cast, so the fight ends with it.
  */
 export interface MagicOptions {
     // Keep casting every five ticks, as a staff set to autocast does, rather than ending after one
@@ -55,22 +57,29 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
             }
             return false;
         }
+        if (!spellEffectAllowed(attacker, target, spell)) {
+            return false;
+        }
         consumeRunes(attacker, spell);
         attacker.skills.addExp(Skill.MAGIC, spell.experience);
 
         const distance = distanceToFootprint(attacker, target);
         const delay = magicHitDelay(distance);
-        attacker.playAnimation(CAST_ANIMATION);
+        attacker.playAnimation(spell.animation ?? CAST_ANIMATION);
         attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
         fireProjectile(attacker, target, spell.graphics.projectile, distance);
 
-        const hit = await resolveSwing(attacker, target, playerMagicRoll(attacker, spell.maxHit), 'magic', delay);
+        const hit = await resolveSwing(attacker, target, playerMagicRoll(attacker, spell.maxHit ?? 0), 'magic', delay);
         const landingCycles = delay * 30;
         if (!hit.accurate) {
             hit.splat = false;
             target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
         } else {
             target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
+            applySpellEffects(target, spell);
+            if (spell.maxHit === undefined) {
+                hit.splat = false;
+            }
         }
         queueHit(target, hit);
         return options.autocast ? undefined : false;

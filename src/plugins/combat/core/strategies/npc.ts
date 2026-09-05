@@ -5,6 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, underAttackBy } from '../combat-state';
+import { applySpellEffects, isDrained } from '../effects';
 import { magicHitDelay, rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
 import { npcDetailsOf } from '../npc-details';
@@ -76,7 +77,8 @@ const IMPACT_HEIGHT = 124;
 
 /**
  * An NPC's spell, the one its config names: the cast graphic over it, the projectile, and the hit queued
- * for the flight with the impact on the target, or the splash and no splat when the roll fails.
+ * for the flight with the impact on the target, or the splash and no splat when the roll fails. A curse or a
+ * binding takes at once on a successful roll, and is not cast at all while the target is still under one.
  */
 const castSpell = async (npc: Npc, target: Actor): Promise<void> => {
     const combat = npcDetailsOf(npc)?.combat;
@@ -84,18 +86,25 @@ const castSpell = async (npc: Npc, target: Actor): Promise<void> => {
     if (!spell) {
         return;
     }
+    if ((spell.freeze && target.isFrozen()) || (spell.drain && isDrained(target, spell.drain.skill))) {
+        return;
+    }
     const distance = distanceToFootprint(npc, target);
     const delay = magicHitDelay(distance);
     npc.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
     fireProjectile(npc, target, spell.graphics.projectile, distance);
 
-    const hit = await resolveSwing(npc, target, npcMagicRoll(npc, spell.maxHit), 'magic', delay);
+    const hit = await resolveSwing(npc, target, npcMagicRoll(npc, spell.maxHit ?? 0), 'magic', delay);
     const landingCycles = delay * 30;
     if (!hit.accurate) {
         hit.splat = false;
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
     } else {
         target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
+        applySpellEffects(target, spell);
+        if (spell.maxHit === undefined) {
+            hit.splat = false;
+        }
     }
     queueHit(target, hit);
 };

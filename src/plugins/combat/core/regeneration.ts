@@ -1,9 +1,16 @@
 import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { Skill } from '@engine/world/actor/skills';
-import { isPlayer } from '@engine/world/actor/util';
+import { Skill, type SkillName } from '@engine/world/actor/skills';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { isPraying } from '../prayer/prayers';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from './combat-state';
+import { baseLevelOf } from './effects';
+
+/**
+ * The stats a curse can lower on an NPC, which come back with its hitpoints.
+ */
+const NPC_COMBAT_SKILLS: readonly SkillName[] = ['attack', 'strength', 'defence', 'magic', 'ranged'];
 
 /**
  * One hitpoint comes back every minute, and every other stat moves one point towards its level in the same
@@ -59,6 +66,21 @@ const regenerateHitpoints = async (actor: Actor, run: number): Promise<void> => 
         const hitpoints = hitpointsOf(actor);
         if (hitpoints < maxHitpointsOf(actor)) {
             setHitpoints(actor, hitpoints + 1);
+        }
+        if (isNpc(actor)) {
+            restoreNpcStats(actor);
+        }
+    }
+};
+
+/**
+ * An NPC's lowered stats come back a point a run of the same timer, as the game's NPC regeneration does.
+ */
+const restoreNpcStats = (npc: Npc): void => {
+    for (const skill of NPC_COMBAT_SKILLS) {
+        const level = npc.skills.get(skill).level;
+        if (level < baseLevelOf(npc, skill)) {
+            npc.skills.setLevel(skill, level + 1);
         }
     }
 };

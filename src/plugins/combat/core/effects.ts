@@ -1,0 +1,94 @@
+import type { Actor } from '@engine/world/actor/actor';
+import type { Player } from '@engine/world/actor/player/player';
+import type { SkillName } from '@engine/world/actor/skills';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { protectsFrom } from '../prayer/prayers';
+import { npcDetailsOf } from './npc-details';
+import type { CombatSpell } from './spells';
+
+/**
+ * The effects of the curse and binding spells, as `player_magic.rs2` and `npc_combat_magic.rs2` have them: a
+ * curse lowers a stat once, by a constant plus a share of the base level, and not again until it has come back;
+ * a binding holds the target's feet for its ticks, and for five ticks after that the target is immune to another.
+ */
+const FREEZE_IMMUNITY_TICKS = 5;
+
+/**
+ * The level a stat comes back to: a player's from their experience, an NPC's from its config.
+ */
+export const baseLevelOf = (actor: Actor, skill: SkillName): number => {
+    if (isPlayer(actor)) {
+        return actor.skills.getLevelForExp(actor.skills.get(skill).exp);
+    }
+    if (isNpc(actor)) {
+        return npcDetailsOf(actor)?.skills?.[skill] ?? 1;
+    }
+    return actor.skills.get(skill).level;
+};
+
+export const isDrained = (actor: Actor, skill: SkillName): boolean => actor.skills.get(skill).level < baseLevelOf(actor, skill);
+
+/**
+ * Lowers the stat by the constant plus the percentage of the base level, never below zero, as `stat_sub`.
+ */
+export const drainStat = (actor: Actor, skill: SkillName, constant: number, percent: number): void => {
+    const current = actor.skills.get(skill).level;
+    const lowered = Math.max(0, current - Math.floor(constant + (baseLevelOf(actor, skill) * percent) / 100));
+    actor.skills.setLevel(skill, lowered);
+    if (isPlayer(actor)) {
+        actor.outgoingPackets.updateSkill(actor.skills.getSkillId(skill), lowered, actor.skills.get(skill).exp);
+    }
+};
+
+/**
+ * Whether the target is within the ticks after a freeze in which another cannot take.
+ */
+export const isImmuneToFreeze = (target: Actor): boolean =>
+    !target.isFrozen() && target.tickQueue.currentTick < target.frozenUntilTick + FREEZE_IMMUNITY_TICKS;
+
+/**
+ * Whether the spell's effect could take on the target now, telling the caster why not: a stat already lowered,
+ * a target already held or just released.
+ */
+export const spellEffectAllowed = (caster: Player, target: Actor, spell: CombatSpell): boolean => {
+    if (spell.freeze) {
+        if (target.isFrozen()) {
+            caster.sendMessage('Your target is already held by a magical force.');
+            return false;
+        }
+        if (isImmuneToFreeze(target)) {
+            caster.sendMessage('Your target is currently immune to that spell.');
+            return false;
+        }
+    }
+    if (spell.drain && isDrained(target, spell.drain.skill)) {
+        // The game's own wording differs between the two low curses and the rest, and Confuse on a player
+        // carried a second full stop
+        const lowered = spell.key === 'rs:confuse' || spell.key === 'rs:weaken';
+        const stop = spell.key === 'rs:confuse' && isPlayer(target) ? '..' : '.';
+        caster.sendMessage(`Your foe's ${spell.drain.skill} has already been ${lowered ? 'lowered' : 'weakened'}${stop}`);
+        return false;
+    }
+    return true;
+};
+
+/**
+ * The spell has landed: the curse takes, the binding holds. An NPC is held a tick longer, as the game holds it;
+ * a player protecting from magic is held half as long.
+ */
+export const applySpellEffects = (target: Actor, spell: CombatSpell): void => {
+    if (spell.drain && !isDrained(target, spell.drain.skill)) {
+        drainStat(target, spell.drain.skill, spell.drain.constant, spell.drain.percent);
+        if (isPlayer(target)) {
+            target.sendMessage('You feel weakened.');
+        }
+    }
+    if (spell.freeze) {
+        target.walkingQueue.clear();
+        if (isNpc(target)) {
+            target.freeze(spell.freeze + 1);
+        } else {
+            target.freeze(isPlayer(target) && protectsFrom(target, 'magic') ? Math.floor(spell.freeze / 2) : spell.freeze);
+        }
+    }
+};

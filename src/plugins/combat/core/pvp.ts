@@ -46,11 +46,10 @@ export const canAttackPlayer = (player: Player, other: Player): boolean => {
 export const deservesSkull = (player: Player, other: Player): boolean => !combatStateOf(player).attackers.has(other);
 
 /**
- * How a player fights another: their usual strategy, with the Wilderness rules checked again before every
- * swing, and the skull put on the first unprovoked one.
+ * How a player fights another: their usual strategy, or the one given (a spell from the book), with the
+ * Wilderness rules checked again before every swing, and the skull put on the first unprovoked one.
  */
-export const pvpStrategy = (player: Player, other: Player): AttackStrategy => {
-    const strategy = playerStrategy(player);
+export const pvpStrategy = (player: Player, other: Player, strategy: AttackStrategy = playerStrategy(player)): AttackStrategy => {
     return {
         ...strategy,
         check: (attacker: Actor, target: Actor): 'attack' | 'wait' | 'end' => {

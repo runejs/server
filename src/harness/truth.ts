@@ -22,6 +22,9 @@ export interface NpcTruth {
     dying: boolean;
     /** The key of the actor the NPC is fighting, or the player's name */
     target: string | null;
+    /** Current levels of the combat stats, which a curse lowers */
+    skills: Record<string, number>;
+    frozen: boolean;
 }
 
 export interface PlayerTruth {
@@ -40,6 +43,7 @@ export interface PlayerTruth {
             poison: number;
             skulled: boolean;
             wildernessLevel: number;
+            frozen: boolean;
         };
         prayers: string[];
     };
@@ -73,6 +77,10 @@ export const playerTruth = (player: Player): PlayerTruth => {
         maxHitpoints: maxHitpointsOf(npc),
         dying: isDying(npc),
         target: targetName(npc.metadata.combat?.target ?? null),
+        skills: Object.fromEntries(
+            (['attack', 'strength', 'defence', 'magic', 'ranged'] as const).map(skill => [skill, npc.skills.get(skill).level]),
+        ),
+        frozen: npc.isFrozen(),
     }));
 
     return {
@@ -93,6 +101,7 @@ export const playerTruth = (player: Player): PlayerTruth => {
                 poison: player.metadata.combat?.poison ?? 0,
                 skulled: isSkulled(player),
                 wildernessLevel: wildernessLevel(player.position),
+                frozen: player.isFrozen(),
             },
             prayers: activePrayers(player).map(prayer => prayer.key),
         },
