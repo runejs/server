@@ -57,7 +57,8 @@ import { PlayerSyncTask } from './sync/player-sync-task';
 
 export const playerOptions: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }[] = [
     {
-        option: 'Yeet',
+        // The client itself puts Attack on the left click for players of no higher combat level
+        option: 'Attack',
         index: 1,
         placement: 'TOP',
     },
@@ -129,6 +130,10 @@ export class Player extends Actor {
      * flags the appearance.
      */
     public headIcon: number = -1;
+    /**
+     * The skull over a player who attacked another unprovoked; -1 for none.
+     */
+    public skullIcon: number = -1;
     public sessionMetadata: { [key: string]: any } = {};
     public quests: PlayerQuest[] = [];
     public musicTracks: Array<number> = [0, 400, 547, 321];

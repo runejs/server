@@ -3,6 +3,7 @@ import { random, randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Position } from '@engine/world/position';
+import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, underAttackBy } from '../combat-state';
 import { magicHitDelay, rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
@@ -136,13 +137,15 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 retreat(npc, target);
                 return 'end';
             }
-            // Single-way combat: a target another NPC is fighting is left alone
-            if (underAttackBy(target).some(other => other !== attacker && other.type === 'npc')) {
-                return 'end';
-            }
-            // And an NPC another player has just hit holds its target without swinging
-            if (underAttackBy(attacker).some(other => other !== target && other.type === 'player')) {
-                return 'wait';
+            if (!inMultiwayArea(npc.position)) {
+                // Single-way combat: a target someone else is fighting, NPC or player, is left alone
+                if (underAttackBy(target).some(other => other !== attacker)) {
+                    return 'end';
+                }
+                // And an NPC another player has just hit holds its target without swinging
+                if (underAttackBy(attacker).some(other => other !== target && other.type === 'player')) {
+                    return 'wait';
+                }
             }
             return 'attack';
         },

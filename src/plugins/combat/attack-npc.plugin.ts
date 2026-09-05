@@ -2,6 +2,7 @@ import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.acti
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
+import { inMultiwayArea } from './core/areas';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying, underAttackBy } from './core/combat-state';
 import { npcDetailsOf } from './core/npc-details';
@@ -18,14 +19,16 @@ const attack: npcInteractionActionHandler = ({ player, npc }) => {
     if (isDying(npc)) {
         return;
     }
-    // Single-way combat, the rule everywhere but multi-combat areas
-    if (underAttackBy(player).some(attacker => attacker !== npc)) {
-        player.sendMessage("I'm already under attack!");
-        return;
-    }
-    if (underAttackBy(npc).some(attacker => attacker !== player)) {
-        player.sendMessage('Someone else is fighting that.');
-        return;
+    // Single-way combat, the rule everywhere but the multi-way areas, judged where the NPC stands
+    if (!inMultiwayArea(npc.position)) {
+        if (underAttackBy(player).some(attacker => attacker !== npc)) {
+            player.sendMessage("I'm already under attack!");
+            return;
+        }
+        if (underAttackBy(npc).some(attacker => attacker !== player)) {
+            player.sendMessage('Someone else is fighting that.');
+            return;
+        }
     }
     startCombat(player, npc, playerStrategy(player));
 };

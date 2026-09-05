@@ -221,7 +221,7 @@ export class PlayerSyncTask extends SyncTask<void> {
             const equipment = player.equipment;
             const appearanceData = new ByteBuffer(500);
             appearanceData.put(player.appearance.gender); // Gender
-            appearanceData.put(-1); // Skull Icon
+            appearanceData.put(player.skullIcon);
             appearanceData.put(player.headIcon); // Prayer Icon
 
             if (player.savedMetadata.npcTransformation) {
@@ -334,7 +334,8 @@ export class PlayerSyncTask extends SyncTask<void> {
 
             appearanceData.put(stringToLong(player.username), 'LONG'); // Username
             appearanceData.put(player.skills.getCombatLevel()); // Combat Level
-            appearanceData.put(player.skills.getTotalLevel(), 'SHORT'); // Skill Level (Total Level)
+            // A skill total here makes the client show "(skill-N)" in place of the combat level; the game sends none
+            appearanceData.put(0, 'SHORT');
 
             const appearanceDataSize = appearanceData.writerIndex;
 

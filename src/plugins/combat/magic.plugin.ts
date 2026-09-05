@@ -1,5 +1,6 @@
 import type { magiconnpcActionHandler } from '@engine/action/pipe/magic-on-npc.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { inMultiwayArea } from './core/areas';
 import { startCombat } from './core/combat-loop';
 import { isDying, underAttackBy } from './core/combat-state';
 import { npcDetailsOf } from './core/npc-details';
@@ -21,13 +22,15 @@ const cast: magiconnpcActionHandler = ({ player, npc, buttonId }) => {
     if (isDying(npc) || !canCast(player, spell)) {
         return;
     }
-    if (underAttackBy(player).some(attacker => attacker !== npc)) {
-        player.sendMessage("I'm already under attack!");
-        return;
-    }
-    if (underAttackBy(npc).some(attacker => attacker !== player)) {
-        player.sendMessage('Someone else is fighting that.');
-        return;
+    if (!inMultiwayArea(npc.position)) {
+        if (underAttackBy(player).some(attacker => attacker !== npc)) {
+            player.sendMessage("I'm already under attack!");
+            return;
+        }
+        if (underAttackBy(npc).some(attacker => attacker !== player)) {
+            player.sendMessage('Someone else is fighting that.');
+            return;
+        }
     }
     startCombat(player, npc, magic(spell));
 };

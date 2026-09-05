@@ -2,6 +2,7 @@ import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { inMultiwayArea } from './areas';
 import { startCombat } from './combat-loop';
 import { inCombat, isDying, underAttackBy } from './combat-state';
 import { npcStrategy } from './strategies/npc';
@@ -25,7 +26,7 @@ export const huntTargets = (npc: Npc, radius: number): Player[] => {
         if (player.skills.getCombatLevel() > npc.combatLevel * 2) {
             return false;
         }
-        return underAttackBy(player).every(attacker => attacker === npc);
+        return inMultiwayArea(npc.position) || underAttackBy(player).every(attacker => attacker === npc);
     });
 };
 

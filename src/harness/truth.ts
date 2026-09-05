@@ -3,7 +3,9 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { skillDetails } from '@engine/world/actor/skills';
 import { isNpc } from '@engine/world/actor/util';
+import { wildernessLevel } from '@plugins/combat/core/areas';
 import { hitpointsOf, inCombat, isDying, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { isSkulled } from '@plugins/combat/core/skull';
 import { activePrayers } from '@plugins/combat/prayer/prayers';
 
 /**
@@ -29,7 +31,16 @@ export interface PlayerTruth {
         position: { x: number; y: number; level: number };
         inventory: Array<{ slot: number; itemId: number; amount: number }>;
         skills: Record<string, { level: number; exp: number }>;
-        combat: { inCombat: boolean; dying: boolean; target: string | null; hitpoints: number; maxHitpoints: number; poison: number };
+        combat: {
+            inCombat: boolean;
+            dying: boolean;
+            target: string | null;
+            hitpoints: number;
+            maxHitpoints: number;
+            poison: number;
+            skulled: boolean;
+            wildernessLevel: number;
+        };
         prayers: string[];
     };
     npcs: NpcTruth[];
@@ -80,6 +91,8 @@ export const playerTruth = (player: Player): PlayerTruth => {
                 hitpoints: hitpointsOf(player),
                 maxHitpoints: maxHitpointsOf(player),
                 poison: player.metadata.combat?.poison ?? 0,
+                skulled: isSkulled(player),
+                wildernessLevel: wildernessLevel(player.position),
             },
             prayers: activePrayers(player).map(prayer => prayer.key),
         },

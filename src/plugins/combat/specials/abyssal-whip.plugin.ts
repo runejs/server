@@ -6,8 +6,8 @@ import { playerMeleeRoll, resolveMelee } from '../core/rolls';
 import { registerSpecialAttack } from '../core/specials';
 
 /**
- * Energy Drain: a lash a quarter more accurate than a plain one, for half the bar. Against a player it also
- * takes a quarter of their run energy, which waits for player-versus-player combat.
+ * Energy Drain: a lash a quarter more accurate than a plain one, for half the bar. In the game it also takes
+ * run energy from a player it hits; the engine has no run energy yet, so that part waits for it.
  */
 const ANIMATION = 1658;
 const GRAPHIC = 341;

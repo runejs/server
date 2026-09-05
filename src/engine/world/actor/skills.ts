@@ -197,11 +197,14 @@ export class Skills extends SkillShortcuts {
         return this._values.map(skillValue => skillValue.level).reduce((accumulator, currentValue) => accumulator + currentValue);
     }
 
+    /**
+     * The combat level, from the levels the experience gives: a boost or a wound does not change it.
+     */
     public getCombatLevel(): number {
-        const combatLevel = (this.defence.level + this.hitpoints.level + Math.floor(this.prayer.level / 2)) * 0.25;
-        const melee = (this.attack.level + this.strength.level) * 0.325;
-        const ranger = this.ranged.level * 0.4875;
-        const mage = this.magic.level * 0.4875;
+        const combatLevel = (this.defence.levelForExp + this.hitpoints.levelForExp + Math.floor(this.prayer.levelForExp / 2)) * 0.25;
+        const melee = (this.attack.levelForExp + this.strength.levelForExp) * 0.325;
+        const ranger = this.ranged.levelForExp * 0.4875;
+        const mage = this.magic.levelForExp * 0.4875;
         return Math.floor(combatLevel + Math.max(melee, Math.max(ranger, mage)));
     }
 

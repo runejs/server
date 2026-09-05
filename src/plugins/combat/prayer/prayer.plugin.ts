@@ -42,9 +42,17 @@ const accuracy: combatModifierActionHandler = ({ attacker, defender, combatType,
     }
 };
 
-const maxHit: combatModifierActionHandler = ({ attacker, combatType, multipliers }) => {
+/**
+ * A player's protection prayer against another player takes forty percent off the hit instead.
+ */
+const PROTECTION_AGAINST_PLAYERS = 0.6;
+
+const maxHit: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
     if (isPlayer(attacker) && combatType === 'melee') {
         multipliers.push(prayerMultiplier(attacker, 'strength'));
+    }
+    if (isPlayer(attacker) && isPlayer(defender) && protectsFrom(defender, combatType)) {
+        multipliers.push(PROTECTION_AGAINST_PLAYERS);
     }
 };
 

@@ -65,11 +65,22 @@ export const divideOnDeath = (stacks: Stack[], keep: number): { kept: Item[]; lo
 export const keptCount = (player: Player, skulled = false): number =>
     (skulled ? 0 : ITEMS_KEPT) + (isPraying(player, 'protect_item') ? 1 : 0);
 
+export interface DeathDropOptions {
+    // Skulled: nothing is kept but what Protect Item saves
+    skulled?: boolean;
+    // A player who sees the drop before anyone else, as a killer does
+    owner?: Player;
+}
+
 /**
- * The death's drop: everything but the kept units falls where the player died, for anyone to take, with a set
- * of bones; the kept units come back in the inventory, worn or not.
+ * The death's drop: everything but the kept units falls where the player died, with a set of bones, for the
+ * owner first if there is one and then for anyone; the kept units come back in the inventory, worn or not.
  */
-export const dropOnDeath = (player: Player, where: Position, skulled = false): { kept: Item[]; lost: Item[] } => {
+export const dropOnDeath = (
+    player: Player,
+    where: Position,
+    { skulled = false, owner }: DeathDropOptions = {},
+): { kept: Item[]; lost: Item[] } => {
     const divided = divideOnDeath(carried(player), keptCount(player, skulled));
 
     player.inventory.clear();
@@ -77,11 +88,11 @@ export const dropOnDeath = (player: Player, where: Position, skulled = false): {
     player.equipmentChanged();
 
     for (const item of divided.lost) {
-        player.instance.spawnWorldItem(item, where, { expires: DEATH_DROP_TICKS });
+        player.instance.spawnWorldItem(item, where, { expires: DEATH_DROP_TICKS, owner });
     }
     const bones = findItem(BONES);
     if (bones) {
-        player.instance.spawnWorldItem({ itemId: bones.gameId, amount: 1 }, where, { expires: DEATH_DROP_TICKS });
+        player.instance.spawnWorldItem({ itemId: bones.gameId, amount: 1 }, where, { expires: DEATH_DROP_TICKS, owner });
     }
     for (const item of divided.kept) {
         player.inventory.add(item);
