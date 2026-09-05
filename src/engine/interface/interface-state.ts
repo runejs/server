@@ -162,6 +162,7 @@ export class InterfaceState {
 
         this.closed.next({ widget, widgetId, data });
         this.widgetSlots[widget.slot] = null;
+        this.player.interrupt('interface');
     }
 
     public openWidget(widgetId: number, options: WidgetOptions): Widget {
@@ -180,9 +181,10 @@ export class InterfaceState {
         }
 
         if (!options.doNotRegister) {
-          this.widgetSlots[widget.slot] = widget;
+            this.widgetSlots[widget.slot] = widget;
         }
         this.showWidget(widget);
+        this.player.interrupt('interface');
         return widget;
     }
 

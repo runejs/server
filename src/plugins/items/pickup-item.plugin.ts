@@ -1,4 +1,3 @@
-import type { ActionCancelType } from '@engine/action/action-pipeline';
 import type { spawnedItemInteractionHandler } from '@engine/action/pipe/spawned-item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { soundIds } from '@engine/world/config/sound-ids';
@@ -53,8 +52,6 @@ export const handler: spawnedItemInteractionHandler = ({ player, worldItem, item
 
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, addedItem.slot, addedItem.item);
     player.playSound(soundIds.pickupItem, 3);
-    // (Jameskmonger) actionsCancelled is deprecated, casting this to satisfy the typecheck for now
-    player.actionsCancelled.next(null as unknown as ActionCancelType);
 };
 
 export default {

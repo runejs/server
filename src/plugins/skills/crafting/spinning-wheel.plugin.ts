@@ -172,7 +172,7 @@ export const buttonClicked: buttonActionHandler = async details => {
                     resolve(number);
                 });
 
-                details.player.actionsCancelled.pipe(take(1)).subscribe(() => {
+                details.player.interrupted$.pipe(take(1)).subscribe(() => {
                     numericInputSub.unsubscribe();
                     reject('Action cancelled');
                 });

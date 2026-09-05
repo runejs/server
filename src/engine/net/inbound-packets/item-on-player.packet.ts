@@ -48,6 +48,8 @@ const itemOnPlayerPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
+    // Using an item is on the player's own initiative and interrupts their weak scripts
+    player.interrupt('item');
     player.actionPipeline.call('item_on_player', player, otherPlayer, position, usedItem, itemWidgetId, itemContainerId);
 };
 

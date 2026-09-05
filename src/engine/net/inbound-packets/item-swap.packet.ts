@@ -13,6 +13,9 @@ const itemSwapPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
+    // Dragging an item is on the player's own initiative and interrupts their weak scripts
+    player.interrupt('item');
+
     if (swapType === 0) {
         player.actionPipeline.call('item_swap', player, fromSlot, toSlot, { widgetId, containerId });
     } else if (swapType === 1) {

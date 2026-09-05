@@ -31,11 +31,6 @@ export type ActionType =
     | 'prayer';
 
 /**
- * Methods in which action hooks in progress may be cancelled.
- */
-export type ActionCancelType = 'manual-movement' | 'pathing-movement' | 'generic' | 'keep-widgets-open' | 'button' | 'widget';
-
-/**
  * The definition for the actual action pipe handler function.
  */
 export type ActionPipeHandler = (...args: any[]) => RunnableHooks | void;

@@ -1,3 +1,4 @@
+import { filter } from 'rxjs/operators';
 import { findNpc } from '@engine/config/config-handler';
 import { wrapText } from '@engine/util/strings';
 import { Actor } from '@engine/world/actor/actor';
@@ -820,7 +821,7 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
             multi: true,
         });
 
-        let actionsSub = player.actionsCancelled.subscribe(() => {
+        let actionsSub = player.interrupted$.pipe(filter(reason => reason !== 'interface')).subscribe(() => {
             actionsSub.unsubscribe();
             reject('Pending Actions Cancelled');
         });
@@ -861,7 +862,7 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
 
                 player.outgoingPackets.showNumberInputDialogue();
 
-                actionsSub = player.actionsCancelled.subscribe(() => {
+                actionsSub = player.interrupted$.pipe(filter(reason => reason !== 'interface')).subscribe(() => {
                     actionsSub.unsubscribe();
                     reject('Pending Actions Cancelled');
                 });

@@ -296,18 +296,9 @@ export class Player extends Actor {
             logger.info(`Player should have been awarded ${amt} exp if this was hooked up.`);
         });
 
-        this.actionsCancelled.subscribe(type => {
-            let closeWidget: boolean;
-
-            if (type === 'manual-movement' || type === 'pathing-movement') {
-                closeWidget = true;
-            } else if (type === 'keep-widgets-open' || type === 'button' || type === 'widget') {
-                closeWidget = false;
-            } else {
-                closeWidget = true;
-            }
-
-            if (closeWidget) {
+        // Walking off or clicking something else closes whatever interface was open
+        this.interrupted$.subscribe(reason => {
+            if (reason === 'movement' || reason === 'interaction') {
                 this.interfaceState.closeAllSlots();
             }
         });
@@ -352,7 +343,6 @@ export class Player extends Actor {
 
         this.destroy();
 
-        this.actionsCancelled.complete();
         this.walkingQueue.movementEvent.complete();
         this.walkingQueue.movementQueued.complete();
         this.outgoingPackets.logout();

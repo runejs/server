@@ -8,6 +8,8 @@ const dropItemPacket = (player: Player, packet: PacketData) => {
     const slot = buffer.get('short', 'u');
     const itemId = buffer.get('short', 'u', 'le');
 
+    // Using an item is on the player's own initiative and interrupts their weak scripts
+    player.interrupt('item');
     player.actionPipeline.call('item_interaction', player, itemId, slot, widgetId, containerId, 'drop');
 };
 

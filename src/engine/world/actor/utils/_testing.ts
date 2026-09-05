@@ -17,7 +17,6 @@ import { Subject } from 'rxjs';
 export function createMockActor(type: ActorType = 'player') {
     const movementEvent = new Subject<void>();
     const interrupted = new Subject<Interruption>();
-    const interfaceClosed = new Subject<void>();
     const isDelayedMock = jest.fn().mockReturnValue(false);
     const closeAllSlotsMock = jest.fn();
     const hasModalOpenMock = jest.fn().mockReturnValue(false);
@@ -34,12 +33,11 @@ export function createMockActor(type: ActorType = 'player') {
                 ? {
                       closeAllSlots: closeAllSlotsMock,
                       hasModalOpen: hasModalOpenMock,
-                      closed: interfaceClosed,
                   }
                 : undefined,
     } as unknown as Actor;
 
-    return { actor, movementEvent, interrupted, interfaceClosed, isDelayedMock, closeAllSlotsMock, hasModalOpenMock };
+    return { actor, movementEvent, interrupted, isDelayedMock, closeAllSlotsMock, hasModalOpenMock };
 }
 
 /**

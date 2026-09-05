@@ -143,7 +143,7 @@ export class WalkingQueue {
     }
 
     public process(): void {
-        if (this.actor.busy || this.queue.length === 0 || !this.valid || this.actor.delayManager.isDelayed()) {
+        if (this.queue.length === 0 || !this.valid || this.actor.delayManager.isDelayed()) {
             this.resetDirections();
             return;
         }

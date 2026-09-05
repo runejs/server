@@ -23,7 +23,6 @@ const walkPacket = (player: Player, packet: PacketData) => {
 
     // Movement on the player's own initiative interrupts their weak scripts
     player.interrupt('movement');
-    player.actionsCancelled.next('manual-movement');
 
     walkingQueue.clear();
     walkingQueue.valid = true;

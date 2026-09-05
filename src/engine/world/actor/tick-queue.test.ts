@@ -9,14 +9,12 @@ describe('TickQueue', () => {
     let queue: TickQueue;
     let movementEvent: Subject<void>;
     let interrupted: Subject<Interruption>;
-    let interfaceClosed: Subject<void>;
     let isDelayedMock: jest.Mock;
     let closeAllSlotsMock: jest.Mock;
     let hasModalOpenMock: jest.Mock;
 
     beforeEach(() => {
-        ({ actor, movementEvent, interrupted, interfaceClosed, isDelayedMock, closeAllSlotsMock, hasModalOpenMock } =
-            createMockActor('player'));
+        ({ actor, movementEvent, interrupted, isDelayedMock, closeAllSlotsMock, hasModalOpenMock } = createMockActor('player'));
         queue = new TickQueue(actor);
     });
 
@@ -279,6 +277,19 @@ describe('TickQueue', () => {
         });
     });
 
+    // "In general, it seems like any action which closes an interface also clears all weak scripts from the
+    // queue." Interfaces opening or closing, and items being used, reach the queue as interruptions.
+    describe.each(['item', 'interface'] as const)('when the actor is interrupted by %s', reason => {
+        it('should reject queued weak tasks', async () => {
+            const weak = track(queue.requestTicks({ ticks: 5, type: QueueType.WEAK }));
+
+            interrupted.next(reason);
+            await flushPromises();
+
+            expect(weak.rejected).toBe(true);
+        });
+    });
+
     describe('when the actor is walked by an action', () => {
         // Walking to the tree is part of chopping it, not an interruption of it.
         it('should leave queued weak tasks alone', async () => {
@@ -386,18 +397,6 @@ describe('TickQueue', () => {
             queue.tick();
 
             expect(closeAllSlotsMock).toHaveBeenCalled();
-        });
-
-        // "In general, it seems like any action which closes an interface also clears all weak
-        // scripts from the queue." Only movement clears weak tasks today; the queue does not watch
-        // interfaceState.closed.
-        it.failing('should clear weak tasks when an interface closes', async () => {
-            const weak = track(queue.requestTicks({ ticks: 5, type: QueueType.WEAK }));
-
-            interfaceClosed.next();
-            await flushPromises();
-
-            expect(weak.rejected).toBe(true);
         });
     });
 

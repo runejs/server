@@ -1,4 +1,3 @@
-import type { ActionCancelType } from '@engine/action/action-pipeline';
 import { ActionPipeline } from '@engine/action/action-pipeline';
 import type { DefensiveBonuses, OffensiveBonuses, SkillBonuses } from '@engine/config/item-config';
 import { random } from '@engine/util/rng';
@@ -11,7 +10,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { logger } from '@runejs/common';
 import { type Observable, Subject } from 'rxjs';
-import { filter, take } from 'rxjs/operators';
+import { take } from 'rxjs/operators';
 import type { ActorMetadata } from './metadata';
 import { Pathfinding } from './pathfinding';
 import { Skills } from './skills';
@@ -69,11 +68,6 @@ export abstract class Actor {
      */
     public readonly metadata: Partial<ActorMetadata> = {};
 
-    /**
-     * @deprecated - use new action system instead
-     */
-    public readonly actionsCancelled: Subject<ActionCancelType> = new Subject<ActionCancelType>();
-
     public pathfinding: Pathfinding = new Pathfinding(this);
     public lastMovementPosition: Position;
 
@@ -86,10 +80,6 @@ export abstract class Actor {
      */
     protected active: boolean;
 
-    /**
-     * @deprecated - use new action system instead
-     */
-    private _busy: boolean = false;
     private _position: Position;
     private _lastMapRegionUpdatePosition: Position;
     private _worldIndex: number;
@@ -194,23 +184,18 @@ export abstract class Actor {
         this.metadata.following = target;
 
         this.moveBehind(target);
+        const stop = (): void => {
+            subscription.unsubscribe();
+            interrupted.unsubscribe();
+            this.face(null);
+            delete this.metadata.following;
+        };
         const subscription = target.walkingQueue.movementEvent.subscribe(() => {
             if (!this.moveBehind(target)) {
-                // (Jameskmonger) actionsCancelled is deprecated, casting this to satisfy the typecheck for now
-                this.actionsCancelled.next(null as unknown as ActionCancelType);
+                stop();
             }
         });
-
-        this.actionsCancelled
-            .pipe(
-                filter(type => type !== 'pathing-movement'),
-                take(1),
-            )
-            .subscribe(() => {
-                subscription.unsubscribe();
-                this.face(null);
-                delete this.metadata.following;
-            });
+        const interrupted = this.interrupted$.pipe(take(1)).subscribe(stop);
     }
 
     public walkTo(target: Actor): boolean;
@@ -561,14 +546,6 @@ export abstract class Actor {
 
     public set faceDirection(value: number) {
         this._faceDirection = value;
-    }
-
-    public get busy(): boolean {
-        return this._busy;
-    }
-
-    public set busy(value: boolean) {
-        this._busy = value;
     }
 
     public get instance(): WorldInstance {
