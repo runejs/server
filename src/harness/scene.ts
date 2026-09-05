@@ -1,4 +1,5 @@
 import { mkdirSync } from 'fs';
+import { worldClock } from '@plugins/world/world-clock.plugin';
 import { join, resolve } from 'path';
 
 import type { Player } from '@engine/world/actor/player/player';
@@ -17,6 +18,10 @@ import { type PlayerTruth, playerTruth } from './truth';
 
 export interface SceneOptions {
     seed: number;
+    /**
+     * The hour of the game day the scene starts at, 0 to 24. Defaults to whatever the world's clock says.
+     */
+    hour?: number;
     /**
      * Receives every line of output from the servers and the client. Defaults to being discarded.
      */
@@ -65,7 +70,17 @@ export class Scene {
 
     public static async create(options: SceneOptions): Promise<Scene> {
         const harness = await bootHarnessWorld({ seed: options.seed, log: options.log });
+        if (options.hour !== undefined) {
+            worldClock.setHour(options.hour);
+        }
         return new Scene(harness, options);
+    }
+
+    /**
+     * The hour of the game day the world's clock says it is.
+     */
+    public get hour(): number {
+        return worldClock.hour();
     }
 
     public get world() {

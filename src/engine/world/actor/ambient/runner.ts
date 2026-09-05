@@ -477,20 +477,28 @@ export class AmbientRunner {
         this.npc.face(tile, false);
     }
 
+    /**
+     * Within `tiles` of the character in either direction. The world's searches take a box of that side length,
+     * so they are asked for one wide enough and the answer is trimmed to the distance meant.
+     */
+    private within(tiles: number, position: Position): boolean {
+        return Math.max(Math.abs(position.x - this.npc.position.x), Math.abs(position.y - this.npc.position.y)) <= tiles;
+    }
+
     private playersNear(tiles: number): Player[] {
-        if (this.providers.playersNear) {
-            return this.providers.playersNear(this.npc, tiles);
-        }
-        return activeWorld.findNearbyPlayers(this.npc.position, tiles, this.npc.instance.instanceId);
+        const near = this.providers.playersNear
+            ? this.providers.playersNear(this.npc, tiles)
+            : activeWorld.findNearbyPlayers(this.npc.position, tiles * 2 + 1, this.npc.instance.instanceId);
+        return near.filter(player => this.within(tiles, player.position));
     }
 
     private partnerNear(tiles: number, who?: string[]): Npc | null {
         const near = this.providers.npcsNear
             ? this.providers.npcsNear(this.npc, tiles)
-            : activeWorld.findNearbyNpcs(this.npc.position, tiles, this.npc.instance.instanceId);
+            : activeWorld.findNearbyNpcs(this.npc.position, tiles * 2 + 1, this.npc.instance.instanceId);
         return (
             near.find(other => {
-                if (other === this.npc || (who && !who.includes(other.key))) {
+                if (other === this.npc || (who && !who.includes(other.key)) || !this.within(tiles, other.position)) {
                     return false;
                 }
                 const runner = ambientOf(other);

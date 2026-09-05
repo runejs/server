@@ -1,0 +1,164 @@
+import { RECRUIT, RECRUIT_SHEET, VETERAN, VETERAN_SHEET } from '@plugins/npcs/falador/guards.characters';
+import { EMOTE, GUARD_TOPICS } from '@plugins/npcs/falador/guards.topics';
+import type { Observation } from './clock';
+import { Scene } from './scene';
+
+/**
+ * Two guards as background characters, watched through the client: they salute, talk to each other in lines a
+ * writer wrote, hold still for a player who talks to them and carry on after, and do the same again from the
+ * same seed.
+ */
+describe('an afternoon at the gate', () => {
+    const SEED = 2468;
+    const VETERAN_AT = { x: 3222, y: 3220 };
+    const RECRUIT_AT = { x: 3224, y: 3219 };
+    const PLAYER_AT = { x: 3223, y: 3213 };
+    const VETERAN_ID = 9;
+    const RECRUIT_ID = 10;
+    const WATCH_TICKS = 300;
+
+    const knownLines = (): Set<string> => {
+        const known = new Set<string>();
+        for (const graph of Object.values(GUARD_TOPICS)) {
+            for (const beat of Object.values(graph.beats)) {
+                if (beat.say) {
+                    known.add(beat.say);
+                }
+            }
+        }
+        for (const sheet of [VETERAN_SHEET, RECRUIT_SHEET]) {
+            sheet.breakOff.forEach(line => known.add(line));
+            for (const state of Object.values(sheet.states)) {
+                if (state.kind === 'notice') {
+                    state.lines.forEach(line => known.add(line));
+                }
+            }
+        }
+        return known;
+    };
+
+    const chat = (observations: Observation[]) => observations.filter(o => o.type === 'npc.chat');
+    const animations = (observations: Observation[]) => observations.filter(o => o.type === 'npc.animation');
+    const transcript = (observations: Observation[]) => chat(observations).map(o => `${o.tick} ${o.id}: ${o.text}`);
+
+    const CAUGHT_LINES = ['Oi! Hands off.', "What do you think you're doing?", 'Not today, thief.'];
+
+    describe('watched for five minutes', () => {
+        let scene: Scene;
+        let watched: Observation[];
+        let afterTalk: Observation[];
+        let caught: Observation[];
+        let caughtChat: string[];
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED, hour: 14 });
+            await scene.spawnNpc(VETERAN, VETERAN_AT, 'SOUTH');
+            await scene.spawnNpc(RECRUIT, RECRUIT_AT, 'SOUTH');
+            scene.placePlayer({ at: PLAYER_AT });
+            const { player, time } = await scene.begin();
+
+            watched = (await time.advance(WATCH_TICKS)).observations;
+
+            // The guards have moved by now; the veteran is picked by who it is, not by where it stands
+            const veteran = (await player.look()).entities.find(entity => entity.type === 'npc' && entity.id === VETERAN_ID);
+            await player.click(veteran!.ref, 'Pickpocket');
+            // Walking up takes a few ticks, during which the veteran may notice the player and say so first
+            caught = (await time.advance(12)).observations;
+            caughtChat = (await player.look(0)).chat.map(line => line.text);
+            afterTalk = (await time.advance(WATCH_TICKS)).observations;
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('has both guards say something', () => {
+            expect(new Set(chat(watched).map(o => o.id))).toEqual(new Set([VETERAN_ID, RECRUIT_ID]));
+        });
+
+        it('says only lines a writer wrote', () => {
+            const known = knownLines();
+            for (const line of chat(watched).map(o => String(o.text))) {
+                expect(known.has(line)).toBe(true);
+            }
+        });
+
+        it('shows only the emotes the sheets use', () => {
+            const allowed = new Set<number>([...Object.values(EMOTE), -1]);
+            for (const animation of animations(watched).map(o => Number(o.animation))) {
+                expect(allowed.has(animation)).toBe(true);
+            }
+        });
+
+        it('has the recruit salute the veteran', () => {
+            expect(animations(watched).some(o => o.id === RECRUIT_ID && o.animation === EMOTE.salute)).toBe(true);
+        });
+
+        it('has the veteran round on a player who tries its pockets', () => {
+            const said = chat(caught)
+                .filter(o => o.id === VETERAN_ID)
+                .map(o => String(o.text));
+            expect(said.some(line => CAUGHT_LINES.includes(line))).toBe(true);
+            expect(animations(caught).some(o => o.id === VETERAN_ID && o.animation === EMOTE.angry)).toBe(true);
+            expect(caughtChat).toContain('The guard catches your hand.');
+        });
+
+        it('carries on with the banter afterwards', () => {
+            expect(chat(afterTalk).length).toBeGreaterThan(0);
+        });
+    });
+
+    describe('watched again from the same seed', () => {
+        let first: string[];
+        let second: string[];
+
+        const watch = async (): Promise<string[]> => {
+            const scene = await Scene.create({ seed: SEED, hour: 14 });
+            await scene.spawnNpc(VETERAN, VETERAN_AT, 'SOUTH');
+            await scene.spawnNpc(RECRUIT, RECRUIT_AT, 'SOUTH');
+            scene.placePlayer({ at: PLAYER_AT });
+            const { time } = await scene.begin();
+            const lines = transcript((await time.advance(200)).observations);
+            await scene.destroy();
+            return lines;
+        };
+
+        beforeAll(async () => {
+            first = await watch();
+            second = await watch();
+        });
+
+        it('says the same lines on the same ticks', () => {
+            expect(first.length).toBeGreaterThan(0);
+            expect(second).toEqual(first);
+        });
+    });
+
+    describe('the world clock', () => {
+        let scene: Scene;
+        let atStart: number;
+        let later: number;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED, hour: 23 });
+            atStart = scene.hour;
+            scene.placePlayer({ at: PLAYER_AT });
+            const { time } = await scene.begin();
+            await time.advance(100);
+            later = scene.hour;
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('starts at the hour the scene asked for', () => {
+            expect(Math.floor(atStart)).toBe(23);
+        });
+
+        it('passes an hour in a hundred ticks and wraps at midnight', () => {
+            expect(later).toBeLessThan(atStart);
+            expect(later).toBeGreaterThanOrEqual(0);
+        });
+    });
+});

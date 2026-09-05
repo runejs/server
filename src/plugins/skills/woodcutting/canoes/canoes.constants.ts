@@ -54,7 +54,14 @@ export const DESTINATION_WIDGET: number = destinationWidget.widgetId;
  * In river order, south to north. A canoe's reach is counted in steps along this list.
  */
 export const CANOE_STATIONS: readonly CanoeStation[] = [
-    { name: 'Lumbridge', objectId: 12163, varbit: 1839, at: { x: 3241, y: 3235 }, arrive: { x: 3243, y: 3237 }, travelButtons: destinationWidget.travel.lumbridge },
+    {
+        name: 'Lumbridge',
+        objectId: 12163,
+        varbit: 1839,
+        at: { x: 3241, y: 3235 },
+        arrive: { x: 3243, y: 3237 },
+        travelButtons: destinationWidget.travel.lumbridge,
+    },
     {
         name: "the Champions' Guild",
         objectId: 12164,
@@ -71,14 +78,25 @@ export const CANOE_STATIONS: readonly CanoeStation[] = [
         arrive: { x: 3112, y: 3411 },
         travelButtons: destinationWidget.travel.barbarianVillage,
     },
-    { name: 'Edgeville', objectId: 12166, varbit: 1842, at: { x: 3130, y: 3508 }, arrive: { x: 3132, y: 3510 }, travelButtons: destinationWidget.travel.edgeville },
+    {
+        name: 'Edgeville',
+        objectId: 12166,
+        varbit: 1842,
+        at: { x: 3130, y: 3508 },
+        arrive: { x: 3132, y: 3510 },
+        travelButtons: destinationWidget.travel.edgeville,
+    },
 ];
 
 /**
  * The pond in the Wilderness: one way, waka only, no station to come back from. The landing is beside the pond
  * in level-35 Wilderness, placed from the 2006 map rather than read from the cache.
  */
-export const WILDERNESS_POND = { name: 'the Wilderness', arrive: { x: 3141, y: 3796 }, travelButtons: destinationWidget.travel.wilderness as readonly number[] };
+export const WILDERNESS_POND = {
+    name: 'the Wilderness',
+    arrive: { x: 3141, y: 3796 },
+    travelButtons: destinationWidget.travel.wilderness as readonly number[],
+};
 
 /** Index of the Wilderness pond when counting reach along the river. */
 export const WILDERNESS_INDEX = CANOE_STATIONS.length;
