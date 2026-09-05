@@ -2,6 +2,10 @@ import { ActionPipeline } from '@engine/action/action-pipeline';
 import type { DefensiveBonuses, OffensiveBonuses, SkillBonuses } from '@engine/config/item-config';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import { DelayManager } from '@engine/world/actor/delay-manager';
+import { Interaction, type InteractionRequest } from '@engine/world/actor/interaction';
+import type { Interruption } from '@engine/world/actor/interruption';
+import { RequestTickOptions, TickQueue } from '@engine/world/actor/tick-queue';
 import { directionFromIndex } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
@@ -18,10 +22,6 @@ import type { Animation, Graphic } from './update-flags';
 import { UpdateFlags } from './update-flags';
 import { isNpc } from './util';
 import { WalkingQueue } from './walking-queue';
-import { RequestTickOptions, TickQueue } from '@engine/world/actor/tick-queue';
-import { DelayManager } from '@engine/world/actor/delay-manager';
-import { Interaction, type InteractionRequest } from '@engine/world/actor/interaction';
-import type { Interruption } from '@engine/world/actor/interruption';
 
 /**
  * How long an actor keeps facing another actor before the face flag clears on its own: roughly twenty seconds.
@@ -497,9 +497,7 @@ export abstract class Actor {
         // A delayed actor skips everything in the queue but soft tasks
         this.tickQueue.tick();
 
-        this.walkingQueue.process();
-
-        // After moving, so that arriving and acting happen in the same tick as the last step
+        // The turn's movement is the interaction's to take: it checks reach, steps, and checks again
         this.interaction.tick();
     }
 

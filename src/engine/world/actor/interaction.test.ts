@@ -53,6 +53,17 @@ function createInteractionHarness() {
         add: (x: number, y: number) => {
             steps.push(new Position(x, y, actor.position.level));
         },
+        // A step along the planned route, when the interaction takes the turn's movement
+        process: () => {
+            const step = steps.shift();
+            if (step) {
+                actor.position = step;
+                harness.movementEvent.next();
+            }
+        },
+        resetDirections: () => {
+            Object.assign(actor, { walkDirection: -1, runDirection: -1 });
+        },
         valid: false,
     });
 
@@ -60,16 +71,11 @@ function createInteractionHarness() {
     Object.assign(actor, { interaction });
 
     /**
-     * One tick of the actor: delays, queue, then a step along the planned route, then the interaction.
+     * One tick of the actor: delays, queue, then the interaction, which plans, steps and acts.
      */
     const advance = async (ticks = 1): Promise<void> => {
         for (let i = 0; i < ticks; i++) {
             harness.tick();
-            const step = steps.shift();
-            if (step) {
-                actor.position = step;
-                harness.movementEvent.next();
-            }
             interaction.tick();
             await flushPromises();
         }
@@ -117,6 +123,18 @@ describe('an interaction', () => {
             await harness.advance(1);
 
             expect(harness.face).toHaveBeenCalledWith(new Position(3201, 3200, 0));
+        });
+
+        it('should take no step, dropping any walk under way and the last step direction the sync would repeat', async () => {
+            harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });
+            harness.steps.push(new Position(3200, 3201, 0));
+            Object.assign(harness.actor, { walkDirection: 4, runDirection: -1 });
+
+            await harness.advance(1);
+
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+            expect(harness.steps).toHaveLength(0);
+            expect(harness.actor.walkDirection).toBe(-1);
         });
     });
 

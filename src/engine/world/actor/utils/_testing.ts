@@ -23,7 +23,7 @@ export function createMockActor(type: ActorType = 'player') {
 
     const actor = {
         type,
-        walkingQueue: { movementEvent, clear: () => undefined },
+        walkingQueue: { movementEvent, clear: () => undefined, resetDirections: () => undefined },
         interrupted$: interrupted.asObservable(),
         interrupt: (reason: Interruption) => interrupted.next(reason),
         delayManager: { isDelayed: isDelayedMock },

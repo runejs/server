@@ -412,14 +412,16 @@ describe('woodcutting', () => {
         });
 
         // A level-up interrupts woodcutting, as it did in 2006: the dialogue opening clears the weak chop, the axe
-        // stops, and the player clicks the tree again when they are ready
+        // stops, and the player clicks the tree again when they are ready. The axe stops on the experience tick
+        // when the next swing would have started on it, else on the dialogue's
         it('stops the chop', () => {
+            const skillTick = tickOf(ofType(levelUp, 'message.UpdateSkill').find(o => o.skillLevel === LEVEL + 1));
             const dialogueTick = tickOf(ofType(levelUp, 'message.ShowPermanentChatboxWidget').find(o => o.widgetId === 177));
             const swingsAfter = ofType(levelUp, 'self.animation').filter(
                 o => o.id === axeFor(AXE_ITEM.black)!.animationId && Number(o.tick) > dialogueTick,
             );
             expect(swingsAfter).toEqual([]);
-            expect(ofType(levelUp, 'self.animation').some(o => o.id === -1 && Number(o.tick) >= dialogueTick)).toBe(true);
+            expect(ofType(levelUp, 'self.animation').some(o => o.id === -1 && Number(o.tick) >= skillTick)).toBe(true);
         });
 
         it('really is the new level', () => {

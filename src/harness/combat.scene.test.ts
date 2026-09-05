@@ -292,8 +292,9 @@ describe('running behind a fence from a goblin', () => {
 describe('dying to a scorpion', () => {
     const SEED = 15;
     const DEATH = 836;
-    const START = { x: 3226, y: 3221 };
-    const SCORPION_TILE = { x: 3223, y: 3221 };
+    // The castle's east passage: far enough from the respawn tile that the scorpion cannot see the player come back
+    const START = { x: 3232, y: 3218 };
+    const SCORPION_TILE = { x: 3229, y: 3218 };
     const RESPAWN = { x: 3222, y: 3218, level: 0 };
 
     let scene: Scene;
@@ -339,11 +340,11 @@ describe('dying to a scorpion', () => {
     it('is standing, not still lying dead, and can walk away', async () => {
         expect((await player.look(0)).self.animation).toBeNull();
 
-        await player.walkTo(RESPAWN.x + 3, RESPAWN.y);
+        await player.walkTo(RESPAWN.x - 3, RESPAWN.y);
         await time.advance(5);
 
         const { position } = (await player.look(0)).self;
-        expect({ x: position.x, y: position.y }).toEqual({ x: RESPAWN.x + 3, y: RESPAWN.y });
+        expect({ x: position.x, y: position.y }).toEqual({ x: RESPAWN.x - 3, y: RESPAWN.y });
     });
 });
 

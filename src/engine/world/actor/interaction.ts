@@ -1,10 +1,10 @@
+import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
-import { objectFootprint, tilesAround } from '@engine/world/map/object-footprint';
 import type { WorldItem } from '@engine/world/items/world-item';
+import { objectFootprint, tilesAround } from '@engine/world/map/object-footprint';
 import { Position } from '@engine/world/position';
-import { random } from '@engine/util/rng';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Subscription } from 'rxjs';
@@ -81,10 +81,10 @@ const CARDINAL_STEPS: [number, number][] = [
  * The actor's current interaction: the one thing they are walking to and will act on when they get there.
  *
  * An actor has at most one. Starting another replaces it, and anything the actor does on their own initiative
- * (see {@link Actor.interrupted$}) drops it. Every tick, after movement has been processed, the interaction
- * checks whether the target is still there and whether the actor is within reach; on arrival it faces the
- * target, applies the arrive delay if the actor moved this tick or last, and runs the action once the actor is
- * free.
+ * (see {@link Actor.interrupted$}) drops it. Every tick the interaction takes the actor's turn: it checks
+ * whether the target is still there and whether the actor is within reach, and if not it plans the way from
+ * where the target stands now and takes the turn's step; on arrival it faces the target, applies the arrive
+ * delay if the actor moved this tick or last, and runs the action once the actor is free.
  *
  * This is the OSRS shape: an interaction is not a queued script but a per-actor slot processed each tick, and
  * the arrive delay is what makes the first swing of an axe land the tick after the player stops.
@@ -163,30 +163,52 @@ export class Interaction {
     }
 
     /**
-     * Runs after the actor's movement for the tick has been processed.
+     * The actor's turn, movement included, in the game's order: within reach already, the actor acts and does
+     * not move; otherwise it plans its way from where the target stands now, takes its step, and acts if that
+     * step brought it within reach. Planning and moving in the same turn is what stops two actors squaring up
+     * to each other from stepping past each other forever: whoever moves second sees the other's new tile.
+     * Without an interaction the turn is only the walk the actor was already on.
      */
     public tick(): void {
         const current = this.current;
         if (!current) {
+            this.actor.walkingQueue.process();
             return;
         }
 
         // A delayed actor neither walks on nor acts; the interaction waits for the delay to end
         if (this.actor.delayManager.isDelayed()) {
+            this.actor.walkingQueue.process();
             return;
         }
 
         if (!this.targetPresent(current.target)) {
             this.cancel();
+            this.actor.walkingQueue.process();
             return;
         }
 
-        if (!this.withinReach()) {
-            this.reached = false;
-            this.keepWalking(current);
+        if (this.withinReach()) {
+            // Already there: whatever walk was under way is abandoned, and the turn takes no step, so the last
+            // step's direction must not be sent again
+            this.actor.walkingQueue.clear();
+            this.actor.walkingQueue.resetDirections();
+            this.arrive(current);
             return;
         }
 
+        this.reached = false;
+        this.keepWalking(current);
+        this.actor.walkingQueue.process();
+        if (this.current === current && this.withinReach()) {
+            this.arrive(current);
+        }
+    }
+
+    /**
+     * Within reach: the action runs, after the arrival delay when the actor has only just walked up.
+     */
+    private arrive(current: ActiveInteraction): void {
         const arriving = !this.reached;
         this.reached = true;
         if (!current.repeat) {
@@ -280,7 +302,8 @@ export class Interaction {
      * when the old one has run out short, and giving up after a while when there is no way there at all.
      */
     private keepWalking(current: ActiveInteraction): void {
-        const movedThisTick = this.lastMovedTick === this.actor.tickQueue.currentTick;
+        // Planning happens before this turn's step, so the last step to look at is the previous turn's
+        const movedThisTick = this.lastMovedTick === this.actor.tickQueue.currentTick - 1;
         if (movedThisTick) {
             this.stalledTicks = 0;
         }
@@ -300,11 +323,13 @@ export class Interaction {
             return;
         }
 
-        if (movedThisTick || this.actor.walkingQueue.moving()) {
+        // Still on a route: the turn's step is the next of it
+        if (this.actor.walkingQueue.moving()) {
             return;
         }
 
-        // Something that does not move has no better route next tick; a moving target is re-routed to for a while
+        // The route ran out short. Something that does not move has no better route; a moving target is
+        // re-routed to for a while
         if (!chasing || ++this.stalledTicks >= STALLED_TICKS) {
             this.giveUp();
             return;
