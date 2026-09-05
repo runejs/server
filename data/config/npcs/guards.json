@@ -47,7 +47,44 @@
             },
             {
                 "suffix": 1,
-                "game_id": 10
+                "game_id": 10,
+                "skills": {
+                    "hitpoints": 22,
+                    "attack": 15,
+                    "strength": 15,
+                    "defence": 16,
+                    "ranged": 15
+                },
+                "offensive_stats": {
+                    "speed": 6,
+                    "attack": 6,
+                    "strength": 10,
+                    "ranged": 6,
+                    "ranged_strength": 10
+                },
+                "defensive_stats": {
+                    "stab": 13,
+                    "slash": 17,
+                    "crush": 14,
+                    "magic": -4,
+                    "ranged": 15
+                },
+                "combat": {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "attack_range": 7,
+                    "projectile": { "launch": 19, "travel": 10 },
+                    "ammunition": "rs:bronze_arrow"
+                },
+                "animations": {
+                    "attack": 426,
+                    "defend": 424,
+                    "death": 836
+                },
+                "metadata": {
+                    "level": 22,
+                    "wikiId": "Guard"
+                }
             },
             {
                 "suffix": 2,

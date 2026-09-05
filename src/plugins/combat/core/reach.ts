@@ -55,6 +55,18 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
  */
 export const withinReach = withinMeleeReach;
 
+/**
+ * How many tiles lie between the attacker and the nearest tile of the target's footprint, the longer axis
+ * counting: what a projectile's flight is measured by.
+ */
+export const distanceToFootprint = (attacker: Actor, target: Actor): number => {
+    const size = footprintOf(target);
+    const { x, y } = attacker.position;
+    const dx = Math.max(target.position.x - x, 0, x - (target.position.x + size - 1));
+    const dy = Math.max(target.position.y - y, 0, y - (target.position.y + size - 1));
+    return Math.max(dx, dy);
+};
+
 const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(value, max));
 
 /**

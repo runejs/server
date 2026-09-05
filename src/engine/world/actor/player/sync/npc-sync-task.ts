@@ -143,6 +143,13 @@ export class NpcSyncTask extends SyncTask<void> {
             putWorldIndex();
         }
 
+        if (updateFlags.graphics) {
+            const { id, delay = 0, height } = updateFlags.graphics;
+            updateMaskData.put(id, 'SHORT', 'LITTLE_ENDIAN');
+            updateMaskData.put((height << 16) | (delay & 0xffff), 'INT');
+            putWorldIndex();
+        }
+
         if (updateFlags.faceActor !== null) {
             const actor = updateFlags.faceActor;
 
@@ -201,13 +208,6 @@ export class NpcSyncTask extends SyncTask<void> {
                 updateMaskData.put(animation.id, 'SHORT');
                 updateMaskData.put(delay);
             }
-            putWorldIndex();
-        }
-
-        if (updateFlags.graphics) {
-            const { id, delay = 0, height } = updateFlags.graphics;
-            updateMaskData.put(id, 'SHORT', 'LITTLE_ENDIAN');
-            updateMaskData.put((height << 16) | (delay & 0xffff), 'INT');
             putWorldIndex();
         }
     }

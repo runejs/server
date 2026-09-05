@@ -71,6 +71,20 @@ export const npcMeleeRoll = (npc: Npc): MeleeRoll => {
 };
 
 /**
+ * An NPC's shot from its config: its ranged level plus nine, its ranged bonus for accuracy and its ranged
+ * strength for the maximum hit.
+ */
+export const npcRangedRoll = (npc: Npc): MeleeRoll => {
+    const details = npcDetailsOf(npc);
+    const effective = npcEffectiveLevel(npc.skills.ranged.level);
+    return {
+        attackRoll: roll(effective, details?.offensiveStats?.ranged ?? 0),
+        maxHit: maxHit(effective, details?.offensiveStats?.rangedStrength ?? 0),
+        attackType: 'ranged',
+    };
+};
+
+/**
  * A player's shot in their selected style: the ranged level under the stance, the bow's ranged bonus for
  * accuracy, and the ammunition's ranged strength for the maximum hit.
  */

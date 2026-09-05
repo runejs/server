@@ -59,6 +59,10 @@ export interface NpcCombatServerConfig {
     retaliates?: boolean;
     // How many ticks the death animation is given before the NPC is removed
     death_ticks?: number;
+    // A ranged NPC's graphics: the one over its head as it shoots, and the one that flies
+    projectile?: { launch?: number; travel: number };
+    // The item key of what a ranged NPC shoots, for the odd one to fall at its target's feet
+    ammunition?: string;
 }
 
 export interface NpcCombatConfig {
@@ -70,6 +74,8 @@ export interface NpcCombatConfig {
     maxRange?: number;
     retaliates: boolean;
     deathTicks?: number;
+    projectile?: { launch?: number; travel: number };
+    ammunition?: string;
 }
 
 export interface NpcServerConfig {
@@ -139,6 +145,8 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   maxRange: config.combat.max_range,
                   retaliates: config.combat.retaliates ?? true,
                   deathTicks: config.combat.death_ticks,
+                  projectile: config.combat.projectile,
+                  ammunition: config.combat.ammunition,
               }
             : undefined,
         offensiveStats: config.offensive_stats

@@ -3,6 +3,7 @@ import { type ItemDetails, equipmentIndex } from '@engine/config/item-config';
 import { random } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
+import { isThrownWeapon } from './weapons';
 
 /**
  * How many ticks a spent arrow lies where it struck before it is gone.
@@ -25,10 +26,13 @@ export interface Projectile {
 }
 
 /**
- * The ammunition in the player's quiver, when it is what the wielded weapon fires and the weapon can fire it.
- * Otherwise the player is told why, and null comes back.
+ * What the wielded weapon fires: a thrown weapon is its own ammunition; a bow fires what is in the quiver, when
+ * that is what it fires and the bow can fire it. Otherwise the player is told why, and null comes back.
  */
 export const ammunitionFor = (player: Player, weapon: ItemDetails): ItemDetails | null => {
+    if (isThrownWeapon(weapon)) {
+        return weapon;
+    }
     const quiver = player.getEquippedItem('quiver');
     const ammunition = quiver ? findItem(quiver.itemId) : null;
     if (!quiver || !ammunition) {
@@ -58,16 +62,19 @@ export const projectileOf = (ammunition: ItemDetails): Projectile => {
 };
 
 /**
- * Takes one of the ammunition from the quiver as it is fired.
+ * Takes one of the ammunition as it is fired, from the quiver or from the hand that threw it, and says how
+ * many are left.
  */
-export const spendAmmunition = (player: Player, ammunition: ItemDetails): void => {
-    const slot = equipmentIndex('quiver');
-    const quiver = player.equipment.items[slot];
-    if (!quiver || quiver.itemId !== ammunition.gameId) {
-        return;
+export const spendAmmunition = (player: Player, ammunition: ItemDetails): number => {
+    const slot = equipmentIndex(isThrownWeapon(ammunition) ? 'main_hand' : 'quiver');
+    const held = player.equipment.items[slot];
+    if (!held || held.itemId !== ammunition.gameId) {
+        return 0;
     }
-    player.equipment.set(slot, quiver.amount > 1 ? { itemId: quiver.itemId, amount: quiver.amount - 1 } : null);
+    const left = held.amount - 1;
+    player.equipment.set(slot, left > 0 ? { itemId: held.itemId, amount: left } : null);
     player.equipmentChanged();
+    return left;
 };
 
 /**

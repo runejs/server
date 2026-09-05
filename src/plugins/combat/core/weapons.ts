@@ -14,9 +14,15 @@ export const DEFAULT_WEAPON_SPEED = 4;
 export const DEFAULT_ATTACK_RANGE = 1;
 
 /**
- * The weapon styles that fire from the quiver rather than strike.
+ * The weapon styles that shoot rather than strike: bows and crossbows from the quiver, darts, knives and
+ * javelins by throwing themselves.
  */
-const RANGED_STYLES: readonly WeaponStyle[] = ['bow', 'crossbow'];
+const RANGED_STYLES: readonly WeaponStyle[] = ['bow', 'crossbow', 'darts'];
+
+/**
+ * The styles whose weapon is its own ammunition.
+ */
+const THROWN_STYLES: readonly WeaponStyle[] = ['darts'];
 
 /**
  * The item the player wields, with everything the config says about it, or null for fists.
@@ -41,4 +47,9 @@ export const attackRangeOf = (player: Player): number => {
 export const isRangedWeapon = (weapon: ItemDetails | null): boolean => {
     const style = weapon?.equipmentData?.weaponInfo?.style;
     return style !== undefined && RANGED_STYLES.includes(style);
+};
+
+export const isThrownWeapon = (weapon: ItemDetails | null): boolean => {
+    const style = weapon?.equipmentData?.weaponInfo?.style;
+    return style !== undefined && THROWN_STYLES.includes(style);
 };

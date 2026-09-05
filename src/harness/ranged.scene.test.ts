@@ -17,6 +17,11 @@ const BRONZE_ARROW_LAUNCH = 19;
 const FENCE = 2068;
 const RAILING = 14;
 const ARROWS = 12;
+const BRONZE_DART = 806;
+const THROW = 582;
+const DARTS = 4;
+const CROSSBOW_GUARD = 'rs:guard:1';
+const GUARD_ID = 10;
 
 describe('shooting a goblin with a shortbow', () => {
     const SEED = 21;
@@ -141,5 +146,96 @@ describe.each([
         expect(firstShot).toBeDefined();
         expect(movedBeforeShooting).toBe(!seeThrough);
         expect(fight.some(observation => observation.type === 'npc.hit')).toBe(true);
+    });
+});
+
+/**
+ * Thrown: darts are their own ammunition, thrown one a turn at their own speed until the last, which ends the
+ * fight with a word.
+ */
+describe('throwing darts at a goblin', () => {
+    const SEED = 23;
+    const PLAYER = { x: 3222, y: 3218 };
+    const GOBLIN_TILE = { x: 3222, y: 3221 };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let fight: Observation[] = [];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { ranged: 30 },
+            equipment: { main_hand: { itemId: BRONZE_DART, amount: DARTS } },
+            // Or the goblin's blows would have the empty-handed player punching it, and the fight would go on
+            settings: { autoRetaliateEnabled: false },
+        });
+        await scene.spawnNpc('rs:goblin', GOBLIN_TILE);
+        const begun = await scene.begin();
+        player = begun.player;
+        const goblin = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin');
+        await player.click(goblin!.ref, 'Attack');
+        fight = (await begun.time.advance(20)).observations;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('throws every dart, three ticks apart, and no more', () => {
+        const throws = fight
+            .filter(observation => observation.type === 'self.animation' && observation.id === THROW)
+            .map(o => Number(o.tick));
+        expect(throws).toHaveLength(DARTS);
+        for (let i = 1; i < throws.length; i++) {
+            expect(throws[i] - throws[i - 1]).toBe(3);
+        }
+    });
+
+    it('says when the last one has gone, with an empty hand', async () => {
+        const look = await player.look(0);
+        expect(look.chat.some(line => line.text === 'That was your last one!')).toBe(true);
+        expect(scene.world.findPlayer(scene.username)?.getEquippedItem('main_hand')).toBeNull();
+        expect(scene.truth().player.combat.target).toBeNull();
+    });
+});
+
+/**
+ * An NPC that shoots: the crossbow guard fights back from range with its own projectile, without walking up.
+ */
+describe('shot at by a guard', () => {
+    const SEED = 24;
+    const PLAYER = { x: 3222, y: 3218 };
+    const GUARD_TILE = { x: 3222, y: 3223 };
+
+    let scene: Scene;
+    let fight: Observation[] = [];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { ranged: 30, hitpoints: 50 },
+            equipment: { main_hand: SHORTBOW, quiver: { itemId: BRONZE_ARROW, amount: ARROWS } },
+        });
+        await scene.spawnNpc(CROSSBOW_GUARD, GUARD_TILE);
+        const { player, time } = await scene.begin();
+        const guard = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.id === GUARD_ID);
+        await player.click(guard!.ref, 'Attack');
+        fight = (await time.advance(24)).observations;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('shoots back from where it stands', () => {
+        const shotBack = fight.filter(
+            observation => observation.type === 'npc.animation' && observation.id === GUARD_ID && observation.animation === SHOOT,
+        );
+        expect(shotBack.length).toBeGreaterThan(0);
+        expect(fight.some(observation => observation.type === 'self.hit')).toBe(true);
+        expect(scene.truth().npcs.find(npc => npc.key === CROSSBOW_GUARD)?.position).toEqual({ ...GUARD_TILE, level: 0 });
     });
 });
