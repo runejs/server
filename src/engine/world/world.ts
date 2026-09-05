@@ -38,6 +38,11 @@ export interface QuadtreeKey {
 /**
  * Controls the game world and all entities within it.
  */
+/**
+ * How long a killed NPC stays gone when its config does not say: fifteen seconds, the common low-level respawn.
+ */
+const DEFAULT_NPC_RESPAWN_TICKS = 25;
+
 export class World {
     public static readonly MAX_PLAYERS = 1600;
     public static readonly MAX_NPCS = 30000;
@@ -550,7 +555,7 @@ export class World {
     }
 
     public async scheduleNpcRespawn(npc: Npc): Promise<boolean> {
-        await schedule(10);
+        await schedule(findNpc(npc.id)?.respawnTime ?? DEFAULT_NPC_RESPAWN_TICKS);
         return await this.registerNpc(npc);
     }
 

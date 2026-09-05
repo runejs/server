@@ -106,8 +106,21 @@ export interface SkillBonuses {
     [key: string]: number;
 }
 
+/**
+ * The animations a weapon gives the player who wields it.
+ */
+export interface WeaponAnimations {
+    // Attack animations keyed by the attack style table's animation names for the weapon's style
+    attack: { [styleAnimation: string]: number };
+    block: number;
+    stand?: number;
+    walk?: number;
+    run?: number;
+}
+
 export interface WeaponInfo {
     style: WeaponStyle;
+    animations?: WeaponAnimations;
 }
 
 export interface ItemMetadata {

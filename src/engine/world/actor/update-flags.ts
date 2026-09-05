@@ -35,6 +35,11 @@ export enum DamageType {
 }
 
 /**
+ * Which of an actor's two hit-splat slots a hit took this tick.
+ */
+export type DamageSlot = 'first' | 'second';
+
+/**
  * An instance of damage.
  */
 export interface Damage {
@@ -56,6 +61,7 @@ export class UpdateFlags {
     private _graphics: Graphic | null;
     private _animation: Animation | null;
     private _damage: Damage | null;
+    private _secondaryDamage: Damage | null;
 
     public constructor() {
         this._chatMessages = [];
@@ -70,19 +76,37 @@ export class UpdateFlags {
         this._graphics = null;
         this._animation = null;
         this._damage = null;
+        this._secondaryDamage = null;
 
         if (this._chatMessages.length !== 0) {
             this._chatMessages.shift();
         }
     }
 
-    public addDamage(amount: number, type: DamageType, remainingHitpoints: number, maxHitpoints: number): void {
-        this.damage = {
+    /**
+     * Records a hit to show this tick. The client draws two splats on a player and one on an NPC, so the
+     * player sync sends both slots and the NPC sync only the first; a caller that gets `null` back, or
+     * `'second'` for an NPC, has a splat to show on a later tick.
+     *
+     * @returns The slot the hit took, or `null` when both are taken this tick.
+     */
+    public addDamage(amount: number, type: DamageType, remainingHitpoints: number, maxHitpoints: number): DamageSlot | null {
+        const damage: Damage = {
             damageDealt: amount,
             damageType: type,
             remainingHitpoints,
             maxHitpoints,
         };
+
+        if (this._damage === null) {
+            this._damage = damage;
+            return 'first';
+        }
+        if (this._secondaryDamage === null) {
+            this._secondaryDamage = damage;
+            return 'second';
+        }
+        return null;
     }
 
     public addChatMessage(chatMessage: ChatMessage): void {
@@ -105,7 +129,8 @@ export class UpdateFlags {
             this._graphics !== null ||
             this._animation !== null ||
             this._faceActor !== null ||
-            this._damage !== null
+            this._damage !== null ||
+            this._secondaryDamage !== null
         );
     }
 
@@ -171,5 +196,12 @@ export class UpdateFlags {
 
     public set damage(value: Damage | null) {
         this._damage = value;
+    }
+
+    /**
+     * The second hit of the tick, which only the player sync can show.
+     */
+    public get secondaryDamage(): Damage | null {
+        return this._secondaryDamage;
     }
 }

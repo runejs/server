@@ -309,6 +309,91 @@ describe('an interaction', () => {
         });
     });
 
+    describe('with its own idea of reach', () => {
+        const orthogonal = (actor: Actor, target: InteractionRequest['target']) => {
+            const position = target.kind === 'position' ? target.position : actor.position;
+            return Math.abs(actor.position.x - position.x) + Math.abs(actor.position.y - position.y) === 1;
+        };
+
+        it('should not count a diagonal neighbour as reached', () => {
+            const run = harness.start({ target: { kind: 'position', position: new Position(3201, 3201, 0) }, reach: orthogonal });
+
+            expect(run).not.toHaveBeenCalled();
+            expect(harness.walkTo).toHaveBeenCalled();
+        });
+
+        it('should count an orthogonal neighbour as reached', async () => {
+            const run = harness.start({ target: { kind: 'position', position: new Position(3200, 3201, 0) }, reach: orthogonal });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalled();
+            expect(harness.walkTo).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('when repeating', () => {
+        const inReach = { kind: 'position', position: new Position(3201, 3200, 0) } as const;
+
+        it('should act every tick the actor is within reach', async () => {
+            const run = harness.start({ target: inReach, repeat: true, arriveDelay: false });
+
+            await harness.advance(3);
+
+            expect(run).toHaveBeenCalledTimes(3);
+            expect(harness.interaction.active).toBe(true);
+        });
+
+        it('should face the target once, on arrival', async () => {
+            harness.start({ target: inReach, repeat: true, arriveDelay: false });
+
+            await harness.advance(3);
+
+            expect(harness.face).toHaveBeenCalledTimes(1);
+        });
+
+        it('should end when the handler returns false', async () => {
+            const run = harness.start({ target: inReach, repeat: true, arriveDelay: false });
+            run.mockReturnValueOnce(undefined).mockReturnValueOnce(false);
+
+            await harness.advance(3);
+
+            expect(run).toHaveBeenCalledTimes(2);
+            expect(harness.interaction.active).toBe(false);
+        });
+
+        it('should end when the handler resolves to false', async () => {
+            const run = harness.start({ target: inReach, repeat: true, arriveDelay: false });
+            run.mockResolvedValueOnce(false);
+
+            await harness.advance(2);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.interaction.active).toBe(false);
+        });
+
+        it('should act once on the tick the arrive delay ends, not twice', async () => {
+            const run = harness.start({ repeat: true });
+            harness.steps.splice(0, harness.steps.length, new Position(3200, 3203, 0));
+
+            await harness.advance(2);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.interaction.active).toBe(true);
+        });
+
+        it('should be dropped when the actor is interrupted', async () => {
+            const run = harness.start({ target: inReach, repeat: true, arriveDelay: false });
+
+            await harness.advance(1);
+            harness.interrupted.next('interaction');
+            await harness.advance(2);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.interaction.active).toBe(false);
+        });
+    });
+
     describe('once destroyed', () => {
         it('should not act', async () => {
             const run = harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });

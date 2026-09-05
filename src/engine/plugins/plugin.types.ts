@@ -1,198 +1,73 @@
-import { ActionType } from '@engine/action/action-pipeline';
-import { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { Quest } from '@engine/world/actor/player/quest';
+import type { ActionType } from '@engine/action/action-pipeline';
+import type { ButtonActionHook } from '@engine/action/pipe/button.action';
+import type { CombatHitActionHook } from '@engine/action/pipe/combat-hit.action';
+import type { CombatModifierActionHook } from '@engine/action/pipe/combat-modifier.action';
+import type { EquipmentChangeActionHook } from '@engine/action/pipe/equipment-change.action';
+import type { ItemInteractionActionHook } from '@engine/action/pipe/item-interaction.action';
+import type { ItemOnItemActionHook } from '@engine/action/pipe/item-on-item.action';
+import type { ItemOnNpcActionHook } from '@engine/action/pipe/item-on-npc.action';
+import type { ItemOnObjectActionHook } from '@engine/action/pipe/item-on-object.action';
+import type { ItemOnPlayerActionHook } from '@engine/action/pipe/item-on-player.action';
+import type { ItemOnWorldItemActionHook } from '@engine/action/pipe/item-on-world-item.action';
+import type { ItemSwapActionHook } from '@engine/action/pipe/item-swap.action';
+import type { MagicOnNPCActionHook } from '@engine/action/pipe/magic-on-npc.action';
+import type { MoveItemActionHook } from '@engine/action/pipe/move-item.action';
+import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
+import type { NpcInitActionHook } from '@engine/action/pipe/npc-init.action';
+import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
+import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
+import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
+import type { PlayerDeathActionHook } from '@engine/action/pipe/player-death.action';
+import type { PlayerInitActionHook } from '@engine/action/pipe/player-init.action';
+import type { PlayerInteractionActionHook } from '@engine/action/pipe/player-interaction.action';
+import type { RegionChangeActionHook } from '@engine/action/pipe/region-change.action';
+import type { SpawnedItemInteractionHook } from '@engine/action/pipe/spawned-item-interaction.action';
+import type { WidgetInteractionActionHook } from '@engine/action/pipe/widget-interaction.action';
+import type { Quest } from '@engine/world/actor/player/quest';
 
-// Base hook type that all hook types must extend
-export interface BaseHook {
-    type: ActionType;
-    handler: (...args: any[]) => any;
-}
+/**
+ * A pipe's hook interface with its `type` narrowed to the action it serves, so a plugin's hooks form a
+ * discriminated union and each hook's filters are checked against the pipe that will read them.
+ */
+type HookOf<T extends ActionType, H> = Omit<H, 'type'> & { type: T };
 
-// Object interaction hook type
-export interface ObjectInteractionHook extends BaseHook {
-    type: 'object_interaction';
-    objectIds: number[];
-    options?: string[];
-    walkTo?: boolean;
-    handler: (details: ObjectInteractionAction) => any;
-}
-
-// Button interaction hook type
-export interface ButtonHook extends BaseHook {
-    type: 'button';
-    widgetId: number;
-    buttonIds: number[];
-}
-
-// Widget interaction hook type
-export interface WidgetInteractionHook extends BaseHook {
-    type: 'widget_interaction';
-    widgetIds: number | number[];
-    childIds?: number | number[];
-    optionId?: number;
-}
-
-// NPC interaction hook type
-export interface NpcInteractionHook extends BaseHook {
-    type: 'npc_interaction';
-    npcs?: string | string[];
-    options?: string | string[];
-    walkTo: boolean;
-}
-
-// Item interaction hook type
-export interface ItemInteractionHook extends BaseHook {
-    type: 'item_interaction';
-    itemIds?: number | number[];
-    widgets?: { widgetId: number; containerId: number } | { widgetId: number; containerId: number }[];
-    options?: string | string[];
-}
-
-// Item-on-object hook type
-export interface ItemOnObjectHook extends BaseHook {
-    type: 'item_on_object';
-    objectIds: number | number[];
-    itemIds: number | number[];
-    walkTo: boolean;
-}
-
-// Item-on-NPC hook type
-export interface ItemOnNpcHook extends BaseHook {
-    type: 'item_on_npc';
-    npcs: string | string[];
-    itemIds: number | number[];
-    walkTo: boolean;
-}
-
-// Item-on-player hook type
-export interface ItemOnPlayerHook extends BaseHook {
-    type: 'item_on_player';
-    itemIds: number | number[];
-    walkTo: boolean;
-}
-
-// Item-on-item hook type
-export interface ItemOnItemHook extends BaseHook {
-    type: 'item_on_item';
-    items: { item1: number; item2?: number }[];
-}
-
-// Player/NPC init hook type
-export interface InitHook extends BaseHook {
-    type: 'player_init' | 'npc_init';
-}
-
-// Player command hook type
-export interface PlayerCommandHook extends BaseHook {
-    type: 'player_command';
-    commands: string | string[];
-    args?: {
-        name: string;
-        type: 'number' | 'string' | 'either';
-        defaultValue?: number | string;
-    }[];
-}
-
-// Player interaction hook type
-export interface PlayerInteractionHook extends BaseHook {
-    type: 'player_interaction';
-    options: string | string[];
-    walkTo: boolean;
-}
-
-// Region change hook type
-export interface RegionChangeHook extends BaseHook {
-    type: 'region_change';
-    regionType?: string;
-    regionTypes?: string[];
-    teleporting?: boolean;
-}
-
-// Equipment change hook type
-export interface EquipmentChangeHook extends BaseHook {
-    type: 'equipment_change';
-    itemIds?: number | number[];
-    eventType?: 'equip' | 'unequip';
-}
-
-// Item swap hook type
-export interface ItemSwapHook extends BaseHook {
-    type: 'item_swap';
-    widgetId?: number;
-    widgetIds?: number[];
-}
-
-// Move item hook type
-export interface MoveItemHook extends BaseHook {
-    type: 'move_item';
-    widgetId?: number;
-    widgetIds?: number[];
-}
-
-// Item on world item hook type
-export interface ItemOnWorldItemHook extends BaseHook {
-    type: 'item_on_world_item';
-    items: { item?: number; worldItem?: number }[];
-}
-
-// Spawned item interaction hook type
-export interface SpawnedItemInteractionHook extends BaseHook {
-    type: 'spawned_item_interaction';
-    itemIds?: number | number[];
-    options: string | string[];
-    walkTo: boolean;
-}
-
-// Magic on item hook type
-export interface MagicOnItemHook extends BaseHook {
-    type: 'magic_on_item';
-    itemIds?: number | number[];
-    spellIds?: number | number[];
-}
-
-// Magic on player hook type
-export interface MagicOnPlayerHook extends BaseHook {
-    type: 'magic_on_player';
-    spellIds?: number | number[];
-}
-
-// Magic on NPC hook type
-export interface MagicOnNpcHook extends BaseHook {
-    type: 'magic_on_npc';
-    npcs?: string | string[];
-    spellIds?: number | number[];
-}
-
-// Union of all possible hook types
+/**
+ * Every hook a content plugin may register, declared once in the pipe that consumes it.
+ */
 export type PluginHook =
-    | ObjectInteractionHook
-    | ButtonHook
-    | WidgetInteractionHook
-    | NpcInteractionHook
-    | ItemInteractionHook
-    | ItemOnObjectHook
-    | ItemOnNpcHook
-    | ItemOnPlayerHook
-    | ItemOnItemHook
-    | ItemOnWorldItemHook
-    | ItemSwapHook
-    | MoveItemHook
-    | SpawnedItemInteractionHook
-    | MagicOnItemHook
-    | MagicOnPlayerHook
-    | MagicOnNpcHook
-    | InitHook
-    | PlayerCommandHook
-    | PlayerInteractionHook
-    | RegionChangeHook
-    | EquipmentChangeHook;
+    | HookOf<'button', ButtonActionHook>
+    | HookOf<'widget_interaction', WidgetInteractionActionHook>
+    | HookOf<'npc_init', NpcInitActionHook>
+    | HookOf<'npc_interaction', NpcInteractionActionHook>
+    | HookOf<'object_interaction', ObjectInteractionActionHook>
+    | HookOf<'item_interaction', ItemInteractionActionHook>
+    | HookOf<'item_on_object', ItemOnObjectActionHook>
+    | HookOf<'item_on_npc', ItemOnNpcActionHook>
+    | HookOf<'item_on_player', ItemOnPlayerActionHook>
+    | HookOf<'item_on_item', ItemOnItemActionHook>
+    | HookOf<'item_on_world_item', ItemOnWorldItemActionHook>
+    | HookOf<'item_swap', ItemSwapActionHook>
+    | HookOf<'move_item', MoveItemActionHook>
+    | HookOf<'spawned_item_interaction', SpawnedItemInteractionHook>
+    | HookOf<'magic_on_npc', MagicOnNPCActionHook>
+    | HookOf<'player_init', PlayerInitActionHook>
+    | HookOf<'player_command', PlayerCommandActionHook>
+    | HookOf<'player_interaction', PlayerInteractionActionHook>
+    | HookOf<'region_change', RegionChangeActionHook>
+    | HookOf<'equipment_change', EquipmentChangeActionHook>
+    | HookOf<'combat_modifier', CombatModifierActionHook>
+    | HookOf<'combat_hit', CombatHitActionHook>
+    | HookOf<'npc_death', NpcDeathActionHook>
+    | HookOf<'player_death', PlayerDeathActionHook>;
 
-// Main plugin type
+/**
+ * The shape of a content plugin's default export.
+ */
 export interface ContentPlugin {
     // Unique identifier for the plugin
     pluginId: string;
 
-    // Array of hooks this plugin provides
+    // The hooks this plugin provides
     hooks?: PluginHook[];
 
     // Optional quests defined by this plugin

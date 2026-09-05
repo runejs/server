@@ -27,12 +27,18 @@ export type ActionType =
     | 'player_command'
     | 'player_interaction'
     | 'region_change'
-    | 'equipment_change';
+    | 'equipment_change'
+    | 'combat_modifier'
+    | 'combat_hit'
+    | 'npc_death'
+    | 'player_death';
 
 /**
- * The definition for the actual action pipe handler function.
+ * The definition for the actual action pipe handler function. A pipe either hands back the hooks for the
+ * pipeline to run, one at a time until a hook without `multi`, or runs every matching hook itself and returns
+ * nothing, as the init, death and combat pipes do.
  */
-export type ActionPipeHandler = (...args: any[]) => RunnableHooks | void;
+export type ActionPipeHandler = (...args: any[]) => RunnableHooks | void | Promise<RunnableHooks | void>;
 
 /**
  * Basic definition of a game engine action file (.action.ts exports).

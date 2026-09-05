@@ -116,6 +116,9 @@ export class PlayerSyncTask extends SyncTask<void> {
         if (updateFlags.damage !== null) {
             mask |= 0x100;
         }
+        if (updateFlags.secondaryDamage !== null) {
+            mask |= 0x40;
+        }
         if (updateFlags.appearanceUpdateRequired || forceUpdate) {
             mask |= 0x20;
         }
@@ -188,6 +191,15 @@ export class PlayerSyncTask extends SyncTask<void> {
 
                 updateMaskData.put(worldIndex, 'SHORT');
             }
+        }
+
+        // The client reads the second hit after the faced actor and before chat
+        if (updateFlags.secondaryDamage !== null) {
+            const damage = updateFlags.secondaryDamage;
+            updateMaskData.put(damage.damageDealt);
+            updateMaskData.put(damage.damageType.valueOf());
+            updateMaskData.put(damage.remainingHitpoints);
+            updateMaskData.put(damage.maxHitpoints);
         }
 
         if (updateFlags.chatMessages.length !== 0) {

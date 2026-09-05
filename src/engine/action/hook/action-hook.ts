@@ -42,10 +42,17 @@ export const getActionHooks = <T extends ActionHook>(actionType: ActionType, fil
 };
 
 /**
- * A sorter function that action hooks can be run through.
- * Action hooks will be sorted by those with quest requirements firstly, and the rest thereafter.
+ * Orders action hooks for the pipeline: quest-gated hooks before the rest, then by descending priority, keeping
+ * the registration order among equals. A pipe that stops at the first matching hook therefore runs a quest's
+ * version of an action ahead of the general one, and a higher priority ahead of a lower.
  * @param actionHooks The list of hooks to sort.
  */
 export function sortActionHooks<T = any>(actionHooks: ActionHook<T>[]): ActionHook<T>[] {
-    return actionHooks.sort(actionHook => (actionHook.questRequirement !== undefined ? -1 : 1));
+    return [...actionHooks].sort((a, b) => {
+        const questGated = Number(b.questRequirement !== undefined) - Number(a.questRequirement !== undefined);
+        if (questGated !== 0) {
+            return questGated;
+        }
+        return (b.priority ?? 0) - (a.priority ?? 0);
+    });
 }

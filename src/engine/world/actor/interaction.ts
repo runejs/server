@@ -20,19 +20,37 @@ export type InteractionTarget =
 export interface InteractionRequest {
     target: InteractionTarget;
     /**
-     * Runs once the actor is within reach of the target.
+     * Runs once the actor is within reach of the target. A repeating interaction runs it every tick the actor
+     * is within reach, until it returns `false`.
      */
-    run: () => void | Promise<void>;
+    run: () => InteractionOutcome | Promise<InteractionOutcome>;
     /**
      * How many tiles away still counts as reached. Defaults to one, adjacent.
      */
     distance?: number;
     /**
+     * Decides reach instead of `distance`: melee wants orthogonal adjacency, ranged a line of sight.
+     */
+    reach?: (actor: Actor, target: InteractionTarget) => boolean;
+    /**
      * Whether arriving delays the actor for a tick when they moved on the way, which is what lines an
-     * action's animation up with the last step. Defaults to true; doors and ladders pass false.
+     * action's animation up with the last step. Defaults to true; doors, ladders and combat pass false.
      */
     arriveDelay?: boolean;
+    /**
+     * Whether the interaction stays after acting, following the target and acting again every tick the actor
+     * is within reach. Combat is the repeating interaction: the swing is decided each tick by the attack timer.
+     * Defaults to false.
+     */
+    repeat?: boolean;
 }
+
+/**
+ * What a handler returns: `false` ends a repeating interaction, anything else lets it carry on.
+ */
+export type InteractionOutcome = void | boolean;
+
+type ActiveInteraction = InteractionRequest & { distance: number; arriveDelay: boolean; repeat: boolean };
 
 /**
  * How many ticks an interaction with a moving target may spend not moving and not in reach before it is given up.
@@ -54,9 +72,11 @@ const STALLED_TICKS = 10;
  * @see {@link https://osrs-docs.com/docs/mechanics/delays/#arrive-delay}
  */
 export class Interaction {
-    private current: Required<InteractionRequest> | null = null;
+    private current: ActiveInteraction | null = null;
     private lastMovedTick: number = Number.NEGATIVE_INFINITY;
+    private lastRunTick: number = Number.NEGATIVE_INFINITY;
     private stalledTicks: number = 0;
+    private reached: boolean = false;
     private readonly subscriptions: Subscription[];
 
     constructor(private readonly actor: Actor) {
@@ -75,9 +95,12 @@ export class Interaction {
         this.current = {
             distance: 1,
             arriveDelay: true,
+            repeat: false,
             ...request,
         };
         this.stalledTicks = 0;
+        this.reached = false;
+        this.lastRunTick = Number.NEGATIVE_INFINITY;
 
         if (this.withinReach()) {
             // Already there: whatever walk was under way is abandoned
@@ -97,6 +120,7 @@ export class Interaction {
      */
     public cancel(): void {
         this.current = null;
+        this.reached = false;
     }
 
     public get active(): boolean {
@@ -123,16 +147,23 @@ export class Interaction {
         }
 
         if (!this.withinReach()) {
+            this.reached = false;
             this.keepWalking(current);
             return;
         }
 
-        this.current = null;
-        this.face(current.target);
+        const arriving = !this.reached;
+        this.reached = true;
+        if (!current.repeat) {
+            this.current = null;
+        }
+        if (arriving) {
+            this.face(current.target);
+        }
 
         const tick = this.actor.tickQueue.currentTick;
         const movedRecently = tick - this.lastMovedTick <= 1;
-        if (current.arriveDelay && movedRecently) {
+        if (arriving && current.arriveDelay && movedRecently) {
             this.actor.delayManager.applyArriveDelay().then(() => this.run(current));
         } else {
             this.run(current);
@@ -146,14 +177,37 @@ export class Interaction {
         }
     }
 
-    private run(request: InteractionRequest): void {
+    private run(request: ActiveInteraction): void {
+        if (request.repeat) {
+            // The arrive delay resumes the handler at the start of a tick whose own pass would run it again
+            const tick = this.actor.tickQueue.currentTick;
+            if (this.current !== request || this.lastRunTick === tick) {
+                return;
+            }
+            this.lastRunTick = tick;
+        }
+
         try {
             const outcome = request.run();
             if (outcome instanceof Promise) {
-                outcome.catch(error => this.failed(error));
+                outcome.then(
+                    result => this.finished(request, result),
+                    error => this.failed(error),
+                );
+            } else {
+                this.finished(request, outcome);
             }
         } catch (error) {
             this.failed(error);
+        }
+    }
+
+    /**
+     * A repeating handler ends its interaction by returning `false`, unless something else has replaced it.
+     */
+    private finished(request: ActiveInteraction, outcome: InteractionOutcome): void {
+        if (outcome === false && this.current === request) {
+            this.cancel();
         }
     }
 
@@ -174,7 +228,10 @@ export class Interaction {
             return false;
         }
 
-        const { target, distance } = current;
+        const { target, distance, reach } = current;
+        if (reach) {
+            return reach(this.actor, target);
+        }
         if (target.kind === 'object') {
             return this.actor.position.withinInteractionDistance(target.object, distance);
         }
@@ -186,7 +243,7 @@ export class Interaction {
      * Re-routes when the way there has run out before reaching the target, which happens when the target
      * moves, and gives up after a while when there is no way there at all.
      */
-    private keepWalking(current: Required<InteractionRequest>): void {
+    private keepWalking(current: ActiveInteraction): void {
         const movedThisTick = this.lastMovedTick === this.actor.tickQueue.currentTick;
         if (movedThisTick) {
             this.stalledTicks = 0;

@@ -1,4 +1,5 @@
 import type { QuestRequirement } from '@engine/action/hook/action-hook';
+import type { CombatType } from '@engine/action/pipe/combat-modifier.action';
 import type { DefensiveBonuses } from '@engine/config/item-config';
 import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
@@ -38,12 +39,41 @@ export interface NpcPresetConfiguration {
     [key: string]: NpcServerConfig;
 }
 
+/**
+ * How an NPC fights, as written in its config. Every field is optional; the defaults describe a passive melee
+ * NPC that fights back when hit.
+ */
+export interface NpcCombatServerConfig {
+    type?: CombatType;
+    // Whether the NPC attacks players in range on its own
+    aggressive?: boolean;
+    // How far, in tiles, an aggressive NPC looks for players
+    aggression_radius?: number;
+    // How far, in tiles, the NPC can attack from. One is melee reach
+    attack_range?: number;
+    // Whether the NPC fights back when hit
+    retaliates?: boolean;
+    // How many ticks the death animation is given before the NPC is removed
+    death_ticks?: number;
+}
+
+export interface NpcCombatConfig {
+    type: CombatType;
+    aggressive: boolean;
+    aggressionRadius?: number;
+    attackRange: number;
+    retaliates: boolean;
+    deathTicks?: number;
+}
+
 export interface NpcServerConfig {
     extends?: string | string[];
     game_id: number;
     skills?: NpcSkills;
     killable?: boolean;
+    // Ticks between the NPC's removal on death and its return
     respawn_time?: number;
+    combat?: NpcCombatServerConfig;
     offensive_stats?: {
         speed?: number;
         attack?: number;
@@ -73,6 +103,7 @@ export class NpcDetails extends NpcConfig {
     skills?: NpcSkills;
     killable?: boolean;
     respawnTime?: number;
+    combat?: NpcCombatConfig;
     offensiveStats?: OffensiveStats;
     defensiveStats?: DefensiveBonuses;
     combatAnimations?: NpcCombatAnimations;
@@ -91,7 +122,17 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
         extends: config.extends || undefined,
         skills: config.skills || {},
         killable: config.killable || false,
-        respawnTime: config.respawn_time || 1,
+        respawnTime: config.respawn_time,
+        combat: config.combat
+            ? {
+                  type: config.combat.type ?? 'melee',
+                  aggressive: config.combat.aggressive ?? false,
+                  aggressionRadius: config.combat.aggression_radius,
+                  attackRange: config.combat.attack_range ?? 1,
+                  retaliates: config.combat.retaliates ?? true,
+                  deathTicks: config.combat.death_ticks,
+              }
+            : undefined,
         offensiveStats: config.offensive_stats
             ? {
                   speed: config.offensive_stats.speed || undefined,

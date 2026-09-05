@@ -1,0 +1,63 @@
+import type { ActionPipe } from '@engine/action/action-pipeline';
+import type { ActionHook } from '@engine/action/hook/action-hook';
+import { getActionHooks } from '@engine/action/hook/action-hook';
+import { stringHookFilter } from '@engine/action/hook/hook-filters';
+import type { Actor } from '@engine/world/actor/actor';
+
+/**
+ * How an attack is delivered. Decides the skill rolled, the reach and the hit delay.
+ */
+export type CombatType = 'melee' | 'ranged' | 'magic';
+
+/**
+ * The equipment bonus an attack rolls against.
+ */
+export type AttackType = 'stab' | 'slash' | 'crush' | 'ranged' | 'magic';
+
+/**
+ * The points in a roll at which content may adjust the outcome: the accuracy roll, the maximum hit, and the
+ * damage about to be dealt (where a protection prayer multiplies by zero).
+ */
+export type CombatStage = 'accuracy' | 'maxHit' | 'damage';
+
+/**
+ * Defines a combat modifier hook: content that scales a roll, such as a prayer, a potion effect or a piece of
+ * equipment with a set effect. Every matching hook runs; each pushes the multipliers it wants applied.
+ */
+export interface CombatModifierActionHook extends ActionHook<CombatModifierAction, combatModifierActionHandler> {
+    // The stage or stages the hook adjusts. Omit for all.
+    stages?: CombatStage | CombatStage[];
+    // The combat type or types the hook applies to. Omit for all.
+    combatTypes?: CombatType | CombatType[];
+}
+
+export type combatModifierActionHandler = (action: CombatModifierAction) => void | Promise<void>;
+
+/**
+ * A roll in progress. Hooks read the actors and push onto `multipliers`; the strategy multiplies them together.
+ */
+export interface CombatModifierAction {
+    stage: CombatStage;
+    combatType: CombatType;
+    attackType: AttackType;
+    attacker: Actor;
+    defender: Actor;
+    multipliers: number[];
+}
+
+const combatModifierActionPipe = async (action: CombatModifierAction): Promise<void> => {
+    const hooks = getActionHooks<CombatModifierActionHook>('combat_modifier').filter(
+        hook =>
+            (!hook.stages || stringHookFilter(hook.stages, action.stage)) &&
+            (!hook.combatTypes || stringHookFilter(hook.combatTypes, action.combatType)),
+    );
+
+    for (const hook of hooks) {
+        await hook.handler?.(action);
+    }
+};
+
+/**
+ * Combat modifier pipe definition.
+ */
+export default ['combat_modifier', combatModifierActionPipe] as ActionPipe;
