@@ -6,6 +6,7 @@ import { queueHit, showBlock } from '../hits';
 import { MELEE_POISON_CHANCE, venomOf } from '../poison';
 import { meleeApproachTiles, withinMeleeReach } from '../reach';
 import { playerMeleeRoll, resolveMelee } from '../rolls';
+import { takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
 import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedOf, wieldedWeapon } from '../weapons';
 
@@ -28,6 +29,12 @@ export const melee: AttackStrategy = {
 
     perform: async (attacker: Actor, target: Actor): Promise<void> => {
         if (!isPlayer(attacker)) {
+            return;
+        }
+        // An armed special, with the energy for it, is this swing
+        const special = takeSpecial(attacker);
+        if (special) {
+            await special(attacker, target);
             return;
         }
         const { style } = selectedStyle(attacker);

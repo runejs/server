@@ -28,6 +28,8 @@ export interface AttackStyleTable {
     widget: number;
     // The child of the widget that toggles auto-retaliate
     retaliateButton: number;
+    // The special attack button and the layer that holds the bar, for tabs that have one
+    special?: { button: number; layer: number };
     // Animations for styles no item carries, which is to say unarmed
     animations?: WeaponAnimations;
     styles: AttackStyle[];

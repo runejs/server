@@ -108,6 +108,10 @@ export interface WeaponInfo {
      * The group tag of the ammunition a ranged weapon fires from the quiver, e.g. `arrows`.
      */
     ammunition?: string;
+    /**
+     * The weapon's special attack: the energy it costs, in percent, and the key of the plugin that performs it.
+     */
+    special_attack?: { energy: number; key: string };
 }
 
 export interface ItemMetadata {
@@ -318,7 +322,8 @@ export async function loadItemConfigurations(path: string): Promise<{
                 itemIds[subItem.game_id] = subKey;
 
                 if (!items[subKey]) {
-                    let item = deepMerge(baseItem, subBaseItem);
+                    // The variation's own fields win; the base fills in what it leaves out.
+                    let item = deepMerge(subBaseItem, baseItem);
                     if (item?.extends) {
                         let extensions = item.extends;
                         if (typeof extensions === 'string') {

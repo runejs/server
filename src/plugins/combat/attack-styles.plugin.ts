@@ -10,6 +10,7 @@ import { widgetScripts } from '@engine/world/config/widget';
 import { serverConfig } from '@server/game/game-server';
 import { attackStyleTables, selectStyle, selectedStyle } from './core/attack-styles';
 import { AUTOCAST_CHOICE_WIDGET, AUTOCAST_VARBIT, STAFF_SPELL_TEXT, autocastSpellOf, clearAutocast } from './core/autocast';
+import { showSpecialBar, toggleSpecial } from './core/specials';
 
 /**
  * Shows the combat tab for what the player wields, with their chosen style selected on it.
@@ -23,6 +24,9 @@ export const showAttackStyleTab = (player: Player): void => {
     player.setSidebarWidget(SidebarTab.COMBAT, table.widget);
     player.settings.attackStyle = style.varp;
     player.outgoingPackets.updateClientConfig(widgetScripts.attackStyle, style.varp);
+
+    // The special bar for a weapon with a special, and the energy it shows
+    showSpecialBar(player);
 
     // A staff that can autocast shows the spell it is set to; anything else forgets one
     const spell = autocastSpellOf(player);
@@ -63,6 +67,10 @@ const onTabButton: buttonActionHandler = ({ player, widgetId, buttonId }) => {
     if (buttonId === table.retaliateButton) {
         player.settings.autoRetaliateEnabled = !player.settings.autoRetaliateEnabled;
         sendAutoRetaliate(player);
+        return;
+    }
+    if (table.special && buttonId === table.special.button) {
+        toggleSpecial(player);
         return;
     }
 
