@@ -62,5 +62,42 @@
             "level": 14,
             "wikiId": "Scorpion"
         }
+    },
+    "rs:poison_scorpion": {
+        "game_id": 108,
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 23,
+            "attack": 16,
+            "strength": 17,
+            "defence": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 15,
+            "crush": 15,
+            "magic": 0,
+            "ranged": 5
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "poison_severity": 15
+        },
+        "animations": {
+            "attack": 248,
+            "defend": 247,
+            "death": 251
+        },
+        "metadata": {
+            "level": 20,
+            "wikiId": "Poison_Scorpion"
+        }
     }
 }

@@ -67,6 +67,8 @@ export interface NpcCombatServerConfig {
     spell?: string;
     // Hitpoints at or below which the NPC stops fighting and runs from its attacker
     retreat_hitpoints?: number;
+    // The poison its blows carry: the severity a hit of more than nothing leaves on the target
+    poison_severity?: number;
 }
 
 export interface NpcCombatConfig {
@@ -82,6 +84,7 @@ export interface NpcCombatConfig {
     ammunition?: string;
     spell?: string;
     retreatHitpoints?: number;
+    poisonSeverity?: number;
 }
 
 export interface NpcServerConfig {
@@ -155,6 +158,7 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   ammunition: config.combat.ammunition,
                   spell: config.combat.spell,
                   retreatHitpoints: config.combat.retreat_hitpoints,
+                  poisonSeverity: config.combat.poison_severity,
               }
             : undefined,
         offensiveStats: config.offensive_stats

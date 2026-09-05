@@ -24,6 +24,8 @@ export interface CombatState {
     dying: boolean;
     // An NPC's full hitpoints, recorded when it enters the world; a player's come from their experience
     maxHitpoints: number | null;
+    // Poison severity: positive and poisoned, zero and clear, negative and immune for that many timer runs
+    poison: number;
 }
 
 export const combatStateOf = (actor: Actor): CombatState => {
@@ -36,6 +38,7 @@ export const combatStateOf = (actor: Actor): CombatState => {
             damageLog: new Map(),
             dying: false,
             maxHitpoints: null,
+            poison: 0,
         };
     }
     return actor.metadata.combat;

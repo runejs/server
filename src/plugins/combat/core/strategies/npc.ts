@@ -54,6 +54,7 @@ const shoot = async (npc: Npc, target: Actor): Promise<void> => {
     }
     const struck = target.position.copy();
     const hit = await resolveSwing(npc, target, npcRangedRoll(npc), 'ranged', delay);
+    hit.poison = combat?.poisonSeverity;
     const ammunition = combat?.ammunition ? findItem(combat.ammunition) : null;
     if (ammunition) {
         hit.landed = () => {
@@ -162,6 +163,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 return;
             }
             const hit = await resolveMelee(attacker, target, npcMeleeRoll(npc));
+            hit.poison = details?.combat?.poisonSeverity;
             queueHit(target, hit);
             showBlock(target);
         },

@@ -41,6 +41,8 @@ export interface CombatHitAction {
     // Who dealt it; null for damage with no actor behind it, such as poison
     source: Actor | null;
     target: Actor;
+    // The poison severity the blow carried, for a venomous weapon or creature; the poison plugin applies it
+    poison?: number;
 }
 
 const involvedNpcKey = (action: CombatHitAction): string | null => {

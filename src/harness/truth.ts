@@ -1,8 +1,8 @@
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { skillDetails } from '@engine/world/actor/skills';
 import { isNpc } from '@engine/world/actor/util';
-import { activeWorld } from '@engine/world';
 import { hitpointsOf, inCombat, isDying, maxHitpointsOf } from '@plugins/combat/core/combat-state';
 import { activePrayers } from '@plugins/combat/prayer/prayers';
 
@@ -29,7 +29,7 @@ export interface PlayerTruth {
         position: { x: number; y: number; level: number };
         inventory: Array<{ slot: number; itemId: number; amount: number }>;
         skills: Record<string, { level: number; exp: number }>;
-        combat: { inCombat: boolean; dying: boolean; target: string | null; hitpoints: number; maxHitpoints: number };
+        combat: { inCombat: boolean; dying: boolean; target: string | null; hitpoints: number; maxHitpoints: number; poison: number };
         prayers: string[];
     };
     npcs: NpcTruth[];
@@ -79,6 +79,7 @@ export const playerTruth = (player: Player): PlayerTruth => {
                 target: targetName(player.metadata.combat?.target ?? null),
                 hitpoints: hitpointsOf(player),
                 maxHitpoints: maxHitpointsOf(player),
+                poison: player.metadata.combat?.poison ?? 0,
             },
             prayers: activePrayers(player).map(prayer => prayer.key),
         },

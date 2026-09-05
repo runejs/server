@@ -22,6 +22,8 @@ export interface PendingHit extends CombatHit {
     splat?: boolean;
     // Whether the accuracy roll succeeded: a success may still roll no damage, which is a zero, not a miss
     accurate?: boolean;
+    // The poison severity the blow carries, when the weapon, ammunition or creature is venomous
+    poison?: number;
 }
 
 const splatType = (kind: CombatHit['kind']): DamageType => {
@@ -120,8 +122,8 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
 
     hit.landed?.();
 
-    const { source, delay: _delay, landed: _landed, splat: _splat, accurate: _accurate, ...struck } = hit;
-    const action: CombatHitAction = { hit: struck, source, target };
+    const { source, delay: _delay, landed: _landed, splat: _splat, accurate: _accurate, poison: venom, ...struck } = hit;
+    const action: CombatHitAction = { hit: struck, source, target, poison: venom };
     await target.actionPipeline.call('combat_hit', action);
 
     if (remaining === 0 && !state.dying) {

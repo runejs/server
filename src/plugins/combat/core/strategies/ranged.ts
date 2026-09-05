@@ -5,6 +5,7 @@ import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } fro
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
+import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison';
 import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerRangedRoll, resolveSwing } from '../rolls';
@@ -58,6 +59,7 @@ export const ranged: AttackStrategy = {
         // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
         const struck = target.position.copy();
         const hit = await resolveSwing(attacker, target, playerRangedRoll(attacker), 'ranged', delay);
+        hit.poison = venomOf(ammunition, RANGED_POISON_CHANCE, RANGED_POISON_PENALTY);
         const left = spendAmmunition(attacker, ammunition);
 
         hit.landed = () => dropSpentAmmunition(attacker, ammunition, struck);

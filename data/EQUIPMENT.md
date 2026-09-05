@@ -174,7 +174,7 @@ item is finished when the feature lands.
 | `weapon_info.autocast` | magic staffs | `true` on staffs that can autocast |
 | `metadata.rune_substitute` | elemental staffs | `"air"`, `"water"`, `"earth"`, `"fire"`, or a list |
 | `weapon_info.special_attack` | weapons with a special | `{ "energy": 25, "key": "rs:dragon_dagger" }`; the key names the plugin that implements it |
-| `metadata.poison` | poisoned weapons and ammunition | `{ "damage": 4 }` for p, 5 for p+, 6 for p++, as a `variations` entry on the base weapon |
+| `metadata.poison` | poisoned weapons and ammunition, read | `{ "damage": 4 }` for p, 5 for p+, 6 for p++, as a `variations` entry on the base weapon. The first poison hit is that damage; the poison's severity is five times it and falls by one a hit. A blade poisons one hit in four, an arrow one in eight and fourteen weaker |
 | `weight` | run energy | Already in the schema; fill it |
 
 ## What to fill first

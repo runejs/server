@@ -3,10 +3,11 @@ import { isPlayer } from '@engine/world/actor/util';
 import type { Position } from '@engine/world/position';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
+import { MELEE_POISON_CHANCE, venomOf } from '../poison';
 import { meleeApproachTiles, withinMeleeReach } from '../reach';
 import { playerMeleeRoll, resolveMelee } from '../rolls';
 import type { AttackStrategy } from '../strategy';
-import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedOf } from '../weapons';
+import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedOf, wieldedWeapon } from '../weapons';
 
 /**
  * Client cycles between a player's swing and the NPC's block, as the game sets it.
@@ -32,6 +33,7 @@ export const melee: AttackStrategy = {
         const { style } = selectedStyle(attacker);
         attacker.playAnimation(attackAnimationFor(attacker, style));
         const hit = await resolveMelee(attacker, target, playerMeleeRoll(attacker));
+        hit.poison = venomOf(wieldedWeapon(attacker), MELEE_POISON_CHANCE);
         queueHit(target, hit);
         showBlock(target, NPC_BLOCK_DELAY);
     },
