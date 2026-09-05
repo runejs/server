@@ -27,6 +27,8 @@ describe('a condition', () => {
     it('reads how long since a mark', () => {
         expect(holds({ notSince: 'chat', ticks: 50 }, context({ ticksSince: () => 60 }))).toBe(true);
         expect(holds({ notSince: 'chat', ticks: 50 }, context({ ticksSince: () => 10 }))).toBe(false);
+        expect(holds({ since: 'caught', ticks: 50 }, context({ ticksSince: () => 10 }))).toBe(true);
+        expect(holds({ since: 'caught', ticks: 50 }, context({ ticksSince: () => Number.POSITIVE_INFINITY }))).toBe(false);
     });
 
     it('reads the hour, wrapping midnight, and never holds without a clock', () => {

@@ -42,6 +42,7 @@ describe('an afternoon at the gate', () => {
     const transcript = (observations: Observation[]) => chat(observations).map(o => `${o.tick} ${o.id}: ${o.text}`);
 
     const CAUGHT_LINES = ['Oi! Hands off.', "What do you think you're doing?", 'Not today, thief.'];
+    const RECRUIT_ATTACKED_LINES = ['Help! Sir! Help!', 'I am not paid enough for this.', 'Ow! I mean, halt!'];
 
     describe('watched for five minutes', () => {
         let scene: Scene;
@@ -49,6 +50,8 @@ describe('an afternoon at the gate', () => {
         let afterTalk: Observation[];
         let caught: Observation[];
         let caughtChat: string[];
+        let attacked: Observation[];
+        let attackedChat: string[];
 
         beforeAll(async () => {
             scene = await Scene.create({ seed: SEED, hour: 14 });
@@ -65,6 +68,11 @@ describe('an afternoon at the gate', () => {
             // Walking up takes a few ticks, during which the veteran may notice the player and say so first
             caught = (await time.advance(12)).observations;
             caughtChat = (await player.look(0)).chat.map(line => line.text);
+
+            const recruit = (await player.look()).entities.find(entity => entity.type === 'npc' && entity.id === RECRUIT_ID);
+            await player.click(recruit!.ref, 'Attack');
+            attacked = (await time.advance(12)).observations;
+            attackedChat = (await player.look(0)).chat.map(line => line.text);
             afterTalk = (await time.advance(WATCH_TICKS)).observations;
         });
 
@@ -101,6 +109,14 @@ describe('an afternoon at the gate', () => {
             expect(said.some(line => CAUGHT_LINES.includes(line))).toBe(true);
             expect(animations(caught).some(o => o.id === VETERAN_ID && o.animation === EMOTE.angry)).toBe(true);
             expect(caughtChat).toContain('The guard catches your hand.');
+        });
+
+        it('has the recruit cry out when swung at, and the player think better of it', () => {
+            const said = chat(attacked)
+                .filter(o => o.id === RECRUIT_ID)
+                .map(o => String(o.text));
+            expect(said.some(line => RECRUIT_ATTACKED_LINES.includes(line))).toBe(true);
+            expect(attackedChat).toContain('The guard raises his shield. You think better of it.');
         });
 
         it('carries on with the banter afterwards', () => {

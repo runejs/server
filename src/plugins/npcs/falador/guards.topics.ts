@@ -213,4 +213,104 @@ export const GUARD_TOPICS: Record<string, DialogueGraph> = {
             gulp: { speaker: 'a', animation: EMOTE.panic, mood: { a: -0.3 }, next: [] },
         },
     },
+
+    /**
+     * After a hand was caught in the hailer's pocket (the `caught` mark).
+     */
+    thief: {
+        start: 'hadAHand',
+        beats: {
+            hadAHand: {
+                speaker: 'a',
+                say: 'Had a hand in my pocket just now.',
+                animation: EMOTE.angry,
+                next: [
+                    { to: 'getAnything', weight: 2 },
+                    { to: 'whichOne', weight: 1 },
+                ],
+            },
+            getAnything: { speaker: 'b', say: 'Get anything?', next: [{ to: 'notACoin', weight: 1 }] },
+            notACoin: {
+                speaker: 'a',
+                say: 'Not a coin.',
+                mood: { a: -0.2 },
+                next: [
+                    { to: 'neverLearn', weight: 2 },
+                    { to: 'toldYou', weight: 1 },
+                ],
+            },
+            neverLearn: { speaker: 'b', say: 'They never learn.', animation: EMOTE.shrug, next: [] },
+            toldYou: { speaker: 'b', say: 'Light fingers. Told you.', next: [{ to: 'toldYouGlare', weight: 1 }] },
+            toldYouGlare: { speaker: 'a', animation: EMOTE.angry, next: [] },
+            whichOne: { speaker: 'b', say: 'Which one?', next: [{ to: 'theOneInAHurry', weight: 1 }] },
+            theOneInAHurry: { speaker: 'a', say: 'The one in a hurry.', next: [{ to: 'theyAllAre', weight: 1 }] },
+            theyAllAre: { speaker: 'b', say: 'They all are, after.', animation: EMOTE.laugh, next: [] },
+        },
+    },
+
+    /**
+     * After the hailer found its purse gone (the `robbed` mark).
+     */
+    robbed: {
+        start: 'purseIsLight',
+        beats: {
+            purseIsLight: {
+                speaker: 'a',
+                say: 'My purse is light.',
+                next: [
+                    { to: 'stewIsCheap', weight: 2 },
+                    { to: 'lightFingersAgain', weight: 1 },
+                ],
+            },
+            stewIsCheap: { speaker: 'b', say: "Stew's cheap.", next: [{ to: 'notThatLight', weight: 1 }] },
+            notThatLight: { speaker: 'a', say: 'Not that cheap.', animation: EMOTE.cry, mood: { a: -0.3 }, next: [] },
+            lightFingersAgain: { speaker: 'b', say: 'Light fingers. Every one of them.', next: [{ to: 'robbedNod', weight: 1 }] },
+            robbedNod: { speaker: 'a', say: 'So you keep saying.', next: [] },
+        },
+    },
+
+    /**
+     * After someone swung at the hailer (the `attacked` mark).
+     */
+    attacked: {
+        start: 'someoneSwung',
+        beats: {
+            someoneSwung: { speaker: 'a', say: 'Someone swung at me.', next: [{ to: 'swungAtYou', weight: 1 }] },
+            swungAtYou: { speaker: 'b', say: 'Swung? At you?', next: [{ to: 'missed', weight: 1 }] },
+            missed: {
+                speaker: 'a',
+                say: 'Missed.',
+                next: [
+                    { to: 'missedLaugh', weight: 2 },
+                    { to: 'reportIt', weight: 1 },
+                ],
+            },
+            missedLaugh: { speaker: 'b', animation: EMOTE.laugh, next: [{ to: 'notFunny', weight: 1 }] },
+            notFunny: { speaker: 'a', say: "It's not funny.", animation: EMOTE.angry, mood: { a: -0.2 }, next: [] },
+            reportIt: { speaker: 'b', say: 'Report it.', next: [{ to: 'toWhom', weight: 1 }] },
+            toWhom: { speaker: 'a', say: 'To whom?', next: [{ to: 'fair', weight: 1 }] },
+            fair: { speaker: 'b', say: 'Fair.', animation: EMOTE.shrug, next: [] },
+        },
+    },
+
+    /**
+     * After the hailer watched the other guard deal with a thief (the `sawThief` mark).
+     */
+    sawThief: {
+        start: 'sawThat',
+        beats: {
+            sawThat: { speaker: 'a', say: 'Saw that, did you?', next: [{ to: 'sawWhat', weight: 1 }] },
+            sawWhat: {
+                speaker: 'b',
+                say: 'Saw what?',
+                next: [
+                    { to: 'theHand', weight: 2 },
+                    { to: 'nothing', weight: 1 },
+                ],
+            },
+            theHand: { speaker: 'a', say: 'The hand. In your pocket.', next: [{ to: 'oh', weight: 1 }] },
+            oh: { speaker: 'b', say: 'Oh. That.', animation: EMOTE.shrug, next: [] },
+            nothing: { speaker: 'a', say: 'Nothing. Forget it.', face: 'away', next: [] },
+        },
+    },
 };

@@ -17,6 +17,7 @@ export type Condition =
     | { partnerWithin: number; who?: string[] }
     | { mood: MoodRange }
     | { notSince: string; ticks: number }
+    | { since: string; ticks: number }
     | { hour: { from: number; to: number } }
     | { said: string }
     | { notSaid: string };
@@ -77,6 +78,9 @@ export const holds = (condition: Condition, context: ConditionContext): boolean 
     }
     if ('notSince' in condition) {
         return context.ticksSince(condition.notSince) >= condition.ticks;
+    }
+    if ('since' in condition) {
+        return context.ticksSince(condition.since) < condition.ticks;
     }
     if ('hour' in condition) {
         return context.hour !== null && hourWithin(context.hour, condition.hour);

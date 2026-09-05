@@ -11,6 +11,34 @@ export const RECRUIT = 'rs:guard:1';
 const AT_NIGHT = { hour: { from: 21, to: 5 } };
 
 /**
+ * How long an incident stays fresh enough to bring up, and to keep a guard wary of players.
+ */
+const INCIDENT_FRESH_TICKS = 300;
+const CAUGHT_A_THIEF = { since: 'caught', ticks: INCIDENT_FRESH_TICKS };
+const WAS_ROBBED = { since: 'robbed', ticks: INCIDENT_FRESH_TICKS };
+const WAS_ATTACKED = { since: 'attacked', ticks: INCIDENT_FRESH_TICKS };
+const SAW_A_THIEF = { since: 'sawThief', ticks: INCIDENT_FRESH_TICKS };
+
+/**
+ * What a guard has to say about it, whoever it hails. Told once per incident.
+ */
+const INCIDENT_TOPICS = [
+    { to: 'thief', weight: 8, when: [CAUGHT_A_THIEF], cooldown: INCIDENT_FRESH_TICKS },
+    { to: 'robbed', weight: 8, when: [WAS_ROBBED], cooldown: INCIDENT_FRESH_TICKS },
+    { to: 'attacked', weight: 8, when: [WAS_ATTACKED], cooldown: INCIDENT_FRESH_TICKS },
+    { to: 'sawThief', weight: 6, when: [SAW_A_THIEF], cooldown: INCIDENT_FRESH_TICKS },
+];
+
+/**
+ * Wary of the next player who walks up, for a while after an incident.
+ */
+const WARY_EDGE = {
+    to: 'noticeWary',
+    weight: 12,
+    when: [{ playersWithin: 2 }, { notSince: 'noticed', ticks: 30 }],
+};
+
+/**
  * Looking about, which any guard does.
  */
 
@@ -35,6 +63,8 @@ export const VETERAN_SHEET: CharacterSheet = {
             kind: 'post',
             wait: [8, 20],
             edges: [
+                { ...WARY_EDGE, when: [...WARY_EDGE.when, CAUGHT_A_THIEF] },
+                { ...WARY_EDGE, when: [...WARY_EDGE.when, WAS_ATTACKED] },
                 { to: 'notice', weight: 6, when: [{ playersWithin: 2 }, { notSince: 'noticed', ticks: 30 }] },
                 {
                     to: 'hailRecruit',
@@ -65,6 +95,7 @@ export const VETERAN_SHEET: CharacterSheet = {
                 { to: [{ animation: EMOTE.think, hold: 3 }], weight: 1 },
                 { to: [{ animation: EMOTE.angry, hold: 3 }], weight: 2, when: [{ mood: { max: -0.3 } }] },
                 { to: [{ animation: EMOTE.laugh, hold: 3 }], weight: 2, when: [{ mood: { min: 0.4 } }] },
+                { to: [{ say: "Where's my purse?", animation: EMOTE.think, hold: 4 }], weight: 6, when: [WAS_ROBBED], cooldown: 100 },
             ],
             edges: [{ to: 'post', weight: 1 }],
         },
@@ -89,11 +120,22 @@ export const VETERAN_SHEET: CharacterSheet = {
             mark: 'noticed',
             edges: [{ to: 'post', weight: 1 }],
         },
+        noticeWary: {
+            kind: 'notice',
+            within: 2,
+            lines: ['Keep your hands where I can see them.', 'I remember you.', 'Not another step, friend.', 'Try it. Go on.'],
+            chance: 0.9,
+            hold: 4,
+            again: 40,
+            mark: 'noticed',
+            edges: [{ to: 'post', weight: 1 }],
+        },
         hailRecruit: {
             kind: 'hail',
             within: 6,
             who: [RECRUIT],
             topics: [
+                ...INCIDENT_TOPICS,
                 { to: 'thieves', weight: 2, cooldown: 300 },
                 { to: 'orders', weight: 2, cooldown: 300 },
                 { to: 'quiet', weight: 1, cooldown: 200 },
@@ -106,6 +148,7 @@ export const VETERAN_SHEET: CharacterSheet = {
             within: 6,
             who: [VETERAN],
             topics: [
+                ...INCIDENT_TOPICS,
                 { to: 'night', weight: 3, when: [AT_NIGHT], cooldown: 200 },
                 { to: 'quiet', weight: 2, cooldown: 200 },
                 { to: 'weather', weight: 2, cooldown: 300 },
@@ -130,6 +173,8 @@ export const RECRUIT_SHEET: CharacterSheet = {
             kind: 'post',
             wait: [6, 16],
             edges: [
+                { ...WARY_EDGE, when: [...WARY_EDGE.when, CAUGHT_A_THIEF] },
+                { ...WARY_EDGE, when: [...WARY_EDGE.when, WAS_ATTACKED] },
                 {
                     to: 'salute',
                     weight: 5,
@@ -160,6 +205,12 @@ export const RECRUIT_SHEET: CharacterSheet = {
                 { to: [{ animation: EMOTE.yawn, hold: 7 }], weight: 2, when: [AT_NIGHT], cooldown: 60 },
                 { to: [{ animation: EMOTE.shrug, hold: 2 }], weight: 1 },
                 { to: [{ animation: EMOTE.panic, hold: 3 }], weight: 2, when: [{ mood: { max: -0.3 } }] },
+                {
+                    to: [{ say: 'My purse! Where... oh no.', animation: EMOTE.panic, hold: 4 }],
+                    weight: 6,
+                    when: [WAS_ROBBED],
+                    cooldown: 100,
+                },
             ],
             edges: [{ to: 'post', weight: 1 }],
         },
@@ -189,6 +240,16 @@ export const RECRUIT_SHEET: CharacterSheet = {
             mark: 'noticed',
             edges: [{ to: 'post', weight: 1 }],
         },
+        noticeWary: {
+            kind: 'notice',
+            within: 2,
+            lines: ['Halt! I mean it this time.', "I'm watching you. Sir. Madam.", 'Not you again.'],
+            chance: 0.9,
+            hold: 4,
+            again: 40,
+            mark: 'noticed',
+            edges: [{ to: 'post', weight: 1 }],
+        },
         salute: {
             kind: 'salute',
             within: 3,
@@ -202,6 +263,7 @@ export const RECRUIT_SHEET: CharacterSheet = {
             within: 6,
             who: [VETERAN],
             topics: [
+                ...INCIDENT_TOPICS,
                 { to: 'purpose', weight: 2, cooldown: 400 },
                 { to: 'goblins', weight: 2, cooldown: 300 },
                 { to: 'quiet', weight: 1, cooldown: 200 },

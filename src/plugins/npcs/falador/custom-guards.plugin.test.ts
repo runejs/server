@@ -1,6 +1,6 @@
 import { createCharacter } from '@engine/world/actor/ambient/_testing';
 import { checkGraph } from '@engine/world/actor/ambient/conversation';
-import { startAmbient } from '@engine/world/actor/ambient/runner';
+import { ambientOf, startAmbient } from '@engine/world/actor/ambient/runner';
 import { flushPromises } from '@engine/world/actor/utils/_testing';
 import { GUARD_SHEETS, RECRUIT, RECRUIT_SHEET, VETERAN, VETERAN_SHEET } from './guards.characters';
 import { EMOTE, GUARD_TOPICS } from './guards.topics';
@@ -116,5 +116,41 @@ describe('a veteran and a recruit at the gate', () => {
         for (const line of [...veteran.lines(), ...recruit.lines()]) {
             expect(known.has(line)).toBe(true);
         }
+    });
+
+    describe('after the veteran catches a thief', () => {
+        const thiefLines = new Set(
+            Object.values(GUARD_TOPICS.thief.beats)
+                .map(beat => beat.say)
+                .filter((line): line is string => !!line),
+        );
+
+        beforeEach(async () => {
+            await advance(1);
+            ambientOf(veteran.npc)?.mark('caught');
+            ambientOf(recruit.npc)?.mark('sawThief');
+        });
+
+        it('the next conversation is about the thief', async () => {
+            await advance(120);
+
+            const said = [...veteran.lines(), ...recruit.lines()];
+            expect(said.some(line => thiefLines.has(line))).toBe(true);
+        });
+    });
+
+    describe('while a player stands close after a thief was caught', () => {
+        it('the veteran is wary rather than civil', async () => {
+            const player = { position: veteran.npc.position } as never;
+            veteran = createCharacter(VETERAN, { x: 2967, y: 3388 });
+            startAmbient(veteran.npc, GUARD_SHEETS[VETERAN], { playersNear: () => [player], npcsNear: () => [], hour: () => 12 });
+            ambientOf(veteran.npc)?.mark('caught');
+
+            await advance(30);
+
+            const wary = GUARD_SHEETS[VETERAN].states.noticeWary;
+            const lines = wary.kind === 'notice' ? wary.lines : [];
+            expect(veteran.lines().some(line => lines.includes(line))).toBe(true);
+        });
     });
 });
