@@ -2,6 +2,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import { Skill } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
+import { clearAutocast } from '../autocast';
 import { magicHitDelay } from '../formulas';
 import { queueHit } from '../hits';
 import { fireProjectile } from '../projectiles';
@@ -33,13 +34,25 @@ const IMPACT_HEIGHT = 124;
  * but does no damage is a zero, shown as one. Without autocast a cast is one
  * cast, so the fight ends with it.
  */
-export const magic = (spell: CombatSpell): AttackStrategy => ({
+export interface MagicOptions {
+    // Keep casting every five ticks, as a staff set to autocast does, rather than ending after one
+    autocast?: boolean;
+}
+
+export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStrategy => ({
     reach: (attacker: Actor, target: Actor): boolean => withinReach(attacker, target, SPELL_RANGE),
 
     speed: (): number => CAST_SPEED,
 
     perform: async (attacker: Actor, target: Actor): Promise<InteractionOutcome> => {
-        if (!isPlayer(attacker) || !canCast(attacker, spell)) {
+        if (!isPlayer(attacker)) {
+            return false;
+        }
+        if (!canCast(attacker, spell)) {
+            // A staff that cannot cast its spell forgets it, as the game's does
+            if (options.autocast) {
+                clearAutocast(attacker);
+            }
             return false;
         }
         consumeRunes(attacker, spell);
@@ -60,6 +73,6 @@ export const magic = (spell: CombatSpell): AttackStrategy => ({
             target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
         }
         queueHit(target, hit);
-        return false;
+        return options.autocast ? undefined : false;
     },
 });

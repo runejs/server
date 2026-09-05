@@ -115,3 +115,106 @@ describe('casting Wind Strike at a goblin', () => {
         expect(scene.truth().player.combat.target).toBeNull();
     });
 });
+
+/**
+ * An NPC that casts: a young dark wizard sees a weak player, walks into range and casts Wind Strike from where
+ * it stands, with the cast animation and either the impact or the splash landing on the player.
+ */
+describe('a dark wizard casting at a weak player', () => {
+    const SEED = 26;
+    const PLAYER = { x: 3222, y: 3218 };
+    const WIZARD_TILE = { x: 3222, y: 3222 };
+    const DARK_WIZARD = 'rs:dark_wizard:0';
+    const DARK_WIZARD_ID = 174;
+    const IMPACT = 92;
+    const SPLASH = 85;
+
+    let scene: Scene;
+    let observed: Observation[] = [];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: PLAYER, skills: { hitpoints: 30 }, settings: { autoRetaliateEnabled: false } });
+        await scene.spawnNpc(DARK_WIZARD, WIZARD_TILE);
+        const { time } = await scene.begin();
+        observed = (await time.advance(20)).observations;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('casts at the player unprovoked, and the spell lands or splashes on them', () => {
+        const casts = observed.filter(o => o.type === 'npc.animation' && o.id === DARK_WIZARD_ID && o.animation === CAST);
+        expect(casts.length).toBeGreaterThan(0);
+        const arrivals = observed.filter(o => o.type === 'self.graphic' && (o.id === IMPACT || o.id === SPLASH));
+        expect(arrivals.length).toBeGreaterThan(0);
+    });
+});
+
+/**
+ * Autocast: a staff of air set to Wind Strike through the tab's Spell style and the spell list keeps casting at
+ * the goblin every five ticks, the staff standing in for the air runes.
+ */
+describe('a staff of air set to autocast Wind Strike', () => {
+    const SEED = 27;
+    const PLAYER = { x: 3222, y: 3218 };
+    const GOBLIN_TILE = { x: 3222, y: 3222 };
+    const STAFF_OF_AIR = 1381;
+    const STAFF_TAB = 90;
+    const SPELL_STYLE_BUTTON = 5;
+    const SPELL_LIST = 319;
+    const COMBAT_TAB = 0;
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let fight: Observation[] = [];
+    let listShown: boolean;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { magic: 13, hitpoints: 30 },
+            equipment: { main_hand: STAFF_OF_AIR },
+            inventory: [{ itemId: MIND_RUNE, amount: RUNES }],
+            settings: { autoRetaliateEnabled: false },
+        });
+        await scene.spawnNpc('rs:goblin', GOBLIN_TILE);
+        const begun = await scene.begin();
+        player = begun.player;
+        const { time } = begun;
+
+        await player.openTab(COMBAT_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(STAFF_TAB << 16) | SPELL_STYLE_BUTTON}`);
+        await time.advance(2);
+        listShown = (await player.interfaces()).interfaces.tabs[COMBAT_TAB] === SPELL_LIST;
+        await player.click(`widget:${(SPELL_LIST << 16) | WIND_STRIKE}`);
+        await time.advance(2);
+
+        const goblin = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin');
+        await player.click(goblin!.ref, 'Attack');
+        fight = (await time.advance(18)).observations;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('opens the spell list from the Spell style', () => {
+        expect(listShown).toBe(true);
+    });
+
+    it('keeps casting, five ticks apart, using only mind runes', async () => {
+        const casts = fight
+            .filter(observation => observation.type === 'self.animation' && observation.id === CAST)
+            .map(o => Number(o.tick));
+        expect(casts.length).toBeGreaterThanOrEqual(3);
+        for (let i = 1; i < casts.length; i++) {
+            expect(casts[i] - casts[i - 1]).toBe(5);
+        }
+        const inventory = (await player.look(0)).inventory;
+        expect(inventory.find(item => item.id === MIND_RUNE)?.amount).toBe(RUNES - casts.length);
+    });
+});

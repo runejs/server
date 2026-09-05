@@ -1,0 +1,75 @@
+{
+    "rs:dark_wizard": {
+        "killable": true,
+        "respawn_time": 100,
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "aggressive": true,
+            "aggression_radius": 5,
+            "attack_range": 7
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "magic": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 3,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 711,
+            "defend": 424,
+            "death": 836
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "metadata": {
+            "wikiId": "Dark_wizard"
+        },
+        "variations": [
+            {
+                "suffix": 0,
+                "game_id": 174,
+                "skills": {
+                    "hitpoints": 12,
+                    "attack": 5,
+                    "strength": 2,
+                    "defence": 5,
+                    "magic": 6
+                },
+                "combat": {
+                    "spell": "rs:wind_strike"
+                },
+                "metadata": {
+                    "level": 7
+                }
+            },
+            {
+                "suffix": 1,
+                "game_id": 172,
+                "skills": {
+                    "hitpoints": 24,
+                    "attack": 17,
+                    "strength": 17,
+                    "defence": 14,
+                    "magic": 22
+                },
+                "combat": {
+                    "spell": "rs:fire_strike"
+                },
+                "metadata": {
+                    "level": 20
+                }
+            }
+        ]
+    }
+}

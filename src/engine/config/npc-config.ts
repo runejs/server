@@ -63,6 +63,8 @@ export interface NpcCombatServerConfig {
     projectile?: { launch?: number; travel: number };
     // The item key of what a ranged NPC shoots, for the odd one to fall at its target's feet
     ammunition?: string;
+    // The key of the combat spell a magic NPC casts, from data/config/combat-spells.json
+    spell?: string;
 }
 
 export interface NpcCombatConfig {
@@ -76,6 +78,7 @@ export interface NpcCombatConfig {
     deathTicks?: number;
     projectile?: { launch?: number; travel: number };
     ammunition?: string;
+    spell?: string;
 }
 
 export interface NpcServerConfig {
@@ -147,6 +150,7 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   deathTicks: config.combat.death_ticks,
                   projectile: config.combat.projectile,
                   ammunition: config.combat.ammunition,
+                  spell: config.combat.spell,
               }
             : undefined,
         offensiveStats: config.offensive_stats
@@ -203,9 +207,14 @@ export async function loadNpcConfigurations(path: string): Promise<{
                                 }),
                             );
 
+                            // The variation is laid over the base before either is translated, so the defaults
+                            // translation fills in (melee, not aggressive, range one) come from the base's own
+                            // words rather than overwriting them
+                            const { variations: _variations, ...baseConfig } = npcConfig;
+                            const variationConfig = _.merge({}, baseConfig, variation) as NpcServerConfig;
                             const subBaseItem = JSON.parse(
                                 JSON.stringify({
-                                    ...translateNpcServerConfig(subKey, variation),
+                                    ...translateNpcServerConfig(subKey, variationConfig),
                                     ...filestore.configStore.npcStore.getNpc(variation.game_id),
                                 }),
                             );

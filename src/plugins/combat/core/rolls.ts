@@ -50,6 +50,15 @@ const defenceRoll = (defender: Actor, attackType: AttackType): number => {
 };
 
 /**
+ * An NPC's spell: its magic level plus nine against its magic attack bonus; the maximum hit is the spell's.
+ */
+export const npcMagicRoll = (npc: Npc, maxHit: number): MeleeRoll => ({
+    attackRoll: roll(npcEffectiveLevel(npc.skills.magic.level), npcDetailsOf(npc)?.offensiveStats?.magic ?? 0),
+    maxHit,
+    attackType: 'magic',
+});
+
+/**
  * A player's spell: the magic level under prayer with the style bonus of one every spell has, against the
  * worn magic attack bonus; the maximum hit is the spell's own.
  */

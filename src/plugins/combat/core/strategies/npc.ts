@@ -4,12 +4,13 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Position } from '@engine/world/position';
 import { IN_COMBAT_TICKS, combatStateOf, underAttackBy } from '../combat-state';
-import { rangedHitDelay } from '../formulas';
+import { magicHitDelay, rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
 import { npcDetailsOf } from '../npc-details';
 import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, meleeApproachTiles, withinMeleeReach } from '../reach';
-import { npcMeleeRoll, npcRangedRoll, resolveMelee, resolveSwing } from '../rolls';
+import { npcMagicRoll, npcMeleeRoll, npcRangedRoll, resolveMelee, resolveSwing } from '../rolls';
+import { CAST_ANIMATION, SPLASH_GRAPHIC, spellByKey } from '../spells';
 import type { AttackStrategy } from '../strategy';
 
 const DEFAULT_NPC_SPEED = 4;
@@ -65,8 +66,40 @@ const shoot = async (npc: Npc, target: Actor): Promise<void> => {
 };
 
 /**
+ * The heights a spell's graphics play at over the caster and the target.
+ */
+const CAST_HEIGHT = 92;
+const IMPACT_HEIGHT = 124;
+
+/**
+ * An NPC's spell, the one its config names: the cast graphic over it, the projectile, and the hit queued
+ * for the flight with the impact on the target, or the splash and no splat when the roll fails.
+ */
+const castSpell = async (npc: Npc, target: Actor): Promise<void> => {
+    const combat = npcDetailsOf(npc)?.combat;
+    const spell = combat?.spell ? spellByKey(combat.spell) : undefined;
+    if (!spell) {
+        return;
+    }
+    const distance = distanceToFootprint(npc, target);
+    const delay = magicHitDelay(distance);
+    npc.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
+    fireProjectile(npc, target, spell.graphics.projectile, distance);
+
+    const hit = await resolveSwing(npc, target, npcMagicRoll(npc, spell.maxHit), 'magic', delay);
+    const landingCycles = delay * 30;
+    if (!hit.accurate) {
+        hit.splat = false;
+        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
+    } else {
+        target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
+    }
+    queueHit(target, hit);
+};
+
+/**
  * An NPC's attack from its config: its speed and attack animations, its levels plus nine, its offensive stats.
- * A ranged NPC shoots from its attack range with a line of sight, and closes in directly otherwise.
+ * A ranged or magic NPC attacks from its attack range with a line of sight, and closes in directly otherwise.
  */
 export const npcStrategy = (npc: Npc): AttackStrategy => {
     const details = npcDetailsOf(npc);
@@ -110,6 +143,11 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
         speed: (): number => speed,
 
         perform: async (attacker: Actor, target: Actor): Promise<void> => {
+            if (details?.combat?.type === 'magic') {
+                attacker.playAnimation(animations.length > 0 ? animations[0] : CAST_ANIMATION);
+                await castSpell(npc, target);
+                return;
+            }
             if (animations.length > 0) {
                 attacker.playAnimation(animations[randomBetween(0, animations.length - 1)]);
             }

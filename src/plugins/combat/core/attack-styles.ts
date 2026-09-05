@@ -12,6 +12,8 @@ export interface AttackStyle {
     name: string;
     // The child of the weapon's widget that selects this style
     button: number;
+    // Other children of the tab that choose the same style: the staff tab has two Spell buttons
+    altButtons?: number[];
     // The value of varp 43 that shows this style selected; also the style's index in its table
     varp: number;
     stance: Stance;

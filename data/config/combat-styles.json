@@ -159,7 +159,7 @@
             { "name": "Bash", "button": 1, "varp": 0, "stance": "accurate", "attackType": "crush", "animation": "crush" },
             { "name": "Pound", "button": 2, "varp": 1, "stance": "aggressive", "attackType": "crush", "animation": "crush" },
             { "name": "Focus", "button": 3, "varp": 2, "stance": "defensive", "attackType": "crush", "animation": "crush" },
-            { "name": "Spell", "button": 5, "varp": 3, "stance": "autocast", "attackType": "magic", "animation": "cast" }
+            { "name": "Spell", "button": 5, "altButtons": [4], "varp": 3, "stance": "autocast", "attackType": "magic", "animation": "cast" }
         ]
     },
     "darts": {
