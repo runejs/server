@@ -67,6 +67,8 @@ export interface NpcCombatServerConfig {
     spell?: string;
     // Hitpoints at or below which the NPC stops fighting and runs from its attacker
     retreat_hitpoints?: number;
+    // The sounds of its attack, its block and its death, as synth ids
+    sounds?: { attack?: number; defend?: number; death?: number };
     // The poison its blows carry: the severity a hit of more than nothing leaves on the target
     poison_severity?: number;
 }
@@ -85,6 +87,7 @@ export interface NpcCombatConfig {
     spell?: string;
     retreatHitpoints?: number;
     poisonSeverity?: number;
+    sounds?: { attack?: number; defend?: number; death?: number };
 }
 
 export interface NpcServerConfig {
@@ -159,6 +162,7 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   spell: config.combat.spell,
                   retreatHitpoints: config.combat.retreat_hitpoints,
                   poisonSeverity: config.combat.poison_severity,
+                  sounds: config.combat.sounds,
               }
             : undefined,
         offensiveStats: config.offensive_stats

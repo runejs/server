@@ -112,6 +112,10 @@ export interface WeaponInfo {
      * The weapon's special attack: the energy it costs, in percent, and the key of the plugin that performs it.
      */
     special_attack?: { energy: number; key: string };
+    /**
+     * The sound of a swing with this weapon, when it is not the one its weapon style plays (a longbow's).
+     */
+    attack_sound?: number;
 }
 
 export interface ItemMetadata {

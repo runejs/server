@@ -29,6 +29,8 @@ export interface CombatSpell {
     freeze?: number;
     // Whether a staff may be set to cast it; the curses and bindings cannot
     autocast?: boolean;
+    // The sound of a cast that takes and, for the damaging spells, of one that splashes
+    sounds?: { success: number; fail?: number };
 }
 
 const config = table as unknown as { widget: number; animation: number; splash: number; spells: CombatSpell[] };

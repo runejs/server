@@ -9,6 +9,7 @@ import { applySpellEffects, isDrained } from '../effects';
 import { magicHitDelay, rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
 import { npcDetailsOf } from '../npc-details';
+import { npcSoundsOf, playFightSound } from '../sounds';
 import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, meleeApproachTiles, withinMeleeReach } from '../reach';
 import { isRetreating, retreat, shouldRetreat } from '../retreat';
@@ -170,6 +171,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             if (animations.length > 0) {
                 attacker.playAnimation(animations[randomBetween(0, animations.length - 1)]);
             }
+            playFightSound([target], npcSoundsOf(npc).attack);
             if (details?.combat?.type === 'ranged') {
                 await shoot(npc, target);
                 return;

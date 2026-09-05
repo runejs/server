@@ -1,11 +1,12 @@
 import type { Actor } from '@engine/world/actor/actor';
-import { isPlayer } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { Position } from '@engine/world/position';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
 import { MELEE_POISON_CHANCE, venomOf } from '../poison';
 import { meleeApproachTiles, withinMeleeReach } from '../reach';
 import { playerMeleeRoll, resolveMelee } from '../rolls';
+import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
 import { takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
 import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedOf, wieldedWeapon } from '../weapons';
@@ -39,9 +40,13 @@ export const melee: AttackStrategy = {
         }
         const { style } = selectedStyle(attacker);
         attacker.playAnimation(attackAnimationFor(attacker, style));
+        playFightSound([attacker, target], swingSoundOf(attacker, style));
         const hit = await resolveMelee(attacker, target, playerMeleeRoll(attacker));
         hit.poison = venomOf(wieldedWeapon(attacker), MELEE_POISON_CHANCE);
         queueHit(target, hit);
         showBlock(target, NPC_BLOCK_DELAY);
+        if (isNpc(target)) {
+            playFightSound([attacker], npcSoundsOf(target).defend, NPC_BLOCK_DELAY);
+        }
     },
 };

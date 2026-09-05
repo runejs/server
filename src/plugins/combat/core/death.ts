@@ -1,10 +1,12 @@
 import type { NpcDeathAction } from '@engine/action/pipe/npc-death.action';
 import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action';
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { combatStateOf, maxHitpointsOf, setHitpoints } from './combat-state';
 import { npcDetailsOf } from './npc-details';
+import { DEATH_SOUND_DISTANCE } from './sounds';
 
 /**
  * The player death sequence, and how long it plays before the respawn.
@@ -49,6 +51,12 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
     const ticks = deathTicksFor(actor);
     actor.delayManager.applyDelay(ticks);
     actor.playAnimation(deathAnimationFor(actor));
+    if (isNpc(actor)) {
+        const death = npcDetailsOf(actor)?.combat?.sounds?.death;
+        if (death !== undefined) {
+            activeWorld.playLocationSound(actor.position, actor.instance.instanceId, death, 1, DEATH_SOUND_DISTANCE);
+        }
+    }
 
     try {
         await actor.tickQueue.requestTicks({ ticks, type: QueueType.SOFT });

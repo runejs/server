@@ -55,7 +55,7 @@ that share the base, used for things like poisoned weapons and charged jewellery
 | `game_id` | number | everything | The cache item id. Required. The OSRS wiki's item id is the same for anything that existed in 2006 |
 | `extends` | string or list | loader | Preset keys to merge under this item |
 | `examine` | string | Examine option | The wiki's examine text |
-| `weight` | number | run energy (later) | Kilograms, from the wiki |
+| `weight` | number | run energy | Kilograms, from the wiki; running costs more the heavier the load, to 64 kg |
 | `tradable` | boolean | trading, shops | |
 | `equippable` | boolean | equip option | Required true for equipment |
 | `groups` | list of strings | content filters | Free tags. Conventions: the slot (`main_hand`, `legs`), the material (`bronze_metal`), `equipment`, `weapon`, the class (`dagger`, `scimitar`) |
@@ -156,8 +156,10 @@ is trusted:
 | crossbow (`shoot`) | 4230 | | | 424 |
 | darts, knives (`shoot`) | 582 (darts), 806 (knives) | | | 424 |
 
-Sounds are not read yet. When they are, they will sit beside the animations as `weapon_info.sounds` with the
-same keys, and an item written with them will not need touching.
+Swing sounds are read: the weapon style's table in `combat-styles.json` carries one per attack type (the
+2004scape `stab_sound`, `slash_sound`, `crush_sound` and `rangeattack_sound` params by weapon family), so most
+weapons need nothing. A weapon whose sound differs from its family's, a longbow (183) against a shortbow (191),
+writes `weapon_info.attack_sound` with the synth id; 2004scape's `data/src/pack/synth.pack` lists them by name.
 
 ## Fields to write now for later
 
@@ -174,6 +176,7 @@ item is finished when the feature lands.
 | `weapon_info.autocast` | magic staffs | `true` on staffs that can autocast |
 | `metadata.rune_substitute` | elemental staffs | `"air"`, `"water"`, `"earth"`, `"fire"`, or a list |
 | `weapon_info.special_attack` | weapons with a special | `{ "energy": 25, "key": "rs:dragon_dagger" }`; the key names the plugin that implements it |
+| `weapon_info.attack_sound` | weapons whose swing differs from their family's, read | The synth id of the swing; absent, the weapon style's sound for the attack type plays |
 | `metadata.poison` | poisoned weapons and ammunition, read | `{ "damage": 4 }` for p, 5 for p+, 6 for p++, as a `variations` entry on the base weapon. The first poison hit is that damage; the poison's severity is five times it and falls by one a hit. A blade poisons one hit in four, an arrow one in eight and fourteen weaker |
 | `weight` | run energy | Already in the schema; fill it |
 

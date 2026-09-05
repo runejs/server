@@ -21,6 +21,7 @@
             "ranged": 20
         },
         "combat": {
+            "sounds": { "attack": 211 },
             "type": "melee",
             "attack_type": "stab"
         },

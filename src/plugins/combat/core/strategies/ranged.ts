@@ -1,6 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
-import { isPlayer } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } from '../ammunition';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { rangedHitDelay } from '../formulas';
@@ -9,6 +9,7 @@ import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison'
 import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerRangedRoll, resolveSwing } from '../rolls';
+import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
 import type { AttackStrategy } from '../strategy';
 import { attackRangeOf, isThrownWeapon, weaponSpeedOf, wieldedWeapon } from '../weapons';
 
@@ -54,6 +55,7 @@ export const ranged: AttackStrategy = {
         const delay = rangedHitDelay(distance);
 
         attacker.playAnimation(attackAnimationFor(attacker, style));
+        playFightSound([attacker, target], swingSoundOf(attacker, style));
         attacker.playGraphics({ id: projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
         fireProjectile(attacker, target, projectile.travel, distance);
         // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
@@ -65,6 +67,9 @@ export const ranged: AttackStrategy = {
         hit.landed = () => dropSpentAmmunition(attacker, ammunition, struck);
         queueHit(target, hit);
         showBlock(target, delay * 30 + NPC_BLOCK_DELAY);
+        if (isNpc(target)) {
+            playFightSound([attacker], npcSoundsOf(target).defend, delay * 30 + NPC_BLOCK_DELAY);
+        }
 
         if (left === 0 && isThrownWeapon(ammunition)) {
             attacker.sendMessage('That was your last one!');

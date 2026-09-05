@@ -19,6 +19,8 @@ export interface AttackStyle {
     stance: Stance;
     attackType: AttackType;
     animation: string;
+    // A sound of the style's own, where the weapon style's sound for the attack type does not fit (the kick)
+    sound?: number;
 }
 
 /**
@@ -32,6 +34,8 @@ export interface AttackStyleTable {
     special?: { button: number; layer: number };
     // Animations for styles no item carries, which is to say unarmed
     animations?: WeaponAnimations;
+    // The swing sound by attack type, for weapons whose config names none
+    sounds?: Partial<Record<AttackType, number>>;
     styles: AttackStyle[];
 }
 

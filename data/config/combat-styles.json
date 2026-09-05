@@ -1,6 +1,7 @@
 {
     "unarmed": {
         "widget": 92,
+        "sounds": {"crush": 221},
         "retaliateButton": 24,
         "special": {
             "button": 8,
@@ -24,6 +25,7 @@
             },
             {
                 "name": "Kick",
+                "sound": 222,
                 "button": 3,
                 "varp": 1,
                 "stance": "aggressive",
@@ -42,6 +44,7 @@
     },
     "axe": {
         "widget": 75,
+        "sounds": {"slash": 207, "crush": 208},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -84,6 +87,7 @@
     },
     "hammer": {
         "widget": 76,
+        "sounds": {"crush": 208},
         "retaliateButton": 24,
         "special": {
             "button": 8,
@@ -118,6 +122,7 @@
     },
     "bow": {
         "widget": 77,
+        "sounds": {"ranged": 191},
         "retaliateButton": 24,
         "special": {
             "button": 8,
@@ -152,6 +157,7 @@
     },
     "claws": {
         "widget": 78,
+        "sounds": {"slash": 209, "stab": 211},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -194,6 +200,7 @@
     },
     "crossbow": {
         "widget": 79,
+        "sounds": {"ranged": 189},
         "retaliateButton": 24,
         "special": {
             "button": 8,
@@ -250,6 +257,7 @@
     },
     "slash_sword": {
         "widget": 81,
+        "sounds": {"slash": 204, "stab": 206},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -292,6 +300,7 @@
     },
     "2h_sword": {
         "widget": 82,
+        "sounds": {"slash": 223, "crush": 224},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -334,6 +343,7 @@
     },
     "pickaxe": {
         "widget": 83,
+        "sounds": {"stab": 207, "crush": 208},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -376,6 +386,7 @@
     },
     "halberd": {
         "widget": 84,
+        "sounds": {"stab": 203, "slash": 201},
         "retaliateButton": 24,
         "special": {
             "button": 8,
@@ -410,6 +421,7 @@
     },
     "polestaff": {
         "widget": 85,
+        "sounds": {"crush": 201},
         "retaliateButton": 24,
         "special": {
             "button": 8,
@@ -482,6 +494,7 @@
     },
     "spear": {
         "widget": 87,
+        "sounds": {"stab": 203, "slash": 201, "crush": 201},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -524,6 +537,7 @@
     },
     "mace": {
         "widget": 88,
+        "sounds": {"crush": 200, "stab": 199},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -566,6 +580,7 @@
     },
     "dagger": {
         "widget": 89,
+        "sounds": {"stab": 211, "slash": 209},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -608,6 +623,7 @@
     },
     "magical_staff": {
         "widget": 90,
+        "sounds": {"crush": 201},
         "retaliateButton": 9,
         "special": {
             "button": 85,
@@ -651,6 +667,7 @@
     },
     "darts": {
         "widget": 91,
+        "sounds": {"ranged": 190},
         "retaliateButton": 24,
         "special": {
             "button": 8,
@@ -685,6 +702,7 @@
     },
     "whip": {
         "widget": 93,
+        "sounds": {"slash": 204},
         "retaliateButton": 24,
         "special": {
             "button": 8,

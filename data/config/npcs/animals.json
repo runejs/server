@@ -20,6 +20,7 @@
             "ranged": -42
         },
         "combat": {
+            "sounds": { "attack": 76, "defend": 75, "death": 74 },
             "type": "melee",
             "attack_type": "crush",
             "retaliates": false,

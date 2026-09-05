@@ -1,7 +1,7 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import { Skill } from '@engine/world/actor/skills';
-import { isPlayer } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { clearAutocast } from '../autocast';
 import { applySpellEffects, spellEffectAllowed } from '../effects';
 import { magicHitDelay } from '../formulas';
@@ -9,6 +9,7 @@ import { queueHit } from '../hits';
 import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
+import { npcSoundsOf, playFightSound } from '../sounds';
 import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes } from '../spells';
 import type { AttackStrategy } from '../strategy';
 
@@ -74,8 +75,14 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         if (!hit.accurate) {
             hit.splat = false;
             target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
+            // The curses and bindings have no splash sound of their own and play their usual one
+            playFightSound([attacker, target], spell.sounds?.fail ?? spell.sounds?.success);
         } else {
             target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
+            playFightSound([attacker, target], spell.sounds?.success);
+            if (isNpc(target)) {
+                playFightSound([attacker], npcSoundsOf(target).defend, landingCycles);
+            }
             applySpellEffects(target, spell);
             if (spell.maxHit === undefined) {
                 hit.splat = false;

@@ -48,6 +48,7 @@
             "ranged": 5
         },
         "combat": {
+            "sounds": { "attack": 66, "defend": 65, "death": 64 },
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
@@ -86,6 +87,7 @@
             "ranged": 5
         },
         "combat": {
+            "sounds": { "attack": 66, "defend": 65, "death": 64 },
             "type": "melee",
             "attack_type": "stab",
             "poison_severity": 15

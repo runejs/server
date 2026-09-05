@@ -3,7 +3,7 @@
         "rs:goblin_base_l2": {
             "killable": true,
             "respawn_time": 25,
-            "combat": { "type": "melee", "attack_type": "crush" },
+            "combat": { "type": "melee", "attack_type": "crush", "sounds": { "attack": 55, "defend": 56, "death": 57 } },
             "skills": {
                 "hitpoints": 5
             },
