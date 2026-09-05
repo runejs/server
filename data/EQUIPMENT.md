@@ -24,7 +24,6 @@ every file, plus an optional `presets` object of partial items that others `exte
         }
     },
     "rs:bronze_scimitar": {
-        "game_id": 1321,
         "extends": "rs:bronze_weapon_base",
         "examine": "A vicious, curved sword.",
         "weight": 1.814,
@@ -39,20 +38,33 @@ every file, plus an optional `presets` object of partial items that others `exte
                 "animations": { "attack": { "slash": 451, "stab": 412 }, "block": 404 }
             }
         },
-        "groups": ["main_hand", "scimitar"]
+        "groups": ["main_hand", "scimitar"],
+        "cache": {
+            "name": "Bronze scimitar",
+            "value": 32,
+            "inventory_options": [null, "Wield", null, null, null],
+            "model": { "inventory": 2373, "zoom": 1040, "rotation_x": 464, "rotation_y": 1208, "offset_x": 2 },
+            "wear": { "male": [2420, -1, -1], "female": [2420, -1, -1], "male_offset": 0, "female_offset": 0 },
+            "noted": true
+        }
     }
 }
 ```
 
-The item's name, value, stackability, ground and inventory options come from the game cache by `game_id` and are
-merged in; do not write them. `variations` (a list of `{ "suffix", ...overrides }`) makes `rs:name:suffix` items
-that share the base, used for things like poisoned weapons and charged jewellery.
+The item has no id in the file. `data/config/item-registry.json` gives every key its id, once, and never changes it;
+a key the registry has not seen gets the next free id when the server boots, and the registry is saved and
+committed with the change. The `cache` block is what the client sees: name, value, stackability, the options,
+the models. It is written in full for every item (the import from the 435 cache wrote it for everything that
+existed in 2006), and the cache the client downloads is built from it. `noted: true` makes `rs:name:noted`, the
+note for the item, without another entry. A `cache` block is atomic: a variation's replaces its base's whole,
+and a preset never carries one. `variations` (a list of `{ "suffix", ...overrides }`) makes `rs:name:suffix`
+items that share the base's server-side fields, used for things like poisoned weapons and charged jewellery.
 
 ## Every field, and who reads it
 
 | Field | Type | Read by | Notes |
 |---|---|---|---|
-| `game_id` | number | everything | The cache item id. Required. The OSRS wiki's item id is the same for anything that existed in 2006 |
+| `cache` | object | the client, via the built cache | Required on every item. `name`, `value`, `stackable`, `members`, `inventory_options`, `ground_options` (five slots, `null` for empty, never "Hidden"), `model`, `wear`, `colours`, `textures`, `rendering`, `team`, `noted`, `stack_variants`. See `src/engine/config/item-cache-config.ts` for each field's opcode |
 | `extends` | string or list | loader | Preset keys to merge under this item |
 | `examine` | string | Examine option | The wiki's examine text |
 | `weight` | number | run energy | Kilograms, from the wiki; running costs more the heavier the load, to 64 kg |
@@ -203,6 +215,7 @@ Iron, steel and mithril already have a battleaxe each and bronze a dagger; those
 - `npm run typecheck && npm test` in `server/`: the attack style tables are tested, and a JSON error fails the
   config load.
 - `npx biome format data/config/items` for the formatting.
-- Ids: `game_id` against the wiki; animations as above. A wrong `game_id` equips the wrong model and is only
-  caught by looking.
+- Ids: `npm run -s items -- inspect rs:x` shows the id the registry gives a key, which for anything from 2006
+  is the OSRS wiki's id. Models in the `cache` block are checked only by looking; a wrong model id equips the
+  wrong thing.
 - The server logs `Item <key> not registered` at startup for anything content references that is missing.

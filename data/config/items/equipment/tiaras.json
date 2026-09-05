@@ -1,11 +1,14 @@
 {
     "rs:air_tiara": {
-        "game_id": 5527,
         "examine": "A tiara infused with the properties of air.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -32,15 +35,64 @@
         },
         "metadata": {
             "wikiId": "Air_tiara"
+        },
+        "cache": {
+            "name": "Air tiara",
+            "value": 100,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7523,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7480,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7494,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7466,
+                    -1
+                ],
+                "female_head": [
+                    7466,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    99
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mind_tiara": {
-        "game_id": 5529,
         "examine": "A tiara infused with the properties of the mind.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -67,15 +119,64 @@
         },
         "metadata": {
             "wikiId": "Mind_tiara"
+        },
+        "cache": {
+            "name": "Mind tiara",
+            "value": 100,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7532,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7489,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7503,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7475,
+                    -1
+                ],
+                "female_head": [
+                    7475,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    1246
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:water_tiara": {
-        "game_id": 5531,
         "examine": "A tiara infused with the properties of water.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -102,15 +203,64 @@
         },
         "metadata": {
             "wikiId": "Water_tiara"
+        },
+        "cache": {
+            "name": "Water tiara",
+            "value": 100,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7536,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7492,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7506,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7478,
+                    -1
+                ],
+                "female_head": [
+                    7478,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    41050
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:body_tiara": {
-        "game_id": 5533,
         "examine": "A tiara infused with the properties of the body.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -137,15 +287,64 @@
         },
         "metadata": {
             "wikiId": "Body_tiara"
+        },
+        "cache": {
+            "name": "Body tiara",
+            "value": 100,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7525,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7482,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7496,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7468,
+                    -1
+                ],
+                "female_head": [
+                    7468,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    78
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:earth_tiara": {
-        "game_id": 5535,
         "examine": "A tiara infused with the properties of the earth.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -172,15 +371,64 @@
         },
         "metadata": {
             "wikiId": "Earth_tiara"
+        },
+        "cache": {
+            "name": "Earth tiara",
+            "value": 100,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7529,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7500,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7472,
+                    -1
+                ],
+                "female_head": [
+                    7472,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    3280
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:fire_tiara": {
-        "game_id": 5537,
         "examine": "A tiara infused with the properties of fire.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -207,15 +455,64 @@
         },
         "metadata": {
             "wikiId": "Fire_tiara"
+        },
+        "cache": {
+            "name": "Fire tiara",
+            "value": 100,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7530,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7487,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7501,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7473,
+                    -1
+                ],
+                "female_head": [
+                    7473,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    214
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:cosmic_tiara": {
-        "game_id": 5539,
         "examine": "A tiara infused with the properties of the cosmos.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -242,15 +539,65 @@
         },
         "metadata": {
             "wikiId": "Cosmic_tiara"
+        },
+        "cache": {
+            "name": "Cosmic tiara",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7527,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7484,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7498,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7470,
+                    -1
+                ],
+                "female_head": [
+                    7470,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    10326
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:nature_tiara": {
-        "game_id": 5541,
         "examine": "A tiara infused with the properties of nature.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -277,15 +624,65 @@
         },
         "metadata": {
             "wikiId": "Nature_tiara"
+        },
+        "cache": {
+            "name": "Nature tiara",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7534,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7490,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7504,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7476,
+                    -1
+                ],
+                "female_head": [
+                    7476,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    21590
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:chaos_tiara": {
-        "game_id": 5543,
         "examine": "A tiara infused with the properties of chaos.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -312,15 +709,65 @@
         },
         "metadata": {
             "wikiId": "Chaos_tiara"
+        },
+        "cache": {
+            "name": "Chaos tiara",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7526,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7483,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7497,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7469,
+                    -1
+                ],
+                "female_head": [
+                    7469,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    5334
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:law_tiara": {
-        "game_id": 5545,
         "examine": "A tiara infused with the properties of law.",
         "tradable": false,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -347,15 +794,64 @@
         },
         "metadata": {
             "wikiId": "Law_tiara"
+        },
+        "cache": {
+            "name": "Law tiara",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7531,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7488,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7502,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7474,
+                    -1
+                ],
+                "female_head": [
+                    7474,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    43098
+                ]
+            ]
         }
     },
     "rs:death_tiara": {
-        "game_id": 5547,
         "examine": "A tiara infused with the properties of death.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -382,15 +878,65 @@
         },
         "metadata": {
             "wikiId": "Death_tiara"
+        },
+        "cache": {
+            "name": "Death tiara",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7528,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7485,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7499,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7471,
+                    -1
+                ],
+                "female_head": [
+                    7471,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    10316
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:blood_tiara": {
-        "game_id": 5549,
         "examine": "A tiara infused with the properties of blood.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
-        "groups": ["equipment", "head", "tiara"],
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -417,16 +963,109 @@
         },
         "metadata": {
             "wikiId": "Blood_tiara"
+        },
+        "cache": {
+            "name": "Blood tiara",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7524,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7481,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7495,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7467,
+                    -1
+                ],
+                "female_head": [
+                    7467,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    61532
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:soul_tiara": {
-        "game_id": 5551,
         "tradable": true,
         "weight": 1,
         "equippable": true,
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat"
+        },
+        "cache": {
+            "name": "Soul tiara",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7535,
+                "zoom": 480,
+                "rotation_x": 232,
+                "offset_y": -25
+            },
+            "wear": {
+                "male": [
+                    7491,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    7505,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    7477,
+                    -1
+                ],
+                "female_head": [
+                    7477,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43096,
+                    54364
+                ]
+            ],
+            "noted": true
         }
     }
 }

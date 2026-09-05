@@ -3,18 +3,22 @@
         "rs:plain_ring": {
             "tradable": true,
             "equippable": true,
-            "groups": ["equipment", "ring"],
+            "groups": [
+                "equipment",
+                "ring"
+            ],
             "equipment_data": {
                 "equipment_slot": "ring"
             }
         }
     },
     "rs:gold_ring": {
-        "game_id": 1635,
         "extends": "rs:plain_ring",
         "examine": "A valuable ring.",
         "weight": 0.004,
-        "groups": ["ring"],
+        "groups": [
+            "ring"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -39,14 +43,42 @@
         },
         "metadata": {
             "wikiId": "Gold_ring"
+        },
+        "cache": {
+            "name": "Gold ring",
+            "value": 350,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2784,
+                "zoom": 830,
+                "rotation_x": 268,
+                "rotation_y": 180,
+                "rotation_z": 2024,
+                "offset_x": 3,
+                "offset_y": -35
+            },
+            "colours": [
+                [
+                    127,
+                    12209
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:sapphire_ring": {
-        "game_id": 1637,
         "extends": "rs:plain_ring",
         "examine": "A valuable ring.",
         "weight": 0.006,
-        "groups": ["ring"],
+        "groups": [
+            "ring"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -71,14 +103,42 @@
         },
         "metadata": {
             "wikiId": "Sapphire_ring"
+        },
+        "cache": {
+            "name": "Sapphire ring",
+            "value": 900,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2677,
+                "zoom": 830,
+                "rotation_x": 268,
+                "rotation_y": 180,
+                "rotation_z": 2024,
+                "offset_x": 3,
+                "offset_y": -35
+            },
+            "colours": [
+                [
+                    127,
+                    43951
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:emerald_ring": {
-        "game_id": 1639,
         "extends": "rs:plain_ring",
         "examine": "A valuable ring.",
         "weight": 0.006,
-        "groups": ["ring"],
+        "groups": [
+            "ring"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -103,14 +163,42 @@
         },
         "metadata": {
             "wikiId": "Emerald_ring"
+        },
+        "cache": {
+            "name": "Emerald ring",
+            "value": 1275,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2677,
+                "zoom": 830,
+                "rotation_x": 268,
+                "rotation_y": 180,
+                "rotation_z": 2024,
+                "offset_x": 3,
+                "offset_y": -35
+            },
+            "colours": [
+                [
+                    127,
+                    22443
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:ruby_ring": {
-        "game_id": 1641,
         "extends": "rs:plain_ring",
         "examine": "A valuable ring.",
         "weight": 0.006,
-        "groups": ["ring"],
+        "groups": [
+            "ring"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -135,14 +223,42 @@
         },
         "metadata": {
             "wikiId": "Ruby_ring"
+        },
+        "cache": {
+            "name": "Ruby ring",
+            "value": 2025,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2677,
+                "zoom": 830,
+                "rotation_x": 268,
+                "rotation_y": 180,
+                "rotation_z": 2024,
+                "offset_x": 3,
+                "offset_y": -35
+            },
+            "colours": [
+                [
+                    127,
+                    960
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:diamond_ring": {
-        "game_id": 1643,
         "extends": "rs:plain_ring",
         "examine": "A valuable ring.",
         "weight": 0.006,
-        "groups": ["ring"],
+        "groups": [
+            "ring"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -167,15 +283,39 @@
         },
         "metadata": {
             "wikiId": "Diamond_ring"
+        },
+        "cache": {
+            "name": "Diamond ring",
+            "value": 3525,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2677,
+                "zoom": 830,
+                "rotation_x": 268,
+                "rotation_y": 180,
+                "rotation_z": 2024,
+                "offset_x": 3,
+                "offset_y": -35
+            },
+            "noted": true
         }
     },
     "rs:ring_of_recoil": {
-        "game_id": 2550,
         "examine": "An enchanted ring.",
         "tradable": true,
         "weight": 0.006,
         "equippable": true,
-        "groups": ["equipment", "ring", "recoil"],
+        "groups": [
+            "equipment",
+            "ring",
+            "recoil"
+        ],
         "equipment_data": {
             "equipment_slot": "ring",
             "offensive_bonuses": {
@@ -201,6 +341,34 @@
         },
         "metadata": {
             "wikiId": "Ring_of_recoil"
+        },
+        "cache": {
+            "name": "Ring of recoil",
+            "value": 900,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2677,
+                "zoom": 830,
+                "rotation_x": 268,
+                "rotation_y": 180,
+                "rotation_z": 2024,
+                "offset_x": 3,
+                "offset_y": -35
+            },
+            "colours": [
+                [
+                    127,
+                    43951
+                ]
+            ],
+            "noted": true
         }
     }
 }

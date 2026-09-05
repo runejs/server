@@ -6,7 +6,13 @@
         "tradable": true,
         "weight": 3.175,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "barrows", "greataxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "barrows",
+            "greataxe"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -53,32 +59,219 @@
         },
         "variations": [
             {
-                "game_id": 4718,
-                "suffix": "0"
+                "suffix": "0",
+                "cache": {
+                    "name": "Dharoks greataxe",
+                    "value": 208000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 6579,
+                        "zoom": 1710,
+                        "rotation_x": 280,
+                        "rotation_y": 2004,
+                        "offset_y": 51
+                    },
+                    "wear": {
+                        "male": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "noted": true
+                }
             },
             {
                 "tradable": false,
-                "game_id": 4886,
-                "suffix": "1"
+                "suffix": "1",
+                "cache": {
+                    "name": "Dharoks axe 100",
+                    "value": 208000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 6579,
+                        "zoom": 1710,
+                        "rotation_x": 280,
+                        "rotation_y": 2004,
+                        "offset_y": 51
+                    },
+                    "wear": {
+                        "male": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    }
+                }
             },
             {
                 "tradable": false,
-                "game_id": 4887,
-                "suffix": "2"
+                "suffix": "2",
+                "cache": {
+                    "name": "Dharoks axe 75",
+                    "value": 208000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 6579,
+                        "zoom": 1710,
+                        "rotation_x": 280,
+                        "rotation_y": 2004,
+                        "offset_y": 51
+                    },
+                    "wear": {
+                        "male": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    }
+                }
             },
             {
                 "tradable": false,
-                "game_id": 4888,
-                "suffix": "3"
+                "suffix": "3",
+                "cache": {
+                    "name": "Dharoks axe 50",
+                    "value": 208000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 6579,
+                        "zoom": 1710,
+                        "rotation_x": 280,
+                        "rotation_y": 2004,
+                        "offset_y": 51
+                    },
+                    "wear": {
+                        "male": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    }
+                }
             },
             {
                 "tradable": false,
-                "game_id": 4889,
-                "suffix": "4"
+                "suffix": "4",
+                "cache": {
+                    "name": "Dharoks axe 25",
+                    "value": 208000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 6579,
+                        "zoom": 1710,
+                        "rotation_x": 280,
+                        "rotation_y": 2004,
+                        "offset_y": 51
+                    },
+                    "wear": {
+                        "male": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    }
+                }
             },
             {
-                "game_id": 4890,
-                "suffix": "5"
+                "suffix": "5",
+                "cache": {
+                    "name": "Dharoks axe 0",
+                    "value": 208000,
+                    "members": true,
+                    "model": {
+                        "inventory": 6824,
+                        "zoom": 1710,
+                        "rotation_x": 280,
+                        "rotation_y": 2004,
+                        "offset_y": 51
+                    },
+                    "wear": {
+                        "male": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            6702,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "noted": true
+                }
             }
         ]
     }

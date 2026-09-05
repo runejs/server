@@ -1,8 +1,10 @@
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
+import { ItemRegistry } from '@engine/config/item-registry';
 import { join } from 'path';
-import { type ItemDetails, type WeaponAnimations, type WeaponStyle, loadItemConfigurations } from '@engine/config/item-config';
+import type { ItemDetails, WeaponAnimations, WeaponStyle } from '@engine/config/item-config';
 import { type Draft, draftItem } from './draft';
-import { CacheItems, ConfigFolder, WikiSource, gameIdOwners } from './sources';
+import { type ImportSummary, importCache } from './import-cache';
+import { ConfigFolder, ConfiguredItems, WikiSource, configuredKeys } from './sources';
 import type { CacheItem, CombatStyles, ConfiguredEntry, ScanResult, WikiItem } from './types';
 import { type Finding, validateScan } from './validate';
 import { type WriteRequest, type WriteResult, writeItem } from './writer';
@@ -20,16 +22,18 @@ export interface ToolOptions {
 
 export interface SearchHit {
     id: number;
+    key: string;
     name: string;
     members: boolean;
     stackable: boolean;
     value?: number;
-    configured: { key: string; file: string }[];
+    file: string | null;
 }
 
 export interface Inspection {
     id: number | null;
     key: string | null;
+    /** The client-facing facts the loader resolves from the cache block. */
     cache: CacheItem | null;
     /** The entry as written in its file, with the file. */
     config: ConfiguredEntry | null;
@@ -42,48 +46,44 @@ export class ItemConfigTool {
     private readonly folder: ConfigFolder;
     private readonly wiki: WikiSource;
     private readonly combatStylesPath: string;
+    private readonly registryPath: string;
     private readonly cacheDir: string;
-    private cacheItems: CacheItems | null = null;
 
     public constructor(options: ToolOptions) {
         this.folder = new ConfigFolder(join(options.serverRoot, 'data', 'config', 'items'));
         this.wiki = new WikiSource(join(options.serverRoot, '.cache', 'osrsreboxed'));
         this.combatStylesPath = join(options.serverRoot, 'data', 'config', 'combat-styles.json');
+        this.registryPath = join(options.serverRoot, 'data', 'config', 'item-registry.json');
         this.cacheDir = options.cacheDir ?? join(options.serverRoot, 'cache');
     }
 
-    public search(query: string, limit = 25): SearchHit[] {
-        const owners = gameIdOwners(this.folder.scan());
-        return this.cache.search(query, limit).map(item => ({
+    public async search(query: string, limit = 25): Promise<SearchHit[]> {
+        const keys = configuredKeys(this.folder.scan());
+        const configured = await this.configured();
+        return configured.search(query, limit).map(item => ({
             id: item.gameId,
+            key: item.key,
             name: item.name ?? '',
             members: Boolean(item.members),
             stackable: Boolean(item.stackable),
             value: item.value,
-            configured: owners.get(item.gameId) ?? [],
+            file: keys.get(item.key)?.file ?? keys.get(item.key.replace(/:noted$/, ''))?.file ?? null,
         }));
     }
 
     public async inspect(item: number | string, options: { wiki?: boolean } = {}): Promise<Inspection> {
         const scan = this.folder.scan();
-        const owners = gameIdOwners(scan);
-        let id: number | null = typeof item === 'number' ? item : null;
-        let key: string | null = typeof item === 'string' ? item : null;
-        if (id !== null && key === null) {
-            key = owners.get(id)?.[0]?.key ?? null;
-        }
-        const config = key ? this.findEntry(scan, key) : null;
-        if (id === null && config) {
-            // A variation key (rs:x:suffix) owns its own id; the base entry's id is the fallback for the base key.
-            id = this.variationId(scan, key as string) ?? config.config.game_id ?? null;
-        }
-        const loaded = await loadItemConfigurations(this.folder.root);
+        const configured = await this.configured();
+        const details =
+            typeof item === 'number' ? (configured.get(item) ? configured.byKey(configured.get(item)!.key) : null) : configured.byKey(item);
+        const key = details?.key ?? (typeof item === 'string' ? item : null);
+        const id = details?.gameId ?? (typeof item === 'number' ? item : null);
         return {
             id,
             key,
-            cache: id !== null ? this.cache.get(id) : null,
-            config,
-            resolved: key ? (loaded.items[key] ?? loaded.items[`${key}:0`] ?? null) : null,
+            cache: id !== null ? configured.get(id) : null,
+            config: key ? this.findEntry(scan, key) : null,
+            resolved: details,
             ...(options.wiki && id !== null ? { wiki: await this.wiki.item(id) } : {}),
         };
     }
@@ -94,14 +94,28 @@ export class ItemConfigTool {
             throw new Error(`The wiki database has no item ${id}.`);
         }
         const scan = this.folder.scan();
+        const configured = await this.configured();
+        const facts = configured.get(id);
+        const entry = facts ? this.findEntry(scan, facts.key) : null;
         return draftItem({
             wiki,
-            cache: this.cache.get(id),
-            existing: gameIdOwners(scan).get(id) ?? [],
+            cache: facts,
+            existing: entry ? [{ key: entry.key, file: entry.file, config: entry.config }] : [],
             styleAnimations: style => this.styleAnimations(scan, style),
             key: options.key,
             extends: options.extends,
         });
+    }
+
+    /**
+     * The one-time import of the 435 cache into config; see import-cache.ts. Refuses to run twice: once a
+     * registry exists, the config is the source of truth.
+     */
+    public importCache(): ImportSummary {
+        if (existsSync(this.registryPath)) {
+            throw new Error(`${this.registryPath} exists; the cache has already been imported.`);
+        }
+        return importCache({ cacheDir: this.cacheDir, folder: this.folder, registryPath: this.registryPath });
     }
 
     /**
@@ -110,10 +124,11 @@ export class ItemConfigTool {
      */
     public async searchWiki(query: string, limit = 25): Promise<{ id: number; name: string; inCache: boolean; duplicate: boolean }[]> {
         const needle = query.toLowerCase();
+        const configured = await this.configured();
         const hits: { id: number; name: string; inCache: boolean; duplicate: boolean }[] = [];
         for (const entry of await this.wiki.index()) {
             if (entry.name.toLowerCase().includes(needle)) {
-                hits.push({ id: entry.id, name: entry.name, inCache: this.cache.get(entry.id) !== null, duplicate: entry.duplicate });
+                hits.push({ id: entry.id, name: entry.name, inCache: configured.get(entry.id) !== null, duplicate: entry.duplicate });
                 if (hits.length >= limit) {
                     break;
                 }
@@ -129,8 +144,9 @@ export class ItemConfigTool {
     public validate(): { findings: Finding[]; files: number; items: number; presets: number } {
         const scan = this.folder.scan();
         const combatStyles = JSON.parse(readFileSync(this.combatStylesPath, 'utf8')) as CombatStyles;
+        const registry = existsSync(this.registryPath) ? ItemRegistry.load(this.registryPath) : new ItemRegistry();
         return {
-            findings: validateScan(scan, this.cache, combatStyles),
+            findings: validateScan(scan, registry, combatStyles),
             files: this.folder.files().length,
             items: scan.items.length,
             presets: scan.presets.length,
@@ -154,25 +170,15 @@ export class ItemConfigTool {
         }));
     }
 
-    private get cache(): CacheItems {
-        if (!this.cacheItems) {
-            this.cacheItems = new CacheItems(this.cacheDir);
-        }
-        return this.cacheItems;
+    /**
+     * Every configured item as the loader resolves it, read afresh each time so an edit made by hand is seen.
+     */
+    private configured(): Promise<ConfiguredItems> {
+        return ConfiguredItems.load(this.folder.root, this.registryPath);
     }
 
     private findEntry(scan: ScanResult, key: string): ConfiguredEntry | null {
-        const base = key.split(':').slice(0, 2).join(':');
-        return scan.items.find(item => item.key === key) ?? scan.items.find(item => item.key === base) ?? null;
-    }
-
-    private variationId(scan: ScanResult, key: string): number | null {
-        for (const [id, owners] of gameIdOwners(scan)) {
-            if (owners.some(owner => owner.key === key)) {
-                return id;
-            }
-        }
-        return null;
+        return configuredKeys(scan).get(key) ?? configuredKeys(scan).get(key.replace(/:noted$/, '')) ?? null;
     }
 
     /**

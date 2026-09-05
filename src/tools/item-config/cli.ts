@@ -10,8 +10,9 @@ import { ItemConfigTool } from './tool';
  *   items wiki <name> [--limit N]                 wiki items by name, marking which the cache has
  *   items inspect <id or key> [--wiki]            cache record, file entry, loader result, optionally the wiki record
  *   items draft <id> [--key rs:x] [--extends rs:preset]
- *   items write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace] [--allow-duplicate-id]
+ *   items write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace]
  *   items validate
+ *   items import-cache                             one-time: move the 435 cache's items into config and seed the registry
  *   items presets
  *   items files
  */
@@ -21,8 +22,9 @@ const USAGE = `usage: items <search|wiki|inspect|draft|write|validate|presets|fi
   wiki <name> [--limit N]
   inspect <id or key> [--wiki]
   draft <id> [--key rs:x] [--extends rs:preset[,rs:other]]
-  write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace] [--allow-duplicate-id]
+  write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace]
   validate
+  import-cache
   presets
   files
 options: --root <server dir> (default: cwd)  --cache <cache dir> (default: <root>/cache)`;
@@ -83,7 +85,7 @@ export const run = async (argv: string[]): Promise<unknown> => {
             if (!positional[0]) {
                 throw new Error('search needs a name or id.');
             }
-            return tool.search(positional.join(' '), limit);
+            return await tool.search(positional.join(' '), limit);
         case 'wiki':
             if (!positional[0]) {
                 throw new Error('wiki needs a name.');
@@ -120,11 +122,12 @@ export const run = async (argv: string[]): Promise<unknown> => {
                 config: JSON.parse(source) as ItemConfiguration,
                 preset: flags.preset === true,
                 replace: flags.replace === true,
-                allowDuplicateId: flags['allow-duplicate-id'] === true,
             });
         }
         case 'validate':
             return tool.validate();
+        case 'import-cache':
+            return tool.importCache();
         case 'presets':
             return tool.presets();
         case 'files':

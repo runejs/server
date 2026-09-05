@@ -1,255 +1,893 @@
 {
     "rs:binding_necklace": {
-        "game_id": 5521,
         "tradable": true,
         "weight": 0.01,
         "equippable": true,
         "equipment_data": {
             "equipment_slot": "neck"
+        },
+        "cache": {
+            "name": "Binding necklace",
+            "value": 1425,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7515,
+                "zoom": 510,
+                "rotation_x": 292,
+                "rotation_y": 48,
+                "offset_y": 60
+            },
+            "wear": {
+                "male": [
+                    6850,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    6852,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:air_rune": {
-        "game_id": 556,
         "tradable": true,
-        "stackable": true,
         "examine": "One of the 4 basic elemental Runes.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Air rune",
+            "value": 4,
+            "stackable": true,
+            "model": {
+                "inventory": 2405,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:mind_rune": {
-        "game_id": 558,
         "tradable": true,
-        "stackable": true,
         "exmine": "Used for basic level missile spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Mind rune",
+            "value": 3,
+            "stackable": true,
+            "model": {
+                "inventory": 2481,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:water_rune": {
-        "game_id": 555,
         "tradable": true,
-        "stackable": true,
         "examine": "One of the 4 basic elemental Runes.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Water rune",
+            "value": 4,
+            "stackable": true,
+            "model": {
+                "inventory": 2652,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:earth_rune": {
-        "game_id": 557,
         "tradable": true,
-        "stackable": true,
         "examine": "One of the 4 basic elemental Runes.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Earth rune",
+            "value": 4,
+            "stackable": true,
+            "model": {
+                "inventory": 2737,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:fire_rune": {
-        "game_id": 554,
         "tradable": true,
-        "stackable": true,
         "examine": "One of the 4 basic elemental Runes.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Fire rune",
+            "value": 4,
+            "stackable": true,
+            "model": {
+                "inventory": 2399,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:body_rune": {
-        "game_id": 559,
         "tradable": true,
-        "stackable": true,
         "examine": "Used for curse spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Body rune",
+            "value": 3,
+            "stackable": true,
+            "model": {
+                "inventory": 2340,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:cosmic_rune": {
-        "game_id": 564,
         "tradable": true,
-        "stackable": true,
         "examine": "Used for enchant spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Cosmic rune",
+            "value": 50,
+            "stackable": true,
+            "model": {
+                "inventory": 2735,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:chaos_rune": {
-        "game_id": 562,
         "tradable": true,
-        "stackable": true,
         "examine": "Used for low level missile spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Chaos rune",
+            "value": 90,
+            "stackable": true,
+            "model": {
+                "inventory": 2707,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:nature_rune": {
-        "game_id": 561,
         "tradable": true,
-        "stackable": true,
         "examine": "Used for alchemy spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Nature rune",
+            "value": 180,
+            "stackable": true,
+            "model": {
+                "inventory": 2734,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:law_rune": {
-        "game_id": 563,
         "tradable": true,
-        "stackable": true,
         "examine": "Used for teleport spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Law rune",
+            "value": 240,
+            "stackable": true,
+            "model": {
+                "inventory": 2382,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:death_rune": {
-        "game_id": 560,
         "tradable": true,
-        "stackable": true,
         "examine": "Used for medium level missile spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Death rune",
+            "value": 180,
+            "stackable": true,
+            "model": {
+                "inventory": 2645,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:mist_rune": {
-        "game_id": 4695,
         "tradable": true,
-        "stackable": true,
         "examine": "A combined Air and Water Rune.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Mist rune",
+            "value": 20,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7517,
+                "zoom": 650,
+                "rotation_x": 540,
+                "rotation_y": 1016,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:dust_rune": {
-        "game_id": 4696,
         "tradable": true,
-        "stackable": true,
         "examine": "A combined Air and Earth Rune.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Dust rune",
+            "value": 20,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7514,
+                "zoom": 650,
+                "rotation_x": 540,
+                "rotation_y": 1016,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:mud_rune": {
-        "game_id": 4698,
         "tradable": true,
-        "stackable": true,
         "examine": "A combined Earth and Water Rune.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Mud rune",
+            "value": 20,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7518,
+                "zoom": 650,
+                "rotation_x": 540,
+                "rotation_y": 1016,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:smoke_rune": {
-        "game_id": 4697,
         "tradable": true,
-        "stackable": true,
         "examine": "A combined Air and Fire Rune.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Smoke rune",
+            "value": 20,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7520,
+                "zoom": 650,
+                "rotation_x": 540,
+                "rotation_y": 1016,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:steam_rune": {
-        "game_id": 4694,
         "tradable": true,
-        "stackable": true,
         "examine": "A combined Water and Fire Rune.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Steam rune",
+            "value": 20,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7521,
+                "zoom": 650,
+                "rotation_x": 540,
+                "rotation_y": 1016,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:lava_rune": {
-        "game_id": 4699,
         "tradable": true,
-        "stackable": true,
         "examine": "A combined Earth and Fire Rune.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Lava rune",
+            "value": 20,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7516,
+                "zoom": 650,
+                "rotation_x": 540,
+                "rotation_y": 1016,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:astral_rune": {
-        "game_id": 9075,
         "examine": "Used for Lunar spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Astral rune",
+            "value": 50,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 16742,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:blood_rune": {
-        "game_id": 565,
         "examine": "Used for high level missile spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Blood rune",
+            "value": 400,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 2665,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:soul_rune": {
-        "game_id": 566,
         "examine": "Used for high level curse spells.",
-        "weight": 0.01
+        "weight": 0.01,
+        "cache": {
+            "name": "Soul rune",
+            "value": 300,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 2434,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
     },
     "rs:air_talisman": {
-        "game_id": 1438,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Air talisman",
+            "value": 4,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2441,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:earth_talisman": {
-        "game_id": 1440,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Earth talisman",
+            "value": 4,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2806,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:fire_talisman": {
-        "game_id": 1442,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Fire talisman",
+            "value": 4,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2624,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:water_talisman": {
-        "game_id": 1444,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Water talisman",
+            "value": 4,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2514,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:body_talisman": {
-        "game_id": 1446,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Body talisman",
+            "value": 4,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2785,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:mind_talisman": {
-        "game_id": 1448,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Mind talisman",
+            "value": 4,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2685,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:blood_talisman": {
-        "game_id": 1450,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Blood talisman",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2475,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:chaos_talisman": {
-        "game_id": 1452,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Chaos talisman",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2563,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:cosmic_talisman": {
-        "game_id": 1454,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Cosmic talisman",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2502,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:death_talisman": {
-        "game_id": 1456,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Death talisman",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2473,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:law_talisman": {
-        "game_id": 1458,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Law talisman",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2712,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            }
+        }
     },
     "rs:soul_talisman": {
-        "game_id": 1460,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Soul talisman",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2496,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:nature_talisman": {
-        "game_id": 1462,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Nature talisman",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 2346,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "noted": true
+        }
     },
     "rs:elemental_talisman": {
-        "game_id": 5516,
         "tradable": true,
-        "stackable": false,
         "examine": "A mysterious power emanates from the talisman...",
-        "weight": 0.015
+        "weight": 0.015,
+        "cache": {
+            "name": "Elemental talisman",
+            "value": 500,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Locate",
+                null
+            ],
+            "model": {
+                "inventory": 7519,
+                "zoom": 1160,
+                "rotation_x": 352,
+                "rotation_y": 160,
+                "offset_x": 2,
+                "offset_y": 20
+            },
+            "colours": [
+                [
+                    61,
+                    931
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:small_pouch": {
-        "game_id": 5509
+        "cache": {
+            "name": "Small pouch",
+            "value": 150,
+            "members": true,
+            "inventory_options": [
+                "Fill",
+                "Empty",
+                "Check",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7510,
+                "zoom": 520,
+                "rotation_x": 216,
+                "rotation_y": 108
+            }
+        }
     },
     "rs:medium_pouch": {
-        "game_id": 5510
+        "cache": {
+            "name": "Medium pouch",
+            "value": 300,
+            "members": true,
+            "inventory_options": [
+                "Fill",
+                "Empty",
+                "Check",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7507,
+                "zoom": 650,
+                "rotation_x": 188,
+                "rotation_y": 64
+            }
+        }
     },
     "rs:large_pouch": {
-        "game_id": 5512
+        "cache": {
+            "name": "Large pouch",
+            "value": 600,
+            "members": true,
+            "inventory_options": [
+                "Fill",
+                "Empty",
+                "Check",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7509,
+                "zoom": 760,
+                "rotation_x": 132,
+                "rotation_y": 96,
+                "offset_y": 2
+            }
+        }
     },
     "rs:giant_pouch": {
-        "game_id": 5514
+        "cache": {
+            "name": "Giant pouch",
+            "value": 1200,
+            "members": true,
+            "inventory_options": [
+                "Fill",
+                "Empty",
+                "Check",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7508,
+                "zoom": 760,
+                "rotation_x": 128
+            }
+        }
     }
 }

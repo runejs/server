@@ -1,9 +1,21 @@
 {
     "rs:dramen_branch": {
-        "game_id": 771,
         "examine": "A limb of the fabled Dramen tree.",
         "tradable": false,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Dramen branch",
+            "value": 15,
+            "members": true,
+            "model": {
+                "inventory": 2412,
+                "zoom": 940,
+                "rotation_x": 268,
+                "rotation_y": 152,
+                "offset_x": -8,
+                "offset_y": -21
+            }
+        }
     }
 }

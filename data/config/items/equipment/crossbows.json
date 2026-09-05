@@ -1,11 +1,15 @@
 {
     "rs:crossbow": {
-        "game_id": 837,
         "examine": "A crossbow.",
         "tradable": true,
         "weight": 6,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "crossbow"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "crossbow"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -49,15 +53,54 @@
         },
         "metadata": {
             "wikiId": "Crossbow"
+        },
+        "cache": {
+            "name": "Crossbow",
+            "value": 70,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2523,
+                "zoom": 950,
+                "rotation_x": 640,
+                "rotation_y": 744,
+                "offset_x": 2,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    508,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    508,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:bronze_crossbow": {
-        "game_id": 9174,
         "examine": "A bronze crossbow.",
         "tradable": true,
         "weight": 4,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "crossbow"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bronze_metal",
+            "crossbow"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -101,15 +144,55 @@
         },
         "metadata": {
             "wikiId": "Bronze_crossbow"
+        },
+        "cache": {
+            "name": "Bronze c'bow",
+            "value": 73,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16876,
+                "zoom": 919,
+                "rotation_x": 420,
+                "rotation_y": 243,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:iron_crossbow": {
-        "game_id": 9177,
         "examine": "An iron crossbow.",
         "tradable": true,
         "weight": 4,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "crossbow"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "iron_metal",
+            "crossbow"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -153,15 +236,81 @@
         },
         "metadata": {
             "wikiId": "Iron_crossbow"
+        },
+        "cache": {
+            "name": "Iron c'bow",
+            "value": 157,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16876,
+                "zoom": 919,
+                "rotation_x": 420,
+                "rotation_y": 243,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6447,
+                    8478
+                ],
+                [
+                    6443,
+                    8598
+                ],
+                [
+                    6439,
+                    8846
+                ],
+                [
+                    5656,
+                    41
+                ],
+                [
+                    5652,
+                    33
+                ],
+                [
+                    5904,
+                    24
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:steel_crossbow": {
-        "game_id": 9179,
         "examine": "A steel crossbow.",
         "tradable": true,
         "weight": 5,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "crossbow"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "steel_metal",
+            "crossbow"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -205,15 +354,81 @@
         },
         "metadata": {
             "wikiId": "Steel_crossbow"
+        },
+        "cache": {
+            "name": "Steel c'bow",
+            "value": 360,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16876,
+                "zoom": 919,
+                "rotation_x": 420,
+                "rotation_y": 243,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6447,
+                    6602
+                ],
+                [
+                    6443,
+                    6594
+                ],
+                [
+                    6439,
+                    6585
+                ],
+                [
+                    5656,
+                    70
+                ],
+                [
+                    5652,
+                    61
+                ],
+                [
+                    5904,
+                    53
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_crossbow": {
-        "game_id": 9181,
         "examine": "A mithril crossbow.",
         "tradable": true,
         "weight": 5,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "crossbow"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mithril_metal",
+            "crossbow"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -257,15 +472,81 @@
         },
         "metadata": {
             "wikiId": "Mithril_crossbow"
+        },
+        "cache": {
+            "name": "Mith c'bow",
+            "value": 783,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16876,
+                "zoom": 919,
+                "rotation_x": 420,
+                "rotation_y": 243,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6447,
+                    6577
+                ],
+                [
+                    6443,
+                    6697
+                ],
+                [
+                    6439,
+                    6817
+                ],
+                [
+                    5656,
+                    43177
+                ],
+                [
+                    5652,
+                    43297
+                ],
+                [
+                    5904,
+                    43288
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_crossbow": {
-        "game_id": 9183,
         "examine": "An adamantite crossbow.",
         "tradable": true,
         "weight": 6,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "crossbow"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal",
+            "crossbow"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -309,15 +590,81 @@
         },
         "metadata": {
             "wikiId": "Adamant_crossbow"
+        },
+        "cache": {
+            "name": "Adamant c'bow",
+            "value": 1767,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16876,
+                "zoom": 919,
+                "rotation_x": 420,
+                "rotation_y": 243,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6447,
+                    6585
+                ],
+                [
+                    6443,
+                    6705
+                ],
+                [
+                    6439,
+                    6697
+                ],
+                [
+                    5656,
+                    21671
+                ],
+                [
+                    5652,
+                    21662
+                ],
+                [
+                    5904,
+                    21782
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_crossbow": {
-        "game_id": 9185,
         "examine": "A runite crossbow.",
         "tradable": true,
         "weight": 6,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "crossbow"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "rune_metal",
+            "crossbow"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -361,6 +708,67 @@
         },
         "metadata": {
             "wikiId": "Rune_crossbow"
+        },
+        "cache": {
+            "name": "Rune c'bow",
+            "value": 16200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16876,
+                "zoom": 919,
+                "rotation_x": 420,
+                "rotation_y": 243,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    16846,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6447,
+                    6806
+                ],
+                [
+                    6443,
+                    7054
+                ],
+                [
+                    6439,
+                    5002
+                ],
+                [
+                    5656,
+                    36141
+                ],
+                [
+                    5652,
+                    36133
+                ],
+                [
+                    5904,
+                    36252
+                ]
+            ],
+            "noted": true
         }
     }
 }

@@ -1,74 +1,250 @@
 {
     "rs:dwarf_remains": {
-        "game_id": 0,
-        "tradable": false
+        "tradable": false,
+        "cache": {
+            "name": "Dwarf remains",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 2595,
+                "zoom": 1780,
+                "rotation_x": 320,
+                "rotation_y": 436,
+                "offset_x": -4,
+                "offset_y": 12
+            }
+        }
     },
     "rs:rotten_potato": {
-        "game_id": 5733,
         "tradable": false,
-        "examine": "Yuk!"
+        "examine": "Yuk!",
+        "cache": {
+            "name": "Rotten potato",
+            "inventory_options": [
+                "Peel",
+                "Eat",
+                "Slice",
+                "Mash",
+                null
+            ],
+            "model": {
+                "inventory": 2766,
+                "zoom": 940,
+                "rotation_x": 156,
+                "rotation_y": 1860,
+                "offset_x": 2,
+                "offset_y": 1
+            }
+        }
     },
     "rs:poison_chalice": {
-        "game_id": 197,
         "examine": "A cup of a strange brew...",
         "tradable": true,
         "weight": 0.056,
         "metadata": {
             "wikiId": "Poison_chalice"
+        },
+        "cache": {
+            "name": "Poison chalice",
+            "value": 20,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2639,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    21460
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:ghosts_skull": {
-        "game_id": 553,
         "examine": "Ooooh spooky!",
         "tradable": false,
         "weight": 0.08,
         "metadata": {
             "wikiId": "Ghost's_skull"
+        },
+        "cache": {
+            "name": "Ghost's skull",
+            "model": {
+                "inventory": 14992,
+                "zoom": 530,
+                "rotation_x": 160,
+                "rotation_y": 64,
+                "rotation_z": 1996,
+                "offset_x": -1,
+                "offset_y": -10
+            }
         }
     },
     "rs:swamp_toad": {
-        "game_id": 2150,
         "examine": "A slippery little blighter.",
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "wikiId": "Swamp_toad_(item)"
+        },
+        "cache": {
+            "name": "Swamp toad",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Remove-legs",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2622,
+                "zoom": 470,
+                "rotation_x": 352,
+                "rotation_y": 128,
+                "offset_x": -1,
+                "offset_y": 3
+            },
+            "noted": true
         }
     },
     "rs:monkey_greegree": {
-        "game_id": 4024,
         "examine": "A magical talisman in the shape of a small ninja monkey head.",
         "tradable": false,
         "weight": 0.085,
         "metadata": {
             "wikiId": "Ninja_monkey_greegree_(small)"
+        },
+        "cache": {
+            "name": "Monkey greegree",
+            "value": 3000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Hold",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 4715,
+                "zoom": 750,
+                "rotation_x": 456,
+                "rotation_y": 4,
+                "offset_y": 13
+            },
+            "colours": [
+                [
+                    70,
+                    20
+                ],
+                [
+                    127,
+                    7721
+                ],
+                [
+                    0,
+                    960
+                ]
+            ]
         }
     },
     "rs:pyramid_top": {
-        "game_id": 6970,
         "examine": "It's a solid gold pyramid!",
         "tradable": false,
         "weight": 11.339,
         "metadata": {
             "wikiId": "Pyramid_top"
+        },
+        "cache": {
+            "name": "Pyramid top",
+            "members": true,
+            "model": {
+                "inventory": 10764,
+                "zoom": 2384,
+                "rotation_x": 237,
+                "rotation_y": 207,
+                "offset_x": -1,
+                "offset_y": -100
+            }
         }
     },
     "rs:unstrung_symbol": {
-        "game_id": 1714,
         "examine": "It needs a string so I can wear it.",
         "tradable": true,
         "weight": 0.004,
         "metadata": {
             "wikiId": "Unstrung_symbol"
+        },
+        "cache": {
+            "name": "Unstrung symbol",
+            "value": 200,
+            "model": {
+                "inventory": 2480,
+                "zoom": 600,
+                "rotation_x": 352,
+                "rotation_y": 92,
+                "offset_y": 4
+            },
+            "noted": true
         }
     },
     "rs:gnomeball": {
-        "game_id": 751,
         "examine": "A ball from the game Gnomeball",
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "wikiId": "Gnomeball"
+        },
+        "cache": {
+            "name": "Gnomeball",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Hold",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2644,
+                "zoom": 790,
+                "rotation_x": 108,
+                "rotation_y": 2020
+            },
+            "wear": {
+                "male": [
+                    528,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    528,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

@@ -1,16 +1,27 @@
 {
     "rs:raw_rat_meat": {
-        "game_id": 2134,
         "examine": "I need to cook this first.",
         "tradable": true,
         "weight": 0.141,
         "metadata": {
             "wikiId": "Raw_rat_meat"
+        },
+        "cache": {
+            "name": "Raw rat meat",
+            "value": 1,
+            "model": {
+                "inventory": 2760,
+                "zoom": 560,
+                "rotation_x": 308,
+                "rotation_y": 176,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "noted": true
         }
     },
     "rs:cooked_meat": {
         "extends": "rs:food",
-        "game_id": 2142,
         "examine": "Mmm this looks tasty.",
         "metadata": {
             "consume_effects": {
@@ -18,27 +29,108 @@
                     "hitpoints": 3
                 }
             }
+        },
+        "cache": {
+            "name": "Cooked meat",
+            "value": 4,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2760,
+                "zoom": 560,
+                "rotation_x": 308,
+                "rotation_y": 176,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    947,
+                    5027
+                ],
+                [
+                    127,
+                    2613
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:burnt_meat": {
-        "game_id": 2146
+        "cache": {
+            "name": "Burnt meat",
+            "value": 1,
+            "model": {
+                "inventory": 2760,
+                "zoom": 560,
+                "rotation_x": 308,
+                "rotation_y": 176,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    947,
+                    8
+                ],
+                [
+                    127,
+                    28
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_beef": {
-        "game_id": 2132,
         "examine": "I need to cook this first.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
             "wikiId": "Raw_beef"
+        },
+        "cache": {
+            "name": "Raw beef",
+            "value": 1,
+            "model": {
+                "inventory": 2760,
+                "zoom": 560,
+                "rotation_x": 308,
+                "rotation_y": 176,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "noted": true
         }
     },
     "rs:raw_chicken": {
-        "game_id": 2138,
         "examine": "I need to cook this first.",
         "tradable": true,
         "weight": 0.17,
         "metadata": {
             "wikiId": "Raw_chicken"
+        },
+        "cache": {
+            "name": "Raw chicken",
+            "value": 1,
+            "model": {
+                "inventory": 2498,
+                "zoom": 870,
+                "rotation_x": 88,
+                "rotation_y": 1748,
+                "offset_x": -3
+            },
+            "colours": [
+                [
+                    4773,
+                    208
+                ]
+            ],
+            "noted": true
         }
     }
 }

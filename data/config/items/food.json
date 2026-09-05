@@ -23,62 +23,180 @@
     },
     "rs:shrimps": {
         "extends": "rs:food",
-        "game_id": 315,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 3
                 }
             }
+        },
+        "cache": {
+            "name": "Shrimps",
+            "value": 5,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2590,
+                "zoom": 950,
+                "rotation_x": 272,
+                "rotation_y": 552
+            },
+            "noted": true
         }
     },
     "rs:chicken": {
         "extends": "rs:food",
-        "game_id": 2140,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 3
                 }
             }
+        },
+        "cache": {
+            "name": "Cooked chicken",
+            "value": 4,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2498,
+                "zoom": 870,
+                "rotation_x": 88,
+                "rotation_y": 1748,
+                "offset_x": -3
+            },
+            "colours": [
+                [
+                    4773,
+                    5018
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:anchovies": {
         "extends": "rs:food",
-        "game_id": 319,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 1
                 }
             }
+        },
+        "cache": {
+            "name": "Anchovies",
+            "value": 15,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2590,
+                "zoom": 950,
+                "rotation_x": 272,
+                "rotation_y": 552
+            },
+            "colours": [
+                [
+                    6080,
+                    42419
+                ],
+                [
+                    4032,
+                    42304
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:sardine": {
         "extends": "rs:food",
-        "game_id": 325,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 4
                 }
             }
+        },
+        "cache": {
+            "name": "Sardine",
+            "value": 10,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2357,
+                "zoom": 820,
+                "rotation_x": 320,
+                "rotation_y": 1756,
+                "rotation_z": 1964,
+                "offset_x": -1,
+                "offset_y": 13
+            },
+            "colours": [
+                [
+                    61,
+                    1211
+                ],
+                [
+                    103,
+                    1226
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:ugthanki_kebab": {
         "extends": "rs:food",
-        "game_id": 1885,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 19
                 }
             }
+        },
+        "cache": {
+            "name": "Ugthanki kebab",
+            "value": 20,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2822,
+                "zoom": 700,
+                "rotation_x": 1876,
+                "rotation_y": 1844,
+                "rotation_z": 176,
+                "offset_x": 4,
+                "offset_y": 1
+            },
+            "noted": true
         }
     },
     "rs:herring": {
         "extends": "rs:food",
-        "game_id": 347,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -86,231 +204,877 @@
                 }
             }
         },
-        "examine": "Some nicely cooked fish."
+        "examine": "Some nicely cooked fish.",
+        "cache": {
+            "name": "Herring",
+            "value": 15,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2353,
+                "zoom": 900,
+                "rotation_x": 436,
+                "rotation_y": 1904,
+                "offset_x": 3,
+                "offset_y": 8
+            },
+            "colours": [
+                [
+                    61,
+                    1211
+                ],
+                [
+                    103,
+                    1226
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:mackerel": {
         "extends": "rs:food",
-        "game_id": 355,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 6
                 }
             }
+        },
+        "cache": {
+            "name": "Mackerel",
+            "value": 17,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2353,
+                "zoom": 900,
+                "rotation_x": 436,
+                "rotation_y": 1904,
+                "offset_x": 3,
+                "offset_y": 8
+            },
+            "colours": [
+                [
+                    61,
+                    8883
+                ],
+                [
+                    103,
+                    8883
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:thin_snail_meat": {
         "extends": "rs:food",
-        "game_id": 3369,
         "metadata": {
             "consume_effects": {
                 "skills": {
-                    "hitpoints": [5, 7]
+                    "hitpoints": [
+                        5,
+                        7
+                    ]
                 }
             }
+        },
+        "cache": {
+            "name": "Thin snail meat",
+            "value": 10,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 4103,
+                "zoom": 1640,
+                "rotation_x": 220,
+                "rotation_y": 1732,
+                "offset_y": -70
+            },
+            "colours": [
+                [
+                    12713,
+                    10130
+                ],
+                [
+                    12717,
+                    8724
+                ],
+                [
+                    12605,
+                    8720
+                ],
+                [
+                    12589,
+                    10130
+                ],
+                [
+                    10545,
+                    10130
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:trout": {
         "extends": "rs:food",
-        "game_id": 333,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 7
                 }
             }
+        },
+        "cache": {
+            "name": "Trout",
+            "value": 20,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    1211
+                ],
+                [
+                    103,
+                    1226
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:lean_snail_meat": {
         "extends": "rs:food",
-        "game_id": 3371,
         "metadata": {
             "consume_effects": {
                 "skills": {
-                    "hitpoints": [5, 8]
+                    "hitpoints": [
+                        5,
+                        8
+                    ]
                 }
             }
+        },
+        "cache": {
+            "name": "Lean snail meat",
+            "value": 20,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 4103,
+                "zoom": 1640,
+                "rotation_x": 220,
+                "rotation_y": 1732,
+                "offset_y": -70
+            },
+            "colours": [
+                [
+                    12713,
+                    2972
+                ],
+                [
+                    12717,
+                    5784
+                ],
+                [
+                    12605,
+                    4890
+                ],
+                [
+                    12589,
+                    8976
+                ],
+                [
+                    10545,
+                    2972
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:cod": {
         "extends": "rs:food",
-        "game_id": 339,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 7
                 }
             }
+        },
+        "cache": {
+            "name": "Cod",
+            "value": 25,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    42419
+                ],
+                [
+                    103,
+                    42304
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:pike": {
         "extends": "rs:food",
-        "game_id": 351,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 8
                 }
             }
+        },
+        "cache": {
+            "name": "Pike",
+            "value": 25,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    18760
+                ],
+                [
+                    103,
+                    19773
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:salmon": {
         "extends": "rs:food",
-        "game_id": 329,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 9
                 }
             }
+        },
+        "cache": {
+            "name": "Salmon",
+            "value": 50,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    2000
+                ],
+                [
+                    103,
+                    1498
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:tuna": {
         "extends": "rs:food",
-        "game_id": 361,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 10
                 }
             }
+        },
+        "cache": {
+            "name": "Tuna",
+            "value": 100,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2355,
+                "zoom": 1340,
+                "rotation_x": 464,
+                "rotation_y": 1920,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    1211
+                ],
+                [
+                    103,
+                    1226
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:cooked_chompy": {
         "extends": "rs:food",
-        "game_id": 2878,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 10
                 }
             }
+        },
+        "cache": {
+            "name": "Cooked chompy",
+            "value": 130,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2498,
+                "zoom": 870,
+                "rotation_x": 88,
+                "rotation_y": 1748,
+                "offset_x": -3
+            },
+            "colours": [
+                [
+                    4773,
+                    8993
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:fish_cake": {
         "extends": "rs:food",
-        "game_id": 7530,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 11
                 }
             }
+        },
+        "cache": {
+            "name": "Cooked fishcake",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 13828,
+                "zoom": 592,
+                "rotation_x": 303,
+                "rotation_y": 1848,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    7104,
+                    6069
+                ],
+                [
+                    6071,
+                    5037
+                ]
+            ]
         }
     },
     "rs:cave_eel": {
         "extends": "rs:food",
-        "game_id": 5003,
         "metadata": {
             "consume_effects": {
                 "skills": {
-                    "hitpoints": [8, 12]
+                    "hitpoints": [
+                        8,
+                        12
+                    ]
                 }
             }
+        },
+        "cache": {
+            "name": "Cave eel",
+            "value": 15,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6856,
+                "zoom": 1440,
+                "rotation_x": 296,
+                "rotation_y": 352,
+                "offset_x": -11,
+                "offset_y": 42
+            },
+            "colours": [
+                [
+                    8485,
+                    8088
+                ],
+                [
+                    14622,
+                    6032
+                ],
+                [
+                    8386,
+                    57
+                ],
+                [
+                    12589,
+                    2960
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:lobster": {
         "extends": "rs:food",
-        "game_id": 379,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 12
                 }
             }
+        },
+        "cache": {
+            "name": "Lobster",
+            "value": 150,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2804,
+                "zoom": 1020,
+                "rotation_x": 324,
+                "rotation_y": 1704,
+                "offset_x": 4,
+                "offset_y": 16
+            },
+            "noted": true
         }
     },
     "rs:jubbly": {
         "extends": "rs:food",
-        "game_id": 7568,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 15
                 }
             }
+        },
+        "cache": {
+            "name": "Cooked jubbly",
+            "value": 150,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 13711,
+                "zoom": 2346,
+                "rotation_x": 195,
+                "rotation_y": 1247,
+                "offset_x": -3,
+                "offset_y": -35
+            },
+            "colours": [
+                [
+                    8753,
+                    5921
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:bass": {
         "extends": "rs:food",
-        "game_id": 365,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 13
                 }
             }
+        },
+        "cache": {
+            "name": "Bass",
+            "value": 120,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2355,
+                "zoom": 1340,
+                "rotation_x": 464,
+                "rotation_y": 1920,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    2000
+                ],
+                [
+                    103,
+                    1498
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:swordfish": {
         "extends": "rs:food",
-        "game_id": 373,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 14
                 }
             }
+        },
+        "cache": {
+            "name": "Swordfish",
+            "value": 200,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2494,
+                "zoom": 1710,
+                "rotation_x": 368,
+                "rotation_y": 1960,
+                "offset_x": -7
+            },
+            "colours": [
+                [
+                    61,
+                    52541
+                ],
+                [
+                    103,
+                    52686
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:lava_eel": {
         "extends": "rs:food",
-        "game_id": 2149,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 11
                 }
             }
+        },
+        "cache": {
+            "name": "Lava eel",
+            "value": 150,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2427,
+                "zoom": 1270,
+                "rotation_x": 312,
+                "rotation_y": 1936,
+                "offset_x": 17,
+                "offset_y": 25
+            },
+            "colours": [
+                [
+                    61,
+                    6046
+                ],
+                [
+                    43055,
+                    7079
+                ]
+            ]
         }
     },
     "rs:shark": {
         "extends": "rs:food",
-        "game_id": 385,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 20
                 }
             }
+        },
+        "cache": {
+            "name": "Shark",
+            "value": 300,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2594,
+                "zoom": 1860,
+                "rotation_x": 344,
+                "rotation_y": 12,
+                "offset_x": 5,
+                "offset_y": 12
+            },
+            "colours": [
+                [
+                    61,
+                    4418
+                ],
+                [
+                    103,
+                    4517
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:sea_turtle": {
         "extends": "rs:food",
-        "game_id": 397,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 21
                 }
             }
+        },
+        "cache": {
+            "name": "Sea turtle",
+            "value": 500,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2619,
+                "zoom": 1810,
+                "rotation_x": 236,
+                "rotation_y": 1740,
+                "offset_y": -103
+            },
+            "colours": [
+                [
+                    8860,
+                    5276
+                ],
+                [
+                    17967,
+                    7068
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:manta_ray": {
         "extends": "rs:food",
-        "game_id": 391,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 22
                 }
             }
+        },
+        "cache": {
+            "name": "Manta ray",
+            "value": 500,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2722,
+                "zoom": 1830,
+                "rotation_x": 376,
+                "rotation_y": 216,
+                "offset_x": -3
+            },
+            "colours": [
+                [
+                    66,
+                    4418
+                ],
+                [
+                    33,
+                    4517
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:bread": {
         "extends": "rs:food",
-        "game_id": 2309,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 5
                 }
             }
+        },
+        "cache": {
+            "name": "Bread",
+            "value": 12,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2409,
+                "zoom": 830,
+                "rotation_x": 392,
+                "rotation_y": 268,
+                "offset_y": 5
+            },
+            "noted": true
         }
     },
     "rs:uncooked_meat_pie": {
         "extends": "rs:food",
-        "game_id": 2319
+        "cache": {
+            "name": "Uncooked meat pie",
+            "value": 8,
+            "model": {
+                "inventory": 2767,
+                "zoom": 950,
+                "rotation_x": 192,
+                "rotation_y": 104,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    8670,
+                    5720
+                ],
+                [
+                    5006,
+                    4407
+                ],
+                [
+                    61,
+                    4416
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:redberry_pie": {
         "extends": "rs:food",
@@ -329,7 +1093,39 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 2325
+                "cache": {
+                    "name": "Redberry pie",
+                    "value": 12,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2767,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            8670,
+                            5689
+                        ],
+                        [
+                            5006,
+                            3623
+                        ],
+                        [
+                            61,
+                            4416
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -339,7 +1135,51 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 2333
+                "cache": {
+                    "name": "Half a redberry pie",
+                    "value": 6,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2643,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            8670,
+                            5689
+                        ],
+                        [
+                            5006,
+                            3623
+                        ],
+                        [
+                            61,
+                            4416
+                        ],
+                        [
+                            28,
+                            5683
+                        ],
+                        [
+                            41,
+                            4409
+                        ],
+                        [
+                            3875,
+                            685
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
@@ -360,7 +1200,39 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 2327
+                "cache": {
+                    "name": "Meat pie",
+                    "value": 15,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2767,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            8670,
+                            5689
+                        ],
+                        [
+                            5006,
+                            3623
+                        ],
+                        [
+                            61,
+                            4416
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -370,7 +1242,51 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 2331
+                "cache": {
+                    "name": "Half a meat pie",
+                    "value": 8,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2643,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            8670,
+                            5689
+                        ],
+                        [
+                            5006,
+                            3623
+                        ],
+                        [
+                            61,
+                            4416
+                        ],
+                        [
+                            28,
+                            5683
+                        ],
+                        [
+                            41,
+                            4409
+                        ],
+                        [
+                            3875,
+                            536
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
@@ -391,7 +1307,39 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 2323
+                "cache": {
+                    "name": "Apple pie",
+                    "value": 30,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2767,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            8670,
+                            5689
+                        ],
+                        [
+                            5006,
+                            3623
+                        ],
+                        [
+                            61,
+                            4416
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -401,7 +1349,51 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 2335
+                "cache": {
+                    "name": "Half an apple pie",
+                    "value": 15,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2643,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            8670,
+                            5689
+                        ],
+                        [
+                            5006,
+                            3623
+                        ],
+                        [
+                            61,
+                            4416
+                        ],
+                        [
+                            28,
+                            5683
+                        ],
+                        [
+                            41,
+                            4409
+                        ],
+                        [
+                            3875,
+                            16984
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
@@ -423,7 +1415,44 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 7178
+                "cache": {
+                    "name": "Garden pie",
+                    "value": 24,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11279,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            8621,
+                            8741
+                        ],
+                        [
+                            9769,
+                            9889
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -433,7 +1462,44 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 7180
+                "cache": {
+                    "name": "Half a garden pie",
+                    "value": 12,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11282,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            8621,
+                            8741
+                        ],
+                        [
+                            9769,
+                            9889
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
+                }
             }
         ]
     },
@@ -455,7 +1521,52 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 7188
+                "cache": {
+                    "name": "Fish pie",
+                    "value": 100,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11267,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            61,
+                            42419
+                        ],
+                        [
+                            103,
+                            42304
+                        ],
+                        [
+                            7597,
+                            7717
+                        ],
+                        [
+                            7721,
+                            7841
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -465,7 +1576,52 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 7190
+                "cache": {
+                    "name": "Half a fish pie",
+                    "value": 50,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11270,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            61,
+                            42419
+                        ],
+                        [
+                            103,
+                            42304
+                        ],
+                        [
+                            7597,
+                            7717
+                        ],
+                        [
+                            7721,
+                            7841
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
+                }
             }
         ]
     },
@@ -487,7 +1643,52 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 7198
+                "cache": {
+                    "name": "Admiral pie",
+                    "value": 310,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11267,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            61,
+                            2000
+                        ],
+                        [
+                            103,
+                            1498
+                        ],
+                        [
+                            7597,
+                            7717
+                        ],
+                        [
+                            7721,
+                            7841
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -497,7 +1698,52 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 7200
+                "cache": {
+                    "name": "Half an admiral pie",
+                    "value": 155,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11270,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            61,
+                            2000
+                        ],
+                        [
+                            103,
+                            1498
+                        ],
+                        [
+                            7597,
+                            7717
+                        ],
+                        [
+                            7721,
+                            7841
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
+                }
             }
         ]
     },
@@ -520,7 +1766,44 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 7208
+                "cache": {
+                    "name": "Wild pie",
+                    "value": 182,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11283,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            7485,
+                            7479
+                        ],
+                        [
+                            8501,
+                            8493
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -530,7 +1813,44 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 7210
+                "cache": {
+                    "name": "Half a wild pie",
+                    "value": 91,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11286,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            7485,
+                            7479
+                        ],
+                        [
+                            8501,
+                            8493
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
+                }
             }
         ]
     },
@@ -547,29 +1867,102 @@
         },
         "variations": [
             {
-                "game_id": 7218,
                 "suffix": "0",
                 "metadata": {
                     "consume_effects": {
                         "replaced_by": "rs:summer_pie:1"
                     }
+                },
+                "cache": {
+                    "name": "Summer pie",
+                    "value": 140,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11275,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            7605,
+                            7597
+                        ],
+                        [
+                            7721,
+                            7841
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
                 }
             },
             {
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 7220,
                 "metadata": {
                     "consume_effects": {
                         "replaced_by": "rs:pie_dish"
                     }
+                },
+                "cache": {
+                    "name": "Half a summer pie",
+                    "value": 70,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 11278,
+                        "zoom": 950,
+                        "rotation_x": 192,
+                        "rotation_y": 104,
+                        "offset_y": -9
+                    },
+                    "colours": [
+                        [
+                            7605,
+                            7597
+                        ],
+                        [
+                            7721,
+                            7841
+                        ],
+                        [
+                            4416,
+                            6443
+                        ]
+                    ],
+                    "rendering": {
+                        "ambient": 10,
+                        "contrast": 10
+                    },
+                    "noted": true
                 }
             }
         ]
     },
     "rs:stew": {
         "extends": "rs:food",
-        "game_id": 2003,
         "metadata": {
             "consume_effects": {
                 "replaced_by": "rs:bowl",
@@ -577,11 +1970,34 @@
                     "hitpoints": 11
                 }
             }
+        },
+        "cache": {
+            "name": "Stew",
+            "value": 20,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2367,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    7062
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:banana_stew": {
         "extends": "rs:food",
-        "game_id": 4016,
         "metadata": {
             "consume_effects": {
                 "replaced_by": "rs:bowl",
@@ -589,15 +2005,63 @@
                     "hitpoints": 11
                 }
             }
+        },
+        "cache": {
+            "name": "Banana stew",
+            "value": 300,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2367,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    10950
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:spicy_stew": {
         "extends": "rs:food",
-        "game_id": 7479,
         "metadata": {
             "consume_effects": {
                 "special": true
             }
+        },
+        "cache": {
+            "name": "Spicy stew",
+            "value": 20,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                "Smell",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 13876,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    7062
+                ]
+            ]
         }
     },
     "rs:plain_pizza": {
@@ -617,7 +2081,35 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 2289
+                "cache": {
+                    "name": "Plain pizza",
+                    "value": 40,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2564,
+                        "zoom": 990,
+                        "rotation_x": 260,
+                        "rotation_y": 176,
+                        "offset_y": 1
+                    },
+                    "colours": [
+                        [
+                            10665,
+                            7488
+                        ],
+                        [
+                            926,
+                            937
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -627,7 +2119,36 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 2291
+                "cache": {
+                    "name": "1/2 plain pizza",
+                    "value": 20,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2717,
+                        "zoom": 880,
+                        "rotation_x": 272,
+                        "rotation_y": 1848,
+                        "offset_x": 8,
+                        "offset_y": 14
+                    },
+                    "colours": [
+                        [
+                            10665,
+                            7488
+                        ],
+                        [
+                            926,
+                            937
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
@@ -648,7 +2169,39 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 2293
+                "cache": {
+                    "name": "Meat pizza",
+                    "value": 50,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2802,
+                        "zoom": 990,
+                        "rotation_x": 260,
+                        "rotation_y": 176,
+                        "offset_y": 1
+                    },
+                    "colours": [
+                        [
+                            10665,
+                            7488
+                        ],
+                        [
+                            82,
+                            6069
+                        ],
+                        [
+                            926,
+                            937
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -658,7 +2211,40 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 2295
+                "cache": {
+                    "name": "1/2 meat pizza",
+                    "value": 25,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 4414,
+                        "zoom": 880,
+                        "rotation_x": 272,
+                        "rotation_y": 1848,
+                        "offset_x": 8,
+                        "offset_y": 14
+                    },
+                    "colours": [
+                        [
+                            10665,
+                            7488
+                        ],
+                        [
+                            82,
+                            6069
+                        ],
+                        [
+                            926,
+                            937
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
@@ -679,7 +2265,39 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 2297
+                "cache": {
+                    "name": "Anchovy pizza",
+                    "value": 60,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2802,
+                        "zoom": 990,
+                        "rotation_x": 260,
+                        "rotation_y": 176,
+                        "offset_y": 1
+                    },
+                    "colours": [
+                        [
+                            10665,
+                            7488
+                        ],
+                        [
+                            82,
+                            103
+                        ],
+                        [
+                            926,
+                            937
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -689,7 +2307,40 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 2299
+                "cache": {
+                    "name": "1/2 anchovy pizza",
+                    "value": 30,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 4414,
+                        "zoom": 880,
+                        "rotation_x": 272,
+                        "rotation_y": 1848,
+                        "offset_x": 8,
+                        "offset_y": 14
+                    },
+                    "colours": [
+                        [
+                            10665,
+                            7488
+                        ],
+                        [
+                            82,
+                            103
+                        ],
+                        [
+                            926,
+                            937
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
@@ -710,7 +2361,40 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 2301
+                "cache": {
+                    "name": "Pineapple pizza",
+                    "value": 100,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2802,
+                        "zoom": 990,
+                        "rotation_x": 260,
+                        "rotation_y": 176,
+                        "offset_y": 1
+                    },
+                    "colours": [
+                        [
+                            10665,
+                            7488
+                        ],
+                        [
+                            82,
+                            9152
+                        ],
+                        [
+                            926,
+                            937
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -720,7 +2404,41 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 2303
+                "cache": {
+                    "name": "1/2 p'apple pizza",
+                    "value": 50,
+                    "members": true,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 4414,
+                        "zoom": 880,
+                        "rotation_x": 272,
+                        "rotation_y": 1848,
+                        "offset_x": 8,
+                        "offset_y": 14
+                    },
+                    "colours": [
+                        [
+                            10665,
+                            7488
+                        ],
+                        [
+                            82,
+                            9152
+                        ],
+                        [
+                            926,
+                            937
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
@@ -741,7 +2459,25 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 1891
+                "cache": {
+                    "name": "Cake",
+                    "value": 50,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2531,
+                        "zoom": 670,
+                        "rotation_x": 164,
+                        "rotation_y": 120,
+                        "offset_y": -8
+                    },
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -751,7 +2487,35 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 1893
+                "cache": {
+                    "name": "2/3 cake",
+                    "value": 30,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2535,
+                        "zoom": 690,
+                        "rotation_x": 180,
+                        "rotation_y": 1840,
+                        "offset_y": -7
+                    },
+                    "colours": [
+                        [
+                            6036,
+                            8427
+                        ],
+                        [
+                            8094,
+                            7085
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -761,7 +2525,36 @@
                 },
                 "suffix": "2",
                 "tradable": false,
-                "game_id": 1895
+                "cache": {
+                    "name": "Slice of cake",
+                    "value": 10,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2524,
+                        "zoom": 600,
+                        "rotation_x": 160,
+                        "rotation_y": 1760,
+                        "offset_x": 5,
+                        "offset_y": -10
+                    },
+                    "colours": [
+                        [
+                            6036,
+                            8427
+                        ],
+                        [
+                            8094,
+                            7085
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
@@ -782,7 +2575,39 @@
                     }
                 },
                 "suffix": "0",
-                "game_id": 1897
+                "cache": {
+                    "name": "Chocolate cake",
+                    "value": 70,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2531,
+                        "zoom": 670,
+                        "rotation_x": 164,
+                        "rotation_y": 120,
+                        "offset_y": -8
+                    },
+                    "colours": [
+                        [
+                            127,
+                            7060
+                        ],
+                        [
+                            8094,
+                            5008
+                        ],
+                        [
+                            937,
+                            7060
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -792,7 +2617,39 @@
                 },
                 "suffix": "1",
                 "tradable": false,
-                "game_id": 1899
+                "cache": {
+                    "name": "2/3 chocolate cake",
+                    "value": 50,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2535,
+                        "zoom": 690,
+                        "rotation_x": 180,
+                        "rotation_y": 1840,
+                        "offset_y": -7
+                    },
+                    "colours": [
+                        [
+                            127,
+                            7060
+                        ],
+                        [
+                            8094,
+                            5008
+                        ],
+                        [
+                            937,
+                            7060
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
                 "metadata": {
@@ -802,13 +2659,45 @@
                 },
                 "suffix": "2",
                 "tradable": false,
-                "game_id": 1901
+                "cache": {
+                    "name": "Chocolate slice",
+                    "value": 30,
+                    "inventory_options": [
+                        "Eat",
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2524,
+                        "zoom": 600,
+                        "rotation_x": 160,
+                        "rotation_y": 1760,
+                        "offset_x": 5,
+                        "offset_y": -10
+                    },
+                    "colours": [
+                        [
+                            127,
+                            7060
+                        ],
+                        [
+                            8094,
+                            5008
+                        ],
+                        [
+                            937,
+                            7060
+                        ]
+                    ],
+                    "noted": true
+                }
             }
         ]
     },
     "rs:wine": {
         "extends": "rs:beverage",
-        "game_id": 1993,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -816,11 +2705,36 @@
                     "attack": -2
                 }
             }
+        },
+        "cache": {
+            "name": "Jug of wine",
+            "value": 1,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2390,
+                "zoom": 600,
+                "rotation_x": 260,
+                "rotation_y": 84,
+                "offset_x": 1,
+                "offset_y": 100
+            },
+            "colours": [
+                [
+                    127,
+                    701
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:nettle_tea": {
         "extends": "rs:beverage",
-        "game_id": 4239,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -828,11 +2742,34 @@
                 },
                 "energy": 5
             }
+        },
+        "cache": {
+            "name": "Nettle tea",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Drink",
+                "Empty",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2367,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    21793
+                ]
+            ]
         }
     },
     "rs:cider": {
         "extends": "rs:beverage",
-        "game_id": 5763,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -840,20 +2777,79 @@
                     "farming": 1
                 }
             }
+        },
+        "cache": {
+            "name": "Cider",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    11175
+                ],
+                [
+                    7116,
+                    10927
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:dwarven_stout": {
         "extends": "rs:beverage",
-        "game_id": 1913,
         "metadata": {
             "consume_effects": {
                 "special": true
             }
+        },
+        "cache": {
+            "name": "Dwarven stout",
+            "value": 2,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    16
+                ],
+                [
+                    7116,
+                    41
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:asgarnian_ale": {
         "extends": "rs:beverage",
-        "game_id": 1905,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -862,11 +2858,40 @@
                     "attack": -4
                 }
             }
+        },
+        "cache": {
+            "name": "Asgarnian ale",
+            "value": 2,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    6059
+                ],
+                [
+                    7116,
+                    5943
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:greenmans_ale": {
         "extends": "rs:beverage",
-        "game_id": 7746,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -877,20 +2902,93 @@
                     "defence": -3
                 }
             }
+        },
+        "cache": {
+            "name": "Greenman's ale",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    6098,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    6098,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    7091,
+                    6963
+                ],
+                [
+                    7116,
+                    6843
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:wizards_mind_bomb": {
         "extends": "rs:beverage",
-        "game_id": 1907,
         "metadata": {
             "consume_effects": {
                 "special": true
             }
+        },
+        "cache": {
+            "name": "Wizard's mind bomb",
+            "value": 2,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    43208
+                ],
+                [
+                    7116,
+                    43216
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:dragon_bitter": {
         "extends": "rs:beverage",
-        "game_id": 1911,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -899,22 +2997,82 @@
                     "strength": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Dragon bitter",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    933
+                ],
+                [
+                    7116,
+                    935
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:moonlight_mead": {
         "extends": "rs:beverage",
-        "game_id": 2955,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 4
                 }
             }
+        },
+        "cache": {
+            "name": "Moonlight mead",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    10324
+                ],
+                [
+                    7116,
+                    10328
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:axemans_folly": {
         "extends": "rs:beverage",
-        "game_id": 5751,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -924,20 +3082,80 @@
                     "attack": -3
                 }
             }
+        },
+        "cache": {
+            "name": "Axeman's folly",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    3996
+                ],
+                [
+                    7116,
+                    5027
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:chefs_delight": {
         "extends": "rs:beverage",
-        "game_id": 5755,
         "metadata": {
             "consume_effects": {
                 "special": true
             }
+        },
+        "cache": {
+            "name": "Chef's delight",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    9015
+                ],
+                [
+                    7116,
+                    8896
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:slayers_respite": {
         "extends": "rs:beverage",
-        "game_id": 5759,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -947,232 +3165,956 @@
                     "attack": -2
                 }
             }
+        },
+        "cache": {
+            "name": "Slayer's respite",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2491,
+                "zoom": 660,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_x": -3,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7091,
+                    21817
+                ],
+                [
+                    7116,
+                    21826
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:spicy_sauce": {
         "extends": "rs:food",
-        "game_id": 7072,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Spicy sauce",
+            "value": 9,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11080,
+                "zoom": 890,
+                "rotation_x": 156,
+                "rotation_y": 36,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:scrambled_egg": {
         "extends": "rs:food",
-        "game_id": 7078,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 5
                 }
             }
+        },
+        "cache": {
+            "name": "Scrambled egg",
+            "value": 8,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11084,
+                "zoom": 890,
+                "rotation_x": 156,
+                "rotation_y": 36,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:scrambled_egg_and_tomato": {
         "extends": "rs:food",
-        "game_id": 7064,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 8
                 }
             }
+        },
+        "cache": {
+            "name": "Egg and tomato",
+            "value": 12,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11081,
+                "zoom": 890,
+                "rotation_x": 156,
+                "rotation_y": 36,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:sweetcorn": {
         "extends": "rs:food",
-        "game_id": 7088,
         "metadata": {
             "consume_effects": {
                 "special": true
             }
+        },
+        "cache": {
+            "name": "Sweetcorn",
+            "value": 13,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11093,
+                "zoom": 890,
+                "rotation_x": 156,
+                "rotation_y": 36,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:baked_potato_with_butter": {
         "extends": "rs:food",
-        "game_id": 6703,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 14
                 }
             }
+        },
+        "cache": {
+            "name": "Potato with butter",
+            "value": 8,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 9834,
+                "zoom": 860,
+                "rotation_x": 208,
+                "rotation_y": 1856,
+                "offset_x": 1,
+                "offset_y": -6
+            },
+            "noted": true
         }
     },
     "rs:fried_onion": {
         "extends": "rs:food",
-        "game_id": 7084,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 5
                 }
             }
+        },
+        "cache": {
+            "name": "Fried onions",
+            "value": 7,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11092,
+                "zoom": 890,
+                "rotation_x": 156,
+                "rotation_y": 36,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:fried_mushroom": {
         "extends": "rs:food",
-        "game_id": 7082,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 5
                 }
             }
+        },
+        "cache": {
+            "name": "Fried mushrooms",
+            "value": 42,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11088,
+                "zoom": 890,
+                "rotation_x": 156,
+                "rotation_y": 36,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:baked_potato_with_butter_and_cheese": {
         "extends": "rs:food",
-        "game_id": 6705,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 16
                 }
             }
+        },
+        "cache": {
+            "name": "Potato with cheese",
+            "value": 8,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 9835,
+                "zoom": 860,
+                "rotation_x": 208,
+                "rotation_y": 1856,
+                "offset_x": 1,
+                "offset_y": -6
+            },
+            "noted": true
         }
     },
     "rs:baked_potato_with_egg_and_tomato": {
         "extends": "rs:food",
-        "game_id": 7056,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 16
                 }
             }
+        },
+        "cache": {
+            "name": "Egg potato",
+            "value": 12,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11098,
+                "zoom": 860,
+                "rotation_x": 208,
+                "rotation_y": 1856,
+                "offset_x": 1,
+                "offset_y": -6
+            },
+            "noted": true
         }
     },
     "rs:fried_mushroom_and_onion": {
         "extends": "rs:food",
-        "game_id": 7066,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 11
                 }
             }
+        },
+        "cache": {
+            "name": "Mushroom & onion",
+            "value": 45,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11086,
+                "zoom": 890,
+                "rotation_x": 156,
+                "rotation_y": 36,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:baked_potato_with_mushroom_and_onion": {
         "extends": "rs:food",
-        "game_id": 7058,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 20
                 }
             }
+        },
+        "cache": {
+            "name": "Mushroom potato",
+            "value": 45,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11099,
+                "zoom": 860,
+                "rotation_x": 208,
+                "rotation_y": 1856,
+                "offset_x": 1,
+                "offset_y": -6
+            },
+            "noted": true
         }
     },
     "rs:tuna_and_sweetcorn": {
         "extends": "rs:food",
-        "game_id": 7068,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 13
                 }
             }
+        },
+        "cache": {
+            "name": "Tuna and corn",
+            "value": 113,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11095,
+                "zoom": 890,
+                "rotation_x": 156,
+                "rotation_y": 36,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:baked_potato_with_tuna_and_sweetcorn": {
         "extends": "rs:food",
-        "game_id": 7060,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 22
                 }
             }
+        },
+        "cache": {
+            "name": "Tuna potato",
+            "value": 113,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11100,
+                "zoom": 860,
+                "rotation_x": 208,
+                "rotation_y": 1856,
+                "offset_x": 1,
+                "offset_y": -6
+            },
+            "noted": true
         }
     },
     "rs:butter": {
         "tradable": true,
-        "game_id": 6697
+        "cache": {
+            "name": "Pat of butter",
+            "value": 4,
+            "members": true,
+            "model": {
+                "inventory": 2636,
+                "zoom": 580,
+                "rotation_x": 128,
+                "rotation_y": 1900,
+                "offset_x": 1,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    10357,
+                    8658
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_shrimp": {
         "extends": "rs:food",
-        "game_id": 317
+        "cache": {
+            "name": "Raw shrimps",
+            "value": 5,
+            "model": {
+                "inventory": 2590,
+                "zoom": 950,
+                "rotation_x": 272,
+                "rotation_y": 552
+            },
+            "colours": [
+                [
+                    6080,
+                    3299
+                ],
+                [
+                    4032,
+                    3546
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_sardine": {
         "extends": "rs:food",
-        "game_id": 327
+        "cache": {
+            "name": "Raw sardine",
+            "value": 10,
+            "model": {
+                "inventory": 2357,
+                "zoom": 820,
+                "rotation_x": 320,
+                "rotation_y": 1756,
+                "rotation_z": 1964,
+                "offset_x": -1,
+                "offset_y": 13
+            },
+            "colours": [
+                [
+                    61,
+                    21962
+                ],
+                [
+                    103,
+                    21731
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_karambwanji": {
         "extends": "rs:food",
-        "game_id": 3150
+        "cache": {
+            "name": "Raw karambwanji",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 3857,
+                "zoom": 1000,
+                "rotation_x": 464,
+                "offset_x": 6,
+                "offset_y": 6
+            }
+        }
     },
     "rs:raw_herring": {
         "extends": "rs:food",
-        "game_id": 345
+        "cache": {
+            "name": "Raw herring",
+            "value": 15,
+            "model": {
+                "inventory": 2353,
+                "zoom": 900,
+                "rotation_x": 436,
+                "rotation_y": 1904,
+                "offset_x": 3,
+                "offset_y": 8
+            },
+            "colours": [
+                [
+                    61,
+                    111
+                ],
+                [
+                    103,
+                    127
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_anchovies": {
         "extends": "rs:food",
-        "game_id": 321
+        "cache": {
+            "name": "Raw anchovies",
+            "value": 15,
+            "model": {
+                "inventory": 2590,
+                "zoom": 950,
+                "rotation_x": 272,
+                "rotation_y": 552
+            },
+            "colours": [
+                [
+                    6080,
+                    43206
+                ],
+                [
+                    4032,
+                    43082
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_mackerel": {
         "extends": "rs:food",
-        "game_id": 353
+        "cache": {
+            "name": "Raw mackerel",
+            "value": 17,
+            "members": true,
+            "model": {
+                "inventory": 2353,
+                "zoom": 900,
+                "rotation_x": 436,
+                "rotation_y": 1904,
+                "offset_x": 3,
+                "offset_y": 8
+            },
+            "colours": [
+                [
+                    61,
+                    10704
+                ],
+                [
+                    103,
+                    10467
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_trout": {
         "extends": "rs:food",
-        "game_id": 335
+        "cache": {
+            "name": "Raw trout",
+            "value": 20,
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    111
+                ],
+                [
+                    103,
+                    127
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_cod": {
         "extends": "rs:food",
-        "game_id": 341
+        "cache": {
+            "name": "Raw cod",
+            "value": 25,
+            "members": true,
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    43206
+                ],
+                [
+                    103,
+                    43082
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_pike": {
         "extends": "rs:food",
-        "game_id": 349
+        "cache": {
+            "name": "Raw pike",
+            "value": 25,
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    21702
+                ],
+                [
+                    103,
+                    21739
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_slimy_eel": {
         "extends": "rs:food",
-        "game_id": 3379
+        "cache": {
+            "name": "Slimy eel",
+            "members": true,
+            "model": {
+                "inventory": 4002,
+                "zoom": 1650,
+                "rotation_x": 256,
+                "rotation_y": 36,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:raw_salmon": {
         "extends": "rs:food",
-        "game_id": 331
+        "cache": {
+            "name": "Raw salmon",
+            "value": 50,
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    1488
+                ],
+                [
+                    103,
+                    1249
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_tuna": {
         "extends": "rs:food",
-        "game_id": 359
+        "cache": {
+            "name": "Raw tuna",
+            "value": 100,
+            "model": {
+                "inventory": 2355,
+                "zoom": 1340,
+                "rotation_x": 464,
+                "rotation_y": 1920,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    111
+                ],
+                [
+                    103,
+                    127
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_cave_eel": {
         "extends": "rs:food",
-        "game_id": 5001
+        "cache": {
+            "name": "Raw cave eel",
+            "value": 15,
+            "members": true,
+            "model": {
+                "inventory": 6856,
+                "zoom": 1440,
+                "rotation_x": 296,
+                "rotation_y": 352,
+                "offset_x": -11,
+                "offset_y": 42
+            },
+            "noted": true
+        }
     },
     "rs:raw_bass": {
         "extends": "rs:food",
-        "game_id": 363
+        "cache": {
+            "name": "Raw bass",
+            "value": 120,
+            "members": true,
+            "model": {
+                "inventory": 2355,
+                "zoom": 1340,
+                "rotation_x": 464,
+                "rotation_y": 1920,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    1488
+                ],
+                [
+                    103,
+                    1249
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_lobster": {
         "extends": "rs:food",
-        "game_id": 377
+        "cache": {
+            "name": "Raw lobster",
+            "value": 150,
+            "model": {
+                "inventory": 2804,
+                "zoom": 1020,
+                "rotation_x": 324,
+                "rotation_y": 1704,
+                "offset_x": 4,
+                "offset_y": 16
+            },
+            "colours": [
+                [
+                    4032,
+                    3875
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_swordfish": {
         "extends": "rs:food",
-        "game_id": 371
+        "cache": {
+            "name": "Raw swordfish",
+            "value": 200,
+            "model": {
+                "inventory": 2494,
+                "zoom": 1710,
+                "rotation_x": 368,
+                "rotation_y": 1960,
+                "offset_x": -7
+            },
+            "colours": [
+                [
+                    61,
+                    52570
+                ],
+                [
+                    103,
+                    52459
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_lava_eel": {
         "extends": "rs:food",
-        "game_id": 2148
+        "cache": {
+            "name": "Raw lava eel",
+            "value": 150,
+            "members": true,
+            "model": {
+                "inventory": 2427,
+                "zoom": 1270,
+                "rotation_x": 312,
+                "rotation_y": 1936,
+                "offset_x": 17,
+                "offset_y": 25
+            },
+            "colours": [
+                [
+                    61,
+                    8128
+                ],
+                [
+                    43055,
+                    4032
+                ]
+            ]
+        }
     },
     "rs:raw_monkfish": {
         "extends": "rs:food",
-        "game_id": 7944
+        "cache": {
+            "name": "Raw monkfish",
+            "value": 230,
+            "members": true,
+            "model": {
+                "inventory": 14872,
+                "zoom": 1600,
+                "rotation_x": 327,
+                "rotation_y": 2033,
+                "offset_x": 4,
+                "offset_y": 38
+            },
+            "colours": [
+                [
+                    3226,
+                    1443
+                ],
+                [
+                    4382,
+                    2471
+                ],
+                [
+                    4387,
+                    2475
+                ],
+                [
+                    5413,
+                    3501
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_karambwan": {
         "extends": "rs:food",
-        "game_id": 3142
+        "cache": {
+            "name": "Raw karambwan",
+            "value": 200,
+            "members": true,
+            "model": {
+                "inventory": 3860,
+                "zoom": 1800,
+                "rotation_x": 388,
+                "rotation_y": 56,
+                "offset_y": 7
+            },
+            "noted": true
+        }
     },
     "rs:cooked_karambwan": {
         "extends": "rs:food",
-        "game_id": 3144,
         "metadata": {
             "consume_effects": {
                 "clock": "special_food",
@@ -1180,46 +4122,195 @@
                     "hitpoints": 18
                 }
             }
+        },
+        "cache": {
+            "name": "Cooked karambwan",
+            "value": 250,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3860,
+                "zoom": 1800,
+                "rotation_x": 388,
+                "rotation_y": 56,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    17818,
+                    9313
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:raw_shark": {
         "extends": "rs:food",
-        "game_id": 383
+        "cache": {
+            "name": "Raw shark",
+            "value": 300,
+            "members": true,
+            "model": {
+                "inventory": 2594,
+                "zoom": 1860,
+                "rotation_x": 344,
+                "rotation_y": 12,
+                "offset_x": 5,
+                "offset_y": 12
+            },
+            "colours": [
+                [
+                    103,
+                    86
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:raw_sea_turtle": {
         "extends": "rs:food",
-        "game_id": 395
+        "cache": {
+            "name": "Raw sea turtle",
+            "value": 500,
+            "members": true,
+            "model": {
+                "inventory": 2619,
+                "zoom": 1810,
+                "rotation_x": 236,
+                "rotation_y": 1740,
+                "offset_y": -103
+            },
+            "noted": true
+        }
     },
     "rs:raw_manta_ray": {
         "extends": "rs:food",
-        "game_id": 389
+        "cache": {
+            "name": "Raw manta ray",
+            "value": 500,
+            "members": true,
+            "model": {
+                "inventory": 2722,
+                "zoom": 1830,
+                "rotation_x": 376,
+                "rotation_y": 216,
+                "offset_x": -3
+            },
+            "colours": [
+                [
+                    16309,
+                    42419
+                ],
+                [
+                    33,
+                    42304
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:cheese": {
         "extends": "rs:food",
-        "game_id": 1985,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Cheese",
+            "value": 4,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2365,
+                "zoom": 1110,
+                "rotation_x": 116,
+                "rotation_y": 1812
+            },
+            "noted": true
         }
     },
     "rs:pitta_bread": {
         "tradable": true,
-        "game_id": 1865
+        "cache": {
+            "name": "Pitta bread",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2455,
+                "zoom": 980,
+                "rotation_x": 248,
+                "rotation_y": 108
+            },
+            "colours": [
+                [
+                    10440,
+                    7395
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:wine_of_zamorak": {
-        "game_id": 245,
-        "tradable": true
+        "tradable": true,
+        "cache": {
+            "name": "Wine of zamorak",
+            "model": {
+                "inventory": 2390,
+                "zoom": 600,
+                "rotation_x": 260,
+                "rotation_y": 84,
+                "offset_x": 1,
+                "offset_y": 100
+            },
+            "colours": [
+                [
+                    127,
+                    701
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:baked_potato": {
         "tradable": "true",
-        "game_id": 6701
+        "cache": {
+            "name": "Baked potato",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2766,
+                "zoom": 860,
+                "rotation_x": 208,
+                "rotation_y": 1856,
+                "offset_x": 1,
+                "offset_y": -6
+            },
+            "noted": true
+        }
     },
     "rs:giant_carp": {
         "extends": "rs:food",
-        "game_id": 337,
         "examine": "Some nicely cooked fish.",
         "metadata": {
             "consume_effects": {
@@ -1227,11 +4318,39 @@
                     "hitpoints": 6
                 }
             }
+        },
+        "cache": {
+            "name": "Giant carp",
+            "value": 50,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2354,
+                "zoom": 1370,
+                "rotation_x": 532,
+                "rotation_y": 1840,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    61,
+                    52686
+                ],
+                [
+                    103,
+                    52574
+                ]
+            ]
         }
     },
     "rs:ugthanki_meat": {
         "extends": "rs:food",
-        "game_id": 1861,
         "examine": "Freshly cooked ugthanki meat.",
         "metadata": {
             "consume_effects": {
@@ -1239,11 +4358,41 @@
                     "hitpoints": 3
                 }
             }
+        },
+        "cache": {
+            "name": "Ugthanki meat",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2760,
+                "zoom": 560,
+                "rotation_x": 308,
+                "rotation_y": 176,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    947,
+                    5027
+                ],
+                [
+                    127,
+                    2613
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:pumpkin": {
         "extends": "rs:food",
-        "game_id": 1959,
         "examine": "Happy Halloween.",
         "metadata": {
             "consume_effects": {
@@ -1251,11 +4400,30 @@
                     "hitpoints": 14
                 }
             }
+        },
+        "cache": {
+            "name": "Pumpkin",
+            "value": 30,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2591,
+                "zoom": 1040,
+                "rotation_x": 132,
+                "rotation_y": 104,
+                "offset_x": 3,
+                "offset_y": -1
+            },
+            "noted": true
         }
     },
     "rs:easter_egg": {
         "extends": "rs:food",
-        "game_id": 1961,
         "examine": "Happy Easter.",
         "metadata": {
             "consume_effects": {
@@ -1263,11 +4431,28 @@
                     "hitpoints": 14
                 }
             }
+        },
+        "cache": {
+            "name": "Easter egg",
+            "value": 10,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2534,
+                "zoom": 1080,
+                "rotation_x": 2044,
+                "rotation_y": 20
+            },
+            "noted": true
         }
     },
     "rs:banana": {
         "extends": "rs:food",
-        "game_id": 1963,
         "examine": "Mmm this looks tasty.",
         "metadata": {
             "consume_effects": {
@@ -1275,11 +4460,44 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Banana",
+            "value": 2,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2387,
+                "zoom": 930,
+                "rotation_x": 280,
+                "rotation_y": 1944,
+                "offset_x": 9,
+                "offset_y": 10
+            },
+            "wear": {
+                "male": [
+                    3874,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3874,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:cabbage": {
         "extends": "rs:food",
-        "game_id": 1965,
         "examine": "Yuck I don't like cabbage.",
         "metadata": {
             "consume_effects": {
@@ -1287,11 +4505,33 @@
                     "hitpoints": 1
                 }
             }
+        },
+        "cache": {
+            "name": "Cabbage",
+            "value": 1,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 8195,
+                "zoom": 1730,
+                "rotation_x": 284,
+                "rotation_y": 1800,
+                "offset_x": 1,
+                "offset_y": 27
+            },
+            "rendering": {
+                "ambient": 17
+            },
+            "noted": true
         }
     },
     "rs:spinach_roll": {
         "extends": "rs:food",
-        "game_id": 1969,
         "examine": "A home made spinach thing.",
         "metadata": {
             "consume_effects": {
@@ -1299,11 +4539,28 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Spinach roll",
+            "value": 1,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2829,
+                "zoom": 790,
+                "rotation_x": 376,
+                "rotation_y": 164
+            },
+            "noted": true
         }
     },
     "rs:chocolate_bar": {
         "extends": "rs:food",
-        "game_id": 1973,
         "examine": "Mmmmmmm chocolate.",
         "metadata": {
             "consume_effects": {
@@ -1311,11 +4568,44 @@
                     "hitpoints": 3
                 }
             }
+        },
+        "cache": {
+            "name": "Chocolate bar",
+            "value": 10,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2410,
+                "zoom": 950,
+                "rotation_x": 276,
+                "rotation_y": 208,
+                "offset_x": 1,
+                "offset_y": 41
+            },
+            "wear": {
+                "male": [
+                    6433,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    6433,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:tomato": {
         "extends": "rs:food",
-        "game_id": 1982,
         "examine": "This would make good ketchup.",
         "metadata": {
             "consume_effects": {
@@ -1323,11 +4613,29 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Tomato",
+            "value": 4,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2632,
+                "zoom": 550,
+                "rotation_x": 208,
+                "rotation_y": 1900,
+                "offset_y": -4
+            },
+            "noted": true
         }
     },
     "rs:curry": {
         "extends": "rs:food",
-        "game_id": 2011,
         "examine": "It's a spicy hot curry.",
         "metadata": {
             "consume_effects": {
@@ -1336,11 +4644,35 @@
                 },
                 "replaced_by": "rs:bowl"
             }
+        },
+        "cache": {
+            "name": "Curry",
+            "value": 20,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2367,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    6063
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:lemon": {
         "extends": "rs:food",
-        "game_id": 2102,
         "examine": "A fresh lemon.",
         "metadata": {
             "consume_effects": {
@@ -1348,11 +4680,29 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Lemon",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2501,
+                "zoom": 1080,
+                "rotation_x": 700,
+                "rotation_y": 716
+            },
+            "noted": true
         }
     },
     "rs:lemon_chunks": {
         "extends": "rs:food",
-        "game_id": 2104,
         "examine": "Fresh chunks of lemon.",
         "metadata": {
             "consume_effects": {
@@ -1360,11 +4710,38 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Lemon chunks",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2573,
+                "zoom": 870,
+                "rotation_x": 244,
+                "rotation_y": 2004,
+                "rotation_z": 36,
+                "offset_x": 1,
+                "offset_y": 96
+            },
+            "colours": [
+                [
+                    6080,
+                    11222
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:lemon_slices": {
         "extends": "rs:food",
-        "game_id": 2106,
         "examine": "Fresh lemon slices.",
         "metadata": {
             "consume_effects": {
@@ -1372,11 +4749,39 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Lemon slices",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2772,
+                "zoom": 1090,
+                "rotation_x": 284,
+                "rotation_y": 336
+            },
+            "colours": [
+                [
+                    6080,
+                    8128
+                ],
+                [
+                    10473,
+                    8425
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:orange": {
         "extends": "rs:food",
-        "game_id": 2108,
         "examine": "A fresh orange.",
         "metadata": {
             "consume_effects": {
@@ -1384,11 +4789,29 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Orange",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2640,
+                "zoom": 910,
+                "rotation_x": 308,
+                "rotation_y": 120
+            },
+            "noted": true
         }
     },
     "rs:orange_chunks": {
         "extends": "rs:food",
-        "game_id": 2110,
         "examine": "Fresh chunks of orange.",
         "metadata": {
             "consume_effects": {
@@ -1396,11 +4819,32 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Orange chunks",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2573,
+                "zoom": 870,
+                "rotation_x": 244,
+                "rotation_y": 2004,
+                "rotation_z": 36,
+                "offset_x": 1,
+                "offset_y": 96
+            },
+            "noted": true
         }
     },
     "rs:orange_slices": {
         "extends": "rs:food",
-        "game_id": 2112,
         "examine": "Fresh orange slices.",
         "metadata": {
             "consume_effects": {
@@ -1408,11 +4852,35 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Orange slices",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2772,
+                "zoom": 1090,
+                "rotation_x": 284,
+                "rotation_y": 336
+            },
+            "colours": [
+                [
+                    10473,
+                    7124
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:pineapple_chunks": {
         "extends": "rs:food",
-        "game_id": 2116,
         "examine": "Fresh chunks of pineapple.",
         "metadata": {
             "consume_effects": {
@@ -1420,11 +4888,38 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Pineapple chunks",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2573,
+                "zoom": 870,
+                "rotation_x": 244,
+                "rotation_y": 2004,
+                "rotation_z": 36,
+                "offset_x": 1,
+                "offset_y": 96
+            },
+            "colours": [
+                [
+                    6080,
+                    8136
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:pineapple_ring": {
         "extends": "rs:food",
-        "game_id": 2118,
         "examine": "Exotic fruit.",
         "metadata": {
             "consume_effects": {
@@ -1432,11 +4927,30 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Pineapple ring",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2653,
+                "zoom": 650,
+                "rotation_x": 248,
+                "rotation_y": 416,
+                "offset_x": 1
+            },
+            "noted": true
         }
     },
     "rs:lime": {
         "extends": "rs:food",
-        "game_id": 2120,
         "examine": "A fresh lime.",
         "metadata": {
             "consume_effects": {
@@ -1444,11 +4958,29 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Lime",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2816,
+                "zoom": 1160,
+                "rotation_x": 596,
+                "rotation_y": 744
+            },
+            "noted": true
         }
     },
     "rs:lime_chunks": {
         "extends": "rs:food",
-        "game_id": 2122,
         "examine": "Fresh chunks of lime.",
         "metadata": {
             "consume_effects": {
@@ -1456,11 +4988,38 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Lime chunks",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2573,
+                "zoom": 870,
+                "rotation_x": 244,
+                "rotation_y": 2004,
+                "rotation_z": 36,
+                "offset_x": 1,
+                "offset_y": 96
+            },
+            "colours": [
+                [
+                    6080,
+                    18663
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:lime_slices": {
         "extends": "rs:food",
-        "game_id": 2124,
         "examine": "Fresh lime slices.",
         "metadata": {
             "consume_effects": {
@@ -1468,11 +5027,39 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Lime slices",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2772,
+                "zoom": 1090,
+                "rotation_x": 284,
+                "rotation_y": 336
+            },
+            "colours": [
+                [
+                    10473,
+                    22757
+                ],
+                [
+                    6080,
+                    22435
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:dwellberries": {
         "extends": "rs:food",
-        "game_id": 2126,
         "examine": "Some rather pretty blue berries.",
         "metadata": {
             "consume_effects": {
@@ -1480,11 +5067,31 @@
                     "hitpoints": 2
                 }
             }
+        },
+        "cache": {
+            "name": "Dwellberries",
+            "value": 4,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2808,
+                "zoom": 1100,
+                "rotation_x": 180,
+                "rotation_y": 1856,
+                "offset_x": 6,
+                "offset_y": -3
+            },
+            "noted": true
         }
     },
     "rs:equa_leaves": {
         "extends": "rs:food",
-        "game_id": 2128,
         "examine": "Small sweet smelling leaves.",
         "metadata": {
             "consume_effects": {
@@ -1492,11 +5099,30 @@
                     "hitpoints": 1
                 }
             }
+        },
+        "cache": {
+            "name": "Equa leaves",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2743,
+                "zoom": 730,
+                "rotation_x": 664,
+                "rotation_y": 644,
+                "offset_x": 1
+            },
+            "noted": true
         }
     },
     "rs:pot_of_cream": {
         "extends": "rs:food",
-        "game_id": 2130,
         "examine": "Fresh cream.",
         "metadata": {
             "consume_effects": {
@@ -1504,11 +5130,31 @@
                     "hitpoints": 1
                 }
             }
+        },
+        "cache": {
+            "name": "Pot of cream",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2636,
+                "zoom": 580,
+                "rotation_x": 128,
+                "rotation_y": 1900,
+                "offset_x": 1,
+                "offset_y": -1
+            },
+            "noted": true
         }
     },
     "rs:cooked_oomlie_wrap": {
         "extends": "rs:food",
-        "game_id": 2343,
         "examine": "Deliciously cooked oomlie meat in a palm leaf pouch.",
         "metadata": {
             "consume_effects": {
@@ -1516,11 +5162,49 @@
                     "hitpoints": 14
                 }
             }
+        },
+        "cache": {
+            "name": "Cooked oomlie wrap",
+            "value": 35,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2687,
+                "zoom": 1110,
+                "rotation_x": 236,
+                "rotation_y": 176,
+                "offset_x": 2,
+                "offset_y": -103
+            },
+            "colours": [
+                [
+                    63390,
+                    5027
+                ],
+                [
+                    2524,
+                    4775
+                ],
+                [
+                    18851,
+                    19986
+                ],
+                [
+                    13731,
+                    22410
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:monkfish": {
         "extends": "rs:food",
-        "game_id": 7946,
         "examine": "A tasty fish.",
         "metadata": {
             "consume_effects": {
@@ -1528,6 +5212,37 @@
                     "hitpoints": 16
                 }
             }
+        },
+        "cache": {
+            "name": "Monkfish",
+            "value": 230,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 14872,
+                "zoom": 1600,
+                "rotation_x": 327,
+                "rotation_y": 2033,
+                "offset_x": 4,
+                "offset_y": 38
+            },
+            "colours": [
+                [
+                    61,
+                    1211
+                ],
+                [
+                    103,
+                    1226
+                ]
+            ],
+            "noted": true
         }
     }
 }

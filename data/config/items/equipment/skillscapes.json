@@ -25,11 +25,14 @@
         }
     },
     "rs:attack_cape": {
-        "game_id": 9747,
         "extends": "rs:skillcape",
         "examine": "The cape worn by masters of Attack.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -59,14 +62,75 @@
         },
         "metadata": {
             "wikiId": "Attack_cape"
+        },
+        "cache": {
+            "name": "Attack cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19047,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18920,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18969,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    796
+                ],
+                [
+                    54183,
+                    920
+                ],
+                [
+                    54503,
+                    912
+                ],
+                [
+                    960,
+                    796
+                ],
+                [
+                    22464,
+                    920
+                ],
+                [
+                    43968,
+                    908
+                ]
+            ]
         }
     },
     "rs:attack_cape_t": {
-        "game_id": 9748,
         "extends": "rs:skillcape",
         "examine": "The cape worn by masters of Attack.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -96,14 +160,75 @@
         },
         "metadata": {
             "wikiId": "Attack_cape"
+        },
+        "cache": {
+            "name": "Attack cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19047,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18920,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18969,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    9152
+                ],
+                [
+                    54183,
+                    7104
+                ],
+                [
+                    54503,
+                    7104
+                ],
+                [
+                    960,
+                    796
+                ],
+                [
+                    22464,
+                    920
+                ],
+                [
+                    43968,
+                    908
+                ]
+            ]
         }
     },
     "rs:attack_hood": {
-        "game_id": 9749,
         "extends": "rs:skillcape_hood",
         "examine": "Attack skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -134,14 +259,82 @@
         },
         "metadata": {
             "wikiId": "Attack_hood"
+        },
+        "cache": {
+            "name": "Attack hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    796
+                ],
+                [
+                    54183,
+                    920
+                ],
+                [
+                    54503,
+                    912
+                ],
+                [
+                    960,
+                    796
+                ],
+                [
+                    22464,
+                    920
+                ],
+                [
+                    43968,
+                    908
+                ]
+            ]
         }
     },
     "rs:strength_cape": {
-        "game_id": 9750,
         "extends": "rs:skillcape",
         "examine": "The cape worn by only the strongest people.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -171,14 +364,75 @@
         },
         "metadata": {
             "wikiId": "Strength_cape"
+        },
+        "cache": {
+            "name": "Strength cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19067,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18954,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18989,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    27544
+                ],
+                [
+                    54183,
+                    26516
+                ],
+                [
+                    54503,
+                    26516
+                ],
+                [
+                    960,
+                    27544
+                ],
+                [
+                    22464,
+                    27544
+                ],
+                [
+                    43968,
+                    26516
+                ]
+            ]
         }
     },
     "rs:strength_cape_t": {
-        "game_id": 9751,
         "extends": "rs:skillcape",
         "examine": "The cape worn by only the strongest people.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -208,14 +462,75 @@
         },
         "metadata": {
             "wikiId": "Strength_cape"
+        },
+        "cache": {
+            "name": "Strength cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19067,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18954,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18989,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    935
+                ],
+                [
+                    54183,
+                    931
+                ],
+                [
+                    54503,
+                    924
+                ],
+                [
+                    960,
+                    27544
+                ],
+                [
+                    22464,
+                    27544
+                ],
+                [
+                    43968,
+                    26516
+                ]
+            ]
         }
     },
     "rs:strength_hood": {
-        "game_id": 9752,
         "extends": "rs:skillcape_hood",
         "examine": "Strength skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -246,14 +561,82 @@
         },
         "metadata": {
             "wikiId": "Strength_hood"
+        },
+        "cache": {
+            "name": "Strength hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    27544
+                ],
+                [
+                    54183,
+                    26516
+                ],
+                [
+                    54503,
+                    26516
+                ],
+                [
+                    960,
+                    27544
+                ],
+                [
+                    22464,
+                    27544
+                ],
+                [
+                    43968,
+                    26516
+                ]
+            ]
         }
     },
     "rs:defence_cape": {
-        "game_id": 9753,
         "extends": "rs:skillcape",
         "examine": "The cape worn by masters of the art of Defence.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -283,14 +666,75 @@
         },
         "metadata": {
             "wikiId": "Defence_cape"
+        },
+        "cache": {
+            "name": "Defence cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19051,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18928,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18973,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    41426
+                ],
+                [
+                    54183,
+                    41408
+                ],
+                [
+                    54503,
+                    41527
+                ],
+                [
+                    960,
+                    41426
+                ],
+                [
+                    22464,
+                    41416
+                ],
+                [
+                    43968,
+                    41408
+                ]
+            ]
         }
     },
     "rs:defence_cape_t": {
-        "game_id": 9754,
         "extends": "rs:skillcape",
         "examine": "The cape worn by masters of the art of Defence.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -320,14 +764,75 @@
         },
         "metadata": {
             "wikiId": "Defence_cape"
+        },
+        "cache": {
+            "name": "Defence cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19051,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18928,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18973,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    10460
+                ],
+                [
+                    54183,
+                    10473
+                ],
+                [
+                    54503,
+                    10473
+                ],
+                [
+                    960,
+                    41426
+                ],
+                [
+                    22464,
+                    41416
+                ],
+                [
+                    43968,
+                    41408
+                ]
+            ]
         }
     },
     "rs:defence_hood": {
-        "game_id": 9755,
         "extends": "rs:skillcape_hood",
         "examine": "Defence skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -358,14 +863,82 @@
         },
         "metadata": {
             "wikiId": "Defence_hood"
+        },
+        "cache": {
+            "name": "Defence hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    41426
+                ],
+                [
+                    54183,
+                    41408
+                ],
+                [
+                    54503,
+                    41527
+                ],
+                [
+                    960,
+                    41426
+                ],
+                [
+                    22464,
+                    41416
+                ],
+                [
+                    43968,
+                    41408
+                ]
+            ]
         }
     },
     "rs:ranged_cape": {
-        "game_id": 9756,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master archers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -395,14 +968,75 @@
         },
         "metadata": {
             "wikiId": "Ranging_cape"
+        },
+        "cache": {
+            "name": "Ranging cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19063,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18948,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18985,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    15004
+                ],
+                [
+                    54183,
+                    15128
+                ],
+                [
+                    54503,
+                    15252
+                ],
+                [
+                    960,
+                    15004
+                ],
+                [
+                    22464,
+                    15128
+                ],
+                [
+                    43968,
+                    15252
+                ]
+            ]
         }
     },
     "rs:ranged_cape_t": {
-        "game_id": 9757,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master archers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -432,14 +1066,75 @@
         },
         "metadata": {
             "wikiId": "Ranging_cape"
+        },
+        "cache": {
+            "name": "Ranging cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19063,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18948,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18985,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    3755
+                ],
+                [
+                    54183,
+                    3998
+                ],
+                [
+                    54503,
+                    3998
+                ],
+                [
+                    960,
+                    15004
+                ],
+                [
+                    22464,
+                    15128
+                ],
+                [
+                    43968,
+                    15252
+                ]
+            ]
         }
     },
     "rs:ranged_hood": {
-        "game_id": 9758,
         "extends": "rs:skillcape_hood",
         "examine": "Range skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -470,14 +1165,82 @@
         },
         "metadata": {
             "wikiId": "Ranging_hood"
+        },
+        "cache": {
+            "name": "Ranging hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    15004
+                ],
+                [
+                    54183,
+                    15128
+                ],
+                [
+                    54503,
+                    15252
+                ],
+                [
+                    960,
+                    15004
+                ],
+                [
+                    22464,
+                    15128
+                ],
+                [
+                    43968,
+                    15252
+                ]
+            ]
         }
     },
     "rs:prayer_cape": {
-        "game_id": 9759,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most pious of heroes.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -507,14 +1270,75 @@
         },
         "metadata": {
             "wikiId": "Prayer_cape"
+        },
+        "cache": {
+            "name": "Prayer cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19061,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18945,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18983,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    127
+                ],
+                [
+                    54183,
+                    123
+                ],
+                [
+                    54503,
+                    111
+                ],
+                [
+                    960,
+                    127
+                ],
+                [
+                    22464,
+                    123
+                ],
+                [
+                    43968,
+                    119
+                ]
+            ]
         }
     },
     "rs:prayer_cape_t": {
-        "game_id": 9760,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most pious of heroes.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -544,14 +1368,75 @@
         },
         "metadata": {
             "wikiId": "Prayer_cape"
+        },
+        "cache": {
+            "name": "Prayer cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19061,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18945,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18983,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    9143
+                ],
+                [
+                    54183,
+                    9168
+                ],
+                [
+                    54503,
+                    9139
+                ],
+                [
+                    960,
+                    127
+                ],
+                [
+                    22464,
+                    123
+                ],
+                [
+                    43968,
+                    119
+                ]
+            ]
         }
     },
     "rs:prayer_hood": {
-        "game_id": 9761,
         "extends": "rs:skillcape_hood",
         "examine": "Prayer skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -582,14 +1467,82 @@
         },
         "metadata": {
             "wikiId": "Prayer_hood"
+        },
+        "cache": {
+            "name": "Prayer hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    127
+                ],
+                [
+                    54183,
+                    123
+                ],
+                [
+                    54503,
+                    111
+                ],
+                [
+                    960,
+                    127
+                ],
+                [
+                    22464,
+                    123
+                ],
+                [
+                    43968,
+                    119
+                ]
+            ]
         }
     },
     "rs:magic_cape": {
-        "game_id": 9762,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most powerful mages.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -619,14 +1572,75 @@
         },
         "metadata": {
             "wikiId": "Magic_cape"
+        },
+        "cache": {
+            "name": "Magic cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19059,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18915,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18981,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6348
+                ],
+                [
+                    54183,
+                    6340
+                ],
+                [
+                    54503,
+                    6331
+                ],
+                [
+                    960,
+                    6348
+                ],
+                [
+                    22464,
+                    6340
+                ],
+                [
+                    43968,
+                    6331
+                ]
+            ]
         }
     },
     "rs:magic_cape_t": {
-        "game_id": 9763,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most powerful mages.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -656,14 +1670,75 @@
         },
         "metadata": {
             "wikiId": "Magic_cape"
+        },
+        "cache": {
+            "name": "Magic cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19059,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18915,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18981,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    43569
+                ],
+                [
+                    54183,
+                    43685
+                ],
+                [
+                    54503,
+                    43804
+                ],
+                [
+                    960,
+                    6348
+                ],
+                [
+                    22464,
+                    6340
+                ],
+                [
+                    43968,
+                    6331
+                ]
+            ]
         }
     },
     "rs:magic_hood": {
-        "game_id": 9764,
         "extends": "rs:skillcape_hood",
         "examine": "Magic skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -694,14 +1769,82 @@
         },
         "metadata": {
             "wikiId": "Magic_hood"
+        },
+        "cache": {
+            "name": "Magic hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6348
+                ],
+                [
+                    54183,
+                    6340
+                ],
+                [
+                    54503,
+                    6331
+                ],
+                [
+                    960,
+                    6348
+                ],
+                [
+                    22464,
+                    6340
+                ],
+                [
+                    43968,
+                    6331
+                ]
+            ]
         }
     },
     "rs:runecrafting_cape": {
-        "game_id": 9765,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master runecrafters.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -731,14 +1874,75 @@
         },
         "metadata": {
             "wikiId": "Runecraft_cape"
+        },
+        "cache": {
+            "name": "Runecraft cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19053,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18950,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18986,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    10332
+                ],
+                [
+                    54183,
+                    10316
+                ],
+                [
+                    54503,
+                    10308
+                ],
+                [
+                    960,
+                    10332
+                ],
+                [
+                    22464,
+                    10324
+                ],
+                [
+                    43968,
+                    10316
+                ]
+            ]
         }
     },
     "rs:runecrafting_cape_t": {
-        "game_id": 9766,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master runecrafters.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -768,14 +1972,75 @@
         },
         "metadata": {
             "wikiId": "Runecraft_cape"
+        },
+        "cache": {
+            "name": "Runecraft cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19053,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18950,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18986,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    9152
+                ],
+                [
+                    54183,
+                    6067
+                ],
+                [
+                    54503,
+                    6067
+                ],
+                [
+                    960,
+                    10332
+                ],
+                [
+                    22464,
+                    10324
+                ],
+                [
+                    43968,
+                    10316
+                ]
+            ]
         }
     },
     "rs:runecrafting_hood": {
-        "game_id": 9767,
         "extends": "rs:skillcape_hood",
         "examine": "Runecraft skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -806,14 +2071,82 @@
         },
         "metadata": {
             "wikiId": "Runecraft_hood"
+        },
+        "cache": {
+            "name": "Runecrafting hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    10332
+                ],
+                [
+                    54183,
+                    10316
+                ],
+                [
+                    54503,
+                    10308
+                ],
+                [
+                    960,
+                    10332
+                ],
+                [
+                    22464,
+                    10324
+                ],
+                [
+                    43968,
+                    10316
+                ]
+            ]
         }
     },
     "rs:hitpoints_cape": {
-        "game_id": 9768,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the healthiest adventurers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -843,14 +2176,75 @@
         },
         "metadata": {
             "wikiId": "Hitpoints_cape"
+        },
+        "cache": {
+            "name": "Hitpoints cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19057,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18939,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18980,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    43076
+                ],
+                [
+                    54183,
+                    43092
+                ],
+                [
+                    54503,
+                    43092
+                ],
+                [
+                    960,
+                    8305
+                ],
+                [
+                    22464,
+                    8297
+                ],
+                [
+                    43968,
+                    8289
+                ]
+            ]
         }
     },
     "rs:hitpoints_cape_t": {
-        "game_id": 9769,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the healthiest adventurers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -880,14 +2274,75 @@
         },
         "metadata": {
             "wikiId": "Hitpoints_cape"
+        },
+        "cache": {
+            "name": "Hitpoints cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19057,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18939,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18980,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    941
+                ],
+                [
+                    54183,
+                    792
+                ],
+                [
+                    54503,
+                    792
+                ],
+                [
+                    960,
+                    8305
+                ],
+                [
+                    22464,
+                    8297
+                ],
+                [
+                    43968,
+                    8289
+                ]
+            ]
         }
     },
     "rs:hitpoints_hood": {
-        "game_id": 9770,
         "extends": "rs:skillcape_hood",
         "examine": "Hitpoints skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -918,14 +2373,82 @@
         },
         "metadata": {
             "wikiId": "Hitpoints_hood"
+        },
+        "cache": {
+            "name": "Hitpoints hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    43076
+                ],
+                [
+                    54183,
+                    43092
+                ],
+                [
+                    54503,
+                    43092
+                ],
+                [
+                    960,
+                    8305
+                ],
+                [
+                    22464,
+                    8297
+                ],
+                [
+                    43968,
+                    8289
+                ]
+            ]
         }
     },
     "rs:agility_cape": {
-        "game_id": 9771,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most agile of heroes.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -955,14 +2478,75 @@
         },
         "metadata": {
             "wikiId": "Agility_cape"
+        },
+        "cache": {
+            "name": "Agility cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19046,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18918,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18968,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    43431
+                ],
+                [
+                    54183,
+                    43550
+                ],
+                [
+                    54503,
+                    43674
+                ],
+                [
+                    960,
+                    43431
+                ],
+                [
+                    22464,
+                    43550
+                ],
+                [
+                    43968,
+                    43674
+                ]
+            ]
         }
     },
     "rs:agility_cape_t": {
-        "game_id": 9772,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most agile of heroes.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -992,14 +2576,75 @@
         },
         "metadata": {
             "wikiId": "Agility_cape"
+        },
+        "cache": {
+            "name": "Agility cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19046,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18918,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18968,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    677
+                ],
+                [
+                    54183,
+                    801
+                ],
+                [
+                    54503,
+                    920
+                ],
+                [
+                    960,
+                    43431
+                ],
+                [
+                    22464,
+                    43550
+                ],
+                [
+                    43968,
+                    43674
+                ]
+            ]
         }
     },
     "rs:agility_hood": {
-        "game_id": 9773,
         "extends": "rs:skillcape_hood",
         "examine": "Agility skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1030,14 +2675,82 @@
         },
         "metadata": {
             "wikiId": "Agility_hood"
+        },
+        "cache": {
+            "name": "Agility hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    43431
+                ],
+                [
+                    54183,
+                    43550
+                ],
+                [
+                    54503,
+                    43674
+                ],
+                [
+                    960,
+                    43431
+                ],
+                [
+                    22464,
+                    43550
+                ],
+                [
+                    43968,
+                    43674
+                ]
+            ]
         }
     },
     "rs:herblore_cape": {
-        "game_id": 9774,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most skilled at the art of Herblore.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1067,14 +2780,75 @@
         },
         "metadata": {
             "wikiId": "Herblore_cape"
+        },
+        "cache": {
+            "name": "Herblore cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19056,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18938,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18978,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    22422
+                ],
+                [
+                    54183,
+                    22416
+                ],
+                [
+                    54503,
+                    22412
+                ],
+                [
+                    960,
+                    22422
+                ],
+                [
+                    22464,
+                    22420
+                ],
+                [
+                    43968,
+                    22416
+                ]
+            ]
         }
     },
     "rs:herblore_cape_t": {
-        "game_id": 9775,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most skilled at the art of Herblore.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1104,14 +2878,75 @@
         },
         "metadata": {
             "wikiId": "Herblore_cape"
+        },
+        "cache": {
+            "name": "Herblore cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19056,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18938,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18978,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    9145
+                ],
+                [
+                    54183,
+                    9156
+                ],
+                [
+                    54503,
+                    9147
+                ],
+                [
+                    960,
+                    22422
+                ],
+                [
+                    22464,
+                    22420
+                ],
+                [
+                    43968,
+                    22416
+                ]
+            ]
         }
     },
     "rs:herblore_hood": {
-        "game_id": 9776,
         "extends": "rs:skillcape_hood",
         "examine": "Herblore skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1142,14 +2977,82 @@
         },
         "metadata": {
             "wikiId": "Herblore_hood"
+        },
+        "cache": {
+            "name": "Herblore hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    22422
+                ],
+                [
+                    54183,
+                    22416
+                ],
+                [
+                    54503,
+                    22412
+                ],
+                [
+                    960,
+                    22422
+                ],
+                [
+                    22464,
+                    22420
+                ],
+                [
+                    43968,
+                    22416
+                ]
+            ]
         }
     },
     "rs:thieving_cape": {
-        "game_id": 9777,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master thieves.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1179,14 +3082,75 @@
         },
         "metadata": {
             "wikiId": "Thieving_cape"
+        },
+        "cache": {
+            "name": "Thieving cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19068,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18956,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18990,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    58661
+                ],
+                [
+                    54183,
+                    58661
+                ],
+                [
+                    54503,
+                    59152
+                ],
+                [
+                    960,
+                    58661
+                ],
+                [
+                    22464,
+                    58785
+                ],
+                [
+                    43968,
+                    58904
+                ]
+            ]
         }
     },
     "rs:thieving_cape_t": {
-        "game_id": 9778,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master thieves.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1216,14 +3180,75 @@
         },
         "metadata": {
             "wikiId": "Thieving_cape"
+        },
+        "cache": {
+            "name": "Thieving cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19068,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18956,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18990,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    16
+                ],
+                [
+                    54183,
+                    0
+                ],
+                [
+                    54503,
+                    0
+                ],
+                [
+                    960,
+                    58661
+                ],
+                [
+                    22464,
+                    58785
+                ],
+                [
+                    43968,
+                    58904
+                ]
+            ]
         }
     },
     "rs:thieving_hood": {
-        "game_id": 9779,
         "extends": "rs:skillcape_hood",
         "examine": "Thieving skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1254,14 +3279,82 @@
         },
         "metadata": {
             "wikiId": "Thieving_hood"
+        },
+        "cache": {
+            "name": "Thieving hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    58661
+                ],
+                [
+                    54183,
+                    58661
+                ],
+                [
+                    54503,
+                    59152
+                ],
+                [
+                    960,
+                    58661
+                ],
+                [
+                    22464,
+                    58785
+                ],
+                [
+                    43968,
+                    58904
+                ]
+            ]
         }
     },
     "rs:crafting_cape": {
-        "game_id": 9780,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master craftworkers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1291,14 +3384,75 @@
         },
         "metadata": {
             "wikiId": "Crafting_cape"
+        },
+        "cache": {
+            "name": "Crafting cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19050,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18925,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18972,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    4397
+                ],
+                [
+                    54183,
+                    4636
+                ],
+                [
+                    54503,
+                    4884
+                ],
+                [
+                    960,
+                    4397
+                ],
+                [
+                    22464,
+                    4517
+                ],
+                [
+                    43968,
+                    4636
+                ]
+            ]
         }
     },
     "rs:crafting_cape_t": {
-        "game_id": 9781,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master craftworkers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1328,14 +3482,75 @@
         },
         "metadata": {
             "wikiId": "Crafting_cape"
+        },
+        "cache": {
+            "name": "Crafting cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19050,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18925,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18972,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6067
+                ],
+                [
+                    54183,
+                    9152
+                ],
+                [
+                    54503,
+                    6067
+                ],
+                [
+                    960,
+                    4397
+                ],
+                [
+                    22464,
+                    4517
+                ],
+                [
+                    43968,
+                    4636
+                ]
+            ]
         }
     },
     "rs:crafting_hood": {
-        "game_id": 9782,
         "extends": "rs:skillcape_hood",
         "examine": "Crafting skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1366,14 +3581,82 @@
         },
         "metadata": {
             "wikiId": "Crafting_hood"
+        },
+        "cache": {
+            "name": "Crafting hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    4397
+                ],
+                [
+                    54183,
+                    4636
+                ],
+                [
+                    54503,
+                    4884
+                ],
+                [
+                    960,
+                    4397
+                ],
+                [
+                    22464,
+                    4517
+                ],
+                [
+                    43968,
+                    4636
+                ]
+            ]
         }
     },
     "rs:fletching_cape": {
-        "game_id": 9783,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the best of fletchers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1403,14 +3686,75 @@
         },
         "metadata": {
             "wikiId": "Fletching_cape"
+        },
+        "cache": {
+            "name": "Fletching cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19055,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18935,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18977,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    33304
+                ],
+                [
+                    54183,
+                    33672
+                ],
+                [
+                    54503,
+                    33668
+                ],
+                [
+                    960,
+                    33304
+                ],
+                [
+                    22464,
+                    33676
+                ],
+                [
+                    43968,
+                    33672
+                ]
+            ]
         }
     },
     "rs:fletching_cape_t": {
-        "game_id": 9784,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the best of fletchers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1440,14 +3784,75 @@
         },
         "metadata": {
             "wikiId": "Fletching_cape"
+        },
+        "cache": {
+            "name": "Fletching cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19055,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18935,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18977,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6067
+                ],
+                [
+                    54183,
+                    9152
+                ],
+                [
+                    54503,
+                    6067
+                ],
+                [
+                    960,
+                    33304
+                ],
+                [
+                    22464,
+                    33676
+                ],
+                [
+                    43968,
+                    33672
+                ]
+            ]
         }
     },
     "rs:fletching_hood": {
-        "game_id": 9785,
         "extends": "rs:skillcape_hood",
         "examine": "Fletching skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1478,14 +3883,82 @@
         },
         "metadata": {
             "wikiId": "Fletching_hood"
+        },
+        "cache": {
+            "name": "Fletching hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    33304
+                ],
+                [
+                    54183,
+                    33672
+                ],
+                [
+                    54503,
+                    33668
+                ],
+                [
+                    960,
+                    33304
+                ],
+                [
+                    22464,
+                    33676
+                ],
+                [
+                    43968,
+                    33672
+                ]
+            ]
         }
     },
     "rs:slayer_cape": {
-        "game_id": 9786,
         "extends": "rs:skillcape",
         "examine": "The cape worn by Slayer masters.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1515,14 +3988,75 @@
         },
         "metadata": {
             "wikiId": "Slayer_cape"
+        },
+        "cache": {
+            "name": "Slayer cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19065,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18951,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18987,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    12
+                ],
+                [
+                    54183,
+                    0
+                ],
+                [
+                    54503,
+                    0
+                ],
+                [
+                    960,
+                    12
+                ],
+                [
+                    22464,
+                    8
+                ],
+                [
+                    43968,
+                    8
+                ]
+            ]
         }
     },
     "rs:slayer_cape_t": {
-        "game_id": 9787,
         "extends": "rs:skillcape",
         "examine": "The cape worn by Slayer masters.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1552,14 +4086,75 @@
         },
         "metadata": {
             "wikiId": "Slayer_cape"
+        },
+        "cache": {
+            "name": "Slayer cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19065,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18951,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18987,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    912
+                ],
+                [
+                    54183,
+                    920
+                ],
+                [
+                    54503,
+                    908
+                ],
+                [
+                    960,
+                    12
+                ],
+                [
+                    22464,
+                    8
+                ],
+                [
+                    43968,
+                    8
+                ]
+            ]
         }
     },
     "rs:slayer_hood": {
-        "game_id": 9788,
         "extends": "rs:skillcape_hood",
         "examine": "Slayer skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1590,14 +4185,82 @@
         },
         "metadata": {
             "wikiId": "Slayer_hood"
+        },
+        "cache": {
+            "name": "Slayer hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    12
+                ],
+                [
+                    54183,
+                    0
+                ],
+                [
+                    54503,
+                    0
+                ],
+                [
+                    960,
+                    12
+                ],
+                [
+                    22464,
+                    8
+                ],
+                [
+                    43968,
+                    8
+                ]
+            ]
         }
     },
     "rs:construction_cape": {
-        "game_id": 9789,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master builders.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1627,14 +4290,75 @@
         },
         "metadata": {
             "wikiId": "Construct._cape"
+        },
+        "cache": {
+            "name": "Construct. cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19045,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18916,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18970,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6344
+                ],
+                [
+                    54183,
+                    6327
+                ],
+                [
+                    54503,
+                    6323
+                ],
+                [
+                    960,
+                    6344
+                ],
+                [
+                    22464,
+                    6336
+                ],
+                [
+                    43968,
+                    6327
+                ]
+            ]
         }
     },
     "rs:construction_cape_t": {
-        "game_id": 9790,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master builders.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1664,14 +4388,75 @@
         },
         "metadata": {
             "wikiId": "Construct._cape"
+        },
+        "cache": {
+            "name": "Construct. cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19045,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18916,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18970,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6061
+                ],
+                [
+                    54183,
+                    5945
+                ],
+                [
+                    54503,
+                    6061
+                ],
+                [
+                    960,
+                    6344
+                ],
+                [
+                    22464,
+                    6336
+                ],
+                [
+                    43968,
+                    6327
+                ]
+            ]
         }
     },
     "rs:construction_hood": {
-        "game_id": 9791,
         "extends": "rs:skillcape_hood",
         "examine": "Construction skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1702,14 +4487,82 @@
         },
         "metadata": {
             "wikiId": "Construct._hood"
+        },
+        "cache": {
+            "name": "Construct. hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6344
+                ],
+                [
+                    54183,
+                    6327
+                ],
+                [
+                    54503,
+                    6323
+                ],
+                [
+                    960,
+                    6344
+                ],
+                [
+                    22464,
+                    6336
+                ],
+                [
+                    43968,
+                    6327
+                ]
+            ]
         }
     },
     "rs:mining_cape": {
-        "game_id": 9792,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most skilled miners.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1739,14 +4592,75 @@
         },
         "metadata": {
             "wikiId": "Mining_cape"
+        },
+        "cache": {
+            "name": "Mining cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19060,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18942,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18982,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    10401
+                ],
+                [
+                    54183,
+                    10512
+                ],
+                [
+                    54503,
+                    10508
+                ],
+                [
+                    960,
+                    10401
+                ],
+                [
+                    22464,
+                    10392
+                ],
+                [
+                    43968,
+                    10512
+                ]
+            ]
         }
     },
     "rs:mining_cape_t": {
-        "game_id": 9793,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the most skilled miners.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1776,14 +4690,75 @@
         },
         "metadata": {
             "wikiId": "Mining_cape"
+        },
+        "cache": {
+            "name": "Mining cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19060,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18942,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18982,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    36296
+                ],
+                [
+                    54183,
+                    36279
+                ],
+                [
+                    54503,
+                    36399
+                ],
+                [
+                    960,
+                    10401
+                ],
+                [
+                    22464,
+                    10392
+                ],
+                [
+                    43968,
+                    10512
+                ]
+            ]
         }
     },
     "rs:mining_hood": {
-        "game_id": 9794,
         "extends": "rs:skillcape_hood",
         "examine": "Mining skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1814,14 +4789,82 @@
         },
         "metadata": {
             "wikiId": "Mining_hood"
+        },
+        "cache": {
+            "name": "Mining hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    10401
+                ],
+                [
+                    54183,
+                    10512
+                ],
+                [
+                    54503,
+                    10508
+                ],
+                [
+                    960,
+                    10401
+                ],
+                [
+                    22464,
+                    10392
+                ],
+                [
+                    43968,
+                    10512
+                ]
+            ]
         }
     },
     "rs:smithing_cape": {
-        "game_id": 9795,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master smiths.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1851,14 +4894,75 @@
         },
         "metadata": {
             "wikiId": "Smithing_cape"
+        },
+        "cache": {
+            "name": "Smithing cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19066,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18953,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18988,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    10392
+                ],
+                [
+                    54183,
+                    10512
+                ],
+                [
+                    54503,
+                    10512
+                ],
+                [
+                    960,
+                    10392
+                ],
+                [
+                    22464,
+                    10512
+                ],
+                [
+                    43968,
+                    10512
+                ]
+            ]
         }
     },
     "rs:smithing_cape_t": {
-        "game_id": 9796,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master smiths.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1888,14 +4992,75 @@
         },
         "metadata": {
             "wikiId": "Smithing_cape"
+        },
+        "cache": {
+            "name": "Smithing cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19066,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18953,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18988,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6067
+                ],
+                [
+                    54183,
+                    9152
+                ],
+                [
+                    54503,
+                    6067
+                ],
+                [
+                    960,
+                    5318
+                ],
+                [
+                    22464,
+                    5309
+                ],
+                [
+                    43968,
+                    10512
+                ]
+            ]
         }
     },
     "rs:smithing_hood": {
-        "game_id": 9797,
         "extends": "rs:skillcape_hood",
         "examine": "Smithing skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -1926,14 +5091,82 @@
         },
         "metadata": {
             "wikiId": "Smithing_hood"
+        },
+        "cache": {
+            "name": "Smithing hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    10392
+                ],
+                [
+                    54183,
+                    10512
+                ],
+                [
+                    54503,
+                    10512
+                ],
+                [
+                    960,
+                    10392
+                ],
+                [
+                    22464,
+                    10512
+                ],
+                [
+                    43968,
+                    10512
+                ]
+            ]
         }
     },
     "rs:fishing_cape": {
-        "game_id": 9798,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the best fishermen.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -1963,14 +5196,75 @@
         },
         "metadata": {
             "wikiId": "Fishing_cape"
+        },
+        "cache": {
+            "name": "Fishing cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19054,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18934,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18976,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    38119
+                ],
+                [
+                    54183,
+                    38486
+                ],
+                [
+                    54503,
+                    38325
+                ],
+                [
+                    960,
+                    38222
+                ],
+                [
+                    22464,
+                    38214
+                ],
+                [
+                    43968,
+                    38205
+                ]
+            ]
         }
     },
     "rs:fishing_cape_t": {
-        "game_id": 9799,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the best fishermen.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2000,14 +5294,75 @@
         },
         "metadata": {
             "wikiId": "Fishing_cape"
+        },
+        "cache": {
+            "name": "Fishing cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19054,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18934,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18976,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6067
+                ],
+                [
+                    54183,
+                    9152
+                ],
+                [
+                    54503,
+                    6067
+                ],
+                [
+                    960,
+                    38222
+                ],
+                [
+                    22464,
+                    38214
+                ],
+                [
+                    43968,
+                    38205
+                ]
+            ]
         }
     },
     "rs:fishing_hood": {
-        "game_id": 9800,
         "extends": "rs:skillcape_hood",
         "examine": "Fishing skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -2038,14 +5393,82 @@
         },
         "metadata": {
             "wikiId": "Fishing_hood"
+        },
+        "cache": {
+            "name": "Fishing hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    38119
+                ],
+                [
+                    54183,
+                    38486
+                ],
+                [
+                    54503,
+                    38325
+                ],
+                [
+                    960,
+                    38222
+                ],
+                [
+                    22464,
+                    38214
+                ],
+                [
+                    43968,
+                    38205
+                ]
+            ]
         }
     },
     "rs:cooking_cape": {
-        "game_id": 9801,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the world's best chefs.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2075,14 +5498,75 @@
         },
         "metadata": {
             "wikiId": "Cooking_cape"
+        },
+        "cache": {
+            "name": "Cooking cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19049,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18924,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18971,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    51738
+                ],
+                [
+                    54183,
+                    51986
+                ],
+                [
+                    54503,
+                    51084
+                ],
+                [
+                    960,
+                    51738
+                ],
+                [
+                    22464,
+                    51862
+                ],
+                [
+                    43968,
+                    51986
+                ]
+            ]
         }
     },
     "rs:cooking_cape_t": {
-        "game_id": 9802,
         "extends": "rs:skillcape",
         "examine": "The cape worn by the world's best chefs.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2112,14 +5596,75 @@
         },
         "metadata": {
             "wikiId": "Cooking_cape"
+        },
+        "cache": {
+            "name": "Cooking cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19049,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18924,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18971,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    920
+                ],
+                [
+                    54183,
+                    929
+                ],
+                [
+                    54503,
+                    920
+                ],
+                [
+                    960,
+                    51738
+                ],
+                [
+                    22464,
+                    51862
+                ],
+                [
+                    43968,
+                    51986
+                ]
+            ]
         }
     },
     "rs:cooking_hood": {
-        "game_id": 9803,
         "extends": "rs:skillcape_hood",
         "examine": "Cooking skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -2150,14 +5695,82 @@
         },
         "metadata": {
             "wikiId": "Cooking_hood"
+        },
+        "cache": {
+            "name": "Cooking hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    51738
+                ],
+                [
+                    54183,
+                    51986
+                ],
+                [
+                    54503,
+                    51084
+                ],
+                [
+                    960,
+                    51738
+                ],
+                [
+                    22464,
+                    51862
+                ],
+                [
+                    43968,
+                    51986
+                ]
+            ]
         }
     },
     "rs:firemaking_cape": {
-        "game_id": 9804,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master firelighters.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2187,14 +5800,75 @@
         },
         "metadata": {
             "wikiId": "Firemaking_cape"
+        },
+        "cache": {
+            "name": "Firemaking cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19048,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18932,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18975,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    5056
+                ],
+                [
+                    54183,
+                    4027
+                ],
+                [
+                    54503,
+                    4023
+                ],
+                [
+                    960,
+                    5056
+                ],
+                [
+                    22464,
+                    4027
+                ],
+                [
+                    43968,
+                    4023
+                ]
+            ]
         }
     },
     "rs:firemaking_cape_t": {
-        "game_id": 9805,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master firelighters.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2224,14 +5898,75 @@
         },
         "metadata": {
             "wikiId": "Firemaking_cape"
+        },
+        "cache": {
+            "name": "Firemaking cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19048,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18932,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18975,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6067
+                ],
+                [
+                    54183,
+                    9152
+                ],
+                [
+                    54503,
+                    6067
+                ],
+                [
+                    960,
+                    5056
+                ],
+                [
+                    22464,
+                    4027
+                ],
+                [
+                    43968,
+                    4023
+                ]
+            ]
         }
     },
     "rs:firemaking_hood": {
-        "game_id": 9806,
         "extends": "rs:skillcape_hood",
         "examine": "Firemaking skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -2262,14 +5997,82 @@
         },
         "metadata": {
             "wikiId": "Firemaking_hood"
+        },
+        "cache": {
+            "name": "Firemaking hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    5056
+                ],
+                [
+                    54183,
+                    4027
+                ],
+                [
+                    54503,
+                    4023
+                ],
+                [
+                    960,
+                    5056
+                ],
+                [
+                    22464,
+                    4027
+                ],
+                [
+                    43968,
+                    4023
+                ]
+            ]
         }
     },
     "rs:woodcutting_cape": {
-        "game_id": 9807,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master woodcutters.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2299,14 +6102,75 @@
         },
         "metadata": {
             "wikiId": "Woodcutting_cape"
+        },
+        "cache": {
+            "name": "Woodcutting cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19064,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18955,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18991,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6579
+                ],
+                [
+                    54183,
+                    6819
+                ],
+                [
+                    54503,
+                    6938
+                ],
+                [
+                    960,
+                    6579
+                ],
+                [
+                    22464,
+                    6699
+                ],
+                [
+                    43968,
+                    6819
+                ]
+            ]
         }
     },
     "rs:woodcutting_cape_t": {
-        "game_id": 9808,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master woodcutters.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2336,14 +6200,75 @@
         },
         "metadata": {
             "wikiId": "Woodcutting_cape"
+        },
+        "cache": {
+            "name": "Woodcut. cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19064,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18955,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18991,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    25114
+                ],
+                [
+                    54183,
+                    25238
+                ],
+                [
+                    54503,
+                    25486
+                ],
+                [
+                    960,
+                    6579
+                ],
+                [
+                    22464,
+                    6699
+                ],
+                [
+                    43968,
+                    6819
+                ]
+            ]
         }
     },
     "rs:woodcutting_hood": {
-        "game_id": 9809,
         "extends": "rs:skillcape_hood",
         "examine": "Woodcutting skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -2374,14 +6299,82 @@
         },
         "metadata": {
             "wikiId": "Woodcutting_hood"
+        },
+        "cache": {
+            "name": "Woodcutting hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    6579
+                ],
+                [
+                    54183,
+                    6819
+                ],
+                [
+                    54503,
+                    6938
+                ],
+                [
+                    960,
+                    6579
+                ],
+                [
+                    22464,
+                    6699
+                ],
+                [
+                    43968,
+                    6819
+                ]
+            ]
         }
     },
     "rs:farming_cape": {
-        "game_id": 9810,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master farmers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2411,14 +6404,75 @@
         },
         "metadata": {
             "wikiId": "Farming_cape"
+        },
+        "cache": {
+            "name": "Farming cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19052,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18929,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18974,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    21916
+                ],
+                [
+                    54183,
+                    22412
+                ],
+                [
+                    54503,
+                    22036
+                ],
+                [
+                    960,
+                    21916
+                ],
+                [
+                    22464,
+                    22036
+                ],
+                [
+                    43968,
+                    22412
+                ]
+            ]
         }
     },
     "rs:farming_cape_t": {
-        "game_id": 9811,
         "extends": "rs:skillcape",
         "examine": "The cape worn by master farmers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "t"],
+        "groups": [
+            "equipment",
+            "back",
+            "t"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -2448,14 +6502,75 @@
         },
         "metadata": {
             "wikiId": "Farming_cape"
+        },
+        "cache": {
+            "name": "Farming cape(t)",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19052,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18929,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18974,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    14775
+                ],
+                [
+                    54183,
+                    14792
+                ],
+                [
+                    54503,
+                    14775
+                ],
+                [
+                    960,
+                    21916
+                ],
+                [
+                    22464,
+                    22036
+                ],
+                [
+                    43968,
+                    22412
+                ]
+            ]
         }
     },
     "rs:farming_hood": {
-        "game_id": 9812,
         "extends": "rs:skillcape_hood",
         "examine": "Farming skillcape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "requirements": {
@@ -2486,14 +6601,82 @@
         },
         "metadata": {
             "wikiId": "Farming_hood"
+        },
+        "cache": {
+            "name": "Farming hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    21916
+                ],
+                [
+                    54183,
+                    22412
+                ],
+                [
+                    54503,
+                    22036
+                ],
+                [
+                    960,
+                    21916
+                ],
+                [
+                    22464,
+                    22036
+                ],
+                [
+                    43968,
+                    22412
+                ]
+            ]
         }
     },
     "rs:quest_cape": {
-        "game_id": 9813,
         "extends": "rs:skillcape",
         "examine": "The cape worn by only the most experienced adventurers.",
         "weight": 0.453,
-        "groups": ["equipment", "back", "cape"],
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -2518,14 +6701,75 @@
         },
         "metadata": {
             "wikiId": "Quest_point_cape"
+        },
+        "cache": {
+            "name": "Quest point cape",
+            "value": 99000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19062,
+                "zoom": 2128,
+                "rotation_x": 504,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    18946,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18984,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    43096
+                ],
+                [
+                    54183,
+                    43113
+                ],
+                [
+                    54503,
+                    43109
+                ],
+                [
+                    960,
+                    43113
+                ],
+                [
+                    22464,
+                    43096
+                ],
+                [
+                    43968,
+                    43096
+                ]
+            ]
         }
     },
     "rs:quest_hood": {
-        "game_id": 9814,
         "extends": "rs:skillcape_hood",
         "examine": "Quest point cape hood.",
         "weight": 0.453,
-        "groups": ["equipment", "head", "hood"],
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
         "equipment_data": {
             "equipment_type": "hat",
             "offensive_bonuses": {
@@ -2551,6 +6795,71 @@
         },
         "metadata": {
             "wikiId": "Quest_point_hood"
+        },
+        "cache": {
+            "name": "Quest point hood",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 19058,
+                "zoom": 720,
+                "rotation_x": 21,
+                "rotation_y": 18
+            },
+            "wear": {
+                "male": [
+                    18914,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18967,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18911,
+                    -1
+                ],
+                "female_head": [
+                    18913,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    57280,
+                    43096
+                ],
+                [
+                    54183,
+                    43113
+                ],
+                [
+                    54503,
+                    43109
+                ],
+                [
+                    960,
+                    43113
+                ],
+                [
+                    22464,
+                    43096
+                ],
+                [
+                    43968,
+                    43096
+                ]
+            ]
         }
     }
 }

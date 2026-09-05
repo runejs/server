@@ -12,114 +12,674 @@
     },
     "rs:grimy_guam": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 199
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_marrentill": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 201
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_tarromin": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 203
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_harralander": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 205
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_ranarr": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 207
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_irit": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 209
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_avantoe": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 211
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_kwuarm": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 213
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_cadantine": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 215
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_dwarf_weed": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 217
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_torstol": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 219
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_toadflax": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 3049
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_snapdragon": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 3051
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:grimy_lantadyme": {
         "extends": "rs:grimy_herb_base",
-        "game_id": 2485
+        "cache": {
+            "name": "Herb",
+            "members": true,
+            "inventory_options": [
+                "Identify",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:guam_leaf": {
         "extends": "rs:clean_herb_base",
-        "game_id": 249
+        "cache": {
+            "name": "Guam leaf",
+            "value": 3,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    22428
+                ],
+                [
+                    22428,
+                    22418
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:marrentill": {
         "extends": "rs:clean_herb_base",
-        "game_id": 251
+        "cache": {
+            "name": "Marrentill",
+            "value": 5,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    22433
+                ],
+                [
+                    22428,
+                    22424
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:tarromin": {
         "extends": "rs:clean_herb_base",
-        "game_id": 253
+        "cache": {
+            "name": "Tarromin",
+            "value": 11,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    25505
+                ],
+                [
+                    22428,
+                    25496
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:harralander": {
         "extends": "rs:clean_herb_base",
-        "game_id": 255
+        "cache": {
+            "name": "Harralander",
+            "value": 20,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    16289
+                ],
+                [
+                    22428,
+                    13204
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:ranarr_weed": {
         "extends": "rs:clean_herb_base",
-        "game_id": 257
+        "cache": {
+            "name": "Ranarr weed",
+            "value": 25,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    17304
+                ],
+                [
+                    22428,
+                    15250
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:irit_leaf": {
         "extends": "rs:clean_herb_base",
-        "game_id": 259
+        "cache": {
+            "name": "Irit leaf",
+            "value": 40,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    17961
+                ],
+                [
+                    22428,
+                    18974
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:avantoe": {
         "extends": "rs:clean_herb_base",
-        "game_id": 261
+        "cache": {
+            "name": "Avantoe",
+            "value": 48,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    24342
+                ],
+                [
+                    22428,
+                    25360
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:kwuarm": {
         "extends": "rs:clean_herb_base",
-        "game_id": 263
+        "cache": {
+            "name": "Kwuarm",
+            "value": 54,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    13204
+                ],
+                [
+                    22428,
+                    14224
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:cadantine": {
         "extends": "rs:clean_herb_base",
-        "game_id": 265
+        "cache": {
+            "name": "Cadantine",
+            "value": 65,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    13974
+                ],
+                [
+                    22428,
+                    14866
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:dwarf_weed": {
         "extends": "rs:clean_herb_base",
-        "game_id": 267
+        "cache": {
+            "name": "Dwarf weed",
+            "value": 70,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    22416
+                ],
+                [
+                    22428,
+                    22414
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:torstol": {
         "extends": "rs:clean_herb_base",
-        "game_id": 269
+        "cache": {
+            "name": "Torstol",
+            "value": 75,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    22422
+                ],
+                [
+                    22428,
+                    22416
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:toadflax": {
         "extends": "rs:clean_herb_base",
-        "game_id": 2998
+        "cache": {
+            "name": "Toadflax",
+            "value": 48,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    22408
+                ],
+                [
+                    22428,
+                    22414
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:snapdragon": {
         "extends": "rs:clean_herb_base",
-        "game_id": 3000
+        "cache": {
+            "name": "Snapdragon",
+            "value": 59,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22418,
+                    14226
+                ],
+                [
+                    22428,
+                    13212
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:lantadyme": {
         "extends": "rs:clean_herb_base",
-        "game_id": 2481
+        "cache": {
+            "name": "Lantadyme",
+            "value": 68,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            },
+            "colours": [
+                [
+                    22428,
+                    27548
+                ],
+                [
+                    22418,
+                    30610
+                ]
+            ],
+            "noted": true
+        }
     }
 }

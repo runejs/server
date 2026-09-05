@@ -1,12 +1,17 @@
 {
     "___animations": "Animations for darts are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:bronze_dart": {
-        "game_id": 806,
         "examine": "A deadly throwing dart with a bronze tip.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "dart"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bronze_metal",
+            "dart"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -57,23 +62,117 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 812,
                 "examine": "A deadly poisoned dart with a bronze tip.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Bronze dart(p)",
+                    "value": 1,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2454,
+                        "zoom": 720,
+                        "rotation_x": 396,
+                        "rotation_y": 336,
+                        "offset_x": 8,
+                        "offset_y": 11
+                    },
+                    "wear": {
+                        "male": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            82,
+                            5652
+                        ],
+                        [
+                            57,
+                            13221
+                        ],
+                        [
+                            22459,
+                            13221
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Bronze dart",
+            "value": 1,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2379,
+                "zoom": 720,
+                "rotation_x": 396,
+                "rotation_y": 336,
+                "offset_x": 8,
+                "offset_y": 11
+            },
+            "wear": {
+                "male": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    82,
+                    5652
+                ]
+            ]
+        }
     },
     "rs:iron_dart": {
-        "game_id": 807,
         "examine": "A deadly throwing dart with an iron tip.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "dart"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "iron_metal",
+            "dart"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -124,23 +223,113 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 813,
                 "examine": "A deadly poisoned dart with an iron tip.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Iron dart(p)",
+                    "value": 2,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2454,
+                        "zoom": 720,
+                        "rotation_x": 396,
+                        "rotation_y": 336,
+                        "offset_x": 8,
+                        "offset_y": 11
+                    },
+                    "wear": {
+                        "male": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            82,
+                            33
+                        ],
+                        [
+                            22459,
+                            13221
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Iron dart",
+            "value": 2,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2379,
+                "zoom": 720,
+                "rotation_x": 396,
+                "rotation_y": 336,
+                "offset_x": 8,
+                "offset_y": 11
+            },
+            "wear": {
+                "male": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    82,
+                    33
+                ]
+            ]
+        }
     },
     "rs:steel_dart": {
-        "game_id": 808,
         "examine": "A deadly throwing dart with a steel tip.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "dart"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "steel_metal",
+            "dart"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -191,23 +380,113 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 814,
                 "examine": "A deadly poisoned dart with a steel tip.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Steel dart(p)",
+                    "value": 10,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2454,
+                        "zoom": 720,
+                        "rotation_x": 396,
+                        "rotation_y": 336,
+                        "offset_x": 8,
+                        "offset_y": 11
+                    },
+                    "wear": {
+                        "male": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            82,
+                            61
+                        ],
+                        [
+                            22459,
+                            13221
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Steel dart",
+            "value": 10,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2379,
+                "zoom": 720,
+                "rotation_x": 396,
+                "rotation_y": 336,
+                "offset_x": 8,
+                "offset_y": 11
+            },
+            "wear": {
+                "male": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    82,
+                    61
+                ]
+            ]
+        }
     },
     "rs:mithril_dart": {
-        "game_id": 809,
         "examine": "A deadly throwing dart with a mithril tip.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "dart"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mithril_metal",
+            "dart"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -258,23 +537,113 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 815,
                 "examine": "A deadly poisoned dart with a mithril tip.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Mithril dart(p)",
+                    "value": 25,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2454,
+                        "zoom": 720,
+                        "rotation_x": 396,
+                        "rotation_y": 336,
+                        "offset_x": 8,
+                        "offset_y": 11
+                    },
+                    "wear": {
+                        "male": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            82,
+                            43297
+                        ],
+                        [
+                            22459,
+                            13221
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Mithril dart",
+            "value": 25,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2379,
+                "zoom": 720,
+                "rotation_x": 396,
+                "rotation_y": 336,
+                "offset_x": 8,
+                "offset_y": 11
+            },
+            "wear": {
+                "male": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    82,
+                    43297
+                ]
+            ]
+        }
     },
     "rs:adamant_dart": {
-        "game_id": 810,
         "examine": "A deadly throwing dart with an adamant tip.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "dart"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal",
+            "dart"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -325,23 +694,113 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 816,
                 "examine": "A deadly poisoned dart with an adamantite tip.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Adamant dart(p)",
+                    "value": 65,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2454,
+                        "zoom": 720,
+                        "rotation_x": 396,
+                        "rotation_y": 336,
+                        "offset_x": 8,
+                        "offset_y": 11
+                    },
+                    "wear": {
+                        "male": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            82,
+                            21662
+                        ],
+                        [
+                            22459,
+                            13221
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Adamant dart",
+            "value": 65,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2379,
+                "zoom": 720,
+                "rotation_x": 396,
+                "rotation_y": 336,
+                "offset_x": 8,
+                "offset_y": 11
+            },
+            "wear": {
+                "male": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    82,
+                    21662
+                ]
+            ]
+        }
     },
     "rs:rune_dart": {
-        "game_id": 811,
         "examine": "A deadly throwing dart with a rune tip.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "dart"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "rune_metal",
+            "dart"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -392,14 +851,99 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 817,
                 "examine": "A deadly poisoned dart with a rune tip.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Rune dart(p)",
+                    "value": 350,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2454,
+                        "zoom": 720,
+                        "rotation_x": 396,
+                        "rotation_y": 336,
+                        "offset_x": 8,
+                        "offset_y": 11
+                    },
+                    "wear": {
+                        "male": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            500,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            82,
+                            36133
+                        ],
+                        [
+                            22459,
+                            13221
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Rune dart",
+            "value": 350,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2379,
+                "zoom": 720,
+                "rotation_x": 396,
+                "rotation_y": 336,
+                "offset_x": 8,
+                "offset_y": 11
+            },
+            "wear": {
+                "male": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    492,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    82,
+                    36133
+                ]
+            ]
+        }
     }
 }

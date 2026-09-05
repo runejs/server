@@ -1,12 +1,16 @@
 {
     "___animations": "Animations for magical_staff, spear, hammer are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:black_mask": {
-        "game_id": 8921,
         "examine": "An inert-seeming cave horror mask.",
         "tradable": true,
         "weight": 10,
         "equippable": true,
-        "groups": ["equipment", "head", "black_metal", "mask"],
+        "groups": [
+            "equipment",
+            "head",
+            "black_metal",
+            "mask"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -42,54 +46,520 @@
         },
         "variations": [
             {
-                "game_id": 8919,
-                "suffix": "1"
+                "suffix": "1",
+                "cache": {
+                    "name": "Black mask (1)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8917,
-                "suffix": "2"
+                "suffix": "2",
+                "cache": {
+                    "name": "Black mask (2)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8915,
-                "suffix": "3"
+                "suffix": "3",
+                "cache": {
+                    "name": "Black mask (3)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8913,
-                "suffix": "4"
+                "suffix": "4",
+                "cache": {
+                    "name": "Black mask (4)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8911,
-                "suffix": "5"
+                "suffix": "5",
+                "cache": {
+                    "name": "Black mask (5)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8909,
-                "suffix": "6"
+                "suffix": "6",
+                "cache": {
+                    "name": "Black mask (6)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8907,
-                "suffix": "7"
+                "suffix": "7",
+                "cache": {
+                    "name": "Black mask (7)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8905,
-                "suffix": "8"
+                "suffix": "8",
+                "cache": {
+                    "name": "Black mask (8)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8903,
-                "suffix": "9"
+                "suffix": "9",
+                "cache": {
+                    "name": "Black mask (9)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             },
             {
-                "game_id": 8901,
-                "suffix": "10"
+                "suffix": "10",
+                "cache": {
+                    "name": "Black mask (10)",
+                    "value": 3000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 15615,
+                        "zoom": 854,
+                        "rotation_x": 387,
+                        "rotation_y": 1892,
+                        "offset_x": -1,
+                        "offset_y": 3
+                    },
+                    "wear": {
+                        "male": [
+                            15935,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            15946,
+                            -1,
+                            -1
+                        ],
+                        "male_head": [
+                            15921,
+                            -1
+                        ],
+                        "female_head": [
+                            15924,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "noted": true
+                }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Black mask",
+            "value": 3000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 15615,
+                "zoom": 854,
+                "rotation_x": 387,
+                "rotation_y": 1892,
+                "offset_x": -1,
+                "offset_y": 3
+            },
+            "wear": {
+                "male": [
+                    15935,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    15946,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    15921,
+                    -1
+                ],
+                "female_head": [
+                    15924,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
     },
     "rs:witchwood_icon": {
-        "game_id": 8923,
         "examine": "A stick on a string... pure style.",
         "tradable": false,
         "weight": 0.007,
         "equippable": true,
-        "groups": ["equipment", "neck", "icon"],
+        "groups": [
+            "equipment",
+            "neck",
+            "icon"
+        ],
         "equipment_data": {
             "equipment_slot": "neck",
             "requirements": {
@@ -120,15 +590,52 @@
         },
         "metadata": {
             "wikiId": "Witchwood_icon"
+        },
+        "cache": {
+            "name": "Witchwood icon",
+            "value": 900,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 15617,
+                "zoom": 490,
+                "rotation_x": 423,
+                "rotation_y": 1901,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    15938,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    15947,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
         }
     },
     "rs:slayer_staff": {
-        "game_id": 4170,
         "examine": "An old and magical staff.",
         "tradable": true,
         "weight": 1.814,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -172,15 +679,53 @@
         },
         "metadata": {
             "wikiId": "Slayer's_staff"
+        },
+        "cache": {
+            "name": "Slayer's staff",
+            "value": 21000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 5060,
+                "zoom": 1890,
+                "rotation_x": 296,
+                "rotation_y": 44,
+                "offset_x": -2,
+                "offset_y": 30
+            },
+            "wear": {
+                "male": [
+                    5036,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5036,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:nose_peg": {
-        "game_id": 4168,
         "examine": "Protects me from any bad smells.",
         "tradable": true,
         "weight": 0.001,
         "equippable": true,
-        "groups": ["equipment", "head", "peg"],
+        "groups": [
+            "equipment",
+            "head",
+            "peg"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -212,15 +757,61 @@
         },
         "metadata": {
             "wikiId": "Nose_peg"
+        },
+        "cache": {
+            "name": "Nose peg",
+            "value": 200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 5054,
+                "zoom": 320,
+                "rotation_x": 332,
+                "rotation_y": 112,
+                "offset_x": 2,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    5101,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5107,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    5093,
+                    -1
+                ],
+                "female_head": [
+                    5096,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:ear_muffs": {
-        "game_id": 4166,
         "examine": "These will protect my ears from loud noise.",
         "tradable": true,
         "weight": 0.113,
         "equippable": true,
-        "groups": ["equipment", "head", "earmuffs"],
+        "groups": [
+            "equipment",
+            "head",
+            "earmuffs"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -252,15 +843,72 @@
         },
         "metadata": {
             "wikiId": "Earmuffs"
+        },
+        "cache": {
+            "name": "Earmuffs",
+            "value": 200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 5055,
+                "zoom": 490,
+                "rotation_x": 552,
+                "rotation_y": 2020,
+                "rotation_z": 252,
+                "offset_x": 4,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    5102,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5108,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    5094,
+                    -1
+                ],
+                "female_head": [
+                    5097,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    268,
+                    5006
+                ],
+                [
+                    900,
+                    4634
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:face_mask": {
-        "game_id": 4164,
         "examine": "Stops me breathing in too much dust.",
         "tradable": true,
         "weight": 0.113,
         "equippable": true,
-        "groups": ["equipment", "head", "facemask"],
+        "groups": [
+            "equipment",
+            "head",
+            "facemask"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -292,35 +940,145 @@
         },
         "metadata": {
             "wikiId": "Facemask"
+        },
+        "cache": {
+            "name": "Facemask",
+            "value": 200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 5056,
+                "zoom": 480,
+                "rotation_x": 208,
+                "rotation_y": 156,
+                "offset_x": 3,
+                "offset_y": -15
+            },
+            "wear": {
+                "male": [
+                    5104,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5109,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    5095,
+                    -1
+                ],
+                "female_head": [
+                    5098,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    8534,
+                    8485
+                ],
+                [
+                    8390,
+                    8373
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rock_hammer": {
-        "game_id": 4162,
         "examine": "I can even smash stone with this.",
         "tradable": true,
         "weight": 2.267,
         "equippable": false,
         "metadata": {
             "wikiId": "Rock_hammer"
+        },
+        "cache": {
+            "name": "Rock hammer",
+            "value": 500,
+            "members": true,
+            "model": {
+                "inventory": 5059,
+                "zoom": 1460,
+                "rotation_x": 248,
+                "rotation_y": 88,
+                "offset_x": 3,
+                "offset_y": -49
+            },
+            "wear": {
+                "male": [
+                    5113,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5113,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:bag_of_salt": {
-        "game_id": 4161,
         "examine": "A bag of salt.",
         "tradable": true,
         "weight": 0,
         "equippable": false,
         "metadata": {
             "wikiId": "Bag_of_salt"
+        },
+        "cache": {
+            "name": "Bag of salt",
+            "value": 10,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 5048,
+                "zoom": 590,
+                "rotation_x": 120,
+                "rotation_y": 1824,
+                "offset_x": -4,
+                "offset_y": -5
+            },
+            "wear": {
+                "male": [
+                    5110,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5110,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
         }
     },
     "rs:broad_arrows": {
-        "game_id": 4160,
         "examine": "Arrows with a wider than normal tip.",
         "tradable": false,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "arrows"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "arrows"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -352,15 +1110,64 @@
         },
         "metadata": {
             "wikiId": "Broad_arrows"
+        },
+        "cache": {
+            "name": "Broad arrows",
+            "value": 60,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 5049,
+                "zoom": 1330,
+                "rotation_x": 300,
+                "rotation_y": 128,
+                "offset_x": 6,
+                "offset_y": 30
+            },
+            "colours": [
+                [
+                    5012,
+                    5404
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:broad_arrows:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:broad_arrows:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:broad_arrows:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:broad_arrows:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:leaf_bladed_spear": {
-        "game_id": 4158,
         "examine": "A spear with a leaf-shaped point.",
         "tradable": false,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "spear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "spear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -406,15 +1213,52 @@
         },
         "metadata": {
             "wikiId": "Leaf-bladed_spear"
+        },
+        "cache": {
+            "name": "Leaf-bladed spear",
+            "value": 31000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 5057,
+                "rotation_x": 368,
+                "rotation_y": 472,
+                "offset_x": 1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    5111,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5111,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:mirror_shield": {
-        "game_id": 4156,
         "examine": "I can just about see things in this shield's reflection.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "off_hand", "shield"],
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "requirements": {
@@ -446,16 +1290,101 @@
         },
         "metadata": {
             "wikiId": "Mirror_shield"
+        },
+        "cache": {
+            "name": "Mirror shield",
+            "value": 5000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 5058,
+                "zoom": 1910,
+                "rotation_x": 480,
+                "rotation_y": 400,
+                "offset_x": 1
+            },
+            "wear": {
+                "male": [
+                    5112,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5112,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:enchanted_gem": {
-        "game_id": 4155,
         "examine": "I can contact the Slayer Masters with this.",
         "tradable": false,
         "weight": 0.002,
         "equippable": false,
         "metadata": {
             "wikiId": "Enchanted_gem"
+        },
+        "cache": {
+            "name": "Enchanted gem",
+            "members": true,
+            "inventory_options": [
+                "Activate",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2586,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    478,
+                    43241
+                ],
+                [
+                    931,
+                    43606
+                ],
+                [
+                    918,
+                    43548
+                ],
+                [
+                    127,
+                    43606
+                ]
+            ]
         }
     }
 }

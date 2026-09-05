@@ -1,8 +1,41 @@
 {
     "rs:rogues_purse": {
-        "game_id": 1534
+        "cache": {
+            "name": "Rogue's purse",
+            "value": 5,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            }
+        }
     },
     "rs:snake_weed": {
-        "game_id": 1526
+        "cache": {
+            "name": "Snake weed",
+            "value": 5,
+            "members": true,
+            "model": {
+                "inventory": 2440,
+                "zoom": 1170,
+                "rotation_x": 484,
+                "rotation_y": 48,
+                "offset_x": -1,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    26535,
+                    14141
+                ],
+                [
+                    27548,
+                    21293
+                ]
+            ]
+        }
     }
 }

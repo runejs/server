@@ -41,7 +41,8 @@ const ironDagger: WikiItem = {
     weapon: { attack_speed: 4, weapon_type: 'stab_sword' },
 };
 
-const cached = { gameId: 1203, name: 'Iron dagger', value: 35 };
+const cached = { gameId: 1203, key: 'rs:iron_dagger', name: 'Iron dagger', value: 35 };
+const block = { name: 'Iron dagger', value: 35, model: { inventory: 2350 } };
 
 describe('itemKey', () => {
     it('is rs: and the name in snake case', () => {
@@ -62,7 +63,6 @@ describe('draftItem', () => {
         const draft = draftItem({ wiki: ironDagger, cache: cached, existing: [] });
         expect(draft.key).toBe('rs:iron_dagger');
         expect(draft.config).toMatchObject({
-            game_id: 1203,
             examine: 'Short but pointy.',
             tradable: true,
             weight: 0.453,
@@ -101,7 +101,7 @@ describe('draftItem', () => {
             equipment: { ...ironDagger.equipment!, slot: '2h' },
             weapon: { attack_speed: 7, weapon_type: '2h_sword' },
         };
-        const draft = draftItem({ wiki, cache: { gameId: 1319, name: 'Rune 2h sword', value: 1 }, existing: [] });
+        const draft = draftItem({ wiki, cache: { gameId: 1319, key: 'rs:rune_2h_sword', name: 'Rune 2h sword', value: 1 }, existing: [] });
         expect(draft.config.equipment_data?.equipment_slot).toBe('main_hand');
         expect(draft.config.equipment_data?.equipment_type).toBe('two_handed');
         expect(draft.config.equipment_data?.weapon_info?.style).toBe('2h_sword');
@@ -121,13 +121,20 @@ describe('draftItem', () => {
         expect(draft.notes).toContainEqual(expect.stringContaining('equipment_type'));
     });
 
-    it('warns when the id is not in the cache, is named differently, or is already configured', () => {
+    it('warns when no item has the id, or it is named differently', () => {
         expect(draftItem({ wiki: ironDagger, cache: null, existing: [] }).notes[0]).toMatch(/not in the 435 cache/);
         expect(draftItem({ wiki: ironDagger, cache: { ...cached, name: 'Bronze dagger' }, existing: [] }).notes[0]).toMatch(
-            /cache names id 1203 "Bronze dagger"/,
+            /Id 1203 is named "Bronze dagger"/,
         );
-        const existing = [{ key: 'rs:iron_dagger', file: 'equipment/daggers.json' }];
-        expect(draftItem({ wiki: ironDagger, cache: cached, existing }).notes[0]).toMatch(/already configured as rs:iron_dagger/);
+    });
+
+    it('starts from the entry that has the id, keeping its key, preset and cache block', () => {
+        const existing = [{ key: 'rs:dagger_iron', file: 'imported/1000-1499.json', config: { extends: 'rs:dagger_base', cache: block } }];
+        const draft = draftItem({ wiki: ironDagger, cache: cached, existing });
+        expect(draft.key).toBe('rs:dagger_iron');
+        expect(draft.config.cache).toEqual(block);
+        expect(draft.config.extends).toBe('rs:dagger_base');
+        expect(draft.notes[0]).toMatch(/is rs:dagger_iron in imported\/1000-1499.json/);
     });
 
     it('drafts a plain item with no equipment block', () => {
@@ -140,7 +147,7 @@ describe('draftItem', () => {
             equipment: null,
             weapon: null,
         };
-        const draft = draftItem({ wiki, cache: { gameId: 1925, name: 'Bucket', value: 2 }, existing: [] });
+        const draft = draftItem({ wiki, cache: { gameId: 1925, key: 'rs:bucket', name: 'Bucket', value: 2 }, existing: [] });
         expect(draft.config.equippable).toBeUndefined();
         expect(draft.config.equipment_data).toBeUndefined();
         expect(draft.config.groups).toBeUndefined();

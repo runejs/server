@@ -1,0 +1,7328 @@
+{
+    "rs:isafdar_painting": {
+        "cache": {
+            "name": "Isafdar painting",
+            "value": 2000,
+            "members": true,
+            "model": {
+                "inventory": 12308,
+                "zoom": 1503,
+                "rotation_x": 399,
+                "rotation_y": 24,
+                "offset_x": -1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:karamja_painting": {
+        "cache": {
+            "name": "Karamja painting",
+            "value": 2000,
+            "members": true,
+            "model": {
+                "inventory": 12308,
+                "zoom": 1503,
+                "rotation_x": 399,
+                "rotation_y": 24,
+                "offset_x": -1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:lumbridge_painting": {
+        "cache": {
+            "name": "Lumbridge painting",
+            "value": 2000,
+            "members": true,
+            "model": {
+                "inventory": 12308,
+                "zoom": 1503,
+                "rotation_x": 399,
+                "rotation_y": 24,
+                "offset_x": -1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:morytania_painting": {
+        "cache": {
+            "name": "Morytania painting",
+            "value": 2000,
+            "members": true,
+            "model": {
+                "inventory": 12308,
+                "zoom": 1503,
+                "rotation_x": 399,
+                "rotation_y": 24,
+                "offset_x": -1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:small_map": {
+        "cache": {
+            "name": "Small map",
+            "value": 1000,
+            "members": true,
+            "model": {
+                "inventory": 12308,
+                "zoom": 1503,
+                "rotation_x": 399,
+                "rotation_y": 24,
+                "offset_x": -1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:medium_map": {
+        "cache": {
+            "name": "Medium map",
+            "value": 1000,
+            "members": true,
+            "model": {
+                "inventory": 12308,
+                "zoom": 1503,
+                "rotation_x": 399,
+                "rotation_y": 24,
+                "offset_x": -1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:large_map": {
+        "cache": {
+            "name": "Large map",
+            "value": 1000,
+            "members": true,
+            "model": {
+                "inventory": 12308,
+                "zoom": 1503,
+                "rotation_x": 399,
+                "rotation_y": 24,
+                "offset_x": -1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:varrock_teleport": {
+        "cache": {
+            "name": "Varrock teleport",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12325,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:lumbridge_teleport": {
+        "cache": {
+            "name": "Lumbridge teleport",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12322,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:falador_teleport": {
+        "cache": {
+            "name": "Falador teleport",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12321,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:camelot_teleport": {
+        "cache": {
+            "name": "Camelot teleport",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12314,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:ardougne_teleport": {
+        "cache": {
+            "name": "Ardougne teleport",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12311,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:watchtower_t_port": {
+        "cache": {
+            "name": "Watchtower t'port",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12326,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:teleport_to_house": {
+        "cache": {
+            "name": "Teleport to house",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12324,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:bones_to_bananas": {
+        "cache": {
+            "name": "Bones to bananas",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12312,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:bones_to_peaches:8015": {
+        "cache": {
+            "name": "Bones to peaches",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12313,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:enchant_sapphire": {
+        "cache": {
+            "name": "Enchant sapphire",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12320,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:enchant_emerald": {
+        "cache": {
+            "name": "Enchant emerald",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12317,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:enchant_ruby": {
+        "cache": {
+            "name": "Enchant ruby",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12319,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:enchant_diamond": {
+        "cache": {
+            "name": "Enchant diamond",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12315,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:enchant_dragonstn": {
+        "cache": {
+            "name": "Enchant dragonstn.",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12316,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:enchant_onyx": {
+        "cache": {
+            "name": "Enchant onyx",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12318,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:telekinetic_grab": {
+        "cache": {
+            "name": "Telekinetic grab",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                "Break",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12323,
+                "zoom": 465,
+                "rotation_x": 373,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:boxing_ring": {
+        "cache": {
+            "name": "Boxing ring",
+            "model": {
+                "inventory": 12909,
+                "zoom": 2384,
+                "rotation_x": 33,
+                "rotation_y": 585,
+                "offset_x": -8,
+                "offset_y": 25
+            }
+        }
+    },
+    "rs:fencing_ring": {
+        "cache": {
+            "name": "Fencing ring",
+            "model": {
+                "inventory": 12966,
+                "zoom": 2256,
+                "rotation_x": 57,
+                "rotation_y": 564,
+                "offset_x": -8,
+                "offset_y": 25
+            }
+        }
+    },
+    "rs:combat_ring": {
+        "cache": {
+            "name": "Combat ring",
+            "model": {
+                "inventory": 12915,
+                "zoom": 2256,
+                "rotation_x": 66,
+                "rotation_y": 489,
+                "offset_x": 1,
+                "offset_y": 25
+            }
+        }
+    },
+    "rs:ranging_pedestals": {
+        "cache": {
+            "name": "Ranging pedestals",
+            "model": {
+                "inventory": 13129,
+                "zoom": 2384,
+                "rotation_x": 99,
+                "rotation_y": 519,
+                "offset_x": -2,
+                "offset_y": 25
+            }
+        }
+    },
+    "rs:balance_beam": {
+        "cache": {
+            "name": "Balance beam",
+            "model": {
+                "inventory": 12899,
+                "zoom": 2768,
+                "rotation_x": 207,
+                "rotation_y": 264,
+                "offset_x": 3,
+                "offset_y": -48
+            }
+        }
+    },
+    "rs:glove_rack": {
+        "cache": {
+            "name": "Glove rack",
+            "model": {
+                "inventory": 12178,
+                "zoom": 4304,
+                "rotation_x": 195,
+                "rotation_y": 1826,
+                "offset_x": 1,
+                "offset_y": -37
+            }
+        }
+    },
+    "rs:weapons_rack": {
+        "cache": {
+            "name": "Weapons rack",
+            "model": {
+                "inventory": 12178,
+                "zoom": 4304,
+                "rotation_x": 195,
+                "rotation_y": 1826,
+                "offset_x": 1,
+                "offset_y": -37
+            }
+        }
+    },
+    "rs:extra_weapons_rack": {
+        "cache": {
+            "name": "Extra weapons rack",
+            "model": {
+                "inventory": 12178,
+                "zoom": 4304,
+                "rotation_x": 195,
+                "rotation_y": 1826,
+                "offset_x": 1,
+                "offset_y": -37
+            }
+        }
+    },
+    "rs:wooden_bed": {
+        "cache": {
+            "name": "Wooden bed",
+            "model": {
+                "inventory": 12550,
+                "zoom": 3682,
+                "rotation_x": 179,
+                "rotation_y": 1892,
+                "offset_x": -3,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:oak_bed": {
+        "cache": {
+            "name": "Oak bed",
+            "model": {
+                "inventory": 12397,
+                "zoom": 3938,
+                "rotation_x": 179,
+                "rotation_y": 1892,
+                "offset_x": -3,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:large_oak_bed": {
+        "cache": {
+            "name": "Large oak bed",
+            "model": {
+                "inventory": 12395,
+                "zoom": 5602,
+                "rotation_x": 179,
+                "rotation_y": 1892,
+                "offset_x": -3,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:teak_bed": {
+        "cache": {
+            "name": "Teak bed",
+            "model": {
+                "inventory": 12398,
+                "zoom": 3938,
+                "rotation_x": 179,
+                "rotation_y": 1909,
+                "offset_x": -3,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:large_teak_bed": {
+        "cache": {
+            "name": "Large teak bed",
+            "model": {
+                "inventory": 12396,
+                "zoom": 5730,
+                "rotation_x": 179,
+                "rotation_y": 1892,
+                "offset_x": -3,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:4_poster": {
+        "cache": {
+            "name": "4-poster",
+            "model": {
+                "inventory": 12394,
+                "zoom": 5730,
+                "rotation_x": 69,
+                "rotation_y": 1853,
+                "offset_x": -3,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:gilded_4_poster": {
+        "cache": {
+            "name": "Gilded 4-poster",
+            "model": {
+                "inventory": 12393,
+                "zoom": 5730,
+                "rotation_x": 69,
+                "rotation_y": 1853,
+                "offset_x": -3,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:shoe_box": {
+        "cache": {
+            "name": "Shoe box",
+            "model": {
+                "inventory": 11129,
+                "zoom": 2914,
+                "rotation_x": 140,
+                "rotation_y": 1886
+            }
+        }
+    },
+    "rs:oak_drawers": {
+        "cache": {
+            "name": "Oak drawers",
+            "model": {
+                "inventory": 12958,
+                "zoom": 2914,
+                "rotation_x": 140,
+                "rotation_y": 1886
+            }
+        }
+    },
+    "rs:oak_wardrobe": {
+        "cache": {
+            "name": "Oak wardrobe",
+            "model": {
+                "inventory": 11127,
+                "zoom": 4066,
+                "rotation_x": 140,
+                "rotation_y": 1886
+            }
+        }
+    },
+    "rs:teak_drawers": {
+        "cache": {
+            "name": "Teak drawers",
+            "model": {
+                "inventory": 12959,
+                "zoom": 2914,
+                "rotation_x": 140,
+                "rotation_y": 1886
+            }
+        }
+    },
+    "rs:teak_wardrobe": {
+        "cache": {
+            "name": "Teak wardrobe",
+            "model": {
+                "inventory": 11128,
+                "zoom": 4066,
+                "rotation_x": 140,
+                "rotation_y": 1886
+            }
+        }
+    },
+    "rs:mahogany_drobe": {
+        "cache": {
+            "name": "Mahogany 'drobe",
+            "model": {
+                "inventory": 11126,
+                "zoom": 3938,
+                "rotation_x": 140,
+                "rotation_y": 1886,
+                "offset_y": -18
+            }
+        }
+    },
+    "rs:gilded_wardrobe": {
+        "cache": {
+            "name": "Gilded wardrobe",
+            "model": {
+                "inventory": 11125,
+                "zoom": 3938,
+                "rotation_x": 140,
+                "rotation_y": 1886,
+                "offset_y": -18
+            }
+        }
+    },
+    "rs:shaving_stand": {
+        "cache": {
+            "name": "Shaving stand",
+            "model": {
+                "inventory": 12534,
+                "zoom": 2658,
+                "rotation_x": 113,
+                "rotation_y": 45,
+                "offset_x": -5,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:oak_shaving_stand": {
+        "cache": {
+            "name": "Oak shaving stand",
+            "model": {
+                "inventory": 12533,
+                "zoom": 2914,
+                "rotation_x": 113,
+                "rotation_y": 45,
+                "offset_x": -5,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:oak_dresser": {
+        "cache": {
+            "name": "Oak dresser",
+            "model": {
+                "inventory": 12468,
+                "zoom": 3938,
+                "rotation_x": 134,
+                "rotation_y": 1901,
+                "offset_x": -4,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:teak_dresser": {
+        "cache": {
+            "name": "Teak dresser",
+            "model": {
+                "inventory": 12469,
+                "zoom": 4578,
+                "rotation_x": 134,
+                "rotation_y": 1925,
+                "offset_x": -4,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:fancy_teak_dresser": {
+        "cache": {
+            "name": "Fancy teak dresser",
+            "model": {
+                "inventory": 12470,
+                "zoom": 4578,
+                "rotation_x": 134,
+                "rotation_y": 1964,
+                "offset_x": -4,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:mahogany_dresser": {
+        "cache": {
+            "name": "Mahogany dresser",
+            "model": {
+                "inventory": 12467,
+                "zoom": 3810,
+                "rotation_x": 128,
+                "rotation_y": 1961,
+                "offset_x": -4,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:gilded_dresser": {
+        "cache": {
+            "name": "Gilded dresser",
+            "model": {
+                "inventory": 12466,
+                "zoom": 3810,
+                "rotation_x": 128,
+                "rotation_y": 1961,
+                "offset_x": -4,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:oak_clock": {
+        "cache": {
+            "name": "Oak clock",
+            "model": {
+                "inventory": 12974,
+                "zoom": 3810,
+                "rotation_x": 98,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:teak_clock": {
+        "cache": {
+            "name": "Teak clock",
+            "model": {
+                "inventory": 12973,
+                "zoom": 3810,
+                "rotation_x": 98,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:gilded_clock": {
+        "cache": {
+            "name": "Gilded clock",
+            "model": {
+                "inventory": 12972,
+                "zoom": 3810,
+                "rotation_x": 98,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:saradomin_symbol": {
+        "cache": {
+            "name": "Saradomin symbol",
+            "model": {
+                "inventory": 12579,
+                "zoom": 3536,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_x": -1,
+                "offset_y": -3
+            }
+        }
+    },
+    "rs:zamorak_symbol": {
+        "cache": {
+            "name": "Zamorak symbol",
+            "model": {
+                "inventory": 12580,
+                "zoom": 3536,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_x": -1,
+                "offset_y": -3
+            }
+        }
+    },
+    "rs:guthix_symbol": {
+        "cache": {
+            "name": "Guthix symbol",
+            "model": {
+                "inventory": 12578,
+                "zoom": 3536,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_x": -1,
+                "offset_y": -3
+            }
+        }
+    },
+    "rs:saradomin_icon": {
+        "cache": {
+            "name": "Saradomin icon",
+            "model": {
+                "inventory": 12489,
+                "zoom": 3664
+            },
+            "rendering": {
+                "ambient": 25,
+                "contrast": 25
+            }
+        }
+    },
+    "rs:zamorak_icon": {
+        "cache": {
+            "name": "Zamorak icon",
+            "model": {
+                "inventory": 12490,
+                "zoom": 4688
+            },
+            "rendering": {
+                "ambient": 25,
+                "contrast": 25
+            }
+        }
+    },
+    "rs:guthix_icon": {
+        "cache": {
+            "name": "Guthix icon",
+            "model": {
+                "inventory": 12488,
+                "zoom": 4176
+            }
+        }
+    },
+    "rs:icon_of_bob": {
+        "cache": {
+            "name": "Icon of bob",
+            "model": {
+                "inventory": 12487,
+                "zoom": 4176
+            }
+        }
+    },
+    "rs:oak_altar": {
+        "cache": {
+            "name": "Oak altar",
+            "model": {
+                "inventory": 12377,
+                "zoom": 4176,
+                "rotation_x": 124,
+                "rotation_y": 1950,
+                "offset_y": -34
+            }
+        }
+    },
+    "rs:teak_altar": {
+        "cache": {
+            "name": "Teak altar",
+            "model": {
+                "inventory": 12381,
+                "zoom": 4176,
+                "rotation_x": 124,
+                "rotation_y": 1950,
+                "offset_y": -34
+            }
+        }
+    },
+    "rs:cloth_covered_altar": {
+        "cache": {
+            "name": "Cloth covered altar",
+            "model": {
+                "inventory": 12370,
+                "zoom": 4176,
+                "rotation_x": 124,
+                "rotation_y": 1950,
+                "offset_y": -34
+            }
+        }
+    },
+    "rs:mahogany_altar": {
+        "cache": {
+            "name": "Mahogany altar",
+            "model": {
+                "inventory": 12372,
+                "zoom": 4176,
+                "rotation_x": 124,
+                "rotation_y": 1950,
+                "offset_y": -34
+            }
+        }
+    },
+    "rs:limestone_altar": {
+        "cache": {
+            "name": "Limestone altar",
+            "model": {
+                "inventory": 12371,
+                "zoom": 4176,
+                "rotation_x": 124,
+                "rotation_y": 1950,
+                "offset_y": -34
+            }
+        }
+    },
+    "rs:marble_altar": {
+        "cache": {
+            "name": "Marble altar",
+            "model": {
+                "inventory": 12376,
+                "zoom": 4176,
+                "rotation_x": 124,
+                "rotation_y": 1950,
+                "offset_y": -34
+            }
+        }
+    },
+    "rs:gilded_altar": {
+        "cache": {
+            "name": "Gilded altar",
+            "model": {
+                "inventory": 12374,
+                "zoom": 4176,
+                "rotation_x": 124,
+                "rotation_y": 1950,
+                "offset_y": -34
+            }
+        }
+    },
+    "rs:wooden_torches": {
+        "cache": {
+            "name": "Wooden torches",
+            "model": {
+                "inventory": 11323,
+                "zoom": 2256,
+                "rotation_x": 63,
+                "rotation_y": 1895
+            }
+        }
+    },
+    "rs:steel_torches": {
+        "cache": {
+            "name": "Steel torches",
+            "model": {
+                "inventory": 11321,
+                "zoom": 2256,
+                "rotation_x": 63,
+                "rotation_y": 1895
+            }
+        }
+    },
+    "rs:steel_candlesticks": {
+        "cache": {
+            "name": "Steel candlesticks",
+            "model": {
+                "inventory": 11319,
+                "zoom": 2384,
+                "rotation_x": 63,
+                "rotation_y": 1895
+            }
+        }
+    },
+    "rs:gold_candlesticks": {
+        "cache": {
+            "name": "Gold candlesticks",
+            "model": {
+                "inventory": 11318,
+                "zoom": 2384,
+                "rotation_x": 63,
+                "rotation_y": 1895
+            }
+        }
+    },
+    "rs:incense_burners": {
+        "cache": {
+            "name": "Incense burners",
+            "model": {
+                "inventory": 13118,
+                "zoom": 3024,
+                "rotation_x": 63,
+                "rotation_y": 1700
+            }
+        }
+    },
+    "rs:mahogany_burners": {
+        "cache": {
+            "name": "Mahogany burners",
+            "model": {
+                "inventory": 13115,
+                "zoom": 3024,
+                "rotation_x": 117,
+                "rotation_y": 2003
+            }
+        }
+    },
+    "rs:marble_burners": {
+        "cache": {
+            "name": "Marble burners",
+            "model": {
+                "inventory": 13117,
+                "zoom": 3024,
+                "rotation_x": 117,
+                "rotation_y": 2003
+            }
+        }
+    },
+    "rs:shuttered_window": {
+        "cache": {
+            "name": "Shuttered window",
+            "model": {
+                "inventory": 18875,
+                "zoom": 1373,
+                "rotation_x": 464,
+                "offset_x": 3,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:decorative_window": {
+        "cache": {
+            "name": "Decorative window",
+            "model": {
+                "inventory": 18874,
+                "zoom": 1373,
+                "rotation_x": 550,
+                "offset_x": -1,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:stained_glass": {
+        "cache": {
+            "name": "Stained glass",
+            "model": {
+                "inventory": 18876,
+                "zoom": 1373,
+                "rotation_x": 526,
+                "offset_x": 1,
+                "offset_y": 1
+            }
+        }
+    },
+    "rs:windchimes": {
+        "cache": {
+            "name": "Windchimes",
+            "model": {
+                "inventory": 13222,
+                "zoom": 4816,
+                "rotation_x": 51,
+                "rotation_y": 1889,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:bells": {
+        "cache": {
+            "name": "Bells",
+            "model": {
+                "inventory": 13132,
+                "zoom": 4816,
+                "rotation_x": 51,
+                "rotation_y": 1889,
+                "offset_y": -15
+            }
+        }
+    },
+    "rs:organ": {
+        "cache": {
+            "name": "Organ",
+            "model": {
+                "inventory": 12513,
+                "zoom": 4304,
+                "rotation_x": 111,
+                "rotation_y": 1904,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:small_statues": {
+        "cache": {
+            "name": "Small statues",
+            "model": {
+                "inventory": 12574,
+                "zoom": 3408,
+                "rotation_x": 105,
+                "rotation_y": 1859,
+                "offset_y": -7
+            }
+        }
+    },
+    "rs:medium_statues": {
+        "cache": {
+            "name": "Medium statues",
+            "model": {
+                "inventory": 12565,
+                "zoom": 3664,
+                "rotation_x": 105,
+                "rotation_y": 1859,
+                "offset_y": 3
+            }
+        }
+    },
+    "rs:large_statues": {
+        "cache": {
+            "name": "Large statues",
+            "model": {
+                "inventory": 12568,
+                "zoom": 2768,
+                "rotation_x": 135,
+                "rotation_y": 1832,
+                "offset_y": -8
+            }
+        }
+    },
+    "rs:suit_of_armour": {
+        "cache": {
+            "name": "Suit of armour",
+            "model": {
+                "inventory": 12382,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    21662,
+                    43297
+                ],
+                [
+                    21776,
+                    43282
+                ]
+            ]
+        }
+    },
+    "rs:small_portrait": {
+        "cache": {
+            "name": "Small portrait",
+            "model": {
+                "inventory": 12525,
+                "zoom": 1375,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 79
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:minor_head": {
+        "cache": {
+            "name": "Minor head",
+            "model": {
+                "inventory": 12161,
+                "zoom": 1488,
+                "rotation_x": 54,
+                "rotation_y": 1652,
+                "offset_x": 11,
+                "offset_y": 68
+            }
+        }
+    },
+    "rs:medium_head": {
+        "cache": {
+            "name": "Medium head",
+            "model": {
+                "inventory": 12165,
+                "zoom": 1104,
+                "rotation_x": 57,
+                "rotation_y": 1715,
+                "offset_x": 28,
+                "offset_y": 74
+            }
+        }
+    },
+    "rs:major_head": {
+        "cache": {
+            "name": "Major head",
+            "model": {
+                "inventory": 12164,
+                "zoom": 2768,
+                "rotation_x": 150,
+                "rotation_y": 1787,
+                "offset_x": -7,
+                "offset_y": 60
+            },
+            "colours": [
+                [
+                    61,
+                    8
+                ]
+            ]
+        }
+    },
+    "rs:mounted_sword": {
+        "cache": {
+            "name": "Mounted sword",
+            "model": {
+                "inventory": 12167,
+                "zoom": 1247,
+                "rotation_x": 78,
+                "rotation_y": 212,
+                "offset_x": 48,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:small_landscape": {
+        "cache": {
+            "name": "Small landscape",
+            "model": {
+                "inventory": 12500,
+                "zoom": 1631,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 79
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:guild_trophy": {
+        "cache": {
+            "name": "Guild trophy",
+            "model": {
+                "inventory": 12153,
+                "zoom": 919,
+                "rotation_x": 55,
+                "rotation_y": 277,
+                "offset_x": 39,
+                "offset_y": 99
+            }
+        }
+    },
+    "rs:large_portrait": {
+        "cache": {
+            "name": "Large portrait",
+            "model": {
+                "inventory": 12526,
+                "zoom": 1503,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 79
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:large_landscape": {
+        "cache": {
+            "name": "Large landscape",
+            "model": {
+                "inventory": 12498,
+                "zoom": 1759,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 75
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:rune_display_case": {
+        "cache": {
+            "name": "Rune display case",
+            "model": {
+                "inventory": 12462,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:low_level_plants": {
+        "cache": {
+            "name": "Low-level plants",
+            "model": {
+                "inventory": 12941,
+                "zoom": 3152,
+                "rotation_x": 78,
+                "rotation_y": 2021,
+                "offset_x": 12,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:mid_level_plants": {
+        "cache": {
+            "name": "Mid-level plants",
+            "model": {
+                "inventory": 12942,
+                "zoom": 3792,
+                "rotation_x": 168,
+                "rotation_y": 2012,
+                "offset_x": -1,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:high_level_plants": {
+        "cache": {
+            "name": "High-level plants",
+            "model": {
+                "inventory": 12943,
+                "zoom": 3792,
+                "rotation_x": 168,
+                "rotation_y": 2012,
+                "offset_x": -1,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:rope_bell_pull": {
+        "cache": {
+            "name": "Rope bell-pull",
+            "model": {
+                "inventory": 12902,
+                "zoom": 2384,
+                "rotation_x": 6,
+                "rotation_y": 1763,
+                "offset_x": -3,
+                "offset_y": 48
+            }
+        }
+    },
+    "rs:bell_pull": {
+        "cache": {
+            "name": "Bell-pull",
+            "model": {
+                "inventory": 12903,
+                "zoom": 2384,
+                "rotation_x": 6,
+                "rotation_y": 1763,
+                "offset_x": -20,
+                "offset_y": 48
+            }
+        }
+    },
+    "rs:posh_bell_pull": {
+        "cache": {
+            "name": "Posh bell-pull",
+            "model": {
+                "inventory": 12904,
+                "zoom": 2384,
+                "rotation_x": 6,
+                "rotation_y": 1763,
+                "offset_x": -20,
+                "offset_y": 48
+            }
+        }
+    },
+    "rs:oak_decoration": {
+        "cache": {
+            "name": "Oak decoration",
+            "model": {
+                "inventory": 12172,
+                "rotation_x": 12,
+                "rotation_y": 279,
+                "offset_x": 48,
+                "offset_y": 73
+            }
+        }
+    },
+    "rs:teak_decoration": {
+        "cache": {
+            "name": "Teak decoration",
+            "model": {
+                "inventory": 12173,
+                "rotation_x": 12,
+                "rotation_y": 279,
+                "offset_x": 36,
+                "offset_y": 75
+            }
+        }
+    },
+    "rs:gilded_decoration": {
+        "cache": {
+            "name": "Gilded decoration",
+            "model": {
+                "inventory": 12171,
+                "zoom": 1744,
+                "rotation_x": 24,
+                "rotation_y": 264,
+                "offset_x": 41,
+                "offset_y": 79
+            }
+        }
+    },
+    "rs:round_shield": {
+        "cache": {
+            "name": "Round shield",
+            "model": {
+                "inventory": 13021,
+                "zoom": 1616,
+                "rotation_x": 2042,
+                "rotation_y": 444,
+                "offset_x": 12,
+                "offset_y": 51
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
+    },
+    "rs:square_shield": {
+        "cache": {
+            "name": "Square shield",
+            "model": {
+                "inventory": 13053,
+                "zoom": 1744,
+                "rotation_x": 2042,
+                "rotation_y": 444,
+                "offset_x": 12,
+                "offset_y": 46
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
+    },
+    "rs:kite_shield": {
+        "cache": {
+            "name": "Kite shield",
+            "model": {
+                "inventory": 13005,
+                "zoom": 1872,
+                "rotation_x": 6,
+                "rotation_y": 420,
+                "offset_x": 12,
+                "offset_y": 46
+            },
+            "rendering": {
+                "ambient": 30
+            }
+        }
+    },
+    "rs:wooden_bench": {
+        "cache": {
+            "name": "Wooden bench",
+            "model": {
+                "inventory": 12408,
+                "zoom": 2512,
+                "rotation_x": 99,
+                "rotation_y": 1871,
+                "offset_x": 15,
+                "offset_y": 11
+            }
+        }
+    },
+    "rs:oak_bench": {
+        "cache": {
+            "name": "Oak bench",
+            "model": {
+                "inventory": 12406,
+                "zoom": 2768,
+                "rotation_x": 99,
+                "rotation_y": 1871,
+                "offset_x": 15,
+                "offset_y": 11
+            }
+        }
+    },
+    "rs:carved_oak_bench": {
+        "cache": {
+            "name": "Carved oak bench",
+            "model": {
+                "inventory": 12402,
+                "zoom": 2768,
+                "rotation_x": 99,
+                "rotation_y": 1871,
+                "offset_x": 15,
+                "offset_y": 11
+            }
+        }
+    },
+    "rs:teak_dining_bench": {
+        "cache": {
+            "name": "Teak dining bench",
+            "model": {
+                "inventory": 12407,
+                "zoom": 2768,
+                "rotation_x": 99,
+                "rotation_y": 1871,
+                "offset_x": 15,
+                "offset_y": 11
+            }
+        }
+    },
+    "rs:carved_teak_bench": {
+        "cache": {
+            "name": "Carved teak bench",
+            "model": {
+                "inventory": 12403,
+                "zoom": 2768,
+                "rotation_x": 99,
+                "rotation_y": 1871,
+                "offset_x": 15,
+                "offset_y": 11
+            }
+        }
+    },
+    "rs:mahogany_bench": {
+        "cache": {
+            "name": "Mahogany bench",
+            "model": {
+                "inventory": 12405,
+                "zoom": 2768,
+                "rotation_x": 99,
+                "rotation_y": 1871,
+                "offset_x": 15,
+                "offset_y": 11
+            }
+        }
+    },
+    "rs:gilded_bench": {
+        "cache": {
+            "name": "Gilded bench",
+            "model": {
+                "inventory": 12404,
+                "zoom": 2768,
+                "rotation_x": 99,
+                "rotation_y": 1871,
+                "offset_x": 15,
+                "offset_y": 11
+            }
+        }
+    },
+    "rs:wood_dining_table": {
+        "cache": {
+            "name": "Wood dining table",
+            "model": {
+                "inventory": 12461,
+                "zoom": 6736,
+                "rotation_x": 132,
+                "rotation_y": 1424,
+                "offset_x": -9
+            }
+        }
+    },
+    "rs:oak_dining_table": {
+        "cache": {
+            "name": "Oak dining table",
+            "model": {
+                "inventory": 12459,
+                "zoom": 6224,
+                "rotation_x": 135,
+                "rotation_y": 1406,
+                "offset_x": -9
+            }
+        }
+    },
+    "rs:carved_oak_table": {
+        "cache": {
+            "name": "Carved oak table",
+            "model": {
+                "inventory": 12454,
+                "zoom": 6224,
+                "rotation_x": 135,
+                "rotation_y": 1406,
+                "offset_x": -9
+            }
+        }
+    },
+    "rs:teak_table": {
+        "cache": {
+            "name": "Teak table",
+            "model": {
+                "inventory": 12460,
+                "zoom": 6480,
+                "rotation_x": 129,
+                "rotation_y": 1454,
+                "offset_x": -9
+            }
+        }
+    },
+    "rs:carved_teak_table": {
+        "cache": {
+            "name": "Carved teak table",
+            "model": {
+                "inventory": 12455,
+                "zoom": 6480,
+                "rotation_x": 129,
+                "rotation_y": 1454,
+                "offset_x": -9
+            }
+        }
+    },
+    "rs:mahogany_table": {
+        "cache": {
+            "name": "Mahogany table",
+            "model": {
+                "inventory": 12456,
+                "zoom": 5712,
+                "rotation_x": 90,
+                "rotation_y": 1403,
+                "offset_x": -9
+            }
+        }
+    },
+    "rs:opulent_table": {
+        "cache": {
+            "name": "Opulent table",
+            "model": {
+                "inventory": 12458,
+                "zoom": 5712,
+                "rotation_x": 90,
+                "rotation_y": 1403,
+                "offset_x": -9
+            }
+        }
+    },
+    "rs:oak_door": {
+        "cache": {
+            "name": "Oak door",
+            "model": {
+                "inventory": 12206,
+                "zoom": 4304,
+                "rotation_x": 129,
+                "rotation_y": 327,
+                "offset_x": -1,
+                "offset_y": 15
+            }
+        }
+    },
+    "rs:steel_plated_door": {
+        "cache": {
+            "name": "Steel-plated door",
+            "model": {
+                "inventory": 12207,
+                "zoom": 4304,
+                "rotation_x": 129,
+                "rotation_y": 327,
+                "offset_x": -1,
+                "offset_y": 15
+            }
+        }
+    },
+    "rs:marble_door": {
+        "cache": {
+            "name": "Marble door",
+            "model": {
+                "inventory": 12205,
+                "zoom": 4304,
+                "rotation_x": 129,
+                "rotation_y": 327,
+                "offset_x": -1,
+                "offset_y": 15
+            }
+        }
+    },
+    "rs:decorative_blood": {
+        "cache": {
+            "name": "Decorative blood",
+            "model": {
+                "inventory": 12471,
+                "zoom": 3664,
+                "rotation_x": 78,
+                "rotation_y": 537,
+                "offset_x": -16,
+                "offset_y": 16
+            }
+        }
+    },
+    "rs:decorative_pipe": {
+        "cache": {
+            "name": "Decorative pipe",
+            "model": {
+                "inventory": 12472,
+                "zoom": 1744,
+                "rotation_x": 75,
+                "rotation_y": 528,
+                "offset_x": -2,
+                "offset_y": 41
+            }
+        }
+    },
+    "rs:hanging_skeleton": {
+        "cache": {
+            "name": "Hanging skeleton",
+            "model": {
+                "inventory": 12473,
+                "zoom": 3024,
+                "rotation_x": 357,
+                "rotation_y": 303,
+                "offset_x": 12,
+                "offset_y": -72
+            }
+        }
+    },
+    "rs:candles": {
+        "cache": {
+            "name": "Candles",
+            "model": {
+                "inventory": 12608,
+                "zoom": 1248,
+                "rotation_x": 49,
+                "rotation_y": 210,
+                "offset_x": 40,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:torches": {
+        "cache": {
+            "name": "Torches",
+            "model": {
+                "inventory": 11821,
+                "zoom": 1248,
+                "rotation_x": 49,
+                "rotation_y": 210,
+                "offset_x": 40,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:skull_torches": {
+        "cache": {
+            "name": "Skull torches",
+            "model": {
+                "inventory": 12609,
+                "zoom": 1248,
+                "rotation_x": 76,
+                "rotation_y": 81,
+                "offset_x": 46,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:skeleton_guard": {
+        "cache": {
+            "name": "Skeleton guard",
+            "model": {
+                "inventory": 2944,
+                "zoom": 3152,
+                "rotation_x": 204,
+                "rotation_y": 1823,
+                "offset_x": -1,
+                "offset_y": -16
+            },
+            "colours": [
+                [
+                    68,
+                    43076
+                ],
+                [
+                    9152,
+                    8125
+                ],
+                [
+                    5231,
+                    7386
+                ]
+            ]
+        }
+    },
+    "rs:guard_dog": {
+        "cache": {
+            "name": "Guard dog",
+            "model": {
+                "inventory": 2936,
+                "zoom": 1744,
+                "rotation_x": 204,
+                "rotation_y": 1823,
+                "offset_x": -1,
+                "offset_y": -16
+            },
+            "colours": [
+                [
+                    45,
+                    5272
+                ],
+                [
+                    16,
+                    5392
+                ],
+                [
+                    8,
+                    3594
+                ],
+                [
+                    9137,
+                    5272
+                ]
+            ]
+        }
+    },
+    "rs:hobgoblin_guard": {
+        "cache": {
+            "name": "Hobgoblin guard",
+            "model": {
+                "inventory": 14109,
+                "zoom": 2512,
+                "rotation_x": 204,
+                "rotation_y": 1823,
+                "offset_x": -2,
+                "offset_y": -50
+            },
+            "colours": [
+                [
+                    28,
+                    5392
+                ],
+                [
+                    6554,
+                    3619
+                ],
+                [
+                    6808,
+                    4510
+                ],
+                [
+                    8078,
+                    4510
+                ],
+                [
+                    5309,
+                    5392
+                ]
+            ]
+        }
+    },
+    "rs:baby_red_dragon": {
+        "cache": {
+            "name": "Baby red dragon",
+            "model": {
+                "inventory": 2998,
+                "zoom": 3536,
+                "rotation_x": 204,
+                "rotation_y": 1823,
+                "offset_x": 15,
+                "offset_y": -37
+            },
+            "colours": [
+                [
+                    70,
+                    571
+                ],
+                [
+                    61,
+                    687
+                ],
+                [
+                    53,
+                    931
+                ],
+                [
+                    41,
+                    2221
+                ]
+            ]
+        }
+    },
+    "rs:huge_spider": {
+        "cache": {
+            "name": "Huge spider",
+            "model": {
+                "inventory": 2884,
+                "zoom": 2256,
+                "rotation_x": 204,
+                "rotation_y": 1823,
+                "offset_x": -1,
+                "offset_y": -36
+            },
+            "colours": [
+                [
+                    8128,
+                    2964
+                ],
+                [
+                    10258,
+                    6028
+                ]
+            ]
+        }
+    },
+    "rs:troll_guard": {
+        "cache": {
+            "name": "Troll guard",
+            "model": {
+                "inventory": 3758,
+                "zoom": 1104,
+                "rotation_x": 78,
+                "rotation_y": 1817,
+                "offset_x": -17,
+                "offset_y": 97
+            }
+        }
+    },
+    "rs:hellhound": {
+        "cache": {
+            "name": "Hellhound",
+            "model": {
+                "inventory": 2997,
+                "zoom": 4304,
+                "rotation_x": 156,
+                "rotation_y": 1820,
+                "offset_x": -1,
+                "offset_y": -36
+            }
+        }
+    },
+    "rs:demon": {
+        "cache": {
+            "name": "Demon",
+            "model": {
+                "inventory": 17402,
+                "zoom": 2256,
+                "rotation_x": 53,
+                "rotation_y": 1883,
+                "offset_x": -20,
+                "offset_y": -23
+            }
+        }
+    },
+    "rs:kalphite_soldier": {
+        "cache": {
+            "name": "Kalphite soldier",
+            "model": {
+                "inventory": 3851,
+                "zoom": 4097,
+                "rotation_x": 346,
+                "rotation_y": 165,
+                "offset_x": -7,
+                "offset_y": 32
+            }
+        }
+    },
+    "rs:tok_xil": {
+        "cache": {
+            "name": "Tok-xil",
+            "model": {
+                "inventory": 9332,
+                "zoom": 4304,
+                "rotation_y": 1812,
+                "offset_x": 4,
+                "offset_y": 67
+            }
+        }
+    },
+    "rs:dagannoth": {
+        "cache": {
+            "name": "Dagannoth",
+            "model": {
+                "inventory": 4587,
+                "zoom": 5265,
+                "rotation_x": 72,
+                "rotation_y": 1877,
+                "offset_x": -1,
+                "offset_y": -9
+            }
+        }
+    },
+    "rs:steel_dragon": {
+        "cache": {
+            "name": "Steel dragon",
+            "model": {
+                "inventory": 14299,
+                "zoom": 2541,
+                "rotation_x": 83,
+                "rotation_y": 1826,
+                "offset_x": -97,
+                "offset_y": 9
+            }
+        }
+    },
+    "rs:spike_trap": {
+        "cache": {
+            "name": "Spike trap",
+            "model": {
+                "inventory": 13194,
+                "zoom": 2256,
+                "rotation_x": 174,
+                "rotation_y": 2036,
+                "offset_x": -1,
+                "offset_y": -16
+            }
+        }
+    },
+    "rs:man_trap": {
+        "cache": {
+            "name": "Man trap",
+            "model": {
+                "inventory": 13130,
+                "zoom": 2256,
+                "rotation_x": 174,
+                "rotation_y": 2036,
+                "offset_x": -1,
+                "offset_y": -16
+            }
+        }
+    },
+    "rs:tangle_vine": {
+        "cache": {
+            "name": "Tangle vine",
+            "model": {
+                "inventory": 13133,
+                "zoom": 4816,
+                "rotation_x": 117,
+                "rotation_y": 1676,
+                "offset_x": -1,
+                "offset_y": -16
+            }
+        }
+    },
+    "rs:marble_trap": {
+        "cache": {
+            "name": "Marble trap",
+            "model": {
+                "inventory": 13131,
+                "zoom": 2256,
+                "rotation_x": 174,
+                "rotation_y": 2036,
+                "offset_x": -1,
+                "offset_y": -16
+            }
+        }
+    },
+    "rs:teleport_trap": {
+        "cache": {
+            "name": "Teleport trap",
+            "model": {
+                "inventory": 13198,
+                "rotation_x": 537,
+                "rotation_y": 698,
+                "offset_x": 3
+            }
+        }
+    },
+    "rs:wooden_crate": {
+        "cache": {
+            "name": "Wooden crate",
+            "model": {
+                "inventory": 12152,
+                "zoom": 2640,
+                "rotation_x": 114,
+                "rotation_y": 1883
+            }
+        }
+    },
+    "rs:oak_chest": {
+        "cache": {
+            "name": "Oak chest",
+            "model": {
+                "inventory": 12146,
+                "zoom": 2640,
+                "rotation_x": 114,
+                "rotation_y": 1883
+            }
+        }
+    },
+    "rs:teak_chest": {
+        "cache": {
+            "name": "Teak chest",
+            "model": {
+                "inventory": 12150,
+                "zoom": 2640,
+                "rotation_x": 114,
+                "rotation_y": 1883
+            }
+        }
+    },
+    "rs:mahogany_chest": {
+        "cache": {
+            "name": "Mahogany chest",
+            "model": {
+                "inventory": 11204,
+                "zoom": 2640,
+                "rotation_x": 114,
+                "rotation_y": 1883
+            }
+        }
+    },
+    "rs:magic_chest": {
+        "cache": {
+            "name": "Magic chest",
+            "model": {
+                "inventory": 11123,
+                "zoom": 2640,
+                "rotation_x": 114,
+                "rotation_y": 1883
+            }
+        }
+    },
+    "rs:clay_attack_stone": {
+        "cache": {
+            "name": "Clay attack stone",
+            "model": {
+                "inventory": 13213,
+                "zoom": 3408,
+                "rotation_x": 120,
+                "rotation_y": 1277
+            },
+            "colours": [
+                [
+                    10295,
+                    6707
+                ]
+            ]
+        }
+    },
+    "rs:attack_stone": {
+        "cache": {
+            "name": "Attack stone",
+            "model": {
+                "inventory": 13213,
+                "zoom": 3408,
+                "rotation_x": 120,
+                "rotation_y": 1277
+            }
+        }
+    },
+    "rs:marble_att_stone": {
+        "cache": {
+            "name": "Marble att. stone",
+            "model": {
+                "inventory": 13213,
+                "zoom": 3408,
+                "rotation_x": 120,
+                "rotation_y": 1277
+            },
+            "colours": [
+                [
+                    10295,
+                    9327
+                ]
+            ]
+        }
+    },
+    "rs:magical_balance_1": {
+        "cache": {
+            "name": "Magical balance 1",
+            "model": {
+                "inventory": 12960,
+                "zoom": 2256
+            }
+        }
+    },
+    "rs:magical_balance_2": {
+        "cache": {
+            "name": "Magical balance 2",
+            "model": {
+                "inventory": 12960,
+                "zoom": 1488
+            }
+        }
+    },
+    "rs:magical_balance_3": {
+        "cache": {
+            "name": "Magical balance 3",
+            "model": {
+                "inventory": 12960,
+                "zoom": 1104
+            }
+        }
+    },
+    "rs:jester": {
+        "cache": {
+            "name": "Jester",
+            "model": {
+                "inventory": 13120,
+                "zoom": 2768,
+                "rotation_x": 189,
+                "rotation_y": 1979,
+                "offset_y": -43
+            }
+        }
+    },
+    "rs:treasure_hunt": {
+        "cache": {
+            "name": "Treasure hunt",
+            "model": {
+                "inventory": 12474,
+                "zoom": 4304,
+                "rotation_x": 93,
+                "rotation_y": 2030,
+                "offset_x": -2,
+                "offset_y": -23
+            }
+        }
+    },
+    "rs:hangman_game": {
+        "cache": {
+            "name": "Hangman game",
+            "model": {
+                "inventory": 12975,
+                "zoom": 4176,
+                "rotation_x": 135,
+                "rotation_y": 1919,
+                "offset_x": -10
+            }
+        }
+    },
+    "rs:hoop_and_stick": {
+        "cache": {
+            "name": "Hoop and stick",
+            "model": {
+                "inventory": 13196,
+                "zoom": 2896,
+                "rotation_x": 153,
+                "rotation_y": 1871,
+                "offset_x": -4,
+                "offset_y": -6
+            }
+        }
+    },
+    "rs:dartboard": {
+        "cache": {
+            "name": "Dartboard",
+            "model": {
+                "inventory": 12955,
+                "zoom": 2128,
+                "offset_x": -1,
+                "offset_y": 47
+            }
+        }
+    },
+    "rs:archery_target": {
+        "cache": {
+            "name": "Archery target",
+            "model": {
+                "inventory": 12896,
+                "rotation_x": 162,
+                "rotation_y": 1886,
+                "offset_x": 10,
+                "offset_y": 12
+            }
+        }
+    },
+    "rs:oak_prize_chest": {
+        "cache": {
+            "name": "Oak prize chest",
+            "model": {
+                "inventory": 12146,
+                "zoom": 2512,
+                "rotation_x": 135,
+                "rotation_y": 1874
+            }
+        }
+    },
+    "rs:teak_prize_chest": {
+        "cache": {
+            "name": "Teak prize chest",
+            "model": {
+                "inventory": 12150,
+                "zoom": 2512,
+                "rotation_x": 135,
+                "rotation_y": 1874
+            }
+        }
+    },
+    "rs:mahogany_chest:8167": {
+        "cache": {
+            "name": "Mahogany chest",
+            "model": {
+                "inventory": 11204,
+                "zoom": 2512,
+                "rotation_x": 135,
+                "rotation_y": 1874
+            }
+        }
+    },
+    "rs:exit_portal": {
+        "cache": {
+            "name": "Exit portal",
+            "model": {
+                "inventory": 11234,
+                "zoom": 5840,
+                "rotation_x": 96,
+                "rotation_y": 1961,
+                "offset_x": -1,
+                "offset_y": -18
+            }
+        }
+    },
+    "rs:decorative_rock": {
+        "cache": {
+            "name": "Decorative rock",
+            "model": {
+                "inventory": 12917,
+                "zoom": 5456,
+                "rotation_x": 210,
+                "rotation_y": 1880,
+                "offset_y": -100
+            }
+        }
+    },
+    "rs:pond": {
+        "cache": {
+            "name": "Pond",
+            "model": {
+                "inventory": 12919,
+                "zoom": 4048,
+                "rotation_x": 161,
+                "rotation_y": 1883
+            }
+        }
+    },
+    "rs:imp_statue": {
+        "cache": {
+            "name": "Imp statue",
+            "model": {
+                "inventory": 13190,
+                "zoom": 1744,
+                "rotation_x": 132,
+                "rotation_y": 1064
+            }
+        }
+    },
+    "rs:dungeon_entrance": {
+        "cache": {
+            "name": "Dungeon entrance",
+            "model": {
+                "inventory": 12923,
+                "zoom": 5584,
+                "rotation_x": 126,
+                "rotation_y": 1943,
+                "offset_x": 2,
+                "offset_y": -61
+            }
+        }
+    },
+    "rs:tree": {
+        "cache": {
+            "name": "Tree",
+            "model": {
+                "inventory": 12944,
+                "zoom": 9168,
+                "rotation_x": 198,
+                "rotation_y": 1904,
+                "offset_x": 4,
+                "offset_y": -83
+            }
+        }
+    },
+    "rs:nice_tree": {
+        "cache": {
+            "name": "Nice tree",
+            "model": {
+                "inventory": 12946,
+                "zoom": 7056,
+                "rotation_x": 1865,
+                "rotation_y": 1628,
+                "offset_x": -20,
+                "offset_y": 9
+            }
+        }
+    },
+    "rs:oak_tree": {
+        "cache": {
+            "name": "Oak tree",
+            "model": {
+                "inventory": 12931,
+                "zoom": 6992,
+                "rotation_x": 2024,
+                "rotation_y": 1994,
+                "offset_x": -22,
+                "offset_y": -2
+            }
+        }
+    },
+    "rs:willow_tree": {
+        "cache": {
+            "name": "Willow tree",
+            "model": {
+                "inventory": 12948,
+                "zoom": 8656,
+                "rotation_x": 2042,
+                "rotation_y": 2018,
+                "offset_x": -20,
+                "offset_y": -18
+            }
+        }
+    },
+    "rs:maple_tree": {
+        "cache": {
+            "name": "Maple tree",
+            "model": {
+                "inventory": 12929,
+                "zoom": 6992,
+                "rotation_x": 126,
+                "rotation_y": 1754,
+                "offset_x": -20,
+                "offset_y": -30
+            }
+        }
+    },
+    "rs:yew_tree": {
+        "cache": {
+            "name": "Yew tree",
+            "model": {
+                "inventory": 12950,
+                "zoom": 8912,
+                "rotation_x": 120,
+                "rotation_y": 1826,
+                "offset_x": -20,
+                "offset_y": -30
+            }
+        }
+    },
+    "rs:magic_tree": {
+        "cache": {
+            "name": "Magic tree",
+            "model": {
+                "inventory": 12927,
+                "zoom": 7120,
+                "rotation_x": 1874,
+                "rotation_y": 1802,
+                "offset_x": -19,
+                "offset_y": 22
+            }
+        }
+    },
+    "rs:plant": {
+        "cache": {
+            "name": "Plant",
+            "model": {
+                "inventory": 12938,
+                "zoom": 3152,
+                "rotation_x": 78,
+                "rotation_y": 2021,
+                "offset_x": 12,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:small_fern": {
+        "cache": {
+            "name": "Small fern",
+            "model": {
+                "inventory": 12939,
+                "zoom": 3792,
+                "rotation_x": 168,
+                "rotation_y": 2012,
+                "offset_x": -1,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:fern": {
+        "cache": {
+            "name": "Fern",
+            "model": {
+                "inventory": 12940,
+                "zoom": 5968,
+                "rotation_x": 279,
+                "rotation_y": 96,
+                "offset_x": -21,
+                "offset_y": 94
+            }
+        }
+    },
+    "rs:dock_leaf": {
+        "cache": {
+            "name": "Dock leaf",
+            "model": {
+                "inventory": 12941,
+                "zoom": 3152,
+                "rotation_x": 78,
+                "rotation_y": 2021,
+                "offset_x": 12,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:thistle": {
+        "cache": {
+            "name": "Thistle",
+            "model": {
+                "inventory": 12942,
+                "zoom": 3792,
+                "rotation_x": 168,
+                "rotation_y": 2012,
+                "offset_x": -1,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:reeds": {
+        "cache": {
+            "name": "Reeds",
+            "model": {
+                "inventory": 12943,
+                "zoom": 3792,
+                "rotation_x": 168,
+                "rotation_y": 2012,
+                "offset_x": -1,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:fern:8186": {
+        "cache": {
+            "name": "Fern",
+            "model": {
+                "inventory": 12932,
+                "zoom": 3152,
+                "rotation_x": 78,
+                "rotation_y": 2021,
+                "offset_x": 12,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:bush": {
+        "cache": {
+            "name": "Bush",
+            "model": {
+                "inventory": 12933,
+                "zoom": 3792,
+                "rotation_x": 168,
+                "rotation_y": 2012,
+                "offset_x": -1,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:tall_plant": {
+        "cache": {
+            "name": "Tall plant",
+            "model": {
+                "inventory": 12934,
+                "zoom": 5968,
+                "rotation_x": 279,
+                "rotation_y": 96,
+                "offset_x": -21,
+                "offset_y": 94
+            }
+        }
+    },
+    "rs:short_plant": {
+        "cache": {
+            "name": "Short plant",
+            "model": {
+                "inventory": 12935,
+                "zoom": 3152,
+                "rotation_x": 78,
+                "rotation_y": 2021,
+                "offset_x": 12,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:large_leaf_plant": {
+        "cache": {
+            "name": "Large-leaf plant",
+            "model": {
+                "inventory": 12936,
+                "zoom": 3792,
+                "rotation_x": 168,
+                "rotation_y": 2012,
+                "offset_x": -1,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:huge_plant": {
+        "cache": {
+            "name": "Huge plant",
+            "model": {
+                "inventory": 12937,
+                "zoom": 5968,
+                "rotation_x": 279,
+                "rotation_y": 96,
+                "offset_x": -21,
+                "offset_y": 94
+            }
+        }
+    },
+    "rs:gazebo": {
+        "cache": {
+            "name": "Gazebo",
+            "model": {
+                "inventory": 13186,
+                "zoom": 3664,
+                "rotation_x": 216,
+                "rotation_y": 1646,
+                "offset_x": -1,
+                "offset_y": -49
+            }
+        }
+    },
+    "rs:small_fountain": {
+        "cache": {
+            "name": "Small fountain",
+            "model": {
+                "inventory": 13185,
+                "zoom": 3664,
+                "rotation_x": 192,
+                "rotation_y": 435,
+                "offset_x": -9,
+                "offset_y": 13
+            }
+        }
+    },
+    "rs:large_fountain": {
+        "cache": {
+            "name": "Large fountain",
+            "model": {
+                "inventory": 13149,
+                "zoom": 5456,
+                "rotation_x": 189,
+                "rotation_y": 426,
+                "offset_x": -10,
+                "offset_y": -100
+            }
+        }
+    },
+    "rs:posh_fountain": {
+        "cache": {
+            "name": "Posh fountain",
+            "model": {
+                "inventory": 13191,
+                "zoom": 4304,
+                "rotation_x": 204,
+                "rotation_y": 1529,
+                "offset_x": -2,
+                "offset_y": -22
+            }
+        }
+    },
+    "rs:boundary_stones": {
+        "cache": {
+            "name": "Boundary stones",
+            "model": {
+                "inventory": 13150,
+                "zoom": 2128,
+                "rotation_x": 174,
+                "rotation_y": 366,
+                "offset_x": 23,
+                "offset_y": 74
+            }
+        }
+    },
+    "rs:wooden_fence": {
+        "cache": {
+            "name": "Wooden fence",
+            "model": {
+                "inventory": 13152,
+                "zoom": 2768,
+                "rotation_x": 138,
+                "rotation_y": 1358,
+                "offset_x": -32,
+                "offset_y": -44
+            }
+        }
+    },
+    "rs:stone_wall": {
+        "cache": {
+            "name": "Stone wall",
+            "model": {
+                "inventory": 13156,
+                "zoom": 3280,
+                "rotation_x": 138,
+                "rotation_y": 1358,
+                "offset_x": -32,
+                "offset_y": -44
+            }
+        }
+    },
+    "rs:iron_railings": {
+        "cache": {
+            "name": "Iron railings",
+            "model": {
+                "inventory": 13159,
+                "zoom": 4816,
+                "rotation_x": 135,
+                "rotation_y": 1355,
+                "offset_x": -42,
+                "offset_y": -85
+            }
+        }
+    },
+    "rs:picket_fence": {
+        "cache": {
+            "name": "Picket fence",
+            "model": {
+                "inventory": 13154,
+                "zoom": 2768,
+                "rotation_x": 138,
+                "rotation_y": 1364,
+                "offset_x": -32,
+                "offset_y": -44
+            }
+        }
+    },
+    "rs:garden_fence": {
+        "cache": {
+            "name": "Garden fence",
+            "model": {
+                "inventory": 13161,
+                "zoom": 4688,
+                "rotation_x": 138,
+                "rotation_y": 1364,
+                "offset_x": -32,
+                "offset_y": -44
+            }
+        }
+    },
+    "rs:marble_wall": {
+        "cache": {
+            "name": "Marble wall",
+            "model": {
+                "inventory": 13163,
+                "zoom": 2384,
+                "rotation_x": 138,
+                "rotation_y": 1364,
+                "offset_x": -24,
+                "offset_y": -45
+            }
+        }
+    },
+    "rs:thorny_hedge": {
+        "cache": {
+            "name": "Thorny hedge",
+            "model": {
+                "inventory": 13172,
+                "zoom": 2128,
+                "rotation_x": 114,
+                "rotation_y": 1889,
+                "offset_x": -10,
+                "offset_y": -3
+            }
+        }
+    },
+    "rs:nice_hedge": {
+        "cache": {
+            "name": "Nice hedge",
+            "model": {
+                "inventory": 13173,
+                "zoom": 2128,
+                "rotation_x": 108,
+                "rotation_y": 285,
+                "offset_x": -2
+            }
+        }
+    },
+    "rs:small_box_hedge": {
+        "cache": {
+            "name": "Small box hedge",
+            "model": {
+                "inventory": 13174,
+                "zoom": 2512,
+                "rotation_x": 108,
+                "rotation_y": 285,
+                "offset_x": -2,
+                "offset_y": 2
+            }
+        }
+    },
+    "rs:topiary_hedge": {
+        "cache": {
+            "name": "Topiary hedge",
+            "model": {
+                "inventory": 13168,
+                "zoom": 1360,
+                "rotation_x": 48,
+                "rotation_y": 45,
+                "offset_x": -1,
+                "offset_y": 67
+            }
+        }
+    },
+    "rs:fancy_hedge": {
+        "cache": {
+            "name": "Fancy hedge",
+            "model": {
+                "inventory": 13175,
+                "zoom": 2640,
+                "rotation_x": 108,
+                "rotation_y": 285,
+                "offset_x": -2,
+                "offset_y": 2
+            }
+        }
+    },
+    "rs:tall_fancy_hedge": {
+        "cache": {
+            "name": "Tall fancy hedge",
+            "model": {
+                "inventory": 13170,
+                "zoom": 2896,
+                "rotation_x": 180,
+                "rotation_y": 276,
+                "offset_x": -2,
+                "offset_y": -9
+            }
+        }
+    },
+    "rs:tall_box_hedge": {
+        "cache": {
+            "name": "Tall box hedge",
+            "model": {
+                "inventory": 13177,
+                "zoom": 3664,
+                "rotation_x": 180,
+                "rotation_y": 276,
+                "offset_x": -2,
+                "offset_y": -9
+            }
+        }
+    },
+    "rs:rosemary:8210": {
+        "cache": {
+            "name": "Rosemary",
+            "model": {
+                "inventory": 13143,
+                "zoom": 3408,
+                "rotation_x": 240,
+                "rotation_y": 1961
+            }
+        }
+    },
+    "rs:daffodils": {
+        "cache": {
+            "name": "Daffodils",
+            "model": {
+                "inventory": 13145,
+                "zoom": 3408,
+                "rotation_x": 249,
+                "rotation_y": 1823
+            }
+        }
+    },
+    "rs:bluebells": {
+        "cache": {
+            "name": "Bluebells",
+            "model": {
+                "inventory": 13147,
+                "zoom": 2256,
+                "rotation_x": 255,
+                "rotation_y": 1910
+            }
+        }
+    },
+    "rs:sunflower": {
+        "cache": {
+            "name": "Sunflower",
+            "model": {
+                "inventory": 13137,
+                "zoom": 2896,
+                "rotation_x": 240,
+                "rotation_y": 150
+            }
+        }
+    },
+    "rs:marigolds:8214": {
+        "cache": {
+            "name": "Marigolds",
+            "model": {
+                "inventory": 13139,
+                "zoom": 2128,
+                "rotation_x": 240,
+                "rotation_y": 150,
+                "offset_x": -4,
+                "offset_y": 13
+            }
+        }
+    },
+    "rs:roses": {
+        "cache": {
+            "name": "Roses",
+            "model": {
+                "inventory": 13141,
+                "zoom": 3024,
+                "rotation_x": 189,
+                "rotation_y": 138,
+                "offset_y": -45
+            }
+        }
+    },
+    "rs:firepit": {
+        "cache": {
+            "name": "Firepit",
+            "model": {
+                "inventory": 14101,
+                "zoom": 2384,
+                "rotation_x": 165,
+                "rotation_y": 1685,
+                "offset_x": -2,
+                "offset_y": -10
+            }
+        }
+    },
+    "rs:firepit_with_hook": {
+        "cache": {
+            "name": "Firepit with hook",
+            "model": {
+                "inventory": 14101,
+                "zoom": 2384,
+                "rotation_x": 165,
+                "rotation_y": 1685,
+                "offset_x": -2,
+                "offset_y": -10
+            }
+        }
+    },
+    "rs:fireplace_with_pot": {
+        "cache": {
+            "name": "Fireplace with pot",
+            "model": {
+                "inventory": 14101,
+                "zoom": 2384,
+                "rotation_x": 165,
+                "rotation_y": 1685,
+                "offset_x": -2,
+                "offset_y": -10
+            }
+        }
+    },
+    "rs:small_oven": {
+        "cache": {
+            "name": "Small oven",
+            "model": {
+                "inventory": 14100,
+                "zoom": 3408,
+                "rotation_x": 48,
+                "rotation_y": 288,
+                "offset_x": 8
+            }
+        }
+    },
+    "rs:large_oven": {
+        "cache": {
+            "name": "Large oven",
+            "model": {
+                "inventory": 12629,
+                "zoom": 3920,
+                "rotation_x": 51,
+                "rotation_y": 303,
+                "offset_x": 5,
+                "offset_y": -10
+            }
+        }
+    },
+    "rs:steel_range": {
+        "cache": {
+            "name": "Steel range",
+            "model": {
+                "inventory": 12616,
+                "zoom": 3408,
+                "rotation_x": 138,
+                "rotation_y": 228,
+                "offset_x": -11,
+                "offset_y": -46
+            }
+        }
+    },
+    "rs:fancy_range": {
+        "cache": {
+            "name": "Fancy range",
+            "model": {
+                "inventory": 12632,
+                "zoom": 3792,
+                "rotation_x": 138,
+                "rotation_y": 228,
+                "offset_x": -2,
+                "offset_y": -46
+            }
+        }
+    },
+    "rs:wooden_shelves_1": {
+        "cache": {
+            "name": "Wooden shelves 1",
+            "model": {
+                "inventory": 12548,
+                "rotation_x": 111,
+                "rotation_y": 285,
+                "offset_x": 30,
+                "offset_y": 85
+            }
+        }
+    },
+    "rs:wooden_shelves_2": {
+        "cache": {
+            "name": "Wooden shelves 2",
+            "model": {
+                "inventory": 12538,
+                "rotation_x": 111,
+                "rotation_y": 285,
+                "offset_x": 30,
+                "offset_y": 85
+            }
+        }
+    },
+    "rs:wooden_shelves_3": {
+        "cache": {
+            "name": "Wooden shelves 3",
+            "model": {
+                "inventory": 12543,
+                "rotation_x": 111,
+                "rotation_y": 285,
+                "offset_x": 30,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:oak_shelves_1": {
+        "cache": {
+            "name": "Oak shelves 1",
+            "model": {
+                "inventory": 12537,
+                "rotation_x": 111,
+                "rotation_y": 285,
+                "offset_x": 30,
+                "offset_y": 91
+            }
+        }
+    },
+    "rs:oak_shelves_2": {
+        "cache": {
+            "name": "Oak shelves 2",
+            "model": {
+                "inventory": 12541,
+                "rotation_x": 111,
+                "rotation_y": 285,
+                "offset_x": 30,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:teak_shelves_1": {
+        "cache": {
+            "name": "Teak shelves 1",
+            "model": {
+                "inventory": 12542,
+                "rotation_x": 111,
+                "rotation_y": 285,
+                "offset_x": 30,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:teak_shelves_2": {
+        "cache": {
+            "name": "Teak shelves 2",
+            "model": {
+                "inventory": 12539,
+                "rotation_x": 111,
+                "rotation_y": 285,
+                "offset_x": 30,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:pump_and_drain": {
+        "cache": {
+            "name": "Pump and drain",
+            "model": {
+                "inventory": 13219,
+                "zoom": 4560,
+                "rotation_x": 240,
+                "rotation_y": 360,
+                "offset_x": -11,
+                "offset_y": -100
+            }
+        }
+    },
+    "rs:pump_and_tub": {
+        "cache": {
+            "name": "Pump and tub",
+            "model": {
+                "inventory": 13221,
+                "zoom": 4176,
+                "rotation_x": 246,
+                "rotation_y": 354,
+                "offset_x": -26,
+                "offset_y": -97
+            }
+        }
+    },
+    "rs:sink": {
+        "cache": {
+            "name": "Sink",
+            "model": {
+                "inventory": 13220,
+                "zoom": 4560,
+                "rotation_x": 246,
+                "rotation_y": 354,
+                "offset_x": -14,
+                "offset_y": -96
+            }
+        }
+    },
+    "rs:wooden_larder": {
+        "cache": {
+            "name": "Wooden larder",
+            "model": {
+                "inventory": 12504,
+                "zoom": 5200,
+                "rotation_x": 120,
+                "rotation_y": 1904,
+                "offset_x": -4
+            }
+        }
+    },
+    "rs:oak_larder": {
+        "cache": {
+            "name": "Oak larder",
+            "model": {
+                "inventory": 12502,
+                "zoom": 5200,
+                "rotation_x": 120,
+                "rotation_y": 1904,
+                "offset_x": -4
+            }
+        }
+    },
+    "rs:teak_larder": {
+        "cache": {
+            "name": "Teak larder",
+            "model": {
+                "inventory": 12503,
+                "zoom": 5200,
+                "rotation_x": 120,
+                "rotation_y": 1904,
+                "offset_x": -4
+            }
+        }
+    },
+    "rs:cat_blanket": {
+        "cache": {
+            "name": "Cat blanket",
+            "model": {
+                "inventory": 12521,
+                "zoom": 2512,
+                "rotation_x": 189,
+                "rotation_y": 1898,
+                "offset_x": -4,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:cat_basket": {
+        "cache": {
+            "name": "Cat basket",
+            "model": {
+                "inventory": 12520,
+                "zoom": 2512,
+                "rotation_x": 189,
+                "rotation_y": 1898,
+                "offset_x": -4,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:cushioned_basket": {
+        "cache": {
+            "name": "Cushioned basket",
+            "model": {
+                "inventory": 12522,
+                "zoom": 2512,
+                "rotation_x": 189,
+                "rotation_y": 1898,
+                "offset_x": -4,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:beer_barrel": {
+        "cache": {
+            "name": "Beer barrel",
+            "model": {
+                "inventory": 12388,
+                "zoom": 3920,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_y": -7
+            }
+        }
+    },
+    "rs:cider_barrel": {
+        "cache": {
+            "name": "Cider barrel",
+            "model": {
+                "inventory": 12389,
+                "zoom": 3920,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_y": -7
+            }
+        }
+    },
+    "rs:asgarnian_ale:8241": {
+        "cache": {
+            "name": "Asgarnian ale",
+            "model": {
+                "inventory": 12386,
+                "zoom": 3920,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_y": -7
+            }
+        }
+    },
+    "rs:greenman_s_ale:8242": {
+        "cache": {
+            "name": "Greenman's ale",
+            "model": {
+                "inventory": 12387,
+                "zoom": 3920,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_y": -7
+            }
+        }
+    },
+    "rs:dragon_bitter:8243": {
+        "cache": {
+            "name": "Dragon bitter",
+            "model": {
+                "inventory": 12384,
+                "zoom": 3920,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_y": -7
+            }
+        }
+    },
+    "rs:chef_s_delight:8244": {
+        "cache": {
+            "name": "Chef's delight",
+            "model": {
+                "inventory": 12385,
+                "zoom": 3920,
+                "rotation_x": 96,
+                "rotation_y": 1910,
+                "offset_y": -7
+            }
+        }
+    },
+    "rs:null": {
+        "cache": {
+            "name": "Null",
+            "model": {
+                "inventory": 1495
+            }
+        }
+    },
+    "rs:wood_kitchen_table": {
+        "cache": {
+            "name": "Wood kitchen table",
+            "model": {
+                "inventory": 12581,
+                "zoom": 5712,
+                "rotation_x": 138,
+                "rotation_y": 1853
+            }
+        }
+    },
+    "rs:oak_kitchen_table": {
+        "cache": {
+            "name": "Oak kitchen table",
+            "model": {
+                "inventory": 12491,
+                "zoom": 5712,
+                "rotation_x": 138,
+                "rotation_y": 1853
+            }
+        }
+    },
+    "rs:teak_kitchen_table": {
+        "cache": {
+            "name": "Teak kitchen table",
+            "model": {
+                "inventory": 12492,
+                "zoom": 5712,
+                "rotation_x": 138,
+                "rotation_y": 1853
+            }
+        }
+    },
+    "rs:oak_staircase": {
+        "cache": {
+            "name": "Oak staircase",
+            "model": {
+                "inventory": 12552,
+                "zoom": 5328,
+                "rotation_x": 48,
+                "rotation_y": 1871
+            }
+        }
+    },
+    "rs:oak_staircase:8250": {
+        "cache": {
+            "name": "Oak staircase",
+            "model": {
+                "inventory": 12552,
+                "zoom": 5328,
+                "rotation_x": 48,
+                "rotation_y": 1871
+            }
+        }
+    },
+    "rs:oak_staircase:8251": {
+        "cache": {
+            "name": "Oak staircase",
+            "model": {
+                "inventory": 12552,
+                "zoom": 5328,
+                "rotation_x": 48,
+                "rotation_y": 1871
+            }
+        }
+    },
+    "rs:teak_staircase": {
+        "cache": {
+            "name": "Teak staircase",
+            "model": {
+                "inventory": 12553,
+                "zoom": 5328,
+                "rotation_x": 48,
+                "rotation_y": 1871
+            }
+        }
+    },
+    "rs:teak_staircase:8253": {
+        "cache": {
+            "name": "Teak staircase",
+            "model": {
+                "inventory": 12553,
+                "zoom": 5328,
+                "rotation_x": 48,
+                "rotation_y": 1871
+            }
+        }
+    },
+    "rs:teak_staircase:8254": {
+        "cache": {
+            "name": "Teak staircase",
+            "model": {
+                "inventory": 12553,
+                "zoom": 5328,
+                "rotation_x": 48,
+                "rotation_y": 1871
+            }
+        }
+    },
+    "rs:marble_staircase": {
+        "cache": {
+            "name": "Marble staircase",
+            "model": {
+                "inventory": 12551,
+                "zoom": 5328,
+                "rotation_x": 2039,
+                "rotation_y": 1904,
+                "offset_x": -2,
+                "offset_y": 2
+            }
+        }
+    },
+    "rs:marble_staircase:8256": {
+        "cache": {
+            "name": "Marble staircase",
+            "model": {
+                "inventory": 12551,
+                "zoom": 5328,
+                "rotation_x": 2039,
+                "rotation_y": 1904,
+                "offset_x": -2,
+                "offset_y": 2
+            }
+        }
+    },
+    "rs:marble_staircase:8257": {
+        "cache": {
+            "name": "Marble staircase",
+            "model": {
+                "inventory": 12551,
+                "zoom": 5328,
+                "rotation_x": 2039,
+                "rotation_y": 1904,
+                "offset_x": -2,
+                "offset_y": 2
+            }
+        }
+    },
+    "rs:spiral_staircase": {
+        "cache": {
+            "name": "Spiral staircase",
+            "model": {
+                "inventory": 12554,
+                "zoom": 4432
+            }
+        }
+    },
+    "rs:marble_spiral": {
+        "cache": {
+            "name": "Marble spiral",
+            "model": {
+                "inventory": 12555,
+                "zoom": 4432,
+                "rotation_x": 2000,
+                "rotation_y": 3
+            }
+        }
+    },
+    "rs:crawling_hand:8260": {
+        "cache": {
+            "name": "Crawling hand",
+            "model": {
+                "inventory": 12162,
+                "zoom": 2384,
+                "rotation_x": 183,
+                "rotation_y": 270,
+                "offset_x": -13,
+                "offset_y": -9
+            }
+        }
+    },
+    "rs:cockatrice_head:8261": {
+        "cache": {
+            "name": "Cockatrice head",
+            "model": {
+                "inventory": 12161,
+                "zoom": 1488,
+                "rotation_x": 54,
+                "rotation_y": 1652,
+                "offset_x": 11,
+                "offset_y": 68
+            }
+        }
+    },
+    "rs:basilisk_head:8262": {
+        "cache": {
+            "name": "Basilisk head",
+            "model": {
+                "inventory": 12160,
+                "zoom": 1488,
+                "rotation_x": 54,
+                "rotation_y": 1655,
+                "offset_x": 18,
+                "offset_y": 65
+            }
+        }
+    },
+    "rs:kurask_head:8263": {
+        "cache": {
+            "name": "Kurask head",
+            "model": {
+                "inventory": 12165,
+                "zoom": 1104,
+                "rotation_x": 57,
+                "rotation_y": 1715,
+                "offset_x": 28,
+                "offset_y": 74
+            }
+        }
+    },
+    "rs:abyssal_head:8264": {
+        "cache": {
+            "name": "Abyssal head",
+            "model": {
+                "inventory": 12159,
+                "zoom": 2128,
+                "rotation_x": 57,
+                "rotation_y": 1715,
+                "offset_x": 13,
+                "offset_y": 53
+            }
+        }
+    },
+    "rs:kbd_heads:8265": {
+        "cache": {
+            "name": "Kbd heads",
+            "model": {
+                "inventory": 12164,
+                "zoom": 2768,
+                "rotation_x": 150,
+                "rotation_y": 1787,
+                "offset_x": -7,
+                "offset_y": 60
+            },
+            "colours": [
+                [
+                    61,
+                    8
+                ]
+            ]
+        }
+    },
+    "rs:kq_head:8266": {
+        "cache": {
+            "name": "Kq head",
+            "model": {
+                "inventory": 12163,
+                "zoom": 2640,
+                "rotation_x": 150,
+                "rotation_y": 1787,
+                "offset_x": 5,
+                "offset_y": 66
+            }
+        }
+    },
+    "rs:mounted_bass": {
+        "cache": {
+            "name": "Mounted bass",
+            "model": {
+                "inventory": 12155,
+                "zoom": 1616,
+                "rotation_x": 69,
+                "rotation_y": 1790,
+                "offset_x": 29,
+                "offset_y": 76
+            }
+        }
+    },
+    "rs:mounted_swordfish": {
+        "cache": {
+            "name": "Mounted swordfish",
+            "model": {
+                "inventory": 12157,
+                "zoom": 1616,
+                "rotation_x": 69,
+                "rotation_y": 1790,
+                "offset_x": 33,
+                "offset_y": 76
+            }
+        }
+    },
+    "rs:mounted_shark": {
+        "cache": {
+            "name": "Mounted shark",
+            "model": {
+                "inventory": 12156,
+                "rotation_x": 69,
+                "rotation_y": 1790,
+                "offset_x": 33,
+                "offset_y": 66
+            }
+        }
+    },
+    "rs:mithril_armour": {
+        "cache": {
+            "name": "Mithril armour",
+            "model": {
+                "inventory": 12382,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    21662,
+                    43297
+                ],
+                [
+                    21776,
+                    43282
+                ]
+            ]
+        }
+    },
+    "rs:adamantite_armour": {
+        "cache": {
+            "name": "Adamantite armour",
+            "model": {
+                "inventory": 12382,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:runite_armour": {
+        "cache": {
+            "name": "Runite armour",
+            "model": {
+                "inventory": 12382,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    21662,
+                    36133
+                ],
+                [
+                    21776,
+                    37270
+                ]
+            ]
+        }
+    },
+    "rs:cw_armour_1": {
+        "cache": {
+            "name": "Cw armour 1",
+            "model": {
+                "inventory": 12383,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    61,
+                    937
+                ],
+                [
+                    41,
+                    127
+                ]
+            ]
+        }
+    },
+    "rs:cw_armour_2": {
+        "cache": {
+            "name": "Cw armour 2",
+            "model": {
+                "inventory": 12383,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    937,
+                    94
+                ],
+                [
+                    43945,
+                    43449
+                ]
+            ]
+        }
+    },
+    "rs:cw_armour_3": {
+        "cache": {
+            "name": "Cw armour 3",
+            "model": {
+                "inventory": 12383,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    937,
+                    10929
+                ],
+                [
+                    43945,
+                    43280
+                ]
+            ]
+        }
+    },
+    "rs:rune_case_1": {
+        "cache": {
+            "name": "Rune case 1",
+            "model": {
+                "inventory": 12462,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:rune_case_2": {
+        "cache": {
+            "name": "Rune case 2",
+            "model": {
+                "inventory": 12462,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:rune_case_3": {
+        "cache": {
+            "name": "Rune case 3",
+            "model": {
+                "inventory": 12462,
+                "zoom": 3024,
+                "rotation_x": 180,
+                "rotation_y": 1808,
+                "offset_x": -1,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:silverlight:8279": {
+        "cache": {
+            "name": "Silverlight",
+            "model": {
+                "inventory": 12167,
+                "zoom": 1247,
+                "rotation_x": 78,
+                "rotation_y": 212,
+                "offset_x": 48,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:excalibur:8280": {
+        "cache": {
+            "name": "Excalibur",
+            "model": {
+                "inventory": 12166,
+                "zoom": 1247,
+                "rotation_x": 78,
+                "rotation_y": 212,
+                "offset_x": 48,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:darklight:8281": {
+        "cache": {
+            "name": "Darklight",
+            "model": {
+                "inventory": 12167,
+                "zoom": 1247,
+                "rotation_x": 78,
+                "rotation_y": 212,
+                "offset_x": 48,
+                "offset_y": 100
+            },
+            "colours": [
+                [
+                    47168,
+                    268
+                ],
+                [
+                    11200,
+                    24
+                ]
+            ]
+        }
+    },
+    "rs:anti_dragon_shield:8282": {
+        "cache": {
+            "name": "Anti-dragon shield",
+            "model": {
+                "inventory": 12154,
+                "zoom": 1887,
+                "rotation_x": 78,
+                "rotation_y": 212,
+                "offset_x": 48,
+                "offset_y": 84
+            }
+        }
+    },
+    "rs:amulet_of_glory:8283": {
+        "cache": {
+            "name": "Amulet of glory",
+            "model": {
+                "inventory": 12153,
+                "zoom": 919,
+                "rotation_x": 55,
+                "rotation_y": 277,
+                "offset_x": 39,
+                "offset_y": 99
+            }
+        }
+    },
+    "rs:cape_of_legends:8284": {
+        "cache": {
+            "name": "Cape of legends",
+            "model": {
+                "inventory": 12158,
+                "zoom": 2640,
+                "rotation_x": 21,
+                "rotation_y": 429,
+                "rotation_z": 28,
+                "offset_x": 19,
+                "offset_y": 34
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:king_arthur": {
+        "cache": {
+            "name": "King arthur",
+            "model": {
+                "inventory": 12525,
+                "zoom": 1375,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 79
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:elena": {
+        "cache": {
+            "name": "Elena",
+            "model": {
+                "inventory": 12523,
+                "zoom": 1375,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 79
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:giant_dwarf": {
+        "cache": {
+            "name": "Giant dwarf",
+            "model": {
+                "inventory": 12524,
+                "zoom": 1375,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 79
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:miscellanians": {
+        "cache": {
+            "name": "Miscellanians",
+            "model": {
+                "inventory": 12526,
+                "zoom": 1503,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 79
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:lumbridge": {
+        "cache": {
+            "name": "Lumbridge",
+            "model": {
+                "inventory": 12500,
+                "zoom": 1631,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 79
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:the_desert": {
+        "cache": {
+            "name": "The desert",
+            "model": {
+                "inventory": 12497,
+                "zoom": 1631,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 75
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:morytania": {
+        "cache": {
+            "name": "Morytania",
+            "model": {
+                "inventory": 12501,
+                "zoom": 1759,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 75
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:karamja": {
+        "cache": {
+            "name": "Karamja",
+            "model": {
+                "inventory": 12499,
+                "zoom": 1759,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 75
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:isafdar": {
+        "cache": {
+            "name": "Isafdar",
+            "model": {
+                "inventory": 12498,
+                "zoom": 1759,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 40,
+                "offset_y": 75
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:small_map:8294": {
+        "cache": {
+            "name": "Small map",
+            "model": {
+                "inventory": 12175,
+                "zoom": 1759,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 42,
+                "offset_y": 58
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:medium_map:8295": {
+        "cache": {
+            "name": "Medium map",
+            "model": {
+                "inventory": 12177,
+                "zoom": 1759,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 42,
+                "offset_y": 58
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:large_map:8296": {
+        "cache": {
+            "name": "Large map",
+            "model": {
+                "inventory": 12176,
+                "zoom": 1759,
+                "rotation_x": 42,
+                "rotation_y": 260,
+                "offset_x": 42,
+                "offset_y": 58
+            },
+            "rendering": {
+                "ambient": 100,
+                "contrast": 100
+            }
+        }
+    },
+    "rs:oak_cage": {
+        "cache": {
+            "name": "Oak cage",
+            "model": {
+                "inventory": 12428,
+                "zoom": 4304,
+                "rotation_x": 135,
+                "rotation_y": 351,
+                "offset_y": 24
+            }
+        }
+    },
+    "rs:oak_and_steel_cage": {
+        "cache": {
+            "name": "Oak and steel cage",
+            "model": {
+                "inventory": 12423,
+                "zoom": 4176,
+                "rotation_x": 135,
+                "rotation_y": 351,
+                "offset_y": 24
+            }
+        }
+    },
+    "rs:steel_cage": {
+        "cache": {
+            "name": "Steel cage",
+            "model": {
+                "inventory": 12438,
+                "zoom": 4304,
+                "rotation_x": 135,
+                "rotation_y": 351,
+                "offset_y": 24
+            }
+        }
+    },
+    "rs:spiked_cage": {
+        "cache": {
+            "name": "Spiked cage",
+            "model": {
+                "inventory": 12433,
+                "zoom": 4304,
+                "rotation_x": 135,
+                "rotation_y": 351,
+                "offset_y": 24
+            }
+        }
+    },
+    "rs:bone_cage": {
+        "cache": {
+            "name": "Bone cage",
+            "model": {
+                "inventory": 12418,
+                "zoom": 3920,
+                "rotation_x": 135,
+                "rotation_y": 351,
+                "offset_y": 24
+            }
+        }
+    },
+    "rs:spikes": {
+        "cache": {
+            "name": "Spikes",
+            "model": {
+                "inventory": 12518,
+                "zoom": 2512,
+                "rotation_x": 189,
+                "rotation_y": 1931,
+                "offset_y": -22
+            }
+        }
+    },
+    "rs:tentacle_pool": {
+        "cache": {
+            "name": "Tentacle pool",
+            "model": {
+                "inventory": 12515,
+                "zoom": 3280,
+                "rotation_x": 201,
+                "rotation_y": 324
+            }
+        }
+    },
+    "rs:flame_pit": {
+        "cache": {
+            "name": "Flame pit",
+            "model": {
+                "inventory": 12615,
+                "zoom": 2512,
+                "rotation_x": 189,
+                "rotation_y": 1931,
+                "offset_x": -5,
+                "offset_y": -32
+            }
+        }
+    },
+    "rs:rocnar": {
+        "cache": {
+            "name": "Rocnar",
+            "model": {
+                "inventory": 13224,
+                "zoom": 4432,
+                "rotation_x": 87,
+                "rotation_y": 1841,
+                "offset_x": 8,
+                "offset_y": -7
+            }
+        }
+    },
+    "rs:oak_ladder": {
+        "cache": {
+            "name": "Oak ladder",
+            "model": {
+                "inventory": 12495,
+                "zoom": 4432,
+                "rotation_x": 222,
+                "rotation_y": 1847
+            }
+        }
+    },
+    "rs:teak_ladder": {
+        "cache": {
+            "name": "Teak ladder",
+            "model": {
+                "inventory": 12496,
+                "zoom": 4432,
+                "rotation_x": 222,
+                "rotation_y": 1847
+            }
+        }
+    },
+    "rs:mahogany_ladder": {
+        "cache": {
+            "name": "Mahogany ladder",
+            "model": {
+                "inventory": 12494,
+                "zoom": 4432,
+                "rotation_x": 222,
+                "rotation_y": 1847
+            }
+        }
+    },
+    "rs:crude_wooden_chair": {
+        "cache": {
+            "name": "Crude wooden chair",
+            "model": {
+                "inventory": 12443,
+                "zoom": 3152,
+                "rotation_x": 123,
+                "rotation_y": 1883,
+                "offset_y": -9
+            }
+        }
+    },
+    "rs:wooden_chair": {
+        "cache": {
+            "name": "Wooden chair",
+            "model": {
+                "inventory": 12450,
+                "zoom": 3152,
+                "rotation_x": 123,
+                "rotation_y": 1883,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ]
+        }
+    },
+    "rs:rocking_chair": {
+        "cache": {
+            "name": "Rocking chair",
+            "model": {
+                "inventory": 12448,
+                "zoom": 3152,
+                "rotation_x": 123,
+                "rotation_y": 1883,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    12393,
+                    11187
+                ]
+            ]
+        }
+    },
+    "rs:oak_chair": {
+        "cache": {
+            "name": "Oak chair",
+            "model": {
+                "inventory": 12446,
+                "zoom": 3152,
+                "rotation_x": 123,
+                "rotation_y": 1883,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    12393,
+                    6067
+                ]
+            ]
+        }
+    },
+    "rs:oak_armchair": {
+        "cache": {
+            "name": "Oak armchair",
+            "model": {
+                "inventory": 12447,
+                "zoom": 3152,
+                "rotation_x": 123,
+                "rotation_y": 1883,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    12393,
+                    947
+                ]
+            ]
+        }
+    },
+    "rs:teak_armchair": {
+        "cache": {
+            "name": "Teak armchair",
+            "model": {
+                "inventory": 12449,
+                "zoom": 3152,
+                "rotation_x": 123,
+                "rotation_y": 1883,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    12393,
+                    55219
+                ]
+            ]
+        }
+    },
+    "rs:mahogany_armchair": {
+        "cache": {
+            "name": "Mahogany armchair",
+            "model": {
+                "inventory": 12444,
+                "zoom": 3152,
+                "rotation_x": 123,
+                "rotation_y": 1883,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    12393,
+                    43955
+                ]
+            ]
+        }
+    },
+    "rs:brown_rug": {
+        "cache": {
+            "name": "Brown rug",
+            "model": {
+                "inventory": 11818,
+                "zoom": 1762,
+                "rotation_x": 332,
+                "rotation_y": 1290,
+                "offset_x": -4,
+                "offset_y": -100
+            }
+        }
+    },
+    "rs:rug": {
+        "cache": {
+            "name": "Rug",
+            "model": {
+                "inventory": 12390,
+                "zoom": 1762,
+                "rotation_x": 332,
+                "rotation_y": 1290,
+                "offset_x": -4,
+                "offset_y": -100
+            }
+        }
+    },
+    "rs:opulent_rug": {
+        "cache": {
+            "name": "Opulent rug",
+            "model": {
+                "inventory": 12527,
+                "zoom": 2086,
+                "rotation_x": 332,
+                "rotation_y": 1290,
+                "offset_x": -1,
+                "offset_y": -72
+            }
+        }
+    },
+    "rs:wooden_bookcase": {
+        "cache": {
+            "name": "Wooden bookcase",
+            "model": {
+                "inventory": 12415,
+                "zoom": 4304,
+                "rotation_x": 162,
+                "rotation_y": 276,
+                "offset_x": 11,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:oak_bookcase": {
+        "cache": {
+            "name": "Oak bookcase",
+            "model": {
+                "inventory": 12410,
+                "zoom": 4304,
+                "rotation_x": 162,
+                "rotation_y": 276,
+                "offset_x": 11,
+                "offset_y": -20
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ]
+        }
+    },
+    "rs:mahogany_b_kcase": {
+        "cache": {
+            "name": "Mahogany b'kcase",
+            "model": {
+                "inventory": 12409,
+                "zoom": 4304,
+                "rotation_x": 162,
+                "rotation_y": 276,
+                "offset_x": 11,
+                "offset_y": -20
+            },
+            "colours": [
+                [
+                    12393,
+                    11187
+                ]
+            ]
+        }
+    },
+    "rs:torn_curtains": {
+        "cache": {
+            "name": "Torn curtains",
+            "model": {
+                "inventory": 12453,
+                "rotation_x": 99,
+                "rotation_y": 345,
+                "offset_x": 23,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:curtains": {
+        "cache": {
+            "name": "Curtains",
+            "model": {
+                "inventory": 12451,
+                "rotation_x": 99,
+                "rotation_y": 345,
+                "offset_x": 24,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:opulent_curtains": {
+        "cache": {
+            "name": "Opulent curtains",
+            "model": {
+                "inventory": 12452,
+                "rotation_x": 99,
+                "rotation_y": 345,
+                "offset_x": 24,
+                "offset_y": 100
+            }
+        }
+    },
+    "rs:clay_fireplace": {
+        "cache": {
+            "name": "Clay fireplace",
+            "model": {
+                "inventory": 12610,
+                "zoom": 3920,
+                "rotation_x": 105,
+                "rotation_y": 279,
+                "offset_x": 14,
+                "offset_y": -10
+            }
+        }
+    },
+    "rs:stone_fireplace": {
+        "cache": {
+            "name": "Stone fireplace",
+            "model": {
+                "inventory": 12612,
+                "zoom": 4816,
+                "rotation_x": 105,
+                "rotation_y": 279,
+                "offset_x": -8,
+                "offset_y": -12
+            }
+        }
+    },
+    "rs:marble_fireplace": {
+        "cache": {
+            "name": "Marble fireplace",
+            "model": {
+                "inventory": 12614,
+                "zoom": 4816,
+                "rotation_x": 105,
+                "rotation_y": 279,
+                "offset_x": -8,
+                "offset_y": -12
+            }
+        }
+    },
+    "rs:teak_portal": {
+        "cache": {
+            "name": "Teak portal",
+            "model": {
+                "inventory": 11240,
+                "zoom": 4681,
+                "rotation_x": 108,
+                "rotation_y": 1898,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:mahogany_portal": {
+        "cache": {
+            "name": "Mahogany portal",
+            "model": {
+                "inventory": 11235,
+                "zoom": 4681,
+                "rotation_x": 108,
+                "rotation_y": 1898,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:marble_portal": {
+        "cache": {
+            "name": "Marble portal",
+            "model": {
+                "inventory": 11237,
+                "zoom": 4681,
+                "rotation_x": 108,
+                "rotation_y": 1898,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:teleport_focus": {
+        "cache": {
+            "name": "Teleport focus",
+            "model": {
+                "inventory": 13199,
+                "zoom": 5459,
+                "rotation_x": 225,
+                "rotation_y": 1877,
+                "offset_x": 1,
+                "offset_y": -65
+            }
+        }
+    },
+    "rs:greater_focus": {
+        "cache": {
+            "name": "Greater focus",
+            "model": {
+                "inventory": 13200,
+                "zoom": 5459,
+                "rotation_x": 225,
+                "rotation_y": 1877,
+                "offset_x": 1,
+                "offset_y": -65
+            }
+        }
+    },
+    "rs:scrying_pool": {
+        "cache": {
+            "name": "Scrying pool",
+            "model": {
+                "inventory": 13192,
+                "zoom": 5459,
+                "rotation_x": 225,
+                "rotation_y": 1877,
+                "offset_x": 1,
+                "offset_y": -65
+            }
+        }
+    },
+    "rs:oak_lectern": {
+        "cache": {
+            "name": "Oak lectern",
+            "ground_options": [
+                "Study",
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12511,
+                "zoom": 2512,
+                "rotation_x": 165,
+                "rotation_y": 1880,
+                "offset_x": 9,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:eagle_lectern": {
+        "cache": {
+            "name": "Eagle lectern",
+            "ground_options": [
+                "Study",
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12509,
+                "zoom": 2512,
+                "rotation_x": 165,
+                "rotation_y": 1880,
+                "offset_x": 9,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:demon_lectern": {
+        "cache": {
+            "name": "Demon lectern",
+            "ground_options": [
+                "Study",
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12506,
+                "zoom": 2512,
+                "rotation_x": 165,
+                "rotation_y": 1880,
+                "offset_x": 9,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:teak_eagle_lectern": {
+        "cache": {
+            "name": "Teak eagle lectern",
+            "ground_options": [
+                "Study",
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12510,
+                "zoom": 2512,
+                "rotation_x": 165,
+                "rotation_y": 1880,
+                "offset_x": 9,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:teak_demon_lectern": {
+        "cache": {
+            "name": "Teak demon lectern",
+            "ground_options": [
+                "Study",
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12507,
+                "zoom": 2512,
+                "rotation_x": 165,
+                "rotation_y": 1880,
+                "offset_x": 9,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:mahogany_eagle": {
+        "cache": {
+            "name": "Mahogany eagle",
+            "ground_options": [
+                "Study",
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12508,
+                "zoom": 2512,
+                "rotation_x": 165,
+                "rotation_y": 1880,
+                "offset_x": 9,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:mahogany_demon": {
+        "cache": {
+            "name": "Mahogany demon",
+            "ground_options": [
+                "Study",
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12505,
+                "zoom": 2512,
+                "rotation_x": 165,
+                "rotation_y": 1880,
+                "offset_x": 9,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:globe": {
+        "cache": {
+            "name": "Globe",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12485,
+                "zoom": 5456,
+                "rotation_x": 198,
+                "rotation_y": 1687,
+                "offset_x": -4,
+                "offset_y": -100
+            }
+        }
+    },
+    "rs:ornamental_globe": {
+        "cache": {
+            "name": "Ornamental globe",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12486,
+                "zoom": 6096,
+                "rotation_x": 155,
+                "rotation_y": 1671,
+                "offset_x": 2,
+                "offset_y": -93
+            }
+        }
+    },
+    "rs:lunar_globe": {
+        "cache": {
+            "name": "Lunar globe",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12484,
+                "zoom": 6096,
+                "rotation_x": 155,
+                "rotation_y": 1671,
+                "offset_x": 2,
+                "offset_y": -93
+            }
+        }
+    },
+    "rs:celestial_globe": {
+        "cache": {
+            "name": "Celestial globe",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12483,
+                "zoom": 6096,
+                "rotation_x": 155,
+                "rotation_y": 1671,
+                "offset_x": 2,
+                "offset_y": -93
+            }
+        }
+    },
+    "rs:armillary_sphere": {
+        "cache": {
+            "name": "Armillary sphere",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12482,
+                "zoom": 6096,
+                "rotation_x": 155,
+                "rotation_y": 1671,
+                "offset_x": 2,
+                "offset_y": -93
+            }
+        }
+    },
+    "rs:small_orrery": {
+        "cache": {
+            "name": "Small orrery",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12971,
+                "zoom": 6352,
+                "rotation_x": 155,
+                "rotation_y": 1671,
+                "offset_y": -93
+            }
+        }
+    },
+    "rs:large_orrery": {
+        "cache": {
+            "name": "Large orrery",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 12970,
+                "zoom": 6864,
+                "rotation_x": 124,
+                "rotation_y": 1671,
+                "offset_y": -93
+            }
+        }
+    },
+    "rs:wooden_telescope": {
+        "cache": {
+            "name": "Wooden telescope",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 13135,
+                "zoom": 3024,
+                "rotation_x": 126,
+                "rotation_y": 1937,
+                "offset_x": -3,
+                "offset_y": -23
+            }
+        }
+    },
+    "rs:teak_telescope": {
+        "cache": {
+            "name": "Teak telescope",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 13136,
+                "zoom": 3024,
+                "rotation_x": 126,
+                "rotation_y": 1937,
+                "offset_x": -3,
+                "offset_y": -23
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ]
+        }
+    },
+    "rs:mahogany_scope": {
+        "cache": {
+            "name": "Mahogany 'scope",
+            "ground_options": [
+                null,
+                null,
+                null,
+                null,
+                "Remove"
+            ],
+            "model": {
+                "inventory": 13134,
+                "zoom": 3024,
+                "rotation_x": 126,
+                "rotation_y": 1937,
+                "offset_x": -3,
+                "offset_y": -23
+            },
+            "colours": [
+                [
+                    12393,
+                    11187
+                ]
+            ]
+        }
+    },
+    "rs:crystal_ball": {
+        "cache": {
+            "name": "Crystal ball",
+            "model": {
+                "inventory": 12952,
+                "zoom": 2896,
+                "rotation_x": 156,
+                "rotation_y": 1661,
+                "offset_x": 2,
+                "offset_y": -13
+            }
+        }
+    },
+    "rs:elemental_sphere": {
+        "cache": {
+            "name": "Elemental sphere",
+            "model": {
+                "inventory": 12951,
+                "zoom": 3152,
+                "rotation_x": 99,
+                "rotation_y": 1604,
+                "offset_x": -3,
+                "offset_y": -39
+            }
+        }
+    },
+    "rs:crystal_of_power": {
+        "cache": {
+            "name": "Crystal of power",
+            "model": {
+                "inventory": 12953,
+                "zoom": 3536,
+                "rotation_x": 84,
+                "rotation_y": 1628,
+                "offset_x": 4,
+                "offset_y": -37
+            }
+        }
+    },
+    "rs:alchemical_chart": {
+        "cache": {
+            "name": "Alchemical chart",
+            "model": {
+                "inventory": 12168,
+                "zoom": 1892,
+                "rotation_x": 89,
+                "rotation_y": 315,
+                "offset_x": 28,
+                "offset_y": 100
+            },
+            "rendering": {
+                "ambient": 30,
+                "contrast": 20
+            }
+        }
+    },
+    "rs:astronomical_chart": {
+        "cache": {
+            "name": "Astronomical chart",
+            "model": {
+                "inventory": 12169,
+                "zoom": 1892,
+                "rotation_x": 89,
+                "rotation_y": 315,
+                "offset_x": 28,
+                "offset_y": 100
+            },
+            "rendering": {
+                "ambient": 30,
+                "contrast": 20
+            }
+        }
+    },
+    "rs:infernal_chart": {
+        "cache": {
+            "name": "Infernal chart",
+            "model": {
+                "inventory": 12170,
+                "zoom": 1892,
+                "rotation_x": 89,
+                "rotation_y": 315,
+                "offset_x": 28,
+                "offset_y": 100
+            },
+            "rendering": {
+                "ambient": 30,
+                "contrast": 20
+            }
+        }
+    },
+    "rs:oak_throne": {
+        "cache": {
+            "name": "Oak throne",
+            "model": {
+                "inventory": 12595,
+                "zoom": 3664,
+                "rotation_x": 159,
+                "rotation_y": 1886,
+                "offset_x": -3,
+                "offset_y": -18
+            }
+        }
+    },
+    "rs:teak_throne": {
+        "cache": {
+            "name": "Teak throne",
+            "model": {
+                "inventory": 12596,
+                "zoom": 3664,
+                "rotation_x": 159,
+                "rotation_y": 1886,
+                "offset_y": -18
+            }
+        }
+    },
+    "rs:mahogany_throne": {
+        "cache": {
+            "name": "Mahogany throne",
+            "model": {
+                "inventory": 12593,
+                "zoom": 4048,
+                "rotation_x": 159,
+                "rotation_y": 1886,
+                "offset_y": -26
+            }
+        }
+    },
+    "rs:gilded_throne": {
+        "cache": {
+            "name": "Gilded throne",
+            "model": {
+                "inventory": 12594,
+                "zoom": 4048,
+                "rotation_x": 159,
+                "rotation_y": 1886,
+                "offset_y": -26
+            }
+        }
+    },
+    "rs:skeleton_throne": {
+        "cache": {
+            "name": "Skeleton throne",
+            "model": {
+                "inventory": 12589,
+                "zoom": 3408,
+                "rotation_x": 141,
+                "rotation_y": 1949,
+                "offset_x": -5,
+                "offset_y": -26
+            }
+        }
+    },
+    "rs:crystal_throne": {
+        "cache": {
+            "name": "Crystal throne",
+            "model": {
+                "inventory": 12590,
+                "zoom": 3408,
+                "rotation_x": 219,
+                "rotation_y": 1955,
+                "offset_x": -5,
+                "offset_y": -99
+            }
+        }
+    },
+    "rs:demonic_throne": {
+        "cache": {
+            "name": "Demonic throne",
+            "model": {
+                "inventory": 12592,
+                "zoom": 3664,
+                "rotation_x": 159,
+                "rotation_y": 1886,
+                "offset_y": -35
+            }
+        }
+    },
+    "rs:oak_lever": {
+        "cache": {
+            "name": "Oak lever",
+            "model": {
+                "inventory": 13123,
+                "zoom": 3124,
+                "rotation_x": 153,
+                "rotation_y": 1700,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:teak_lever": {
+        "cache": {
+            "name": "Teak lever",
+            "model": {
+                "inventory": 13124,
+                "zoom": 3124,
+                "rotation_x": 153,
+                "rotation_y": 1700,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:mahogany_lever": {
+        "cache": {
+            "name": "Mahogany lever",
+            "model": {
+                "inventory": 13122,
+                "zoom": 3124,
+                "rotation_x": 153,
+                "rotation_y": 1700,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:trapdoor": {
+        "cache": {
+            "name": "Trapdoor",
+            "model": {
+                "inventory": 12604,
+                "zoom": 3152,
+                "rotation_x": 228,
+                "rotation_y": 1814,
+                "offset_x": -1,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:trapdoor:8368": {
+        "cache": {
+            "name": "Trapdoor",
+            "model": {
+                "inventory": 12606,
+                "zoom": 3152,
+                "rotation_x": 228,
+                "rotation_y": 1814,
+                "offset_x": -1,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:trapdoor:8369": {
+        "cache": {
+            "name": "Trapdoor",
+            "model": {
+                "inventory": 12602,
+                "zoom": 3152,
+                "rotation_x": 228,
+                "rotation_y": 1814,
+                "offset_x": -1,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:floor_decoration": {
+        "cache": {
+            "name": "Floor decoration",
+            "model": {
+                "inventory": 12477,
+                "zoom": 3152,
+                "rotation_x": 192,
+                "rotation_y": 1820
+            }
+        }
+    },
+    "rs:steel_cage:8371": {
+        "cache": {
+            "name": "Steel cage",
+            "model": {
+                "inventory": 12911,
+                "zoom": 6822,
+                "rotation_x": 180,
+                "rotation_y": 1838,
+                "offset_y": -5
+            }
+        }
+    },
+    "rs:trapdoor:8372": {
+        "cache": {
+            "name": "Trapdoor",
+            "model": {
+                "inventory": 12602,
+                "zoom": 3152,
+                "rotation_x": 228,
+                "rotation_y": 1814,
+                "offset_x": -1,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:lesser_magic_cage": {
+        "cache": {
+            "name": "Lesser magic cage",
+            "model": {
+                "inventory": 13126,
+                "zoom": 3408,
+                "rotation_x": 165,
+                "rotation_y": 2012,
+                "offset_x": -1,
+                "offset_y": 15
+            }
+        }
+    },
+    "rs:greater_magic_cage": {
+        "cache": {
+            "name": "Greater magic cage",
+            "model": {
+                "inventory": 13125,
+                "zoom": 4304,
+                "rotation_x": 141,
+                "rotation_y": 1976,
+                "offset_y": -37
+            }
+        }
+    },
+    "rs:wooden_workbench": {
+        "cache": {
+            "name": "Wooden workbench",
+            "model": {
+                "inventory": 10557,
+                "zoom": 4816,
+                "rotation_x": 177,
+                "rotation_y": 1850,
+                "offset_x": -5
+            }
+        }
+    },
+    "rs:oak_workbench": {
+        "cache": {
+            "name": "Oak workbench",
+            "model": {
+                "inventory": 10556,
+                "zoom": 4816,
+                "rotation_x": 177,
+                "rotation_y": 1850,
+                "offset_x": -5
+            }
+        }
+    },
+    "rs:steel_framed_bench": {
+        "cache": {
+            "name": "Steel framed bench",
+            "model": {
+                "inventory": 12188,
+                "zoom": 4816,
+                "rotation_x": 177,
+                "rotation_y": 1850,
+                "offset_x": -5
+            }
+        }
+    },
+    "rs:bench_with_vice": {
+        "cache": {
+            "name": "Bench with vice",
+            "model": {
+                "inventory": 12188,
+                "zoom": 4048,
+                "rotation_x": 174,
+                "rotation_y": 1853
+            }
+        }
+    },
+    "rs:bench_with_lathe": {
+        "cache": {
+            "name": "Bench with lathe",
+            "model": {
+                "inventory": 12188,
+                "zoom": 4048,
+                "rotation_x": 174,
+                "rotation_y": 1853
+            }
+        }
+    },
+    "rs:crafting_table_1": {
+        "cache": {
+            "name": "Crafting table 1",
+            "model": {
+                "inventory": 12184,
+                "zoom": 3920,
+                "rotation_x": 210,
+                "rotation_y": 1868,
+                "offset_y": -11
+            }
+        }
+    },
+    "rs:crafting_table_2": {
+        "cache": {
+            "name": "Crafting table 2",
+            "model": {
+                "inventory": 12184,
+                "zoom": 3920,
+                "rotation_x": 210,
+                "rotation_y": 1868,
+                "offset_y": -11
+            }
+        }
+    },
+    "rs:crafting_table_3": {
+        "cache": {
+            "name": "Crafting table 3",
+            "model": {
+                "inventory": 12184,
+                "zoom": 3920,
+                "rotation_x": 210,
+                "rotation_y": 1868,
+                "offset_y": -11
+            }
+        }
+    },
+    "rs:crafting_table_4": {
+        "cache": {
+            "name": "Crafting table 4",
+            "model": {
+                "inventory": 12185,
+                "zoom": 3920,
+                "rotation_x": 210,
+                "rotation_y": 1868,
+                "offset_y": -11
+            }
+        }
+    },
+    "rs:tool_store_1": {
+        "cache": {
+            "name": "Tool store 1",
+            "model": {
+                "inventory": 12597,
+                "zoom": 2151,
+                "rotation_x": 18,
+                "rotation_y": 552,
+                "offset_x": -7,
+                "offset_y": 31
+            }
+        }
+    },
+    "rs:tool_store_2": {
+        "cache": {
+            "name": "Tool store 2",
+            "model": {
+                "inventory": 12598,
+                "zoom": 2086,
+                "rotation_x": 14,
+                "rotation_y": 595,
+                "rotation_z": 14,
+                "offset_x": 5,
+                "offset_y": 12
+            }
+        }
+    },
+    "rs:tool_store_3": {
+        "cache": {
+            "name": "Tool store 3",
+            "model": {
+                "inventory": 12599,
+                "zoom": 2151,
+                "rotation_y": 415,
+                "offset_x": 18,
+                "offset_y": 16
+            }
+        }
+    },
+    "rs:tool_store_4": {
+        "cache": {
+            "name": "Tool store 4",
+            "model": {
+                "inventory": 12600,
+                "zoom": 2605,
+                "rotation_y": 387,
+                "offset_x": 15,
+                "offset_y": 15
+            }
+        }
+    },
+    "rs:tool_store_5": {
+        "cache": {
+            "name": "Tool store 5",
+            "model": {
+                "inventory": 12601,
+                "zoom": 2735,
+                "rotation_y": 443,
+                "offset_x": 7,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:repair_bench": {
+        "cache": {
+            "name": "Repair bench",
+            "model": {
+                "inventory": 12187,
+                "zoom": 4816,
+                "rotation_x": 189,
+                "rotation_y": 1832
+            }
+        }
+    },
+    "rs:whetstone": {
+        "cache": {
+            "name": "Whetstone",
+            "model": {
+                "inventory": 10388,
+                "zoom": 3536,
+                "rotation_x": 150,
+                "rotation_y": 1862,
+                "offset_x": 6,
+                "offset_y": -14
+            }
+        }
+    },
+    "rs:armour_stand": {
+        "cache": {
+            "name": "Armour stand",
+            "model": {
+                "inventory": 12561,
+                "zoom": 3280,
+                "rotation_x": 180,
+                "rotation_y": 1904,
+                "offset_x": -11,
+                "offset_y": -93
+            }
+        }
+    },
+    "rs:pluming_stand": {
+        "cache": {
+            "name": "Pluming stand",
+            "model": {
+                "inventory": 12564,
+                "zoom": 3024,
+                "rotation_x": 189,
+                "rotation_y": 1901,
+                "offset_x": -2,
+                "offset_y": -94
+            }
+        }
+    },
+    "rs:shield_easel": {
+        "cache": {
+            "name": "Shield easel",
+            "model": {
+                "inventory": 12563,
+                "zoom": 3024,
+                "rotation_x": 165,
+                "rotation_y": 1892,
+                "offset_x": -2,
+                "offset_y": -50
+            }
+        }
+    },
+    "rs:banner_easel": {
+        "cache": {
+            "name": "Banner easel",
+            "model": {
+                "inventory": 12562,
+                "zoom": 3408,
+                "rotation_x": 162,
+                "rotation_y": 1850,
+                "offset_x": -8,
+                "offset_y": -20
+            }
+        }
+    },
+    "rs:parlour": {
+        "cache": {
+            "name": "Parlour",
+            "value": 1000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:kitchen": {
+        "cache": {
+            "name": "Kitchen",
+            "value": 5000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:dining_room": {
+        "cache": {
+            "name": "Dining room",
+            "value": 5000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:bedroom": {
+        "cache": {
+            "name": "Bedroom",
+            "value": 10000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:games_room": {
+        "cache": {
+            "name": "Games room",
+            "value": 25000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:combat_room": {
+        "cache": {
+            "name": "Combat room",
+            "value": 25000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:hall": {
+        "cache": {
+            "name": "Hall",
+            "value": 15000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:hall:8402": {
+        "cache": {
+            "name": "Hall",
+            "value": 15000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:hall:8403": {
+        "cache": {
+            "name": "Hall",
+            "value": 25000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:hall:8404": {
+        "cache": {
+            "name": "Hall",
+            "value": 25000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:chapel": {
+        "cache": {
+            "name": "Chapel",
+            "value": 50000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:workshop": {
+        "cache": {
+            "name": "Workshop",
+            "value": 10000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:study": {
+        "cache": {
+            "name": "Study",
+            "value": 50000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:portal_chamber": {
+        "cache": {
+            "name": "Portal chamber",
+            "value": 100000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:throne_room": {
+        "cache": {
+            "name": "Throne room",
+            "value": 150000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:oubliette": {
+        "cache": {
+            "name": "Oubliette",
+            "value": 150000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:dungeon_corridor": {
+        "cache": {
+            "name": "Dungeon corridor",
+            "value": 7500,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:dungeon_cross": {
+        "cache": {
+            "name": "Dungeon cross",
+            "value": 7500,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:dungeon_stairs": {
+        "cache": {
+            "name": "Dungeon stairs",
+            "value": 7500,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:treasure_room": {
+        "cache": {
+            "name": "Treasure room",
+            "value": 250000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:garden": {
+        "cache": {
+            "name": "Garden",
+            "value": 1000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:formal_garden": {
+        "cache": {
+            "name": "Formal garden",
+            "value": 75000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:bagged_dead_tree": {
+        "cache": {
+            "name": "Bagged dead tree",
+            "value": 1000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_nice_tree": {
+        "cache": {
+            "name": "Bagged nice tree",
+            "value": 2000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_oak_tree": {
+        "cache": {
+            "name": "Bagged oak tree",
+            "value": 5000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_willow_tree": {
+        "cache": {
+            "name": "Bagged willow tree",
+            "value": 10000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_maple_tree": {
+        "cache": {
+            "name": "Bagged maple tree",
+            "value": 15000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_yew_tree": {
+        "cache": {
+            "name": "Bagged yew tree",
+            "value": 20000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_magic_tree": {
+        "cache": {
+            "name": "Bagged magic tree",
+            "value": 50000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_plant_1": {
+        "cache": {
+            "name": "Bagged plant 1",
+            "value": 1000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_plant_2": {
+        "cache": {
+            "name": "Bagged plant 2",
+            "value": 5000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_plant_3": {
+        "cache": {
+            "name": "Bagged plant 3",
+            "value": 10000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:thorny_hedge:8437": {
+        "cache": {
+            "name": "Thorny hedge",
+            "value": 5000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:nice_hedge:8439": {
+        "cache": {
+            "name": "Nice hedge",
+            "value": 10000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:small_box_hedge:8441": {
+        "cache": {
+            "name": "Small box hedge",
+            "value": 15000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:topiary_hedge:8443": {
+        "cache": {
+            "name": "Topiary hedge",
+            "value": 20000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:fancy_hedge:8445": {
+        "cache": {
+            "name": "Fancy hedge",
+            "value": 25000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:tall_fancy_hedge:8447": {
+        "cache": {
+            "name": "Tall fancy hedge",
+            "value": 50000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:tall_box_hedge:8449": {
+        "cache": {
+            "name": "Tall box hedge",
+            "value": 100000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_flower": {
+        "cache": {
+            "name": "Bagged flower",
+            "value": 5000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_daffodils": {
+        "cache": {
+            "name": "Bagged daffodils",
+            "value": 10000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_bluebells": {
+        "cache": {
+            "name": "Bagged bluebells",
+            "value": 15000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_sunflower": {
+        "cache": {
+            "name": "Bagged sunflower",
+            "value": 5000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_marigolds": {
+        "cache": {
+            "name": "Bagged marigolds",
+            "value": 10000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:bagged_roses": {
+        "cache": {
+            "name": "Bagged roses",
+            "value": 15000,
+            "members": true,
+            "model": {
+                "inventory": 12307,
+                "zoom": 919,
+                "rotation_x": 249,
+                "offset_y": -100
+            },
+            "noted": true
+        }
+    },
+    "rs:construction_guide": {
+        "cache": {
+            "name": "Construction guide",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 12280,
+                "zoom": 919,
+                "rotation_x": 415,
+                "rotation_y": 68,
+                "offset_x": -1,
+                "offset_y": 3
+            }
+        }
+    },
+    "rs:rune_heraldic_helm": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    115
+                ],
+                [
+                    926,
+                    43939
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8465": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8466": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    41416
+                ],
+                [
+                    926,
+                    115
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8467": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8468": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    32844
+                ],
+                [
+                    926,
+                    6845
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8469": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8470": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    54373
+                ],
+                [
+                    926,
+                    62375
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8471": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8472": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    103
+                ],
+                [
+                    926,
+                    60983
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8473": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8474": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    22424
+                ],
+                [
+                    926,
+                    35763
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8475": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8476": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    78
+                ],
+                [
+                    926,
+                    63783
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8477": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8478": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    103
+                ],
+                [
+                    926,
+                    0
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8479": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8480": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    14236
+                ],
+                [
+                    926,
+                    9164
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8481": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8482": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    115
+                ],
+                [
+                    926,
+                    823
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8483": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8484": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    57
+                ],
+                [
+                    926,
+                    22329
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8485": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8486": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    5784
+                ],
+                [
+                    926,
+                    9152
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8487": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8488": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    38808
+                ],
+                [
+                    926,
+                    119
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8489": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8490": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    78
+                ],
+                [
+                    926,
+                    24
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8491": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8492": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    23335
+                ],
+                [
+                    926,
+                    6080
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8493": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:rune_heraldic_helm:8494": {
+        "cache": {
+            "name": "Rune heraldic helm",
+            "value": 35200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    8
+                ],
+                [
+                    926,
+                    935
+                ]
+            ]
+        }
+    },
+    "rs:whoopsie:8495": {
+        "cache": {
+            "name": "Whoopsie",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:crude_chair": {
+        "cache": {
+            "name": "Crude chair",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 12282,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "noted": true
+        }
+    },
+    "rs:wooden_chair:8498": {
+        "cache": {
+            "name": "Wooden chair",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 12282,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ],
+            "noted": true
+        }
+    }
+}

@@ -21,11 +21,16 @@
     },
     "___animations": "Animations for axe are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:bronze_axe": {
-        "game_id": 1351,
         "extends": "rs:woodcutting_axe",
         "examine": "A woodcutter's axe.",
         "weight": 1.36,
-        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "axe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bronze_metal",
+            "axe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -65,14 +70,58 @@
         },
         "metadata": {
             "wikiId": "Bronze_axe"
+        },
+        "cache": {
+            "name": "Bronze axe",
+            "value": 16,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2544,
+                "zoom": 1060,
+                "rotation_x": 520,
+                "rotation_y": 1196,
+                "offset_x": -15
+            },
+            "wear": {
+                "male": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    5652
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_axe": {
-        "game_id": 1349,
         "extends": "rs:woodcutting_axe",
         "examine": "A woodcutter's axe.",
         "weight": 1.36,
-        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "axe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "iron_metal",
+            "axe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -112,14 +161,58 @@
         },
         "metadata": {
             "wikiId": "Iron_axe"
+        },
+        "cache": {
+            "name": "Iron axe",
+            "value": 56,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2544,
+                "zoom": 1060,
+                "rotation_x": 520,
+                "rotation_y": 1196,
+                "offset_x": -15
+            },
+            "wear": {
+                "male": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_axe": {
-        "game_id": 1361,
         "extends": "rs:woodcutting_axe",
         "examine": "A sinister looking axe.",
         "weight": 1.36,
-        "groups": ["equipment", "weapon", "main_hand", "black_metal", "axe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "black_metal",
+            "axe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -159,14 +252,58 @@
         },
         "metadata": {
             "wikiId": "Black_axe"
+        },
+        "cache": {
+            "name": "Black axe",
+            "value": 384,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2544,
+                "zoom": 1060,
+                "rotation_x": 520,
+                "rotation_y": 1196,
+                "offset_x": -15
+            },
+            "wear": {
+                "male": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    0
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:dragon_axe": {
-        "game_id": 6739,
         "extends": "rs:woodcutting_axe",
         "examine": "A very powerful axe.",
         "weight": 1.36,
-        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "axe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dragon_metal",
+            "axe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -206,14 +343,54 @@
         },
         "metadata": {
             "wikiId": "Dragon_axe"
+        },
+        "cache": {
+            "name": "Dragon axe",
+            "value": 55000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 9959,
+                "zoom": 1450,
+                "rotation_x": 520,
+                "rotation_y": 1288,
+                "offset_x": -6,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    9957,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    9957,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:steel_axe": {
-        "game_id": 1353,
         "extends": "rs:woodcutting_axe",
         "examine": "A woodcutter's axe.",
         "weight": 1.36,
-        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "axe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "steel_metal",
+            "axe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -253,14 +430,52 @@
         },
         "metadata": {
             "wikiId": "Steel_axe"
+        },
+        "cache": {
+            "name": "Steel axe",
+            "value": 200,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2544,
+                "zoom": 1060,
+                "rotation_x": 520,
+                "rotation_y": 1196,
+                "offset_x": -15
+            },
+            "wear": {
+                "male": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:mithril_axe": {
-        "game_id": 1355,
         "extends": "rs:woodcutting_axe",
         "examine": "A powerful axe.",
         "weight": 1.133,
-        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "axe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mithril_metal",
+            "axe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -300,14 +515,58 @@
         },
         "metadata": {
             "wikiId": "Mithril_axe"
+        },
+        "cache": {
+            "name": "Mithril axe",
+            "value": 520,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2544,
+                "zoom": 1060,
+                "rotation_x": 520,
+                "rotation_y": 1196,
+                "offset_x": -15
+            },
+            "wear": {
+                "male": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_axe": {
-        "game_id": 1357,
         "extends": "rs:woodcutting_axe",
         "examine": "A powerful axe.",
         "weight": 1.587,
-        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "axe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal",
+            "axe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -347,14 +606,58 @@
         },
         "metadata": {
             "wikiId": "Adamant_axe"
+        },
+        "cache": {
+            "name": "Adamant axe",
+            "value": 1280,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2544,
+                "zoom": 1060,
+                "rotation_x": 520,
+                "rotation_y": 1196,
+                "offset_x": -15
+            },
+            "wear": {
+                "male": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_axe": {
-        "game_id": 1359,
         "extends": "rs:woodcutting_axe",
         "examine": "A powerful axe.",
         "weight": 1.36,
-        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "axe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "rune_metal",
+            "axe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -394,6 +697,45 @@
         },
         "metadata": {
             "wikiId": "Rune_axe"
+        },
+        "cache": {
+            "name": "Rune axe",
+            "value": 12800,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2544,
+                "zoom": 1060,
+                "rotation_x": 520,
+                "rotation_y": 1196,
+                "offset_x": -15
+            },
+            "wear": {
+                "male": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    510,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ]
+            ],
+            "noted": true
         }
     }
 }

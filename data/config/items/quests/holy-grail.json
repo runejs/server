@@ -1,47 +1,136 @@
 {
     "rs:holy_table_napkin": {
-        "game_id": 15,
         "examine": "A cloth given to me by Sir Galahad.",
         "tradable": false,
         "weight": 0.028,
         "metadata": {
             "wikiId": "Holy_table_napkin"
+        },
+        "cache": {
+            "name": "Holy table napkin",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2443,
+                "zoom": 670,
+                "rotation_x": 440,
+                "rotation_y": 1932,
+                "offset_x": -3,
+                "offset_y": 10
+            }
         }
     },
     "rs:magic_whistle": {
-        "game_id": 16,
         "examine": "A small tin whistle.",
         "tradable": false,
         "weight": 0.005,
         "metadata": {
             "wikiId": "Magic_whistle"
+        },
+        "cache": {
+            "name": "Magic whistle",
+            "value": 10,
+            "members": true,
+            "inventory_options": [
+                "Blow",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2433,
+                "zoom": 490,
+                "rotation_x": 152,
+                "rotation_y": 1208,
+                "offset_y": -2
+            }
         }
     },
     "rs:grail_bell": {
-        "game_id": 17,
         "examine": "I wonder what happens when I ring it?",
         "tradable": false,
         "weight": 0.028,
         "metadata": {
             "wikiId": "Grail_bell"
+        },
+        "cache": {
+            "name": "Grail bell",
+            "value": 10,
+            "members": true,
+            "inventory_options": [
+                "Ring",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2536,
+                "zoom": 830,
+                "rotation_x": 1132,
+                "rotation_y": 776,
+                "offset_x": 2
+            },
+            "colours": [
+                [
+                    11179,
+                    103
+                ]
+            ]
         }
     },
     "rs:magic_gold_feather": {
-        "game_id": 18,
         "examine": "It will point the way for me.",
         "tradable": false,
         "weight": 0.005,
         "metadata": {
             "wikiId": "Magic_gold_feather"
+        },
+        "cache": {
+            "name": "Magic gold feather",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Blow-on",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2476,
+                "zoom": 700,
+                "rotation_x": 428,
+                "rotation_y": 692,
+                "offset_x": 4,
+                "offset_y": 10
+            },
+            "colours": [
+                [
+                    127,
+                    10820
+                ]
+            ]
         }
     },
     "rs:holy_grail": {
-        "game_id": 19,
         "examine": "A holy and powerful artefact.",
         "tradable": false,
         "weight": 0.085,
         "metadata": {
             "wikiId": "Holy_grail_(item)"
+        },
+        "cache": {
+            "name": "Holy grail",
+            "value": 3,
+            "members": true,
+            "model": {
+                "inventory": 2623,
+                "zoom": 670,
+                "rotation_x": 116,
+                "rotation_y": 2044
+            }
         }
     }
 }

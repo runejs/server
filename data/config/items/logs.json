@@ -5,85 +5,614 @@
             "weight": 2
         }
     },
-
     "rs:logs": {
         "extends": "rs:log",
-        "game_id": 1511
+        "cache": {
+            "name": "Logs",
+            "value": 4,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "wear": {
+                "male": [
+                    4048,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    4048,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    5559,
+                    6697
+                ],
+                [
+                    5665,
+                    5660
+                ],
+                [
+                    5784,
+                    5908
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:achey_logs": {
         "extends": "rs:log",
-        "game_id": 2862
+        "cache": {
+            "name": "Achey tree logs",
+            "value": 4,
+            "members": true,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 6821,
+                "zoom": 1310,
+                "rotation_x": 76,
+                "rotation_y": 1640,
+                "offset_x": -1,
+                "offset_y": -4
+            },
+            "noted": true
+        }
     },
     "rs:pyre_logs": {
         "extends": "rs:log",
-        "game_id": 3438
+        "cache": {
+            "name": "Pyre logs",
+            "value": 8,
+            "members": true,
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5559,
+                    6817
+                ],
+                [
+                    5665,
+                    5908
+                ],
+                [
+                    5784,
+                    5006
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:oak_logs": {
         "extends": "rs:log",
-        "game_id": 1521
+        "cache": {
+            "name": "Oak logs",
+            "value": 20,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5559,
+                    5545
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:oak_pyre_logs": {
         "extends": "rs:log",
-        "game_id": 3440
+        "cache": {
+            "name": "Oak pyre logs",
+            "value": 40,
+            "members": true,
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5559,
+                    4515
+                ],
+                [
+                    5665,
+                    5910
+                ],
+                [
+                    5784,
+                    6032
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:willow_logs": {
         "extends": "rs:log",
-        "game_id": 1519
+        "cache": {
+            "name": "Willow logs",
+            "value": 40,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    8846
+                ],
+                [
+                    5784,
+                    8598
+                ],
+                [
+                    5559,
+                    8598
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:teak_logs": {
         "extends": "rs:log",
-        "game_id": 6333
+        "cache": {
+            "name": "Teak logs",
+            "value": 30,
+            "members": true,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    6585
+                ],
+                [
+                    5784,
+                    6598
+                ],
+                [
+                    5559,
+                    5665
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:willow_pyre_logs": {
         "extends": "rs:log",
-        "game_id": 3442
+        "cache": {
+            "name": "Willow pyre logs",
+            "value": 80,
+            "members": true,
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    8846
+                ],
+                [
+                    5784,
+                    8598
+                ],
+                [
+                    5559,
+                    8598
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:teak_pyre_logs": {
         "extends": "rs:log",
-        "game_id": 6211
+        "cache": {
+            "name": "Teak pyre logs",
+            "value": 100,
+            "members": true,
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    6575
+                ],
+                [
+                    5784,
+                    6575
+                ],
+                [
+                    5559,
+                    5784
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:maple_logs": {
         "extends": "rs:log",
-        "game_id": 1517
+        "cache": {
+            "name": "Maple logs",
+            "value": 80,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    6034
+                ],
+                [
+                    5784,
+                    5786
+                ],
+                [
+                    5559,
+                    5786
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:mahogany_logs": {
         "extends": "rs:log",
-        "game_id": 6332
+        "cache": {
+            "name": "Mahogany logs",
+            "value": 50,
+            "members": true,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    6585
+                ],
+                [
+                    5784,
+                    4758
+                ],
+                [
+                    5559,
+                    5006
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:maple_pyre_logs": {
         "extends": "rs:log",
-        "game_id": 3444
+        "cache": {
+            "name": "Maple pyre logs",
+            "value": 160,
+            "members": true,
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    6034
+                ],
+                [
+                    5784,
+                    5786
+                ],
+                [
+                    5559,
+                    5786
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:mahogany_pyre_logs": {
         "extends": "rs:log",
-        "game_id": 6213
+        "cache": {
+            "name": "Mahogany pyre log",
+            "value": 200,
+            "members": true,
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    6705
+                ],
+                [
+                    5784,
+                    8720
+                ],
+                [
+                    5559,
+                    7050
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:yew_logs": {
         "extends": "rs:log",
-        "game_id": 1515
+        "cache": {
+            "name": "Yew logs",
+            "value": 160,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    7054
+                ],
+                [
+                    5784,
+                    5002
+                ],
+                [
+                    5559,
+                    6682
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:yew_pyre_logs": {
         "extends": "rs:log",
-        "game_id": 3446
+        "cache": {
+            "name": "Yew pyre logs",
+            "value": 320,
+            "members": true,
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    6028
+                ],
+                [
+                    5784,
+                    5002
+                ],
+                [
+                    5559,
+                    6682
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:magic_logs": {
         "extends": "rs:log",
-        "game_id": 1513
+        "cache": {
+            "name": "Magic logs",
+            "value": 320,
+            "members": true,
+            "ground_options": [
+                null,
+                null,
+                null,
+                "Light",
+                null
+            ],
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    8722
+                ],
+                [
+                    5784,
+                    8602
+                ],
+                [
+                    5559,
+                    8602
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
+        }
     },
     "rs:bark": {
-        "game_id": 3239,
         "examine": "Bark from a hollow tree.",
         "tradable": true,
         "weight": 1,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Bark",
+            "members": true,
+            "model": {
+                "inventory": 4125,
+                "rotation_x": 176,
+                "rotation_y": 1708,
+                "rotation_z": 284
+            },
+            "noted": true
+        }
     },
     "rs:magic_pyre_logs": {
-        "game_id": 3448,
         "examine": "Magic logs prepared with sacred oil for a funeral pyre.",
         "tradable": true,
         "weight": 1.36,
         "metadata": {
             "wikiId": "Magic_pyre_logs"
+        },
+        "cache": {
+            "name": "Magic pyre logs",
+            "value": 640,
+            "members": true,
+            "model": {
+                "inventory": 7760,
+                "zoom": 1180,
+                "rotation_x": 120,
+                "rotation_y": 1852,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    5665,
+                    9098
+                ],
+                [
+                    5784,
+                    6032
+                ],
+                [
+                    5559,
+                    8722
+                ]
+            ],
+            "noted": true
         }
     }
 }

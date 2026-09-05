@@ -1,6 +1,10 @@
+import type { ItemCacheConfiguration } from '@engine/config/item-cache-config';
+import { NOTED_SUFFIX, NOTE_TEMPLATE_KEY, definitionFromCacheBlock, noteDefinition } from '@engine/config/item-cache-config';
+import type { ItemRegistry } from '@engine/config/item-registry';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
+import type { ItemConfig } from '@engine/cache/item-codec';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 import _ from 'lodash';
 
@@ -168,14 +172,9 @@ export interface ItemPresetConfiguration {
 
 export interface ItemConfiguration {
     extends?: string | string[];
-    game_id?: number;
     examine?: string;
     tradable?: boolean;
-    variations?: [
-        {
-            suffix: string;
-        } & ItemConfiguration,
-    ];
+    variations?: ({ suffix: string } & ItemConfiguration)[];
     weight?: number;
     equippable?: boolean;
     consumable?: boolean;
@@ -191,6 +190,11 @@ export interface ItemConfiguration {
         weapon_info?: WeaponInfo;
     };
     metadata?: ItemMetadata;
+    /**
+     * What the client sees. An entry with a cache block is an item; one without is only a base for its
+     * variations, which carry their own. The block is atomic: a variation's replaces its base's whole.
+     */
+    cache?: ItemCacheConfiguration;
 }
 
 /**
@@ -210,16 +214,20 @@ export class ItemDetails {
     metadata: ItemMetadata = {};
     consumable?: boolean;
     stackable: boolean = false;
+    /** From the cache block; 0 when the block gives none (the client itself then shows 1). */
     value: number = 0;
     groups: string[] = [];
     members: boolean = false;
     groundOptions: string[] = [];
     inventoryOptions: string[] = [];
     teamId: number;
+    /** On a note: the item it is a note of. */
     bankNoteId: number;
     bankNoteTemplate: number;
     stackableIds: number[];
     stackableAmounts: number[];
+    /** The definition the client reads, as the cache build encodes it. */
+    definition: ItemConfig;
 
     public constructor(item?: ItemDetails) {
         if (item) {
@@ -242,30 +250,16 @@ export class ItemDetails {
 }
 
 /**
- * An item as the server serves it, by key or game id: a game id finds the last key loaded with it, a key with no
- * entry of its own its `:0` variation, and the cache's definition is merged over the config (so the cache's name,
- * stackability and the like win). The config entry is merged into, as `findItem` always has.
+ * An item as the server serves it, by key or game id: a game id finds its key through the registry, and a key with no
+ * entry of its own its `:0` variation (a base whose variations hold the ids). Everything, the client-facing fields
+ * included, comes from the config's `cache` block; the game cache is never read for items.
  */
 export const resolveItem = (
     itemKey: number | string,
-    {
-        items,
-        itemIds,
-        fromCache,
-    }: { items: Record<string, ItemDetails>; itemIds: Record<number, string>; fromCache: (gameId: number) => object | null | undefined },
+    { items, itemIds }: { items: Record<string, ItemDetails>; itemIds: Record<number, string> },
 ): ItemDetails | null => {
-    let gameId: number | null = typeof itemKey === 'number' ? itemKey : null;
     const key = typeof itemKey === 'number' ? itemIds[itemKey] : itemKey;
-    let item: ItemDetails | undefined;
-    if (key) {
-        item = items[key] ?? items[`${key}:0`];
-        if (item?.gameId) {
-            gameId = item.gameId;
-        }
-    }
-    if (gameId) {
-        item = _.merge(item, fromCache(gameId));
-    }
+    const item = key ? (items[key] ?? items[`${key}:0`]) : undefined;
     return item ? new ItemDetails(item) : null;
 };
 
@@ -273,7 +267,6 @@ export function translateItemConfig(key: string | undefined, config: ItemConfigu
     return {
         key,
         extends: config.extends || undefined,
-        gameId: config.game_id,
         examine: config.examine,
         tradable: config.tradable,
         equippable: config.equippable,
@@ -296,12 +289,45 @@ export function translateItemConfig(key: string | undefined, config: ItemConfigu
     };
 }
 
-export async function loadItemConfigurations(path: string): Promise<{
+/**
+ * A key that starts with three underscores is a comment; the loader skips it.
+ */
+export const isCommentKey = (key: string): boolean => key.startsWith('___');
+
+export interface LoadedItems {
     items: { [key: string]: ItemDetails };
     itemIds: { [key: number]: string };
     itemPresets: ItemPresetConfiguration;
     itemGroups: Record<string, Record<string, boolean>>;
-}> {
+}
+
+interface ResolvedEntry {
+    key: string;
+    details: any;
+    cache: ItemCacheConfiguration;
+}
+
+const withPresets = (item: any, presets: ItemPresetConfiguration): any => {
+    let resolved = item;
+    if (resolved?.extends) {
+        const extensions = typeof resolved.extends === 'string' ? [resolved.extends] : resolved.extends;
+        for (const extKey of extensions) {
+            const extensionItem = presets[extKey];
+            if (extensionItem) {
+                resolved = deepMerge(resolved, translateItemConfig(undefined, extensionItem));
+            }
+        }
+    }
+    return resolved;
+};
+
+/**
+ * Reads every item file under `path` into the server's item details, giving each item its id from the registry,
+ * which assigns one to any key it has not seen. An item's server-side fields merge over its presets and a
+ * variation's over its base's; the `cache` block does not merge, a variation's replaces its base's. An item
+ * whose block says `noted` also yields `<key>:noted`, the note the bank hands out for it.
+ */
+export async function loadItemConfigurations(path: string, registry: ItemRegistry): Promise<LoadedItems> {
     const itemIds: { [key: number]: string } = {};
     const items: { [key: string]: ItemDetails } = {};
     const itemGroups: Record<string, Record<string, boolean>> = {}; // Record where key is group id, and value is an array of all itemstags in group
@@ -315,80 +341,119 @@ export async function loadItemConfigurations(path: string): Promise<{
         itemKeys.forEach(key => {
             if (key === 'presets') {
                 itemPresets = { ...itemPresets, ...itemConfigs[key] };
-            } else {
+            } else if (!isCommentKey(key)) {
                 itemConfigurations[key] = itemConfigs[key] as ItemConfiguration;
             }
         });
     });
-    Object.entries(itemConfigurations).forEach(([key, itemConfig]) => {
-        if (itemConfig.game_id !== undefined && !isNaN(itemConfig.game_id)) {
-            itemIds[itemConfig.game_id] = key;
-            let item = { ...translateItemConfig(key, itemConfig) };
-            if (item?.extends) {
-                let extensions = item.extends;
-                if (typeof extensions === 'string') {
-                    extensions = [extensions];
-                }
 
-                extensions.forEach(extKey => {
-                    const extensionItem = itemPresets[extKey];
-                    if (extensionItem) {
-                        const preset = translateItemConfig(undefined, extensionItem);
-                        item = deepMerge(item, preset);
-                    }
-                });
-            }
-            items[key] = item;
-            item.groups.forEach(group => {
-                if (!itemGroups[group]) {
-                    itemGroups[group] = {};
-                }
-                itemGroups[group][key] = true;
-            });
+    const entries: ResolvedEntry[] = [];
+    const push = (key: string, details: any, cache: ItemCacheConfiguration | undefined): void => {
+        if (!cache) {
+            return;
+        }
+        if (entries.some(entry => entry.key === key)) {
+            logger.warn(`Duplicate item key ${key} found - the item was not loaded.`);
+            return;
+        }
+        entries.push({ key, details, cache });
+    };
+
+    Object.entries(itemConfigurations).forEach(([key, itemConfig]) => {
+        const base = withPresets(translateItemConfig(key, itemConfig), itemPresets);
+        push(key, base, itemConfig.cache);
+
+        if (!itemConfig.cache && !itemConfig.variations?.length) {
+            logger.warn(`Item ${key} has no cache block and no variations; it is not an item the client can see.`);
         }
 
-        if (itemConfig.variations) {
-            for (const subItem of itemConfig.variations) {
-                if (!subItem.game_id) {
-                    logger.warn(`Item ${key} has a variation without a game_id. Skipping.`);
-                    continue;
-                }
-
-                const subKey = subItem.suffix ? key + ':' + subItem.suffix : key;
-                const baseItem = JSON.parse(JSON.stringify({ ...translateItemConfig(key, itemConfig) }));
-                const subBaseItem = JSON.parse(JSON.stringify({ ...translateItemConfig(subKey, subItem) }));
-                itemIds[subItem.game_id] = subKey;
-
-                if (!items[subKey]) {
-                    // The variation's own fields win; the base fills in what it leaves out.
-                    let item = deepMerge(subBaseItem, baseItem);
-                    if (item?.extends) {
-                        let extensions = item.extends;
-                        if (typeof extensions === 'string') {
-                            extensions = [extensions];
-                        }
-
-                        extensions.forEach(extKey => {
-                            const extensionItem = itemPresets[extKey];
-                            if (extensionItem) {
-                                const preset = translateItemConfig(undefined, extensionItem);
-                                item = deepMerge(item, preset);
-                            }
-                        });
-                    }
-                    items[subKey] = item;
-                    items[subKey].groups.forEach(group => {
-                        if (!itemGroups[group]) {
-                            itemGroups[group] = {};
-                        }
-                        itemGroups[group][subKey] = true;
-                    });
-                } else {
-                    logger.warn(`Duplicate item key ${subKey} found - the item was not loaded.`);
-                }
+        for (const subItem of itemConfig.variations ?? []) {
+            const subKey = subItem.suffix ? `${key}:${subItem.suffix}` : key;
+            const baseCopy = JSON.parse(JSON.stringify(translateItemConfig(key, itemConfig)));
+            const subBase = JSON.parse(JSON.stringify(translateItemConfig(subKey, subItem)));
+            const details = withPresets(deepMerge(subBase, baseCopy), itemPresets);
+            const cache = subItem.cache ?? itemConfig.cache;
+            if (!cache) {
+                logger.warn(`Item ${subKey} has no cache block on itself or its base; it is not an item the client can see.`);
+                continue;
             }
+            push(subKey, details, cache);
         }
     });
+
+    // Every key gets its id before any key is looked up, so a stack variant may name an item defined later.
+    for (const entry of entries) {
+        registry.assign(entry.key);
+        if (entry.cache.noted) {
+            registry.assign(`${entry.key}${NOTED_SUFFIX}`);
+        }
+    }
+
+    const resolveKey =
+        (from: string) =>
+        (key: string): number => {
+            const id = registry.idOf(key);
+            if (id === undefined || !entries.some(entry => entry.key === key)) {
+                throw new Error(`Item ${from} refers to ${key}, which is not a configured item.`);
+            }
+            return id;
+        };
+
+    const templateId = registry.idOf(NOTE_TEMPLATE_KEY);
+
+    for (const entry of entries) {
+        const gameId = registry.idOf(entry.key) as number;
+        const definition = definitionFromCacheBlock(gameId, entry.cache, resolveKey(entry.key));
+        const item: ItemDetails = Object.assign(new ItemDetails(), {
+            ...entry.details,
+            gameId,
+            name: entry.cache.name ?? '',
+            value: entry.cache.value ?? 0,
+            stackable: Boolean(entry.cache.stackable),
+            members: Boolean(entry.cache.members),
+            groundOptions: definition.worldOptions ?? [],
+            inventoryOptions: definition.widgetOptions ?? [],
+            teamId: definition.teamId,
+            stackableIds: definition.stackableIds,
+            stackableAmounts: definition.stackableAmounts,
+            definition,
+        });
+        items[entry.key] = item;
+        itemIds[gameId] = entry.key;
+        for (const group of item.groups ?? []) {
+            if (!itemGroups[group]) {
+                itemGroups[group] = {};
+            }
+            itemGroups[group][entry.key] = true;
+        }
+
+        if (entry.cache.noted) {
+            if (templateId === undefined) {
+                throw new Error(`Item ${entry.key} can be noted, but ${NOTE_TEMPLATE_KEY} is not a configured item.`);
+            }
+            const noteKey = `${entry.key}${NOTED_SUFFIX}`;
+            const noteId = registry.idOf(noteKey) as number;
+            const note = Object.assign(new ItemDetails(), {
+                key: noteKey,
+                gameId: noteId,
+                name: item.name,
+                examine: item.examine,
+                tradable: item.tradable,
+                value: item.value,
+                members: item.members,
+                stackable: true,
+                groups: [],
+                metadata: {},
+                groundOptions: [],
+                inventoryOptions: [],
+                bankNoteId: gameId,
+                bankNoteTemplate: templateId,
+                definition: noteDefinition(noteId, gameId, templateId),
+            });
+            items[noteKey] = note;
+            itemIds[noteId] = noteKey;
+        }
+    }
 
     return { items, itemIds, itemPresets, itemGroups };
 }

@@ -19,18 +19,20 @@ export interface ScanResult {
 }
 
 /**
- * The part of the cache's item record the tool reads. `@runejs/filestore`'s ItemConfig satisfies it.
+ * The client-facing facts of a configured item, as the loader resolves them from its cache block.
  */
 export interface CacheItem {
     gameId: number;
+    /** The configured key the id belongs to. */
+    key: string;
     name: string | null;
     stackable?: boolean;
     /** Absent when the file has no value opcode; the client then uses 1. */
     value?: number;
     members?: boolean;
     tradable?: boolean;
-    widgetOptions?: string[];
-    worldOptions?: string[];
+    widgetOptions?: (string | null)[];
+    worldOptions?: (string | null)[];
     bankNoteId?: number;
     bankNoteTemplate?: number;
 }

@@ -1,11 +1,22 @@
 {
     "rs:cowhide": {
-        "game_id": 1739,
         "examine": "I should take this to the tannery.",
         "tradable": true,
         "weight": 2.721,
         "metadata": {
             "wikiId": "Cowhide"
+        },
+        "cache": {
+            "name": "Cowhide",
+            "model": {
+                "inventory": 2338,
+                "zoom": 1190,
+                "rotation_x": 440,
+                "rotation_y": 116,
+                "offset_x": -1,
+                "offset_y": -2
+            },
+            "noted": true
         }
     }
 }

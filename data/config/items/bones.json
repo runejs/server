@@ -1,202 +1,635 @@
 {
     "rs:bones": {
-        "game_id": 526,
         "examine": "Bones are for burying!",
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 4.5,
             "wikiId": "Bones"
+        },
+        "cache": {
+            "name": "Bones",
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            },
+            "noted": true
         }
     },
     "rs:bones_burnt": {
-        "game_id": 528,
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 4.5,
             "wikiId": "Burnt_bones"
+        },
+        "cache": {
+            "name": "Burnt bones",
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            },
+            "colours": [
+                [
+                    127,
+                    28
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:bones_wolf": {
-        "game_id": 2859,
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 4.5,
             "wikiId": "Wolf_bones"
+        },
+        "cache": {
+            "name": "Wolf bones",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            },
+            "colours": [
+                [
+                    127,
+                    10326
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:bones_bat": {
-        "game_id": 530,
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 5.3,
             "wikiId": "Bat_bones"
+        },
+        "cache": {
+            "name": "Bat bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            },
+            "noted": true
         }
     },
     "rs:bones_big": {
-        "game_id": 532,
         "examine": "Ew it's a pile of bones.",
         "tradable": true,
         "weight": 0.8,
         "metadata": {
             "prayerBuryXp": 15,
             "wikiId": "Big_bones"
+        },
+        "cache": {
+            "name": "Big bones",
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 222,
+                "zoom": 1830,
+                "rotation_x": 216,
+                "rotation_y": 648
+            },
+            "noted": true
         }
     },
     "rs:bones_dagannoth": {
-        "game_id": 6729,
         "tradable": true,
         "weight": 1.5,
         "metadata": {
             "prayerBuryXp": 125,
             "wikiId": "Dagannoth_bones"
+        },
+        "cache": {
+            "name": "Dagannoth bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2768,
+                "zoom": 1830,
+                "rotation_x": 216,
+                "rotation_y": 648
+            },
+            "colours": [
+                [
+                    127,
+                    10295
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:bones_babydragon": {
-        "game_id": 534,
         "tradable": true,
         "weight": 0.8,
         "metadata": {
             "prayerBuryXp": 30,
             "wikiId": "Babydragon_bones"
+        },
+        "cache": {
+            "name": "Babydragon bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 222,
+                "zoom": 1830,
+                "rotation_x": 216,
+                "rotation_y": 648
+            },
+            "noted": true
         }
     },
     "rs:bones_dragon": {
-        "game_id": 536,
         "tradable": true,
         "weight": 1.5,
         "metadata": {
             "prayerBuryXp": 72,
             "wikiId": "Dragon_bones"
+        },
+        "cache": {
+            "name": "Dragon bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2768,
+                "zoom": 1830,
+                "rotation_x": 216,
+                "rotation_y": 648
+            },
+            "noted": true
         }
     },
     "rs:bones_wyvern": {
-        "game_id": 6812,
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 72,
             "wikiId": "Wyvern_bones"
+        },
+        "cache": {
+            "name": "Wyvern bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 10349,
+                "zoom": 2160,
+                "rotation_x": 292,
+                "rotation_y": 2000,
+                "rotation_z": 1964,
+                "offset_x": -3,
+                "offset_y": 41
+            },
+            "noted": true
         }
     },
     "rs:bones_monkey_normal": {
-        "game_id": 3183,
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 5,
             "wikiId": "Monkey_bones"
+        },
+        "cache": {
+            "name": "Monkey bones",
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            },
+            "noted": true
         }
     },
     "rs:bones_monkey_small_zombie": {
-        "game_id": 3185,
         "tradable": false,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 5,
             "wikiId": "Small_zombie_monkey_bones"
+        },
+        "cache": {
+            "name": "Monkey bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            }
         }
     },
     "rs:bones_monkey_large_zombie": {
-        "game_id": 3186,
         "tradable": false,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 5,
             "wikiId": "Large_zombie_monkey_bones"
+        },
+        "cache": {
+            "name": "Monkey bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1830,
+                "rotation_x": 216,
+                "rotation_y": 648
+            }
         }
     },
     "rs:bones_monkey_gorilla": {
-        "game_id": 3181,
         "tradable": false,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 18,
             "wikiId": "Gorilla_bones"
+        },
+        "cache": {
+            "name": "Monkey bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 222,
+                "zoom": 1830,
+                "rotation_x": 216,
+                "rotation_y": 648
+            }
         }
     },
     "rs:bones_monkey_bearded_gorilla": {
-        "game_id": 3182,
         "tradable": false,
         "weight": 0.8,
         "metadata": {
             "prayerBuryXp": 18,
             "wikiId": "Bearded_gorilla_bones"
+        },
+        "cache": {
+            "name": "Monkey bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 222,
+                "zoom": 1830,
+                "rotation_x": 216,
+                "rotation_y": 648
+            }
         }
     },
     "rs:bones_monkey_small_ninja": {
-        "game_id": 3179,
         "tradable": false,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 16,
             "wikiId": "Small_ninja_monkey_bones"
+        },
+        "cache": {
+            "name": "Monkey bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            }
         }
     },
     "rs:bones_monkey_medium_ninja": {
-        "game_id": 3180,
         "tradable": false,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 18,
             "wikiId": "Medium_ninja_monkey_bones"
+        },
+        "cache": {
+            "name": "Monkey bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            }
         }
     },
     "rs:bones_monkey_skeleton_gorilla": {
-        "game_id": 3187,
         "tradable": false,
         "weight": 0.5,
         "metadata": {
             "prayerBuryXp": 3,
             "wikiId": "Bones_(Ape_Atoll)"
+        },
+        "cache": {
+            "name": "Bones",
+            "value": 0,
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2674,
+                "zoom": 1410,
+                "rotation_x": 400,
+                "rotation_y": 368,
+                "offset_x": 2
+            }
         }
     },
     "rs:bones_jogre": {
-        "game_id": 3125,
         "tradable": true,
         "weight": 0.8,
         "metadata": {
             "prayerBuryXp": 15,
             "wikiId": "Jogre_bones"
+        },
+        "cache": {
+            "name": "Jogre bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 222,
+                "zoom": 1830,
+                "rotation_x": 216,
+                "rotation_y": 648
+            },
+            "noted": true
         }
     },
     "rs:bones_zogre": {
-        "game_id": 4812,
         "tradable": true,
         "weight": 0.8,
         "metadata": {
             "prayerBuryXp": 22.5,
             "wikiId": "Zogre_bones"
+        },
+        "cache": {
+            "name": "Zogre bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2768,
+                "rotation_x": 284,
+                "rotation_y": 660,
+                "rotation_z": 4,
+                "offset_x": -2,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    127,
+                    8514
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:bones_fayrg": {
-        "game_id": 4830,
         "tradable": true,
         "weight": 0.8,
         "metadata": {
             "prayerBuryXp": 84,
             "wikiId": "Fayrg_bones"
+        },
+        "cache": {
+            "name": "Fayrg bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6779,
+                "rotation_x": 224,
+                "rotation_y": 104,
+                "offset_y": -17
+            },
+            "colours": [
+                [
+                    9765,
+                    8094
+                ],
+                [
+                    7370,
+                    7370
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:bones_raurg": {
-        "game_id": 4832,
         "tradable": true,
         "weight": 0.8,
         "metadata": {
             "prayerBuryXp": 96,
             "wikiId": "Raurg_bones"
+        },
+        "cache": {
+            "name": "Raurg bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6779,
+                "rotation_x": 224,
+                "rotation_y": 104,
+                "offset_y": -17
+            },
+            "colours": [
+                [
+                    920,
+                    920
+                ],
+                [
+                    7370,
+                    13646
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:bones_ourg": {
-        "game_id": 4834,
         "tradable": true,
         "weight": 0.8,
         "metadata": {
             "prayerBuryXp": 140,
             "wikiId": "Ourg_bones"
+        },
+        "cache": {
+            "name": "Ourg bones",
+            "members": true,
+            "inventory_options": [
+                "Bury",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6779,
+                "rotation_x": 224,
+                "rotation_y": 104,
+                "offset_y": -17
+            },
+            "colours": [
+                [
+                    9765,
+                    2964
+                ],
+                [
+                    7370,
+                    13107
+                ]
+            ],
+            "noted": true
         }
     }
 }

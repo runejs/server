@@ -1,11 +1,14 @@
 {
     "rs:anti_dragon_shield": {
-        "game_id": 1540,
         "examine": "This provides partial protection from dragonbreath attacks.",
         "tradable": true,
         "weight": 5.443,
         "equippable": true,
-        "groups": ["equipment", "off_hand", "shield"],
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -31,6 +34,40 @@
         },
         "metadata": {
             "wikiId": "Anti-dragon_shield"
+        },
+        "cache": {
+            "name": "Anti-dragon shield",
+            "value": 20,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2572,
+                "zoom": 1670,
+                "rotation_x": 336,
+                "rotation_y": 64,
+                "offset_x": 3,
+                "offset_y": 37
+            },
+            "wear": {
+                "male": [
+                    526,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    526,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

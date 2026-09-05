@@ -1,176 +1,503 @@
 {
     "rs:eye_of_newt": {
-        "game_id": 221
+        "cache": {
+            "name": "Eye of newt",
+            "value": 3,
+            "model": {
+                "inventory": 2520,
+                "zoom": 690,
+                "rotation_x": 364,
+                "rotation_y": 256,
+                "offset_x": 1,
+                "offset_y": -2
+            },
+            "noted": true
+        }
     },
     "rs:unicorn_horn_dust": {
-        "game_id": 235,
         "examine": "Finely ground horn of Unicorn.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
             "wikiId": "Unicorn_horn_dust"
+        },
+        "cache": {
+            "name": "Unicorn horn dust",
+            "value": 20,
+            "members": true,
+            "model": {
+                "inventory": 2742,
+                "zoom": 1210,
+                "rotation_x": 264,
+                "rotation_y": 1892,
+                "offset_x": -6
+            },
+            "colours": [
+                [
+                    82,
+                    7741
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:limpwurt_root": {
-        "game_id": 225,
         "examine": "The root of a limpwurt plant.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
             "wikiId": "Limpwurt_root"
+        },
+        "cache": {
+            "name": "Limpwurt root",
+            "value": 7,
+            "model": {
+                "inventory": 7221,
+                "zoom": 930,
+                "rotation_x": 68,
+                "rotation_y": 2036,
+                "rotation_z": 1980,
+                "offset_x": -6,
+                "offset_y": -3
+            },
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
         }
     },
     "rs:chocolate_dust": {
-        "game_id": 1975,
         "examine": "It's ground up chocolate.",
         "tradable": true,
         "weight": 0.15,
         "metadata": {
             "wikiId": "Chocolate_dust"
+        },
+        "cache": {
+            "name": "Chocolate dust",
+            "value": 2,
+            "model": {
+                "inventory": 2742,
+                "zoom": 1210,
+                "rotation_x": 264,
+                "rotation_y": 1892,
+                "offset_x": -6
+            },
+            "colours": [
+                [
+                    82,
+                    3738
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:white_berries": {
-        "game_id": 239,
         "examine": "Sour berries, used in potions.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
             "wikiId": "White_berries"
+        },
+        "cache": {
+            "name": "White berries",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2358,
+                "zoom": 970,
+                "rotation_x": 404,
+                "rotation_y": 668,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    960,
+                    127
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:toads_legs": {
-        "game_id": 2152,
         "examine": "They're a gnome delicacy apparently.",
         "tradable": true,
         "weight": 0.15,
         "metadata": {
             "wikiId": "Toad's_legs"
+        },
+        "cache": {
+            "name": "Toad's legs",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2668,
+                "zoom": 440,
+                "rotation_x": 340,
+                "rotation_y": 1960,
+                "offset_x": -10,
+                "offset_y": 14
+            },
+            "noted": true
         }
     },
     "rs:goat_horn_dust": {
-        "game_id": 9736,
         "examine": "Finely ground desert goat horn.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
             "wikiId": "Goat_horn_dust"
+        },
+        "cache": {
+            "name": "Goat horn dust",
+            "value": 12,
+            "members": true,
+            "model": {
+                "inventory": 2742,
+                "zoom": 848,
+                "rotation_x": 192,
+                "rotation_y": 1859,
+                "offset_x": -6,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    82,
+                    8371
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mort_myre_fungi": {
-        "game_id": 2970,
         "examine": "A mushroom from the swamps of Mort Myre.",
         "tradable": true,
         "weight": 0.01,
         "metadata": {
             "wikiId": "Mort_myre_fungus"
+        },
+        "cache": {
+            "name": "Mort myre fungi",
+            "members": true,
+            "model": {
+                "inventory": 3563,
+                "zoom": 790,
+                "rotation_x": 232,
+                "rotation_y": 60,
+                "offset_x": 3
+            },
+            "noted": true
         }
     },
     "rs:gorak_claws": {
-        "game_id": 9016,
         "examine": "Oversized nail clippings.",
         "tradable": false,
         "weight": 0.001,
         "metadata": {
             "wikiId": "Gorak_claws"
+        },
+        "cache": {
+            "name": "Gorak claws",
+            "value": 150,
+            "members": true,
+            "model": {
+                "inventory": 16193,
+                "zoom": 1488,
+                "rotation_x": 221,
+                "rotation_y": 1694,
+                "offset_x": -12,
+                "offset_y": -57
+            }
         }
     },
     "rs:blue_dragon_scale": {
-        "game_id": 243,
         "examine": "A large shiny scale.",
         "tradable": true,
         "weight": 0.01,
         "metadata": {
             "wikiId": "Blue_dragon_scale"
+        },
+        "cache": {
+            "name": "Blue dragon scale",
+            "value": 50,
+            "members": true,
+            "model": {
+                "inventory": 2761,
+                "zoom": 1370,
+                "rotation_x": 212,
+                "rotation_y": 148,
+                "offset_x": 7
+            },
+            "noted": true
         }
     },
     "rs:yew_roots": {
-        "game_id": 6049,
         "examine": "The roots of the Yew tree.",
         "tradable": true,
         "weight": 0.001,
         "metadata": {
             "wikiId": "Yew_roots"
+        },
+        "cache": {
+            "name": "Yew roots",
+            "members": true,
+            "model": {
+                "inventory": 7320,
+                "zoom": 1810,
+                "rotation_x": 504,
+                "rotation_y": 2008,
+                "offset_x": 10
+            },
+            "colours": [
+                [
+                    9108,
+                    11152
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:cactus_spine": {
-        "game_id": 6016,
         "examine": "Don't prick yourself with this.",
         "tradable": true,
         "weight": 0.028,
         "metadata": {
             "wikiId": "Cactus_spine"
+        },
+        "cache": {
+            "name": "Cactus spine",
+            "members": true,
+            "model": {
+                "inventory": 7188,
+                "zoom": 480,
+                "rotation_x": 324,
+                "rotation_y": 1844,
+                "offset_x": 1,
+                "offset_y": -1
+            },
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
         }
     },
     "rs:potato_cactus": {
-        "game_id": 3138,
         "examine": "How am I supposed to eat that?!",
         "tradable": true,
         "weight": 0.5,
         "metadata": {
             "wikiId": "Potato_cactus"
+        },
+        "cache": {
+            "name": "Potato cactus",
+            "members": true,
+            "model": {
+                "inventory": 3822,
+                "zoom": 1240,
+                "rotation_x": 348,
+                "rotation_y": 300,
+                "offset_y": 20
+            },
+            "noted": true
         }
     },
     "rs:jangerberries": {
-        "game_id": 247,
         "examine": "They don't look very ripe.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
             "wikiId": "Jangerberries"
+        },
+        "cache": {
+            "name": "Jangerberries",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2358,
+                "zoom": 970,
+                "rotation_x": 404,
+                "rotation_y": 668,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    960,
+                    13223
+                ],
+                [
+                    6040,
+                    10136
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:magic_roots": {
-        "game_id": 6051,
         "examine": "The roots of the Magic tree.",
         "tradable": true,
         "weight": 0.001,
         "metadata": {
             "wikiId": "Magic_roots"
+        },
+        "cache": {
+            "name": "Magic roots",
+            "members": true,
+            "model": {
+                "inventory": 7320,
+                "zoom": 1810,
+                "rotation_x": 504,
+                "rotation_y": 2008,
+                "offset_x": 10
+            },
+            "colours": [
+                [
+                    9108,
+                    10520
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:crushed_nest": {
-        "game_id": 6693,
         "examine": "A crushed bird's nest.",
         "tradable": true,
         "weight": 0.002,
         "metadata": {
             "wikiId": "Crushed_nest"
+        },
+        "cache": {
+            "name": "Crushed nest",
+            "members": true,
+            "model": {
+                "inventory": 9826,
+                "zoom": 1100,
+                "rotation_x": 172,
+                "rotation_y": 60,
+                "offset_x": 2
+            },
+            "noted": true
         }
     },
     "rs:poisonivy_berries": {
-        "game_id": 6018,
         "examine": "They look sweet and juicy, but only a fool would eat them.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
             "wikiId": "Poison_ivy_berries"
+        },
+        "cache": {
+            "name": "Poisonivy berries",
+            "value": 65,
+            "members": true,
+            "model": {
+                "inventory": 2358,
+                "zoom": 970,
+                "rotation_x": 404,
+                "rotation_y": 668,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    960,
+                    6618
+                ],
+                [
+                    6040,
+                    21272
+                ],
+                [
+                    22412,
+                    21033
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            },
+            "noted": true
         }
     },
     "rs:ashes": {
-        "game_id": 592,
         "examine": "A heap of ashes.",
         "tradable": true,
         "weight": 0.056,
         "metadata": {
             "wikiId": "Ashes"
+        },
+        "cache": {
+            "name": "Ashes",
+            "value": 2,
+            "model": {
+                "inventory": 2742,
+                "zoom": 1210,
+                "rotation_x": 264,
+                "rotation_y": 1892,
+                "offset_x": -6
+            },
+            "colours": [
+                [
+                    82,
+                    111
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:red_spiders_eggs": {
-        "game_id": 223,
         "examine": "Eewww.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
             "wikiId": "Red_spiders'_eggs"
+        },
+        "cache": {
+            "name": "Red spiders' eggs",
+            "value": 7,
+            "model": {
+                "inventory": 2343,
+                "zoom": 1500,
+                "rotation_x": 252,
+                "rotation_y": 12,
+                "offset_x": -3
+            },
+            "noted": true
         }
     },
     "rs:snape_grass": {
-        "game_id": 231,
         "examine": "Strange spikey grass.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
             "wikiId": "Snape_grass"
+        },
+        "cache": {
+            "name": "Snape grass",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2440,
+                "zoom": 1170,
+                "rotation_x": 484,
+                "rotation_y": 48,
+                "offset_x": -1,
+                "offset_y": 2
+            },
+            "noted": true
         }
     }
 }

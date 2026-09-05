@@ -11,11 +11,14 @@
         }
     },
     "rs:red_partyhat": {
-        "game_id": 1038,
         "extends": "rs:partyhat",
         "examine": "A nice hat from a cracker.",
         "weight": 0.056,
-        "groups": ["equipment", "head", "partyhat"],
+        "groups": [
+            "equipment",
+            "head",
+            "partyhat"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -40,14 +43,58 @@
         },
         "metadata": {
             "wikiId": "Red_partyhat"
+        },
+        "cache": {
+            "name": "Red partyhat",
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2635,
+                "zoom": 440,
+                "rotation_x": 76,
+                "rotation_y": 1852,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    187,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    363,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    29,
+                    -1
+                ],
+                "female_head": [
+                    87,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:yellow_partyhat": {
-        "game_id": 1040,
         "extends": "rs:partyhat",
         "examine": "A nice hat from a cracker.",
         "weight": 0.056,
-        "groups": ["equipment", "head", "partyhat"],
+        "groups": [
+            "equipment",
+            "head",
+            "partyhat"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -72,14 +119,64 @@
         },
         "metadata": {
             "wikiId": "Yellow_partyhat"
+        },
+        "cache": {
+            "name": "Yellow partyhat",
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2635,
+                "zoom": 440,
+                "rotation_x": 76,
+                "rotation_y": 1852,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    187,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    363,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    29,
+                    -1
+                ],
+                "female_head": [
+                    87,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    11200
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:blue_partyhat": {
-        "game_id": 1042,
         "extends": "rs:partyhat",
         "examine": "A nice hat from a cracker.",
         "weight": 0.056,
-        "groups": ["equipment", "head", "partyhat"],
+        "groups": [
+            "equipment",
+            "head",
+            "partyhat"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -104,14 +201,64 @@
         },
         "metadata": {
             "wikiId": "Blue_partyhat"
+        },
+        "cache": {
+            "name": "Blue partyhat",
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2635,
+                "zoom": 440,
+                "rotation_x": 76,
+                "rotation_y": 1852,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    187,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    363,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    29,
+                    -1
+                ],
+                "female_head": [
+                    87,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    43968
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:green_partyhat": {
-        "game_id": 1044,
         "extends": "rs:partyhat",
         "examine": "A nice hat from a cracker.",
         "weight": 0.056,
-        "groups": ["equipment", "head", "partyhat"],
+        "groups": [
+            "equipment",
+            "head",
+            "partyhat"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -136,14 +283,64 @@
         },
         "metadata": {
             "wikiId": "Green_partyhat"
+        },
+        "cache": {
+            "name": "Green partyhat",
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2635,
+                "zoom": 440,
+                "rotation_x": 76,
+                "rotation_y": 1852,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    187,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    363,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    29,
+                    -1
+                ],
+                "female_head": [
+                    87,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    22464
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:purple_partyhat": {
-        "game_id": 1046,
         "extends": "rs:partyhat",
         "examine": "A nice hat from a cracker.",
         "weight": 0.056,
-        "groups": ["equipment", "head", "partyhat"],
+        "groups": [
+            "equipment",
+            "head",
+            "partyhat"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -168,14 +365,65 @@
         },
         "metadata": {
             "wikiId": "Purple_partyhat"
+        },
+        "cache": {
+            "name": "Purple partyhat",
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2635,
+                "zoom": 440,
+                "rotation_x": 76,
+                "rotation_y": 1852,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    187,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    363,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    29,
+                    -1
+                ],
+                "female_head": [
+                    87,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    51136
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:white_partyhat": {
-        "game_id": 1048,
         "extends": "rs:partyhat",
         "examine": "A nice hat from a cracker.",
         "weight": 0.056,
-        "groups": ["equipment", "head", "white_metal", "partyhat"],
+        "groups": [
+            "equipment",
+            "head",
+            "white_metal",
+            "partyhat"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -200,6 +448,53 @@
         },
         "metadata": {
             "wikiId": "White_partyhat"
+        },
+        "cache": {
+            "name": "White partyhat",
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2635,
+                "zoom": 440,
+                "rotation_x": 76,
+                "rotation_y": 1852,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    187,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    363,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    29,
+                    -1
+                ],
+                "female_head": [
+                    87,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    127
+                ]
+            ],
+            "noted": true
         }
     }
 }

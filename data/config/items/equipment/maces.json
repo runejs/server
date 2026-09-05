@@ -1,11 +1,16 @@
 {
     "rs:dragon_mace": {
-        "game_id": 1434,
         "examine": "A spiky mace.",
         "tradable": true,
         "weight": 1.814,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "mace"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dragon_metal",
+            "mace"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -52,6 +57,41 @@
         },
         "metadata": {
             "wikiId": "Dragon_mace"
+        },
+        "cache": {
+            "name": "Dragon mace",
+            "value": 50000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2391,
+                "zoom": 1440,
+                "rotation_x": 348,
+                "rotation_y": 1388,
+                "offset_x": -13,
+                "offset_y": 13
+            },
+            "wear": {
+                "male": [
+                    493,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    493,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

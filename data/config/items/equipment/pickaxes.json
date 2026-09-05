@@ -22,11 +22,16 @@
     },
     "___animations": "Animations for pickaxe are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:bronze_pickaxe": {
-        "game_id": 1265,
         "extends": "rs:pickaxe_base",
         "examine": "Used for mining.",
         "weight": 2.267,
-        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "pickaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bronze_metal",
+            "pickaxe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -67,14 +72,59 @@
         },
         "metadata": {
             "wikiId": "Bronze_pickaxe"
+        },
+        "cache": {
+            "name": "Bronze pickaxe",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2529,
+                "zoom": 1070,
+                "rotation_x": 224,
+                "rotation_y": 1056,
+                "offset_x": -2,
+                "offset_y": -19
+            },
+            "wear": {
+                "male": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    5652
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_pickaxe": {
-        "game_id": 1267,
         "extends": "rs:pickaxe_base",
         "examine": "Used for mining.",
         "weight": 2.267,
-        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "pickaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "iron_metal",
+            "pickaxe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -115,14 +165,59 @@
         },
         "metadata": {
             "wikiId": "Iron_pickaxe"
+        },
+        "cache": {
+            "name": "Iron pickaxe",
+            "value": 140,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2529,
+                "zoom": 1070,
+                "rotation_x": 224,
+                "rotation_y": 1056,
+                "offset_x": -2,
+                "offset_y": -19
+            },
+            "wear": {
+                "male": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:steel_pickaxe": {
-        "game_id": 1269,
         "extends": "rs:pickaxe_base",
         "examine": "Used for mining.",
         "weight": 2.267,
-        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "pickaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "steel_metal",
+            "pickaxe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -163,14 +258,53 @@
         },
         "metadata": {
             "wikiId": "Steel_pickaxe"
+        },
+        "cache": {
+            "name": "Steel pickaxe",
+            "value": 500,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2529,
+                "zoom": 1070,
+                "rotation_x": 224,
+                "rotation_y": 1056,
+                "offset_x": -2,
+                "offset_y": -19
+            },
+            "wear": {
+                "male": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:mithril_pickaxe": {
-        "game_id": 1273,
         "extends": "rs:pickaxe_base",
         "examine": "Used for mining.",
         "weight": 1.814,
-        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "pickaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mithril_metal",
+            "pickaxe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -211,14 +345,59 @@
         },
         "metadata": {
             "wikiId": "Mithril_pickaxe"
+        },
+        "cache": {
+            "name": "Mithril pickaxe",
+            "value": 1300,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2529,
+                "zoom": 1070,
+                "rotation_x": 224,
+                "rotation_y": 1056,
+                "offset_x": -2,
+                "offset_y": -19
+            },
+            "wear": {
+                "male": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_pickaxe": {
-        "game_id": 1271,
         "extends": "rs:pickaxe_base",
         "examine": "Used for mining.",
         "weight": 2.721,
-        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "pickaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal",
+            "pickaxe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -259,14 +438,59 @@
         },
         "metadata": {
             "wikiId": "Adamant_pickaxe"
+        },
+        "cache": {
+            "name": "Adamant pickaxe",
+            "value": 3200,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2529,
+                "zoom": 1070,
+                "rotation_x": 224,
+                "rotation_y": 1056,
+                "offset_x": -2,
+                "offset_y": -19
+            },
+            "wear": {
+                "male": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_pickaxe": {
-        "game_id": 1275,
         "extends": "rs:pickaxe_base",
         "examine": "Used for mining.",
         "weight": 2.267,
-        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "pickaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "rune_metal",
+            "pickaxe"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -307,6 +531,46 @@
         },
         "metadata": {
             "wikiId": "Rune_pickaxe"
+        },
+        "cache": {
+            "name": "Rune pickaxe",
+            "value": 32000,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2529,
+                "zoom": 1070,
+                "rotation_x": 224,
+                "rotation_y": 1056,
+                "offset_x": -2,
+                "offset_y": -19
+            },
+            "wear": {
+                "male": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    509,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ]
+            ],
+            "noted": true
         }
     }
 }

@@ -7,22 +7,106 @@
     },
     "rs:plank": {
         "extends": "rs:plank_base",
-        "game_id": 960,
-        "examine": "A plank of wood."
+        "examine": "A plank of wood.",
+        "cache": {
+            "name": "Plank",
+            "model": {
+                "inventory": 15048,
+                "rotation_x": 356,
+                "rotation_y": 148,
+                "offset_y": 18
+            },
+            "rendering": {
+                "ambient": 25
+            },
+            "noted": true
+        }
     },
     "rs:oak_plank": {
         "extends": "rs:plank_base",
-        "game_id": 8778,
-        "examine": "A plank of oak."
+        "examine": "A plank of oak.",
+        "cache": {
+            "name": "Oak plank",
+            "value": 250,
+            "members": true,
+            "model": {
+                "inventory": 12306,
+                "rotation_x": 356,
+                "rotation_y": 148,
+                "offset_y": 18
+            },
+            "colours": [
+                [
+                    6707,
+                    6466
+                ],
+                [
+                    7952,
+                    5545
+                ]
+            ],
+            "rendering": {
+                "ambient": 25
+            },
+            "noted": true
+        }
     },
     "rs:teak_plank": {
         "extends": "rs:plank_base",
-        "game_id": 8780,
-        "examine": "A plank of teak."
+        "examine": "A plank of teak.",
+        "cache": {
+            "name": "Teak plank",
+            "value": 500,
+            "members": true,
+            "model": {
+                "inventory": 12306,
+                "rotation_x": 356,
+                "rotation_y": 148,
+                "offset_y": 18
+            },
+            "colours": [
+                [
+                    6707,
+                    6443
+                ],
+                [
+                    7952,
+                    6682
+                ]
+            ],
+            "rendering": {
+                "ambient": 25
+            },
+            "noted": true
+        }
     },
     "rs:mahogany_plank": {
         "extends": "rs:plank_base",
-        "game_id": 8782,
-        "examine": "A plank of mahogany."
+        "examine": "A plank of mahogany.",
+        "cache": {
+            "name": "Mahogany plank",
+            "value": 1500,
+            "members": true,
+            "model": {
+                "inventory": 12306,
+                "rotation_x": 356,
+                "rotation_y": 148,
+                "offset_y": 18
+            },
+            "colours": [
+                [
+                    6707,
+                    4510
+                ],
+                [
+                    7952,
+                    4502
+                ]
+            ],
+            "rendering": {
+                "ambient": 25
+            },
+            "noted": true
+        }
     }
 }

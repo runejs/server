@@ -15,58 +15,496 @@
     },
     "rs:uncut_opal": {
         "extends": "rs:uncut_gem_base",
-        "game_id": 1625
+        "cache": {
+            "name": "Uncut opal",
+            "value": 20,
+            "members": true,
+            "model": {
+                "inventory": 2528,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    61,
+                    10465
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:uncut_jade": {
         "extends": "rs:uncut_gem_base",
-        "game_id": 1627
+        "cache": {
+            "name": "Uncut jade",
+            "value": 30,
+            "members": true,
+            "model": {
+                "inventory": 2528,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    61,
+                    17633
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:uncut_red_topaz": {
         "extends": "rs:uncut_gem_base",
-        "game_id": 1629
+        "cache": {
+            "name": "Uncut red topaz",
+            "value": 40,
+            "members": true,
+            "model": {
+                "inventory": 2528,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    61,
+                    61376
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:uncut_sapphire": {
         "extends": "rs:uncut_gem_base",
-        "game_id": 1623
+        "cache": {
+            "name": "Uncut sapphire",
+            "value": 25,
+            "model": {
+                "inventory": 2528,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    61,
+                    43951
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:uncut_emerald": {
         "extends": "rs:uncut_gem_base",
-        "game_id": 1621
+        "cache": {
+            "name": "Uncut emerald",
+            "value": 50,
+            "model": {
+                "inventory": 2528,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    61,
+                    22443
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:uncut_ruby": {
         "extends": "rs:uncut_gem_base",
-        "game_id": 1619
+        "cache": {
+            "name": "Uncut ruby",
+            "value": 100,
+            "model": {
+                "inventory": 2528,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    61,
+                    931
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:uncut_diamond": {
         "extends": "rs:uncut_gem_base",
-        "game_id": 1617
+        "cache": {
+            "name": "Uncut diamond",
+            "value": 200,
+            "model": {
+                "inventory": 2528,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    61,
+                    127
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:opal": {
         "extends": "rs:cut_gem_base",
-        "game_id": 1609
+        "cache": {
+            "name": "Opal",
+            "value": 100,
+            "members": true,
+            "model": {
+                "inventory": 2586,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    478,
+                    10363
+                ],
+                [
+                    931,
+                    10465
+                ],
+                [
+                    918,
+                    11852
+                ],
+                [
+                    127,
+                    10363
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:jade": {
         "extends": "rs:cut_gem_base",
-        "game_id": 1611
+        "cache": {
+            "name": "Jade",
+            "value": 150,
+            "members": true,
+            "model": {
+                "inventory": 2586,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    478,
+                    15595
+                ],
+                [
+                    931,
+                    17633
+                ],
+                [
+                    918,
+                    17988
+                ],
+                [
+                    127,
+                    15595
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:red_topaz": {
         "extends": "rs:cut_gem_base",
-        "game_id": 1613
+        "cache": {
+            "name": "Red topaz",
+            "value": 200,
+            "members": true,
+            "model": {
+                "inventory": 2586,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    478,
+                    127
+                ],
+                [
+                    931,
+                    61376
+                ],
+                [
+                    918,
+                    63411
+                ],
+                [
+                    127,
+                    61376
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:sapphire": {
         "extends": "rs:cut_gem_base",
-        "game_id": 1607
+        "cache": {
+            "name": "Sapphire",
+            "value": 250,
+            "model": {
+                "inventory": 2586,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    478,
+                    43237
+                ],
+                [
+                    931,
+                    43951
+                ],
+                [
+                    918,
+                    43932
+                ],
+                [
+                    127,
+                    42964
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:emerald": {
         "extends": "rs:cut_gem_base",
-        "game_id": 1605
+        "cache": {
+            "name": "Emerald",
+            "value": 500,
+            "model": {
+                "inventory": 2586,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    478,
+                    21460
+                ],
+                [
+                    931,
+                    22443
+                ],
+                [
+                    918,
+                    22433
+                ],
+                [
+                    127,
+                    21460
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:ruby": {
         "extends": "rs:cut_gem_base",
-        "game_id": 1603
+        "cache": {
+            "name": "Ruby",
+            "value": 1000,
+            "model": {
+                "inventory": 2586,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    127,
+                    931
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:diamond": {
         "extends": "rs:cut_gem_base",
-        "game_id": 1601
+        "cache": {
+            "name": "Diamond",
+            "value": 2000,
+            "model": {
+                "inventory": 2586,
+                "zoom": 780,
+                "rotation_x": 368,
+                "rotation_y": 220,
+                "rotation_z": 1860,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    516,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    478,
+                    127
+                ],
+                [
+                    931,
+                    111
+                ],
+                [
+                    918,
+                    94
+                ]
+            ],
+            "noted": true
+        }
     }
 }

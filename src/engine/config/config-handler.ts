@@ -1,6 +1,7 @@
 import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
+import { ItemRegistry } from '@engine/config/item-registry';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
 import { loadItemSpawnConfigurations } from '@engine/config/item-spawn-config';
 import type { MusicTrack } from '@engine/config/music-regions-config';
@@ -23,6 +24,9 @@ import _ from 'lodash';
 export let itemMap: { [key: string]: ItemDetails };
 export let itemGroupMap: Record<string, Record<string, boolean>>;
 export let itemIdMap: { [key: number]: string };
+export let itemRegistry: ItemRegistry;
+
+const ITEM_REGISTRY_PATH = 'data/config/item-registry.json';
 export let objectMap: { [key: number]: ObjectConfig };
 export let itemPresetMap: ItemPresetConfiguration;
 export let npcMap: { [key: string]: NpcDetails };
@@ -45,7 +49,16 @@ export async function loadCoreConfigurations(): Promise<void> {
 export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
-    const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations('data/config/items/');
+    // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
+    itemRegistry = ItemRegistry.load(ITEM_REGISTRY_PATH, {
+        readonly: process.env.RUNEJS_REGISTRY_READONLY === '1' || Boolean(process.env.CI),
+    });
+    const registered = itemRegistry.size;
+    const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations('data/config/items/', itemRegistry);
+    if (itemRegistry.dirty) {
+        itemRegistry.save(ITEM_REGISTRY_PATH);
+        logger.info(`Assigned ids to ${itemRegistry.size - registered} new items and saved ${ITEM_REGISTRY_PATH}.`);
+    }
     itemMap = items;
     itemGroupMap = itemGroups;
     itemIdMap = itemIds;
@@ -53,8 +66,8 @@ export async function loadGameConfigurations(): Promise<void> {
 
     newPlayerKit = loadNewPlayerKit('data/config/new-player.json', {
         keyToId: key => (itemMap[key] ?? itemMap[`${key}:0`])?.gameId ?? null,
-        idExists: id => !!filestore.configStore.itemStore.getItem(id),
-        stackable: id => !!filestore.configStore.itemStore.getItem(id)?.stackable,
+        idExists: id => itemIdMap[id] !== undefined,
+        stackable: id => !!findItem(id)?.stackable,
         requirements: id => {
             const key = itemIdMap[id];
             return (key && findItem(key)?.equipmentData?.requirements?.skills) || {};
@@ -128,12 +141,9 @@ export const findItem = (itemKey: number | string): ItemDetails | null => {
     }
     if (typeof itemKey === 'number' && !itemIdMap[itemKey]) {
         logger.warn(`Item ${itemKey} is not yet registered on the server.`);
+        return null;
     }
-    return resolveItem(itemKey, {
-        items: itemMap,
-        itemIds: itemIdMap,
-        fromCache: gameId => filestore.configStore.itemStore.getItem(gameId),
-    });
+    return resolveItem(itemKey, { items: itemMap, itemIds: itemIdMap });
 };
 
 export const findNpc = (inputKey: number | string): NpcDetails => {

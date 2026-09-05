@@ -1,43 +1,196 @@
 {
     "rs:pot": {
-        "game_id": 1931,
         "examine": "This pot is empty.",
         "tradable": true,
-        "weight": 0.453
+        "weight": 0.453,
+        "cache": {
+            "name": "Pot",
+            "value": 1,
+            "model": {
+                "inventory": 2345,
+                "zoom": 990,
+                "rotation_x": 112,
+                "rotation_y": 8,
+                "offset_x": -1,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    12862,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    12862,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:vial": {
-        "game_id": 229,
         "examine": "An empty glass vial.",
         "tradable": true,
         "weight": 0.015,
         "variations": [
             {
-                "game_id": 227,
                 "suffix": "water",
-                "examine": "A glass vial containing water."
+                "examine": "A glass vial containing water.",
+                "cache": {
+                    "name": "Vial of water",
+                    "value": 2,
+                    "inventory_options": [
+                        null,
+                        null,
+                        null,
+                        "Empty",
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2789,
+                        "zoom": 550,
+                        "rotation_x": 84,
+                        "rotation_y": 1996,
+                        "offset_y": -1
+                    },
+                    "colours": [
+                        [
+                            61,
+                            42330
+                        ]
+                    ],
+                    "noted": true
+                }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Vial",
+            "value": 2,
+            "model": {
+                "inventory": 2747,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    561,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    561,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:jug": {
-        "game_id": 1935,
         "examine": "This jug is empty.",
         "tradable": true,
-        "weight": 0.453
+        "weight": 0.453,
+        "cache": {
+            "name": "Jug",
+            "value": 1,
+            "model": {
+                "inventory": 2390,
+                "zoom": 600,
+                "rotation_x": 260,
+                "rotation_y": 84,
+                "offset_x": 1,
+                "offset_y": 100
+            },
+            "colours": [
+                [
+                    127,
+                    61
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:bucket": {
-        "game_id": 1925,
         "examine": "It's a wooden bucket.",
         "tradable": true,
-        "weight": 1
+        "weight": 1,
+        "cache": {
+            "name": "Bucket",
+            "value": 2,
+            "model": {
+                "inventory": 2397,
+                "zoom": 1020,
+                "rotation_x": 204,
+                "rotation_y": 1660,
+                "offset_y": -18
+            },
+            "wear": {
+                "male": [
+                    543,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    543,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:bowl": {
-        "game_id": 1923,
         "examine": "Useful for mixing things.",
-        "tradable": true
+        "tradable": true,
+        "cache": {
+            "name": "Bowl",
+            "value": 4,
+            "model": {
+                "inventory": 2807,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "noted": true
+        }
     },
     "rs:pie_dish": {
-        "game_id": 2313,
         "examine": "Deceptively pie shaped.",
-        "tradable": true
+        "tradable": true,
+        "cache": {
+            "name": "Pie dish",
+            "value": 3,
+            "model": {
+                "inventory": 2567,
+                "zoom": 950,
+                "rotation_x": 192,
+                "rotation_y": 104,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    28,
+                    5683
+                ],
+                [
+                    41,
+                    4409
+                ],
+                [
+                    61,
+                    4416
+                ]
+            ],
+            "noted": true
+        }
     }
 }

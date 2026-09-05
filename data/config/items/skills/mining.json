@@ -1,128 +1,445 @@
 {
     "rs:rune_essence": {
-        "game_id": 1436,
         "examine": "An unimbued rune.",
         "tradable": true,
         "weight": 0.002,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Rune essence",
+            "value": 4,
+            "model": {
+                "inventory": 2349,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    61,
+                    45
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:clay": {
-        "game_id": 434,
         "examine": "Some hard dry clay.",
         "tradable": true,
         "weight": 1,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Clay",
+            "model": {
+                "inventory": 2742,
+                "zoom": 1210,
+                "rotation_x": 264,
+                "rotation_y": 1892,
+                "offset_x": -6
+            },
+            "colours": [
+                [
+                    82,
+                    6589
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:copper_ore": {
-        "game_id": 436,
         "examine": "This needs refining.",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Copper ore",
+            "value": 3,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    3912
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:tin_ore": {
-        "game_id": 438,
         "examine": "This needs refining.",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Tin ore",
+            "value": 3,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    57
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:blurite_ore": {
-        "game_id": 668,
         "examine": "Definitely blue.",
         "tradable": false,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Blurite ore",
+            "value": 3,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    43486
+                ]
+            ]
+        }
     },
     "rs:limestone": {
-        "game_id": 3211,
         "examine": "Some limestone.",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Limestone",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 6504,
+                "rotation_x": 220,
+                "rotation_y": 164,
+                "offset_x": -7,
+                "offset_y": -41
+            },
+            "noted": true
+        }
     },
     "rs:iron_ore": {
-        "game_id": 440,
         "examine": "This needs refining.",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Iron ore",
+            "value": 17,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    2576
+                ],
+                [
+                    45,
+                    2576
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:silver_ore": {
-        "game_id": 442,
         "examine": "This needs refining.",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Silver ore",
+            "value": 75,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    43096
+                ],
+                [
+                    45,
+                    43096
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:coal": {
-        "game_id": 453,
         "examine": "Hmm a non-renewable energy source!",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Coal",
+            "value": 45,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    10508
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:gold_ore": {
-        "game_id": 444,
         "examine": "This needs refining.",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Gold ore",
+            "value": 150,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    8128
+                ],
+                [
+                    45,
+                    8128
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:mithril_ore": {
-        "game_id": 447,
         "examine": "This needs refining.",
         "tradable": true,
         "weight": 1.814,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Mithril ore",
+            "value": 162,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    43297
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:adamantite_ore": {
-        "game_id": 449,
         "examine": "This needs refining.",
         "tradable": true,
         "weight": 2.721,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Adamantite ore",
+            "value": 400,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    21662
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:soft_clay": {
-        "game_id": 1761,
         "examine": "Clay soft enough to mould.",
         "tradable": true,
         "weight": 0.907,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Soft clay",
+            "value": 2,
+            "model": {
+                "inventory": 2610,
+                "zoom": 890,
+                "rotation_x": 220,
+                "rotation_y": 1936,
+                "offset_x": 2,
+                "offset_y": -19
+            },
+            "noted": true
+        }
     },
     "rs:runite_ore": {
-        "game_id": 451,
         "examine": "This needs refining.",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Runite ore",
+            "value": 3200,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    36133
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:pure_essence": {
-        "game_id": 7936,
         "examine": "An unimbued rune of extra capability.",
         "tradable": true,
         "weight": 0.002,
-        "equippable": false
+        "equippable": false,
+        "cache": {
+            "name": "Pure essence",
+            "value": 4,
+            "model": {
+                "inventory": 2349,
+                "zoom": 740,
+                "rotation_x": 528,
+                "rotation_y": 1012,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    61,
+                    78
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:granite": {
-        "game_id": 6979,
         "examine": "A tiny chunk of granite.",
         "tradable": true,
         "weight": 0.5,
         "equippable": false,
         "variations": [
             {
-                "game_id": 6981,
                 "examine": "A small chunk of granite.",
                 "weight": 2,
-                "suffix": "2kg"
+                "suffix": "2kg",
+                "cache": {
+                    "name": "Granite (2kg)",
+                    "members": true,
+                    "model": {
+                        "inventory": 10868,
+                        "zoom": 1440,
+                        "rotation_x": 225,
+                        "rotation_y": 1886,
+                        "offset_x": -3
+                    },
+                    "colours": [
+                        [
+                            5669,
+                            4544
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
-                "game_id": 6983,
                 "examine": "A medium-sized chunk of granite.",
                 "weight": 5,
-                "suffix": "5kg"
+                "suffix": "5kg",
+                "cache": {
+                    "name": "Granite (5kg)",
+                    "members": true,
+                    "model": {
+                        "inventory": 10869,
+                        "zoom": 1616,
+                        "rotation_x": 186,
+                        "rotation_y": 288,
+                        "offset_x": 1,
+                        "offset_y": -1
+                    },
+                    "colours": [
+                        [
+                            5669,
+                            4544
+                        ]
+                    ],
+                    "noted": true
+                }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Granite (500g)",
+            "members": true,
+            "model": {
+                "inventory": 10867,
+                "zoom": 1175,
+                "rotation_x": 177,
+                "rotation_y": 2033,
+                "offset_x": 3
+            },
+            "colours": [
+                [
+                    5669,
+                    4544
+                ]
+            ],
+            "noted": true
+        }
     }
 }

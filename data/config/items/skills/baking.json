@@ -1,14 +1,35 @@
 {
     "rs:cake_tin": {
-        "game_id": 1887,
         "examine": "Useful for baking cakes.",
         "tradable": true,
-        "weight": 0.1
+        "weight": 0.1,
+        "cache": {
+            "name": "Cake tin",
+            "value": 10,
+            "model": {
+                "inventory": 2596,
+                "zoom": 770,
+                "rotation_x": 172,
+                "rotation_y": 144
+            },
+            "noted": true
+        }
     },
     "rs:egg": {
-        "game_id": 1944,
         "examine": "A nice fresh egg.",
         "tradable": true,
-        "weight": 0.02
+        "weight": 0.02,
+        "cache": {
+            "name": "Egg",
+            "value": 4,
+            "model": {
+                "inventory": 2437,
+                "zoom": 630,
+                "rotation_x": 144,
+                "rotation_y": 68,
+                "offset_x": 1
+            },
+            "noted": true
+        }
     }
 }

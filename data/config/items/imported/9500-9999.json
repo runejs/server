@@ -1,0 +1,7313 @@
+{
+    "rs:unnamed_9500": {
+        "cache": {
+            "model": {
+                "inventory": 2431,
+                "zoom": 710,
+                "rotation_x": 136,
+                "rotation_y": 160,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    41,
+                    33
+                ],
+                [
+                    27408,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9501": {
+        "cache": {
+            "model": {
+                "inventory": 2519,
+                "zoom": 1110,
+                "rotation_x": 404,
+                "rotation_y": 1748,
+                "offset_x": -3,
+                "offset_y": 14
+            },
+            "colours": [
+                [
+                    5698,
+                    33
+                ],
+                [
+                    4655,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9502": {
+        "cache": {
+            "model": {
+                "inventory": 2365,
+                "zoom": 1110,
+                "rotation_x": 116,
+                "rotation_y": 1812
+            },
+            "colours": [
+                [
+                    9139,
+                    33
+                ],
+                [
+                    9121,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9503": {
+        "cache": {
+            "model": {
+                "inventory": 2632,
+                "zoom": 550,
+                "rotation_x": 208,
+                "rotation_y": 1900,
+                "offset_y": -4
+            },
+            "colours": [
+                [
+                    22430,
+                    33
+                ],
+                [
+                    929,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9504": {
+        "cache": {
+            "model": {
+                "inventory": 2750,
+                "zoom": 670,
+                "rotation_x": 116,
+                "rotation_y": 116
+            },
+            "colours": [
+                [
+                    7283,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9505": {
+        "cache": {
+            "model": {
+                "inventory": 8195,
+                "zoom": 1730,
+                "rotation_x": 284,
+                "rotation_y": 1800,
+                "offset_x": 1,
+                "offset_y": 27
+            },
+            "colours": [
+                [
+                    14922,
+                    33
+                ],
+                [
+                    15913,
+                    33
+                ],
+                [
+                    16161,
+                    33
+                ],
+                [
+                    17300,
+                    33
+                ],
+                [
+                    16280,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9506": {
+        "cache": {
+            "model": {
+                "inventory": 2766,
+                "zoom": 860,
+                "rotation_x": 208,
+                "rotation_y": 1856,
+                "offset_x": 1,
+                "offset_y": -6
+            },
+            "colours": [
+                [
+                    8084,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9507": {
+        "cache": {
+            "model": {
+                "inventory": 2410,
+                "zoom": 950,
+                "rotation_x": 276,
+                "rotation_y": 208,
+                "offset_x": 1,
+                "offset_y": 41
+            },
+            "colours": [
+                [
+                    3738,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:wizard_blizzard:9508": {
+        "cache": {
+            "name": "Wizard blizzard",
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                "Empty",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    11491
+                ],
+                [
+                    10716,
+                    11497
+                ],
+                [
+                    11200,
+                    15589
+                ],
+                [
+                    22464,
+                    9152
+                ],
+                [
+                    21733,
+                    10718
+                ],
+                [
+                    43129,
+                    14561
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:short_green_guy:9510": {
+        "cache": {
+            "name": "Short green guy",
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                "Empty",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    14292
+                ],
+                [
+                    10716,
+                    22331
+                ],
+                [
+                    11200,
+                    18384
+                ],
+                [
+                    947,
+                    11200
+                ],
+                [
+                    43131,
+                    15595
+                ],
+                [
+                    43129,
+                    20298
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:pineapple_punch:9512": {
+        "cache": {
+            "name": "Pineapple punch",
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                "Empty",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    10716,
+                    9166
+                ],
+                [
+                    11214,
+                    7104
+                ],
+                [
+                    11200,
+                    10184
+                ],
+                [
+                    22464,
+                    6080
+                ],
+                [
+                    43129,
+                    8305
+                ],
+                [
+                    21733,
+                    9443
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:fruit_blast:9514": {
+        "cache": {
+            "name": "Fruit blast",
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                "Empty",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    10716
+                ],
+                [
+                    11200,
+                    8128
+                ],
+                [
+                    22464,
+                    10176
+                ],
+                [
+                    43129,
+                    4928
+                ],
+                [
+                    21615,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:drunk_dragon:9516": {
+        "cache": {
+            "name": "Drunk dragon",
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                "Empty",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    532,
+                    43943
+                ],
+                [
+                    786,
+                    43827
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:choc_saturday:9518": {
+        "cache": {
+            "name": "Choc saturday",
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                "Empty",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    37811,
+                    7075
+                ],
+                [
+                    10357,
+                    7983
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:blurberry_special:9520": {
+        "cache": {
+            "name": "Blurberry special",
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                "Empty",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    10716,
+                    6104
+                ],
+                [
+                    11214,
+                    4044
+                ],
+                [
+                    11200,
+                    7104
+                ],
+                [
+                    947,
+                    40871
+                ],
+                [
+                    22464,
+                    22439
+                ],
+                [
+                    43129,
+                    3181
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:batta_tin:9522": {
+        "cache": {
+            "name": "Batta tin",
+            "members": true,
+            "model": {
+                "inventory": 17109,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "noted": true
+        }
+    },
+    "rs:batta_tin:9524": {
+        "cache": {
+            "name": "Batta tin",
+            "members": true,
+            "model": {
+                "inventory": 17108,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "noted": true
+        }
+    },
+    "rs:unnamed_9526": {
+        "cache": {
+            "model": {
+                "inventory": 17106,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    8642,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:fruit_batta:9527": {
+        "cache": {
+            "name": "Fruit batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17112,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    6080
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:toad_batta:9529": {
+        "cache": {
+            "name": "Toad batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17111,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "noted": true
+        }
+    },
+    "rs:worm_batta:9531": {
+        "cache": {
+            "name": "Worm batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17113,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "noted": true
+        }
+    },
+    "rs:vegetable_batta:9533": {
+        "cache": {
+            "name": "Vegetable batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17112,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    947
+                ],
+                [
+                    15283,
+                    12762
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:cheese_tom_batta:9535": {
+        "cache": {
+            "name": "Cheese+tom batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17110,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "noted": true
+        }
+    },
+    "rs:unnamed_9537": {
+        "cache": {
+            "model": {
+                "inventory": 2352,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    8642,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:toad_crunchies:9538": {
+        "cache": {
+            "name": "Toad crunchies",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17119,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "noted": true
+        }
+    },
+    "rs:spicy_crunchies:9540": {
+        "cache": {
+            "name": "Spicy crunchies",
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17118,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "noted": true
+        }
+    },
+    "rs:worm_crunchies:9542": {
+        "cache": {
+            "name": "Worm crunchies",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17120,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "noted": true
+        }
+    },
+    "rs:chocchip_crunchies:9544": {
+        "cache": {
+            "name": "Chocchip crunchies",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17118,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    5056,
+                    3974
+                ],
+                [
+                    926,
+                    6932
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unnamed_9546": {
+        "cache": {
+            "model": {
+                "inventory": 2728,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    7081,
+                    33
+                ],
+                [
+                    7075,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:worm_hole:9547": {
+        "cache": {
+            "name": "Worm hole",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2609,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:veg_ball:9549": {
+        "cache": {
+            "name": "Veg ball",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17114,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    10357,
+                    12868
+                ],
+                [
+                    10355,
+                    12868
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:tangled_toad_s_legs:9551": {
+        "cache": {
+            "name": "Tangled toad's legs",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2579,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:chocolate_bomb:9553": {
+        "cache": {
+            "name": "Chocolate bomb",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2647,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    3980,
+                    3738
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unnamed_9555": {
+        "cache": {
+            "model": {
+                "inventory": 2816,
+                "zoom": 1160,
+                "rotation_x": 596,
+                "rotation_y": 744
+            },
+            "colours": [
+                [
+                    21171,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9556": {
+        "cache": {
+            "model": {
+                "inventory": 17158,
+                "zoom": 1049,
+                "rotation_x": 84,
+                "rotation_y": 123
+            },
+            "colours": [
+                [
+                    6684,
+                    33
+                ],
+                [
+                    103,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9557": {
+        "cache": {
+            "model": {
+                "inventory": 17159,
+                "zoom": 919,
+                "rotation_x": 36,
+                "rotation_y": 1880
+            },
+            "colours": [
+                [
+                    9672,
+                    33
+                ],
+                [
+                    103,
+                    33
+                ]
+            ]
+        }
+    },
+    "rs:half_made_bowl": {
+        "cache": {
+            "name": "Half made bowl",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2797,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:half_made_bowl:9559": {
+        "cache": {
+            "name": "Half made bowl",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2797,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:unfinished_bowl:9560": {
+        "cache": {
+            "name": "Unfinished bowl",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2728,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:half_made_bowl:9561": {
+        "cache": {
+            "name": "Half made bowl",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2797,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:unfinished_bowl:9562": {
+        "cache": {
+            "name": "Unfinished bowl",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2728,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:half_made_bowl:9563": {
+        "cache": {
+            "name": "Half made bowl",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2797,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:unfinished_bowl:9564": {
+        "cache": {
+            "name": "Unfinished bowl",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2728,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:mixed_blizzard": {
+        "cache": {
+            "name": "Mixed blizzard",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Pour",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2771,
+                "zoom": 1000,
+                "rotation_x": 92,
+                "rotation_y": 116,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:mixed_sgg": {
+        "cache": {
+            "name": "Mixed sgg",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Pour",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2771,
+                "zoom": 1000,
+                "rotation_x": 92,
+                "rotation_y": 116,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:mixed_blast": {
+        "cache": {
+            "name": "Mixed blast",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Pour",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2771,
+                "zoom": 1000,
+                "rotation_x": 92,
+                "rotation_y": 116,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:mixed_punch": {
+        "cache": {
+            "name": "Mixed punch",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Pour",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2771,
+                "zoom": 1000,
+                "rotation_x": 92,
+                "rotation_y": 116,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:mixed_special": {
+        "cache": {
+            "name": "Mixed special",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Pour",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2771,
+                "zoom": 1000,
+                "rotation_x": 92,
+                "rotation_y": 116,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:mixed_saturday": {
+        "cache": {
+            "name": "Mixed saturday",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Pour",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2771,
+                "zoom": 1000,
+                "rotation_x": 92,
+                "rotation_y": 116,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:mixed_saturday:9572": {
+        "cache": {
+            "name": "Mixed saturday",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    37811,
+                    6699
+                ]
+            ]
+        }
+    },
+    "rs:mixed_saturday:9573": {
+        "cache": {
+            "name": "Mixed saturday",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Add-ingredients",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    37811,
+                    8737
+                ]
+            ]
+        }
+    },
+    "rs:mixed_dragon": {
+        "cache": {
+            "name": "Mixed dragon",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Pour",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2771,
+                "zoom": 1000,
+                "rotation_x": 92,
+                "rotation_y": 116,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:mixed_dragon:9575": {
+        "cache": {
+            "name": "Mixed dragon",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Add-ingredients",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    37811,
+                    38205
+                ]
+            ]
+        }
+    },
+    "rs:mixed_dragon:9576": {
+        "cache": {
+            "name": "Mixed dragon",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    37811,
+                    38437
+                ]
+            ]
+        }
+    },
+    "rs:half_made_crunchy": {
+        "cache": {
+            "name": "Half made crunchy",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2723,
+                "zoom": 1520,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:unfinished_crunchy:9578": {
+        "cache": {
+            "name": "Unfinished crunchy",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2352,
+                "zoom": 650,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:half_made_crunchy:9579": {
+        "cache": {
+            "name": "Half made crunchy",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2723,
+                "zoom": 1520,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:unfinished_crunchy:9580": {
+        "cache": {
+            "name": "Unfinished crunchy",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2352,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:half_made_crunchy:9581": {
+        "cache": {
+            "name": "Half made crunchy",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2723,
+                "zoom": 1520,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:unfinished_crunchy:9582": {
+        "cache": {
+            "name": "Unfinished crunchy",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2352,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:half_made_crunchy:9583": {
+        "cache": {
+            "name": "Half made crunchy",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2723,
+                "zoom": 1520,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:unfinished_crunchy:9584": {
+        "cache": {
+            "name": "Unfinished crunchy",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2352,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:dossier": {
+        "cache": {
+            "name": "Dossier",
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 17168,
+                "zoom": 976,
+                "rotation_x": 246,
+                "rotation_y": 120,
+                "offset_x": 4,
+                "offset_y": -100
+            }
+        }
+    },
+    "rs:dossier:9590": {
+        "cache": {
+            "name": "Dossier",
+            "model": {
+                "inventory": 17168,
+                "zoom": 976,
+                "rotation_x": 246,
+                "rotation_y": 120,
+                "offset_x": 4,
+                "offset_y": -100
+            },
+            "wear": {
+                "male": [
+                    17172,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    17172,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:broken_cauldron": {
+        "cache": {
+            "name": "Broken cauldron",
+            "model": {
+                "inventory": 17167,
+                "zoom": 2512,
+                "rotation_x": 783,
+                "rotation_y": 1034,
+                "offset_x": -4,
+                "offset_y": -12
+            }
+        }
+    },
+    "rs:magic_glue": {
+        "cache": {
+            "name": "Magic glue",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2504,
+                "zoom": 1020,
+                "rotation_x": 204,
+                "rotation_y": 1660,
+                "offset_y": -18
+            },
+            "colours": [
+                [
+                    39834,
+                    6369
+                ]
+            ]
+        }
+    },
+    "rs:weird_gloop": {
+        "cache": {
+            "name": "Weird gloop",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2504,
+                "zoom": 1020,
+                "rotation_x": 204,
+                "rotation_y": 1660,
+                "offset_y": -18
+            },
+            "colours": [
+                [
+                    39834,
+                    10419
+                ]
+            ]
+        }
+    },
+    "rs:ground_mud_runes": {
+        "cache": {
+            "name": "Ground mud runes",
+            "members": true,
+            "model": {
+                "inventory": 17272,
+                "zoom": 854,
+                "rotation_x": 290,
+                "rotation_y": 870,
+                "offset_x": 8,
+                "offset_y": 39
+            }
+        }
+    },
+    "rs:hazelmere_s_book": {
+        "cache": {
+            "name": "Hazelmere's book",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2794,
+                "zoom": 840,
+                "rotation_x": 256,
+                "rotation_y": 152
+            },
+            "colours": [
+                [
+                    5018,
+                    28438
+                ]
+            ]
+        }
+    },
+    "rs:a_eyeglo_null": {
+        "cache": {
+            "name": "A eyeglo null",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 7554,
+                "zoom": 690,
+                "rotation_x": 244,
+                "rotation_y": 1760
+            }
+        }
+    },
+    "rs:a_red_circle": {
+        "cache": {
+            "name": "A red circle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17230,
+                "zoom": 464,
+                "rotation_x": 309,
+                "rotation_y": 375
+            }
+        }
+    },
+    "rs:a_red_triangle": {
+        "cache": {
+            "name": "A red triangle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17236,
+                "zoom": 620,
+                "rotation_x": 603,
+                "rotation_y": 114,
+                "offset_x": 3,
+                "offset_y": 1
+            }
+        }
+    },
+    "rs:a_red_square": {
+        "cache": {
+            "name": "A red square",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17235,
+                "zoom": 592,
+                "rotation_x": 390,
+                "rotation_y": 72,
+                "offset_x": 1,
+                "offset_y": 3
+            }
+        }
+    },
+    "rs:a_red_pentagon": {
+        "cache": {
+            "name": "A red pentagon",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17233,
+                "zoom": 528,
+                "rotation_x": 333,
+                "rotation_y": 519,
+                "offset_x": 1,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:an_orange_circle": {
+        "cache": {
+            "name": "An orange circle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17230,
+                "zoom": 464,
+                "rotation_x": 309,
+                "rotation_y": 375
+            },
+            "colours": [
+                [
+                    668,
+                    6831
+                ],
+                [
+                    916,
+                    6951
+                ],
+                [
+                    549,
+                    6711
+                ]
+            ]
+        }
+    },
+    "rs:an_orange_triangle": {
+        "cache": {
+            "name": "An orange triangle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17236,
+                "zoom": 620,
+                "rotation_x": 603,
+                "rotation_y": 114,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    668,
+                    6831
+                ],
+                [
+                    916,
+                    6951
+                ],
+                [
+                    549,
+                    6711
+                ]
+            ]
+        }
+    },
+    "rs:an_orange_square": {
+        "cache": {
+            "name": "An orange square",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17235,
+                "zoom": 592,
+                "rotation_x": 390,
+                "rotation_y": 72,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    668,
+                    6831
+                ],
+                [
+                    916,
+                    6951
+                ],
+                [
+                    549,
+                    6711
+                ]
+            ]
+        }
+    },
+    "rs:orange_pentagon": {
+        "cache": {
+            "name": "Orange pentagon",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17233,
+                "zoom": 528,
+                "rotation_x": 333,
+                "rotation_y": 519,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    668,
+                    6831
+                ],
+                [
+                    916,
+                    6951
+                ],
+                [
+                    549,
+                    6711
+                ]
+            ]
+        }
+    },
+    "rs:a_yellow_circle": {
+        "cache": {
+            "name": "A yellow circle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17230,
+                "zoom": 464,
+                "rotation_x": 309,
+                "rotation_y": 375
+            },
+            "colours": [
+                [
+                    668,
+                    10828
+                ],
+                [
+                    916,
+                    10692
+                ],
+                [
+                    549,
+                    9812
+                ]
+            ]
+        }
+    },
+    "rs:a_yellow_triangle": {
+        "cache": {
+            "name": "A yellow triangle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17236,
+                "zoom": 620,
+                "rotation_x": 603,
+                "rotation_y": 114,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    668,
+                    10828
+                ],
+                [
+                    916,
+                    10692
+                ],
+                [
+                    549,
+                    9812
+                ]
+            ]
+        }
+    },
+    "rs:a_yellow_square": {
+        "cache": {
+            "name": "A yellow square",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17235,
+                "zoom": 592,
+                "rotation_x": 390,
+                "rotation_y": 72,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    668,
+                    10828
+                ],
+                [
+                    916,
+                    10692
+                ],
+                [
+                    549,
+                    9812
+                ]
+            ]
+        }
+    },
+    "rs:a_yellow_pentagon": {
+        "cache": {
+            "name": "A yellow pentagon",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17233,
+                "zoom": 528,
+                "rotation_x": 333,
+                "rotation_y": 519,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    668,
+                    10828
+                ],
+                [
+                    916,
+                    10692
+                ],
+                [
+                    549,
+                    9812
+                ]
+            ]
+        }
+    },
+    "rs:a_green_circle": {
+        "cache": {
+            "name": "A green circle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17230,
+                "zoom": 464,
+                "rotation_x": 309,
+                "rotation_y": 375
+            },
+            "colours": [
+                [
+                    668,
+                    23849
+                ],
+                [
+                    916,
+                    23969
+                ],
+                [
+                    549,
+                    23857
+                ]
+            ]
+        }
+    },
+    "rs:a_green_triangle": {
+        "cache": {
+            "name": "A green triangle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17236,
+                "zoom": 620,
+                "rotation_x": 603,
+                "rotation_y": 114,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    668,
+                    23849
+                ],
+                [
+                    916,
+                    23969
+                ],
+                [
+                    549,
+                    23857
+                ]
+            ]
+        }
+    },
+    "rs:a_green_square": {
+        "cache": {
+            "name": "A green square",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17235,
+                "zoom": 592,
+                "rotation_x": 390,
+                "rotation_y": 72,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    668,
+                    23849
+                ],
+                [
+                    916,
+                    23969
+                ],
+                [
+                    549,
+                    23857
+                ]
+            ]
+        }
+    },
+    "rs:a_green_pentagon": {
+        "cache": {
+            "name": "A green pentagon",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17233,
+                "zoom": 528,
+                "rotation_x": 333,
+                "rotation_y": 519,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    668,
+                    23849
+                ],
+                [
+                    916,
+                    23969
+                ],
+                [
+                    549,
+                    23857
+                ]
+            ]
+        }
+    },
+    "rs:a_blue_circle": {
+        "cache": {
+            "name": "A blue circle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17230,
+                "zoom": 464,
+                "rotation_x": 309,
+                "rotation_y": 375
+            },
+            "colours": [
+                [
+                    668,
+                    39322
+                ],
+                [
+                    916,
+                    39442
+                ],
+                [
+                    549,
+                    39203
+                ]
+            ]
+        }
+    },
+    "rs:a_blue_triangle": {
+        "cache": {
+            "name": "A blue triangle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17236,
+                "zoom": 620,
+                "rotation_x": 603,
+                "rotation_y": 114,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    668,
+                    39322
+                ],
+                [
+                    916,
+                    39442
+                ],
+                [
+                    549,
+                    39203
+                ]
+            ]
+        }
+    },
+    "rs:a_blue_square": {
+        "cache": {
+            "name": "A blue square",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17235,
+                "zoom": 592,
+                "rotation_x": 390,
+                "rotation_y": 72,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    668,
+                    39322
+                ],
+                [
+                    916,
+                    39442
+                ],
+                [
+                    549,
+                    39203
+                ]
+            ]
+        }
+    },
+    "rs:a_blue_pentagon": {
+        "cache": {
+            "name": "A blue pentagon",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17233,
+                "zoom": 528,
+                "rotation_x": 333,
+                "rotation_y": 519,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    668,
+                    39322
+                ],
+                [
+                    916,
+                    39442
+                ],
+                [
+                    549,
+                    39203
+                ]
+            ]
+        }
+    },
+    "rs:an_indigo_circle": {
+        "cache": {
+            "name": "An indigo circle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17230,
+                "zoom": 464,
+                "rotation_x": 309,
+                "rotation_y": 375
+            },
+            "colours": [
+                [
+                    668,
+                    50840
+                ],
+                [
+                    916,
+                    49938
+                ],
+                [
+                    549,
+                    50721
+                ]
+            ]
+        }
+    },
+    "rs:an_indigo_triangle": {
+        "cache": {
+            "name": "An indigo triangle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17236,
+                "zoom": 620,
+                "rotation_x": 603,
+                "rotation_y": 114,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    668,
+                    50840
+                ],
+                [
+                    916,
+                    49938
+                ],
+                [
+                    549,
+                    50721
+                ]
+            ]
+        }
+    },
+    "rs:an_indigo_square": {
+        "cache": {
+            "name": "An indigo square",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17235,
+                "zoom": 592,
+                "rotation_x": 390,
+                "rotation_y": 72,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    668,
+                    50840
+                ],
+                [
+                    916,
+                    49938
+                ],
+                [
+                    549,
+                    50721
+                ]
+            ]
+        }
+    },
+    "rs:an_indigo_pentagon": {
+        "cache": {
+            "name": "An indigo pentagon",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17233,
+                "zoom": 528,
+                "rotation_x": 333,
+                "rotation_y": 519,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    668,
+                    50840
+                ],
+                [
+                    916,
+                    49938
+                ],
+                [
+                    549,
+                    50721
+                ]
+            ]
+        }
+    },
+    "rs:a_violet_circle": {
+        "cache": {
+            "name": "A violet circle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17230,
+                "zoom": 464,
+                "rotation_x": 309,
+                "rotation_y": 375
+            },
+            "colours": [
+                [
+                    668,
+                    50504
+                ],
+                [
+                    916,
+                    50496
+                ],
+                [
+                    549,
+                    50640
+                ]
+            ]
+        }
+    },
+    "rs:a_violet_triangle": {
+        "cache": {
+            "name": "A violet triangle",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17236,
+                "zoom": 620,
+                "rotation_x": 603,
+                "rotation_y": 114,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    668,
+                    50504
+                ],
+                [
+                    916,
+                    50496
+                ],
+                [
+                    549,
+                    50640
+                ]
+            ]
+        }
+    },
+    "rs:a_violet_square": {
+        "cache": {
+            "name": "A violet square",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17235,
+                "zoom": 592,
+                "rotation_x": 390,
+                "rotation_y": 72,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    668,
+                    50504
+                ],
+                [
+                    916,
+                    50496
+                ],
+                [
+                    549,
+                    50640
+                ]
+            ]
+        }
+    },
+    "rs:a_violet_pentagon": {
+        "cache": {
+            "name": "A violet pentagon",
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 17233,
+                "zoom": 528,
+                "rotation_x": 333,
+                "rotation_y": 519,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "colours": [
+                [
+                    668,
+                    50504
+                ],
+                [
+                    916,
+                    50496
+                ],
+                [
+                    549,
+                    50640
+                ]
+            ]
+        }
+    },
+    "rs:crystal_saw": {
+        "cache": {
+            "name": "Crystal saw",
+            "value": 10,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 17229,
+                "zoom": 1114,
+                "rotation_x": 650,
+                "rotation_y": 277,
+                "rotation_z": 28,
+                "offset_x": 12,
+                "offset_y": -14
+            },
+            "rendering": {
+                "ambient": 25
+            }
+        }
+    },
+    "rs:small_crystal_seed": {
+        "cache": {
+            "name": "Small crystal seed",
+            "value": 10000,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 5194,
+                "zoom": 1450
+            },
+            "colours": [
+                [
+                    43125,
+                    41
+                ]
+            ],
+            "rendering": {
+                "resize_x": 80,
+                "resize_y": 80,
+                "resize_z": 80
+            }
+        }
+    },
+    "rs:a_handwritten_book": {
+        "cache": {
+            "name": "A handwritten book",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2794,
+                "zoom": 840,
+                "rotation_x": 256,
+                "rotation_y": 152
+            },
+            "colours": [
+                [
+                    5018,
+                    27608
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9628": {
+        "cache": {
+            "members": true,
+            "model": {
+                "inventory": 17343
+            }
+        }
+    },
+    "rs:tyras_helm": {
+        "cache": {
+            "name": "Tyras helm",
+            "value": 550,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17367,
+                "zoom": 815,
+                "rotation_x": 2042,
+                "rotation_y": 1823
+            },
+            "wear": {
+                "male": [
+                    4019,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    17358,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    17348,
+                    -1
+                ],
+                "female_head": [
+                    17350,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
+    },
+    "rs:unnamed_9631": {
+        "cache": {
+            "value": 2,
+            "model": {
+                "inventory": 2397,
+                "zoom": 1020,
+                "rotation_x": 204,
+                "rotation_y": 1660,
+                "offset_y": -18
+            },
+            "wear": {
+                "male": [
+                    17371,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    17371,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:daeyalt_ore": {
+        "cache": {
+            "name": "Daeyalt ore",
+            "value": 100,
+            "members": true,
+            "model": {
+                "inventory": 2748,
+                "zoom": 1400,
+                "rotation_x": 368,
+                "rotation_y": 1576,
+                "offset_x": 1,
+                "offset_y": 15
+            },
+            "colours": [
+                [
+                    7062,
+                    31640
+                ],
+                [
+                    5541,
+                    21530
+                ]
+            ]
+        }
+    },
+    "rs:message:9633": {
+        "cache": {
+            "name": "Message",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 10137,
+                "zoom": 1020,
+                "rotation_x": 344,
+                "rotation_y": 656,
+                "offset_x": -1,
+                "offset_y": 11
+            },
+            "colours": [
+                [
+                    6608,
+                    10549
+                ],
+                [
+                    6604,
+                    10545
+                ],
+                [
+                    6464,
+                    10545
+                ],
+                [
+                    6587,
+                    10541
+                ],
+                [
+                    6583,
+                    10661
+                ]
+            ]
+        }
+    },
+    "rs:vyrewatch_top": {
+        "cache": {
+            "name": "Vyrewatch top",
+            "value": 500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18026,
+                "zoom": 1420,
+                "rotation_x": 443,
+                "rotation_y": 41,
+                "rotation_z": 2047,
+                "offset_x": 2,
+                "offset_y": 3
+            },
+            "wear": {
+                "male": [
+                    18096,
+                    18076,
+                    -1
+                ],
+                "female": [
+                    18119,
+                    14588,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    8741,
+                    33
+                ],
+                [
+                    4550,
+                    16
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:vyrewatch_legs": {
+        "cache": {
+            "name": "Vyrewatch legs",
+            "value": 500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18022,
+                "zoom": 1488,
+                "rotation_x": 357,
+                "rotation_y": 30,
+                "rotation_z": 1881,
+                "offset_x": -2,
+                "offset_y": 3
+            },
+            "wear": {
+                "male": [
+                    18094,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18115,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    4626,
+                    0
+                ],
+                [
+                    25238,
+                    0
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:vyrewatch_shoes": {
+        "cache": {
+            "name": "Vyrewatch shoes",
+            "value": 500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18025,
+                "zoom": 848,
+                "rotation_x": 290,
+                "rotation_y": 1863,
+                "rotation_z": 373,
+                "offset_x": -1,
+                "offset_y": 48
+            },
+            "wear": {
+                "male": [
+                    181,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18107,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    4626,
+                    0
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:citizen_top": {
+        "cache": {
+            "name": "Citizen top",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18020,
+                "zoom": 1380,
+                "rotation_x": 369,
+                "rotation_y": 111,
+                "offset_x": 1,
+                "offset_y": 8
+            },
+            "wear": {
+                "male": [
+                    292,
+                    18074,
+                    -1
+                ],
+                "female": [
+                    8849,
+                    18104,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    21526,
+                    8720
+                ],
+                [
+                    8741,
+                    8720
+                ],
+                [
+                    4550,
+                    94
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:citizen_trousers": {
+        "cache": {
+            "name": "Citizen trousers",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18018,
+                "zoom": 1508,
+                "rotation_x": 332,
+                "rotation_y": 207,
+                "offset_x": -7,
+                "offset_y": -24
+            },
+            "wear": {
+                "male": [
+                    275,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18138,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    25238,
+                    5409
+                ],
+                [
+                    25238,
+                    5409
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:citizen_shoes": {
+        "cache": {
+            "name": "Citizen shoes",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18019,
+                "zoom": 825,
+                "rotation_x": 342,
+                "rotation_y": 24,
+                "offset_x": -4,
+                "offset_y": 29
+            },
+            "wear": {
+                "male": [
+                    185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    361,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
+    },
+    "rs:castle_sketch_1": {
+        "cache": {
+            "name": "Castle sketch 1",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Look-at",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18017,
+                "zoom": 1503,
+                "rotation_x": 650,
+                "rotation_y": 152
+            },
+            "wear": {
+                "male": [
+                    532,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    532,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:castle_sketch_2": {
+        "cache": {
+            "name": "Castle sketch 2",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Look-at",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18017,
+                "zoom": 1503,
+                "rotation_x": 650,
+                "rotation_y": 1964
+            },
+            "wear": {
+                "male": [
+                    532,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    532,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:castle_sketch_3": {
+        "cache": {
+            "name": "Castle sketch 3",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Look-at",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18017,
+                "zoom": 1503,
+                "rotation_x": 650,
+                "rotation_y": 705
+            },
+            "wear": {
+                "male": [
+                    532,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    532,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:message:9649": {
+        "cache": {
+            "name": "Message",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18024,
+                "zoom": 1110,
+                "rotation_x": 415,
+                "rotation_y": 401,
+                "offset_x": -4,
+                "offset_y": 9
+            }
+        }
+    },
+    "rs:blood_tithe_pouch": {
+        "cache": {
+            "name": "Blood tithe pouch",
+            "members": true,
+            "model": {
+                "inventory": 18015,
+                "zoom": 595,
+                "rotation_x": 235,
+                "rotation_y": 2047,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:large_ornate_key": {
+        "cache": {
+            "name": "Large ornate key",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18021,
+                "zoom": 984,
+                "rotation_x": 456,
+                "rotation_y": 249,
+                "offset_y": -3
+            }
+        }
+    },
+    "rs:haemalchemy": {
+        "cache": {
+            "name": "Haemalchemy",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18016,
+                "zoom": 1178,
+                "rotation_x": 692,
+                "rotation_y": 1867,
+                "rotation_z": 1798,
+                "offset_x": -5,
+                "offset_y": 3
+            }
+        }
+    },
+    "rs:sealed_message": {
+        "cache": {
+            "name": "Sealed message",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18023,
+                "zoom": 984,
+                "rotation_x": 373,
+                "rotation_y": 373,
+                "rotation_z": 55,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:door_key:9654": {
+        "cache": {
+            "name": "Door key",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 6782,
+                "zoom": 860,
+                "rotation_x": 460,
+                "rotation_y": 20,
+                "offset_x": -8,
+                "offset_y": -2
+            },
+            "colours": [
+                [
+                    57,
+                    10169
+                ],
+                [
+                    49,
+                    12217
+                ]
+            ]
+        }
+    },
+    "rs:ladder_top": {
+        "cache": {
+            "name": "Ladder top",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 17635,
+                "rotation_x": 180,
+                "rotation_y": 290,
+                "offset_x": -36,
+                "offset_y": 32
+            }
+        }
+    },
+    "rs:tome_of_xp_3": {
+        "cache": {
+            "name": "Tome of xp (3)",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18028,
+                "zoom": 1104,
+                "rotation_x": 303,
+                "rotation_y": 123,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    8720,
+                    43169
+                ],
+                [
+                    7700,
+                    43049
+                ],
+                [
+                    9775,
+                    5173
+                ],
+                [
+                    8633,
+                    5181
+                ],
+                [
+                    7741,
+                    43057
+                ]
+            ],
+            "rendering": {
+                "ambient": 10
+            }
+        }
+    },
+    "rs:tome_of_xp_2": {
+        "cache": {
+            "name": "Tome of xp (2)",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18028,
+                "zoom": 1104,
+                "rotation_x": 309,
+                "rotation_y": 1886,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    8720,
+                    43169
+                ],
+                [
+                    7700,
+                    43049
+                ],
+                [
+                    9775,
+                    5173
+                ],
+                [
+                    8633,
+                    5181
+                ],
+                [
+                    7741,
+                    43057
+                ]
+            ],
+            "rendering": {
+                "ambient": 10
+            }
+        }
+    },
+    "rs:tome_of_xp_1": {
+        "cache": {
+            "name": "Tome of xp (1)",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18028,
+                "zoom": 976,
+                "rotation_x": 477,
+                "rotation_y": 2045,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    8720,
+                    43169
+                ],
+                [
+                    7700,
+                    43049
+                ],
+                [
+                    9775,
+                    5173
+                ],
+                [
+                    8633,
+                    5181
+                ],
+                [
+                    7741,
+                    43057
+                ]
+            ],
+            "rendering": {
+                "ambient": 10
+            }
+        }
+    },
+    "rs:bucket_of_water:9659": {
+        "cache": {
+            "name": "Bucket of water",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Empty",
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 2504,
+                "zoom": 1020,
+                "rotation_x": 204,
+                "rotation_y": 1660,
+                "offset_y": -18
+            },
+            "colours": [
+                [
+                    6695,
+                    7446
+                ],
+                [
+                    6938,
+                    7566
+                ],
+                [
+                    6930,
+                    7442
+                ],
+                [
+                    39834,
+                    43220
+                ]
+            ]
+        }
+    },
+    "rs:bucket:9660": {
+        "cache": {
+            "name": "Bucket",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 2397,
+                "zoom": 1020,
+                "rotation_x": 204,
+                "rotation_y": 1660,
+                "offset_y": -18
+            },
+            "wear": {
+                "male": [
+                    543,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    543,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6695,
+                    7446
+                ],
+                [
+                    6938,
+                    7566
+                ],
+                [
+                    6930,
+                    7442
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9661": {
+        "cache": {
+            "members": true,
+            "model": {
+                "inventory": 18144
+            }
+        }
+    },
+    "rs:shortcut_key": {
+        "cache": {
+            "name": "Shortcut key",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18027,
+                "zoom": 2384,
+                "rotation_x": 470,
+                "rotation_y": 221,
+                "offset_x": 1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:unnamed_9663": {
+        "cache": {
+            "model": {
+                "inventory": 4961
+            },
+            "rendering": {
+                "ambient": 100
+            }
+        }
+    },
+    "rs:unnamed_9664": {
+        "cache": {
+            "model": {
+                "inventory": 4962
+            },
+            "rendering": {
+                "ambient": 100
+            }
+        }
+    },
+    "rs:torch:9665": {
+        "cache": {
+            "name": "Torch",
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18494,
+                "zoom": 1660,
+                "rotation_x": 1632,
+                "rotation_y": 312
+            },
+            "wear": {
+                "male": [
+                    18494,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18494,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
+    },
+    "rs:pros_yte_harness_m": {
+        "cache": {
+            "name": "Pros'yte harness m",
+            "value": 25000,
+            "members": true,
+            "inventory_options": [
+                "Unpack",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18400,
+                "zoom": 2476,
+                "rotation_x": 221,
+                "rotation_y": 1798,
+                "offset_x": 3,
+                "offset_y": -28
+            },
+            "colours": [
+                [
+                    9166,
+                    3022
+                ],
+                [
+                    9152,
+                    4034
+                ],
+                [
+                    7104,
+                    4032
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:initiate_harness_m": {
+        "cache": {
+            "name": "Initiate harness m",
+            "value": 20000,
+            "members": true,
+            "inventory_options": [
+                "Unpack",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18400,
+                "zoom": 2476,
+                "rotation_x": 221,
+                "rotation_y": 1798,
+                "offset_x": 3,
+                "offset_y": -28
+            },
+            "noted": true
+        }
+    },
+    "rs:pros_yte_harness_f": {
+        "cache": {
+            "name": "Pros'yte harness f",
+            "value": 25000,
+            "members": true,
+            "inventory_options": [
+                "Unpack",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18399,
+                "zoom": 2476,
+                "rotation_x": 221,
+                "rotation_y": 1798,
+                "offset_x": 3,
+                "offset_y": -28
+            },
+            "colours": [
+                [
+                    9166,
+                    3022
+                ],
+                [
+                    9152,
+                    4034
+                ],
+                [
+                    7104,
+                    4032
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:proselyte_sallet": {
+        "cache": {
+            "name": "Proselyte sallet",
+            "value": 8000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    99
+                ],
+                [
+                    926,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:proselyte_hauberk": {
+        "cache": {
+            "name": "Proselyte hauberk",
+            "value": 12000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2378,
+                "zoom": 1250,
+                "rotation_x": 488,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    3379,
+                    164,
+                    -1
+                ],
+                "female": [
+                    3383,
+                    344,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    24,
+                    6067
+                ],
+                [
+                    61,
+                    99
+                ],
+                [
+                    41,
+                    82
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:proselyte_cuisse": {
+        "cache": {
+            "name": "Proselyte cuisse",
+            "value": 10000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    99
+                ],
+                [
+                    41,
+                    82
+                ],
+                [
+                    57,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:proselyte_tasset": {
+        "cache": {
+            "name": "Proselyte tasset",
+            "value": 10000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 4208,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    4206,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    4207,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    99
+                ],
+                [
+                    25238,
+                    82
+                ],
+                [
+                    57,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:sea_slug_glue": {
+        "cache": {
+            "name": "Sea slug glue",
+            "members": true,
+            "model": {
+                "inventory": 18418,
+                "zoom": 848,
+                "rotation_x": 237,
+                "rotation_y": 48,
+                "offset_x": 9,
+                "offset_y": 25
+            }
+        }
+    },
+    "rs:commorb_v2": {
+        "cache": {
+            "name": "Commorb v2",
+            "members": true,
+            "inventory_options": [
+                "Scan",
+                "Contact",
+                null,
+                "Playback",
+                null
+            ],
+            "model": {
+                "inventory": 9653,
+                "zoom": 740,
+                "rotation_x": 160,
+                "rotation_y": 2028,
+                "offset_x": 1,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    9652,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    9652,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "rendering": {
+                "ambient": 20
+            }
+        }
+    },
+    "rs:door_transcription": {
+        "cache": {
+            "name": "Door transcription",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 2600,
+                "zoom": 1040,
+                "rotation_x": 380,
+                "rotation_y": 120,
+                "offset_x": 1,
+                "offset_y": 7
+            },
+            "colours": [
+                [
+                    10351,
+                    43474
+                ]
+            ]
+        }
+    },
+    "rs:dead_sea_slug": {
+        "cache": {
+            "name": "Dead sea slug",
+            "value": 0,
+            "members": true,
+            "ground_options": [
+                null,
+                null,
+                "Take",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18417,
+                "zoom": 595,
+                "rotation_x": 235,
+                "rotation_y": 1867,
+                "offset_x": -8,
+                "offset_y": -82
+            }
+        }
+    },
+    "rs:page_1": {
+        "cache": {
+            "name": "Page 1",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                "Shape-Earth",
+                "Shape-Air",
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18402,
+                "zoom": 1744,
+                "rotation_x": 304,
+                "rotation_y": 152,
+                "offset_x": 7,
+                "offset_y": 22
+            }
+        }
+    },
+    "rs:page_2": {
+        "cache": {
+            "name": "Page 2",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                "Shape-Fire",
+                "Shape-Water",
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18403,
+                "zoom": 1872,
+                "rotation_x": 387,
+                "rotation_y": 1127
+            }
+        }
+    },
+    "rs:page_3": {
+        "cache": {
+            "name": "Page 3",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                "Shape-Mind",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18404,
+                "zoom": 1957,
+                "rotation_x": 415,
+                "rotation_y": 1923,
+                "offset_y": 15
+            }
+        }
+    },
+    "rs:fragment_1": {
+        "cache": {
+            "name": "Fragment 1",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18405,
+                "zoom": 919,
+                "rotation_x": 373,
+                "rotation_y": 63,
+                "offset_x": 8
+            }
+        }
+    },
+    "rs:fragment_2": {
+        "cache": {
+            "name": "Fragment 2",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18406,
+                "zoom": 595,
+                "rotation_x": 294,
+                "rotation_y": 1907,
+                "offset_x": 1,
+                "offset_y": -9
+            }
+        }
+    },
+    "rs:fragment_3": {
+        "cache": {
+            "name": "Fragment 3",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18407,
+                "zoom": 1049,
+                "rotation_x": 360,
+                "rotation_y": 1895,
+                "offset_x": 9
+            }
+        }
+    },
+    "rs:blank_water_rune": {
+        "cache": {
+            "name": "Blank water rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18415,
+                "zoom": 1114,
+                "rotation_x": 429,
+                "rotation_y": 55,
+                "offset_x": -8,
+                "offset_y": 12
+            }
+        }
+    },
+    "rs:water_rune:9691": {
+        "cache": {
+            "name": "Water rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18416,
+                "zoom": 1114,
+                "rotation_x": 429,
+                "rotation_y": 55,
+                "offset_x": -8,
+                "offset_y": 12
+            }
+        }
+    },
+    "rs:blank_air_rune": {
+        "cache": {
+            "name": "Blank air rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18409,
+                "zoom": 1178,
+                "rotation_x": 622,
+                "rotation_y": 3,
+                "offset_x": -1
+            }
+        }
+    },
+    "rs:air_rune:9693": {
+        "cache": {
+            "name": "Air rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18401,
+                "zoom": 1178,
+                "rotation_x": 622,
+                "rotation_y": 3,
+                "offset_x": -1
+            }
+        }
+    },
+    "rs:blank_earth_rune": {
+        "cache": {
+            "name": "Blank earth rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18408,
+                "zoom": 900,
+                "rotation_x": 498,
+                "offset_x": 4,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:earth_rune:9695": {
+        "cache": {
+            "name": "Earth rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18410,
+                "zoom": 900,
+                "rotation_x": 498,
+                "offset_x": 4,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:blank_mind_rune": {
+        "cache": {
+            "name": "Blank mind rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18413,
+                "zoom": 1114,
+                "rotation_x": 553,
+                "rotation_y": 97,
+                "rotation_z": 55,
+                "offset_x": 3,
+                "offset_y": 1
+            }
+        }
+    },
+    "rs:mind_rune:9697": {
+        "cache": {
+            "name": "Mind rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18414,
+                "zoom": 1114,
+                "rotation_x": 553,
+                "rotation_y": 97,
+                "rotation_z": 55,
+                "offset_x": 3,
+                "offset_y": 1
+            }
+        }
+    },
+    "rs:blank_fire_rune": {
+        "cache": {
+            "name": "Blank fire rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18411,
+                "zoom": 919,
+                "rotation_x": 512,
+                "rotation_y": 166,
+                "rotation_z": 55,
+                "offset_x": -1,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:fire_rune:9699": {
+        "cache": {
+            "name": "Fire rune",
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18412,
+                "zoom": 919,
+                "rotation_x": 512,
+                "rotation_y": 166,
+                "rotation_z": 55,
+                "offset_x": -1,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:qc_dummy": {
+        "cache": {
+            "name": "Qc dummy",
+            "model": {
+                "inventory": 18398,
+                "zoom": 1000,
+                "rotation_x": 512,
+                "rotation_y": 1978,
+                "offset_x": -1,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:stick:9702": {
+        "cache": {
+            "name": "Stick",
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18548,
+                "zoom": 595,
+                "rotation_x": 152,
+                "rotation_y": 166,
+                "rotation_z": 1328,
+                "offset_x": -1,
+                "offset_y": -31
+            },
+            "wear": {
+                "male": [
+                    18542,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18542,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:training_bow": {
+        "cache": {
+            "name": "Training bow",
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 2562,
+                "zoom": 1200,
+                "rotation_x": 508,
+                "rotation_y": 124,
+                "offset_x": 7,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    41282
+                ]
+            ]
+        }
+    },
+    "rs:training_arrows": {
+        "cache": {
+            "name": "Training arrows",
+            "stackable": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 2711,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    127
+                ],
+                [
+                    57,
+                    111
+                ],
+                [
+                    5012,
+                    41366
+                ],
+                [
+                    926,
+                    41282
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:training_arrows:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:training_arrows:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:training_arrows:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:training_arrows:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
+    },
+    "rs:training_arrows:stack_4": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2421,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    127
+                ],
+                [
+                    57,
+                    111
+                ],
+                [
+                    5012,
+                    41366
+                ],
+                [
+                    926,
+                    41282
+                ]
+            ]
+        }
+    },
+    "rs:training_arrows:stack_3": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2420,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    127
+                ],
+                [
+                    57,
+                    111
+                ],
+                [
+                    5012,
+                    41366
+                ],
+                [
+                    926,
+                    41282
+                ]
+            ]
+        }
+    },
+    "rs:training_arrows:stack_2": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2419,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    127
+                ],
+                [
+                    57,
+                    111
+                ],
+                [
+                    5012,
+                    41366
+                ],
+                [
+                    926,
+                    41282
+                ]
+            ]
+        }
+    },
+    "rs:training_arrows:stack_5": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2422,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    127
+                ],
+                [
+                    57,
+                    111
+                ],
+                [
+                    5012,
+                    41366
+                ],
+                [
+                    926,
+                    41282
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9711": {
+        "cache": {
+            "value": 1,
+            "model": {
+                "inventory": 18549,
+                "zoom": 750,
+                "rotation_x": 276,
+                "rotation_y": 124,
+                "offset_y": 26
+            },
+            "colours": [
+                [
+                    142,
+                    40350
+                ],
+                [
+                    6036,
+                    40274
+                ],
+                [
+                    5788,
+                    40350
+                ],
+                [
+                    829,
+                    41492
+                ],
+                [
+                    9550,
+                    117
+                ]
+            ],
+            "rendering": {
+                "ambient": 15
+            }
+        }
+    },
+    "rs:unnamed_9712": {
+        "cache": {
+            "model": {
+                "inventory": 3374,
+                "zoom": 1010,
+                "rotation_x": 360,
+                "rotation_y": 672,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:unnamed_9713": {
+        "cache": {
+            "model": {
+                "inventory": 18513,
+                "zoom": 2290,
+                "rotation_x": 588,
+                "offset_x": -5,
+                "offset_y": 2
+            }
+        }
+    },
+    "rs:unnamed_9714": {
+        "cache": {
+            "model": {
+                "inventory": 18510,
+                "zoom": 2290,
+                "rotation_x": 588,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "rendering": {
+                "ambient": 20
+            }
+        }
+    },
+    "rs:slashed_book": {
+        "cache": {
+            "name": "Slashed book",
+            "value": 10,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18650,
+                "zoom": 854,
+                "rotation_x": 346,
+                "rotation_y": 1895,
+                "rotation_z": 1784,
+                "offset_x": -4,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    5018,
+                    60702
+                ],
+                [
+                    2991,
+                    59544
+                ],
+                [
+                    8101,
+                    4649
+                ],
+                [
+                    9152,
+                    4657
+                ],
+                [
+                    8107,
+                    4424
+                ]
+            ]
+        }
+    },
+    "rs:rock:9716": {
+        "cache": {
+            "name": "Rock",
+            "members": true,
+            "model": {
+                "inventory": 18648
+            }
+        }
+    },
+    "rs:beaten_book": {
+        "cache": {
+            "name": "Beaten book",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6743,
+                "zoom": 854,
+                "rotation_x": 360,
+                "rotation_y": 166,
+                "rotation_z": 152,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    9152,
+                    33676
+                ],
+                [
+                    2991,
+                    33300
+                ],
+                [
+                    5018,
+                    33672
+                ]
+            ]
+        }
+    },
+    "rs:crane_schematic": {
+        "cache": {
+            "name": "Crane schematic",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18653,
+                "zoom": 854,
+                "rotation_x": 360,
+                "rotation_y": 166,
+                "rotation_z": 152,
+                "offset_x": 3,
+                "offset_y": 1
+            }
+        }
+    },
+    "rs:lever_schematic": {
+        "cache": {
+            "name": "Lever schematic",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18653,
+                "zoom": 854,
+                "rotation_x": 360,
+                "rotation_y": 166,
+                "rotation_z": 152,
+                "offset_x": 3,
+                "offset_y": 1
+            }
+        }
+    },
+    "rs:crane_claw": {
+        "cache": {
+            "name": "Crane claw",
+            "members": true,
+            "model": {
+                "inventory": 18656,
+                "zoom": 1114,
+                "rotation_x": 290,
+                "rotation_y": 1438,
+                "offset_x": 4,
+                "offset_y": 23
+            },
+            "colours": [
+                [
+                    7062,
+                    50087
+                ]
+            ]
+        }
+    },
+    "rs:scroll:9721": {
+        "cache": {
+            "name": "Scroll",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2600,
+                "zoom": 1040,
+                "rotation_x": 380,
+                "rotation_y": 120,
+                "offset_x": 1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:key:9722": {
+        "cache": {
+            "name": "Key",
+            "members": true,
+            "model": {
+                "inventory": 15497,
+                "zoom": 976,
+                "rotation_x": 381,
+                "rotation_y": 33,
+                "offset_x": -1,
+                "offset_y": 10
+            }
+        }
+    },
+    "rs:pipe": {
+        "cache": {
+            "name": "Pipe",
+            "members": true,
+            "model": {
+                "inventory": 18659,
+                "zoom": 2476,
+                "rotation_x": 526,
+                "rotation_y": 512,
+                "rotation_z": 14,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    5429,
+                    6682
+                ],
+                [
+                    61,
+                    7566
+                ],
+                [
+                    5431,
+                    37035
+                ]
+            ]
+        }
+    },
+    "rs:large_cog": {
+        "cache": {
+            "name": "Large cog",
+            "members": true,
+            "model": {
+                "inventory": 18654,
+                "zoom": 1360,
+                "rotation_x": 423,
+                "rotation_y": 1772,
+                "offset_x": 1,
+                "offset_y": 4
+            }
+        }
+    },
+    "rs:medium_cog": {
+        "cache": {
+            "name": "Medium cog",
+            "members": true,
+            "model": {
+                "inventory": 18657,
+                "zoom": 976,
+                "rotation_x": 393,
+                "rotation_y": 2018
+            }
+        }
+    },
+    "rs:small_cog": {
+        "cache": {
+            "name": "Small cog",
+            "members": true,
+            "model": {
+                "inventory": 18658,
+                "zoom": 854,
+                "rotation_x": 486,
+                "rotation_y": 2018
+            }
+        }
+    },
+    "rs:primed_bar": {
+        "cache": {
+            "name": "Primed bar",
+            "members": true,
+            "model": {
+                "inventory": 18652,
+                "zoom": 976,
+                "rotation_x": 267,
+                "rotation_y": 1781,
+                "offset_x": 1,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7062,
+                    10353
+                ]
+            ]
+        }
+    },
+    "rs:primed_mind_bar": {
+        "cache": {
+            "name": "Primed mind bar",
+            "members": true,
+            "model": {
+                "inventory": 18652,
+                "zoom": 976,
+                "rotation_x": 267,
+                "rotation_y": 1781,
+                "offset_x": 1,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    7062,
+                    6071
+                ]
+            ]
+        }
+    },
+    "rs:elemental_helmet": {
+        "cache": {
+            "name": "Elemental helmet",
+            "value": 20,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Equip",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18655,
+                "zoom": 659,
+                "rotation_x": 235,
+                "rotation_y": 221,
+                "offset_x": 1,
+                "offset_y": -45
+            },
+            "wear": {
+                "male": [
+                    18567,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18569,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18909,
+                    -1
+                ],
+                "female_head": [
+                    18910,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    33715,
+                    46554
+                ],
+                [
+                    36775,
+                    45285
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:mind_shield": {
+        "cache": {
+            "name": "Mind shield",
+            "value": 3000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 155,
+                "rotation_x": 300,
+                "rotation_y": 216,
+                "offset_x": -2,
+                "offset_y": 22
+            },
+            "wear": {
+                "male": [
+                    3470,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3470,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    46554,
+                    5941
+                ],
+                [
+                    45285,
+                    5819
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:mind_helmet": {
+        "cache": {
+            "name": "Mind helmet",
+            "value": 3000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Equip",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 18655,
+                "zoom": 659,
+                "rotation_x": 235,
+                "rotation_y": 221,
+                "offset_x": 1,
+                "offset_y": -45
+            },
+            "wear": {
+                "male": [
+                    18567,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18569,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    18909,
+                    -1
+                ],
+                "female_head": [
+                    18910,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    33715,
+                    5941
+                ],
+                [
+                    36775,
+                    5828
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:desert_goat_horn": {
+        "cache": {
+            "name": "Desert goat horn",
+            "value": 12,
+            "members": true,
+            "model": {
+                "inventory": 5666,
+                "zoom": 612,
+                "rotation_x": 189,
+                "rotation_y": 627,
+                "offset_y": -8
+            },
+            "noted": true
+        }
+    },
+    "rs:combat_potion_4": {
+        "cache": {
+            "name": "Combat potion(4)",
+            "value": 215,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    18882
+                ]
+            ],
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            },
+            "noted": true
+        }
+    },
+    "rs:combat_potion_3": {
+        "cache": {
+            "name": "Combat potion(3)",
+            "value": 160,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2697,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    18882
+                ]
+            ],
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            },
+            "noted": true
+        }
+    },
+    "rs:combat_potion_2": {
+        "cache": {
+            "name": "Combat potion(2)",
+            "value": 105,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2384,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    18882
+                ]
+            ],
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            },
+            "noted": true
+        }
+    },
+    "rs:combat_potion_1": {
+        "cache": {
+            "name": "Combat potion(1)",
+            "value": 52,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2621,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    18882
+                ]
+            ],
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            },
+            "noted": true
+        }
+    },
+    "rs:bobble_hat:9815": {
+        "cache": {
+            "name": "Bobble hat",
+            "model": {
+                "inventory": 10435,
+                "zoom": 512,
+                "rotation_x": 99,
+                "rotation_y": 270,
+                "offset_x": 1,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    10532,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    10543,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    10390,
+                    -1
+                ],
+                "female_head": [
+                    10402,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:bobble_scarf:9816": {
+        "cache": {
+            "name": "Bobble scarf",
+            "model": {
+                "inventory": 10436,
+                "zoom": 659,
+                "rotation_x": 511,
+                "rotation_y": 207,
+                "offset_x": 3,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    10537,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    10547,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:oak_cape_rack": {
+        "cache": {
+            "name": "Oak cape rack",
+            "model": {
+                "inventory": 19008,
+                "zoom": 2670,
+                "rotation_x": 277,
+                "rotation_y": 1798,
+                "offset_x": -3,
+                "offset_y": 100
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:teak_cape_rack": {
+        "cache": {
+            "name": "Teak cape rack",
+            "model": {
+                "inventory": 19009,
+                "zoom": 3643,
+                "rotation_x": 166,
+                "rotation_y": 1844,
+                "offset_x": -3,
+                "offset_y": -18
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:m_gany_cape_rack": {
+        "cache": {
+            "name": "M'gany cape rack",
+            "model": {
+                "inventory": 19005,
+                "zoom": 3838,
+                "rotation_x": 227,
+                "rotation_y": 1864,
+                "offset_x": 2,
+                "offset_y": -34
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:gilded_cape_rack": {
+        "cache": {
+            "name": "Gilded cape rack",
+            "model": {
+                "inventory": 19004,
+                "zoom": 3838,
+                "rotation_x": 227,
+                "rotation_y": 1864,
+                "offset_x": 2,
+                "offset_y": -34
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:marble_cape_rack": {
+        "cache": {
+            "name": "Marble cape rack",
+            "model": {
+                "inventory": 19007,
+                "zoom": 4304,
+                "rotation_x": 180,
+                "rotation_y": 1889,
+                "offset_x": -3,
+                "offset_y": -28
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:magical_cape_rack": {
+        "cache": {
+            "name": "Magical cape rack",
+            "model": {
+                "inventory": 19002,
+                "zoom": 3920,
+                "rotation_x": 132,
+                "rotation_y": 1370
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:oak_costume_box": {
+        "cache": {
+            "name": "Oak costume box",
+            "model": {
+                "inventory": 19012,
+                "zoom": 3408,
+                "rotation_x": 180,
+                "rotation_y": 1909,
+                "offset_x": -18,
+                "offset_y": -100
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:teak_costume_box": {
+        "cache": {
+            "name": "Teak costume box",
+            "model": {
+                "inventory": 19016,
+                "zoom": 3408,
+                "rotation_x": 177,
+                "rotation_y": 1897,
+                "offset_x": -12,
+                "offset_y": -100
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:mahogany_cos_box": {
+        "cache": {
+            "name": "Mahogany cos. box",
+            "model": {
+                "inventory": 19011,
+                "zoom": 3449,
+                "rotation_x": 216,
+                "rotation_y": 1921,
+                "offset_x": -18,
+                "offset_y": -100
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:oak_armour_case": {
+        "cache": {
+            "name": "Oak armour case",
+            "model": {
+                "inventory": 18995,
+                "zoom": 3792,
+                "rotation_x": 111,
+                "rotation_y": 373,
+                "offset_x": 15,
+                "offset_y": 5
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:teak_armour_case": {
+        "cache": {
+            "name": "Teak armour case",
+            "model": {
+                "inventory": 18999,
+                "zoom": 3792,
+                "rotation_x": 111,
+                "rotation_y": 373,
+                "offset_x": 15,
+                "offset_y": 5
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:m_gany_arm_r_case": {
+        "cache": {
+            "name": "M'gany arm'r case",
+            "model": {
+                "inventory": 18994,
+                "zoom": 3792,
+                "rotation_x": 111,
+                "rotation_y": 373,
+                "offset_x": 15,
+                "offset_y": 5
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:oak_wardrobe:9829": {
+        "cache": {
+            "name": "Oak wardrobe",
+            "model": {
+                "inventory": 19024,
+                "zoom": 5395,
+                "rotation_y": 470,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:carved_oak_drobe": {
+        "cache": {
+            "name": "Carved oak 'drobe",
+            "model": {
+                "inventory": 19015,
+                "zoom": 5395,
+                "rotation_y": 470,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:teak_wardrobe:9831": {
+        "cache": {
+            "name": "Teak wardrobe",
+            "model": {
+                "inventory": 19030,
+                "zoom": 5395,
+                "rotation_y": 470,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:carved_teak_drobe": {
+        "cache": {
+            "name": "Carved teak 'drobe",
+            "model": {
+                "inventory": 19019,
+                "zoom": 5395,
+                "rotation_y": 470,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:mahogany_drobe:9833": {
+        "cache": {
+            "name": "Mahogany 'drobe",
+            "model": {
+                "inventory": 19021,
+                "zoom": 5395,
+                "rotation_y": 470,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:gilded_wardrobe:9834": {
+        "cache": {
+            "name": "Gilded wardrobe",
+            "model": {
+                "inventory": 19022,
+                "zoom": 5435,
+                "rotation_x": 18,
+                "rotation_y": 474,
+                "offset_x": 1,
+                "offset_y": -9
+            },
+            "rendering": {
+                "ambient": 50,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:marble_wardrobe": {
+        "cache": {
+            "name": "Marble wardrobe",
+            "model": {
+                "inventory": 19023,
+                "zoom": 5395,
+                "rotation_y": 470,
+                "offset_x": 3,
+                "offset_y": 1
+            },
+            "rendering": {
+                "ambient": 35,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:oak_toy_box": {
+        "cache": {
+            "name": "Oak toy box",
+            "model": {
+                "inventory": 19033,
+                "zoom": 3920,
+                "rotation_x": 276,
+                "rotation_y": 2033,
+                "offset_x": -8,
+                "offset_y": 15
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:teak_toy_box": {
+        "cache": {
+            "name": "Teak toy box",
+            "model": {
+                "inventory": 19037,
+                "zoom": 3920,
+                "rotation_x": 276,
+                "rotation_y": 2033,
+                "offset_x": -8,
+                "offset_y": 15
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:mahogany_toy_box": {
+        "cache": {
+            "name": "Mahogany toy box",
+            "model": {
+                "inventory": 19032,
+                "zoom": 3920,
+                "rotation_x": 276,
+                "rotation_y": 2033,
+                "offset_x": -8,
+                "offset_y": 15
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:oak_treasure_chest": {
+        "cache": {
+            "name": "Oak treasure chest",
+            "model": {
+                "inventory": 19042,
+                "zoom": 3708,
+                "rotation_y": 2039,
+                "offset_x": -1,
+                "offset_y": -15
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:teak_treas_chest": {
+        "cache": {
+            "name": "Teak treas' chest",
+            "model": {
+                "inventory": 19039,
+                "zoom": 3708,
+                "rotation_y": 2039,
+                "offset_x": -1,
+                "offset_y": -15
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:m_gany_tres_chest": {
+        "cache": {
+            "name": "M'gany tres' chest",
+            "model": {
+                "inventory": 19041,
+                "zoom": 3708,
+                "rotation_y": 2039,
+                "offset_x": -1,
+                "offset_y": -15
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:costume_room": {
+        "cache": {
+            "name": "Costume room",
+            "value": 50000,
+            "model": {
+                "inventory": 2318
+            }
+        }
+    },
+    "rs:oak_cape_rack:9843": {
+        "cache": {
+            "name": "Oak cape rack",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19093,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:teak_cape_rack:9844": {
+        "cache": {
+            "name": "Teak cape rack",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19093,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:m_gany_cape_rack:9845": {
+        "cache": {
+            "name": "M'gany cape rack",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19093,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    55219
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:gilded_cape_rack:9846": {
+        "cache": {
+            "name": "Gilded cape rack",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19093,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    43955
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:marble_cape_rack:9847": {
+        "cache": {
+            "name": "Marble cape rack",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19093,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    33728
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:magic_cape_rack": {
+        "cache": {
+            "name": "Magic cape rack",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19093,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    60312
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:oak_toy_box:9849": {
+        "cache": {
+            "name": "Oak toy box",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19096,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:teak_toy_box:9850": {
+        "cache": {
+            "name": "Teak toy box",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19096,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:mahogany_toy_box:9851": {
+        "cache": {
+            "name": "Mahogany toy box",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19096,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    55219
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:oak_mage_wardrobe": {
+        "cache": {
+            "name": "Oak mage wardrobe",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19095,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:carved_oak_mw": {
+        "cache": {
+            "name": "Carved oak mw",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19095,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    21910
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:teak_mw": {
+        "cache": {
+            "name": "Teak mw",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19095,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:carved_teak_mw": {
+        "cache": {
+            "name": "Carved teak mw",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19095,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    5027
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:mahogany_mw": {
+        "cache": {
+            "name": "Mahogany mw",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19095,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    55219
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:gilded_mw": {
+        "cache": {
+            "name": "Gilded mw",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19095,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    43955
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:marble_mw": {
+        "cache": {
+            "name": "Marble mw",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19095,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    33728
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:oak_armour_case:9859": {
+        "cache": {
+            "name": "Oak armour case",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 18940,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:teak_armour_case:9860": {
+        "cache": {
+            "name": "Teak armour case",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 18940,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:m_armour_case": {
+        "cache": {
+            "name": "M' armour case",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 18940,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    55219
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:oak_treasure_chest:9862": {
+        "cache": {
+            "name": "Oak treasure chest",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19097,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:teak_tr_sure_chest": {
+        "cache": {
+            "name": "Teak tr'sure chest",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19097,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:m_treasure_chest": {
+        "cache": {
+            "name": "M. treasure chest",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19097,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    55219
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:oak_fdb": {
+        "cache": {
+            "name": "Oak fdb",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19094,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    22439
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:teak_fdb": {
+        "cache": {
+            "name": "Teak fdb",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19094,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    6067
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:mahogany_fdb": {
+        "cache": {
+            "name": "Mahogany fdb",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 19094,
+                "zoom": 1762,
+                "rotation_x": 512
+            },
+            "colours": [
+                [
+                    12393,
+                    55219
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unnamed_9893": {
+        "cache": {
+            "model": {
+                "inventory": 18964
+            },
+            "wear": {
+                "male": [
+                    18964,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18964,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:unnamed_9894": {
+        "cache": {
+            "model": {
+                "inventory": 18966
+            },
+            "wear": {
+                "male": [
+                    18966,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18966,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:unnamed_9895": {
+        "cache": {
+            "model": {
+                "inventory": 18962
+            },
+            "wear": {
+                "male": [
+                    18962,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18962,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:unnamed_9896": {
+        "cache": {
+            "model": {
+                "inventory": 18963
+            },
+            "wear": {
+                "male": [
+                    18963,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18963,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:unnamed_9897": {
+        "cache": {
+            "model": {
+                "inventory": 18965
+            },
+            "wear": {
+                "male": [
+                    18965,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18965,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:unnamed_9898": {
+        "cache": {
+            "model": {
+                "inventory": 18959
+            },
+            "wear": {
+                "male": [
+                    18959,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18959,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:unnamed_9899": {
+        "cache": {
+            "model": {
+                "inventory": 18960
+            },
+            "wear": {
+                "male": [
+                    18960,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18960,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:unnamed_9900": {
+        "cache": {
+            "model": {
+                "inventory": 19103,
+                "zoom": 2670,
+                "rotation_x": 470,
+                "rotation_y": 221,
+                "offset_x": -1,
+                "offset_y": 9
+            }
+        }
+    },
+    "rs:goutweedy_lump": {
+        "cache": {
+            "name": "Goutweedy lump",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19116,
+                "zoom": 2500,
+                "rotation_x": 192,
+                "rotation_y": 384,
+                "rotation_z": 1964,
+                "offset_y": -30
+            }
+        }
+    },
+    "rs:hardy_gout_tubers": {
+        "cache": {
+            "name": "Hardy gout tubers",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19114,
+                "zoom": 1503,
+                "rotation_x": 401,
+                "rotation_y": 1826,
+                "rotation_z": 1964,
+                "offset_x": -1,
+                "offset_y": 3
+            }
+        }
+    },
+    "rs:farming_manual": {
+        "cache": {
+            "name": "Farming manual",
+            "value": 20,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19115,
+                "zoom": 1178,
+                "rotation_x": 429,
+                "rotation_y": 1950,
+                "offset_x": 2,
+                "offset_y": 13
+            }
+        }
+    },
+    "rs:sailing_book": {
+        "cache": {
+            "name": "Sailing book",
+            "model": {
+                "inventory": 19268,
+                "zoom": 912,
+                "rotation_x": 291,
+                "rotation_y": 1955,
+                "offset_x": 1,
+                "offset_y": 2
+            },
+            "rendering": {
+                "ambient": 15,
+                "contrast": 15
+            }
+        }
+    },
+    "rs:unnamed_9905": {
+        "cache": {
+            "model": {
+                "inventory": 19184
+            },
+            "wear": {
+                "male": [
+                    19184,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19184,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:ghost_buster_500": {
+        "cache": {
+            "name": "Ghost buster 500",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wield",
+                "Empty",
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19209,
+                "zoom": 912,
+                "rotation_x": 567,
+                "rotation_y": 1787,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:ghost_buster_500:9907": {
+        "cache": {
+            "name": "Ghost buster 500",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wield",
+                "Empty",
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19209,
+                "zoom": 912,
+                "rotation_x": 567,
+                "rotation_y": 1787,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    563
+                ],
+                [
+                    57,
+                    683
+                ]
+            ]
+        }
+    },
+    "rs:ghost_buster_500:9908": {
+        "cache": {
+            "name": "Ghost buster 500",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wield",
+                "Empty",
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19209,
+                "zoom": 912,
+                "rotation_x": 567,
+                "rotation_y": 1787,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    41265
+                ],
+                [
+                    57,
+                    41385
+                ]
+            ]
+        }
+    },
+    "rs:ghost_buster_500:9909": {
+        "cache": {
+            "name": "Ghost buster 500",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wield",
+                "Empty",
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19209,
+                "zoom": 912,
+                "rotation_x": 567,
+                "rotation_y": 1787,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    18721
+                ],
+                [
+                    57,
+                    18712
+                ]
+            ]
+        }
+    },
+    "rs:ghost_buster_500:9910": {
+        "cache": {
+            "name": "Ghost buster 500",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wield",
+                "Empty",
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19209,
+                "zoom": 912,
+                "rotation_x": 567,
+                "rotation_y": 1787,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    8512
+                ],
+                [
+                    57,
+                    8631
+                ]
+            ]
+        }
+    },
+    "rs:ghost_buster_500:9911": {
+        "cache": {
+            "name": "Ghost buster 500",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wield",
+                "Empty",
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19209,
+                "zoom": 912,
+                "rotation_x": 567,
+                "rotation_y": 1787,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19186,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    12
+                ],
+                [
+                    57,
+                    4
+                ]
+            ]
+        }
+    },
+    "rs:ghost_buster_500:9912": {
+        "cache": {
+            "name": "Ghost buster 500",
+            "value": 1,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19208,
+                "zoom": 912,
+                "rotation_x": 567,
+                "rotation_y": 1787,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    19187,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19187,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:white_destabiliser": {
+        "cache": {
+            "name": "White destabiliser",
+            "value": 1,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Load",
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:red_destabiliser": {
+        "cache": {
+            "name": "Red destabiliser",
+            "value": 1,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Load",
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    563
+                ],
+                [
+                    57,
+                    683
+                ]
+            ]
+        }
+    },
+    "rs:blue_destabiliser": {
+        "cache": {
+            "name": "Blue destabiliser",
+            "value": 1,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Load",
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    41265
+                ],
+                [
+                    57,
+                    41385
+                ]
+            ]
+        }
+    },
+    "rs:green_destabiliser": {
+        "cache": {
+            "name": "Green destabiliser",
+            "value": 1,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Load",
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    18721
+                ],
+                [
+                    57,
+                    18712
+                ]
+            ]
+        }
+    },
+    "rs:yellow_destabiliser": {
+        "cache": {
+            "name": "Yellow destabiliser",
+            "value": 1,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Load",
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    8512
+                ],
+                [
+                    57,
+                    8631
+                ]
+            ]
+        }
+    },
+    "rs:black_destabiliser": {
+        "cache": {
+            "name": "Black destabiliser",
+            "value": 1,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Load",
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    12
+                ],
+                [
+                    57,
+                    4
+                ]
+            ]
+        }
+    },
+    "rs:evil_root": {
+        "cache": {
+            "name": "Evil root",
+            "value": 1,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19202,
+                "zoom": 1488,
+                "rotation_x": 664,
+                "rotation_y": 1328,
+                "rotation_z": 1826,
+                "offset_x": 1,
+                "offset_y": -1
+            }
+        }
+    },
+    "rs:jack_lantern_mask": {
+        "cache": {
+            "name": "Jack lantern mask",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19201,
+                "zoom": 595,
+                "rotation_x": 2047,
+                "rotation_y": 1964,
+                "offset_x": -3,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    19177,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19193,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    19168,
+                    -1
+                ],
+                "female_head": [
+                    19170,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:skeleton_boots": {
+        "cache": {
+            "name": "Skeleton boots",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19204,
+                "zoom": 724,
+                "rotation_x": 138,
+                "rotation_y": 138,
+                "offset_x": 3,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    19174,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19190,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:skeleton_gloves": {
+        "cache": {
+            "name": "Skeleton gloves",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19205,
+                "zoom": 595,
+                "rotation_x": 553,
+                "rotation_y": 1978,
+                "rotation_z": 2047,
+                "offset_x": -1,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    19176,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19192,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:skeleton_leggings": {
+        "cache": {
+            "name": "Skeleton leggings",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19207,
+                "zoom": 1632,
+                "rotation_x": 567,
+                "rotation_z": 152,
+                "offset_x": 3,
+                "offset_y": 3
+            },
+            "wear": {
+                "male": [
+                    19180,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19196,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:skeleton_shirt": {
+        "cache": {
+            "name": "Skeleton shirt",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19203,
+                "zoom": 1178,
+                "rotation_x": 526,
+                "offset_x": -1,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    19183,
+                    19172,
+                    -1
+                ],
+                "female": [
+                    19199,
+                    19188,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:skeleton_mask": {
+        "cache": {
+            "name": "Skeleton mask",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 19206,
+                "zoom": 465,
+                "rotation_y": 111,
+                "rotation_z": 2047,
+                "offset_x": 1,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    19178,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19194,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    19169,
+                    -1
+                ],
+                "female_head": [
+                    19171,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:unnamed_9926": {
+        "cache": {
+            "value": 3,
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:unnamed_9927": {
+        "cache": {
+            "value": 3,
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    563
+                ],
+                [
+                    57,
+                    683
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9928": {
+        "cache": {
+            "value": 3,
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    18721
+                ],
+                [
+                    57,
+                    18712
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9929": {
+        "cache": {
+            "value": 3,
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    41265
+                ],
+                [
+                    57,
+                    41385
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9930": {
+        "cache": {
+            "value": 3,
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    8512
+                ],
+                [
+                    57,
+                    8631
+                ]
+            ]
+        }
+    },
+    "rs:unnamed_9931": {
+        "cache": {
+            "value": 3,
+            "model": {
+                "inventory": 19200,
+                "zoom": 465,
+                "rotation_x": 332,
+                "rotation_y": 1508,
+                "rotation_z": 1577,
+                "offset_x": -8,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    19185,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    66,
+                    12
+                ],
+                [
+                    57,
+                    4
+                ]
+            ]
+        }
+    }
+}

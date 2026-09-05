@@ -1,13 +1,14 @@
+import { NOTE_TEMPLATE_KEY } from '@engine/config/item-cache-config';
 import type { EquipmentSlot, EquipmentType, ItemConfiguration } from '@engine/config/item-config';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
-import { gameIdOwners } from './sources';
-import type { CacheLookup, CombatStyles, ScanResult } from './types';
+import { configuredKeys } from './sources';
+import type { CombatStyles, ScanResult } from './types';
 
 /**
- * What the server's loader accepts without a word but the game then gets wrong: a game id that belongs to two
- * keys, a key defined in two files, an id the cache does not have, a preset nobody defined, a weapon style
- * or animation key the attack style tables do not know.
+ * What the server's loader accepts without a word but the game then gets wrong: a key defined in two files, an
+ * item with no cache block, a cache block that names an item nobody configured, a preset nobody defined, a
+ * weapon style or animation key the attack style tables do not know.
  */
 
 export interface Finding {
@@ -15,6 +16,13 @@ export interface Finding {
     file: string;
     key?: string;
     message: string;
+}
+
+/**
+ * What validate needs to know about the registry: whether a key has an id yet.
+ */
+export interface RegistryView {
+    has(key: string): boolean;
 }
 
 // Records rather than arrays so that adding a member to the union type fails to compile here until it is listed.
@@ -67,9 +75,10 @@ const SKILL_NAMES: Record<SkillName, true> = {
     construction: true,
 };
 
-const KEY_PATTERN = /^rs:[a-z0-9_]+$/;
+/** `rs:` and snake case, with `:suffix` segments for variations, notes, stack sizes and same-name items. */
+export const KEY_PATTERN = /^rs:[a-z0-9_]+(:[a-z0-9_]+)*$/;
 
-export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles: CombatStyles): Finding[] => {
+export const validateScan = (scan: ScanResult, registry: RegistryView, combatStyles: CombatStyles): Finding[] => {
     const findings: Finding[] = [];
     const error = (file: string, key: string | undefined, message: string) => findings.push({ level: 'error', file, key, message });
     const warning = (file: string, key: string | undefined, message: string) => findings.push({ level: 'warning', file, key, message });
@@ -88,50 +97,80 @@ export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles:
         seen.set(entry.key, entry.file);
     }
 
-    for (const [gameId, owners] of gameIdOwners(scan)) {
-        if (owners.length > 1) {
-            const keys = owners.map(owner => `${owner.key} (${owner.file})`).join(', ');
-            for (const owner of owners) {
-                error(owner.file, owner.key, `Game id ${gameId} is claimed by ${owners.length} keys: ${keys}.`);
-            }
-        }
-    }
+    const keys = configuredKeys(scan);
+    const hasTemplate = keys.has(NOTE_TEMPLATE_KEY);
 
     for (const { key, file, config } of scan.items) {
         if (!KEY_PATTERN.test(key)) {
-            warning(file, key, 'Keys are rs: followed by lower-case snake case.');
+            warning(file, key, 'Keys are rs: followed by lower-case snake case, with :suffix segments.');
         }
-        if (config.game_id === undefined && !config.variations?.length) {
-            error(file, key, 'No game_id and no variations; the loader skips it.');
+        if (!config.cache && !config.variations?.length) {
+            error(file, key, 'No cache block and no variations; the loader skips it. Every item the client can see needs a cache block.');
         }
-        checkGameId(config.game_id, key, file);
         for (const preset of [config.extends ?? []].flat()) {
             if (!presetKeys.has(preset)) {
                 error(file, key, `Extends ${preset}, which no presets block defines.`);
             }
         }
+        if (config.cache) {
+            checkCacheBlock(config, key, file);
+        }
         // Equipment is judged as the loader will see it: the item over its presets, a variation over its base.
         const resolved = withPresets(config);
         for (const variation of config.variations ?? []) {
             const variationKey = variation.suffix ? `${key}:${variation.suffix}` : key;
-            if (variation.game_id === undefined) {
-                error(file, variationKey, 'Variation without a game_id; the loader skips it.');
+            if (!variation.cache && !config.cache) {
+                error(file, variationKey, 'Variation without a cache block, on itself or its base; the loader skips it.');
             }
-            checkGameId(variation.game_id, variationKey, file);
+            if (variation.cache) {
+                checkCacheBlock(variation, variationKey, file);
+            }
             checkItem(deepMerge(variation, resolved), variationKey, file);
         }
         checkItem(resolved, key, file);
     }
 
     for (const { key, file, config } of scan.presets) {
+        if (config.cache) {
+            error(file, key, 'A preset cannot carry a cache block; blocks are atomic and belong on the item.');
+        }
         checkEquipment(config, key, file);
     }
 
     return findings;
 
-    function checkGameId(gameId: number | undefined, key: string, file: string): void {
-        if (gameId !== undefined && !cache.get(gameId)) {
-            error(file, key, `Game id ${gameId} is not in the cache, or has no name there.`);
+    function checkCacheBlock(config: ItemConfiguration, key: string, file: string): void {
+        const cache = config.cache;
+        if (!cache) {
+            return;
+        }
+        if (!registry.has(key)) {
+            warning(file, key, 'Not in the item registry yet; the next server boot assigns it an id and saves the registry.');
+        }
+        for (const [field, options] of [
+            ['inventory_options', cache.inventory_options],
+            ['ground_options', cache.ground_options],
+        ] as const) {
+            if (!options) {
+                continue;
+            }
+            if (options.length > 5) {
+                error(file, key, `${field} has ${options.length} slots; the client has five.`);
+            }
+            if (options.some(option => typeof option === 'string' && option.toLowerCase() === 'hidden')) {
+                error(file, key, `${field} spells a slot "Hidden"; write null for an empty slot.`);
+            }
+        }
+        if (cache.noted && !hasTemplate) {
+            error(file, key, `Can be noted, but ${NOTE_TEMPLATE_KEY} is not a configured item.`);
+        }
+        for (const variant of cache.stack_variants ?? []) {
+            if (variant && !keys.has(variant.item)) {
+                error(file, key, `stack_variants names ${variant.item}, which no file configures.`);
+            }
+        }
+        if (cache.stack_variants && cache.stack_variants.length > 10) {
+            error(file, key, `stack_variants has ${cache.stack_variants.length} slots; the client has ten.`);
         }
     }
 

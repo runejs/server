@@ -7,67 +7,492 @@
     },
     "rs:acorn": {
         "extends": "rs:tree_seed",
-        "game_id": 5312,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Acorn",
+            "value": 6,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7138,
+                "zoom": 1260,
+                "rotation_x": 280,
+                "rotation_y": 2008,
+                "offset_x": -8,
+                "offset_y": 7
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:acorn:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:acorn:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:acorn:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:acorn:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:willow_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5313,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Willow seed",
+            "value": 16,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7342,
+                "zoom": 1000,
+                "rotation_x": 284,
+                "rotation_y": 20,
+                "offset_x": 1,
+                "offset_y": 37
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:willow_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:willow_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:willow_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:willow_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:maple_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5314,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Maple seed",
+            "value": 48,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7232,
+                "zoom": 1380,
+                "rotation_x": 556,
+                "rotation_y": 2036,
+                "offset_y": 3
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:maple_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:maple_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:maple_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:maple_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:yew_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5315,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Yew seed",
+            "value": 143,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7358,
+                "zoom": 1040,
+                "rotation_x": 236,
+                "rotation_y": 68,
+                "offset_x": -6,
+                "offset_y": -3
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:yew_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:yew_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:yew_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:yew_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:magic_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5316,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Magic seed",
+            "value": 422,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7227,
+                "zoom": 1040,
+                "rotation_x": 236,
+                "rotation_y": 68,
+                "offset_x": -6,
+                "offset_y": -3
+            },
+            "colours": [
+                [
+                    6930,
+                    8722
+                ],
+                [
+                    6682,
+                    8602
+                ],
+                [
+                    6563,
+                    8483
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:magic_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:magic_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:magic_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:magic_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:apple_tree_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5283,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Apple tree seed",
+            "value": 13,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7143,
+                "zoom": 610,
+                "rotation_x": 368,
+                "rotation_y": 100,
+                "offset_y": 3
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:apple_tree_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:apple_tree_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:apple_tree_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:apple_tree_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:banana_tree_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5284,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Banana tree seed",
+            "value": 20,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7148,
+                "zoom": 650,
+                "rotation_x": 272,
+                "rotation_y": 2008,
+                "offset_y": -3
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:banana_tree_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:banana_tree_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:banana_tree_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:banana_tree_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:orange_tree_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5285,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Orange tree seed",
+            "value": 31,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7260,
+                "zoom": 650,
+                "rotation_x": 364,
+                "rotation_y": 2004,
+                "offset_x": 2,
+                "offset_y": 2
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:orange_tree_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:orange_tree_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:orange_tree_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:orange_tree_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:curry_tree_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5286,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Curry tree seed",
+            "value": 39,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7193,
+                "zoom": 880,
+                "rotation_x": 276,
+                "rotation_y": 212,
+                "offset_x": -3,
+                "offset_y": 10
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:curry_tree_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:curry_tree_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:curry_tree_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:curry_tree_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:pineapple_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5287,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Pineapple seed",
+            "value": 74,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7334,
+                "zoom": 620,
+                "rotation_x": 396,
+                "rotation_y": 1992,
+                "offset_x": 1,
+                "offset_y": -5
+            },
+            "colours": [
+                [
+                    520,
+                    1560
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:pineapple_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:pineapple_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:pineapple_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:pineapple_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:papaya_tree_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5288,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Papaya tree seed",
+            "value": 115,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7271,
+                "zoom": 930,
+                "rotation_x": 320,
+                "rotation_y": 1932,
+                "offset_x": 2
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:papaya_tree_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:papaya_tree_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:papaya_tree_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:papaya_tree_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:palm_tree_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5289,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Palm tree seed",
+            "value": 254,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7265,
+                "zoom": 1010,
+                "rotation_x": 332,
+                "rotation_y": 1952
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:palm_tree_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:palm_tree_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:palm_tree_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:palm_tree_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:calquat_tree_seed": {
         "extends": "rs:tree_seed",
-        "game_id": 5290,
-        "examine": "Plant this in a plantpot of soil to grow a sapling."
+        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "cache": {
+            "name": "Calquat tree seed",
+            "value": 340,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 7265,
+                "zoom": 1010,
+                "rotation_x": 332,
+                "rotation_y": 1952
+            },
+            "colours": [
+                [
+                    5716,
+                    5671
+                ],
+                [
+                    5572,
+                    5790
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:calquat_tree_seed:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:calquat_tree_seed:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:calquat_tree_seed:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:calquat_tree_seed:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     }
 }

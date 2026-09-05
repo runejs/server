@@ -3,7 +3,12 @@
         "rs:staff_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["equipment", "weapon", "main_hand", "staff"],
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "staff"
+            ],
             "equipment_data": {
                 "equipment_slot": "main_hand",
                 "equipment_type": "one_handed",
@@ -22,11 +27,12 @@
     },
     "___animations": "Starting points from data/EQUIPMENT.md, not watched on a player: crush 419, block 420. The Spell button needs a cast animation the doc does not give yet, so the validator lists it as missing.",
     "rs:battlestaff": {
-        "game_id": 1391,
         "extends": "rs:staff_base",
         "examine": "It's a slightly magical stick.",
         "weight": 2.267,
-        "groups": ["plain_staff"],
+        "groups": [
+            "plain_staff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -58,14 +64,50 @@
         },
         "metadata": {
             "wikiId": "Battlestaff"
+        },
+        "cache": {
+            "name": "Battlestaff",
+            "value": 7000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2648,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    534,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:staff": {
-        "game_id": 1379,
         "extends": "rs:staff_base",
         "examine": "It's a slightly magical stick.",
         "weight": 1.814,
-        "groups": ["plain_staff"],
+        "groups": [
+            "plain_staff"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "speed": 5,
@@ -91,14 +133,49 @@
         },
         "metadata": {
             "wikiId": "Staff"
+        },
+        "cache": {
+            "name": "Staff",
+            "value": 15,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2648,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    534,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:magic_staff": {
-        "game_id": 1389,
         "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
-        "groups": ["plain_staff"],
+        "groups": [
+            "plain_staff"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "speed": 5,
@@ -124,14 +201,55 @@
         },
         "metadata": {
             "wikiId": "Magic_staff"
+        },
+        "cache": {
+            "name": "Magic staff",
+            "value": 200,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    16
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:staff_of_air": {
-        "game_id": 1381,
         "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
-        "groups": ["elemental_staff"],
+        "groups": [
+            "elemental_staff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -163,14 +281,49 @@
         "metadata": {
             "wikiId": "Staff_of_air",
             "rune_substitute": "air"
+        },
+        "cache": {
+            "name": "Staff of air",
+            "value": 1500,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:staff_of_water": {
-        "game_id": 1383,
         "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
-        "groups": ["elemental_staff"],
+        "groups": [
+            "elemental_staff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -202,14 +355,55 @@
         "metadata": {
             "wikiId": "Staff_of_water",
             "rune_substitute": "water"
+        },
+        "cache": {
+            "name": "Staff of water",
+            "value": 1500,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    43968
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:staff_of_earth": {
-        "game_id": 1385,
         "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
-        "groups": ["elemental_staff"],
+        "groups": [
+            "elemental_staff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -241,14 +435,55 @@
         "metadata": {
             "wikiId": "Staff_of_earth",
             "rune_substitute": "earth"
+        },
+        "cache": {
+            "name": "Staff of earth",
+            "value": 1500,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    3501
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:staff_of_fire": {
-        "game_id": 1387,
         "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
-        "groups": ["elemental_staff"],
+        "groups": [
+            "elemental_staff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -280,14 +515,55 @@
         "metadata": {
             "wikiId": "Staff_of_fire",
             "rune_substitute": "fire"
+        },
+        "cache": {
+            "name": "Staff of fire",
+            "value": 1500,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    960
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:air_battlestaff": {
-        "game_id": 1397,
         "extends": "rs:staff_base",
         "examine": "It's a slightly magical stick.",
         "weight": 2.267,
-        "groups": ["battlestaff"],
+        "groups": [
+            "battlestaff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -320,14 +596,50 @@
         "metadata": {
             "wikiId": "Air_battlestaff",
             "rune_substitute": "air"
+        },
+        "cache": {
+            "name": "Air battlestaff",
+            "value": 15500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:water_battlestaff": {
-        "game_id": 1395,
         "extends": "rs:staff_base",
         "examine": "It's a slightly magical stick.",
         "weight": 2.267,
-        "groups": ["battlestaff"],
+        "groups": [
+            "battlestaff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -360,14 +672,56 @@
         "metadata": {
             "wikiId": "Water_battlestaff",
             "rune_substitute": "water"
+        },
+        "cache": {
+            "name": "Water battlestaff",
+            "value": 15500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    43968
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:earth_battlestaff": {
-        "game_id": 1399,
         "extends": "rs:staff_base",
         "examine": "It's a slightly magical stick.",
         "weight": 2.267,
-        "groups": ["battlestaff"],
+        "groups": [
+            "battlestaff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -400,14 +754,56 @@
         "metadata": {
             "wikiId": "Earth_battlestaff",
             "rune_substitute": "earth"
+        },
+        "cache": {
+            "name": "Earth battlestaff",
+            "value": 15500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    3501
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:fire_battlestaff": {
-        "game_id": 1393,
         "extends": "rs:staff_base",
         "examine": "It's a slightly magical stick.",
         "weight": 2.267,
-        "groups": ["battlestaff"],
+        "groups": [
+            "battlestaff"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -440,15 +836,60 @@
         "metadata": {
             "wikiId": "Fire_battlestaff",
             "rune_substitute": "fire"
+        },
+        "cache": {
+            "name": "Fire battlestaff",
+            "value": 15500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    960
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mystic_air_staff": {
-        "game_id": 1405,
         "examine": "It's a slightly magical stick.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -493,15 +934,54 @@
         "metadata": {
             "wikiId": "Mystic_air_staff",
             "rune_substitute": "air"
+        },
+        "cache": {
+            "name": "Mystic air staff",
+            "value": 42500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:mystic_water_staff": {
-        "game_id": 1403,
         "examine": "It's a slightly magical stick.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -546,15 +1026,60 @@
         "metadata": {
             "wikiId": "Mystic_water_staff",
             "rune_substitute": "water"
+        },
+        "cache": {
+            "name": "Mystic water staff",
+            "value": 42500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    43968
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mystic_earth_staff": {
-        "game_id": 1407,
         "examine": "It's a slightly magical stick.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -599,15 +1124,60 @@
         "metadata": {
             "wikiId": "Mystic_earth_staff",
             "rune_substitute": "earth"
+        },
+        "cache": {
+            "name": "Mystic earth staff",
+            "value": 42500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    3501
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mystic_fire_staff": {
-        "game_id": 1401,
         "examine": "It's a slightly magical stick.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -652,15 +1222,60 @@
         "metadata": {
             "wikiId": "Mystic_fire_staff",
             "rune_substitute": "fire"
+        },
+        "cache": {
+            "name": "Mystic fire staff",
+            "value": 42500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2810,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    567,
+                    -1
+                ],
+                "female": [
+                    534,
+                    567,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    43117,
+                    960
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:lava_battlestaff": {
-        "game_id": 3053,
         "examine": "It's a slightly magical stick.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "battlestaff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "battlestaff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -704,16 +1319,58 @@
         },
         "metadata": {
             "wikiId": "Lava_battlestaff",
-            "rune_substitute": ["fire", "earth"]
+            "rune_substitute": [
+                "fire",
+                "earth"
+            ]
+        },
+        "cache": {
+            "name": "Lava battlestaff",
+            "value": 17000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3666,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    534,
+                    3665,
+                    -1
+                ],
+                "female": [
+                    534,
+                    3665,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:mud_battlestaff": {
-        "game_id": 6562,
         "examine": "It's a slightly magical stick.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "battlestaff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "battlestaff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -757,16 +1414,58 @@
         },
         "metadata": {
             "wikiId": "Mud_battlestaff",
-            "rune_substitute": ["water", "earth"]
+            "rune_substitute": [
+                "water",
+                "earth"
+            ]
+        },
+        "cache": {
+            "name": "Mud battlestaff",
+            "value": 17000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 9929,
+                "zoom": 1950,
+                "rotation_x": 1816,
+                "rotation_y": 560,
+                "offset_x": -2,
+                "offset_y": -3
+            },
+            "wear": {
+                "male": [
+                    9956,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    9956,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:saradomin_staff": {
-        "game_id": 2415,
         "examine": "A magical staff imbued with the power of Saradomin.",
         "tradable": false,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -808,15 +1507,52 @@
         },
         "metadata": {
             "wikiId": "Saradomin_staff"
+        },
+        "cache": {
+            "name": "Saradomin staff",
+            "value": 80000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2790,
+                "zoom": 1710,
+                "rotation_x": 200,
+                "rotation_y": 892,
+                "offset_y": -18
+            },
+            "wear": {
+                "male": [
+                    554,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    554,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
         }
     },
     "rs:guthix_staff": {
-        "game_id": 2416,
         "examine": "A magical staff imbued with the power of Guthix.",
         "tradable": false,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -858,15 +1594,52 @@
         },
         "metadata": {
             "wikiId": "Guthix_staff"
+        },
+        "cache": {
+            "name": "Guthix staff",
+            "value": 80000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2634,
+                "zoom": 1830,
+                "rotation_x": 324,
+                "rotation_y": 980,
+                "offset_x": -7
+            },
+            "wear": {
+                "male": [
+                    527,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    527,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
         }
     },
     "rs:zamorak_staff": {
-        "game_id": 2417,
         "examine": "A magical staff imbued with the power of Zamorak.",
         "tradable": false,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -908,15 +1681,53 @@
         },
         "metadata": {
             "wikiId": "Zamorak_staff"
+        },
+        "cache": {
+            "name": "Zamorak staff",
+            "value": 80000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2749,
+                "zoom": 1480,
+                "rotation_x": 240,
+                "rotation_y": 916,
+                "offset_x": -12,
+                "offset_y": 50
+            },
+            "wear": {
+                "male": [
+                    544,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    544,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
         }
     },
     "rs:ibans_staff": {
-        "game_id": 1409,
         "examine": "An ancient staff, formerly the property of Iban.",
         "tradable": false,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -960,15 +1771,52 @@
         },
         "metadata": {
             "wikiId": "Iban's_staff"
+        },
+        "cache": {
+            "name": "Iban's staff",
+            "value": 42500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                "Check",
+                null
+            ],
+            "model": {
+                "inventory": 2569,
+                "zoom": 1640,
+                "rotation_x": 196,
+                "rotation_y": 1464,
+                "offset_y": -15
+            },
+            "wear": {
+                "male": [
+                    514,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    514,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
         }
     },
     "rs:ancient_staff": {
-        "game_id": 4675,
         "examine": "A magical staff of ancient origin...",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -1012,6 +1860,41 @@
         },
         "metadata": {
             "wikiId": "Ancient_staff"
+        },
+        "cache": {
+            "name": "Ancient staff",
+            "value": 100000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6235,
+                "zoom": 1490,
+                "rotation_x": 148,
+                "rotation_y": 1400,
+                "offset_x": -5,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    6232,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    6232,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

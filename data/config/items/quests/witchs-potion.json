@@ -1,11 +1,22 @@
 {
     "rs:rats_tail": {
-        "game_id": 300,
         "examine": "A bit of rat.",
         "tradable": false,
         "weight": 0.003,
         "metadata": {
             "wikiId": "Rat's_tail"
+        },
+        "cache": {
+            "name": "Rat's tail",
+            "value": 3,
+            "model": {
+                "inventory": 2751,
+                "zoom": 590,
+                "rotation_x": 340,
+                "rotation_y": 168,
+                "offset_x": 2,
+                "offset_y": -1
+            }
         }
     }
 }

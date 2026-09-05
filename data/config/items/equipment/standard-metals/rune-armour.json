@@ -3,7 +3,10 @@
         "rs:rune_armour_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["rune_metal", "equipment"],
+            "groups": [
+                "rune_metal",
+                "equipment"
+            ],
             "equipment_data": {
                 "requirements": {
                     "skills": {
@@ -14,7 +17,6 @@
         }
     },
     "rs:rune_gloves": {
-        "game_id": 7460,
         "examine": "A pair of very nice gloves.",
         "weight": 0.226,
         "tradable": false,
@@ -37,11 +39,53 @@
             "skill_bonuses": {
                 "strength": 8
             }
+        },
+        "cache": {
+            "name": "Gloves",
+            "value": 5000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 13631,
+                "zoom": 789,
+                "rotation_x": 609,
+                "rotation_y": 111,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    13307,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    13319,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    10394,
+                    36133
+                ],
+                [
+                    8656,
+                    37270
+                ]
+            ]
         }
     },
     "rs:rune_defender": {
         "extends": "rs:rune_armour_base",
-        "game_id": 8850,
         "examine": "A defensive weapon.",
         "weight": 0.453,
         "equipment_data": {
@@ -68,11 +112,53 @@
             "skill_bonuses": {
                 "strength": 5
             }
+        },
+        "cache": {
+            "name": "Rune defender",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 15335,
+                "zoom": 490,
+                "rotation_x": 344,
+                "rotation_y": 192,
+                "offset_x": 1,
+                "offset_y": 20
+            },
+            "wear": {
+                "male": [
+                    15413,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    15413,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    28,
+                    38676
+                ],
+                [
+                    74,
+                    38313
+                ]
+            ]
         }
     },
     "rs:rune_boots": {
         "extends": "rs:rune_armour_base",
-        "game_id": 4131,
         "examine": "These will protect my feet.",
         "weight": 1.36,
         "equipment_data": {
@@ -89,14 +175,57 @@
             "skill_bonuses": {
                 "strength": 2
             }
+        },
+        "cache": {
+            "name": "Rune boots",
+            "value": 12500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 5037,
+                "zoom": 770,
+                "rotation_x": 164,
+                "rotation_y": 156,
+                "offset_x": 3,
+                "offset_y": -3
+            },
+            "wear": {
+                "male": [
+                    4954,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5031,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_med_helm": {
-        "game_id": 1147,
         "extends": "rs:rune_armour_base",
         "examine": "A medium sized helmet.",
         "weight": 1.814,
-        "groups": ["head", "med_helm"],
+        "groups": [
+            "head",
+            "med_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -123,14 +252,64 @@
         },
         "metadata": {
             "wikiId": "Rune_med_helm"
+        },
+        "cache": {
+            "name": "Rune med helm",
+            "value": 19200,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2833,
+                "zoom": 640,
+                "rotation_x": 108,
+                "rotation_y": 156,
+                "offset_x": 1,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    219,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    395,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    57,
+                    -1
+                ],
+                "female_head": [
+                    117,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_full_helm": {
-        "game_id": 1163,
         "extends": "rs:rune_armour_base",
         "examine": "A full face helmet.",
         "weight": 2.721,
-        "groups": ["head", "full_helm"],
+        "groups": [
+            "head",
+            "full_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -157,14 +336,68 @@
         },
         "metadata": {
             "wikiId": "Rune_full_helm"
+        },
+        "cache": {
+            "name": "Rune full helm",
+            "value": 35200,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    926,
+                    48030
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_sq_shield": {
-        "game_id": 1185,
         "extends": "rs:rune_armour_base",
         "examine": "A medium square shield.",
         "weight": 3.628,
-        "groups": ["off_hand", "sq_shield"],
+        "groups": [
+            "off_hand",
+            "sq_shield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -190,14 +423,56 @@
         },
         "metadata": {
             "wikiId": "Rune_sq_shield"
+        },
+        "cache": {
+            "name": "Rune sq shield",
+            "value": 38400,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2720,
+                "zoom": 1410,
+                "rotation_x": 268,
+                "rotation_y": 60,
+                "offset_x": 2,
+                "offset_y": 174
+            },
+            "wear": {
+                "male": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    57,
+                    36133
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_kiteshield": {
-        "game_id": 1201,
         "extends": "rs:rune_armour_base",
         "examine": "A large metal shield.",
         "weight": 5.443,
-        "groups": ["off_hand", "kiteshield"],
+        "groups": [
+            "off_hand",
+            "kiteshield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -223,14 +498,60 @@
         },
         "metadata": {
             "wikiId": "Rune_kiteshield"
+        },
+        "cache": {
+            "name": "Rune kiteshield",
+            "value": 54400,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2339,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    57,
+                    7054
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_platelegs": {
-        "game_id": 1079,
         "extends": "rs:rune_armour_base",
         "examine": "These look pretty heavy.",
         "weight": 9.071,
-        "groups": ["legs", "platelegs"],
+        "groups": [
+            "legs",
+            "platelegs"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -256,14 +577,62 @@
         },
         "metadata": {
             "wikiId": "Rune_platelegs"
+        },
+        "cache": {
+            "name": "Rune platelegs",
+            "value": 64000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    57,
+                    36133
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_plateskirt": {
-        "game_id": 1093,
         "extends": "rs:rune_armour_base",
         "examine": "Designer leg protection.",
         "weight": 8.164,
-        "groups": ["legs", "plateskirt"],
+        "groups": [
+            "legs",
+            "plateskirt"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -289,14 +658,59 @@
         },
         "metadata": {
             "wikiId": "Rune_plateskirt"
+        },
+        "cache": {
+            "name": "Rune plateskirt",
+            "value": 64000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2542,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    266,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    430,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    25238,
+                    37270
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_chainbody": {
-        "game_id": 1113,
         "extends": "rs:rune_armour_base",
         "examine": "A series of connected metal rings.",
         "weight": 6.803,
-        "groups": ["torso", "chainbody"],
+        "groups": [
+            "torso",
+            "chainbody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "torso",
@@ -323,14 +737,62 @@
         },
         "metadata": {
             "wikiId": "Rune_chainbody"
+        },
+        "cache": {
+            "name": "Rune chainbody",
+            "value": 50000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2558,
+                "zoom": 1100,
+                "rotation_x": 568,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    301,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    464,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    33,
+                    36133
+                ],
+                [
+                    41,
+                    36141
+                ],
+                [
+                    49,
+                    35111
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_platebody": {
-        "game_id": 1127,
         "extends": "rs:rune_armour_base",
         "examine": "Provides excellent protection.",
         "weight": 9.979,
-        "groups": ["torso", "platebody"],
+        "groups": [
+            "torso",
+            "platebody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "full_top",
@@ -357,6 +819,52 @@
         },
         "metadata": {
             "wikiId": "Rune_platebody"
+        },
+        "cache": {
+            "name": "Rune platebody",
+            "value": 65000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2605,
+                "zoom": 1250,
+                "rotation_x": 488,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    306,
+                    164,
+                    -1
+                ],
+                "female": [
+                    468,
+                    344,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    24,
+                    61
+                ],
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ]
+            ],
+            "noted": true
         }
     }
 }

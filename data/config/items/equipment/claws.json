@@ -1,11 +1,16 @@
 {
     "rs:bronze_claws": {
-        "game_id": 3095,
         "examine": "A set of fighting claws.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "claws"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bronze_metal",
+            "claws"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -48,15 +53,73 @@
         },
         "metadata": {
             "wikiId": "Bronze_claws"
+        },
+        "cache": {
+            "name": "Bronze claws",
+            "value": 15,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3781,
+                "zoom": 630,
+                "rotation_x": 268,
+                "rotation_y": 1340,
+                "offset_x": -7,
+                "offset_y": -13
+            },
+            "wear": {
+                "male": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    24,
+                    6028
+                ],
+                [
+                    33,
+                    5652
+                ],
+                [
+                    41,
+                    5532
+                ],
+                [
+                    49,
+                    5413
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_claws": {
-        "game_id": 3096,
         "examine": "A set of fighting claws.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "claws"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "iron_metal",
+            "claws"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -99,15 +162,55 @@
         },
         "metadata": {
             "wikiId": "Iron_claws"
+        },
+        "cache": {
+            "name": "Iron claws",
+            "value": 50,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3781,
+                "zoom": 630,
+                "rotation_x": 268,
+                "rotation_y": 1340,
+                "offset_x": -7,
+                "offset_y": -13
+            },
+            "wear": {
+                "male": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:steel_claws": {
-        "game_id": 3097,
         "examine": "A set of fighting claws.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "claws"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "steel_metal",
+            "claws"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -150,15 +253,73 @@
         },
         "metadata": {
             "wikiId": "Steel_claws"
+        },
+        "cache": {
+            "name": "Steel claws",
+            "value": 175,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3781,
+                "zoom": 630,
+                "rotation_x": 268,
+                "rotation_y": 1340,
+                "offset_x": -7,
+                "offset_y": -13
+            },
+            "wear": {
+                "male": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    24,
+                    53
+                ],
+                [
+                    33,
+                    61
+                ],
+                [
+                    41,
+                    70
+                ],
+                [
+                    49,
+                    78
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_claws": {
-        "game_id": 3098,
         "examine": "A set of fighting claws.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "black_metal", "claws"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "black_metal",
+            "claws"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -201,15 +362,73 @@
         },
         "metadata": {
             "wikiId": "Black_claws"
+        },
+        "cache": {
+            "name": "Black claws",
+            "value": 360,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3781,
+                "zoom": 630,
+                "rotation_x": 268,
+                "rotation_y": 1340,
+                "offset_x": -7,
+                "offset_y": -13
+            },
+            "wear": {
+                "male": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    24,
+                    0
+                ],
+                [
+                    33,
+                    0
+                ],
+                [
+                    41,
+                    0
+                ],
+                [
+                    49,
+                    0
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_claws": {
-        "game_id": 3099,
         "examine": "A set of fighting claws.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "claws"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mithril_metal",
+            "claws"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -252,15 +471,73 @@
         },
         "metadata": {
             "wikiId": "Mithril_claws"
+        },
+        "cache": {
+            "name": "Mithril claws",
+            "value": 475,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3781,
+                "zoom": 630,
+                "rotation_x": 268,
+                "rotation_y": 1340,
+                "offset_x": -7,
+                "offset_y": -13
+            },
+            "wear": {
+                "male": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    24,
+                    43288
+                ],
+                [
+                    33,
+                    43297
+                ],
+                [
+                    41,
+                    43177
+                ],
+                [
+                    49,
+                    43185
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_claws": {
-        "game_id": 3100,
         "examine": "A set of fighting claws.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "claws"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal",
+            "claws"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -303,15 +580,73 @@
         },
         "metadata": {
             "wikiId": "Adamant_claws"
+        },
+        "cache": {
+            "name": "Adamant claws",
+            "value": 1200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3781,
+                "zoom": 630,
+                "rotation_x": 268,
+                "rotation_y": 1340,
+                "offset_x": -7,
+                "offset_y": -13
+            },
+            "wear": {
+                "male": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    24,
+                    21782
+                ],
+                [
+                    33,
+                    21662
+                ],
+                [
+                    41,
+                    21671
+                ],
+                [
+                    49,
+                    21679
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_claws": {
-        "game_id": 3101,
         "examine": "A set of fighting claws.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "claws"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "rune_metal",
+            "claws"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -354,6 +689,59 @@
         },
         "metadata": {
             "wikiId": "Rune_claws"
+        },
+        "cache": {
+            "name": "Rune claws",
+            "value": 12000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3781,
+                "zoom": 630,
+                "rotation_x": 268,
+                "rotation_y": 1340,
+                "offset_x": -7,
+                "offset_y": -13
+            },
+            "wear": {
+                "male": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3780,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    24,
+                    36252
+                ],
+                [
+                    33,
+                    36133
+                ],
+                [
+                    41,
+                    36141
+                ],
+                [
+                    49,
+                    36021
+                ]
+            ],
+            "noted": true
         }
     }
 }

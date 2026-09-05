@@ -1,11 +1,16 @@
 {
     "rs:dragon_2h_sword": {
-        "game_id": 7158,
         "examine": "A two-handed Dragon Sword.",
         "tradable": true,
         "weight": 3.628,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "sword"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dragon_metal",
+            "sword"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -52,6 +57,41 @@
         },
         "metadata": {
             "wikiId": "Dragon_2h_sword"
+        },
+        "cache": {
+            "name": "Dragon 2h sword",
+            "value": 220000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11215,
+                "zoom": 2022,
+                "rotation_x": 636,
+                "rotation_y": 1065,
+                "rotation_z": 124,
+                "offset_y": 3
+            },
+            "wear": {
+                "male": [
+                    11225,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    11225,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

@@ -1,17 +1,84 @@
 {
     "rs:arrow_shaft": {
-        "game_id": 52
+        "cache": {
+            "name": "Arrow shaft",
+            "value": 1,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 9032,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:arrow_shaft:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:arrow_shaft:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:arrow_shaft:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:arrow_shaft:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:broad_arrow": {
-        "game_id": 4150
+        "cache": {
+            "name": "Broad arrows",
+            "model": {
+                "inventory": 5049,
+                "zoom": 1330,
+                "rotation_x": 300,
+                "rotation_y": 128,
+                "offset_x": 6,
+                "offset_y": 30
+            }
+        }
     },
     "rs:feather": {
-        "game_id": 314,
         "examine": "Used for fly fishing.",
         "tradable": true,
         "weight": 0,
         "metadata": {
             "wikiId": "Feather"
+        },
+        "cache": {
+            "name": "Feather",
+            "value": 2,
+            "stackable": true,
+            "model": {
+                "inventory": 2476,
+                "zoom": 700,
+                "rotation_x": 428,
+                "rotation_y": 692,
+                "offset_x": 4,
+                "offset_y": 10
+            },
+            "wear": {
+                "male": [
+                    8359,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    8359,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
         }
     }
 }

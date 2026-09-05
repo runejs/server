@@ -699,10 +699,10 @@ export class Player extends Actor {
             }
 
             if (questData.onComplete.questCompleteWidget.itemId) {
-                const cacheItemData = filestore.configStore.itemStore.getItem(questData.onComplete.questCompleteWidget.itemId);
+                const rewardItem = findItem(questData.onComplete.questCompleteWidget.itemId);
 
-                if (cacheItemData && cacheItemData.model2d.widgetModel) {
-                    this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, cacheItemData.model2d.widgetModel);
+                if (rewardItem?.definition.model2d.widgetModel) {
+                    this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, rewardItem.definition.model2d.widgetModel);
                 }
             } else if (questData.onComplete.questCompleteWidget.modelId) {
                 this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, questData.onComplete.questCompleteWidget.modelId);

@@ -2,7 +2,6 @@ import { findItem } from '@engine/config/config-handler';
 import { hasValueNotNull } from '@engine/util/data';
 import { fromNote } from '@engine/world/items/item';
 import { logger } from '@runejs/common';
-import { filestore } from '@server/game/game-server';
 import { Subject } from 'rxjs';
 import type { Item } from './item';
 
@@ -333,7 +332,7 @@ export class ItemContainer {
     }
 
     public canFit(item: Item, everythingStacks: boolean = false): boolean {
-        const itemDefinition = filestore.configStore.itemStore.getItem(item.itemId);
+        const itemDefinition = findItem(item.itemId);
         if (!itemDefinition) {
             throw new Error(`Item ID ${item.itemId} not found!`);
         }

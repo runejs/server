@@ -1,0 +1,157 @@
+import { existsSync, readFileSync, writeFileSync } from 'fs';
+
+/**
+ * The one place an item id is written down. Content refers to items by key; the client and the protocol need a
+ * 16-bit id; this file says which is which, and once it has said so it never changes its mind. A key that is no
+ * longer configured keeps its entry, so its id is never given to something else, and an id a player's save or
+ * another client still holds keeps meaning what it meant.
+ *
+ * The file is generated: the loader adds a key it has never seen with the next free id and saves. It is also
+ * committed, because the assignment is part of the content. In CI the registry is read-only and an unregistered
+ * key is an error, which is how an uncommitted assignment is caught.
+ */
+export interface ItemRegistryData {
+    /** The id the next new key gets. Never decreases. */
+    next_id: number;
+    /** The version of each built cache group, bumped by the build when the group's bytes change. */
+    versions: { items: number };
+    /** A digest of each built group's bytes, so an unchanged config produces an unchanged cache. */
+    hash: { items?: string };
+    ids: Record<string, number>;
+}
+
+export interface ItemRegistryOptions {
+    /** Refuse to assign ids; an unregistered key throws. */
+    readonly?: boolean;
+}
+
+export class ItemRegistry {
+    private readonly byKey = new Map<string, number>();
+    private readonly byId = new Map<number, string>();
+    private nextId: number;
+    private changed = false;
+
+    public constructor(
+        data: ItemRegistryData = { next_id: 0, versions: { items: 0 }, hash: {}, ids: {} },
+        private readonly options: ItemRegistryOptions = {},
+    ) {
+        this.nextId = data.next_id;
+        this.versions = { ...data.versions };
+        this.hash = { ...data.hash };
+        for (const [key, id] of Object.entries(data.ids)) {
+            const other = this.byId.get(id);
+            if (other !== undefined) {
+                throw new Error(`Item registry gives id ${id} to both ${other} and ${key}.`);
+            }
+            this.byKey.set(key, id);
+            this.byId.set(id, key);
+        }
+    }
+
+    public versions: { items: number };
+    public hash: { items?: string };
+
+    /**
+     * Reads the registry file. A missing file is an error: the registry is seeded by `items import-cache`, and a
+     * server without one would hand out ids from zero.
+     */
+    public static load(path: string, options: ItemRegistryOptions = {}): ItemRegistry {
+        if (!existsSync(path)) {
+            throw new Error(`No item registry at ${path}. Run 'npm run items -- import-cache' to seed it from the cache.`);
+        }
+        return new ItemRegistry(JSON.parse(readFileSync(path, 'utf8')) as ItemRegistryData, options);
+    }
+
+    public get readonly(): boolean {
+        return Boolean(this.options.readonly);
+    }
+
+    /** True once a key has been assigned or a version or hash updated since loading. */
+    public get dirty(): boolean {
+        return this.changed;
+    }
+
+    public get size(): number {
+        return this.byKey.size;
+    }
+
+    /** The id the next assigned key would get. */
+    public get nextFreeId(): number {
+        return this.nextId;
+    }
+
+    public idOf(key: string): number | undefined {
+        return this.byKey.get(key);
+    }
+
+    public keyOf(id: number): string | undefined {
+        return this.byId.get(id);
+    }
+
+    public has(key: string): boolean {
+        return this.byKey.has(key);
+    }
+
+    public keys(): string[] {
+        return [...this.byKey.keys()];
+    }
+
+    /**
+     * The key's id, assigning the next free one when the key is new.
+     */
+    public assign(key: string): number {
+        const existing = this.byKey.get(key);
+        if (existing !== undefined) {
+            return existing;
+        }
+        if (this.options.readonly) {
+            throw new Error(
+                `Item ${key} has no id in the registry, and the registry is read-only here. Boot the server locally and commit the registry.`,
+            );
+        }
+        const id = this.nextId++;
+        this.byKey.set(key, id);
+        this.byId.set(id, key);
+        this.changed = true;
+        return id;
+    }
+
+    /**
+     * Gives a key a particular id, as the import does when seeding from the cache. The id must be free.
+     */
+    public seed(key: string, id: number): void {
+        const owner = this.byId.get(id);
+        if (owner !== undefined && owner !== key) {
+            throw new Error(`Item id ${id} already belongs to ${owner}; it cannot also be ${key}.`);
+        }
+        const current = this.byKey.get(key);
+        if (current !== undefined && current !== id) {
+            throw new Error(`Item ${key} is already id ${current}; it cannot also be ${id}.`);
+        }
+        this.byKey.set(key, id);
+        this.byId.set(id, key);
+        if (id >= this.nextId) {
+            this.nextId = id + 1;
+        }
+        this.changed = true;
+    }
+
+    public setBuild(group: 'items', version: number, hash: string): void {
+        this.versions[group] = version;
+        this.hash[group] = hash;
+        this.changed = true;
+    }
+
+    public toJSON(): ItemRegistryData {
+        const ids = Object.fromEntries([...this.byKey.entries()].sort((a, b) => a[1] - b[1]));
+        return { next_id: this.nextId, versions: { ...this.versions }, hash: { ...this.hash }, ids };
+    }
+
+    public save(path: string): void {
+        if (this.options.readonly) {
+            throw new Error('The item registry is read-only here.');
+        }
+        writeFileSync(path, `${JSON.stringify(this.toJSON(), null, 4)}\n`);
+        this.changed = false;
+    }
+}
