@@ -34,24 +34,40 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
         return false;
     }
     if (range === 1) {
-        return dx + dy === 1;
+        if (dx + dy !== 1) {
+            return false;
+        }
+        // Beside the target is not enough: nothing may stand between the two tiles, or a fence is a safe spot
+        const beside = new Position(
+            clamp(x, target.position.x, target.position.x + size - 1),
+            clamp(y, target.position.y, target.position.y + size - 1),
+            attacker.position.level,
+        );
+        return attacker.pathfinding.canMoveTo(attacker.position, beside);
     }
     return Math.max(dx, dy) <= range;
 };
 
+const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(value, max));
+
 /**
- * The tiles a melee attacker can swing from: those orthogonally beside the target's footprint, nearest to the
- * attacker first. A route to the target itself may end on a diagonal or on top of the target, which is no
- * good; a route to one of these ends in reach.
+ * The tiles a melee attacker can swing from: those orthogonally beside the target's footprint with nothing
+ * between them and it, nearest to the attacker first. A route to the target itself may end on a diagonal or on
+ * top of the target, which is no good; a route to one of these ends in reach.
  */
 export const meleeApproachTiles = (attacker: Actor, target: Actor): Position[] => {
     const size = footprintOf(target);
     const { x, y, level } = target.position;
-    const tiles: Position[] = [];
+    const tiles: [Position, Position][] = [];
     for (let i = 0; i < size; i++) {
-        tiles.push(new Position(x - 1, y + i, level), new Position(x + size, y + i, level));
-        tiles.push(new Position(x + i, y - 1, level), new Position(x + i, y + size, level));
+        tiles.push([new Position(x - 1, y + i, level), new Position(x, y + i, level)]);
+        tiles.push([new Position(x + size, y + i, level), new Position(x + size - 1, y + i, level)]);
+        tiles.push([new Position(x + i, y - 1, level), new Position(x + i, y, level)]);
+        tiles.push([new Position(x + i, y + size, level), new Position(x + i, y + size - 1, level)]);
     }
     const distance = (tile: Position): number => Math.abs(tile.x - attacker.position.x) + Math.abs(tile.y - attacker.position.y);
-    return tiles.sort((a, b) => distance(a) - distance(b));
+    return tiles
+        .filter(([tile, beside]) => attacker.pathfinding.canMoveTo(tile, beside))
+        .map(([tile]) => tile)
+        .sort((a, b) => distance(a) - distance(b));
 };

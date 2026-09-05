@@ -158,3 +158,54 @@ describe('walking to a goblin that stands off the diagonal', () => {
         expect(dx + dy).toBe(1);
     });
 });
+
+/**
+ * A fence is not a safe spot. The road east of Lumbridge runs between fences, with wall flags on the tile edges
+ * and goblins on both sides; a goblin standing on the far side of the fence is beside the player but out of
+ * reach, and the player must walk round.
+ */
+describe('a goblin on the other side of a fence', () => {
+    const SEED = 13;
+    const BRONZE_DAGGER = 1205;
+    const ROAD = { x: 3260, y: 3237 };
+    const ACROSS_THE_FENCE = { x: 3261, y: 3237 };
+
+    let scene: Scene;
+    let goblin: Npc;
+    let early: Observation[] = [];
+    let later: Observation[] = [];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: ROAD, skills: { attack: 10, strength: 10 }, equipment: { main_hand: BRONZE_DAGGER } });
+        goblin = await scene.spawnNpc('rs:goblin', ACROSS_THE_FENCE);
+        const { player, time } = await scene.begin();
+
+        const look = await player.look(2);
+        const view = look.entities.find(
+            entity => entity.type === 'npc' && entity.at.x === ACROSS_THE_FENCE.x && entity.at.y === ACROSS_THE_FENCE.y,
+        );
+        await player.click(view!.ref, 'Attack');
+        early = (await time.advance(3)).observations;
+        later = (await time.until({ observation: 'npc.hit', where: { index: goblin.worldIndex }, maxTicks: 40 })).observations;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('does not hit it through the fence', () => {
+        expect(early.filter(observation => observation.type === 'npc.hit')).toHaveLength(0);
+    });
+
+    it('hits it only from a tile the fence does not separate from it', () => {
+        const hit = later.find(observation => observation.type === 'npc.hit');
+        const { position } = scene.truth().player;
+        if (hit) {
+            expect(position).not.toEqual({ ...ROAD, level: 0 });
+            expect(Math.abs(position.x - ACROSS_THE_FENCE.x) + Math.abs(position.y - ACROSS_THE_FENCE.y)).toBe(1);
+        } else {
+            expect(position).toEqual({ ...ROAD, level: 0 });
+        }
+    });
+});

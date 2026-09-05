@@ -1,0 +1,96 @@
+import type { Actor } from '@engine/world/actor/actor';
+import { Position } from '@engine/world/position';
+import { meleeApproachTiles, withinMeleeReach } from './reach';
+
+jest.mock('./npc-details', () => ({
+    npcDetailsOf: (npc: { key: string }) => (npc.key === 'rs:giant' ? { rendering: { boundary: 2 } } : { rendering: { boundary: 1 } }),
+}));
+
+const actor = (x: number, y: number, overrides: Partial<Actor> & { key?: string } = {}) => {
+    const canMoveTo = jest.fn((_from: Position, _to: Position) => true);
+    const built = {
+        type: 'npc',
+        key: 'rs:goblin',
+        position: new Position(x, y, 0),
+        pathfinding: { canMoveTo },
+        ...overrides,
+    } as unknown as Actor;
+    return { actor: built, canMoveTo };
+};
+
+describe('melee reach against a goblin', () => {
+    const goblin = actor(3200, 3200).actor;
+
+    it('should count the four tiles beside it', () => {
+        expect(withinMeleeReach(actor(3199, 3200).actor, goblin)).toBe(true);
+        expect(withinMeleeReach(actor(3201, 3200).actor, goblin)).toBe(true);
+        expect(withinMeleeReach(actor(3200, 3199).actor, goblin)).toBe(true);
+        expect(withinMeleeReach(actor(3200, 3201).actor, goblin)).toBe(true);
+    });
+
+    it('should not count a diagonal, the goblin’s own tile, or two tiles away', () => {
+        expect(withinMeleeReach(actor(3201, 3201).actor, goblin)).toBe(false);
+        expect(withinMeleeReach(actor(3200, 3200).actor, goblin)).toBe(false);
+        expect(withinMeleeReach(actor(3202, 3200).actor, goblin)).toBe(false);
+    });
+
+    it('should not count a tile beside it with a fence between', () => {
+        const { actor: attacker, canMoveTo } = actor(3199, 3200);
+        canMoveTo.mockReturnValue(false);
+
+        expect(withinMeleeReach(attacker, goblin)).toBe(false);
+        expect(canMoveTo).toHaveBeenCalledWith(attacker.position, new Position(3200, 3200, 0));
+    });
+
+    it('should not count a tile on another level', () => {
+        expect(withinMeleeReach(actor(3199, 3200, { position: new Position(3199, 3200, 1) }).actor, goblin)).toBe(false);
+    });
+});
+
+describe('melee reach against a two-tile giant at 3200,3200', () => {
+    const giant = actor(3200, 3200, { key: 'rs:giant' }).actor;
+
+    it('should count any tile orthogonally beside the footprint', () => {
+        expect(withinMeleeReach(actor(3202, 3201).actor, giant)).toBe(true);
+        expect(withinMeleeReach(actor(3201, 3199).actor, giant)).toBe(true);
+    });
+
+    it('should check the step against the footprint tile beside the attacker', () => {
+        const { actor: attacker, canMoveTo } = actor(3202, 3201);
+
+        withinMeleeReach(attacker, giant);
+
+        expect(canMoveTo).toHaveBeenCalledWith(attacker.position, new Position(3201, 3201, 0));
+    });
+
+    it('should not count the corner', () => {
+        expect(withinMeleeReach(actor(3202, 3202).actor, giant)).toBe(false);
+    });
+
+    it('should offer eight approach tiles, nearest first', () => {
+        const tiles = meleeApproachTiles(actor(3205, 3201).actor, giant);
+
+        expect(tiles).toHaveLength(8);
+        expect(tiles[0]).toEqual(new Position(3202, 3201, 0));
+    });
+
+    it('should leave out an approach tile with a fence between it and the giant', () => {
+        const { actor: attacker, canMoveTo } = actor(3205, 3201);
+        canMoveTo.mockImplementation((from: Position) => from.x !== 3202);
+
+        const tiles = meleeApproachTiles(attacker, giant);
+
+        expect(tiles).toHaveLength(6);
+        expect(tiles.some(tile => tile.x === 3202)).toBe(false);
+    });
+});
+
+describe('a halberd, reaching two tiles', () => {
+    const goblin = actor(3200, 3200).actor;
+
+    it('should count a diagonal and two tiles away', () => {
+        expect(withinMeleeReach(actor(3201, 3201).actor, goblin, 2)).toBe(true);
+        expect(withinMeleeReach(actor(3202, 3200).actor, goblin, 2)).toBe(true);
+        expect(withinMeleeReach(actor(3203, 3200).actor, goblin, 2)).toBe(false);
+    });
+});
