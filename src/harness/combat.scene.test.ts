@@ -298,6 +298,7 @@ describe('dying to a scorpion', () => {
 
     let scene: Scene;
     let player: PlayerChannel;
+    let time: Lockstep;
     let died: Observation[] = [];
 
     beforeAll(async () => {
@@ -306,8 +307,9 @@ describe('dying to a scorpion', () => {
         await scene.spawnNpc('rs:scorpion', SCORPION_TILE);
         const begun = await scene.begin();
         player = begun.player;
-        died = (await begun.time.until({ observation: 'self.animation', where: { id: DEATH }, maxTicks: 60 })).observations;
-        await begun.time.advance(8);
+        time = begun.time;
+        died = (await time.until({ observation: 'self.animation', where: { id: DEATH }, maxTicks: 60 })).observations;
+        await time.advance(8);
     }, 180_000);
 
     afterAll(async () => {
@@ -332,6 +334,16 @@ describe('dying to a scorpion', () => {
         expect(truth.player.combat.hitpoints).toBe(truth.player.combat.maxHitpoints);
         expect(truth.player.combat.dying).toBe(false);
         expect(truth.player.combat.target).toBeNull();
+    });
+
+    it('is standing, not still lying dead, and can walk away', async () => {
+        expect((await player.look(0)).self.animation).toBeNull();
+
+        await player.walkTo(RESPAWN.x + 3, RESPAWN.y);
+        await time.advance(5);
+
+        const { position } = (await player.look(0)).self;
+        expect({ x: position.x, y: position.y }).toEqual({ x: RESPAWN.x + 3, y: RESPAWN.y });
     });
 });
 

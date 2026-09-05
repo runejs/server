@@ -29,6 +29,8 @@ const respawn: playerDeathActionHandler = ({ player }) => {
 
     revive(player);
     player.teleport(RESPAWN);
+    // The death animation has no end of its own: the client keeps the pose until told otherwise
+    player.stopAnimation();
 };
 
 const plugin: ContentPlugin = {
