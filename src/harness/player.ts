@@ -29,6 +29,8 @@ export interface EntityView {
     at: Position;
     options: string[];
     animation?: number | null;
+    /** What an NPC is saying overhead, while the line is still up */
+    chat?: string | null;
     placement?: string;
 }
 
