@@ -16,6 +16,9 @@ export interface ObjectInteractionActionHook extends ActionHook<ObjectInteractio
     options: string | string[];
     // Whether or not the player needs to walk to this object before performing the action.
     walkTo: boolean;
+    // Whether arriving delays the player for a tick, to line the action up with the last step. Defaults to true;
+    // doors and ladders decline it, since the player is meant to pass straight through.
+    arriveDelay?: boolean;
 }
 
 /**
@@ -94,6 +97,7 @@ const objectInteractionActionPipe = (
     if (walkToPlugins.length > 0) {
         player.interact({
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
+            arriveDelay: walkToPlugins.every(plugin => plugin.arriveDelay !== false),
             run: () => {
                 for (const plugin of walkToPlugins) {
                     plugin.handler?.({ player, object: landscapeObject, objectConfig, position, option, cacheOriginal });

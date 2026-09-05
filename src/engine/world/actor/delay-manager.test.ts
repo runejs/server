@@ -108,11 +108,19 @@ describe('DelayManager', () => {
             });
         });
 
-        describe('and another normal delay is applied on top', () => {
-            it('should override the existing delay', () => {
+        describe('and a longer normal delay is applied on top', () => {
+            it('should extend to the longer delay', () => {
                 delayManager.applyDelay(10);
 
                 expect(delayManager.getRemainingTicks()).toBe(10);
+            });
+        });
+
+        describe('and a shorter normal delay is applied on top', () => {
+            it('should keep the longer delay', () => {
+                delayManager.applyDelay(1);
+
+                expect(delayManager.getRemainingTicks()).toBe(3);
             });
         });
     });

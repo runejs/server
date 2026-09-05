@@ -103,6 +103,10 @@ export abstract class Actor {
      * Records something the actor did on their own initiative that interrupts their weak scripts.
      */
     public interrupt(reason: Interruption): void {
+        // A delay ignores the actor's own input; an interface still opens and closes under it
+        if (reason !== 'interface' && this.delayManager.isDelayed()) {
+            return;
+        }
         this.interruptions.next(reason);
     }
 
@@ -110,7 +114,8 @@ export abstract class Actor {
      * Walks the actor to something and acts on it when they get there, replacing whatever they were doing.
      */
     public interact(request: InteractionRequest): void {
-        if (!this.active) {
+        // "While a delay is active, entity interactions do not get processed."
+        if (!this.active || this.delayManager.isDelayed()) {
             return;
         }
 

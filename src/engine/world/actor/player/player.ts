@@ -344,7 +344,6 @@ export class Player extends Actor {
         this.destroy();
 
         this.walkingQueue.movementEvent.complete();
-        this.walkingQueue.movementQueued.complete();
         this.outgoingPackets.logout();
         this.instance = null;
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this);

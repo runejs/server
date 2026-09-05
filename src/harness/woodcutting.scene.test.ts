@@ -373,7 +373,8 @@ describe('woodcutting', () => {
                     maxTicks: 300,
                 });
                 if (outcome.matched) {
-                    return [...outcome.observations, ...(await time.advance(2)).observations];
+                    // Long enough for the swing that would have followed, had the level-up not stopped the chop
+                    return [...outcome.observations, ...(await time.advance(CHOP_CYCLE_TICKS + 2)).observations];
                 }
                 await time.until({ observation: 'message.CreateObject', where: { id: 1281 }, maxTicks: oak.respawn.high + 2 });
                 await player.click(OAK_REF, 'Chop down');
@@ -408,6 +409,17 @@ describe('woodcutting', () => {
 
         it('sets off the fireworks', () => {
             expect(ofType(levelUp, 'self.graphic').map(o => o.id)).toContain(199);
+        });
+
+        // A level-up interrupts woodcutting, as it did in 2006: the dialogue opening clears the weak chop, the axe
+        // stops, and the player clicks the tree again when they are ready
+        it('stops the chop', () => {
+            const dialogueTick = tickOf(ofType(levelUp, 'message.ShowPermanentChatboxWidget').find(o => o.widgetId === 177));
+            const swingsAfter = ofType(levelUp, 'self.animation').filter(
+                o => o.id === axeFor(AXE_ITEM.black)!.animationId && Number(o.tick) > dialogueTick,
+            );
+            expect(swingsAfter).toEqual([]);
+            expect(ofType(levelUp, 'self.animation').some(o => o.id === -1 && Number(o.tick) >= dialogueTick)).toBe(true);
         });
 
         it('really is the new level', () => {

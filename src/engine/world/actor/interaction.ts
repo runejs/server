@@ -1,6 +1,6 @@
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
-import { isPlayer } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { objectFootprint, tilesAround } from '@engine/world/map/object-footprint';
 import type { WorldItem } from '@engine/world/items/world-item';
 import type { Position } from '@engine/world/position';
@@ -35,7 +35,7 @@ export interface InteractionRequest {
 }
 
 /**
- * How many ticks an interaction may spend not moving and not in reach before it is given up.
+ * How many ticks an interaction with a moving target may spend not moving and not in reach before it is given up.
  */
 const STALLED_TICKS = 10;
 
@@ -82,8 +82,13 @@ export class Interaction {
         if (this.withinReach()) {
             // Already there: whatever walk was under way is abandoned
             this.actor.walkingQueue.clear();
-        } else {
-            this.walkTowards();
+            return;
+        }
+
+        this.walkTowards();
+        if (request.target.kind !== 'actor' && !this.actor.walkingQueue.moving()) {
+            // No route to something that does not move: say so at once rather than trying again for ten ticks
+            this.giveUp();
         }
     }
 
@@ -104,6 +109,11 @@ export class Interaction {
     public tick(): void {
         const current = this.current;
         if (!current) {
+            return;
+        }
+
+        // A delayed actor neither walks on nor acts; the interaction waits for the delay to end
+        if (this.actor.delayManager.isDelayed()) {
             return;
         }
 
@@ -140,11 +150,22 @@ export class Interaction {
         try {
             const outcome = request.run();
             if (outcome instanceof Promise) {
-                outcome.catch(error => logger.error('Error running interaction', error));
+                outcome.catch(error => this.failed(error));
             }
         } catch (error) {
-            logger.error('Error running interaction', error);
+            this.failed(error);
         }
+    }
+
+    /**
+     * A queue or a delay rejects with a plain string when the actor is destroyed or interrupted mid-action; that
+     * is the actor logging out or moving on, not an error.
+     */
+    private failed(error: unknown): void {
+        if (typeof error === 'string') {
+            return;
+        }
+        logger.error('Error running interaction', error);
     }
 
     private withinReach(): boolean {
@@ -176,16 +197,20 @@ export class Interaction {
             return;
         }
 
-        this.stalledTicks++;
-        if (this.stalledTicks >= STALLED_TICKS) {
-            this.cancel();
-            if (isPlayer(this.actor)) {
-                this.actor.sendMessage("I can't reach that!");
-            }
+        // Something that does not move has no better route next tick; a moving target is re-routed to for a while
+        if (current.target.kind !== 'actor' || ++this.stalledTicks >= STALLED_TICKS) {
+            this.giveUp();
             return;
         }
 
         this.walkTowards();
+    }
+
+    private giveUp(): void {
+        this.cancel();
+        if (isPlayer(this.actor)) {
+            this.actor.sendMessage("I can't reach that!");
+        }
     }
 
     private walkTowards(): void {
@@ -264,7 +289,11 @@ export class Interaction {
             case 'item':
                 return !target.item.removed;
             case 'actor':
-                return !!target.actor.position && target.actor.position.level === this.actor.position.level;
+                return (
+                    !!target.actor.position &&
+                    target.actor.position.level === this.actor.position.level &&
+                    (!isNpc(target.actor) || target.actor.exists)
+                );
             case 'position':
                 return true;
         }

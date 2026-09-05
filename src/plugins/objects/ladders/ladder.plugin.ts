@@ -74,6 +74,7 @@ export default {
             objectIds: [1738, 1739, 1740, 1746, 1747, 1748, 2147, 2148, 12964, 12965, 12966],
             options: ['climb', 'climb-up', 'climb-down'],
             walkTo: true,
+            arriveDelay: false,
             handler: action,
         },
     ],

@@ -31,6 +31,7 @@ export default {
             objectIds: objectIds.ladders.taverlyDungeonOverworld,
             options: ['climb-down'],
             walkTo: true,
+            arriveDelay: false,
             handler: enterDungeon,
         },
         {
@@ -38,6 +39,7 @@ export default {
             objectIds: objectIds.ladders.taverlyDungeonUnderground,
             options: ['climb-up'],
             walkTo: true,
+            arriveDelay: false,
             handler: exitDungeon,
         },
     ],

@@ -199,13 +199,29 @@ describe('an interaction', () => {
         });
     });
 
-    describe('with no way to the target', () => {
+    describe('with no way to a target that does not move', () => {
         beforeEach(() => {
             harness.walkTo.mockImplementation(() => undefined);
         });
 
-        it('should keep trying for a while', async () => {
-            harness.start();
+        it('should give up at once and say so', () => {
+            const run = harness.start();
+
+            expect(run).not.toHaveBeenCalled();
+            expect(harness.interaction.active).toBe(false);
+            expect(harness.sendMessage).toHaveBeenCalledWith("I can't reach that!");
+        });
+    });
+
+    describe('with no way to another actor', () => {
+        const other = { position: new Position(3200, 3204, 0) } as Actor;
+
+        beforeEach(() => {
+            harness.walkTo.mockImplementation(() => undefined);
+        });
+
+        it('should keep trying for a while, since they may come closer', async () => {
+            harness.start({ target: { kind: 'actor', actor: other } });
 
             await harness.advance(5);
 
@@ -214,13 +230,40 @@ describe('an interaction', () => {
         });
 
         it('should give up and say so', async () => {
-            const run = harness.start();
+            const run = harness.start({ target: { kind: 'actor', actor: other } });
 
             await harness.advance(10);
 
             expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
             expect(harness.sendMessage).toHaveBeenCalledWith("I can't reach that!");
+        });
+    });
+
+    describe('while the actor is delayed', () => {
+        // A delay applied between ticks counts down at the start of the next tick, so a two tick delay holds
+        // one pass of the interaction, as it holds one pass of the queue
+        it('should wait for the delay to end before acting', async () => {
+            const run = harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });
+            harness.delayManager.applyDelay(2);
+
+            await harness.advance(1);
+            expect(run).not.toHaveBeenCalled();
+
+            await harness.advance(1);
+            expect(run).toHaveBeenCalled();
+        });
+    });
+
+    describe('with an NPC that has despawned', () => {
+        it('should be dropped without acting', async () => {
+            const npc = { type: 'npc', position: new Position(3200, 3204, 0), exists: false } as unknown as Actor;
+            const run = harness.start({ target: { kind: 'actor', actor: npc } });
+
+            await harness.advance(2);
+
+            expect(run).not.toHaveBeenCalled();
+            expect(harness.interaction.active).toBe(false);
         });
     });
 

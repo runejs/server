@@ -12,9 +12,7 @@ import type { Actor } from './actor';
  * Controls an actor's movement.
  */
 export class WalkingQueue {
-    public readonly movementQueued = new Subject<Position>();
     public readonly movementEvent = new Subject<Position>();
-    public readonly movementQueued$ = this.movementQueued.asObservable();
     public readonly movementEvent$ = this.movementEvent.asObservable();
 
     private queue: Position[];
@@ -72,7 +70,6 @@ export class WalkingQueue {
                     ...positionMetadata,
                 };
                 this.queue.push(newPosition);
-                this.movementQueued.next(newPosition);
             } else {
                 this.valid = false;
                 break;
@@ -88,7 +85,6 @@ export class WalkingQueue {
                     ...positionMetadata,
                 };
                 this.queue.push(newPosition);
-                this.movementQueued.next(newPosition);
             } else {
                 this.valid = false;
             }

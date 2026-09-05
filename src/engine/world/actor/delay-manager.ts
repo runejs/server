@@ -73,10 +73,11 @@ export class DelayManager {
      *          non-positive duration and rejects if the actor is destroyed first.
      */
     public applyDelay(ticks: number): Promise<void> {
-        // Override any current delay. A non-positive duration clears the delay outright rather
-        // than leaving a type behind with no ticks, which would block every later arrive delay.
+        // A longer delay already running keeps its length; a shorter one never cuts it. A non-positive duration
+        // clears the delay outright rather than leaving a type behind with no ticks, which would block every
+        // later arrive delay.
         this.currentDelay = ticks > 0 ? DelayType.NORMAL : null;
-        this.delayTicks = Math.max(ticks, 0);
+        this.delayTicks = ticks > 0 ? Math.max(this.delayTicks, ticks) : 0;
         this.delayStartTick = this.actor.tickQueue.currentTick;
 
         if (this.delayTicks === 0) {

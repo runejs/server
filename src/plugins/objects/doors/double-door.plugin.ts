@@ -106,6 +106,7 @@ export default {
             objectIds: [1519, 1516, 1517, 1520],
             options: ['open', 'close'],
             walkTo: true,
+            arriveDelay: false,
             handler: action,
         },
     ],
