@@ -80,6 +80,7 @@ export abstract class Actor {
      */
     protected active: boolean;
 
+    private wandering = false;
     private _position: Position;
     private _lastMapRegionUpdatePosition: Position;
     private _worldIndex: number;
@@ -322,11 +323,17 @@ export abstract class Actor {
     }
 
     /**
-     * Wanders at random, a step considered every tick, for as long as the actor is in the world.
+     * Wanders at random, a step considered every tick, for as long as the actor is in the world and nothing has
+     * called {@link haltRandomMovement}.
      */
     public initiateRandomMovement(): void {
+        if (this.wandering) {
+            return;
+        }
+        this.wandering = true;
+
         const wander = async (): Promise<void> => {
-            while (this.active) {
+            while (this.active && this.wandering) {
                 this.moveSomewhere();
                 try {
                     await this.tickQueue.requestTicks({ ticks: 1 });
@@ -337,6 +344,13 @@ export abstract class Actor {
         };
 
         wander();
+    }
+
+    /**
+     * Stops the random wandering; a background character's sheet says where it goes instead.
+     */
+    public haltRandomMovement(): void {
+        this.wandering = false;
     }
 
     public moveSomewhere(): void {
