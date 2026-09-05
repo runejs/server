@@ -532,11 +532,14 @@ export class World {
         if (activePlayers.length !== 0) {
             const activeNpcs: Npc[] = this.npcList.filter(npc => npc !== null);
 
-            await Promise.all([...activePlayers.map(async player => player.tick()), ...activeNpcs.map(async npc => npc.tick())]);
-
-            // State changed by a continuation in this tick is synced in this tick: a script that resumed from
-            // the queue or an interaction handler may still be a few promise hops from its effect, so let every
-            // pending continuation finish before the sync reads the update flags
+            // The game's order, and the one that decides when a hit lands: every NPC takes its turn, then every
+            // player. An NPC's hit on a player goes on the player's queue and lands in the same tick; a player's
+            // hit on an NPC waits for the NPC's next turn, one tick later. Each pass settles before the next so a
+            // continuation a turn started (a roll that awaited a pipe) has queued its effect where the next pass
+            // will see it, and so the sync reads update flags that are complete for the tick
+            await Promise.all(activeNpcs.map(async npc => npc.tick()));
+            await settled();
+            await Promise.all(activePlayers.map(async player => player.tick()));
             await settled();
 
             await Promise.all(activePlayers.map(async player => player.update()));

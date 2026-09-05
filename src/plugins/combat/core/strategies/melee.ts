@@ -4,7 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import { isPlayer } from '@engine/world/actor/util';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
-import { queueHit } from '../hits';
+import { queueHit, showBlock } from '../hits';
 import { meleeApproachTiles, withinMeleeReach } from '../reach';
 import { playerMeleeRoll, resolveMelee } from '../rolls';
 import type { AttackStrategy } from '../strategy';
@@ -13,6 +13,11 @@ import type { AttackStrategy } from '../strategy';
  * Ticks between swings when the wielded weapon does not say, which is also the unarmed speed.
  */
 const DEFAULT_WEAPON_SPEED = 4;
+
+/**
+ * Client cycles between a player's swing and the NPC's block, as the game sets it.
+ */
+const NPC_BLOCK_DELAY = 20;
 
 const weaponSpeedOf = (player: Player): number => {
     const wielded = player.getEquippedItem('main_hand');
@@ -38,5 +43,6 @@ export const melee: AttackStrategy = {
         attacker.playAnimation(attackAnimationFor(attacker, style));
         const hit = await resolveMelee(attacker, target, playerMeleeRoll(attacker));
         queueHit(target, hit);
+        showBlock(target, NPC_BLOCK_DELAY);
     },
 };

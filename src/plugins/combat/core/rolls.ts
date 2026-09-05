@@ -1,11 +1,11 @@
 import type { AttackType, CombatModifierAction, CombatStage, CombatType, Stance } from '@engine/action/pipe/combat-modifier.action';
-import { random, randomBetween } from '@engine/util/rng';
+import { randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { selectedStyle, stanceBonus } from './attack-styles';
-import { effectiveLevel, hitChance, maxHit, npcEffectiveLevel, product, roll } from './formulas';
+import { effectiveLevel, maxHit, npcEffectiveLevel, product, roll } from './formulas';
 import type { PendingHit } from './hits';
 import { npcDetailsOf } from './npc-details';
 
@@ -79,7 +79,8 @@ export const resolveMelee = async (attacker: Actor, defender: Actor, swing: Mele
     const max = Math.floor(swing.maxHit * (await modifier('maxHit', 'melee', swing.attackType, attacker, defender)));
 
     let damage = 0;
-    if (random() < hitChance(accuracy, defenceRoll(defender, swing.attackType))) {
+    // The game rolls both sides and compares, which is where the hit chance formula comes from
+    if (randomBetween(0, Math.floor(accuracy)) > randomBetween(0, defenceRoll(defender, swing.attackType))) {
         damage = Math.floor(randomBetween(0, max) * (await modifier('damage', 'melee', swing.attackType, attacker, defender)));
     }
 

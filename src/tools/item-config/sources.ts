@@ -9,9 +9,25 @@ import type { CacheItem, CacheLookup, ConfiguredEntry, ScanResult, WikiItem, Wik
  * database. Each is read here and nowhere else, so the commands only compose them.
  */
 
+/**
+ * The cache record without its model, colour and rendering tables, which an author never needs to see.
+ */
+const facts = (item: ItemConfig): CacheItem => ({
+    gameId: item.gameId,
+    name: item.name,
+    stackable: item.stackable,
+    value: item.value,
+    members: item.members,
+    tradable: item.tradable,
+    widgetOptions: item.widgetOptions,
+    worldOptions: item.worldOptions,
+    bankNoteId: item.bankNoteId,
+    bankNoteTemplate: item.bankNoteTemplate,
+});
+
 export class CacheItems implements CacheLookup {
     private readonly store: ItemStore;
-    private all: ItemConfig[] | null = null;
+    private all: CacheItem[] | null = null;
 
     public constructor(cacheDir: string) {
         // The item archive needs no map keys. An empty table stops the filestore from reading cache/map-keys.json,
@@ -22,7 +38,7 @@ export class CacheItems implements CacheLookup {
     public get(id: number): CacheItem | null {
         try {
             const item = this.store.getItem(id);
-            return item && item.name !== null && item.name !== 'null' ? item : null;
+            return item && item.name !== null && item.name !== 'null' ? facts(item) : null;
         } catch {
             return null;
         }
@@ -30,7 +46,10 @@ export class CacheItems implements CacheLookup {
 
     public list(): CacheItem[] {
         if (!this.all) {
-            this.all = this.store.decodeItemStore().filter(item => item.name !== null && item.name !== 'null');
+            this.all = this.store
+                .decodeItemStore()
+                .filter(item => item.name !== null && item.name !== 'null')
+                .map(facts);
         }
         return this.all;
     }

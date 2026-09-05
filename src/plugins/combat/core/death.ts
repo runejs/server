@@ -10,12 +10,12 @@ import { npcDetailsOf } from './npc-details';
  * The player death sequence, and how long it plays before the respawn.
  */
 export const PLAYER_DEATH_ANIMATION = 836;
-const PLAYER_DEATH_TICKS = 7;
+const PLAYER_DEATH_TICKS = 4;
 
 /**
  * How long an NPC lies dead before it is removed, when its config does not say.
  */
-const NPC_DEATH_TICKS = 3;
+const NPC_DEATH_TICKS = 2;
 
 const deathTicksFor = (actor: Actor): number => {
     if (isNpc(actor)) {

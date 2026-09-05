@@ -438,17 +438,27 @@ describe('an interaction', () => {
             expect(harness.actor.position).toEqual(new Position(3201, 3200, 0));
         });
 
-        it('should stop at a fence and give up after a while, rather than go round', async () => {
+        it('should stop at a fence and keep trying, rather than go round or give up', async () => {
             const other = { position: new Position(3204, 3200, 0) } as Actor;
             harness.canMoveTo.mockReturnValue(false);
             const run = harness.start({ target: { kind: 'actor', actor: other }, pursuit: 'direct', repeat: true });
 
-            await harness.advance(10);
+            await harness.advance(12);
 
             expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
             expect(harness.walkTo).not.toHaveBeenCalled();
             expect(run).not.toHaveBeenCalled();
-            expect(harness.interaction.active).toBe(false);
+            expect(harness.interaction.active).toBe(true);
+        });
+
+        it('should step off the target when standing on its tile', async () => {
+            const other = { position: new Position(3200, 3200, 0) } as Actor;
+            harness.start({ target: { kind: 'actor', actor: other }, pursuit: 'direct', repeat: true, reach: () => false });
+
+            await harness.advance(1);
+
+            const { x, y } = harness.actor.position;
+            expect(Math.abs(x - 3200) + Math.abs(y - 3200)).toBe(1);
         });
     });
 

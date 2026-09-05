@@ -71,8 +71,7 @@ const KEY_PATTERN = /^rs:[a-z0-9_]+$/;
 export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles: CombatStyles): Finding[] => {
     const findings: Finding[] = [];
     const error = (file: string, key: string | undefined, message: string) => findings.push({ level: 'error', file, key, message });
-    const warning = (file: string, key: string | undefined, message: string) =>
-        findings.push({ level: 'warning', file, key, message });
+    const warning = (file: string, key: string | undefined, message: string) => findings.push({ level: 'warning', file, key, message });
 
     for (const problem of scan.problems) {
         error(problem.file, undefined, problem.message);
@@ -124,7 +123,7 @@ export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles:
 
     function checkGameId(gameId: number | undefined, key: string, file: string): void {
         if (gameId !== undefined && !cache.get(gameId)) {
-            error(file, key, `Game id ${gameId} is not in the cache.`);
+            error(file, key, `Game id ${gameId} is not in the cache, or has no name there.`);
         }
     }
 
@@ -141,7 +140,9 @@ export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles:
     }
 
     function inheritsEquipment(config: ItemConfiguration): boolean {
-        return [config.extends ?? []].flat().some(presetKey => scan.presets.find(preset => preset.key === presetKey)?.config.equipment_data);
+        return [config.extends ?? []]
+            .flat()
+            .some(presetKey => scan.presets.find(preset => preset.key === presetKey)?.config.equipment_data);
     }
 
     function checkEquipment(config: ItemConfiguration, key: string, file: string): void {
@@ -176,7 +177,11 @@ export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles:
         const written = Object.keys(weapon.animations?.attack ?? {});
         for (const animation of written) {
             if (!needed.has(animation)) {
-                warning(file, key, `Animation key "${animation}" is not one the ${weapon.style} style table uses (${[...needed].join(', ')}).`);
+                warning(
+                    file,
+                    key,
+                    `Animation key "${animation}" is not one the ${weapon.style} style table uses (${[...needed].join(', ')}).`,
+                );
             }
         }
         if (weapon.animations) {

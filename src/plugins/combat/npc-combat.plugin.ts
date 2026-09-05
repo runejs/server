@@ -5,7 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
 import { npcDetailsOf } from './core/npc-details';
-import { npcStrategy } from './core/strategies/npc';
+import { npcStrategy, retaliationDelay } from './core/strategies/npc';
 
 /**
  * An NPC with a combat block enters the world at full hitpoints, and remembers what full is.
@@ -26,6 +26,9 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
         return;
     }
     npc.haltRandomMovement();
+    // The flinch: the first swing back comes after half the attack rate, not at once
+    const state = combatStateOf(npc);
+    state.nextAttackTick = Math.max(state.nextAttackTick, npc.tickQueue.currentTick + retaliationDelay(npc));
     startCombat(npc, source, npcStrategy(npc));
 };
 

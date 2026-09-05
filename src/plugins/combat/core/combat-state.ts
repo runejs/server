@@ -60,6 +60,17 @@ export const underAttackBy = (actor: Actor): Actor[] => {
 };
 
 /**
+ * The tick the actor was last attacked, or negative infinity when never.
+ */
+export const lastHitTick = (actor: Actor): number => {
+    let last = Number.NEGATIVE_INFINITY;
+    for (const tick of combatStateOf(actor).attackers.values()) {
+        last = Math.max(last, tick);
+    }
+    return last;
+};
+
+/**
  * Whoever has dealt the actor the most damage, who gets the kill and the drops.
  */
 export const topDamageDealer = (state: CombatState): Actor | null => {

@@ -20,6 +20,11 @@ export interface AttackStrategy {
      */
     pursuit?: 'route' | 'direct';
     /**
+     * Whether to go on this tick: swing when the timer allows, hold the target without swinging, or end the
+     * fight. NPCs use it for their max range and the single-way combat rules. Defaults to attacking.
+     */
+    check?(attacker: Actor, target: Actor): 'attack' | 'wait' | 'end';
+    /**
      * Ticks between swings.
      */
     speed(attacker: Actor): number;

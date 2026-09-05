@@ -3,7 +3,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { startCombat } from './core/combat-loop';
-import { isDying } from './core/combat-state';
+import { combatStateOf, isDying, underAttackBy } from './core/combat-state';
 import { npcDetailsOf } from './core/npc-details';
 import { melee } from './core/strategies/melee';
 
@@ -18,6 +18,15 @@ const attack: npcInteractionActionHandler = ({ player, npc }) => {
     if (isDying(npc)) {
         return;
     }
+    // Single-way combat, the rule everywhere but multi-combat areas
+    if (underAttackBy(player).some(attacker => attacker !== npc)) {
+        player.sendMessage("I'm already under attack!");
+        return;
+    }
+    if (underAttackBy(npc).some(attacker => attacker !== player)) {
+        player.sendMessage('Someone else is fighting that.');
+        return;
+    }
     startCombat(player, npc, melee);
 };
 
@@ -28,6 +37,12 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     const player = target as Player;
     if (!source || !player.settings.autoRetaliateEnabled || player.interaction.active || isDying(player) || isDying(source)) {
         return;
+    }
+    // The flinch: a player hit while their timer is up swings back after half their weapon's rate
+    const state = combatStateOf(player);
+    const now = player.tickQueue.currentTick;
+    if (now >= state.nextAttackTick) {
+        state.nextAttackTick = now + Math.floor(melee.speed(player) / 2);
     }
     startCombat(player, source, melee);
 };

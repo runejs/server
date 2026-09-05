@@ -72,7 +72,7 @@ export const writeItem = (folder: ConfigFolder, scan: ScanResult, request: Write
     if (owner || !exists) {
         document[key] = config;
         folder.writeText(file, serialise(document));
-        return { file, key, created: !exists, replaced: Boolean(owner), reformatted: !exists ? false : true };
+        return { file, key, created: !exists, replaced: Boolean(owner), reformatted: exists };
     }
 
     folder.writeText(file, splice(folder.readText(file), key, config));
@@ -89,6 +89,8 @@ const splice = (text: string, key: string, config: ItemConfiguration): string =>
     }
     const head = text.slice(0, close).replace(/\s+$/, '');
     const empty = /^\{$/.test(head.trim());
-    const entry = JSON.stringify({ [key]: config }, null, INDENT).slice(1, -1).replace(/^\n|\n$/g, '');
+    const entry = JSON.stringify({ [key]: config }, null, INDENT)
+        .slice(1, -1)
+        .replace(/^\n|\n$/g, '');
     return `${head}${empty ? '' : ','}\n${entry}\n}\n`;
 };

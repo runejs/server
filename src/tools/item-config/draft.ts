@@ -1,10 +1,4 @@
-import type {
-    EquipmentSlot,
-    EquipmentType,
-    ItemConfiguration,
-    WeaponAnimations,
-    WeaponStyle,
-} from '@engine/config/item-config';
+import type { EquipmentSlot, EquipmentType, ItemConfiguration, WeaponAnimations, WeaponStyle } from '@engine/config/item-config';
 import type { CacheItem, WikiEquipmentSlot, WikiItem, WikiWeaponType } from './types';
 
 /**
@@ -160,7 +154,9 @@ export const draftItem = (input: DraftInput): Draft => {
                     config.equipment_data.weapon_info.animations = shared.animations;
                     notes.push(`Animations copied from ${shared.source}, the configured ${style} nearest to hand; watch them on a player.`);
                 } else {
-                    notes.push(`No configured ${style} has animations yet; take starting ids from EQUIPMENT.md and watch them on a player.`);
+                    notes.push(
+                        `No configured ${style} has animations yet; take starting ids from EQUIPMENT.md and watch them on a player.`,
+                    );
                 }
             }
         }
@@ -198,7 +194,10 @@ const equipmentType = (slot: WikiEquipmentSlot, notes: string[]): EquipmentType 
  * for most names is the last word.
  */
 const groups = (wiki: WikiItem, slot: EquipmentSlot): string[] => {
-    const words = wiki.name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const words = wiki.name
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
     const tags = ['equipment'];
     if (wiki.weapon) {
         tags.push('weapon');

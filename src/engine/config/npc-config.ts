@@ -53,6 +53,8 @@ export interface NpcCombatServerConfig {
     aggression_radius?: number;
     // How far, in tiles, the NPC can attack from. One is melee reach
     attack_range?: number;
+    // How far from its spawn the NPC will pursue a target; its wander radius plus two when unset
+    max_range?: number;
     // Whether the NPC fights back when hit
     retaliates?: boolean;
     // How many ticks the death animation is given before the NPC is removed
@@ -65,6 +67,7 @@ export interface NpcCombatConfig {
     aggressive: boolean;
     aggressionRadius?: number;
     attackRange: number;
+    maxRange?: number;
     retaliates: boolean;
     deathTicks?: number;
 }
@@ -133,6 +136,7 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   aggressive: config.combat.aggressive ?? false,
                   aggressionRadius: config.combat.aggression_radius,
                   attackRange: config.combat.attack_range ?? 1,
+                  maxRange: config.combat.max_range,
                   retaliates: config.combat.retaliates ?? true,
                   deathTicks: config.combat.death_ticks,
               }

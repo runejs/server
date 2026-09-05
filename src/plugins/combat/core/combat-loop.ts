@@ -39,12 +39,20 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
                 return false;
             }
 
+            const verdict = strategy.check?.(attacker, target) ?? 'attack';
+            if (verdict === 'end') {
+                end();
+                return false;
+            }
+
             const now = attacker.tickQueue.currentTick;
-            if (now < state.nextAttackTick) {
+            if (verdict === 'wait' || now < state.nextAttackTick) {
                 return;
             }
             state.nextAttackTick = now + strategy.speed(attacker);
             state.lastCombatTick = now;
+            // The target counts as attacked from the swing, hit or miss, which is what the single-way rules read
+            combatStateOf(target).attackers.set(attacker, target.tickQueue.currentTick);
             return strategy.perform(attacker, target);
         },
     });

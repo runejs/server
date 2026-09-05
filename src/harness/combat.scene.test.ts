@@ -19,7 +19,7 @@ describe('fighting a goblin with a bronze dagger', () => {
     const PLAYER = { x: 3222, y: 3218 };
     const GOBLIN_TILE = { x: 3223, y: 3218 };
     /** Where seed 11 lands the killing blow; the rolls are the seed's, so any other tick is a change in the engine */
-    const DEATH_TICK = 19;
+    const DEATH_TICK = 12;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -62,10 +62,10 @@ describe('fighting a goblin with a bronze dagger', () => {
         expect(goblinView?.options).toContain('Attack');
     });
 
-    it('swings with the dagger on the tick the first hit lands', () => {
+    it('swings with the dagger the tick before the first hit lands, since NPCs take their turn first', () => {
         const firstHit = of('npc.hit')[0];
         expect(firstHit).toBeDefined();
-        expect(of('self.animation', { id: STAB, tick: firstHit.tick })).toHaveLength(1);
+        expect(of('self.animation', { id: STAB, tick: Number(firstHit.tick) - 1 })).toHaveLength(1);
     });
 
     it('shows the goblin a health bar out of five', () => {

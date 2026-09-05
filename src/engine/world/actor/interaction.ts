@@ -4,6 +4,7 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { objectFootprint, tilesAround } from '@engine/world/map/object-footprint';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
+import { random } from '@engine/util/rng';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Subscription } from 'rxjs';
@@ -68,6 +69,13 @@ type ActiveInteraction = InteractionRequest & { distance: number; arriveDelay: b
  * How many ticks an interaction with a moving target may spend not moving and not in reach before it is given up.
  */
 const STALLED_TICKS = 10;
+
+const CARDINAL_STEPS: [number, number][] = [
+    [-1, 0],
+    [1, 0],
+    [0, 1],
+    [0, -1],
+];
 
 /**
  * The actor's current interaction: the one thing they are walking to and will act on when they get there.
@@ -269,7 +277,13 @@ export class Interaction {
         }
 
         const chasing = current.target.kind === 'actor';
-        if (chasing && (current.pursuit === 'direct' || this.targetMovedSincePlanned(current.target))) {
+        if (chasing && current.pursuit === 'direct') {
+            // Straight at the target, every tick, for as long as the target is worth pursuing: whoever started
+            // the pursuit decides when it ends, and standing blocked is not a reason
+            this.walkTowards();
+            return;
+        }
+        if (chasing && this.targetMovedSincePlanned(current.target)) {
             this.walkTowards();
             if (!movedThisTick && !this.actor.walkingQueue.moving() && ++this.stalledTicks >= STALLED_TICKS) {
                 this.giveUp();
@@ -377,6 +391,11 @@ export class Interaction {
         const besideOnDiagonal = Math.abs(to.x - from.x) === 1 && Math.abs(to.y - from.y) === 1;
 
         const steps: [number, number][] = [];
+        if (dx === 0 && dy === 0) {
+            // On the target's own tile: any way off it
+            const [offX, offY] = CARDINAL_STEPS[Math.floor(random() * CARDINAL_STEPS.length)];
+            steps.push([offX, offY]);
+        }
         if (dx !== 0 && dy !== 0 && !besideOnDiagonal) {
             steps.push([dx, dy]);
         }

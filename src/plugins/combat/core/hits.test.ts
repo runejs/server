@@ -2,7 +2,7 @@ import { DamageType } from '@engine/world/actor/update-flags';
 import { flushPromises } from '@engine/world/actor/utils/_testing';
 import { createCombatActor } from './_testing';
 import { combatStateOf, hitpointsOf } from './combat-state';
-import { type PendingHit, land, queueHit } from './hits';
+import { type PendingHit, land, queueHit, showBlock } from './hits';
 
 jest.mock('@engine/config/config-handler', () => ({
     findItem: jest.fn(),
@@ -49,10 +49,6 @@ describe('a hit on a goblin', () => {
             });
         });
 
-        it('should play the block animation', () => {
-            expect(goblin.actor.playAnimation).toHaveBeenCalledWith(312);
-        });
-
         it('should credit the source and put both in combat', () => {
             const state = combatStateOf(goblin.actor);
             expect(state.damageLog.get(player.actor)).toBe(2);
@@ -69,13 +65,28 @@ describe('a hit on a goblin', () => {
         });
     });
 
-    describe('when the goblin is already animating', () => {
-        it('should not replace the animation with the block', async () => {
+    describe('the block shown at the swing', () => {
+        it('should play the goblin’s block with the delay given', () => {
+            showBlock(goblin.actor, 20);
+
+            expect(goblin.actor.playAnimation).toHaveBeenCalledWith({ id: 312, delay: 20 });
+        });
+
+        it('should not replace an animation the goblin already has this tick', () => {
             goblin.actor.updateFlags.animation = { id: 310 };
 
-            await land(goblin.actor, hit());
+            showBlock(goblin.actor);
 
             expect(goblin.actor.playAnimation).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('that would take more than is left', () => {
+        it('should show and credit only what was left', async () => {
+            await land(goblin.actor, hit({ damage: 9 }));
+
+            expect(goblin.actor.updateFlags.damage?.damageDealt).toBe(5);
+            expect(combatStateOf(goblin.actor).damageLog.get(player.actor)).toBe(5);
         });
     });
 
@@ -109,11 +120,13 @@ describe('a hit on a goblin', () => {
     });
 
     describe('queued with no delay', () => {
-        it('should land at once, without waiting for the goblin to tick', async () => {
+        it('should land on the goblin’s next turn, not before', async () => {
             queueHit(goblin.actor, hit());
 
             await flushPromises();
+            expect(hitpointsOf(goblin.actor)).toBe(5);
 
+            await goblin.advance(1);
             expect(hitpointsOf(goblin.actor)).toBe(3);
         });
     });

@@ -30,20 +30,31 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
 };
 
 /**
- * Delivers a hit. Melee, with no delay, lands at once: in the same tick as the swing, before the sync, whether
- * the target's own queue has run this tick or not. A projectile's hit goes on the target's queue as a soft
- * script, the way the game does: it lands when the target's queue runs, through delays and modal interfaces
- * alike, and is dropped if the target leaves the world first.
+ * Puts a hit on the target's queue as a soft script, the way the game does: it lands when the target's queue
+ * next runs, through delays and modal interfaces alike, and is dropped if the target leaves the world first.
+ * With no delay that is the target's next turn, and since NPCs take their turns before players, an NPC's melee
+ * hit on a player lands in the same tick as its swing while a player's hit on an NPC lands the tick after.
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
-    if (hit.delay <= 0) {
-        land(target, hit).catch(error => logger.error('Error landing a hit', error));
-        return;
-    }
-    target.tickQueue.requestTicks({ ticks: hit.delay, type: QueueType.SOFT }).then(
-        () => land(target, hit),
+    target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT }).then(
+        () => land(target, hit).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );
+};
+
+/**
+ * The target's block, shown the moment the swing is made rather than when the hit lands, unless the target is
+ * already animating this tick: an attack animation outranks a block. `clientDelay` is in client cycles; the
+ * game gives an NPC's block a 20-cycle delay behind a player's swing.
+ */
+export const showBlock = (target: Actor, clientDelay = 0): void => {
+    if (target.updateFlags.animation !== null) {
+        return;
+    }
+    const block = blockAnimationOf(target);
+    if (block !== undefined) {
+        target.playAnimation({ id: block, delay: clientDelay });
+    }
 };
 
 /**
@@ -83,7 +94,11 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
         return;
     }
 
-    const remaining = Math.max(0, hitpointsOf(target) - hit.damage);
+    // A hit takes no more than is left; that is the damage shown, credited and rewarded
+    const before = hitpointsOf(target);
+    const damage = Math.min(hit.damage, before);
+    const remaining = before - damage;
+    hit = { ...hit, damage };
     setHitpoints(target, remaining);
     showSplat(target, hit, remaining);
 
@@ -93,13 +108,6 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
         state.damageLog.set(hit.source, (state.damageLog.get(hit.source) ?? 0) + hit.damage);
         state.lastCombatTick = now;
         combatStateOf(hit.source).lastCombatTick = hit.source.tickQueue.currentTick;
-    }
-
-    if (target.updateFlags.animation === null) {
-        const block = blockAnimationOf(target);
-        if (block !== undefined) {
-            target.playAnimation(block);
-        }
     }
 
     const { source, delay: _delay, ...landed } = hit;
