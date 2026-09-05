@@ -1,5 +1,6 @@
 import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { action } from './eating.plugin';
 
 jest.mock('@engine/config/config-handler', () => ({ findItem: () => null, widgets: { inventory: 149 } }));
@@ -51,5 +52,14 @@ describe('eating bread', () => {
         eat(1);
 
         expect(items[1]).toBeNull();
+    });
+
+    it('pushes a running attack timer back three ticks, and leaves one never set alone', async () => {
+        const combat = combatStateOf(harness.player);
+        expect(combat.nextAttackTick).toBe(Number.NEGATIVE_INFINITY);
+        combat.nextAttackTick = 10;
+        await harness.advance(3);
+        eat(1);
+        expect(combat.nextAttackTick).toBe(13);
     });
 });

@@ -5,11 +5,16 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 
 /**
  * How long a food's clock runs after a bite. While it runs, nothing else on the same clock can be eaten.
  */
 const EAT_CLOCK_TICKS = 3;
+/**
+ * Eating pushes the next attack back three ticks, added to the attack timer as it stands (`player_consume_item`).
+ */
+const EAT_ATTACK_DELAY_TICKS = 3;
 
 export const action: itemInteractionActionHandler = details => {
     const { player, itemId, itemSlot, itemDetails } = details;
@@ -63,8 +68,16 @@ export const action: itemInteractionActionHandler = details => {
         () => undefined,
     );
 
-    if (itemDetails.metadata.consume_effects.energy) {
-        // TODO: Give player run energy
+    // A bite in a fight costs three ticks of the attack timer; a timer long past stays past, as the game's does
+    const combat = combatStateOf(player);
+    if (Number.isFinite(combat.nextAttackTick)) {
+        combat.nextAttackTick += EAT_ATTACK_DELAY_TICKS;
+    }
+
+    const energy = itemDetails.metadata.consume_effects.energy;
+    if (energy) {
+        const restored = Array.isArray(energy) ? randomBetween(energy[0], energy[1]) : energy;
+        player.setRunEnergy(player.runEnergy + restored * 100);
     }
     if (itemDetails.metadata.consume_effects.skills) {
         const skillModifiers = itemDetails.metadata.consume_effects.skills;
