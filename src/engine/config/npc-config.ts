@@ -65,6 +65,8 @@ export interface NpcCombatServerConfig {
     ammunition?: string;
     // The key of the combat spell a magic NPC casts, from data/config/combat-spells.json
     spell?: string;
+    // Hitpoints at or below which the NPC stops fighting and runs from its attacker
+    retreat_hitpoints?: number;
 }
 
 export interface NpcCombatConfig {
@@ -79,6 +81,7 @@ export interface NpcCombatConfig {
     projectile?: { launch?: number; travel: number };
     ammunition?: string;
     spell?: string;
+    retreatHitpoints?: number;
 }
 
 export interface NpcServerConfig {
@@ -151,6 +154,7 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   projectile: config.combat.projectile,
                   ammunition: config.combat.ammunition,
                   spell: config.combat.spell,
+                  retreatHitpoints: config.combat.retreat_hitpoints,
               }
             : undefined,
         offensiveStats: config.offensive_stats

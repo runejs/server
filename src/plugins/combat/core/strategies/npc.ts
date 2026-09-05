@@ -9,6 +9,7 @@ import { queueHit, showBlock } from '../hits';
 import { npcDetailsOf } from '../npc-details';
 import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, meleeApproachTiles, withinMeleeReach } from '../reach';
+import { isRetreating, retreat, shouldRetreat } from '../retreat';
 import { npcMagicRoll, npcMeleeRoll, npcRangedRoll, resolveMelee, resolveSwing } from '../rolls';
 import { CAST_ANIMATION, SPLASH_GRAPHIC, spellByKey } from '../spells';
 import type { AttackStrategy } from '../strategy';
@@ -129,6 +130,11 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             } else if (Math.max(dx, dy) > maxRange + 1 || (dx === maxRange + 1 && dy === maxRange + 1)) {
                 return 'end';
             }
+            // Hurt enough, it runs rather than fights
+            if (shouldRetreat(npc)) {
+                retreat(npc, target);
+                return 'end';
+            }
             // Single-way combat: a target another NPC is fighting is left alone
             if (underAttackBy(target).some(other => other !== attacker && other.type === 'npc')) {
                 return 'end';
@@ -161,8 +167,8 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
         },
 
         ended: (): void => {
-            // Back to whatever the NPC was doing: wandering, if its spawn lets it
-            if (npc.movementRadius > 0) {
+            // Back to whatever the NPC was doing: wandering, if its spawn lets it, unless it is running
+            if (npc.movementRadius > 0 && !isRetreating(npc)) {
                 npc.initiateRandomMovement();
             }
         },

@@ -1,0 +1,86 @@
+import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
+import { isDying } from './combat-state';
+import { npcDetailsOf } from './npc-details';
+
+/**
+ * How far from its pursuer a retreating NPC runs before it gives up running and goes back to its business.
+ */
+const ESCAPED_DISTANCE = 25;
+
+const MAX_RANGE_BEYOND_WANDER = 2;
+
+/**
+ * Whether the NPC's config has it run at these hitpoints: the game's `retreat` parameter.
+ */
+export const shouldRetreat = (npc: Npc): boolean => {
+    const threshold = npcDetailsOf(npc)?.combat?.retreatHitpoints;
+    return threshold !== undefined && npc.skills.hitpoints.level <= threshold;
+};
+
+const retreating = new WeakSet<Npc>();
+
+export const isRetreating = (npc: Npc): boolean => retreating.has(npc);
+
+/**
+ * One step away from the pursuer, as the game takes it: the diagonal away when it is open and keeps the NPC
+ * within its max range of home, else whichever single axis away is open, west or east before north or south.
+ */
+const stepAway = (npc: Npc, from: Actor, maxRange: number): boolean => {
+    const dx = from.position.x >= npc.position.x ? -1 : 1;
+    const dy = from.position.y >= npc.position.y ? -1 : 1;
+    const home = npc.initialPosition;
+    const withinHome = (x: number, y: number): boolean => Math.max(Math.abs(x - home.x), Math.abs(y - home.y)) <= maxRange;
+
+    const candidates: [number, number][] = [
+        [dx, dy],
+        [dx, 0],
+        [0, dy],
+    ];
+    for (const [stepX, stepY] of candidates) {
+        const step = new Position(npc.position.x + stepX, npc.position.y + stepY, npc.position.level);
+        if (!withinHome(step.x, step.y) || !npc.pathfinding.canMoveTo(npc.position, step)) {
+            continue;
+        }
+        npc.walkingQueue.clear();
+        npc.walkingQueue.valid = true;
+        npc.walkingQueue.add(step.x, step.y);
+        return true;
+    }
+    return false;
+};
+
+/**
+ * Runs from the attacker a tile a tick, staying within reach of home, until far enough away, until the
+ * attacker is gone, or until death; then wanders again. The NPC does not fight while it runs: its combat
+ * loop sees it retreating and ends on its next check.
+ */
+export const retreat = async (npc: Npc, from: Actor): Promise<void> => {
+    if (retreating.has(npc)) {
+        return;
+    }
+    retreating.add(npc);
+    npc.haltRandomMovement();
+    const maxRange = npcDetailsOf(npc)?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
+
+    try {
+        while (!isDying(npc) && npc.exists) {
+            const distance = Math.max(Math.abs(from.position.x - npc.position.x), Math.abs(from.position.y - npc.position.y));
+            if (distance > ESCAPED_DISTANCE || from.position.level !== npc.position.level) {
+                break;
+            }
+            stepAway(npc, from, maxRange);
+            try {
+                await npc.tickQueue.requestTicks({ ticks: 1 });
+            } catch {
+                return;
+            }
+        }
+    } finally {
+        retreating.delete(npc);
+    }
+    if (npc.exists && !isDying(npc) && npc.movementRadius > 0) {
+        npc.initiateRandomMovement();
+    }
+};

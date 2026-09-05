@@ -6,6 +6,7 @@ import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
 import { startHunting } from './core/hunt';
 import { npcDetailsOf } from './core/npc-details';
+import { isRetreating, retreat, shouldRetreat } from './core/retreat';
 import { npcStrategy, retaliationDelay } from './core/strategies/npc';
 
 /**
@@ -34,7 +35,15 @@ const enterTheWorld: npcInitActionHandler = ({ npc }) => {
 const retaliate: combatHitActionHandler = ({ source, target }) => {
     const npc = target as Npc;
     const combat = npcDetailsOf(npc)?.combat;
-    if (!combat?.retaliates || !source || npc.interaction.active || isDying(npc) || isDying(source)) {
+    if (!combat || !source || isDying(npc) || isDying(source)) {
+        return;
+    }
+    // Hurt enough, it runs rather than fights back, whatever it was doing and whether or not it would fight
+    if (shouldRetreat(npc)) {
+        retreat(npc, source);
+        return;
+    }
+    if (!combat.retaliates || npc.interaction.active || isRetreating(npc)) {
         return;
     }
     npc.haltRandomMovement();

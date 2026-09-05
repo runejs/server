@@ -1,0 +1,56 @@
+{
+    "rs:chicken": {
+        "game_id": 41,
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 3,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "stab": -42,
+            "slash": -42,
+            "crush": -42,
+            "magic": -42,
+            "ranged": -42
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "retaliates": false,
+            "retreat_hitpoints": 1
+        },
+        "animations": {
+            "attack": 55,
+            "defend": 56,
+            "death": 57
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 5,
+                "amountMax": 15
+            }
+        ],
+        "metadata": {
+            "level": 1,
+            "wikiId": "Chicken"
+        }
+    }
+}
