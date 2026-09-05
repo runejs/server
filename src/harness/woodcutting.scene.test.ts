@@ -1,5 +1,5 @@
-import { Skills } from '@engine/world/actor/skills';
 import { findItem } from '@engine/config/config-handler';
+import { Skills } from '@engine/world/actor/skills';
 import { chopChance } from '@plugins/skills/woodcutting/chance';
 import {
     ALL_TREES,
