@@ -21,7 +21,8 @@ const walkPacket = (player: Player, packet: PacketData) => {
 
     const walkingQueue = player.walkingQueue;
 
-    // Cancel any weak tasks since movement interrupts them
+    // Movement on the player's own initiative interrupts their weak scripts
+    player.interrupt('movement');
     player.actionsCancelled.next('manual-movement');
 
     walkingQueue.clear();

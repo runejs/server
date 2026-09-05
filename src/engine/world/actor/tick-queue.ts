@@ -1,7 +1,9 @@
 import { Actor } from '@engine/world/actor/actor';
+import { INTERRUPTION_REASONS } from '@engine/world/actor/interruption';
 import { Player } from '@engine/world/actor/player/player';
 import { ActionTimer } from '@engine/world/actor/timing/action-timer';
 import { isPlayer } from '@engine/world/actor/util';
+import type { Subscription } from 'rxjs';
 
 /**
  * Represents different queue types for tick tasks.
@@ -102,14 +104,16 @@ export class TickQueue {
     /** List of queued tasks */
     private tasks: TickTask[] = [];
     private actionTimer = new ActionTimer();
+    private readonly interruptions: Subscription;
     /**
      * Creates a new TickQueue for the given actor
      * @param actor The actor this queue belongs to
      */
     constructor(private actor: Actor) {
-        // Subscribe to movement events to clear weak tasks
-        this.actor.walkingQueue.movementEvent.subscribe(() => {
-            this.clearWeakTasks('Movement interrupted action');
+        // Anything the actor does on their own initiative clears their weak tasks. Movement scripted for
+        // them, such as walking to the object an action is about to use, does not.
+        this.interruptions = this.actor.interrupted$.subscribe(reason => {
+            this.clearWeakTasks(INTERRUPTION_REASONS[reason]);
         });
     }
 
@@ -316,6 +320,7 @@ export class TickQueue {
      * Rejects all pending tasks.
      */
     public destroy(): void {
+        this.interruptions.unsubscribe();
         this.rejectAllTasks('Actor destroyed');
     }
 

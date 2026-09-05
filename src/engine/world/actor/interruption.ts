@@ -1,0 +1,14 @@
+/**
+ * What a player did that interrupts their weak scripts.
+ *
+ * The queue specification (`docs/queue.md`) lists the interruptions: moving on their own initiative, interacting
+ * with an entity or a tile, using an item, and opening or closing an interface. Movement an action scripts for
+ * the player, such as walking to a tree before chopping it, is not one of them.
+ *
+ * @see {@link https://osrs-docs.com/docs/mechanics/queues/#weak}
+ */
+export type Interruption = 'movement';
+
+export const INTERRUPTION_REASONS: { [key in Interruption]: string } = {
+    movement: 'Movement interrupted action',
+};

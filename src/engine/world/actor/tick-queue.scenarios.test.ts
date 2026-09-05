@@ -1,4 +1,5 @@
 import type { DelayManager } from '@engine/world/actor/delay-manager';
+import type { Interruption } from '@engine/world/actor/interruption';
 import { QueueType, type TickQueue } from '@engine/world/actor/tick-queue';
 import { createActorHarness, flushPromises } from '@engine/world/actor/utils/_testing';
 import type { Subject } from 'rxjs';
@@ -14,12 +15,12 @@ import type { Subject } from 'rxjs';
 describe('TickQueue scenarios', () => {
     let tickQueue: TickQueue;
     let delayManager: DelayManager;
-    let movementEvent: Subject<void>;
+    let interrupted: Subject<Interruption>;
     let hasModalOpenMock: jest.Mock;
     let advance: (ticks?: number, duringTick?: () => void) => Promise<void>;
 
     beforeEach(() => {
-        ({ tickQueue, delayManager, movementEvent, hasModalOpenMock, advance } = createActorHarness('player'));
+        ({ tickQueue, delayManager, interrupted, hasModalOpenMock, advance } = createActorHarness('player'));
     });
 
     describe('chopping a tree', () => {
@@ -56,20 +57,20 @@ describe('TickQueue scenarios', () => {
                 chop(swings).catch(() => undefined);
 
                 await advance(3);
-                movementEvent.next();
+                interrupted.next('movement');
                 await advance(6);
 
                 expect(swings).toEqual([0]);
             });
 
             it('should report the interruption to the script', async () => {
-                const interrupted = jest.fn();
-                chop([]).catch(interrupted);
+                const stopped = jest.fn();
+                chop([]).catch(stopped);
 
-                movementEvent.next();
+                interrupted.next('movement');
                 await flushPromises();
 
-                expect(interrupted).toHaveBeenCalledWith('Movement interrupted action');
+                expect(stopped).toHaveBeenCalledWith('Movement interrupted action');
             });
         });
 
@@ -133,7 +134,7 @@ describe('TickQueue scenarios', () => {
                 spin(made).catch(() => undefined);
 
                 await advance(4);
-                movementEvent.next();
+                interrupted.next('movement');
                 await advance(12);
 
                 expect(made).toEqual([0, 1]);

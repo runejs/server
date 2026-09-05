@@ -1,4 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
+import type { Interruption } from '@engine/world/actor/interruption';
 import { QueueType, TickQueue } from '@engine/world/actor/tick-queue';
 import { createMockActor, flushPromises, track } from '@engine/world/actor/utils/_testing';
 import type { Subject } from 'rxjs';
@@ -7,13 +8,15 @@ describe('TickQueue', () => {
     let actor: Actor;
     let queue: TickQueue;
     let movementEvent: Subject<void>;
+    let interrupted: Subject<Interruption>;
     let interfaceClosed: Subject<void>;
     let isDelayedMock: jest.Mock;
     let closeAllSlotsMock: jest.Mock;
     let hasModalOpenMock: jest.Mock;
 
     beforeEach(() => {
-        ({ actor, movementEvent, interfaceClosed, isDelayedMock, closeAllSlotsMock, hasModalOpenMock } = createMockActor('player'));
+        ({ actor, movementEvent, interrupted, interfaceClosed, isDelayedMock, closeAllSlotsMock, hasModalOpenMock } =
+            createMockActor('player'));
         queue = new TickQueue(actor);
     });
 
@@ -253,11 +256,11 @@ describe('TickQueue', () => {
         });
     });
 
-    describe('when the actor moves', () => {
+    describe('when the actor walks on their own initiative', () => {
         it('should reject queued weak tasks', async () => {
             const weak = track(queue.requestTicks({ ticks: 5, type: QueueType.WEAK }));
 
-            movementEvent.next();
+            interrupted.next('movement');
             await flushPromises();
 
             expect(weak.rejected).toBe(true);
@@ -268,11 +271,23 @@ describe('TickQueue', () => {
             it('should leave it alone', async () => {
                 const task = track(queue.requestTicks({ ticks: 5, type }));
 
-                movementEvent.next();
+                interrupted.next('movement');
                 await flushPromises();
 
                 expect(task.rejected).toBe(false);
             });
+        });
+    });
+
+    describe('when the actor is walked by an action', () => {
+        // Walking to the tree is part of chopping it, not an interruption of it.
+        it('should leave queued weak tasks alone', async () => {
+            const weak = track(queue.requestTicks({ ticks: 5, type: QueueType.WEAK }));
+
+            movementEvent.next();
+            await flushPromises();
+
+            expect(weak.rejected).toBe(false);
         });
     });
 
@@ -446,14 +461,14 @@ describe('TickQueue', () => {
 
             expect(weak.rejected).toBe(true);
         });
+    });
 
-        // The constructor subscribes to walkingQueue.movementEvent and never unsubscribes, so a
-        // destroyed queue keeps reacting to its actor's movement.
-        it.failing('should stop reacting to movement once destroyed', async () => {
+    describe('once destroyed', () => {
+        it('should stop reacting to interruptions', async () => {
             queue.destroy();
             const weak = track(queue.requestTicks({ ticks: 5, type: QueueType.WEAK }));
 
-            movementEvent.next();
+            interrupted.next('movement');
             await flushPromises();
 
             expect(weak.rejected).toBe(false);

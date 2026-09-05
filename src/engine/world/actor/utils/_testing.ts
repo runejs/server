@@ -1,5 +1,6 @@
 import type { Actor, ActorType } from '@engine/world/actor/actor';
 import { DelayManager } from '@engine/world/actor/delay-manager';
+import type { Interruption } from '@engine/world/actor/interruption';
 import { TickQueue } from '@engine/world/actor/tick-queue';
 import { Subject } from 'rxjs';
 
@@ -15,6 +16,7 @@ import { Subject } from 'rxjs';
  */
 export function createMockActor(type: ActorType = 'player') {
     const movementEvent = new Subject<void>();
+    const interrupted = new Subject<Interruption>();
     const interfaceClosed = new Subject<void>();
     const isDelayedMock = jest.fn().mockReturnValue(false);
     const closeAllSlotsMock = jest.fn();
@@ -23,6 +25,8 @@ export function createMockActor(type: ActorType = 'player') {
     const actor = {
         type,
         walkingQueue: { movementEvent },
+        interrupted$: interrupted.asObservable(),
+        interrupt: (reason: Interruption) => interrupted.next(reason),
         delayManager: { isDelayed: isDelayedMock },
         tickQueue: { currentTick: 0 },
         interfaceState:
@@ -35,7 +39,7 @@ export function createMockActor(type: ActorType = 'player') {
                 : undefined,
     } as unknown as Actor;
 
-    return { actor, movementEvent, interfaceClosed, isDelayedMock, closeAllSlotsMock, hasModalOpenMock };
+    return { actor, movementEvent, interrupted, interfaceClosed, isDelayedMock, closeAllSlotsMock, hasModalOpenMock };
 }
 
 /**

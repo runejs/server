@@ -51,7 +51,7 @@ export function createPlayerHarness(options: { inventory?: number[] } = {}) {
     /**
      * A step the player takes on their own initiative, which is what interrupts a weak script.
      */
-    const walkAway = (): void => actor.movementEvent.next();
+    const walkAway = (): void => actor.interrupted.next('movement');
 
     return { ...actor, player, carried, walkAway };
 }

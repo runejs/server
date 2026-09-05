@@ -13,7 +13,7 @@ import { ItemContainer } from '@engine/world/items/item-container';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { logger } from '@runejs/common';
-import { Subject } from 'rxjs';
+import { type Observable, Subject } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import type { ActorMetadata } from './metadata';
 import { Pathfinding } from './pathfinding';
@@ -24,6 +24,7 @@ import { isNpc } from './util';
 import { WalkingQueue } from './walking-queue';
 import { RequestTickOptions, TickQueue } from '@engine/world/actor/tick-queue';
 import { DelayManager } from '@engine/world/actor/delay-manager';
+import type { Interruption } from '@engine/world/actor/interruption';
 
 /**
  * How long an actor keeps facing another actor before the face flag clears on its own: roughly twenty seconds.
@@ -44,6 +45,15 @@ export abstract class Actor {
     public readonly bank: ItemContainer = new ItemContainer(376);
     public readonly actionPipeline = new ActionPipeline(this);
     public readonly delayManager = new DelayManager(this);
+
+    private readonly interruptions = new Subject<Interruption>();
+
+    /**
+     * Fires when the actor does something on their own initiative that interrupts their weak scripts, such as
+     * clicking to walk. Movement that an action scripts for them is not an interruption.
+     */
+    public readonly interrupted$: Observable<Interruption> = this.interruptions.asObservable();
+
     public readonly tickQueue: TickQueue = new TickQueue(this);
 
     /**
@@ -97,6 +107,13 @@ export abstract class Actor {
     }
 
     public abstract equals(actor: Actor): boolean;
+
+    /**
+     * Records something the actor did on their own initiative that interrupts their weak scripts.
+     */
+    public interrupt(reason: Interruption): void {
+        this.interruptions.next(reason);
+    }
 
     /**
      * Instantiate a task with the Actor instance and a set of arguments.
