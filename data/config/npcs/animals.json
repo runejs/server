@@ -21,9 +21,9 @@
         },
         "combat": {
             "sounds": {
-                "attack": 76,
-                "defend": 75,
-                "death": 74
+                "attack": 355,
+                "defend": 357,
+                "death": 356
             },
             "type": "melee",
             "attack_type": "crush",
@@ -84,9 +84,9 @@
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 260,
-                "defend": 261,
-                "death": 259
+                "attack": 369,
+                "defend": 371,
+                "death": 370
             }
         },
         "animations": {

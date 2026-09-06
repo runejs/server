@@ -11,8 +11,8 @@ const PLAYER = { x: 3222, y: 3218 };
 const BRONZE_DAGGER = 1205;
 
 describe.each([
-    ['rs:cow', 'Cow', { attack: 59, death: 62, sound: 260 }],
-    ['rs:Giant_rat', 'Giant rat', { attack: 138, death: 141, sound: 8 }],
+    ['rs:cow', 'Cow', { attack: 59, death: 62, sound: 369 }],
+    ['rs:Giant_rat', 'Giant rat', { attack: 138, death: 141, sound: 710 }],
 ])('%s from the sample definitions', (key, name, expected) => {
     let scene: Scene;
     let player: PlayerChannel;

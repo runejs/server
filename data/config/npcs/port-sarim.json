@@ -25,9 +25,9 @@
                 "type": "melee",
                 "attack_type": "stab",
                 "sounds": {
-                    "attack": 8,
-                    "defend": 7,
-                    "death": 6
+                    "attack": 710,
+                    "defend": 713,
+                    "death": 711
                 }
             },
             "animations": {

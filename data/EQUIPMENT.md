@@ -159,7 +159,9 @@ is trusted:
 Swing sounds are read: the weapon style's table in `combat-styles.json` carries one per attack type (the
 2004scape `stab_sound`, `slash_sound`, `crush_sound` and `rangeattack_sound` params by weapon family), so most
 weapons need nothing. A weapon whose sound differs from its family's, a longbow (183) against a shortbow (191),
-writes `weapon_info.attack_sound` with the synth id; 2004scape's `data/src/pack/synth.pack` lists them by name.
+writes `weapon_info.attack_sound` with the sound id from the OSRS wiki's "List of sound IDs", which carries
+Jagex's names (`2700: longbow`, `2699: javelin`); the 435 cache uses that numbering, not 2004scape's
+`synth.pack`, whose 0 to 434 are the 2004 order. Anything numbered 3239 or above is newer than this cache.
 
 ## Fields to write now for later
 

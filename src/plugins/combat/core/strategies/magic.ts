@@ -72,14 +72,14 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
 
         const hit = await resolveSwing(attacker, target, playerMagicRoll(attacker, spell.maxHit ?? 0), 'magic', delay);
         const landingCycles = delay * 30;
+        playFightSound([attacker, target], spell.sounds?.cast);
         if (!hit.accurate) {
             hit.splat = false;
             target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
-            // The curses and bindings have no splash sound of their own and play their usual one
-            playFightSound([attacker, target], spell.sounds?.fail ?? spell.sounds?.success);
+            playFightSound([attacker, target], spell.sounds?.fail, landingCycles);
         } else {
             target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
-            playFightSound([attacker, target], spell.sounds?.success);
+            playFightSound([attacker, target], spell.sounds?.hit, landingCycles);
             if (isNpc(target)) {
                 playFightSound([attacker], npcSoundsOf(target).defend, landingCycles);
             }

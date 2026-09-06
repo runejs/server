@@ -3,7 +3,15 @@
         "rs:goblin_base_l2": {
             "killable": true,
             "respawn_time": 25,
-            "combat": { "type": "melee", "attack_type": "crush", "sounds": { "attack": 55, "defend": 56, "death": 57 } },
+            "combat": {
+                "type": "melee",
+                "attack_type": "crush",
+                "sounds": {
+                    "attack": 469,
+                    "defend": 472,
+                    "death": 471
+                }
+            },
             "skills": {
                 "hitpoints": 5
             },
@@ -24,14 +32,22 @@
                 "ranged": -15
             },
             "animations": {
-                "attack": [310, 309],
+                "attack": [
+                    310,
+                    309
+                ],
                 "defend": 312,
                 "death": 313
             },
-            "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }]
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ]
         }
     },
-
     "rs:goblin": {
         "extends": "rs:goblin_base_l2",
         "game_id": 100,

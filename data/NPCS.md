@@ -105,7 +105,10 @@ packs, which the 435 cache shares for anything from 2004:
 
 - `data/src/pack/seq.pack` in the 2004scape clone lists animations as `id=name`; the NPC's `.npc` config (or
   `_unpack/all.npc`) names them: `param=attack_anim,giantrat_attack` → `138=giantrat_attack`.
-- `data/src/pack/synth.pack` lists sounds the same way: `param=defend_sound,rat_hit` → `7=rat_hit`.
+- Sounds are the one thing the 2004scape packs get wrong for this cache: its `synth.pack` numbers sounds 0 to
+  434 in the 2004 order, while the 435 cache uses the numbering OSRS still has. Take the *name* from the NPC's
+  config (`param=defend_sound,rat_hit`) and the id from the OSRS wiki's "List of sound IDs", which carries the
+  same names: `713: rat_hit`. Anything numbered 3239 or above is newer than this cache.
 - `data/src/pack/npc.pack` maps the NPC's own id to its 2004scape name, which is how to find its entry:
   `86=giantrat`.
 

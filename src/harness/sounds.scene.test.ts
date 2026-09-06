@@ -13,9 +13,9 @@ describe('a dagger fight with a goblin', () => {
     const PLAYER = { x: 3222, y: 3218 };
     const GOBLIN_TILE = { x: 3223, y: 3218 };
     const BRONZE_DAGGER = 1205;
-    const STAB = 211;
-    const GOBLIN_HIT = 56;
-    const GOBLIN_DEATH = 57;
+    const STAB = 2549;
+    const GOBLIN_HIT = 472;
+    const GOBLIN_DEATH = 471;
     const GOBLIN_DEATH_ANIMATION = 313;
 
     let scene: Scene;

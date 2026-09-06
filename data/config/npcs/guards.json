@@ -21,7 +21,9 @@
             "ranged": 20
         },
         "combat": {
-            "sounds": { "attack": 211 },
+            "sounds": {
+                "attack": 2549
+            },
             "type": "melee",
             "attack_type": "stab"
         },
@@ -74,7 +76,10 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "attack_range": 7,
-                    "projectile": { "launch": 19, "travel": 10 },
+                    "projectile": {
+                        "launch": 19,
+                        "travel": 10
+                    },
                     "ammunition": "rs:bronze_arrow"
                 },
                 "animations": {
