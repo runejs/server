@@ -3,27 +3,30 @@
         "rs:adamant_armour_base": {
             "tradable": true,
             "equippable": true,
+            "groups": ["adamant_metal", "equipment"],
             "equipment_data": {
                 "requirements": {
                     "skills": {
                         "defence": 30
                     }
                 }
-            },
-            "groups": ["adamant_metal", "equipment"]
+            }
         }
     },
-
     "rs:adamant_platelegs": {
-        "extends": "rs:adamant_armour_base",
         "game_id": 1073,
+        "extends": "rs:adamant_armour_base",
         "examine": "These look pretty heavy.",
         "weight": 10.432,
+        "groups": ["legs", "platelegs"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
-                "ranged": -7
+                "ranged": -11
             },
             "defensive_bonuses": {
                 "stab": 33,
@@ -31,21 +34,32 @@
                 "crush": 29,
                 "magic": -4,
                 "ranged": 31
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
         },
-        "groups": ["legs"]
+        "metadata": {
+            "wikiId": "Adamant_platelegs"
+        }
     },
-
     "rs:adamant_plateskirt": {
-        "extends": "rs:adamant_armour_base",
         "game_id": 1091,
+        "extends": "rs:adamant_armour_base",
         "examine": "Designer leg protection.",
         "weight": 9.071,
+        "groups": ["legs", "plateskirt"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
-                "ranged": -7
+                "ranged": -11
             },
             "defensive_bonuses": {
                 "stab": 33,
@@ -53,8 +67,218 @@
                 "crush": 29,
                 "magic": -4,
                 "ranged": 31
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
         },
-        "groups": ["legs"]
+        "metadata": {
+            "wikiId": "Adamant_plateskirt"
+        }
+    },
+    "rs:adamant_med_helm": {
+        "game_id": 1145,
+        "extends": "rs:adamant_armour_base",
+        "examine": "A medium sized helmet.",
+        "weight": 2.267,
+        "groups": ["head", "med_helm"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 14,
+                "slash": 15,
+                "crush": 13,
+                "magic": -1,
+                "ranged": 14
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_med_helm"
+        }
+    },
+    "rs:adamant_full_helm": {
+        "game_id": 1161,
+        "extends": "rs:adamant_armour_base",
+        "examine": "A full face helmet.",
+        "weight": 3.175,
+        "groups": ["head", "full_helm"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "helmet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 19,
+                "slash": 21,
+                "crush": 16,
+                "magic": -1,
+                "ranged": 19
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_full_helm"
+        }
+    },
+    "rs:adamant_chainbody": {
+        "game_id": 1111,
+        "extends": "rs:adamant_armour_base",
+        "examine": "A series of connected metal rings.",
+        "weight": 7.711,
+        "groups": ["torso", "chainbody"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 36,
+                "slash": 50,
+                "crush": 61,
+                "magic": -3,
+                "ranged": 38
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_chainbody"
+        }
+    },
+    "rs:adamant_platebody": {
+        "game_id": 1123,
+        "extends": "rs:adamant_armour_base",
+        "examine": "Provides excellent protection.",
+        "weight": 11.339,
+        "groups": ["torso", "platebody"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "full_top",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 65,
+                "slash": 63,
+                "crush": 55,
+                "magic": -6,
+                "ranged": 63
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_platebody"
+        }
+    },
+    "rs:adamant_sq_shield": {
+        "game_id": 1183,
+        "extends": "rs:adamant_armour_base",
+        "examine": "A medium square shield.",
+        "weight": 4.082,
+        "groups": ["off_hand", "sq_shield"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 24,
+                "slash": 26,
+                "crush": 22,
+                "magic": 0,
+                "ranged": 24
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_sq_shield"
+        }
+    },
+    "rs:adamant_kiteshield": {
+        "game_id": 1199,
+        "extends": "rs:adamant_armour_base",
+        "examine": "A large metal shield.",
+        "weight": 5.896,
+        "groups": ["off_hand", "kiteshield"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 27,
+                "slash": 31,
+                "crush": 29,
+                "magic": -1,
+                "ranged": 29
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_kiteshield"
+        }
     }
 }

@@ -1,12 +1,20 @@
 {
+    "presets": {
+        "rs:leather_armour_base": {
+            "tradable": true,
+            "equippable": true,
+            "groups": ["leather", "equipment"]
+        }
+    },
     "rs:leather_cowl": {
         "game_id": 1167,
+        "extends": "rs:leather_armour_base",
         "examine": "Better than no armour!",
-        "tradable": true,
         "weight": 0.907,
-        "equippable": true,
+        "groups": ["head", "cowl"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "ranged": 1,
@@ -28,21 +36,25 @@
                 "ranged": 3
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Leather_cowl"
         }
     },
     "rs:leather_body": {
         "game_id": 1129,
+        "extends": "rs:leather_armour_base",
         "examine": "Better than no armour!",
-        "tradable": true,
         "weight": 2.721,
-        "equippable": true,
+        "groups": ["torso", "body"],
         "equipment_data": {
             "equipment_slot": "torso",
+            "equipment_type": "torso",
             "requirements": {
                 "skills": {
                     "ranged": 1,
@@ -64,19 +76,22 @@
                 "ranged": 9
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Leather_body"
         }
     },
     "rs:leather_chaps": {
         "game_id": 1095,
+        "extends": "rs:leather_armour_base",
         "examine": "Better than no armour!",
-        "tradable": true,
         "weight": 2.721,
-        "equippable": true,
+        "groups": ["legs", "chaps"],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -100,19 +115,22 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Leather_chaps"
         }
     },
     "rs:leather_vambraces": {
         "game_id": 1063,
+        "extends": "rs:leather_armour_base",
         "examine": "Better than no armour!",
-        "tradable": true,
         "weight": 0.226,
-        "equippable": true,
+        "groups": ["hands", "vambraces"],
         "equipment_data": {
             "equipment_slot": "hands",
             "requirements": {
@@ -135,19 +153,22 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Leather_vambraces"
         }
     },
     "rs:leather_boots": {
         "game_id": 1061,
+        "extends": "rs:leather_armour_base",
         "examine": "Comfortable leather boots.",
-        "tradable": true,
         "weight": 0.34,
-        "equippable": true,
+        "groups": ["feet", "boots"],
         "equipment_data": {
             "equipment_slot": "feet",
             "requirements": {
@@ -170,11 +191,211 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Leather_boots"
+        }
+    },
+    "rs:leather_gloves": {
+        "game_id": 1059,
+        "extends": "rs:leather_armour_base",
+        "examine": "These will keep my hands warm!",
+        "weight": 0.226,
+        "groups": ["hands", "gloves"],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Leather_gloves"
+        }
+    },
+    "rs:coif": {
+        "game_id": 1169,
+        "extends": "rs:leather_armour_base",
+        "examine": "Light weight head protection.",
+        "weight": 0.907,
+        "groups": ["head", "coif"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat",
+            "requirements": {
+                "skills": {
+                    "ranged": 20,
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -1,
+                "ranged": 2
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 6,
+                "crush": 8,
+                "magic": 4,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Coif"
+        }
+    },
+    "rs:hardleather_body": {
+        "game_id": 1131,
+        "extends": "rs:leather_armour_base",
+        "examine": "Harder than normal leather.",
+        "weight": 3.628,
+        "groups": ["torso", "body"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 1,
+                    "defence": 10
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -4,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 12,
+                "slash": 15,
+                "crush": 18,
+                "magic": 6,
+                "ranged": 15
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Hardleather_body"
+        }
+    },
+    "rs:studded_body": {
+        "game_id": 1133,
+        "extends": "rs:leather_armour_base",
+        "examine": "Those studs should provide a bit more protection.",
+        "weight": 5.443,
+        "groups": ["torso", "body"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 20,
+                    "defence": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -4,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 18,
+                "slash": 25,
+                "crush": 22,
+                "magic": 8,
+                "ranged": 25
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Studded_body"
+        }
+    },
+    "rs:studded_chaps": {
+        "game_id": 1097,
+        "extends": "rs:leather_armour_base",
+        "examine": "Those studs should provide a bit more protection.",
+        "weight": 4.535,
+        "groups": ["legs", "chaps"],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 20,
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -5,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 15,
+                "slash": 16,
+                "crush": 17,
+                "magic": 6,
+                "ranged": 16
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Studded_chaps"
         }
     }
 }

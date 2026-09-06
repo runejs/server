@@ -1,4 +1,14 @@
 {
+    "presets": {
+        "rs:amulet_base": {
+            "tradable": true,
+            "equippable": true,
+            "groups": ["equipment", "neck", "amulet"],
+            "equipment_data": {
+                "equipment_slot": "neck"
+            }
+        }
+    },
     "rs:amulet_of_glory": {
         "game_id": 1704,
         "examine": "A very powerful dragonstone amulet.",
@@ -50,5 +60,166 @@
                 "suffix": "charged_4"
             }
         ]
+    },
+    "rs:amulet_of_magic": {
+        "game_id": 1727,
+        "extends": "rs:amulet_base",
+        "examine": "An enchanted sapphire amulet of magic.",
+        "weight": 0.01,
+        "groups": ["magic"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Amulet_of_magic"
+        }
+    },
+    "rs:amulet_of_defence": {
+        "game_id": 1729,
+        "extends": "rs:amulet_base",
+        "examine": "An enchanted emerald amulet of protection.",
+        "weight": 0.01,
+        "groups": ["defence"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 7,
+                "crush": 7,
+                "magic": 7,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Amulet_of_defence"
+        }
+    },
+    "rs:amulet_of_strength": {
+        "game_id": 1725,
+        "extends": "rs:amulet_base",
+        "examine": "An enchanted ruby amulet.",
+        "weight": 0.01,
+        "groups": ["strength"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Amulet_of_strength"
+        }
+    },
+    "rs:amulet_of_power": {
+        "game_id": 1731,
+        "extends": "rs:amulet_base",
+        "examine": "An enchanted diamond amulet of power.",
+        "weight": 0.01,
+        "groups": ["power"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 6,
+                "slash": 6,
+                "crush": 6,
+                "magic": 6,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 6,
+                "crush": 6,
+                "magic": 6,
+                "ranged": 6
+            },
+            "skill_bonuses": {
+                "strength": 6,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Amulet_of_power"
+        }
+    },
+    "rs:amulet_of_accuracy": {
+        "game_id": 1478,
+        "extends": "rs:amulet_base",
+        "tradable": false,
+        "examine": "It increases my aim.",
+        "weight": 0.01,
+        "groups": ["accuracy"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 4,
+                "slash": 4,
+                "crush": 4,
+                "magic": 4,
+                "ranged": 4
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Amulet_of_accuracy"
+        }
     }
 }

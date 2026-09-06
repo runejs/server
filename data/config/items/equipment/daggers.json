@@ -1,131 +1,54 @@
 {
-    "rs:iron_dagger": {
-        "game_id": 1203,
-        "examine": "Short but pointy.",
-        "tradable": true,
-        "weight": 0.453,
-        "equippable": true
-    },
-    "rs:steel_dagger": {
-        "game_id": 1207,
-        "examine": "Short but pointy.",
-        "tradable": true,
-        "weight": 0.453,
-        "equippable": true
-    },
-    "rs:black_dagger": {
-        "game_id": 1217,
-        "examine": "Short but pointy.",
-        "tradable": true,
-        "weight": 0.453,
-        "equippable": true
-    },
+    "___animations": "Animations for dagger are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:white_dagger": {
         "game_id": 6591,
         "examine": "A vicious white dagger.",
         "tradable": true,
         "weight": 0.453,
         "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "white_metal", "dagger"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 10
+                }
+            },
             "offensive_bonuses": {
                 "speed": 4,
                 "stab": 10,
                 "slash": 5,
                 "crush": -4,
-                "magic": 1
+                "magic": 1,
+                "ranged": 0
             },
             "defensive_bonuses": {
-                "magic": 1
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 3
+                "strength": 7,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             },
             "weapon_info": {
-                "style": "dagger"
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 397
+                }
             }
-        }
-    },
-    "rs:mithril_dagger": {
-        "game_id": 1209,
-        "examine": "A dangerous dagger.",
-        "tradable": true,
-        "weight": 0.396,
-        "equippable": true,
-        "equipment_data": {
-            "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
-            "offensive_bonuses": {
-                "speed": 4,
-                "stab": 11,
-                "slash": 5,
-                "crush": -4,
-                "magic": 1
-            },
-            "defensive_bonuses": {
-                "magic": 1
-            },
-            "skill_bonuses": {
-                "strength": 10
-            },
-            "weapon_info": {
-                "style": "dagger"
-            }
-        }
-    },
-    "rs:adamant_dagger": {
-        "game_id": 1211,
-        "examine": "Short and deadly.",
-        "tradable": true,
-        "weight": 0.51,
-        "equippable": true,
-        "equipment_data": {
-            "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
-            "offensive_bonuses": {
-                "speed": 4,
-                "stab": 15,
-                "slash": 8,
-                "crush": -4,
-                "magic": 1
-            },
-            "defensive_bonuses": {
-                "magic": 1
-            },
-            "skill_bonuses": {
-                "strength": 14
-            },
-            "weapon_info": {
-                "style": "dagger"
-            }
-        }
-    },
-    "rs:rune_dagger": {
-        "game_id": 1213,
-        "examine": "Short and deadly.",
-        "tradable": true,
-        "weight": 0.51,
-        "equippable": true,
-        "equipment_data": {
-            "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
-            "offensive_bonuses": {
-                "speed": 4,
-                "stab": 25,
-                "slash": 12,
-                "crush": -4,
-                "magic": 1
-            },
-            "defensive_bonuses": {
-                "magic": 1
-            },
-            "skill_bonuses": {
-                "strength": 24
-            },
-            "weapon_info": {
-                "style": "dagger"
-            }
+        },
+        "metadata": {
+            "wikiId": "White_dagger"
         }
     },
     "rs:dragon_dagger": {
@@ -133,6 +56,83 @@
         "examine": "A powerful dagger.",
         "tradable": true,
         "weight": 0.453,
-        "equippable": true
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "dagger"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 60
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 40,
+                "slash": 25,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 40,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 397
+                },
+                "special_attack": {
+                    "energy": 25,
+                    "key": "rs:dragon_dagger"
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragon_dagger"
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1231,
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            },
+            {
+                "suffix": "p+",
+                "game_id": 5680,
+                "metadata": {
+                    "poison": {
+                        "damage": 5
+                    }
+                }
+            },
+            {
+                "suffix": "p++",
+                "game_id": 5698,
+                "metadata": {
+                    "poison": {
+                        "damage": 6
+                    }
+                }
+            }
+        ]
     }
 }

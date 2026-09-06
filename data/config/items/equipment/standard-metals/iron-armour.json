@@ -1,37 +1,32 @@
 {
-    "rs:iron_platelegs": {
-        "game_id": 1067,
-        "examine": "These look pretty heavy.",
-        "weight": 9.071,
-        "tradable": true,
-        "equippable": true,
-        "equipment_data": {
-            "equipment_slot": "legs",
-            "offensive_bonuses": {
-                "magic": -21,
-                "ranged": -7
-            },
-            "defensive_bonuses": {
-                "stab": 11,
-                "slash": 10,
-                "crush": 10,
-                "magic": -4,
-                "ranged": 10
+    "presets": {
+        "rs:iron_armour_base": {
+            "tradable": true,
+            "equippable": true,
+            "groups": ["iron_metal", "equipment"],
+            "equipment_data": {
+                "requirements": {
+                    "skills": {
+                        "defence": 1
+                    }
+                }
             }
         }
     },
-
-    "rs:iron_plateskirt": {
-        "game_id": 1081,
-        "examine": "Designer leg protection.",
-        "weight": 8.164,
-        "tradable": true,
-        "equippable": true,
+    "rs:iron_platelegs": {
+        "game_id": 1067,
+        "extends": "rs:iron_armour_base",
+        "examine": "These look pretty heavy.",
+        "weight": 9.071,
+        "groups": ["legs", "platelegs"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
-                "ranged": -7
+                "ranged": -11
             },
             "defensive_bonuses": {
                 "stab": 11,
@@ -39,7 +34,251 @@
                 "crush": 10,
                 "magic": -4,
                 "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Iron_platelegs"
+        }
+    },
+    "rs:iron_plateskirt": {
+        "game_id": 1081,
+        "extends": "rs:iron_armour_base",
+        "examine": "Designer leg protection.",
+        "weight": 8.164,
+        "groups": ["legs", "plateskirt"],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 11,
+                "slash": 10,
+                "crush": 10,
+                "magic": -4,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_plateskirt"
+        }
+    },
+    "rs:iron_med_helm": {
+        "game_id": 1137,
+        "extends": "rs:iron_armour_base",
+        "examine": "A medium sized helmet.",
+        "weight": 1.814,
+        "groups": ["head", "med_helm"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 5,
+                "crush": 3,
+                "magic": -1,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_med_helm"
+        }
+    },
+    "rs:iron_full_helm": {
+        "game_id": 1153,
+        "extends": "rs:iron_armour_base",
+        "examine": "A full face helmet.",
+        "weight": 2.721,
+        "groups": ["head", "full_helm"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "helmet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 7,
+                "crush": 5,
+                "magic": -1,
+                "ranged": 6
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_full_helm"
+        }
+    },
+    "rs:iron_chainbody": {
+        "game_id": 1101,
+        "extends": "rs:iron_armour_base",
+        "examine": "A series of connected metal rings.",
+        "weight": 6.803,
+        "groups": ["torso", "chainbody"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 15,
+                "crush": 19,
+                "magic": -3,
+                "ranged": 12
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_chainbody"
+        }
+    },
+    "rs:iron_platebody": {
+        "game_id": 1115,
+        "extends": "rs:iron_armour_base",
+        "examine": "Provides excellent protection.",
+        "weight": 9.979,
+        "groups": ["torso", "platebody"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "full_top",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 21,
+                "slash": 20,
+                "crush": 12,
+                "magic": -6,
+                "ranged": 20
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_platebody"
+        }
+    },
+    "rs:iron_sq_shield": {
+        "game_id": 1175,
+        "extends": "rs:iron_armour_base",
+        "examine": "A medium square shield.",
+        "weight": 3.628,
+        "groups": ["off_hand", "sq_shield"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 9,
+                "crush": 7,
+                "magic": 0,
+                "ranged": 8
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_sq_shield"
+        }
+    },
+    "rs:iron_kiteshield": {
+        "game_id": 1191,
+        "extends": "rs:iron_armour_base",
+        "examine": "A large metal shield.",
+        "weight": 5.443,
+        "groups": ["off_hand", "kiteshield"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 10,
+                "crush": 9,
+                "magic": -1,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_kiteshield"
         }
     }
 }

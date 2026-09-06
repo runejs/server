@@ -5,15 +5,32 @@
         "tradable": false,
         "weight": 1.814,
         "equippable": true,
+        "groups": ["equipment", "back", "legends"],
         "equipment_data": {
             "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
             "defensive_bonuses": {
                 "stab": 7,
                 "slash": 7,
                 "crush": 7,
                 "magic": 7,
                 "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Cape_of_legends"
         }
     }
 }

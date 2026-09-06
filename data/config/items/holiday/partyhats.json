@@ -10,29 +10,196 @@
             }
         }
     },
-
     "rs:red_partyhat": {
+        "game_id": 1038,
         "extends": "rs:partyhat",
-        "game_id": 1038
+        "examine": "A nice hat from a cracker.",
+        "weight": 0.056,
+        "groups": ["equipment", "head", "partyhat"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Red_partyhat"
+        }
     },
     "rs:yellow_partyhat": {
+        "game_id": 1040,
         "extends": "rs:partyhat",
-        "game_id": 1040
+        "examine": "A nice hat from a cracker.",
+        "weight": 0.056,
+        "groups": ["equipment", "head", "partyhat"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Yellow_partyhat"
+        }
     },
     "rs:blue_partyhat": {
+        "game_id": 1042,
         "extends": "rs:partyhat",
-        "game_id": 1042
+        "examine": "A nice hat from a cracker.",
+        "weight": 0.056,
+        "groups": ["equipment", "head", "partyhat"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Blue_partyhat"
+        }
     },
     "rs:green_partyhat": {
+        "game_id": 1044,
         "extends": "rs:partyhat",
-        "game_id": 1034
+        "examine": "A nice hat from a cracker.",
+        "weight": 0.056,
+        "groups": ["equipment", "head", "partyhat"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Green_partyhat"
+        }
     },
     "rs:purple_partyhat": {
+        "game_id": 1046,
         "extends": "rs:partyhat",
-        "game_id": 1046
+        "examine": "A nice hat from a cracker.",
+        "weight": 0.056,
+        "groups": ["equipment", "head", "partyhat"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Purple_partyhat"
+        }
     },
     "rs:white_partyhat": {
+        "game_id": 1048,
         "extends": "rs:partyhat",
-        "game_id": 1048
+        "examine": "A nice hat from a cracker.",
+        "weight": 0.056,
+        "groups": ["equipment", "head", "white_metal", "partyhat"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "White_partyhat"
+        }
     }
 }

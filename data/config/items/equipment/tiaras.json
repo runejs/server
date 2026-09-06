@@ -1,122 +1,422 @@
 {
     "rs:air_tiara": {
         "game_id": 5527,
+        "examine": "A tiara infused with the properties of air.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Air_tiara"
         }
     },
     "rs:mind_tiara": {
         "game_id": 5529,
+        "examine": "A tiara infused with the properties of the mind.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mind_tiara"
         }
     },
     "rs:water_tiara": {
         "game_id": 5531,
+        "examine": "A tiara infused with the properties of water.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Water_tiara"
         }
     },
     "rs:body_tiara": {
         "game_id": 5533,
+        "examine": "A tiara infused with the properties of the body.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Body_tiara"
         }
     },
     "rs:earth_tiara": {
         "game_id": 5535,
+        "examine": "A tiara infused with the properties of the earth.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Earth_tiara"
         }
     },
     "rs:fire_tiara": {
         "game_id": 5537,
+        "examine": "A tiara infused with the properties of fire.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fire_tiara"
         }
     },
     "rs:cosmic_tiara": {
         "game_id": 5539,
+        "examine": "A tiara infused with the properties of the cosmos.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Cosmic_tiara"
         }
     },
     "rs:nature_tiara": {
         "game_id": 5541,
+        "examine": "A tiara infused with the properties of nature.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Nature_tiara"
         }
     },
     "rs:chaos_tiara": {
         "game_id": 5543,
+        "examine": "A tiara infused with the properties of chaos.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Chaos_tiara"
         }
     },
     "rs:law_tiara": {
         "game_id": 5545,
-        "tradable": true,
+        "examine": "A tiara infused with the properties of law.",
+        "tradable": false,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Law_tiara"
         }
     },
     "rs:death_tiara": {
         "game_id": 5547,
+        "examine": "A tiara infused with the properties of death.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Death_tiara"
         }
     },
     "rs:blood_tiara": {
         "game_id": 5549,
+        "examine": "A tiara infused with the properties of blood.",
         "tradable": true,
         "weight": 1,
         "equippable": true,
+        "groups": ["equipment", "head", "tiara"],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat"
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Blood_tiara"
         }
     },
     "rs:soul_tiara": {

@@ -1,0 +1,11 @@
+{
+    "rs:cowhide": {
+        "game_id": 1739,
+        "examine": "I should take this to the tannery.",
+        "tradable": true,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Cowhide"
+        }
+    }
+}

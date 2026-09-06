@@ -1,29 +1,54 @@
 {
+    "___animations": "Animations for dagger are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:toktz_xil_ak": {
         "game_id": 6523,
         "examine": "A razor sharp sword of obsidian.",
         "tradable": true,
-        "weight": 0.453,
+        "weight": 1.814,
         "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "ak"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 60
+                }
+            },
             "offensive_bonuses": {
                 "speed": 4,
-                "stab": 10,
-                "slash": 5,
-                "crush": -4,
-                "magic": 1
+                "stab": 47,
+                "slash": 38,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
             },
             "defensive_bonuses": {
-                "magic": 1
+                "stab": 2,
+                "slash": 3,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 3
+                "strength": 49,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             },
             "weapon_info": {
-                "style": "longsword"
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 397
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Toktz-xil-ak"
         }
     }
 }

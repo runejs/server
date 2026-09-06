@@ -1,17 +1,19 @@
 {
+    "___animations": "Animations for magical_staff, spear, hammer are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:black_mask": {
         "game_id": 8921,
         "examine": "An inert-seeming cave horror mask.",
         "tradable": true,
         "weight": 10,
         "equippable": true,
+        "groups": ["equipment", "head", "black_metal", "mask"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "defence": 10,
-                    "strength": 20,
-                    "combat": 40
+                    "strength": 20
                 }
             },
             "offensive_bonuses": {
@@ -29,11 +31,14 @@
                 "ranged": 9
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Black_mask"
         },
         "variations": [
             {
@@ -84,6 +89,7 @@
         "tradable": false,
         "weight": 0.007,
         "equippable": true,
+        "groups": ["equipment", "neck", "icon"],
         "equipment_data": {
             "equipment_slot": "neck",
             "requirements": {
@@ -106,11 +112,14 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 1,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Witchwood_icon"
         }
     },
     "rs:slayer_staff": {
@@ -119,8 +128,10 @@
         "tradable": true,
         "weight": 1.814,
         "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "staff"],
         "equipment_data": {
             "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
             "requirements": {
                 "skills": {
                     "slayer": 55,
@@ -143,14 +154,23 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 35,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             },
             "weapon_info": {
-                "style": "magical_staff"
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Slayer's_staff"
         }
     },
     "rs:nose_peg": {
@@ -159,8 +179,10 @@
         "tradable": true,
         "weight": 0.001,
         "equippable": true,
+        "groups": ["equipment", "head", "peg"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "slayer": 60
@@ -181,11 +203,14 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Nose_peg"
         }
     },
     "rs:ear_muffs": {
@@ -194,8 +219,10 @@
         "tradable": true,
         "weight": 0.113,
         "equippable": true,
+        "groups": ["equipment", "head", "earmuffs"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "slayer": 15
@@ -216,11 +243,14 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Earmuffs"
         }
     },
     "rs:face_mask": {
@@ -229,8 +259,10 @@
         "tradable": true,
         "weight": 0.113,
         "equippable": true,
+        "groups": ["equipment", "head", "facemask"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "slayer": 10
@@ -251,11 +283,14 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Facemask"
         }
     },
     "rs:rock_hammer": {
@@ -263,14 +298,20 @@
         "examine": "I can even smash stone with this.",
         "tradable": true,
         "weight": 2.267,
-        "equippable": false
+        "equippable": false,
+        "metadata": {
+            "wikiId": "Rock_hammer"
+        }
     },
     "rs:bag_of_salt": {
         "game_id": 4161,
         "examine": "A bag of salt.",
         "tradable": true,
         "weight": 0,
-        "equippable": false
+        "equippable": false,
+        "metadata": {
+            "wikiId": "Bag_of_salt"
+        }
     },
     "rs:broad_arrows": {
         "game_id": 4160,
@@ -278,6 +319,7 @@
         "tradable": false,
         "weight": 0,
         "equippable": true,
+        "groups": ["equipment", "quiver", "arrows"],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -301,11 +343,14 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 28,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 28,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Broad_arrows"
         }
     },
     "rs:leaf_bladed_spear": {
@@ -314,8 +359,10 @@
         "tradable": false,
         "weight": 2.267,
         "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "spear"],
         "equipment_data": {
-            "equipment_slot": "2h",
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
             "requirements": {
                 "skills": {
                     "slayer": 55,
@@ -338,14 +385,25 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 50,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             },
             "weapon_info": {
-                "style": "spear"
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 2080,
+                        "slash": 2081,
+                        "crush": 2082
+                    },
+                    "block": 2079
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Leaf-bladed_spear"
         }
     },
     "rs:mirror_shield": {
@@ -354,6 +412,7 @@
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
+        "groups": ["equipment", "off_hand", "shield"],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "requirements": {
@@ -377,11 +436,14 @@
                 "ranged": 10
             },
             "skill_bonuses": {
-                "prayer": 0,
                 "strength": 0,
-                "ranged": 0,
-                "magic": 0
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Mirror_shield"
         }
     },
     "rs:enchanted_gem": {
@@ -389,45 +451,9 @@
         "examine": "I can contact the Slayer Masters with this.",
         "tradable": false,
         "weight": 0.002,
-        "equippable": false
-    },
-    "rs:granite_maul": {
-        "game_id": 4153,
-        "examine": "Simplicity is the best weapon.",
-        "tradable": true,
-        "weight": 4.535,
-        "equippable": true,
-        "equipment_data": {
-            "equipment_slot": "2h",
-            "requirements": {
-                "skills": {
-                    "attack": 50
-                }
-            },
-            "offensive_bonuses": {
-                "speed": 7,
-                "stab": 0,
-                "slash": 0,
-                "crush": 81,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "prayer": 0,
-                "strength": 79,
-                "ranged": 0,
-                "magic": 0
-            },
-            "weapon_info": {
-                "style": "hammer"
-            }
+        "equippable": false,
+        "metadata": {
+            "wikiId": "Enchanted_gem"
         }
     }
 }

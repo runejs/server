@@ -1,4 +1,5 @@
 {
+    "___animations": "Animations for dagger are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:training_sword": {
         "game_id": 9703,
         "examine": "Basic training sword.",
@@ -6,6 +7,7 @@
         "weight": 1.814,
         "equippable": true,
         "destroy": "You can get another Training sword by talking to the Melee Combat skill tutor north of Lumbridge Castle.",
+        "groups": ["equipment", "weapon", "main_hand", "sword"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -13,18 +15,36 @@
                 "speed": 4,
                 "stab": 4,
                 "slash": 3,
-                "crush": -2
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
             },
             "defensive_bonuses": {
+                "stab": 0,
                 "slash": 2,
-                "crush": 1
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 5
+                "strength": 5,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             },
             "weapon_info": {
-                "style": "dagger"
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 397
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Training_sword"
         }
     },
     "rs:training_shield": {
@@ -34,15 +54,32 @@
         "weight": 5.443,
         "equippable": true,
         "destroy": "You can get another Training shield by talking to the Melee Combat skill tutor north of Lumbridge Castle.",
+        "groups": ["equipment", "off_hand", "shield"],
         "equipment_data": {
             "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
             "defensive_bonuses": {
                 "stab": 4,
                 "slash": 5,
                 "crush": 3,
                 "magic": 1,
                 "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Training_shield"
         }
     }
 }

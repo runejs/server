@@ -3,48 +3,367 @@
         "rs:bronze_weapon_base": {
             "tradable": true,
             "equippable": true,
+            "groups": ["bronze_metal", "equipment", "weapon", "main_hand"],
             "equipment_data": {
+                "equipment_slot": "main_hand",
                 "requirements": {
                     "skills": {
-                        "defence": 1
+                        "attack": 1
                     }
                 }
-            },
-            "groups": ["bronze_metal", "equipment", "weapon"]
+            }
         }
     },
+    "___animations": "Watched on a player: dagger (400/451, block 397). In the cache with plausible lengths, not watched: battleaxe (395/401, block 397). Starting points from data/EQUIPMENT.md, not watched: sword, scimitar and longsword 412/451 block 404; mace 412/401 block 403; warhammer 401 block 403; 2h sword 407/406 block 410.",
     "rs:bronze_dagger": {
         "game_id": 1205,
         "extends": "rs:bronze_weapon_base",
-        "tradable": true,
+        "examine": "Short but pointy.",
         "weight": 0.453,
-        "equippable": true,
+        "groups": ["dagger"],
         "equipment_data": {
-            "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
-            "requirements": {
-                "quests": {
-                    "tyn:goblin_diplomacy": 20
-                }
-            },
             "offensive_bonuses": {
                 "speed": 4,
                 "stab": 4,
                 "slash": 2,
                 "crush": -4,
-                "magic": 1
+                "magic": 1,
+                "ranged": 0
             },
             "defensive_bonuses": {
-                "magic": 1
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 3
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             },
             "weapon_info": {
                 "style": "dagger",
-                "animations": { "attack": { "stab": 400, "slash": 451 }, "block": 397 }
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 397
+                }
             }
         },
-        "groups": ["main_hand", "dagger"]
+        "metadata": {
+            "wikiId": "Bronze_dagger"
+        }
+    },
+    "rs:bronze_sword": {
+        "game_id": 1277,
+        "extends": "rs:bronze_weapon_base",
+        "examine": "A razor sharp sword.",
+        "weight": 1.814,
+        "groups": ["sword"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 4,
+                "slash": 3,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 5,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_sword"
+        }
+    },
+    "rs:bronze_scimitar": {
+        "game_id": 1321,
+        "extends": "rs:bronze_weapon_base",
+        "examine": "A vicious, curved sword.",
+        "weight": 1.814,
+        "groups": ["scimitar"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 1,
+                "slash": 7,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 6,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_scimitar"
+        }
+    },
+    "rs:bronze_longsword": {
+        "game_id": 1291,
+        "extends": "rs:bronze_weapon_base",
+        "examine": "A razor sharp longsword.",
+        "weight": 1.814,
+        "groups": ["longsword"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 4,
+                "slash": 5,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 7,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_longsword"
+        }
+    },
+    "rs:bronze_mace": {
+        "game_id": 1422,
+        "extends": "rs:bronze_weapon_base",
+        "examine": "A spiky mace.",
+        "weight": 1.814,
+        "groups": ["mace"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 1,
+                "slash": -2,
+                "crush": 6,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 5,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 412
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_mace"
+        }
+    },
+    "rs:bronze_battleaxe": {
+        "game_id": 1375,
+        "extends": "rs:bronze_weapon_base",
+        "examine": "A vicious looking axe.",
+        "weight": 2.721,
+        "groups": ["battleaxe"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": -2,
+                "slash": 6,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": -1
+            },
+            "skill_bonuses": {
+                "strength": 9,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "axe",
+                "animations": {
+                    "attack": {
+                        "slash": 395,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_battleaxe"
+        }
+    },
+    "rs:bronze_warhammer": {
+        "game_id": 1337,
+        "extends": "rs:bronze_weapon_base",
+        "examine": "I don't think it's intended for joinery.",
+        "weight": 1.814,
+        "groups": ["warhammer"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": -4,
+                "slash": -4,
+                "crush": 10,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 8,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_warhammer"
+        }
+    },
+    "rs:bronze_2h_sword": {
+        "game_id": 1307,
+        "extends": "rs:bronze_weapon_base",
+        "examine": "A two handed sword.",
+        "weight": 3.628,
+        "groups": ["sword"],
+        "equipment_data": {
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 7,
+                "stab": -4,
+                "slash": 9,
+                "crush": 8,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": -1
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "2h_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 407,
+                        "crush": 406
+                    },
+                    "block": 410
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_2h_sword"
+        }
     }
 }

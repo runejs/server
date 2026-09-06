@@ -1,29 +1,54 @@
 {
+    "___animations": "Animations for mace are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:granite_maul": {
         "game_id": 4153,
         "examine": "Simplicity is the best weapon.",
         "tradable": true,
         "weight": 4.535,
         "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "maul"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 50
+                }
+            },
             "offensive_bonuses": {
                 "speed": 7,
                 "stab": 0,
                 "slash": 0,
                 "crush": 81,
-                "magic": 1
+                "magic": 0,
+                "ranged": 0
             },
             "defensive_bonuses": {
-                "magic": 1
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 79
+                "strength": 79,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             },
             "weapon_info": {
-                "style": "mace"
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 412
+                    },
+                    "block": 403
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Granite_maul"
         }
     }
 }

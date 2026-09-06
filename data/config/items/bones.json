@@ -1,6 +1,7 @@
 {
     "rs:bones": {
         "game_id": 526,
+        "examine": "Bones are for burying!",
         "tradable": true,
         "weight": 0.5,
         "metadata": {
@@ -37,6 +38,7 @@
     },
     "rs:bones_big": {
         "game_id": 532,
+        "examine": "Ew it's a pile of bones.",
         "tradable": true,
         "weight": 0.8,
         "metadata": {

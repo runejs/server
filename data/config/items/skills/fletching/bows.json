@@ -1,0 +1,111 @@
+{
+    "___about": "Unstrung bows are fletching products, not equipment; the strung bows are in equipment/bows.json.",
+    "rs:shortbow_u": {
+        "game_id": 50,
+        "examine": "I need to find a string for this.",
+        "tradable": true,
+        "weight": 0.992,
+        "metadata": {
+            "wikiId": "Shortbow_(u)"
+        }
+    },
+    "rs:longbow_u": {
+        "game_id": 48,
+        "examine": "I need to find a string for this.",
+        "tradable": true,
+        "weight": 1.332,
+        "metadata": {
+            "wikiId": "Longbow_(u)"
+        }
+    },
+    "rs:oak_shortbow_u": {
+        "game_id": 54,
+        "examine": "An unstrung oak shortbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 0.992,
+        "metadata": {
+            "wikiId": "Oak_shortbow_(u)"
+        }
+    },
+    "rs:oak_longbow_u": {
+        "game_id": 56,
+        "examine": "An unstrung oak longbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 1.332,
+        "metadata": {
+            "wikiId": "Oak_longbow_(u)"
+        }
+    },
+    "rs:willow_shortbow_u": {
+        "game_id": 60,
+        "examine": "An unstrung willow shortbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 0.992,
+        "metadata": {
+            "wikiId": "Willow_shortbow_(u)"
+        }
+    },
+    "rs:willow_longbow_u": {
+        "game_id": 58,
+        "examine": "An unstrung willow longbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 1.332,
+        "metadata": {
+            "wikiId": "Willow_longbow_(u)"
+        }
+    },
+    "rs:maple_shortbow_u": {
+        "game_id": 64,
+        "examine": "An unstrung maple shortbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 0.992,
+        "metadata": {
+            "wikiId": "Maple_shortbow_(u)"
+        }
+    },
+    "rs:maple_longbow_u": {
+        "game_id": 62,
+        "examine": "An unstrung maple longbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 1.332,
+        "metadata": {
+            "wikiId": "Maple_longbow_(u)"
+        }
+    },
+    "rs:yew_shortbow_u": {
+        "game_id": 68,
+        "examine": "An unstrung yew shortbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 0.992,
+        "metadata": {
+            "wikiId": "Yew_shortbow_(u)"
+        }
+    },
+    "rs:yew_longbow_u": {
+        "game_id": 66,
+        "examine": "An unstrung yew longbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 1.332,
+        "metadata": {
+            "wikiId": "Yew_longbow_(u)"
+        }
+    },
+    "rs:magic_shortbow_u": {
+        "game_id": 72,
+        "examine": "An unstrung magic shortbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 0.992,
+        "metadata": {
+            "wikiId": "Magic_shortbow_(u)"
+        }
+    },
+    "rs:magic_longbow_u": {
+        "game_id": 70,
+        "examine": "An unstrung magic longbow; I need a bowstring for this.",
+        "tradable": true,
+        "weight": 1.332,
+        "metadata": {
+            "wikiId": "Magic_longbow_(u)"
+        }
+    }
+}

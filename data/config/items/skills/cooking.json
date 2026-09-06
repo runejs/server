@@ -1,11 +1,35 @@
 {
     "rs:raw_rat_meat": {
-        "game_id": 2134
+        "game_id": 2134,
+        "examine": "I need to cook this first.",
+        "tradable": true,
+        "weight": 0.141,
+        "metadata": {
+            "wikiId": "Raw_rat_meat"
+        }
     },
     "rs:cooked_meat": {
         "game_id": 2142
     },
     "rs:burnt_meat": {
         "game_id": 2146
+    },
+    "rs:raw_beef": {
+        "game_id": 2132,
+        "examine": "I need to cook this first.",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Raw_beef"
+        }
+    },
+    "rs:raw_chicken": {
+        "game_id": 2138,
+        "examine": "I need to cook this first.",
+        "tradable": true,
+        "weight": 0.17,
+        "metadata": {
+            "wikiId": "Raw_chicken"
+        }
     }
 }

@@ -20,109 +20,293 @@
             }
         }
     },
-
+    "___animations": "Animations for pickaxe are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:bronze_pickaxe": {
-        "extends": "rs:pickaxe_base",
         "game_id": 1265,
-        "weight": 2.267,
-        "equipment_data": {
-            "offensive_bonuses": {
-                "stab": 4,
-                "crush": 2
-            },
-            "skill_bonuses": {
-                "strength": 5
-            }
-        }
-    },
-    "rs:iron_pickaxe": {
         "extends": "rs:pickaxe_base",
-        "game_id": 1267,
+        "examine": "Used for mining.",
         "weight": 2.267,
-        "equipment_data": {
-            "offensive_bonuses": {
-                "stab": 5,
-                "crush": 3
-            },
-            "skill_bonuses": {
-                "strength": 7
-            }
-        }
-    },
-    "rs:steel_pickaxe": {
-        "extends": "rs:pickaxe_base",
-        "game_id": 1269,
-        "weight": 2.267,
+        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "pickaxe"],
         "equipment_data": {
             "requirements": {
                 "skills": {
+                    "mining": 1,
+                    "attack": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 4,
+                "slash": -2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 5,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "animations": {
+                    "attack": {
+                        "stab": 412,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_pickaxe"
+        }
+    },
+    "rs:iron_pickaxe": {
+        "game_id": 1267,
+        "extends": "rs:pickaxe_base",
+        "examine": "Used for mining.",
+        "weight": 2.267,
+        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "pickaxe"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "mining": 1,
+                    "attack": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 5,
+                "slash": -2,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 7,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "animations": {
+                    "attack": {
+                        "stab": 412,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_pickaxe"
+        }
+    },
+    "rs:steel_pickaxe": {
+        "game_id": 1269,
+        "extends": "rs:pickaxe_base",
+        "examine": "Used for mining.",
+        "weight": 2.267,
+        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "pickaxe"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "mining": 6,
                     "attack": 5
                 }
             },
             "offensive_bonuses": {
+                "speed": 5,
                 "stab": 8,
-                "crush": 6
+                "slash": -2,
+                "crush": 6,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 9
+                "strength": 9,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "animations": {
+                    "attack": {
+                        "stab": 412,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Steel_pickaxe"
         }
     },
     "rs:mithril_pickaxe": {
-        "extends": "rs:pickaxe_base",
         "game_id": 1273,
+        "extends": "rs:pickaxe_base",
+        "examine": "Used for mining.",
         "weight": 1.814,
+        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "pickaxe"],
         "equipment_data": {
             "requirements": {
                 "skills": {
+                    "mining": 21,
                     "attack": 20
                 }
             },
             "offensive_bonuses": {
+                "speed": 5,
                 "stab": 12,
-                "crush": 10
+                "slash": -2,
+                "crush": 10,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 13
+                "strength": 13,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "animations": {
+                    "attack": {
+                        "stab": 412,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Mithril_pickaxe"
         }
     },
     "rs:adamant_pickaxe": {
-        "extends": "rs:pickaxe_base",
         "game_id": 1271,
+        "extends": "rs:pickaxe_base",
+        "examine": "Used for mining.",
         "weight": 2.721,
+        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "pickaxe"],
         "equipment_data": {
             "requirements": {
                 "skills": {
+                    "mining": 31,
                     "attack": 30
                 }
             },
             "offensive_bonuses": {
+                "speed": 5,
                 "stab": 17,
-                "crush": 15
+                "slash": -2,
+                "crush": 15,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 19
+                "strength": 19,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "animations": {
+                    "attack": {
+                        "stab": 412,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Adamant_pickaxe"
         }
     },
     "rs:rune_pickaxe": {
-        "extends": "rs:pickaxe_base",
         "game_id": 1275,
+        "extends": "rs:pickaxe_base",
+        "examine": "Used for mining.",
         "weight": 2.267,
+        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "pickaxe"],
         "equipment_data": {
             "requirements": {
                 "skills": {
+                    "mining": 41,
                     "attack": 40
                 }
             },
             "offensive_bonuses": {
+                "speed": 5,
                 "stab": 26,
-                "crush": 24
+                "slash": -2,
+                "crush": 24,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 29
+                "strength": 29,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "animations": {
+                    "attack": {
+                        "stab": 412,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_pickaxe"
         }
     }
 }

@@ -24,739 +24,2533 @@
             }
         }
     },
-
     "rs:attack_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9747,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by masters of Attack.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "attack": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Attack_cape"
         }
     },
     "rs:attack_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9748,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by masters of Attack.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "attack": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Attack_cape"
         }
     },
     "rs:attack_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9749,
+        "extends": "rs:skillcape_hood",
+        "examine": "Attack skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "attack": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Attack_hood"
         }
     },
     "rs:strength_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9750,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by only the strongest people.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "strength": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Strength_cape"
         }
     },
     "rs:strength_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9751,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by only the strongest people.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "strength": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Strength_cape"
         }
     },
     "rs:strength_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9752,
+        "extends": "rs:skillcape_hood",
+        "examine": "Strength skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "strength": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Strength_hood"
         }
     },
     "rs:defence_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9753,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by masters of the art of Defence.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "defence": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Defence_cape"
         }
     },
     "rs:defence_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9754,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by masters of the art of Defence.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "defence": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Defence_cape"
         }
     },
     "rs:defence_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9755,
+        "extends": "rs:skillcape_hood",
+        "examine": "Defence skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "defence": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Defence_hood"
         }
     },
     "rs:ranged_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9756,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master archers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "ranged": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Ranging_cape"
         }
     },
     "rs:ranged_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9757,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master archers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "ranged": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Ranging_cape"
         }
     },
     "rs:ranged_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9758,
+        "extends": "rs:skillcape_hood",
+        "examine": "Range skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "ranged": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Ranging_hood"
         }
     },
     "rs:prayer_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9759,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most pious of heroes.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "prayer": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Prayer_cape"
         }
     },
     "rs:prayer_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9760,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most pious of heroes.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "prayer": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Prayer_cape"
         }
     },
     "rs:prayer_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9761,
+        "extends": "rs:skillcape_hood",
+        "examine": "Prayer skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "prayer": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Prayer_hood"
         }
     },
     "rs:magic_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9762,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most powerful mages.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "magic": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Magic_cape"
         }
     },
     "rs:magic_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9763,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most powerful mages.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "magic": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Magic_cape"
         }
     },
     "rs:magic_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9764,
+        "extends": "rs:skillcape_hood",
+        "examine": "Magic skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "magic": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Magic_hood"
         }
     },
     "rs:runecrafting_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9765,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master runecrafters.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "runecrafting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Runecraft_cape"
         }
     },
     "rs:runecrafting_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9766,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master runecrafters.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "runecrafting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Runecraft_cape"
         }
     },
     "rs:runecrafting_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9767,
+        "extends": "rs:skillcape_hood",
+        "examine": "Runecraft skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "runecrafting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Runecraft_hood"
         }
     },
     "rs:hitpoints_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9768,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the healthiest adventurers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "hitpoints": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Hitpoints_cape"
         }
     },
     "rs:hitpoints_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9769,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the healthiest adventurers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "hitpoints": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Hitpoints_cape"
         }
     },
     "rs:hitpoints_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9770,
+        "extends": "rs:skillcape_hood",
+        "examine": "Hitpoints skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "hitpoints": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Hitpoints_hood"
         }
     },
     "rs:agility_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9771,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most agile of heroes.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "agility": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Agility_cape"
         }
     },
     "rs:agility_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9772,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most agile of heroes.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "agility": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Agility_cape"
         }
     },
     "rs:agility_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9773,
+        "extends": "rs:skillcape_hood",
+        "examine": "Agility skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "agility": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Agility_hood"
         }
     },
     "rs:herblore_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9774,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most skilled at the art of Herblore.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "herblore": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Herblore_cape"
         }
     },
     "rs:herblore_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9775,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most skilled at the art of Herblore.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "herblore": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Herblore_cape"
         }
     },
     "rs:herblore_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9776,
+        "extends": "rs:skillcape_hood",
+        "examine": "Herblore skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "herblore": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Herblore_hood"
         }
     },
     "rs:thieving_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9777,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master thieves.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "thieving": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Thieving_cape"
         }
     },
     "rs:thieving_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9778,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master thieves.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "thieving": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Thieving_cape"
         }
     },
     "rs:thieving_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9779,
+        "extends": "rs:skillcape_hood",
+        "examine": "Thieving skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "thieving": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Thieving_hood"
         }
     },
     "rs:crafting_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9780,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master craftworkers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "crafting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Crafting_cape"
         }
     },
     "rs:crafting_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9781,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master craftworkers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "crafting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Crafting_cape"
         }
     },
     "rs:crafting_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9782,
+        "extends": "rs:skillcape_hood",
+        "examine": "Crafting skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "crafting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Crafting_hood"
         }
     },
     "rs:fletching_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9783,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the best of fletchers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "fletching": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Fletching_cape"
         }
     },
     "rs:fletching_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9784,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the best of fletchers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "fletching": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Fletching_cape"
         }
     },
     "rs:fletching_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9785,
+        "extends": "rs:skillcape_hood",
+        "examine": "Fletching skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "fletching": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Fletching_hood"
         }
     },
     "rs:slayer_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9786,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by Slayer masters.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "slayer": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Slayer_cape"
         }
     },
     "rs:slayer_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9787,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by Slayer masters.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "slayer": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Slayer_cape"
         }
     },
     "rs:slayer_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9788,
+        "extends": "rs:skillcape_hood",
+        "examine": "Slayer skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "slayer": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Slayer_hood"
         }
     },
     "rs:construction_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9789,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master builders.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "construction": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Construct._cape"
         }
     },
     "rs:construction_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9790,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master builders.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "construction": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Construct._cape"
         }
     },
     "rs:construction_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9791,
+        "extends": "rs:skillcape_hood",
+        "examine": "Construction skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "construction": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Construct._hood"
         }
     },
     "rs:mining_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9792,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most skilled miners.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "mining": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Mining_cape"
         }
     },
     "rs:mining_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9793,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the most skilled miners.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "mining": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Mining_cape"
         }
     },
     "rs:mining_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9794,
+        "extends": "rs:skillcape_hood",
+        "examine": "Mining skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "mining": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Mining_hood"
         }
     },
     "rs:smithing_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9795,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master smiths.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "smithing": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Smithing_cape"
         }
     },
     "rs:smithing_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9796,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master smiths.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "smithing": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Smithing_cape"
         }
     },
     "rs:smithing_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9797,
+        "extends": "rs:skillcape_hood",
+        "examine": "Smithing skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "smithing": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Smithing_hood"
         }
     },
     "rs:fishing_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9798,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the best fishermen.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "fishing": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Fishing_cape"
         }
     },
     "rs:fishing_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9799,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the best fishermen.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "fishing": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Fishing_cape"
         }
     },
     "rs:fishing_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9800,
+        "extends": "rs:skillcape_hood",
+        "examine": "Fishing skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "fishing": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Fishing_hood"
         }
     },
     "rs:cooking_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9801,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the world's best chefs.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "cooking": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Cooking_cape"
         }
     },
     "rs:cooking_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9802,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by the world's best chefs.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "cooking": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Cooking_cape"
         }
     },
     "rs:cooking_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9803,
+        "extends": "rs:skillcape_hood",
+        "examine": "Cooking skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "cooking": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Cooking_hood"
         }
     },
     "rs:firemaking_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9804,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master firelighters.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "firemaking": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Firemaking_cape"
         }
     },
     "rs:firemaking_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9805,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master firelighters.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "firemaking": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Firemaking_cape"
         }
     },
     "rs:firemaking_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9806,
+        "extends": "rs:skillcape_hood",
+        "examine": "Firemaking skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "firemaking": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Firemaking_hood"
         }
     },
     "rs:woodcutting_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9807,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master woodcutters.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "woodcutting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Woodcutting_cape"
         }
     },
     "rs:woodcutting_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9808,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master woodcutters.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "woodcutting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Woodcutting_cape"
         }
     },
     "rs:woodcutting_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9809,
+        "extends": "rs:skillcape_hood",
+        "examine": "Woodcutting skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "woodcutting": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Woodcutting_hood"
         }
     },
     "rs:farming_cape": {
-        "extends": "rs:skillcape",
         "game_id": 9810,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master farmers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "farming": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Farming_cape"
         }
     },
     "rs:farming_cape_t": {
-        "extends": "rs:skillcape",
         "game_id": 9811,
+        "extends": "rs:skillcape",
+        "examine": "The cape worn by master farmers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "t"],
         "equipment_data": {
             "requirements": {
                 "skills": {
                     "farming": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Farming_cape"
         }
     },
     "rs:farming_hood": {
-        "extends": "rs:skillcape_hood",
         "game_id": 9812,
+        "extends": "rs:skillcape_hood",
+        "examine": "Farming skillcape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
         "equipment_data": {
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "farming": 99
                 }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Farming_hood"
         }
     },
     "rs:quest_cape": {
+        "game_id": 9813,
         "extends": "rs:skillcape",
-        "game_id": 9813
+        "examine": "The cape worn by only the most experienced adventurers.",
+        "weight": 0.453,
+        "groups": ["equipment", "back", "cape"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 9,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Quest_point_cape"
+        }
     },
     "rs:quest_hood": {
+        "game_id": 9814,
         "extends": "rs:skillcape_hood",
-        "game_id": 9814
+        "examine": "Quest point cape hood.",
+        "weight": 0.453,
+        "groups": ["equipment", "head", "hood"],
+        "equipment_data": {
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Quest_point_hood"
+        }
     }
 }

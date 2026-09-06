@@ -1,38 +1,559 @@
 {
+    "presets": {
+        "rs:bow_base": {
+            "___animations": "shoot 426 and block 424 are the starting points in data/EQUIPMENT.md, not yet watched on a player",
+            "tradable": true,
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "bow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "weapon_info": {
+                    "style": "bow",
+                    "ammunition": "arrows",
+                    "animations": {
+                        "attack": {
+                            "shoot": 426
+                        },
+                        "block": 424
+                    }
+                }
+            }
+        }
+    },
     "rs:shortbow": {
-        "game_id": 50
+        "game_id": 841,
+        "extends": "rs:bow_base",
+        "examine": "Short but effective.",
+        "weight": 1.36,
+        "groups": [
+            "shortbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Shortbow"
+        }
     },
     "rs:longbow": {
-        "game_id": 48
+        "game_id": 839,
+        "extends": "rs:bow_base",
+        "examine": "A nice sturdy bow.",
+        "weight": 1.814,
+        "groups": [
+            "longbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 10,
+                "attack_sound": 2700
+            }
+        },
+        "metadata": {
+            "wikiId": "Longbow"
+        }
     },
     "rs:oak_shortbow": {
-        "game_id": 54
+        "game_id": 843,
+        "extends": "rs:bow_base",
+        "examine": "A shortbow made out of oak, still effective.",
+        "weight": 1.814,
+        "groups": [
+            "shortbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 14
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Oak_shortbow"
+        }
     },
     "rs:oak_longbow": {
-        "game_id": 56
+        "game_id": 845,
+        "extends": "rs:bow_base",
+        "examine": "A nice sturdy bow made out of oak.",
+        "weight": 2.267,
+        "groups": [
+            "longbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 14
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 10,
+                "attack_sound": 2700
+            }
+        },
+        "metadata": {
+            "wikiId": "Oak_longbow"
+        }
     },
     "rs:willow_shortbow": {
-        "game_id": 60
+        "game_id": 849,
+        "extends": "rs:bow_base",
+        "examine": "A shortbow made out of willow, still effective.",
+        "weight": 1.36,
+        "groups": [
+            "shortbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 20
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 20
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Willow_shortbow"
+        }
     },
     "rs:willow_longbow": {
-        "game_id": 58
+        "game_id": 847,
+        "extends": "rs:bow_base",
+        "examine": "A nice sturdy bow made out of willow.",
+        "weight": 1.814,
+        "groups": [
+            "longbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 20
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 20
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 10,
+                "attack_sound": 2700
+            }
+        },
+        "metadata": {
+            "wikiId": "Willow_longbow"
+        }
     },
     "rs:maple_shortbow": {
-        "game_id": 64
+        "game_id": 853,
+        "extends": "rs:bow_base",
+        "examine": "A shortbow made out of Maple, still effective.",
+        "weight": 1.36,
+        "groups": [
+            "shortbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 29
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Maple_shortbow"
+        }
     },
     "rs:maple_longbow": {
-        "game_id": 62
+        "game_id": 851,
+        "extends": "rs:bow_base",
+        "examine": "A nice sturdy bow made out of Maple.",
+        "weight": 1.814,
+        "groups": [
+            "longbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 29
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 10,
+                "attack_sound": 2700
+            }
+        },
+        "metadata": {
+            "wikiId": "Maple_longbow"
+        }
     },
     "rs:yew_shortbow": {
-        "game_id": 68
+        "game_id": 857,
+        "extends": "rs:bow_base",
+        "examine": "A shortbow made out of yew, still effective.",
+        "weight": 1.36,
+        "groups": [
+            "shortbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 47
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Yew_shortbow"
+        }
     },
     "rs:yew_longbow": {
-        "game_id": 66
+        "game_id": 855,
+        "extends": "rs:bow_base",
+        "examine": "A nice sturdy bow made out of yew.",
+        "weight": 1.814,
+        "groups": [
+            "longbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 47
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 10,
+                "attack_sound": 2700
+            }
+        },
+        "metadata": {
+            "wikiId": "Yew_longbow"
+        }
     },
     "rs:magic_shortbow": {
-        "game_id": 72
+        "game_id": 861,
+        "extends": "rs:bow_base",
+        "examine": "Short and magical, but still effective.",
+        "weight": 1.36,
+        "groups": [
+            "shortbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 50
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 69
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 7,
+                "special_attack": {
+                    "energy": 55,
+                    "key": "rs:magic_shortbow"
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Magic_shortbow"
+        }
     },
     "rs:magic_longbow": {
-        "game_id": 70
+        "game_id": 859,
+        "extends": "rs:bow_base",
+        "examine": "A nice sturdy magical bow.",
+        "weight": 1.814,
+        "groups": [
+            "longbow"
+        ],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 50
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 69
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "attack_range": 10,
+                "special_attack": {
+                    "energy": 35,
+                    "key": "rs:magic_longbow"
+                },
+                "attack_sound": 2700
+            }
+        },
+        "metadata": {
+            "wikiId": "Magic_longbow"
+        }
     }
 }

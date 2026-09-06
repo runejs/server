@@ -1,20 +1,315 @@
 {
+    "___animations": "Animations for darts are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:bronze_dart": {
-        "game_id": 806
+        "game_id": 806,
+        "examine": "A deadly throwing dart with a bronze tip.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "dart"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 3,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 1,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 3,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_dart",
+            "projectile": { "launch": 232, "travel": 226 }
+        }
     },
     "rs:iron_dart": {
-        "game_id": 807
+        "game_id": 807,
+        "examine": "A deadly throwing dart with an iron tip.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "dart"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 3,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 2,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 3,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_dart",
+            "projectile": { "launch": 233, "travel": 227 }
+        }
     },
     "rs:steel_dart": {
-        "game_id": 808
+        "game_id": 808,
+        "examine": "A deadly throwing dart with a steel tip.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "dart"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 3,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 3,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 3,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_dart",
+            "projectile": { "launch": 234, "travel": 228 }
+        }
     },
     "rs:mithril_dart": {
-        "game_id": 809
+        "game_id": 809,
+        "examine": "A deadly throwing dart with a mithril tip.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "dart"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 20
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 3,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 9,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 3,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_dart",
+            "projectile": { "launch": 235, "travel": 229 }
+        }
     },
     "rs:adamant_dart": {
-        "game_id": 810
+        "game_id": 810,
+        "examine": "A deadly throwing dart with an adamant tip.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "dart"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 3,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 17,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 3,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_dart",
+            "projectile": { "launch": 236, "travel": 230 }
+        }
     },
     "rs:rune_dart": {
-        "game_id": 811
+        "game_id": 811,
+        "examine": "A deadly throwing dart with a rune tip.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "dart"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 3,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 26,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 3,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_dart",
+            "projectile": { "launch": 237, "travel": 231 }
+        }
     }
 }

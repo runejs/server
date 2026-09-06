@@ -1,20 +1,375 @@
 {
+    "___animations": "Animations for darts are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:bronze_javelin": {
-        "game_id": 52
+        "game_id": 825,
+        "examine": "A bronze tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "bronze_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0,
+                "speed": 6
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 25,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 5,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2699
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_javelin",
+            "projectile": {
+                "launch": 206,
+                "travel": 200
+            }
+        }
     },
     "rs:iron_javelin": {
-        "game_id": 52
+        "game_id": 826,
+        "examine": "An iron tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "iron_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0,
+                "speed": 6
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 42,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 5,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2699
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_javelin",
+            "projectile": {
+                "launch": 207,
+                "travel": 201
+            }
+        }
     },
     "rs:steel_javelin": {
-        "game_id": 52
+        "game_id": 827,
+        "examine": "A steel tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "steel_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0,
+                "speed": 6
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 64,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 5,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2699
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_javelin",
+            "projectile": {
+                "launch": 208,
+                "travel": 202
+            }
+        }
     },
     "rs:mithril_javelin": {
-        "game_id": 52
+        "game_id": 828,
+        "examine": "A mithril tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "mithril_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0,
+                "speed": 6
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 85,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 5,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2699
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_javelin",
+            "projectile": {
+                "launch": 209,
+                "travel": 203
+            }
+        }
     },
     "rs:adamant_javelin": {
-        "game_id": 52
+        "game_id": 829,
+        "examine": "An adamant tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "adamant_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0,
+                "speed": 6
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 107,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 5,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2699
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_javelin",
+            "projectile": {
+                "launch": 210,
+                "travel": 204
+            }
+        }
     },
     "rs:rune_javelin": {
-        "game_id": 52
+        "game_id": 830,
+        "examine": "A rune tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "rune_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0,
+                "speed": 6
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 124,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 5,
+                "animations": {
+                    "attack": {
+                        "shoot": 582
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2699
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_javelin",
+            "projectile": {
+                "launch": 211,
+                "travel": 205
+            }
+        }
     }
 }

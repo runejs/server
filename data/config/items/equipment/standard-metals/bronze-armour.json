@@ -3,28 +3,30 @@
         "rs:bronze_armour_base": {
             "tradable": true,
             "equippable": true,
+            "groups": ["bronze_metal", "equipment"],
             "equipment_data": {
                 "requirements": {
                     "skills": {
                         "defence": 1
                     }
                 }
-            },
-            "groups": ["bronze_metal", "equipment"]
+            }
         }
     },
     "rs:bronze_platelegs": {
-        "extends": "rs:bronze_armour_base",
         "game_id": 1075,
+        "extends": "rs:bronze_armour_base",
         "examine": "These look pretty heavy.",
         "weight": 9.071,
-        "tradable": true,
-        "equippable": true,
+        "groups": ["legs", "platelegs"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
-                "ranged": -7
+                "ranged": -11
             },
             "defensive_bonuses": {
                 "stab": 8,
@@ -32,23 +34,32 @@
                 "crush": 6,
                 "magic": -4,
                 "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
         },
-        "groups": ["legs"]
+        "metadata": {
+            "wikiId": "Bronze_platelegs"
+        }
     },
-
     "rs:bronze_plateskirt": {
         "game_id": 1087,
         "extends": "rs:bronze_armour_base",
         "examine": "Designer leg protection.",
         "weight": 8.164,
-        "tradable": true,
-        "equippable": true,
+        "groups": ["legs", "plateskirt"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
-                "ranged": -7
+                "ranged": -11
             },
             "defensive_bonuses": {
                 "stab": 8,
@@ -56,8 +67,218 @@
                 "crush": 6,
                 "magic": -4,
                 "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
         },
-        "groups": ["legs"]
+        "metadata": {
+            "wikiId": "Bronze_plateskirt"
+        }
+    },
+    "rs:bronze_med_helm": {
+        "game_id": 1139,
+        "extends": "rs:bronze_armour_base",
+        "examine": "A medium sized helmet.",
+        "weight": 1.814,
+        "groups": ["head", "helm"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 4,
+                "crush": 2,
+                "magic": -1,
+                "ranged": 3
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_med_helm"
+        }
+    },
+    "rs:bronze_full_helm": {
+        "game_id": 1155,
+        "extends": "rs:bronze_armour_base",
+        "examine": "A full face helmet.",
+        "weight": 2.721,
+        "groups": ["head", "helm"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "helmet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 5,
+                "crush": 3,
+                "magic": -1,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_full_helm"
+        }
+    },
+    "rs:bronze_chainbody": {
+        "game_id": 1103,
+        "extends": "rs:bronze_armour_base",
+        "examine": "A series of connected metal rings.",
+        "weight": 6.803,
+        "groups": ["torso", "chainbody"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 11,
+                "crush": 13,
+                "magic": -3,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_chainbody"
+        }
+    },
+    "rs:bronze_platebody": {
+        "game_id": 1117,
+        "extends": "rs:bronze_armour_base",
+        "examine": "Provides excellent protection.",
+        "weight": 9.979,
+        "groups": ["torso", "platebody"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "full_top",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 15,
+                "slash": 14,
+                "crush": 9,
+                "magic": -6,
+                "ranged": 14
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_platebody"
+        }
+    },
+    "rs:bronze_sq_shield": {
+        "game_id": 1173,
+        "extends": "rs:bronze_armour_base",
+        "examine": "A medium square shield.",
+        "weight": 3.628,
+        "groups": ["off_hand", "shield"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 6,
+                "crush": 4,
+                "magic": 0,
+                "ranged": 5
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_sq_shield"
+        }
+    },
+    "rs:bronze_kiteshield": {
+        "game_id": 1189,
+        "extends": "rs:bronze_armour_base",
+        "examine": "A large metal shield.",
+        "weight": 5.443,
+        "groups": ["off_hand", "kiteshield"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 7,
+                "crush": 6,
+                "magic": -1,
+                "ranged": 6
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_kiteshield"
+        }
     }
 }

@@ -1,0 +1,369 @@
+{
+    "presets": {
+        "rs:adamant_weapon_base": {
+            "tradable": true,
+            "equippable": true,
+            "groups": ["adamant_metal", "equipment", "weapon", "main_hand"],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "requirements": {
+                    "skills": {
+                        "attack": 30
+                    }
+                }
+            }
+        }
+    },
+    "___animations": "Watched on a player: dagger (400/451, block 397). In the cache with plausible lengths, not watched: battleaxe (395/401, block 397). Starting points from data/EQUIPMENT.md, not watched: sword, scimitar and longsword 412/451 block 404; mace 412/401 block 403; warhammer 401 block 403; 2h sword 407/406 block 410.",
+    "rs:adamant_dagger": {
+        "game_id": 1211,
+        "extends": "rs:adamant_weapon_base",
+        "examine": "Short and deadly.",
+        "weight": 0.51,
+        "groups": ["dagger"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 15,
+                "slash": 8,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 14,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 397
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_dagger"
+        }
+    },
+    "rs:adamant_sword": {
+        "game_id": 1287,
+        "extends": "rs:adamant_weapon_base",
+        "examine": "A razor sharp sword.",
+        "weight": 2.041,
+        "groups": ["sword"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 23,
+                "slash": 18,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 24,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_sword"
+        }
+    },
+    "rs:adamant_scimitar": {
+        "game_id": 1331,
+        "extends": "rs:adamant_weapon_base",
+        "examine": "A vicious, curved sword.",
+        "weight": 2.041,
+        "groups": ["scimitar"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 6,
+                "slash": 29,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 28,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_scimitar"
+        }
+    },
+    "rs:adamant_longsword": {
+        "game_id": 1301,
+        "extends": "rs:adamant_weapon_base",
+        "examine": "A razor sharp longsword.",
+        "weight": 2.041,
+        "groups": ["longsword"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 20,
+                "slash": 29,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 31,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_longsword"
+        }
+    },
+    "rs:adamant_mace": {
+        "game_id": 1430,
+        "extends": "rs:adamant_weapon_base",
+        "examine": "A spiky mace.",
+        "weight": 2.041,
+        "groups": ["mace"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 13,
+                "slash": -2,
+                "crush": 25,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 23,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 412
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_mace"
+        }
+    },
+    "rs:adamant_battleaxe": {
+        "game_id": 1371,
+        "extends": "rs:adamant_weapon_base",
+        "examine": "A vicious looking axe.",
+        "weight": 3.175,
+        "groups": ["battleaxe"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": -2,
+                "slash": 31,
+                "crush": 26,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": -1
+            },
+            "skill_bonuses": {
+                "strength": 41,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "axe",
+                "animations": {
+                    "attack": {
+                        "slash": 395,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_battleaxe"
+        }
+    },
+    "rs:adamant_warhammer": {
+        "game_id": 1345,
+        "extends": "rs:adamant_weapon_base",
+        "examine": "I don't think it's intended for joinery.",
+        "weight": 2.041,
+        "groups": ["warhammer"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": -4,
+                "slash": -4,
+                "crush": 35,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 39,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_warhammer"
+        }
+    },
+    "rs:adamant_2h_sword": {
+        "game_id": 1317,
+        "extends": "rs:adamant_weapon_base",
+        "examine": "A two handed sword.",
+        "weight": 4.082,
+        "groups": ["2h_sword"],
+        "equipment_data": {
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 7,
+                "stab": -4,
+                "slash": 43,
+                "crush": 30,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": -1
+            },
+            "skill_bonuses": {
+                "strength": 44,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "2h_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 407,
+                        "crush": 406
+                    },
+                    "block": 410
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_2h_sword"
+        }
+    }
+}

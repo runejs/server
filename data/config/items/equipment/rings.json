@@ -2,37 +2,171 @@
     "presets": {
         "rs:plain_ring": {
             "tradable": true,
-            "weight": 0.006,
             "equippable": true,
+            "groups": ["equipment", "ring"],
             "equipment_data": {
                 "equipment_slot": "ring"
             }
         }
     },
-
     "rs:gold_ring": {
-        "extends": "rs:plain_ring",
         "game_id": 1635,
-        "examine": "A valuable ring."
+        "extends": "rs:plain_ring",
+        "examine": "A valuable ring.",
+        "weight": 0.004,
+        "groups": ["ring"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gold_ring"
+        }
     },
     "rs:sapphire_ring": {
-        "extends": "rs:plain_ring",
         "game_id": 1637,
-        "examine": "A valuable ring."
+        "extends": "rs:plain_ring",
+        "examine": "A valuable ring.",
+        "weight": 0.006,
+        "groups": ["ring"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Sapphire_ring"
+        }
     },
     "rs:emerald_ring": {
-        "extends": "rs:plain_ring",
         "game_id": 1639,
-        "examine": "A valuable ring."
+        "extends": "rs:plain_ring",
+        "examine": "A valuable ring.",
+        "weight": 0.006,
+        "groups": ["ring"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Emerald_ring"
+        }
     },
     "rs:ruby_ring": {
-        "extends": "rs:plain_ring",
         "game_id": 1641,
-        "examine": "A valuable ring."
+        "extends": "rs:plain_ring",
+        "examine": "A valuable ring.",
+        "weight": 0.006,
+        "groups": ["ring"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ruby_ring"
+        }
     },
     "rs:diamond_ring": {
-        "extends": "rs:plain_ring",
         "game_id": 1643,
-        "examine": "A valuable ring."
+        "extends": "rs:plain_ring",
+        "examine": "A valuable ring.",
+        "weight": 0.006,
+        "groups": ["ring"],
+        "equipment_data": {
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Diamond_ring"
+        }
     }
 }

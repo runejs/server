@@ -1,26 +1,72 @@
 {
-    "rs:wizard_hat_(blue)": {
+    "rs:blue_wizard_hat": {
         "game_id": 579,
+        "examine": "A silly pointed hat.",
+        "tradable": true,
         "weight": 0.453,
+        "equippable": true,
+        "groups": ["equipment", "head", "hat"],
         "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
-                "magic": 2
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "magic": 2
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Blue_wizard_hat"
         }
     },
-    "rs:wizard_hat_(black)": {
+    "rs:black_wizard_hat": {
         "game_id": 1017,
+        "examine": "A silly pointed hat.",
+        "tradable": true,
         "weight": 0.453,
+        "equippable": true,
+        "groups": ["equipment", "head", "hat"],
         "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
-                "magic": 2
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "magic": 2
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Wizard_hat"
         }
     }
 }

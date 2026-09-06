@@ -1,20 +1,25 @@
 {
     "rs:white_full_helm": {
         "game_id": 6623,
+        "examine": "A full face helmet.",
         "tradable": true,
         "weight": 2.721,
         "equippable": true,
+        "groups": ["equipment", "head", "white_metal", "helm"],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
             "requirements": {
                 "skills": {
-                    "defense": 10
+                    "defence": 10
                 }
             },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -6,
-                "ranged": -2
+                "ranged": -3
             },
             "defensive_bonuses": {
                 "stab": 12,
@@ -24,8 +29,14 @@
                 "ranged": 12
             },
             "skill_bonuses": {
-                "prayer": 1
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "White_full_helm"
         }
     }
 }

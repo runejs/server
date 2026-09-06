@@ -3,6 +3,7 @@
         "rs:rune_armour_base": {
             "tradable": true,
             "equippable": true,
+            "groups": ["rune_metal", "equipment"],
             "equipment_data": {
                 "requirements": {
                     "skills": {
@@ -12,7 +13,6 @@
             }
         }
     },
-
     "rs:rune_gloves": {
         "game_id": 7460,
         "examine": "A pair of very nice gloves.",
@@ -39,7 +39,6 @@
             }
         }
     },
-
     "rs:rune_defender": {
         "extends": "rs:rune_armour_base",
         "game_id": 8850,
@@ -71,7 +70,6 @@
             }
         }
     },
-
     "rs:rune_boots": {
         "extends": "rs:rune_armour_base",
         "game_id": 4131,
@@ -93,16 +91,21 @@
             }
         }
     },
-
     "rs:rune_med_helm": {
-        "extends": "rs:rune_armour_base",
         "game_id": 1147,
+        "extends": "rs:rune_armour_base",
         "examine": "A medium sized helmet.",
         "weight": 1.814,
+        "groups": ["head", "med_helm"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
-                "magic": -3
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 22,
@@ -110,18 +113,31 @@
                 "crush": 21,
                 "magic": -1,
                 "ranged": 22
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_med_helm"
         }
     },
-
     "rs:rune_full_helm": {
-        "extends": "rs:rune_armour_base",
         "game_id": 1163,
+        "extends": "rs:rune_armour_base",
         "examine": "A full face helmet.",
         "weight": 2.721,
+        "groups": ["head", "full_helm"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -6,
                 "ranged": -3
             },
@@ -131,37 +147,63 @@
                 "crush": 27,
                 "magic": -1,
                 "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_full_helm"
         }
     },
-
     "rs:rune_sq_shield": {
-        "extends": "rs:rune_armour_base",
         "game_id": 1185,
+        "extends": "rs:rune_armour_base",
         "examine": "A medium square shield.",
         "weight": 3.628,
+        "groups": ["off_hand", "sq_shield"],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
-                "magic": -6
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 38,
                 "slash": 40,
                 "crush": 36,
+                "magic": 0,
                 "ranged": 38
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_sq_shield"
         }
     },
-
     "rs:rune_kiteshield": {
-        "extends": "rs:rune_armour_base",
         "game_id": 1201,
+        "extends": "rs:rune_armour_base",
         "examine": "A large metal shield.",
         "weight": 5.443,
+        "groups": ["off_hand", "kiteshield"],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -8,
                 "ranged": -3
             },
@@ -171,18 +213,30 @@
                 "crush": 46,
                 "magic": -1,
                 "ranged": 46
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_kiteshield"
         }
     },
-
     "rs:rune_platelegs": {
-        "extends": "rs:rune_armour_base",
         "game_id": 1079,
+        "extends": "rs:rune_armour_base",
         "examine": "These look pretty heavy.",
         "weight": 9.071,
+        "groups": ["legs", "platelegs"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
                 "ranged": -11
             },
@@ -192,18 +246,30 @@
                 "crush": 47,
                 "magic": -4,
                 "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_platelegs"
         }
     },
-
     "rs:rune_plateskirt": {
-        "extends": "rs:rune_armour_base",
         "game_id": 1093,
+        "extends": "rs:rune_armour_base",
         "examine": "Designer leg protection.",
         "weight": 8.164,
+        "groups": ["legs", "plateskirt"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
                 "ranged": -11
             },
@@ -213,19 +279,33 @@
                 "crush": 47,
                 "magic": -4,
                 "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_plateskirt"
         }
     },
-
     "rs:rune_chainbody": {
-        "extends": "rs:rune_armour_base",
         "game_id": 1113,
+        "extends": "rs:rune_armour_base",
         "examine": "A series of connected metal rings.",
         "weight": 6.803,
+        "groups": ["torso", "chainbody"],
         "equipment_data": {
             "equipment_slot": "torso",
+            "equipment_type": "torso",
             "offensive_bonuses": {
-                "magic": -15
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 63,
@@ -233,18 +313,31 @@
                 "crush": 78,
                 "magic": -3,
                 "ranged": 65
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_chainbody"
         }
     },
-
     "rs:rune_platebody": {
-        "extends": "rs:rune_armour_base",
         "game_id": 1127,
+        "extends": "rs:rune_armour_base",
         "examine": "Provides excellent protection.",
         "weight": 9.979,
+        "groups": ["torso", "platebody"],
         "equipment_data": {
             "equipment_slot": "torso",
+            "equipment_type": "full_top",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -30,
                 "ranged": -15
             },
@@ -255,11 +348,15 @@
                 "magic": -6,
                 "ranged": 80
             },
-            "requirements": {
-                "quests": {
-                    "rs:dragon_slayer": "complete"
-                }
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Rune_platebody"
         }
     }
 }

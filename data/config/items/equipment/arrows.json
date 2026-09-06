@@ -1,0 +1,240 @@
+{
+    "presets": {
+        "rs:arrow_base": {
+            "tradable": true,
+            "equippable": true,
+            "groups": ["equipment", "quiver", "arrows"],
+            "equipment_data": {
+                "equipment_slot": "quiver"
+            }
+        }
+    },
+    "rs:bronze_arrow": {
+        "game_id": 882,
+        "extends": "rs:arrow_base",
+        "examine": "Arrows with bronze heads.",
+        "weight": 0,
+        "groups": ["arrow"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 7,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_arrow",
+            "projectile": { "launch": 19, "travel": 10 }
+        }
+    },
+    "rs:iron_arrow": {
+        "game_id": 884,
+        "extends": "rs:arrow_base",
+        "examine": "Arrows with iron heads.",
+        "weight": 0,
+        "groups": ["arrow"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 10,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_arrow",
+            "projectile": { "launch": 18, "travel": 9 }
+        }
+    },
+    "rs:steel_arrow": {
+        "game_id": 886,
+        "extends": "rs:arrow_base",
+        "examine": "Arrows with steel heads.",
+        "weight": 0,
+        "groups": ["arrow"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 16,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_arrow",
+            "projectile": { "launch": 20, "travel": 11 }
+        }
+    },
+    "rs:mithril_arrow": {
+        "game_id": 888,
+        "extends": "rs:arrow_base",
+        "examine": "Arrows with mithril heads.",
+        "weight": 0,
+        "groups": ["arrow"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 22,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_arrow",
+            "projectile": { "launch": 21, "travel": 12 }
+        }
+    },
+    "rs:adamant_arrow": {
+        "game_id": 890,
+        "extends": "rs:arrow_base",
+        "examine": "Arrows with adamant heads.",
+        "weight": 0,
+        "groups": ["arrow"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 31,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_arrow",
+            "projectile": { "launch": 22, "travel": 13 }
+        }
+    },
+    "rs:rune_arrow": {
+        "game_id": 892,
+        "extends": "rs:arrow_base",
+        "examine": "Arrows with rune heads.",
+        "weight": 0,
+        "groups": ["arrow"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 49,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_arrow",
+            "projectile": { "launch": 24, "travel": 15 }
+        }
+    }
+}

@@ -1,6 +1,51 @@
 {
     "rs:bronze_bolt": {
-        "game_id": 877
+        "game_id": 877,
+        "examine": "Bronze crossbow bolts.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts",
+            "bolt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 10,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_bolts",
+            "projectile": {
+                "launch": 28,
+                "travel": 27
+            }
+        }
     },
     "rs:opal_bolt": {
         "game_id": 879

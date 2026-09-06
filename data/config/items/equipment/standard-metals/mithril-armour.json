@@ -3,6 +3,7 @@
         "rs:mithril_armour_base": {
             "tradable": true,
             "equippable": true,
+            "groups": ["mithril_metal", "equipment"],
             "equipment_data": {
                 "requirements": {
                     "skills": {
@@ -12,17 +13,20 @@
             }
         }
     },
-
     "rs:mithril_platelegs": {
-        "extends": "rs:mithril_armour_base",
         "game_id": 1071,
+        "extends": "rs:mithril_armour_base",
         "examine": "These look pretty heavy.",
         "weight": 7.711,
+        "groups": ["legs", "platelegs"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
-                "ranged": -7
+                "ranged": -11
             },
             "defensive_bonuses": {
                 "stab": 24,
@@ -30,20 +34,32 @@
                 "crush": 20,
                 "magic": -4,
                 "ranged": 22
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Mithril_platelegs"
         }
     },
-
     "rs:mithril_plateskirt": {
-        "extends": "rs:mithril_armour_base",
         "game_id": 1085,
+        "extends": "rs:mithril_armour_base",
         "examine": "Designer leg protection.",
         "weight": 7.257,
+        "groups": ["legs", "plateskirt"],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
-                "ranged": -7
+                "ranged": -11
             },
             "defensive_bonuses": {
                 "stab": 24,
@@ -51,7 +67,218 @@
                 "crush": 20,
                 "magic": -4,
                 "ranged": 22
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Mithril_plateskirt"
+        }
+    },
+    "rs:mithril_med_helm": {
+        "game_id": 1143,
+        "extends": "rs:mithril_armour_base",
+        "examine": "A medium sized helmet.",
+        "weight": 1.36,
+        "groups": ["head", "med_helm"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 11,
+                "crush": 9,
+                "magic": -1,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_med_helm"
+        }
+    },
+    "rs:mithril_full_helm": {
+        "game_id": 1159,
+        "extends": "rs:mithril_armour_base",
+        "examine": "A full face helmet.",
+        "weight": 2.267,
+        "groups": ["head", "full_helm"],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "helmet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 13,
+                "slash": 14,
+                "crush": 11,
+                "magic": -1,
+                "ranged": 13
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_full_helm"
+        }
+    },
+    "rs:mithril_chainbody": {
+        "game_id": 1109,
+        "extends": "rs:mithril_armour_base",
+        "examine": "A series of connected metal rings.",
+        "weight": 5.896,
+        "groups": ["torso", "chainbody"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 25,
+                "slash": 35,
+                "crush": 42,
+                "magic": -3,
+                "ranged": 27
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_chainbody"
+        }
+    },
+    "rs:mithril_platebody": {
+        "game_id": 1121,
+        "extends": "rs:mithril_armour_base",
+        "examine": "Provides excellent protection.",
+        "weight": 8.618,
+        "groups": ["torso", "platebody"],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "equipment_type": "full_top",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 46,
+                "slash": 44,
+                "crush": 38,
+                "magic": -6,
+                "ranged": 44
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_platebody"
+        }
+    },
+    "rs:mithril_sq_shield": {
+        "game_id": 1181,
+        "extends": "rs:mithril_armour_base",
+        "examine": "A medium square shield.",
+        "weight": 3.175,
+        "groups": ["off_hand", "sq_shield"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 17,
+                "slash": 19,
+                "crush": 15,
+                "magic": 0,
+                "ranged": 17
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_sq_shield"
+        }
+    },
+    "rs:mithril_kiteshield": {
+        "game_id": 1197,
+        "extends": "rs:mithril_armour_base",
+        "examine": "A large metal shield.",
+        "weight": 4.535,
+        "groups": ["off_hand", "kiteshield"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 18,
+                "slash": 22,
+                "crush": 20,
+                "magic": -1,
+                "ranged": 20
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_kiteshield"
         }
     }
 }

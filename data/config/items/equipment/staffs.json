@@ -3,194 +3,442 @@
         "rs:staff_base": {
             "tradable": true,
             "equippable": true,
+            "groups": ["equipment", "weapon", "main_hand", "staff"],
             "equipment_data": {
                 "equipment_slot": "main_hand",
                 "equipment_type": "two_handed",
                 "weapon_info": {
-                    "style": "magical_staff"
+                    "style": "magical_staff",
+                    "animations": {
+                        "attack": {
+                            "crush": 419
+                        },
+                        "block": 420
+                    }
                 }
             }
         }
     },
-
+    "___animations": "Starting points from data/EQUIPMENT.md, not watched on a player: crush 419, block 420. The Spell button needs a cast animation the doc does not give yet, so the validator lists it as missing.",
     "rs:battlestaff": {
-        "extends": "rs:staff_base",
         "game_id": 1391,
+        "extends": "rs:staff_base",
         "examine": "It's a slightly magical stick.",
         "weight": 2.267,
+        "groups": ["plain_staff"],
         "equipment_data": {
-            "offensive_bonuses": {
-                "speed": 5,
-                "stab": 7,
-                "slash": -1,
-                "crush": 25,
-                "magic": 10
-            },
-            "defensive_bonuses": {
-                "stab": 2,
-                "slash": 3,
-                "crush": 1,
-                "magic": 10
-            },
-            "skill_bonuses": {
-                "strength": 32
-            },
             "requirements": {
                 "skills": {
                     "attack": 30,
                     "magic": 30
                 }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 7,
+                "slash": -1,
+                "crush": 25,
+                "magic": 12,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 12,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 32,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Battlestaff"
         }
     },
-
     "rs:staff": {
-        "extends": "rs:staff_base",
         "game_id": 1379,
+        "extends": "rs:staff_base",
         "examine": "It's a slightly magical stick.",
         "weight": 1.814,
+        "groups": ["plain_staff"],
         "equipment_data": {
             "offensive_bonuses": {
                 "speed": 5,
                 "stab": 0,
                 "slash": -1,
                 "crush": 7,
-                "magic": 4
+                "magic": 4,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 2,
                 "slash": 3,
                 "crush": 1,
-                "magic": 4
+                "magic": 4,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 3
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Staff"
         }
     },
-
     "rs:magic_staff": {
-        "extends": "rs:staff_base",
         "game_id": 1389,
+        "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
+        "groups": ["plain_staff"],
         "equipment_data": {
             "offensive_bonuses": {
                 "speed": 5,
                 "stab": 2,
                 "slash": -1,
                 "crush": 10,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 2,
                 "slash": 3,
                 "crush": 1,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 7
+                "strength": 7,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Magic_staff"
         }
     },
-
     "rs:staff_of_air": {
-        "extends": "rs:staff_base",
         "game_id": 1381,
+        "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
+        "groups": ["elemental_staff"],
         "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "magic": 1
+                }
+            },
             "offensive_bonuses": {
                 "speed": 5,
                 "stab": 0,
                 "slash": -1,
                 "crush": 7,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 2,
                 "slash": 3,
                 "crush": 1,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 3
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Staff_of_air",
+            "rune_substitute": "air"
         }
     },
-
     "rs:staff_of_water": {
-        "extends": "rs:staff_base",
         "game_id": 1383,
+        "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
+        "groups": ["elemental_staff"],
         "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "magic": 1
+                }
+            },
             "offensive_bonuses": {
                 "speed": 5,
                 "stab": 0,
                 "slash": -1,
                 "crush": 7,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 2,
                 "slash": 3,
                 "crush": 1,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 3
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Staff_of_water",
+            "rune_substitute": "water"
         }
     },
-
     "rs:staff_of_earth": {
-        "extends": "rs:staff_base",
         "game_id": 1385,
+        "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
+        "groups": ["elemental_staff"],
         "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "magic": 1
+                }
+            },
             "offensive_bonuses": {
                 "speed": 5,
                 "stab": 1,
                 "slash": -1,
                 "crush": 9,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 2,
                 "slash": 3,
                 "crush": 1,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 5
+                "strength": 5,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Staff_of_earth",
+            "rune_substitute": "earth"
         }
     },
-
     "rs:staff_of_fire": {
-        "extends": "rs:staff_base",
         "game_id": 1387,
+        "extends": "rs:staff_base",
         "examine": "A Magical staff.",
         "weight": 2.267,
+        "groups": ["elemental_staff"],
         "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "magic": 1
+                }
+            },
             "offensive_bonuses": {
                 "speed": 5,
                 "stab": 3,
                 "slash": -1,
                 "crush": 9,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "defensive_bonuses": {
                 "stab": 2,
                 "slash": 3,
                 "crush": 1,
-                "magic": 10
+                "magic": 10,
+                "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 6
+                "strength": 6,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Staff_of_fire",
+            "rune_substitute": "fire"
+        }
+    },
+    "rs:air_battlestaff": {
+        "game_id": 1397,
+        "extends": "rs:staff_base",
+        "examine": "It's a slightly magical stick.",
+        "weight": 2.267,
+        "groups": ["battlestaff"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "attack": 30,
+                    "magic": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 7,
+                "slash": -1,
+                "crush": 28,
+                "magic": 12,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 12,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 35,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Air_battlestaff",
+            "rune_substitute": "air"
+        }
+    },
+    "rs:water_battlestaff": {
+        "game_id": 1395,
+        "extends": "rs:staff_base",
+        "examine": "It's a slightly magical stick.",
+        "weight": 2.267,
+        "groups": ["battlestaff"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "attack": 30,
+                    "magic": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 7,
+                "slash": -1,
+                "crush": 28,
+                "magic": 12,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 12,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 35,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Water_battlestaff",
+            "rune_substitute": "water"
+        }
+    },
+    "rs:earth_battlestaff": {
+        "game_id": 1399,
+        "extends": "rs:staff_base",
+        "examine": "It's a slightly magical stick.",
+        "weight": 2.267,
+        "groups": ["battlestaff"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "attack": 30,
+                    "magic": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 7,
+                "slash": -1,
+                "crush": 28,
+                "magic": 12,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 12,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 35,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Earth_battlestaff",
+            "rune_substitute": "earth"
+        }
+    },
+    "rs:fire_battlestaff": {
+        "game_id": 1393,
+        "extends": "rs:staff_base",
+        "examine": "It's a slightly magical stick.",
+        "weight": 2.267,
+        "groups": ["battlestaff"],
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "attack": 30,
+                    "magic": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 7,
+                "slash": -1,
+                "crush": 28,
+                "magic": 12,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 12,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 35,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fire_battlestaff",
+            "rune_substitute": "fire"
         }
     }
 }

@@ -1,7 +1,11 @@
 {
     "rs:rats_tail": {
         "game_id": 300,
+        "examine": "A bit of rat.",
         "tradable": false,
-        "weight": 0.003
+        "weight": 0.003,
+        "metadata": {
+            "wikiId": "Rat's_tail"
+        }
     }
 }

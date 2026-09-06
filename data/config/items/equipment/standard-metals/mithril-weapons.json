@@ -1,34 +1,369 @@
 {
+    "presets": {
+        "rs:mithril_weapon_base": {
+            "tradable": true,
+            "equippable": true,
+            "groups": ["mithril_metal", "equipment", "weapon", "main_hand"],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "requirements": {
+                    "skills": {
+                        "attack": 20
+                    }
+                }
+            }
+        }
+    },
+    "___animations": "Watched on a player: dagger (400/451, block 397). In the cache with plausible lengths, not watched: battleaxe (395/401, block 397). Starting points from data/EQUIPMENT.md, not watched: sword, scimitar and longsword 412/451 block 404; mace 412/401 block 403; warhammer 401 block 403; 2h sword 407/406 block 410.",
     "rs:mithril_battleaxe": {
         "game_id": 1369,
+        "extends": "rs:mithril_weapon_base",
         "examine": "A vicious looking axe.",
-        "tradable": true,
         "weight": 2.267,
-        "equippable": true,
+        "groups": ["battleaxe"],
         "equipment_data": {
-            "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
-            "requirements": {
-                "skills": {
-                    "attack": 20
-                }
-            },
             "offensive_bonuses": {
                 "speed": 6,
                 "stab": -2,
                 "slash": 22,
-                "crush": 17
+                "crush": 17,
+                "magic": 0,
+                "ranged": 0
             },
             "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
                 "ranged": -1
             },
             "skill_bonuses": {
-                "strength": 29
+                "strength": 29,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
             },
             "weapon_info": {
                 "style": "axe",
-                "animations": { "attack": { "slash": 395, "crush": 401 }, "block": 397 }
+                "animations": {
+                    "attack": {
+                        "slash": 395,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
             }
+        },
+        "metadata": {
+            "wikiId": "Mithril_battleaxe"
+        }
+    },
+    "rs:mithril_dagger": {
+        "game_id": 1209,
+        "extends": "rs:mithril_weapon_base",
+        "examine": "A dangerous dagger.",
+        "weight": 0.396,
+        "groups": ["dagger"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 11,
+                "slash": 5,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 397
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_dagger"
+        }
+    },
+    "rs:mithril_sword": {
+        "game_id": 1285,
+        "extends": "rs:mithril_weapon_base",
+        "examine": "A razor sharp sword.",
+        "weight": 1.587,
+        "groups": ["sword"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 16,
+                "slash": 11,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 17,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_sword"
+        }
+    },
+    "rs:mithril_scimitar": {
+        "game_id": 1329,
+        "extends": "rs:mithril_weapon_base",
+        "examine": "A vicious, curved sword.",
+        "weight": 1.587,
+        "groups": ["scimitar"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 5,
+                "slash": 21,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 20,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_scimitar"
+        }
+    },
+    "rs:mithril_longsword": {
+        "game_id": 1299,
+        "extends": "rs:mithril_weapon_base",
+        "examine": "A razor sharp longsword.",
+        "weight": 1.587,
+        "groups": ["longsword"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 15,
+                "slash": 20,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 22,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 451,
+                        "stab": 412
+                    },
+                    "block": 404
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_longsword"
+        }
+    },
+    "rs:mithril_mace": {
+        "game_id": 1428,
+        "extends": "rs:mithril_weapon_base",
+        "examine": "A spiky mace.",
+        "weight": 1.587,
+        "groups": ["mace"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 11,
+                "slash": -2,
+                "crush": 18,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 16,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 412
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_mace"
+        }
+    },
+    "rs:mithril_warhammer": {
+        "game_id": 1343,
+        "extends": "rs:mithril_weapon_base",
+        "examine": "I don't think it's intended for joinery.",
+        "weight": 1.587,
+        "groups": ["warhammer"],
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": -4,
+                "slash": -4,
+                "crush": 25,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 27,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_warhammer"
+        }
+    },
+    "rs:mithril_2h_sword": {
+        "game_id": 1315,
+        "extends": "rs:mithril_weapon_base",
+        "examine": "A two handed sword.",
+        "weight": 3.175,
+        "groups": ["2h_sword"],
+        "equipment_data": {
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 7,
+                "stab": -4,
+                "slash": 30,
+                "crush": 24,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": -1
+            },
+            "skill_bonuses": {
+                "strength": 31,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "2h_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 407,
+                        "crush": 406
+                    },
+                    "block": 410
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_2h_sword"
         }
     }
 }

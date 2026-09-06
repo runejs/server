@@ -15,15 +15,24 @@
             }
         }
     },
-
     "rs:guthix_full_helm": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2673,
+        "extends": "rs:rune_god_armour_base",
         "examine": "A rune full face helmet in the colours of Guthix.",
         "weight": 2.721,
+        "groups": ["equipment", "head", "helm"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -6,
                 "ranged": -3
             },
@@ -33,20 +42,37 @@
                 "crush": 27,
                 "magic": -1,
                 "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Guthix_full_helm"
         }
     },
-
     "rs:guthix_kiteshield": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2675,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune kiteshield in the colours of Guthix.",
         "weight": 5.443,
+        "groups": ["equipment", "off_hand", "kiteshield"],
         "equipment_data": {
             "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -8,
-                "ranged": -3
+                "ranged": -2
             },
             "defensive_bonuses": {
                 "stab": 44,
@@ -54,18 +80,35 @@
                 "crush": 46,
                 "magic": -1,
                 "ranged": 46
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Guthix_kiteshield"
         }
     },
-
     "rs:guthix_platelegs": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2671,
-        "examine": "Rune platelegs in the colours of Guthix.",
+        "extends": "rs:rune_god_armour_base",
+        "examine": "Rune plate legs in the colours of Guthix.",
         "weight": 9.071,
+        "groups": ["equipment", "legs", "platelegs"],
         "equipment_data": {
             "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
                 "ranged": -11
             },
@@ -75,18 +118,35 @@
                 "crush": 47,
                 "magic": -4,
                 "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Guthix_platelegs"
         }
     },
-
     "rs:guthix_plateskirt": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 3480,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune plateskirt in the colours of Guthix.",
-        "weight": 8.164,
+        "weight": 9.071,
+        "groups": ["equipment", "legs", "plateskirt"],
         "equipment_data": {
             "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
                 "ranged": -11
             },
@@ -96,18 +156,39 @@
                 "crush": 47,
                 "magic": -4,
                 "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Guthix_plateskirt"
         }
     },
-
     "rs:guthix_platebody": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2669,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune platebody in the colours of Guthix.",
         "weight": 9.979,
+        "groups": ["equipment", "torso", "platebody"],
         "equipment_data": {
             "equipment_slot": "torso",
+            "equipment_type": "full_top",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                },
+                "quests": {
+                    "rs:dragon_slayer": "complete"
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -30,
                 "ranged": -15
             },
@@ -118,22 +199,35 @@
                 "magic": -6,
                 "ranged": 80
             },
-            "requirements": {
-                "quests": {
-                    "rs:dragon_slayer": "complete"
-                }
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Guthix_platebody"
         }
     },
-
     "rs:zamorak_full_helm": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2657,
-        "examine": "A rune full face helmet in the colours of Zamorak.",
+        "extends": "rs:rune_god_armour_base",
+        "examine": "Rune full helmet in the colours of Zamorak.",
         "weight": 2.721,
+        "groups": ["equipment", "head", "helm"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -6,
                 "ranged": -3
             },
@@ -143,20 +237,37 @@
                 "crush": 27,
                 "magic": -1,
                 "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Zamorak_full_helm"
         }
     },
-
     "rs:zamorak_kiteshield": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2659,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune kiteshield in the colours of Zamorak.",
         "weight": 5.443,
+        "groups": ["equipment", "off_hand", "kiteshield"],
         "equipment_data": {
             "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -8,
-                "ranged": -3
+                "ranged": -2
             },
             "defensive_bonuses": {
                 "stab": 44,
@@ -164,18 +275,35 @@
                 "crush": 46,
                 "magic": -1,
                 "ranged": 46
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Zamorak_kiteshield"
         }
     },
-
     "rs:zamorak_platelegs": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2655,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune platelegs in the colours of Zamorak.",
         "weight": 9.071,
+        "groups": ["equipment", "legs", "platelegs"],
         "equipment_data": {
             "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
                 "ranged": -11
             },
@@ -185,18 +313,35 @@
                 "crush": 47,
                 "magic": -4,
                 "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Zamorak_platelegs"
         }
     },
-
     "rs:zamorak_plateskirt": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 3478,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune plateskirt in the colours of Zamorak.",
-        "weight": 8.164,
+        "weight": 9.071,
+        "groups": ["equipment", "legs", "plateskirt"],
         "equipment_data": {
             "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
                 "ranged": -11
             },
@@ -206,18 +351,39 @@
                 "crush": 47,
                 "magic": -4,
                 "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Zamorak_plateskirt"
         }
     },
-
     "rs:zamorak_platebody": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2653,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune platebody in the colours of Zamorak.",
         "weight": 9.979,
+        "groups": ["equipment", "torso", "platebody"],
         "equipment_data": {
             "equipment_slot": "torso",
+            "equipment_type": "full_top",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                },
+                "quests": {
+                    "rs:dragon_slayer": "complete"
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -30,
                 "ranged": -15
             },
@@ -228,22 +394,35 @@
                 "magic": -6,
                 "ranged": 80
             },
-            "requirements": {
-                "quests": {
-                    "rs:dragon_slayer": "complete"
-                }
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Zamorak_platebody"
         }
     },
-
     "rs:saradomin_full_helm": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2665,
-        "examine": "A rune full face helmet in the colours of Saradomin.",
+        "extends": "rs:rune_god_armour_base",
+        "examine": "Rune full helmet in the colours of Saradomin.",
         "weight": 2.721,
+        "groups": ["equipment", "head", "helm"],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -6,
                 "ranged": -3
             },
@@ -253,20 +432,37 @@
                 "crush": 27,
                 "magic": -1,
                 "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Saradomin_full_helm"
         }
     },
-
     "rs:saradomin_kiteshield": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2667,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune kiteshield in the colours of Saradomin.",
         "weight": 5.443,
+        "groups": ["equipment", "off_hand", "kiteshield"],
         "equipment_data": {
             "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -8,
-                "ranged": -3
+                "ranged": -2
             },
             "defensive_bonuses": {
                 "stab": 44,
@@ -274,18 +470,35 @@
                 "crush": 46,
                 "magic": -1,
                 "ranged": 46
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Saradomin_kiteshield"
         }
     },
-
     "rs:saradomin_platelegs": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2663,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune platelegs in the colours of Saradomin.",
         "weight": 9.071,
+        "groups": ["equipment", "legs", "platelegs"],
         "equipment_data": {
             "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
                 "ranged": -11
             },
@@ -295,18 +508,35 @@
                 "crush": 47,
                 "magic": -4,
                 "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Saradomin_platelegs"
         }
     },
-
     "rs:saradomin_plateskirt": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 3479,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune plateskirt in the colours of Saradomin.",
-        "weight": 8.164,
+        "weight": 9.071,
+        "groups": ["equipment", "legs", "plateskirt"],
         "equipment_data": {
             "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -21,
                 "ranged": -11
             },
@@ -316,18 +546,39 @@
                 "crush": 47,
                 "magic": -4,
                 "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Saradomin_plateskirt"
         }
     },
-
     "rs:saradomin_platebody": {
-        "extends": "rs:rune_god_armour_base",
         "game_id": 2661,
+        "extends": "rs:rune_god_armour_base",
         "examine": "Rune platebody in the colours of Saradomin.",
         "weight": 9.979,
+        "groups": ["equipment", "torso", "platebody"],
         "equipment_data": {
             "equipment_slot": "torso",
+            "equipment_type": "full_top",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                },
+                "quests": {
+                    "rs:dragon_slayer": "complete"
+                }
+            },
             "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
                 "magic": -30,
                 "ranged": -15
             },
@@ -338,11 +589,15 @@
                 "magic": -6,
                 "ranged": 80
             },
-            "requirements": {
-                "quests": {
-                    "rs:dragon_slayer": "complete"
-                }
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
             }
+        },
+        "metadata": {
+            "wikiId": "Saradomin_platebody"
         }
     }
 }
