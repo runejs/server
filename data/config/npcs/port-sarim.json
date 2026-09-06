@@ -1,19 +1,67 @@
 {
+    "presets": {
+        "rs:giant_rat_base": {
+            "killable": true,
+            "respawn_time": 60,
+            "skills": {
+                "hitpoints": 5,
+                "attack": 2,
+                "strength": 3,
+                "defence": 2
+            },
+            "offensive_stats": {
+                "speed": 4,
+                "attack": 0,
+                "strength": 0
+            },
+            "defensive_stats": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "combat": {
+                "type": "melee",
+                "attack_type": "stab",
+                "sounds": {
+                    "attack": 8,
+                    "defend": 7,
+                    "death": 6
+                }
+            },
+            "animations": {
+                "attack": 138,
+                "defend": 139,
+                "death": 141
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:raw_rat_meat",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ],
+            "metadata": {
+                "level": 3,
+                "wikiId": "Giant_rat"
+            }
+        }
+    },
     "rs:betty": {
         "game_id": 583
     },
     "rs:Giant_rat": {
-        "game_id": 86,
-        "drop_table": [
-            { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },
-            { "itemKey": "rs:raw_rat_meat", "frequency": "always", "amount": 1 }
-        ]
+        "extends": "rs:giant_rat_base",
+        "game_id": 86
     },
     "rs:Giant_rat_2": {
-        "game_id": 4924,
-        "drop_table": [
-            { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },
-            { "itemKey": "rs:raw_rat_meat", "frequency": "always", "amount": 1 }
-        ]
+        "extends": "rs:giant_rat_base",
+        "game_id": 4924
     }
 }

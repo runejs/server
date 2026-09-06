@@ -20,7 +20,11 @@
             "ranged": -42
         },
         "combat": {
-            "sounds": { "attack": 76, "defend": 75, "death": 74 },
+            "sounds": {
+                "attack": 76,
+                "defend": 75,
+                "death": 74
+            },
             "type": "melee",
             "attack_type": "crush",
             "retaliates": false,
@@ -52,6 +56,64 @@
         "metadata": {
             "level": 1,
             "wikiId": "Chicken"
+        }
+    },
+    "rs:cow": {
+        "game_id": 81,
+        "killable": true,
+        "respawn_time": 90,
+        "skills": {
+            "hitpoints": 8,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -15,
+            "strength": -15
+        },
+        "defensive_stats": {
+            "stab": -21,
+            "slash": -21,
+            "crush": -21,
+            "magic": -21,
+            "ranged": -21
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 260,
+                "defend": 261,
+                "death": 259
+            }
+        },
+        "animations": {
+            "attack": 59,
+            "defend": 60,
+            "death": 62
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_beef",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:cowhide",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "metadata": {
+            "level": 2,
+            "wikiId": "Cow"
         }
     }
 }

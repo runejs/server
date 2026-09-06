@@ -19,7 +19,42 @@
             }
         ],
         "skills": {
-            "hitpoints": 1
+            "hitpoints": 2,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1
+        },
+        "killable": true,
+        "respawn_time": 4,
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -47,
+            "strength": -53
+        },
+        "defensive_stats": {
+            "stab": -42,
+            "slash": -42,
+            "crush": -42,
+            "magic": -42,
+            "ranged": -42
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 8,
+                "defend": 7,
+                "death": 6
+            }
+        },
+        "animations": {
+            "attack": 240,
+            "defend": 241,
+            "death": 243
+        },
+        "metadata": {
+            "level": 1,
+            "wikiId": "Rat"
         }
     },
     "rs:dromunds_cat": {
@@ -48,7 +83,11 @@
             "ranged": 5
         },
         "combat": {
-            "sounds": { "attack": 66, "defend": 65, "death": 64 },
+            "sounds": {
+                "attack": 66,
+                "defend": 65,
+                "death": 64
+            },
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
@@ -87,7 +126,11 @@
             "ranged": 5
         },
         "combat": {
-            "sounds": { "attack": 66, "defend": 65, "death": 64 },
+            "sounds": {
+                "attack": 66,
+                "defend": 65,
+                "death": 64
+            },
             "type": "melee",
             "attack_type": "stab",
             "poison_severity": 15

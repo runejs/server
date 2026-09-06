@@ -1,5 +1,50 @@
 {
     "rs:barbarian_woman": {
-        "game_id": 17
+        "game_id": 17,
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 14,
+            "attack": 6,
+            "strength": 5,
+            "defence": 5
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 8,
+            "strength": 10
+        },
+        "defensive_stats": {
+            "stab": 1,
+            "slash": 1,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 203,
+                "defend": 367,
+                "death": 369
+            }
+        },
+        "animations": {
+            "attack": 428,
+            "defend": 430,
+            "death": 836
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "metadata": {
+            "level": 9,
+            "wikiId": "Barbarian"
+        }
     }
 }
