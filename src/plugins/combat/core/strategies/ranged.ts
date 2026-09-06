@@ -1,4 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
+import type { Player } from '@engine/world/actor/player/player';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } from '../ammunition';
@@ -8,8 +9,9 @@ import { queueHit, showBlock } from '../hits';
 import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison';
 import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
-import { playerRangedRoll, resolveSwing } from '../rolls';
+import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
+import { takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
 import { attackRangeOf, isThrownWeapon, weaponSpeedOf, wieldedWeapon } from '../weapons';
 
@@ -23,10 +25,62 @@ const NPC_BLOCK_DELAY = 20;
  */
 const LAUNCH_HEIGHT = 96;
 
+export interface ShotOptions {
+    // The animation and launch graphic of a special, in place of the style's and the ammunition's
+    animation?: number;
+    launchGraphic?: number;
+    // The roll to shoot with, in place of the player's plain ranged roll
+    roll?: (plain: MeleeRoll) => MeleeRoll;
+    // The shot cannot miss
+    guaranteed?: boolean;
+}
+
+/**
+ * One shot: the animation, the launch graphic and the projectile, the roll, the arrow spent and dropped where
+ * it struck, the block. Returns how much ammunition is left, or null when there was none to shoot.
+ */
+export const shoot = async (attacker: Player, target: Actor, options: ShotOptions = {}): Promise<number | null> => {
+    const weapon = wieldedWeapon(attacker);
+    const ammunition = weapon ? ammunitionFor(attacker, weapon) : null;
+    if (!ammunition) {
+        return null;
+    }
+
+    const { style } = selectedStyle(attacker);
+    const projectile = projectileOf(ammunition);
+    const distance = distanceToFootprint(attacker, target);
+    const delay = rangedHitDelay(distance);
+
+    attacker.playAnimation(options.animation ?? attackAnimationFor(attacker, style));
+    playFightSound([attacker, target], swingSoundOf(attacker, style));
+    attacker.playGraphics({ id: options.launchGraphic ?? projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
+    fireProjectile(attacker, target, projectile.travel, distance);
+    // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
+    const struck = target.position.copy();
+    const plain = playerRangedRoll(attacker);
+    const hit = await resolveSwing(attacker, target, options.roll ? options.roll(plain) : plain, 'ranged', delay, {
+        guaranteed: options.guaranteed,
+    });
+    hit.poison = venomOf(ammunition, RANGED_POISON_CHANCE, RANGED_POISON_PENALTY);
+    const left = spendAmmunition(attacker, ammunition);
+
+    hit.landed = () => dropSpentAmmunition(attacker, ammunition, struck);
+    queueHit(target, hit);
+    showBlock(target, delay * 30 + NPC_BLOCK_DELAY);
+    if (isNpc(target)) {
+        playFightSound([attacker], npcSoundsOf(target).defend, delay * 30 + NPC_BLOCK_DELAY);
+    }
+
+    if (left === 0 && isThrownWeapon(ammunition)) {
+        attacker.sendMessage('That was your last one!');
+    }
+    return left;
+};
+
 /**
  * A player's ranged attack: the bow's range and speed, the arrows' strength and flight, or a thrown weapon's
  * own. Rapid takes a tick off the speed; longrange adds two tiles. Out of the right arrows the fight ends,
- * with the reason said; the last dart is thrown, and then it ends.
+ * with the reason said; the last dart is thrown, and then it ends. An armed special is the shot instead.
  */
 export const ranged: AttackStrategy = {
     reach: (attacker: Actor, target: Actor): boolean => isPlayer(attacker) && withinReach(attacker, target, attackRangeOf(attacker)),
@@ -43,36 +97,17 @@ export const ranged: AttackStrategy = {
         if (!isPlayer(attacker)) {
             return false;
         }
-        const weapon = wieldedWeapon(attacker);
-        const ammunition = weapon ? ammunitionFor(attacker, weapon) : null;
-        if (!ammunition) {
+        const special = takeSpecial(attacker);
+        if (special) {
+            await special(attacker, target);
+            return;
+        }
+        const left = await shoot(attacker, target);
+        if (left === null) {
             return false;
         }
-
-        const { style } = selectedStyle(attacker);
-        const projectile = projectileOf(ammunition);
-        const distance = distanceToFootprint(attacker, target);
-        const delay = rangedHitDelay(distance);
-
-        attacker.playAnimation(attackAnimationFor(attacker, style));
-        playFightSound([attacker, target], swingSoundOf(attacker, style));
-        attacker.playGraphics({ id: projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
-        fireProjectile(attacker, target, projectile.travel, distance);
-        // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
-        const struck = target.position.copy();
-        const hit = await resolveSwing(attacker, target, playerRangedRoll(attacker), 'ranged', delay);
-        hit.poison = venomOf(ammunition, RANGED_POISON_CHANCE, RANGED_POISON_PENALTY);
-        const left = spendAmmunition(attacker, ammunition);
-
-        hit.landed = () => dropSpentAmmunition(attacker, ammunition, struck);
-        queueHit(target, hit);
-        showBlock(target, delay * 30 + NPC_BLOCK_DELAY);
-        if (isNpc(target)) {
-            playFightSound([attacker], npcSoundsOf(target).defend, delay * 30 + NPC_BLOCK_DELAY);
-        }
-
-        if (left === 0 && isThrownWeapon(ammunition)) {
-            attacker.sendMessage('That was your last one!');
+        // A thrown weapon is its own ammunition: the last one thrown ends the fight
+        if (left === 0 && isThrownWeapon(wieldedWeapon(attacker))) {
             return false;
         }
     },

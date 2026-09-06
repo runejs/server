@@ -136,12 +136,18 @@ export const playerRangedRoll = (player: Player): MeleeRoll => {
  * roll against the defender, then uniform damage on a success. A success that rolls zero is a blue splat too.
  * The delay is how many ticks the hit takes to arrive: none for a blade, the flight for an arrow.
  */
+export interface SwingOptions {
+    // The swing cannot miss: a special such as Powershot. The damage is still rolled
+    guaranteed?: boolean;
+}
+
 export const resolveSwing = async (
     attacker: Actor,
     defender: Actor,
     swing: MeleeRoll,
     combatType: CombatType,
     delay = 0,
+    options: SwingOptions = {},
 ): Promise<PendingHit> => {
     const accuracy = Math.floor(swing.attackRoll * (await modifier('accuracy', combatType, swing.attackType, attacker, defender)));
     const defence = Math.floor(
@@ -151,7 +157,7 @@ export const resolveSwing = async (
 
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
-    const accurate = randomBetween(0, accuracy) > randomBetween(0, defence);
+    const accurate = options.guaranteed || randomBetween(0, accuracy) > randomBetween(0, defence);
     if (accurate) {
         damage = Math.floor(randomBetween(0, max) * (await modifier('damage', combatType, swing.attackType, attacker, defender)));
     }
