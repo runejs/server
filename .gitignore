@@ -6,6 +6,7 @@ node_modules
 /data/saves/*.json
 /config/server-config.json
 /.harness
+/.cache
 server-config.yaml
 
 # local env files

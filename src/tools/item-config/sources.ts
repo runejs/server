@@ -84,6 +84,12 @@ export class CacheItems implements CacheLookup {
 }
 
 /**
+ * JSON has no comments, so a key starting with three underscores is one: `"___animations": "not yet watched"`.
+ * The loader skips such a key at the top level (no game_id) and ignores it inside an item, and so does the scan.
+ */
+export const isComment = (key: string): boolean => key.startsWith('___');
+
+/**
  * data/config/items as files. The server's loader flattens every file into one map and keeps the last definition
  * of a repeated key without a word; this scanner keeps the file each entry came from so duplicates can be reported.
  */
@@ -121,6 +127,9 @@ export class ConfigFolder {
                 continue;
             }
             for (const [key, value] of Object.entries(parsed)) {
+                if (isComment(key)) {
+                    continue;
+                }
                 if (key === 'presets') {
                     for (const [presetKey, preset] of Object.entries(value as ItemPresetConfiguration)) {
                         result.presets.push({ key: presetKey, file, config: preset, preset: true });

@@ -75,6 +75,13 @@ describe('writeItem', () => {
         expect(folder.scan().presets).toEqual([{ key: 'rs:dagger_base', file: 'daggers.json', config: { tradable: true }, preset: true }]);
     });
 
+    it('ignores ___ comment keys when scanning', () => {
+        writeFileSync(join(root, 'notes.json'), '{\n    "___about": "bows that need watching",\n    "rs:thing": { "game_id": 7 }\n}\n');
+        const scan = folder.scan();
+        expect(scan.items.map(item => item.key)).toEqual(['rs:bronze_dagger', 'rs:thing']);
+        expect(scan.problems).toEqual([]);
+    });
+
     it('rejects paths outside the folder and non-JSON names', () => {
         expect(() => writeItem(folder, folder.scan(), { file: '../x.json', key: 'rs:x', config: {} })).toThrow(/relative to/);
         expect(() => writeItem(folder, folder.scan(), { file: 'x.md', key: 'rs:x', config: {} })).toThrow(/relative to/);

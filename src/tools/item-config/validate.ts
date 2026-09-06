@@ -1,4 +1,5 @@
 import type { EquipmentSlot, EquipmentType, ItemConfiguration } from '@engine/config/item-config';
+import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
 import { gameIdOwners } from './sources';
 import type { CacheLookup, CombatStyles, ScanResult } from './types';
@@ -104,15 +105,22 @@ export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles:
             error(file, key, 'No game_id and no variations; the loader skips it.');
         }
         checkGameId(config.game_id, key, file);
+        for (const preset of [config.extends ?? []].flat()) {
+            if (!presetKeys.has(preset)) {
+                error(file, key, `Extends ${preset}, which no presets block defines.`);
+            }
+        }
+        // Equipment is judged as the loader will see it: the item over its presets, a variation over its base.
+        const resolved = withPresets(config);
         for (const variation of config.variations ?? []) {
             const variationKey = variation.suffix ? `${key}:${variation.suffix}` : key;
             if (variation.game_id === undefined) {
                 error(file, variationKey, 'Variation without a game_id; the loader skips it.');
             }
             checkGameId(variation.game_id, variationKey, file);
-            checkItem(variation, variationKey, file);
+            checkItem(deepMerge(variation, resolved), variationKey, file);
         }
-        checkItem(config, key, file);
+        checkItem(resolved, key, file);
     }
 
     for (const { key, file, config } of scan.presets) {
@@ -127,22 +135,22 @@ export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles:
         }
     }
 
-    function checkItem(config: ItemConfiguration, key: string, file: string): void {
-        for (const preset of [config.extends ?? []].flat()) {
-            if (!presetKeys.has(preset)) {
-                error(file, key, `Extends ${preset}, which no presets block defines.`);
+    function withPresets(config: ItemConfiguration): ItemConfiguration {
+        let resolved = config;
+        for (const presetKey of [config.extends ?? []].flat()) {
+            const preset = scan.presets.find(entry => entry.key === presetKey);
+            if (preset) {
+                resolved = deepMerge(resolved, preset.config);
             }
         }
-        if (config.equippable && !config.equipment_data && !inheritsEquipment(config)) {
+        return resolved;
+    }
+
+    function checkItem(config: ItemConfiguration, key: string, file: string): void {
+        if (config.equippable && !config.equipment_data) {
             warning(file, key, 'Equippable without equipment_data; equipping it puts it in no slot.');
         }
         checkEquipment(config, key, file);
-    }
-
-    function inheritsEquipment(config: ItemConfiguration): boolean {
-        return [config.extends ?? []]
-            .flat()
-            .some(presetKey => scan.presets.find(preset => preset.key === presetKey)?.config.equipment_data);
     }
 
     function checkEquipment(config: ItemConfiguration, key: string, file: string): void {
@@ -166,6 +174,10 @@ export const validateScan = (scan: ScanResult, cache: CacheLookup, combatStyles:
         }
         const weapon = equipment.weapon_info;
         if (!weapon) {
+            return;
+        }
+        if (weapon.style === undefined) {
+            error(file, key, 'weapon_info without a style, on the item or a preset.');
             return;
         }
         const table = combatStyles[weapon.style];

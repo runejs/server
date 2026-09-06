@@ -74,7 +74,8 @@ export class ItemConfigTool {
         }
         const config = key ? this.findEntry(scan, key) : null;
         if (id === null && config) {
-            id = config.config.game_id ?? this.variationId(scan, key as string);
+            // A variation key (rs:x:suffix) owns its own id; the base entry's id is the fallback for the base key.
+            id = this.variationId(scan, key as string) ?? config.config.game_id ?? null;
         }
         const loaded = await loadItemConfigurations(this.folder.root);
         return {
@@ -103,12 +104,16 @@ export class ItemConfigTool {
         });
     }
 
-    public async searchWiki(query: string, limit = 25): Promise<{ id: number; name: string; inCache: boolean }[]> {
+    /**
+     * `duplicate` is the wiki's own flag for a record that repeats another item's name, such as the heraldic
+     * kiteshields; the one hit without it is the item a name usually means.
+     */
+    public async searchWiki(query: string, limit = 25): Promise<{ id: number; name: string; inCache: boolean; duplicate: boolean }[]> {
         const needle = query.toLowerCase();
-        const hits: { id: number; name: string; inCache: boolean }[] = [];
+        const hits: { id: number; name: string; inCache: boolean; duplicate: boolean }[] = [];
         for (const entry of await this.wiki.index()) {
             if (entry.name.toLowerCase().includes(needle)) {
-                hits.push({ id: entry.id, name: entry.name, inCache: this.cache.get(entry.id) !== null });
+                hits.push({ id: entry.id, name: entry.name, inCache: this.cache.get(entry.id) !== null, duplicate: entry.duplicate });
                 if (hits.length >= limit) {
                     break;
                 }

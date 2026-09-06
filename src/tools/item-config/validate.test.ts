@@ -141,6 +141,43 @@ describe('validateScan', () => {
         ]);
     });
 
+    it('judges equipment as the item merged over its preset', () => {
+        const presets = [
+            {
+                key: 'rs:bow_base',
+                file: 'bows.json',
+                preset: true,
+                config: {
+                    equippable: true,
+                    equipment_data: {
+                        equipment_slot: 'main_hand' as const,
+                        weapon_info: { style: 'dagger' as const, animations: { attack: { stab: 1, slash: 2 }, block: 3 } },
+                    },
+                },
+            },
+        ];
+        const result = validateScan(
+            scan(
+                [
+                    item('rs:bow', 'bows.json', {
+                        game_id: 1,
+                        extends: 'rs:bow_base',
+                        // The slot comes from the preset; the type still requires it on the item, so the cast.
+                        equipment_data: { weapon_info: { attack_range: 7 } } as never,
+                    }),
+                    item('rs:styleless', 'bows.json', {
+                        game_id: 2,
+                        equipment_data: { equipment_slot: 'main_hand', weapon_info: {} as never },
+                    }),
+                ],
+                presets,
+            ),
+            cache,
+            combatStyles,
+        );
+        expect(messages(result)).toEqual(['weapon_info without a style, on the item or a preset.']);
+    });
+
     it('surfaces scan problems and the 2h slot', () => {
         const result = validateScan(
             scan(

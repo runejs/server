@@ -1,52 +1,28 @@
 /**
- * Merge two objects or arrays, first object takes priority in case where the values cannot be merged
- * @param objectA
- * @param objectB
- * @return objectC combination of objectA and objectB
+ * Merge two values, the first taking priority: a field objectA sets to anything but undefined or null wins, so
+ * `false` and `0` are values, not gaps; objectB fills in what objectA leaves out; nested objects merge the same
+ * way; arrays are unioned. The item loader lays a preset under an item and a base item under its variations.
+ * @param objectA The value whose fields win.
+ * @param objectB The value that fills the gaps.
  */
 export function deepMerge<T>(objectA: T, objectB: T): T {
-    if (!objectA) {
+    if (objectA === undefined || objectA === null) {
         return objectB;
     }
-    if (!objectB) {
+    if (objectB === undefined || objectB === null) {
         return objectA;
     }
-    if (Array.isArray(objectA)) {
-        return [...new Set([...(objectA as any), ...(objectB as any)])] as any;
+    if (Array.isArray(objectA) || Array.isArray(objectB)) {
+        const first: unknown[] = Array.isArray(objectA) ? objectA : [objectA];
+        const second: unknown[] = Array.isArray(objectB) ? objectB : [objectB];
+        return [...new Set([...first, ...second])] as T;
     }
-    if (typeof objectA === 'object') {
-        const newObject: T = { ...objectA };
-        const keys = [...new Set([...Object.keys(objectA), ...Object.keys(objectB)])];
-        keys.forEach(key => {
-            if (!objectA[key]) {
-                newObject[key] = objectB[key];
-                return;
-            }
-            if (!objectB[key]) {
-                newObject[key] = objectA[key];
-            }
-            if (Array.isArray(objectA[key])) {
-                if (!Array.isArray(objectB[key])) {
-                    newObject[key] = [...objectA[key], objectB[key]];
-                    return;
-                }
-                newObject[key] = deepMerge(objectA[key], objectB[key]);
-                return;
-            }
-            if (Array.isArray(objectB[key])) {
-                if (!Array.isArray(objectA[key])) {
-                    newObject[key] = [...objectB[key], objectA[key]];
-                    return;
-                }
-                console.error('Something is wrong with deepmerger', key, objectA, objectB);
-            }
-            if (typeof objectA[key] === 'object' || typeof objectB === 'object') {
-                newObject[key] = deepMerge(objectA[key], objectB[key]);
-                return;
-            }
-            newObject[key] = objectA[key];
-        });
-        return newObject;
+    if (typeof objectA === 'object' && typeof objectB === 'object') {
+        const merged: Record<string, unknown> = { ...(objectA as Record<string, unknown>) };
+        for (const key of Object.keys(objectB as Record<string, unknown>)) {
+            merged[key] = deepMerge(merged[key], (objectB as Record<string, unknown>)[key]);
+        }
+        return merged as T;
     }
     return objectA;
 }
