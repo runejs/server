@@ -1,0 +1,47 @@
+{
+    "boss:sir_mordred": {
+        "npc": "rs:sir_mordred",
+        "name": "Sir Mordred",
+        "spawn": { "dx": 3, "dy": 0 },
+        "arena": { "radiusChunks": 1, "sealed": true },
+        "phases": [
+            { "from": 100, "shout": "You'll not leave this keep alive!" },
+            {
+                "from": 66,
+                "shout": "Mother! Put out the lights!",
+                "darkness": { "level": 3, "lessenedBy": ["rs:lit_black_candle"] },
+                "hazards": [
+                    {
+                        "warnGraphic": 86,
+                        "impactGraphic": 60,
+                        "target": "around-player",
+                        "tiles": 3,
+                        "every": 6,
+                        "warning": 2,
+                        "damage": [2, 6],
+                        "message": "Dust trickles from the ceiling..."
+                    }
+                ]
+            },
+            {
+                "from": 33,
+                "shout": "To me, my knights!",
+                "darkness": { "level": 2, "lessenedBy": ["rs:lit_black_candle"] },
+                "adds": [{ "npc": "rs:renegade_knight", "count": 2 }],
+                "hazards": [
+                    {
+                        "warnGraphic": 86,
+                        "impactGraphic": 60,
+                        "target": "arena",
+                        "tiles": 5,
+                        "every": 5,
+                        "warning": 2,
+                        "damage": [3, 8],
+                        "message": "The ceiling groans..."
+                    }
+                ]
+            }
+        ],
+        "defeated": "Mother... forgive me..."
+    }
+}
