@@ -1,0 +1,56 @@
+{
+    "id": "arthur_coconuts",
+    "entry": {
+        "after": {
+            "beat": "arthur_intro",
+            "option": "coconuts"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "Ah. That will be my horse."
+        },
+        {
+            "who": "player",
+            "emote": "WONDERING",
+            "text": "I don't see a horse."
+        },
+        {
+            "who": "npc",
+            "emote": "SAD",
+            "text": "No. Nobody in Camelot owns a horse. The stables went to pay for the Round Table, which needed a surprising amount of sanding."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "But a king cannot simply walk in. One must arrive. Hence the coconuts."
+        },
+        {
+            "who": "text",
+            "text": "Somewhere behind a pillar, someone clops twice, hopefully."
+        }
+    ],
+    "options": [
+        {
+            "id": "source",
+            "text": "Where does anyone get coconuts round here?"
+        },
+        {
+            "id": "three",
+            "text": "You said they found the Grail three times?",
+            "goto": "arthur_three"
+        },
+        {
+            "id": "help",
+            "text": "I could help you work out which grail is real.",
+            "goto": "arthur_accept"
+        },
+        {
+            "id": "bye",
+            "text": "I'll leave you to your horse.",
+            "end": true
+        }
+    ]
+}
