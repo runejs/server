@@ -36,8 +36,10 @@ context pack, even if you remember the quest.
   has truly moved on. A beat that answers a side question should not move the act.
 - A fight: the effect `{ "fight": true, "as": "<npc key>" }` makes the cast member attack the player, as an NPC
   that can fight when it cannot itself (a knight of the Round Table as `rs:black_knight` or `rs:renegade_knight`).
-  The beat must have no options. When the player wins, the cast member yields (it does not die) and the trigger
-  `{ "defeat": "<role>" }` plays: write that beat too when you start a fight, or the player meets a stock "I yield".
+  The beat must have no options. The fight happens in a private arena: the screen fades, the player faces a copy
+  of the cast member nobody else sees, and fades back when it is over. When the player wins, the cast member yields
+  (it does not die) and the trigger `{ "defeat": "<role>" }` plays: write that beat too when you start a fight, or
+  the player meets a stock "I yield". If the player loses, nothing in the quest changes and they can try again.
 - `journal`: one sentence from the player's side, only when the story changed.
 - Homage and parody are welcome: references, in-jokes, short iconic quotes. No long verbatim passages, no retold
   copyrighted plots, no copyrighted character playing themselves.
