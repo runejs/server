@@ -1,5 +1,5 @@
 import type { commandActionHandler } from '@engine/action/pipe/player-command.action';
-import { findNpc } from '@engine/config/config-handler';
+import { findNpc, npcIdMap } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { activeWorld } from '@engine/world';
@@ -13,7 +13,9 @@ const action: commandActionHandler = ({ player, args }) => {
         npcKey = parseInt(npcKey, 10);
     }
 
-    if (typeof npcKey === 'string') {
+    // A configured NPC is found by its key or its game id alike, so it can fight; an id the server has no config
+    // for spawns from the cache alone
+    if (typeof npcKey === 'string' || npcIdMap[npcKey]) {
         npcDetails = findNpc(npcKey);
         npcKey = npcDetails.gameId;
     }
@@ -22,7 +24,7 @@ const action: commandActionHandler = ({ player, args }) => {
 
     const npc = new Npc(
         npcDetails ? npcDetails : npcKey,
-        new NpcSpawn(npcDetails?.key ? npcDetails.key : `unknown-${npcKey}`, player.position.clone(), movementRadius, 'WEST'),
+        new NpcSpawn(npcDetails?.key ? npcDetails.key : `unknown-${npcKey}`, player.position.clone(), movementRadius, 'WEST', false),
         player.instance,
     );
 

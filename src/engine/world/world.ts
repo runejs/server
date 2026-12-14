@@ -458,25 +458,55 @@ export class World {
         });
     }
 
+    /**
+     * Adds an NPC to the world at run time. It stands in the given instance, seen only by the players in it, and
+     * does not come back when it dies unless `respawns` says so: the spawn files are what fill the world for good.
+     */
     public async spawnNpc(
         npcKey: string | number,
         position: Position,
         face: Direction,
         movementRadius: number = 0,
         instanceId: string = activeWorld.globalInstance.instanceId,
+        { respawns = false }: { respawns?: boolean } = {},
     ): Promise<Npc> {
         if (!npcKey) {
             throw new Error('NPC key must be provided.');
         }
 
+        const instance = this.findInstance(instanceId);
+        if (!instance) {
+            throw new Error(`No instance ${instanceId} to spawn ${npcKey} in.`);
+        }
         const npcData = findNpc(npcKey);
-        const npc = new Npc(npcData, new NpcSpawn(npcData.key ? npcData.key : `unknown_${npcData}`, position, movementRadius, face));
-
-        // TODO (jkm) this function doesn't use the passed in `instanceId`!
+        const spawn = new NpcSpawn(npcData.key ? npcData.key : `unknown_${npcData.gameId}`, position, movementRadius, face, respawns);
+        const npc = new Npc(npcData, spawn, instance === this.globalInstance ? null : instance);
 
         await this.registerNpc(npc);
 
         return npc;
+    }
+
+    /**
+     * The instance with the given id: the global one, or one an online player stands in or owns. Instances have no
+     * registry of their own; a player's is the only kind content makes.
+     */
+    public findInstance(instanceId: string): WorldInstance | null {
+        if (instanceId === this.globalInstance.instanceId) {
+            return this.globalInstance;
+        }
+        for (const player of this.playerList) {
+            if (!player) {
+                continue;
+            }
+            if (player.instance.instanceId === instanceId) {
+                return player.instance;
+            }
+            if (player.personalInstance.instanceId === instanceId) {
+                return player.personalInstance;
+            }
+        }
+        return null;
     }
 
     public spawnScenery(): void {

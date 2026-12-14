@@ -16,12 +16,12 @@ import type { SkillName } from './skills';
  */
 export class Npc extends Actor {
     public readonly uuid: string;
-    public readonly options: string[];
+    public options: string[];
     public readonly initialPosition: Position;
-    public readonly key: string;
-    public readonly varbitId: number = -1;
-    public readonly settingId: number = -1;
-    public readonly childrenIds?: number[];
+    public key: string;
+    public varbitId: number = -1;
+    public settingId: number = -1;
+    public childrenIds?: number[];
     public parent?: Npc;
     public id: number;
     /**
@@ -65,6 +65,14 @@ export class Npc extends Actor {
             this.faceDirection = directionData[npcSpawn.faceDirection].index;
         }
 
+        this.applyDetails(npcDetails);
+    }
+
+    /**
+     * Takes on what a definition says: the server config's id, level, options and skills, then the cache's name,
+     * options and movement animations.
+     */
+    private applyDetails(npcDetails: NpcDetails | number): void {
         if (typeof npcDetails === 'number') {
             this.id = npcDetails;
         } else {
@@ -102,6 +110,19 @@ export class Npc extends Actor {
         }
     }
 
+    /**
+     * Becomes another NPC altogether, as the game's `npc_changetype` does: its key, and with it the config every
+     * plugin reads (combat, options, drops), its look, level and skills, at full hitpoints. Where it stands, its
+     * instance and its spawn stay. Content then tells whoever needs to know; the combat library's `turnOn` does it
+     * for a fight. `transformInto` changes the look alone.
+     */
+    public changeType(npcKey: string): void {
+        const npcDetails = findNpc(npcKey);
+        this.key = npcDetails.key ?? npcKey;
+        this.applyDetails(npcDetails);
+        this.updateFlags.appearanceUpdateRequired = true;
+    }
+
     public async init(): Promise<void> {
         super.init();
 
@@ -136,9 +157,9 @@ export class Npc extends Actor {
             this.quadtreeKey = null;
         }
 
-        if (respawn) {
+        if (respawn && this.npcSpawn.respawns) {
             const npcDetails = findNpc(this.id);
-            activeWorld.scheduleNpcRespawn(new Npc(npcDetails, this.npcSpawn));
+            activeWorld.scheduleNpcRespawn(new Npc(npcDetails, this.npcSpawn, this._instance));
         }
     }
 

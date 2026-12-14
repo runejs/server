@@ -16,12 +16,24 @@ export class NpcSpawn {
     public spawnPosition: Position;
     public movementRadius: number;
     public faceDirection: Direction;
+    /**
+     * Whether an NPC from this spawn comes back after it dies. The spawn files' NPCs do; one that content adds at
+     * run time (a quest's foe, an admin's test subject) does not, as the game's `npc_add` does not.
+     */
+    public respawns: boolean;
 
-    public constructor(npcKey: string, spawnPosition: Position, movementRadius: number = 0, faceDirection: Direction = 'WEST') {
+    public constructor(
+        npcKey: string,
+        spawnPosition: Position,
+        movementRadius: number = 0,
+        faceDirection: Direction = 'WEST',
+        respawns: boolean = true,
+    ) {
         this.npcKey = npcKey;
         this.spawnPosition = spawnPosition;
         this.movementRadius = movementRadius;
         this.faceDirection = faceDirection;
+        this.respawns = respawns;
     }
 }
 
