@@ -5,14 +5,14 @@ import type { Player } from '@engine/world/actor/player/player';
 
 export default {
     opcode: 207,
-    size: -3,
+    // A size byte, then the recipient's name as a long and the packed text
+    size: -1,
     handler: (player: Player, packet: PacketData) => {
         const { buffer } = packet;
 
-        buffer.get('byte'); // junk
         const nameLong = BigInt(buffer.get('long'));
         const username = longToString(nameLong).toLowerCase();
-        const messageLength = buffer.length - 9;
+        const messageLength = buffer.length - 8;
         const messageBytes = new Array(messageLength);
         for (let i = 0; i < messageLength; i++) {
             messageBytes[i] = buffer[buffer.readerIndex + i];

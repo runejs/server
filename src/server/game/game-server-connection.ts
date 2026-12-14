@@ -1,5 +1,6 @@
 import type { Socket } from 'net';
 
+import { CLIENT_PACKET_SIZES } from '@engine/net/client-packet-sizes';
 import { handlePacket, incomingPackets } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
@@ -49,8 +50,12 @@ export class GameServerConnection {
             this.activePacketId = this.activeBuffer.get('byte', 'u');
             this.activePacketId = (this.activePacketId - inCipher.rand()) & 0xff;
             const incomingPacket = incomingPackets.get(this.activePacketId);
+            const clientSize = CLIENT_PACKET_SIZES.get(this.activePacketId);
             if (incomingPacket) {
                 this.activePacketSize = incomingPacket.size;
+            } else if (clientSize !== undefined) {
+                // A message the client sends but nothing here handles: read past it, and stay in step
+                this.activePacketSize = clientSize;
             } else {
                 this.activePacketSize = -3;
             }
@@ -87,7 +92,9 @@ export class GameServerConnection {
             this.activeBuffer.readerIndex += this.activePacketSize;
         }
 
-        if (!handlePacket(this.player, this.activePacketId, this.activePacketSize, packetData)) {
+        if (!incomingPackets.has(this.activePacketId) && CLIENT_PACKET_SIZES.has(this.activePacketId)) {
+            logger.info(`Unhandled client packet ${this.activePacketId} (${this.activePacketSize} bytes) skipped.`);
+        } else if (!handlePacket(this.player, this.activePacketId, this.activePacketSize, packetData)) {
             logger.error(
                 `Player packets out of sync for ${this.player.username}, resetting packet buffer...`,
                 `If you're seeing this, there's a packet that needs fixing. :)`,
