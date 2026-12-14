@@ -1,13 +1,13 @@
 import { type Server, type Socket, createServer } from 'net';
 import { createInterface } from 'readline';
 
+import { activeWorld } from '@engine/world';
 import { type Player, Rights } from '@engine/world/actor/player/player';
+import { playerExists, saveDirectory } from '@engine/world/actor/player/player-data';
 import type { SkillName } from '@engine/world/actor/skills';
 import type { Direction } from '@engine/world/direction';
 import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
-import { activeWorld } from '@engine/world';
-import { playerExists, saveDirectory } from '@engine/world/actor/player/player-data';
 import { type PlayerPlacement, writePlacedSave } from '@harness/save';
 import { playerTruth } from '@harness/truth';
 import { logger } from '@runejs/common';
@@ -123,6 +123,17 @@ export const handleAdminRequest = async (request: AdminRequest): Promise<unknown
             player.skills.setExp(skill, exp);
             player.outgoingPackets.updateSkill(player.skills.getSkillId(skill), level, exp);
             return { skill, level, exp };
+        }
+        case 'run_energy': {
+            // energy: hundredths of a percent, 0 to 10000 (the game's cap); unlimited: running costs nothing
+            const player = requirePlayer(request.username);
+            if (typeof request.unlimited === 'boolean') {
+                player.unlimitedRun = request.unlimited;
+            }
+            if (typeof request.energy === 'number') {
+                player.setRunEnergy(request.energy);
+            }
+            return { energy: player.runEnergy, unlimited: player.unlimitedRun };
         }
         case 'teleport': {
             const player = requirePlayer(request.username);

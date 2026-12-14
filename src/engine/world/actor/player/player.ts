@@ -1,6 +1,6 @@
-import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import EventEmitter from 'events';
 import type { AddressInfo, Socket } from 'net';
+import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
 import {
@@ -515,8 +515,27 @@ export class Player extends Actor {
         return this._runEnergy;
     }
 
+    /**
+     * Running costs nothing: an operator's grant, kept with the player's save. Energy stays full.
+     */
+    public get unlimitedRun(): boolean {
+        return this.savedMetadata.unlimitedRun === true;
+    }
+
+    public set unlimitedRun(unlimited: boolean) {
+        if (unlimited) {
+            this.savedMetadata.unlimitedRun = true;
+            this.setRunEnergy(FULL_RUN_ENERGY);
+        } else {
+            delete this.savedMetadata.unlimitedRun;
+        }
+    }
+
     private updateRunEnergy(): void {
         const ran = this.runDirection !== -1;
+        if (ran && this.unlimitedRun) {
+            return;
+        }
         if (ran) {
             const weight = Math.min(Math.max(this._carryWeight, 0), RUN_WEIGHT_CAP_KG);
             this.setRunEnergy(this._runEnergy - (RUN_ENERGY_COST + Math.floor((RUN_ENERGY_COST * weight) / RUN_WEIGHT_CAP_KG)));

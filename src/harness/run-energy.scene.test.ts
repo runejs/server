@@ -1,3 +1,4 @@
+import { handleAdminRequest } from '@server/admin/admin-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -84,5 +85,47 @@ describe('the whip on another player', () => {
         }
         expect(second()).toBe(SECOND_ENERGY - 10);
         expect(scene.truth().player.runEnergy).toBe(FIRST_ENERGY + 10);
+    });
+});
+
+/**
+ * An operator's grant: with unlimited running, the admin channel's run_energy fills the energy and running stops
+ * costing any; taken away, running spends it again.
+ */
+describe('unlimited running', () => {
+    const START = { x: 3090, y: 3530 };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 53 });
+        scene.placePlayer({ at: START, runEnergy: 1000, settings: { runEnabled: true } });
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('fills the energy and keeps it full however far the player runs', async () => {
+        expect(await handleAdminRequest({ op: 'run_energy', username: scene.username, unlimited: true })).toEqual({
+            energy: 10000,
+            unlimited: true,
+        });
+        await player.walkTo(START.x, START.y + 18);
+        await time.advance(12);
+        // The scene's view of the player gives run energy as the client shows it, in percent
+        expect(scene.truth().player.runEnergy).toBe(100);
+    });
+
+    it('spends energy again once the grant is taken away', async () => {
+        await handleAdminRequest({ op: 'run_energy', username: scene.username, unlimited: false });
+        await player.walkTo(START.x, START.y);
+        await time.advance(12);
+        expect(scene.truth().player.runEnergy).toBeLessThan(100);
     });
 });
