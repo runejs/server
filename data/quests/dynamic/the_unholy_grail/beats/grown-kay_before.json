@@ -1,0 +1,50 @@
+{
+    "id": "kay_before",
+    "entry": {
+        "on": {
+            "talk": "kay"
+        },
+        "acts": [
+            0
+        ],
+        "when": []
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "ANGRY",
+            "text": "If you're after the pies, I've counted them. Twice."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "I'm not after the pies."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "That's what Gawain said. Then the count came out one short and he had crumbs in his scratches."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "If you want to be useful, the King's in the throne room asking every stranger about grails. Tell him mine's the real one."
+        }
+    ],
+    "options": [
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "pie",
+            "text": "Could I have a pie?"
+        },
+        {
+            "id": "bye",
+            "text": "Goodbye, Sir Kay.",
+            "end": true
+        }
+    ]
+}

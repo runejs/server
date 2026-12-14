@@ -1,0 +1,48 @@
+{
+    "id": "gawain_hermit",
+    "entry": {
+        "after": {
+            "beat": "gawain_first",
+            "option": "hermit"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "Give it back? He as good as gave it to me! When I told him what it was, he dropped it and ran off into the hills, shouting."
+        },
+        {
+            "who": "player",
+            "emote": "SKEPTICAL",
+            "text": "Shouting what?"
+        },
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "Something about his lunch. Holy men are like that. Very spiritual."
+        },
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "Once the King has had a look, I'll take it back to him myself. With the soup, if there's any left. I've been very good about the soup."
+        }
+    ],
+    "options": [
+        {
+            "id": "take",
+            "text": "May I take it to the King?",
+            "goto": "gawain_gives"
+        },
+        {
+            "id": "soup",
+            "text": "There's soup in it.",
+            "goto": "gawain_soup"
+        },
+        {
+            "id": "bye",
+            "text": "I'll leave you to bleed.",
+            "end": true
+        }
+    ]
+}
