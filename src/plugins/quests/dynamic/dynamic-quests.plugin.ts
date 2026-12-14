@@ -484,8 +484,8 @@ registerAdminOp('dq_observations', request => {
 });
 registerAdminOp('dq_settle', request => {
     const verdict = text(request, 'verdict');
-    if (verdict !== 'ignored' && verdict !== 'acted') {
-        throw new Error('verdict is "ignored" or "acted"');
+    if (verdict !== 'ignored' && verdict !== 'acted' && verdict !== 'uninteresting') {
+        throw new Error('verdict is "ignored", "acted" or "uninteresting"');
     }
     return observations.settle(text(request, 'quest'), text(request, 'key'), verdict, text(request, 'note'));
 });

@@ -19,13 +19,14 @@ you merge it. You decide what the quest becomes.
      a tale that mentions horses in a world without them should let the player ask "What's a horse?". Leave the new
      option open so a game master writes the answer. Keep the old option ids, so nothing that follows them breaks.
 3. Call `dq_observations` for {{quest}}. The quest listens in its areas (`world`): what players do there that no
-   beat answers is recorded, never answered on the spot. `signals` are the things repeated in enough separate play
-   sessions since you last looked. For each, decide, then settle it with `dq_settle`:
+   beat answers is recorded, never answered on the spot. `signals` are the interactions you have not seen yet, and
+   players standing just outside an area in several sessions. For each, decide, then settle it with `dq_settle`:
    - **NPCs outside the cast** signal on every interaction: weigh each one. Does the player's interest in this NPC
      point somewhere the story could go (a knight of the Round Table in Camelot, a guard at the gate)? Say so, with
      who and why, in your turn's last message; settle it "acted" if you proposed something, "ignored" if not.
-   - **Objects** signal only when several sessions return to the same one. Which objects matter, and where, is your
-     decision: most should stay ordinary, since a world where every bookcase reacts is noise.
+   - **Objects** signal on every interaction too. Which objects matter, and where, is your decision: most should stay
+     ordinary, since a world where every bookcase reacts is noise. Settle an ordinary one "uninteresting" and it
+     never signals again; "ignored" only quiets it until the next interaction. Keep the ones the story points at.
    - **Grow or shrink an area** (`dq_area`) when visits and actions show players going just outside it
      (`inside: false`) or never using a part of it. Keep corners on chunk edges.
    - The cast and the saga are the user's to approve, so you propose additions to them rather than make them.

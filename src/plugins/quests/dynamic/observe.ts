@@ -5,10 +5,11 @@ import type { Area, World } from './schema';
 
 /**
  * What players do in a quest's areas, recorded for the keeper and never answered on the spot; the director wakes
- * the keeper when something becomes a signal. Anything done to an NPC outside the cast (talking to it, using an item
- * on it, killing it) signals every time it happens again: the keeper weighs every such NPC. Objects and the rest
- * signal only once enough separate play sessions repeat them (clicking one thing five times is one session), since
- * which objects matter, and where, is the keeper's decision and most of them should stay ordinary.
+ * the keeper when something becomes a signal. Every interaction is one: with an NPC outside the cast, an object, an
+ * item on the ground, again after the keeper has looked. Which objects matter, and where, is the keeper's decision:
+ * it marks one `uninteresting` and that object never signals again. NPCs cannot be marked so: they always wake it.
+ * Standing just outside an area signals only once enough separate play sessions do it, since that is about where
+ * people go, not what they touch.
  *
  * Activity just outside an area is recorded too, marked `inside: false`: it is how the keeper sees that players go
  * further than the area reaches, and redraws it.
@@ -42,7 +43,7 @@ const Settled = z.strictObject({
     sessions: z.int(),
     /** The times counted when the keeper settled it: an NPC signals again on the next one. */
     count: z.int().optional(),
-    verdict: z.enum(['ignored', 'acted']),
+    verdict: z.enum(['ignored', 'acted', 'uninteresting']),
     note: z.string(),
     at: z.number(),
 });
@@ -69,7 +70,13 @@ const Entry = z.strictObject({
 });
 export type ObservationEntry = z.infer<typeof Entry>;
 
-const LogFile = z.strictObject({ entries: z.array(Entry) });
+const LogFile = z.strictObject({
+    entries: z.array(Entry),
+    /** Objects the keeper marked uninteresting, as `<area>|<target>`: they never signal again, whatever is done to them. */
+    quiet: z.array(z.string()).optional(),
+});
+
+export type Verdict = 'ignored' | 'acted' | 'uninteresting';
 
 /** How far outside an area activity still counts, as `inside: false`: two chunks. */
 export const AREA_MARGIN = 16;
@@ -114,15 +121,21 @@ export const freshSessions = (entry: ObservationEntry): number => entry.sessions
 /** Done to an NPC outside the cast: a config key target (objects are ids, items are picked up or dropped). */
 const toNpc = (entry: ObservationEntry): boolean => ['npc', 'use', 'kill'].includes(entry.kind) && entry.target.startsWith('rs:');
 
-/** NPCs signal on every new interaction since the keeper settled them; the rest once `after` new sessions repeat them. */
-const isSignal = (entry: ObservationEntry, after: number): boolean => {
-    if (!signals(entry)) {
+/** What an uninteresting mark silences: the target in its area, whatever is done to it. */
+const quietKey = (entry: ObservationEntry): string => `${entry.area}|${entry.target}`;
+
+/**
+ * Every new interaction since the keeper settled it is a signal, unless its object is marked uninteresting; standing
+ * just outside an area, once `after` new sessions have.
+ */
+const isSignal = (entry: ObservationEntry, after: number, quiet: Set<string>): boolean => {
+    if (!signals(entry) || quiet.has(quietKey(entry))) {
         return false;
     }
-    if (toNpc(entry)) {
-        return entry.count > (entry.settled?.count ?? 0);
+    if (entry.kind === 'visit') {
+        return freshSessions(entry) >= after;
     }
-    return freshSessions(entry) >= after;
+    return entry.count > (entry.settled?.count ?? 0);
 };
 
 export interface Signal {
@@ -133,6 +146,7 @@ export interface Signal {
 /** The observation log of every quest, one file per quest: `<staging>/<quest>/observations.json`. */
 export class ObservationLog {
     private readonly logs = new Map<string, Map<string, ObservationEntry>>();
+    private readonly quiet = new Map<string, Set<string>>();
 
     public constructor(
         private readonly fileFor: (questId: string) => string,
@@ -189,9 +203,8 @@ export class ObservationLog {
         }
         entries.set(key, entry);
 
-        // Another click by the same session changes nothing the keeper decides on, except for an NPC, which signals
-        // on every interaction.
-        if (added || entry.count === 1 || toNpc(entry)) {
+        // Every interaction can be a signal, so it is kept; standing somewhere matters only once per session.
+        if (entry.kind !== 'visit' || added) {
             this.write(questId);
         }
         return entry;
@@ -203,21 +216,31 @@ export class ObservationLog {
     }
 
     /**
-     * What the keeper should look at: an NPC interaction it has not seen yet, or anything else repeated in at least
-     * `signalAfter` sessions since it last settled it.
+     * What the keeper should look at: every interaction it has not seen yet, except with objects it marked
+     * uninteresting; and standing just outside an area in at least `signalAfter` sessions since it last looked.
      */
     public signals(questId: string, world: World): Signal[] {
         const after = world.signalAfter ?? DEFAULT_SIGNAL_AFTER;
+        const quiet = this.quietOf(questId);
         return this.entries(questId)
-            .filter(entry => isSignal(entry, after))
+            .filter(entry => isSignal(entry, after, quiet))
             .map(entry => ({ quest: questId, entry }));
     }
 
-    /** The keeper has looked at an entry: it stays quiet until as many new sessions repeat it again. */
-    public settle(questId: string, key: string, verdict: 'ignored' | 'acted', note: string): ObservationEntry {
+    /**
+     * The keeper has looked at an entry: it stays quiet until the next interaction. `uninteresting` silences the
+     * object for good, in that area and whatever is done to it; an NPC cannot be marked so.
+     */
+    public settle(questId: string, key: string, verdict: Verdict, note: string): ObservationEntry {
         const entry = this.entriesOf(questId).get(key);
         if (!entry) {
             throw new Error(`no observation ${key} in ${questId}`);
+        }
+        if (verdict === 'uninteresting') {
+            if (toNpc(entry) || entry.kind === 'visit') {
+                throw new Error('only an object or an item can be marked uninteresting; NPCs always signal');
+            }
+            this.quietOf(questId).add(quietKey(entry));
         }
         entry.settled = { sessions: entry.sessions.length, count: entry.count, verdict, note, at: this.now() };
         this.write(questId);
@@ -225,23 +248,39 @@ export class ObservationLog {
     }
 
     private entriesOf(questId: string): Map<string, ObservationEntry> {
-        let entries = this.logs.get(questId);
-        if (!entries) {
-            entries = new Map();
-            const file = this.fileFor(questId);
-            if (existsSync(file)) {
-                for (const entry of LogFile.parse(JSON.parse(readFileSync(file, 'utf8'))).entries) {
-                    entries.set(entry.key, entry);
-                }
-            }
-            this.logs.set(questId, entries);
+        this.load(questId);
+        return this.logs.get(questId)!;
+    }
+
+    private quietOf(questId: string): Set<string> {
+        this.load(questId);
+        return this.quiet.get(questId)!;
+    }
+
+    private load(questId: string): void {
+        if (this.logs.has(questId)) {
+            return;
         }
-        return entries;
+        const entries = new Map<string, ObservationEntry>();
+        const quiet = new Set<string>();
+        const file = this.fileFor(questId);
+        if (existsSync(file)) {
+            const saved = LogFile.parse(JSON.parse(readFileSync(file, 'utf8')));
+            for (const entry of saved.entries) {
+                entries.set(entry.key, entry);
+            }
+            for (const key of saved.quiet ?? []) {
+                quiet.add(key);
+            }
+        }
+        this.logs.set(questId, entries);
+        this.quiet.set(questId, quiet);
     }
 
     private write(questId: string): void {
         const file = this.fileFor(questId);
         mkdirSync(dirname(file), { recursive: true });
-        writeFileSync(file, `${JSON.stringify({ entries: [...this.entriesOf(questId).values()] }, null, 4)}\n`);
+        const saved = { entries: [...this.entriesOf(questId).values()], quiet: [...this.quietOf(questId)] };
+        writeFileSync(file, `${JSON.stringify(saved, null, 4)}\n`);
     }
 }

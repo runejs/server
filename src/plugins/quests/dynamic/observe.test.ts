@@ -64,40 +64,50 @@ describe('the observation log', () => {
         expect(log.signals('dq:grail', world)[0].entry).toMatchObject({ count: 2, settled: { verdict: 'ignored', count: 1 } });
     });
 
-    test('five clicks on an object in one sitting are one session: no signal until another session repeats it', () => {
-        const { log } = logIn();
-        for (let click = 0; click < 5; click++) {
-            log.record('dq:grail', world, 'ann', 'ann-1', 2, bookcase);
-        }
-        expect(log.entries('dq:grail')[0]).toMatchObject({ count: 5, sessions: ['ann-1'], players: ['ann'], acts: [2] });
-        expect(log.signals('dq:grail', world)).toEqual([]);
-
-        log.record('dq:grail', world, 'ann', 'ann-2', 3, bookcase);
-        const [signal] = log.signals('dq:grail', world);
-        expect(signal.entry).toMatchObject({ area: 'camelot', inside: true, kind: 'object', target: '380', acts: [2, 3] });
-    });
-
-    test('a quest can ask for more sessions before an object becomes a signal', () => {
-        const { log } = logIn();
-        const patient: World = { ...world, signalAfter: 3 };
-        log.record('dq:grail', patient, 'ann', 'ann-1', 2, bookcase);
-        log.record('dq:grail', patient, 'bob', 'bob-1', 2, bookcase);
-        expect(log.signals('dq:grail', patient)).toEqual([]);
-        log.record('dq:grail', patient, 'cat', 'cat-1', 2, bookcase);
-        expect(log.signals('dq:grail', patient)).toHaveLength(1);
-    });
-
-    test('a settled object stays quiet until as many new sessions repeat it', () => {
+    test('every interaction with an object is a signal, until the keeper marks it uninteresting', () => {
         const { log } = logIn();
         log.record('dq:grail', world, 'ann', 'ann-1', 2, bookcase);
-        log.record('dq:grail', world, 'bob', 'bob-1', 2, bookcase);
-        const [{ entry }] = log.signals('dq:grail', world);
+        const [first] = log.signals('dq:grail', world);
+        expect(first.entry).toMatchObject({ kind: 'object', target: '380', count: 1 });
 
-        log.settle('dq:grail', entry.key, 'ignored', 'an ordinary bookcase');
-        log.record('dq:grail', world, 'cat', 'cat-1', 2, bookcase);
+        log.settle('dq:grail', first.entry.key, 'ignored', 'not yet');
         expect(log.signals('dq:grail', world)).toEqual([]);
-        log.record('dq:grail', world, 'dan', 'dan-1', 2, bookcase);
-        expect(log.signals('dq:grail', world)[0].entry.settled?.verdict).toBe('ignored');
+        log.record('dq:grail', world, 'ann', 'ann-1', 2, bookcase);
+        expect(log.signals('dq:grail', world)).toHaveLength(1);
+
+        log.settle('dq:grail', first.entry.key, 'uninteresting', 'an ordinary bookcase');
+        log.record('dq:grail', world, 'bob', 'bob-1', 2, bookcase);
+        log.record('dq:grail', world, 'bob', 'bob-1', 2, { ...bookcase, kind: 'use', item: 'rs:candle', option: undefined });
+        expect(log.signals('dq:grail', world)).toEqual([]);
+    });
+
+    test('an NPC cannot be marked uninteresting: it always wakes the keeper', () => {
+        const { log } = logIn();
+        log.record('dq:grail', world, 'ann', 'ann-1', 2, pelleas);
+        const [{ entry }] = log.signals('dq:grail', world);
+        expect(() => log.settle('dq:grail', entry.key, 'uninteresting', 'a bystander')).toThrow('NPCs always signal');
+    });
+
+    test('an uninteresting mark survives a restart', () => {
+        const { log, file } = logIn();
+        log.record('dq:grail', world, 'ann', 'ann-1', 2, bookcase);
+        log.settle('dq:grail', log.signals('dq:grail', world)[0].entry.key, 'uninteresting', 'an ordinary bookcase');
+        const reread = new ObservationLog(file);
+        reread.record('dq:grail', world, 'bob', 'bob-1', 2, bookcase);
+        expect(reread.signals('dq:grail', world)).toEqual([]);
+    });
+
+    test('standing just outside an area signals once enough separate sessions do it', () => {
+        const { log } = logIn();
+        const patient: World = { ...world, signalAfter: 3 };
+        const outside = { x: 2737, y: 3500, level: 0 };
+        const stand = { kind: 'visit' as const, target: chunkTarget(outside), name: 'there', at: outside };
+        log.record('dq:grail', patient, 'ann', 'ann-1', 1, stand);
+        log.record('dq:grail', patient, 'ann', 'ann-1', 1, stand);
+        log.record('dq:grail', patient, 'bob', 'bob-1', 1, stand);
+        expect(log.signals('dq:grail', patient)).toEqual([]);
+        log.record('dq:grail', patient, 'cat', 'cat-1', 1, stand);
+        expect(log.signals('dq:grail', patient)).toHaveLength(1);
     });
 
     test('doors and standing inside never signal; standing just outside does, so the area can grow', () => {
