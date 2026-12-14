@@ -168,5 +168,39 @@
         "metadata": {
             "wikiId": "Diamond_ring"
         }
+    },
+    "rs:ring_of_recoil": {
+        "game_id": 2550,
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "equippable": true,
+        "groups": ["equipment", "ring", "recoil"],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ring_of_recoil"
+        }
     }
 }

@@ -18,6 +18,8 @@ export interface CombatHit {
     attackType?: AttackType;
     // The stance the attacker used, which decides the experience a player earns for the hit
     stance?: Stance;
+    // A ring of recoil's return blow, which no ring recoils from in turn
+    recoil?: boolean;
 }
 
 /**
