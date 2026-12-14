@@ -2,16 +2,19 @@ import { findItem } from '@engine/config/config-handler';
 import { fadeIn, fadeOut, setDarkness } from '@engine/interface/fade';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Arena, openArena } from '@engine/world/arena';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
+import { setPhase } from '@plugins/combat/core/boss';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
-import { queueHit } from '@plugins/combat/core/hits';
+import { dealDamage } from '@plugins/combat/core/hits';
+import { fireProjectile } from '@plugins/combat/core/projectiles';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { findBoss } from './boss-registry';
-import type { BossDefinition, Hazard, Phase } from './boss-schema';
+import type { BossDefinition, Hazard, Phase, Special } from './boss-schema';
 
 /**
  * How a boss fight ended: the boss beaten, the player dead, or the player gone from the arena another way.
@@ -42,6 +45,9 @@ const AFTER_VICTORY_TICKS = 3;
 const ARENA_HAZARD_RADIUS = 4;
 // How often a phase's darkness is looked at again, for a candle lit in the middle of it
 const DARKNESS_CHECK_TICKS = 2;
+// A projectile's flight, in client cycles of 20 ms, as combat throws it: thirty cycles to a tick
+const PROJECTILE_CYCLES = (distance: number): number => 46 + distance * 5;
+const CYCLES_PER_TICK = 30;
 
 const fights = new Map<string, Fight>();
 
@@ -58,6 +64,8 @@ class Fight implements BossFight {
     // Bumped on every phase change, so the last phase's loops stop
     private generation = 0;
     private readonly adds: Npc[] = [];
+    // The boss's attacks so far in this phase, which decide when a special comes round
+    private attacksInPhase = 0;
 
     public constructor(
         public readonly id: string,
@@ -91,8 +99,12 @@ class Fight implements BossFight {
 
     public enter(index: number): void {
         this.phase = index;
+        this.attacksInPhase = 0;
         const generation = ++this.generation;
         const phase = this.definition.phases[index];
+        if (phase.as && index > 0) {
+            setPhase(this.boss, phase.as, { keepHitpoints: phase.keepHitpoints });
+        }
         if (phase.shout) {
             this.boss.say(phase.shout);
         }
@@ -145,6 +157,71 @@ class Fight implements BossFight {
         }
         fights.delete(this.boss.uuid);
         this.settle('won');
+    }
+
+    /**
+     * The special the boss's turn becomes, if one comes round on this attack: counted per phase, the first of the
+     * phase's specials whose turn it is.
+     */
+    public special(target: Actor): { perform: () => Promise<void>; speed?: number } | null {
+        if (this.over || this.phase < 0) {
+            return null;
+        }
+        this.attacksInPhase++;
+        const special = this.definition.phases[this.phase].specials.find(candidate => this.attacksInPhase % candidate.every === 0);
+        if (!special) {
+            return null;
+        }
+        const generation = this.generation;
+        return { perform: () => this.perform(special, target, generation), speed: special.speed };
+    }
+
+    private async perform(special: Special, target: Actor, generation: number): Promise<void> {
+        const boss = this.boss;
+        if (special.shout) {
+            boss.say(special.shout);
+        }
+        if (special.animation !== undefined) {
+            boss.playAnimation(special.animation);
+        }
+        if (special.graphic !== undefined) {
+            boss.playGraphics({ id: special.graphic, delay: 0, height: 100 });
+        }
+        const [least, most] = special.damage;
+        const damage = least + Math.floor(random() * (most - least + 1));
+
+        if (special.slam) {
+            const { radius, warnGraphic, warning } = special.slam;
+            const at = boss.position;
+            for (let dx = -radius; dx <= radius; dx++) {
+                for (let dy = -radius; dy <= radius; dy++) {
+                    if (dx !== 0 || dy !== 0) {
+                        this.arena.instance.playGraphic(new Position(at.x + dx, at.y + dy, at.level), warnGraphic);
+                    }
+                }
+            }
+            await activeWorld.ticks(warning);
+            const near = Math.max(Math.abs(target.position.x - boss.position.x), Math.abs(target.position.y - boss.position.y)) <= radius;
+            if (!this.live(generation) || !near) {
+                return;
+            }
+            if (special.targetGraphic !== undefined) {
+                target.playGraphics({ id: special.targetGraphic, delay: 0, height: 100 });
+            }
+            dealDamage(target, { damage, source: boss });
+            return;
+        }
+
+        let delay = 0;
+        if (special.projectile !== undefined) {
+            const distance = Math.max(Math.abs(target.position.x - boss.position.x), Math.abs(target.position.y - boss.position.y));
+            fireProjectile(boss, target, special.projectile, distance);
+            delay = Math.ceil(PROJECTILE_CYCLES(distance) / CYCLES_PER_TICK);
+        }
+        if (special.targetGraphic !== undefined) {
+            target.playGraphics({ id: special.targetGraphic, delay: delay * CYCLES_PER_TICK, height: 100 });
+        }
+        dealDamage(target, { damage, source: boss, delay });
     }
 
     private end(outcome: BossOutcome): void {
@@ -204,7 +281,7 @@ class Fight implements BossFight {
                 if (tiles.some(tile => tile.equals(this.player.position))) {
                     const [least, most] = hazard.damage;
                     const damage = least + Math.floor(random() * (most - least + 1));
-                    queueHit(this.player, { source: null, damage, kind: damage > 0 ? 'hit' : 'miss', delay: 0 });
+                    dealDamage(this.player, { damage });
                 }
             }
         };
@@ -275,7 +352,12 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         await fadeOut(player);
     }
     const around = options.around ?? player.position.copy();
-    const arena = openArena(player, { around, radiusChunks: definition.arena.radiusChunks, sealed: definition.arena.sealed });
+    const arena = openArena(player, {
+        around,
+        radiusChunks: definition.arena.radiusChunks,
+        sealed: definition.arena.sealed,
+        keeper: definition.keeper,
+    });
     const at = new Position(around.x + definition.spawn.dx, around.y + definition.spawn.dy, around.level);
     const boss = await activeWorld.spawnNpc(definition.npc, at, 'WEST', 0, arena.instance, { respawn: false });
     const fight = new Fight(id, definition, player, arena, boss, fade);

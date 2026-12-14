@@ -22,6 +22,10 @@ export interface Arena {
     /** The tiles the copy covers: whole chunks around where it opened. */
     readonly bounds: Area;
     readonly open: boolean;
+    /** Where the player comes back from a death here, and is put on close(): where they stood when it opened. */
+    readonly returnPosition: Position;
+    /** The NPC that keeps what the player loses dying here, until they ask for it; none means a death costs nothing. */
+    readonly keeper: string | null;
     /** The player is dying here: the respawn's teleport that follows closes the arena as a death. */
     markDying(): void;
     /** Calls the listener once, when the arena closes, with the reason. */
@@ -41,6 +45,11 @@ export interface ArenaOptions {
     radiusChunks?: number;
     /** A sealed arena cannot be walked out of: a step past its edge puts the player back on the last tile inside. */
     sealed?: boolean;
+    /**
+     * An NPC config key: the NPC that keeps what the player loses if they die here, to hand back when they next talk
+     * to it. Without one, a death here costs nothing. Either way the player comes back where the arena opened.
+     */
+    keeper?: string;
 }
 
 const CHUNK = 8;
@@ -48,6 +57,7 @@ const CHUNK = 8;
 class PrivateArena implements Arena {
     public readonly instance: WorldInstance;
     public readonly bounds: Area;
+    public readonly keeper: string | null;
     private readonly start: Position;
     private readonly walked: Subscription;
     private readonly listeners: Array<(reason: ArenaCloseReason) => void> = [];
@@ -62,6 +72,7 @@ class PrivateArena implements Arena {
         const radius = options.radiusChunks ?? 1;
         const around = options.around;
         this.start = player.position.copy();
+        this.keeper = options.keeper ?? null;
         this.instance = new WorldInstance(`arena:${player.username}:${v4()}`);
         const chunkX = around.x >> 3;
         const chunkY = around.y >> 3;

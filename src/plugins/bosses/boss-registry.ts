@@ -45,7 +45,11 @@ export const bossProblems = (id: string, raw: unknown): string[] => {
         return [...problems, ...parsed.error.issues.map(issue => `${issue.path.join('.') || '(boss)'}: ${issue.message}`)];
     }
     const boss = parsed.data;
-    const npcs = [boss.npc, ...boss.phases.flatMap(phase => phase.adds.map(add => add.npc))];
+    const npcs = [
+        boss.npc,
+        ...(boss.keeper ? [boss.keeper] : []),
+        ...boss.phases.flatMap(phase => [...(phase.as ? [phase.as] : []), ...phase.adds.map(add => add.npc)]),
+    ];
     for (const npc of npcs) {
         if (!npcMap[npc]) {
             problems.push(`no NPC config ${npc}`);

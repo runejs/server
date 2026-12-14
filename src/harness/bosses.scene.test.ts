@@ -107,6 +107,11 @@ describe('a boss fight', () => {
         );
     });
 
+    it('makes some of his turns specials, with their own lines', () => {
+        const specials = ["Feel the edge of Camelot's blade!", 'Kneel!', 'Mother, strike them down!'];
+        expect(specials.filter(line => shouts.includes(line)).length).toBeGreaterThanOrEqual(2);
+    });
+
     it('darkens the view, a level less for the lit candle', () => {
         expect([...darkPhaseOverlays]).toEqual([DARKNESS_WITH_CANDLE]);
     });

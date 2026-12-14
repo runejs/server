@@ -1,0 +1,39 @@
+{
+    "boss:false_knight": {
+        "npc": "rs:white_knight",
+        "name": "The False Knight",
+        "spawn": {
+            "dx": 3,
+            "dy": 0
+        },
+        "arena": {
+            "radiusChunks": 1,
+            "sealed": true
+        },
+        "phases": [
+            {
+                "from": 100,
+                "shout": "Well met, friend. Shall we spar?"
+            },
+            {
+                "from": 50,
+                "as": "rs:black_knight",
+                "shout": "Enough of this disguise!",
+                "specials": [
+                    {
+                        "every": 3,
+                        "shout": "Kneel before the true order!",
+                        "slam": {
+                            "radius": 1,
+                            "warnGraphic": 86,
+                            "warning": 2
+                        },
+                        "targetGraphic": 60,
+                        "damage": [3, 7]
+                    }
+                ]
+            }
+        ],
+        "defeated": "The Black Knights... will return..."
+    }
+}

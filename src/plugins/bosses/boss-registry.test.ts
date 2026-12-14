@@ -1,7 +1,7 @@
 import { bossProblems, loadBosses } from './boss-registry';
 
 jest.mock('@engine/config/config-handler', () => ({
-    npcMap: { 'rs:sir_mordred': {}, 'rs:renegade_knight': {} },
+    npcMap: { 'rs:sir_mordred': {}, 'rs:renegade_knight': {}, 'rs:sir_kay': {}, 'rs:white_knight': {}, 'rs:black_knight': {} },
     findItem: (key: string) => (key === 'rs:lit_black_candle' ? { gameId: 32 } : null),
 }));
 
@@ -11,6 +11,7 @@ describe('boss definitions', () => {
     it('loads the bosses in data/config/bosses', () => {
         const bosses = loadBosses();
         expect(bosses.get('boss:sir_mordred')?.phases.map(phase => phase.from)).toEqual([100, 66, 33]);
+        expect(bosses.get('boss:false_knight')?.phases[1].as).toBe('rs:black_knight');
     });
 
     it('takes a boss with one phase from full hitpoints', () => {

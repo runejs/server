@@ -33,6 +33,27 @@ export const DarknessSchema = z.object({
     lessenedBy: z.array(ConfigKey).default([]),
 });
 
+/**
+ * A special attack: one of the boss's turns, every `every`th of its attacks in a phase, made something other than
+ * its swing. It may shout, animate, show a graphic on the boss, throw a projectile and show a graphic on the target,
+ * and it lands its damage whatever the target's defences. A slam marks the tiles around the boss first and
+ * hits a target still within `radius` of it when it lands.
+ */
+export const SpecialSchema = z.object({
+    every: z.int().min(2).max(20),
+    shout: z.string().max(80).optional(),
+    animation: z.int().nonnegative().optional(),
+    graphic: z.int().nonnegative().optional(),
+    projectile: z.int().nonnegative().optional(),
+    targetGraphic: z.int().nonnegative().optional(),
+    damage: z.tuple([z.int().nonnegative(), z.int().nonnegative()]),
+    slam: z
+        .object({ radius: z.int().min(1).max(4), warnGraphic: z.int().nonnegative(), warning: z.int().min(1).max(5).default(2) })
+        .optional(),
+    // Ticks until the boss's next attack, when the special is slower or faster than its swing
+    speed: z.int().min(1).max(12).optional(),
+});
+
 export const AddSchema = z.object({
     npc: ConfigKey,
     count: z.int().min(1).max(6).default(1),
@@ -45,6 +66,11 @@ export const AddSchema = z.object({
 export const PhaseSchema = z.object({
     from: z.int().min(1).max(100),
     shout: z.string().max(80).optional(),
+    // The boss becomes this NPC config for the phase: its stats, its style, its looks
+    as: ConfigKey.optional(),
+    // What hitpoints it carries into the new form: the same share of its full hitpoints, or the same number
+    keepHitpoints: z.enum(['ratio', 'absolute']).default('ratio'),
+    specials: z.array(SpecialSchema).default([]),
     darkness: DarknessSchema.optional(),
     hazards: z.array(HazardSchema).default([]),
     adds: z.array(AddSchema).default([]),
@@ -61,6 +87,9 @@ export const BossSchema = z
             sealed: true,
         }),
         phases: z.array(PhaseSchema).min(1),
+        // The NPC that keeps what the player loses dying in this fight, until they talk to it; none means a death
+        // here costs nothing
+        keeper: ConfigKey.optional(),
         defeated: z.string().max(80).optional(),
     })
     .refine(boss => boss.phases[0].from === 100, { message: 'the first phase must be from 100' })
@@ -71,3 +100,4 @@ export const BossSchema = z
 export type BossDefinition = z.infer<typeof BossSchema>;
 export type Hazard = z.infer<typeof HazardSchema>;
 export type Phase = z.infer<typeof PhaseSchema>;
+export type Special = z.infer<typeof SpecialSchema>;

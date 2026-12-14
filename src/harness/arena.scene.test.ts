@@ -142,6 +142,7 @@ describe('a quest arena', () => {
         await time.advanceAll(14);
         seen.diedOut = !deadly.open;
         seen.respawnedAt = { x: owner.position.x, y: owner.position.y };
+        seen.deadlyOpenedAt = { x: deadly.returnPosition.x, y: deadly.returnPosition.y };
 
         await player.walkTo(owner.position.x, owner.position.y);
         const teleported = openArena(owner, { around: owner.position });
@@ -217,9 +218,9 @@ describe('a quest arena', () => {
         expect(seen.sealedInside).toBe(true);
     });
 
-    it('closes as a death when the player dies in it', () => {
+    it('closes as a death when the player dies in it, bringing them back where it opened', () => {
         expect(seen.diedOut).toBe(true);
-        expect(seen.respawnedAt).toEqual({ x: 3222, y: 3218 });
+        expect(seen.respawnedAt).toEqual(seen.deadlyOpenedAt);
     });
 
     it('says why each arena closed', () => {
