@@ -32,4 +32,11 @@ export interface GameServerConfig {
      */
     newAccounts?: 'open' | 'invited';
     invitedPlayers?: string[];
+    /**
+     * The oldest release client the server takes (the version a release jar is built with). A player whose client
+     * is older, or a development client that sends no version, is told to update and logged out. Unset: no check.
+     */
+    minimumClientVersion?: number;
+    /** Where players get the current client, named in the update message. */
+    clientDownload?: string;
 }
