@@ -1,0 +1,359 @@
+{
+    "rs:bronze_claws": {
+        "game_id": 3095,
+        "examine": "A set of fighting claws.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "claws"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 3,
+                "slash": 4,
+                "crush": -4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 2,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 5,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "claws",
+                "animations": {
+                    "attack": {
+                        "slash": 393,
+                        "stab": 1067
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_claws"
+        }
+    },
+    "rs:iron_claws": {
+        "game_id": 3096,
+        "examine": "A set of fighting claws.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "claws"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 4,
+                "slash": 6,
+                "crush": -4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 7,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "claws",
+                "animations": {
+                    "attack": {
+                        "slash": 393,
+                        "stab": 1067
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_claws"
+        }
+    },
+    "rs:steel_claws": {
+        "game_id": 3097,
+        "examine": "A set of fighting claws.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "claws"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 8,
+                "slash": 11,
+                "crush": -4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 6,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 12,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "claws",
+                "animations": {
+                    "attack": {
+                        "slash": 393,
+                        "stab": 1067
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_claws"
+        }
+    },
+    "rs:black_claws": {
+        "game_id": 3098,
+        "examine": "A set of fighting claws.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "black_metal", "claws"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 10
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 10,
+                "slash": 14,
+                "crush": -4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 7,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 14,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "claws",
+                "animations": {
+                    "attack": {
+                        "slash": 393,
+                        "stab": 1067
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_claws"
+        }
+    },
+    "rs:mithril_claws": {
+        "game_id": 3099,
+        "examine": "A set of fighting claws.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "claws"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 20
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 11,
+                "slash": 16,
+                "crush": -4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 8,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 17,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "claws",
+                "animations": {
+                    "attack": {
+                        "slash": 393,
+                        "stab": 1067
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_claws"
+        }
+    },
+    "rs:adamant_claws": {
+        "game_id": 3100,
+        "examine": "A set of fighting claws.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "claws"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 18,
+                "slash": 23,
+                "crush": -4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 12,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 24,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "claws",
+                "animations": {
+                    "attack": {
+                        "slash": 393,
+                        "stab": 1067
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_claws"
+        }
+    },
+    "rs:rune_claws": {
+        "game_id": 3101,
+        "examine": "A set of fighting claws.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "claws"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 26,
+                "slash": 38,
+                "crush": -4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 19,
+                "crush": 5,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 39,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "claws",
+                "animations": {
+                    "attack": {
+                        "slash": 393,
+                        "stab": 1067
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_claws"
+        }
+    }
+}

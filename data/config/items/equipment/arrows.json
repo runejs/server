@@ -236,5 +236,48 @@
             "wikiId": "Rune_arrow",
             "projectile": { "launch": 24, "travel": 15 }
         }
+    },
+    "rs:ogre_arrow": {
+        "game_id": 2866,
+        "examine": "A large ogre arrow with a bone tip.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "quiver", "arrow", "ogre_arrows"],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 22,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ogre_arrow",
+            "projectile": {
+                "launch": 243,
+                "travel": 242
+            }
+        }
     }
 }
