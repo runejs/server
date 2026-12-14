@@ -4,6 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { openArena } from '@engine/world/arena';
 import { logger } from '@runejs/common';
+import { startBossFight } from '../../bosses/boss-fight';
 import { standDown, turnOn } from '../../combat/core/turn-on';
 import { type TurnedCastMember, forgetTurned, markTurned } from './turned';
 
@@ -25,7 +26,29 @@ export interface FightParty {
     castKey: string;
 }
 
-export const startFight = async (player: Player, party: FightParty, options: { as?: string; arena: boolean }): Promise<void> => {
+/** What plays when the player wins a boss fight a cast member sent them into: the quest plugin's defeat beat. */
+type BossWon = (player: Player, party: FightParty, speaker: Npc | null) => Promise<void>;
+
+let bossWon: BossWon = async () => undefined;
+
+export const onBossWon = (handler: BossWon): void => {
+    bossWon = handler;
+};
+
+export const startFight = async (
+    player: Player,
+    party: FightParty,
+    options: { as?: string; arena: boolean; boss?: string },
+): Promise<void> => {
+    if (options.boss) {
+        // The boss fight fades, opens its arena, plays its phases and brings the player back when they win.
+        const fight = await startBossFight(player, options.boss, { around: player.position.clone() });
+        if ((await fight.outcome) === 'won') {
+            await bossWon(player, party, sharedCastMember(player, party.castKey));
+        }
+        return;
+    }
+
     const member = { quest: party.quest, role: party.role, castKey: party.castKey };
     if (!options.arena) {
         markTurned(party.npc, member);

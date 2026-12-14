@@ -18,8 +18,11 @@ export interface QuestActor {
     take(itemKey: string, count: number): void;
     /** Mirrors the act (or completion) into the player's quest progress. */
     setProgress(progress: number | 'complete'): void;
-    /** The cast member the player is dealing with attacks them, as `as` if given, in a private arena unless told not to. */
-    fight(as?: string, arena?: boolean): void;
+    /**
+     * The cast member the player is dealing with attacks them, as `as` if given, in a private arena unless told not
+     * to; or, with `boss`, the player fights that boss in an arena on the cast member's behalf.
+     */
+    fight(options: { as?: string; arena: boolean; boss?: string }): void;
     message(text: string): void;
 }
 
@@ -103,7 +106,7 @@ export const applyEffects = (quest: DynamicQuest, state: DynamicQuestState, acto
             state.act = effect.act;
             actor.setProgress(effect.act);
         } else if ('fight' in effect) {
-            actor.fight(effect.as, effect.arena ?? true);
+            actor.fight({ as: effect.as, arena: effect.arena ?? true, boss: effect.boss });
         } else if ('complete' in effect) {
             // The quest's own completion gives the rewards (the scroll, the xp), as for hand-written quests.
             state.ending = effect.complete;

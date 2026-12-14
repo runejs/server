@@ -1,0 +1,49 @@
+{
+    "id": "dq:harness_boss",
+    "title": "The Harness Champion",
+    "questTabId": 36,
+    "points": 1,
+    "premise": "A vain young knight sends his champion, Sir Mordred, against the player.",
+    "tone": "plain",
+    "inspirations": [],
+    "rules": [],
+    "cast": [
+        {
+            "role": "knight",
+            "npc": "rs:romeo",
+            "name": "Sir Romeo the Bold",
+            "idle": "Hm?"
+        }
+    ],
+    "places": [],
+    "items": [],
+    "acts": [
+        {
+            "n": 1,
+            "title": "The duel",
+            "goal": "Beat Sir Romeo",
+            "journal": "Sir Romeo challenged me to a duel."
+        }
+    ],
+    "endings": [
+        {
+            "id": "humbled",
+            "summary": "Romeo yields.",
+            "journal": "I beat Sir Romeo, and he took it well."
+        }
+    ],
+    "journal": {
+        "notStarted": "I can start this quest by talking to Sir Romeo."
+    },
+    "rewards": {
+        "text": [
+            "50 Attack XP"
+        ],
+        "xp": {
+            "attack": 50
+        }
+    },
+    "budget": {
+        "maxBeats": 10
+    }
+}

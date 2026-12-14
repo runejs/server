@@ -11,7 +11,8 @@ import { Quest } from '@engine/world/actor/player/quest';
 import type { SkillName } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
 import { type AdminRequest, registerAdminOp } from '@server/admin/admin-server';
-import { contextFor, frontierRole } from './context';
+import { loadBosses } from '../../bosses/boss-registry';
+import { type BossSummary, contextFor, frontierRole } from './context';
 import { renderJournal } from './journal';
 import { type FrontierSink, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests } from './registry';
@@ -19,7 +20,8 @@ import { conditionHolds } from './rules';
 import type { Trigger } from './schema';
 import { type FrontierRecord, QuestService } from './service';
 import { questState } from './state';
-import { endFight } from './fights';
+import { fightOf } from '../../bosses/boss-fight';
+import { endFight, onBossWon } from './fights';
 import { turnedCastMember } from './turned';
 import { standDown } from '../../combat/core/turn-on';
 import type { DynamicQuest } from './store';
@@ -165,7 +167,8 @@ const use: itemOnNpcActionHandler = ({ player, npc, item }) => {
  * fighter by nature can still be killed and answer a kill beat.
  */
 const defeat: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
-    if (!killer || !isPlayer(killer)) {
+    // A boss fight decides what becomes of its boss.
+    if (!killer || !isPlayer(killer) || fightOf(npc)) {
         return;
     }
     const turned = turnedCastMember(npc);
@@ -183,6 +186,11 @@ const defeat: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
     const speaker = turned ? await endFight(npc, killer, turned) : (standDown(npc, killer), npc);
     await answer(killer, castKey, role => ({ defeat: role }), speaker);
 };
+
+// A boss fight a cast member sent the player into, won: that cast member's defeat beat plays.
+onBossWon(async (player, party, speaker) => {
+    await answer(player, party.castKey, role => ({ defeat: role }), speaker);
+});
 
 const kill: npcDeathActionHandler = async ({ npc, killer }) => {
     if (!killer || !isPlayer(killer)) {
@@ -241,9 +249,15 @@ const requireFrontier = (request: AdminRequest): FrontierRecord => {
     return record;
 };
 
+let bossSummaries: BossSummary[] | null = null;
+
+/** The bosses a game master may name, read once from data/config/bosses. */
+const bosses = (): BossSummary[] =>
+    (bossSummaries ??= [...loadBosses().entries()].map(([id, boss]) => ({ id, name: boss.name ?? id, npc: boss.npc })));
+
 const withContext = (record: FrontierRecord) => ({
     record,
-    context: contextFor(service.questFor(record.player, record.quest), record),
+    context: contextFor(service.questFor(record.player, record.quest), record, bosses()),
 });
 
 /** The game-master and keeper surface, served on the admin channel and wrapped as MCP tools by `runejs-quests`. */

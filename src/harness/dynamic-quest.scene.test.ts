@@ -70,6 +70,7 @@ describe('playing a dynamic quest', () => {
         expect(next.record.frontier).toEqual({ quest: QUEST, kind: 'option', beat: 'ask', option: 'why' });
         expect(next.context.write.entry).toEqual({ after: { beat: 'ask', option: 'why' } });
         expect(next.context.frontier.optionText).toBe('Why do you need a bucket?');
+        expect(next.context.bosses.map(boss => boss.id)).toContain('boss:sir_mordred');
 
         const result = await handleAdminRequest({
             op: 'dq_stage',

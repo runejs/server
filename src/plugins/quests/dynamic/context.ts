@@ -36,6 +36,8 @@ export interface ContextPack {
     flags: string[];
     /** Every beat in the quest by id, with its entry and first line: candidates for `goto` instead of a new branch. */
     index: { id: string; entry: Beat['entry']; first: string }[];
+    /** The bosses a fight effect can name, with what they are. */
+    bosses: BossSummary[];
     schema: unknown;
 }
 
@@ -43,14 +45,21 @@ const RULES = [
     'Answer with one beat. Its entry must be exactly the entry given here.',
     'Speakers: "npc" is the cast member of this role, "player" the player, "text" a narration box. Keep each line under about 150 characters; 2 to 6 lines is usual.',
     'Options (2 to 5) are what the player can say next. An option with "goto" leads to an existing beat: prefer that when the story converges. An option with neither "goto" nor "end" becomes a new frontier that a game master writes when a player picks it.',
-    'Effects: only the saga\'s own items can be given. "act" may only move the quest one act forward, and "complete" only end it from the last act. "fight" makes the cast member attack the player (as "as", an NPC that can fight, when it cannot): the beat must have no options, since the fight ends the conversation, and the player beating it is the "defeat" trigger, where it yields. A fight happens in a private arena the player fades into, against a copy nobody else sees; "arena": false fights in the shared world instead, where every nearby player sees it.',
+    'Effects: only the saga\'s own items can be given. "act" may only move the quest one act forward, and "complete" only end it from the last act. "fight" makes the cast member attack the player (as "as", an NPC that can fight, when it cannot): the beat must have no options, since the fight ends the conversation, and the player beating it is the "defeat" trigger, where it yields. A fight happens in a private arena the player fades into, against a copy nobody else sees; "arena": false fights in the shared world instead, where every nearby player sees it. "boss" (one of `bosses`) sends the player against that boss, with its phases, in an arena; winning plays this cast member\'s defeat beat.',
     'A trigger beat\'s "when" lists what the beat depends on. Anything that changes what the beat says or does must be a condition there or in an earlier beat\'s flags, never something only this player happened to do. Wording may be coloured by the path; logic may not.',
     "Keep to the saga's premise, tone and rules. Never contradict a beat in the path.",
     'Homage and parody are welcome: references, in-jokes, short iconic quotes. No long verbatim passages, no retold copyrighted plots, no copyrighted character playing themselves.',
     "Journal: one sentence from the player's side, only when the beat changes the story.",
 ];
 
-export const contextFor = (quest: DynamicQuest, record: FrontierRecord): ContextPack => {
+/** A boss a fight effect can name, as the context pack lists it. */
+export interface BossSummary {
+    id: string;
+    name: string;
+    npc: string;
+}
+
+export const contextFor = (quest: DynamicQuest, record: FrontierRecord, bosses: BossSummary[] = []): ContextPack => {
     const frontier = record.frontier;
     const parent = frontier.kind === 'option' ? quest.beat(frontier.beat) : undefined;
     const optionText = parent?.options?.find(option => option.id === (frontier.kind === 'option' ? frontier.option : ''))?.text;
@@ -83,6 +92,7 @@ export const contextFor = (quest: DynamicQuest, record: FrontierRecord): Context
         neighbours,
         flags: flagsIn(quest),
         index: quest.list.map(beat => ({ id: beat.id, entry: beat.entry, first: beat.lines[0]?.text ?? '' })),
+        bosses,
         schema: z.toJSONSchema(Beat),
     };
 };

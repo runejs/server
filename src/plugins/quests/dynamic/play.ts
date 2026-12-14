@@ -222,12 +222,12 @@ export const playerActor = (player: Player, questId: string, counterpart?: Count
             }
         },
         setProgress: progress => player.setQuestProgress(questId, progress),
-        fight: (as, arena = true) => {
+        fight: options => {
             if (!counterpart) {
                 logger.warn(`[dynamic quests] a fight effect in ${questId} with no cast member present`);
                 return;
             }
-            void startFight(player, { ...counterpart, quest: questId }, { as, arena });
+            void startFight(player, { ...counterpart, quest: questId }, options);
         },
         message: text => player.outgoingPackets.chatboxMessage(text),
     };

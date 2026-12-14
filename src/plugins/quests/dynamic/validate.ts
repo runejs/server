@@ -8,6 +8,8 @@ import type { Beat, Condition, Effect, Trigger } from './schema';
 export interface QuestCatalog {
     npcExists(key: string): boolean;
     itemExists(key: string): boolean;
+    /** Whether a boss with this id is defined. Without it, boss ids are not checked. */
+    bossExists?(id: string): boolean;
 }
 
 export interface Finding {
@@ -115,8 +117,16 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
                 error(where, `act ${effect.act} does not exist`);
             } else if ('complete' in effect && !endings.has(effect.complete)) {
                 error(where, `${effect.complete} is not one of the saga's endings`);
-            } else if ('fight' in effect && effect.as && !catalog.npcExists(effect.as)) {
-                error(where, `${effect.as} is not a configured NPC`);
+            } else if ('fight' in effect) {
+                if (effect.as && !catalog.npcExists(effect.as)) {
+                    error(where, `${effect.as} is not a configured NPC`);
+                }
+                if (effect.boss && catalog.bossExists && !catalog.bossExists(effect.boss)) {
+                    error(where, `${effect.boss} is not a defined boss`);
+                }
+                if (effect.boss && effect.arena === false) {
+                    error(where, 'a boss is always fought in an arena');
+                }
             }
         }
     };

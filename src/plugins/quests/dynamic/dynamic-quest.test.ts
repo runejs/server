@@ -70,6 +70,7 @@ const beats: Beat[] = [
 ];
 
 const catalog: QuestCatalog = {
+    bossExists: id => id === 'boss:test_lord',
     npcExists: key => ['rs:test_knight', 'rs:test_thief'].includes(key),
     itemExists: key => ['rs:test_shard', 'rs:bucket'].includes(key),
 };
@@ -180,6 +181,16 @@ describe('dynamic quest validation', () => {
             }),
             beat({ id: 'yielded', entry: { on: { defeat: 'thief' }, acts: [2] } }),
             beat({ id: 'ghost_yield', entry: { on: { defeat: 'merlin' } } }),
+            beat({
+                id: 'lord',
+                entry: { on: { talk: 'thief' }, acts: [1], when: [{ flag: 'y' }] },
+                effects: [{ fight: true, boss: 'boss:nobody' }],
+            }),
+            beat({
+                id: 'lord_outside',
+                entry: { on: { talk: 'thief' }, acts: [1], when: [{ flag: 'z' }] },
+                effects: [{ fight: true, boss: 'boss:test_lord', arena: false }],
+            }),
         ];
         const messages = validateQuest(new DynamicQuest(saga, fights), catalog)
             .filter(finding => finding.severity === 'error')
@@ -190,6 +201,8 @@ describe('dynamic quest validation', () => {
             'beat duel_talk: a beat that starts a fight cannot offer options: the fight ends the conversation',
             'beat after_kill: a fight needs the cast member standing there; it cannot follow a kill or a defeat',
             'beat ghost_yield: merlin is not a cast role',
+            'beat lord: boss:nobody is not a defined boss',
+            'beat lord_outside: a boss is always fought in an arena',
         ]);
     });
 
@@ -229,16 +242,18 @@ describe('dynamic quest rules', () => {
     });
 
     test('a fight effect turns the cast member on the player', () => {
-        const fought: [string | undefined, boolean | undefined][] = [];
-        const actor = { ...fakeActor(), fight: (as?: string, arena?: boolean) => fought.push([as, arena]) };
+        const fought: unknown[] = [];
+        const actor = { ...fakeActor(), fight: (options: unknown) => fought.push(options) };
         applyEffects(quest, freshState(), actor, [
             { fight: true, as: 'rs:test_knight' },
             { fight: true, arena: false },
+            { fight: true, boss: 'boss:test_lord' },
         ]);
         // A fight is in an arena unless the beat says otherwise.
         expect(fought).toEqual([
-            ['rs:test_knight', true],
-            [undefined, false],
+            { as: 'rs:test_knight', arena: true, boss: undefined },
+            { as: undefined, arena: false, boss: undefined },
+            { as: undefined, arena: true, boss: 'boss:test_lord' },
         ]);
     });
 

@@ -1,0 +1,79 @@
+[
+    {
+        "id": "challenge",
+        "entry": {
+            "on": {
+                "talk": "knight"
+            },
+            "acts": [
+                0
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "ANGRY",
+                "text": "You think yourself a knight? Then face my champion!"
+            }
+        ],
+        "options": [
+            {
+                "id": "fight",
+                "text": "Bring him on."
+            },
+            {
+                "id": "no",
+                "text": "No thanks.",
+                "end": true
+            }
+        ]
+    },
+    {
+        "id": "champion",
+        "entry": {
+            "after": {
+                "beat": "challenge",
+                "option": "fight"
+            }
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "LAUGH",
+                "text": "Sir Mordred! To me!"
+            }
+        ],
+        "effects": [
+            {
+                "act": 1
+            },
+            {
+                "fight": true,
+                "boss": "boss:sir_mordred"
+            }
+        ]
+    },
+    {
+        "id": "champion_beaten",
+        "entry": {
+            "on": {
+                "defeat": "knight"
+            },
+            "acts": [
+                1
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "SHOCKED",
+                "text": "You beat Sir Mordred? Then I yield before we even start."
+            }
+        ],
+        "effects": [
+            {
+                "complete": "humbled"
+            }
+        ]
+    }
+]

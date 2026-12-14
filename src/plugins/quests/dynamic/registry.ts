@@ -1,10 +1,12 @@
 import { findItem, npcMap } from '@engine/config/config-handler';
+import { findBoss } from '../../bosses/boss-registry';
 import { logger } from '@runejs/common';
 import { type DynamicQuest, dynamicQuestRoot, readQuestDirectories } from './store';
 import { type QuestCatalog, validateQuest } from './validate';
 
 /** The game's configs as the validator sees them. */
 export const configCatalog: QuestCatalog = {
+    bossExists: id => !!findBoss(id),
     npcExists: key => !!npcMap[key] || !!npcMap[`${key}:0`],
     itemExists: key => {
         try {

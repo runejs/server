@@ -40,6 +40,9 @@ context pack, even if you remember the quest.
   of the cast member nobody else sees, and fades back when it is over. When the player wins, the cast member yields
   (it does not die) and the trigger `{ "defeat": "<role>" }` plays: write that beat too when you start a fight, or
   the player meets a stock "I yield". If the player loses, nothing in the quest changes and they can try again.
+- A boss: `{ "fight": true, "boss": "boss:<id>" }` (the context pack's `bosses`) sends the player against a boss
+  with phases, hazards and adds, in an arena. When they win, the defeat beat of the cast member who sent them plays.
+  Save bosses for moments that earn them.
 - `journal`: one sentence from the player's side, only when the story changed.
 - Homage and parody are welcome: references, in-jokes, short iconic quotes. No long verbatim passages, no retold
   copyrighted plots, no copyrighted character playing themselves.
