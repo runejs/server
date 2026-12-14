@@ -14,7 +14,10 @@ import type { MagicOnNPCActionHook } from '@engine/action/pipe/magic-on-npc.acti
 import type { MagicOnPlayerActionHook } from '@engine/action/pipe/magic-on-player.action';
 import type { MoveItemActionHook } from '@engine/action/pipe/move-item.action';
 import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
+import type { NpcAttackActionHook } from '@engine/action/pipe/npc-attack.action';
 import type { NpcDefeatActionHook } from '@engine/action/pipe/npc-defeat.action';
+import type { PlayerDefeatActionHook } from '@engine/action/pipe/player-defeat.action';
+import type { PlayerDeathRulesActionHook } from '@engine/action/pipe/player-death-rules.action';
 import type { NpcInitActionHook } from '@engine/action/pipe/npc-init.action';
 import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
@@ -65,6 +68,9 @@ export type PluginHook =
     | HookOf<'combat_modifier', CombatModifierActionHook>
     | HookOf<'combat_hit', CombatHitActionHook>
     | HookOf<'npc_defeat', NpcDefeatActionHook>
+    | HookOf<'npc_attack', NpcAttackActionHook>
+    | HookOf<'player_defeat', PlayerDefeatActionHook>
+    | HookOf<'player_death_rules', PlayerDeathRulesActionHook>
     | HookOf<'npc_death', NpcDeathActionHook>
     | HookOf<'player_death', PlayerDeathActionHook>;
 

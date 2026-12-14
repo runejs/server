@@ -1,3 +1,4 @@
+import type { NpcAttackAction, NpcAttackReplacement } from '@engine/action/pipe/npc-attack.action';
 import { findItem } from '@engine/config/config-handler';
 import { random, randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
@@ -173,6 +174,23 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
         speed: (): number => speed,
 
         perform: async (attacker: Actor, target: Actor): Promise<void> => {
+            // Content may make this turn something else, as a boss's special
+            const replaced: { with: NpcAttackReplacement | null } = { with: null };
+            const action: NpcAttackAction = {
+                npc,
+                target,
+                replace: (perform, options = {}) => {
+                    replaced.with = { perform, speed: options.speed };
+                },
+            };
+            await npc.actionPipeline.call('npc_attack', action);
+            if (replaced.with) {
+                await replaced.with.perform();
+                if (replaced.with.speed !== undefined) {
+                    combatStateOf(npc).nextAttackTick = npc.tickQueue.currentTick + replaced.with.speed;
+                }
+                return;
+            }
             if (details?.combat?.type === 'magic') {
                 attacker.playAnimation(animations.length > 0 ? animations[0] : CAST_ANIMATION);
                 await castSpell(npc, target);

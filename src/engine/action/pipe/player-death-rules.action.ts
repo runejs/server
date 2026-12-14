@@ -1,0 +1,49 @@
+import type { ActionPipe } from '@engine/action/action-pipeline';
+import type { ActionHook } from '@engine/action/hook/action-hook';
+import { getActionHooks } from '@engine/action/hook/action-hook';
+import { questHookFilter } from '@engine/action/hook/hook-filters';
+import type { Item } from '@engine/world/items/item';
+import type { Actor } from '@engine/world/actor/actor';
+import type { Player } from '@engine/world/actor/player/player';
+import type { Position } from '@engine/world/position';
+
+/**
+ * What a player's death costs them and where they come back, as content may set it: an arena keeps what would be
+ * lost, a quest sends the player somewhere other than Lumbridge.
+ */
+export interface PlayerDeathRules {
+    // Whether anything is lost at all; false keeps everything the player carried and drops no bones
+    dropItems: boolean;
+    // Where the player comes back
+    respawnAt: Position;
+    // Takes what is lost in place of the ground: the death divides as usual, the kept units go back in the pack,
+    // and the rest is handed here (no bones are dropped then)
+    onLost?: (lost: Item[]) => void;
+}
+
+/**
+ * Defines a player death rules hook: content that runs when a player has died, before the respawn, and changes
+ * the rules of that death. Every matching hook runs, in order; a later one sees what an earlier one set.
+ */
+export type PlayerDeathRulesActionHook = ActionHook<PlayerDeathRulesAction, playerDeathRulesActionHandler>;
+
+export type playerDeathRulesActionHandler = (action: PlayerDeathRulesAction) => void | Promise<void>;
+
+export interface PlayerDeathRulesAction {
+    player: Player;
+    killer: Actor | null;
+    // Starts as the game's own rules (everything but the kept units lost, back in Lumbridge)
+    rules: PlayerDeathRules;
+}
+
+const playerDeathRulesActionPipe = async (action: PlayerDeathRulesAction): Promise<void> => {
+    const hooks = getActionHooks<PlayerDeathRulesActionHook>('player_death_rules').filter(hook => questHookFilter(action.player, hook));
+    for (const hook of hooks) {
+        await hook.handler?.(action);
+    }
+};
+
+/**
+ * Player death rules pipe definition.
+ */
+export default ['player_death_rules', playerDeathRulesActionPipe] as ActionPipe;
