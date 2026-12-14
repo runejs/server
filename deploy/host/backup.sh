@@ -6,7 +6,7 @@
 set -euo pipefail
 backups=/opt/runejs/backups
 mkdir -p "$backups"
-docker run --rm --user "$(id -u):$(id -g)" -v runejs_saves:/s:ro -v runejs_quests:/q:ro -v "$backups":/b alpine \
+docker run --rm --label wud.watch=false --user "$(id -u):$(id -g)" -v runejs_saves:/s:ro -v runejs_quests:/q:ro -v "$backups":/b alpine:3.22 \
     tar czf "/b/runejs-$(date +%F).tgz" /s /q
 find "$backups" -name 'runejs-*.tgz' -mtime +14 -delete
 echo "$(date -Iseconds) backed up to $backups/runejs-$(date +%F).tgz"
