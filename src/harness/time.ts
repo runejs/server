@@ -120,6 +120,12 @@ export class Lockstep implements Clock {
     }
 
     private async step(): Promise<Observation[]> {
+        // A command between steps (a click, a walk, a line said) sends its bytes on the socket's own time; the tick
+        // must not start before the server has read them, or a loaded machine lands the input a tick late
+        for (const link of this.links) {
+            const { bytesSent } = await link.client.call<{ bytesSent: number }>('status', {});
+            await this.awaitServerReceived(link, bytesSent);
+        }
         await this.tickDriver.advance(1);
         this.lastObservations = [];
         for (let index = 0; index < this.links.length; index++) {
