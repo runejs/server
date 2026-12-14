@@ -342,16 +342,25 @@ describe('walking about Camelot', () => {
             // Two by three, climbed from its foot on the south side
             const STAIRS = { id: 1725, x: 2750, y: 3510 };
             let climbed: { stoodOn: Where | null; landed: Where | null };
+            let lastStepOnGround: Tile | undefined;
 
             beforeAll(async () => {
                 // Beside the staircase, east of it
                 await teleport(2753, 3511);
+                // The climb goes the tick the player reaches the foot, so the client never draws them standing
+                // there: where they stepped is read from the server
+                const steps: Tile[] = [];
+                const watching = scene.world
+                    .findPlayer(scene.username)!
+                    .walkingQueue.movementEvent.subscribe(step => step.level === 0 && steps.push({ x: step.x, y: step.y }));
                 climbed = await climb(player, time, STAIRS.id, STAIRS, 'Climb-up');
+                watching.unsubscribe();
+                lastStepOnGround = steps[steps.length - 1];
             });
 
             it('is climbed from its foot, not from its side', () => {
-                expect(climbed.stoodOn?.y).toBe(3509);
-                expect([2750, 2751]).toContain(climbed.stoodOn?.x);
+                expect(lastStepOnGround?.y).toBe(3509);
+                expect([2750, 2751]).toContain(lastStepOnGround?.x);
             });
 
             it('lands on the first floor beyond its top', () => {
