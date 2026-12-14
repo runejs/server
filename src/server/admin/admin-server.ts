@@ -1,5 +1,6 @@
 import { type Server, type Socket, createServer } from 'net';
 import { createInterface } from 'readline';
+import { unhandledActions } from '@engine/action/unhandled';
 
 import { activeWorld } from '@engine/world';
 import { type Player, Rights } from '@engine/world/actor/player/player';
@@ -124,6 +125,9 @@ export const handleAdminRequest = async (request: AdminRequest): Promise<unknown
             player.outgoingPackets.updateSkill(player.skills.getSkillId(skill), level, exp);
             return { skill, level, exp };
         }
+        case 'unhandled_actions':
+            // What players tried that nothing handles, most players first: the builder's backlog
+            return unhandledActions.ranked(typeof request.limit === 'number' ? request.limit : 100);
         case 'run_energy': {
             // energy: hundredths of a percent, 0 to 10000 (the game's cap); unlimited: running costs nothing
             const player = requirePlayer(request.username);

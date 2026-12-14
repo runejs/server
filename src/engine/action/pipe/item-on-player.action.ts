@@ -2,6 +2,7 @@ import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
+import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
@@ -72,9 +73,14 @@ const itemOnPlayerActionPipe = (
     }
 
     if (interactionActions.length === 0) {
-        player.outgoingPackets.chatboxMessage(
-            `Unhandled item on player interaction: ${item.itemId} ` + `@ ${position.x},${position.y},${position.level}`,
-        );
+        player.sendMessage('Nothing interesting happens.');
+        reportUnhandled(player, {
+            kind: 'item_on_player',
+            target: 'player',
+            name: otherPlayer.username,
+            used: itemKey(item.itemId),
+            at: { x: position.x, y: position.y, level: position.level },
+        });
         return;
     }
 
