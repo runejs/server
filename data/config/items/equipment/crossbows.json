@@ -5,12 +5,7 @@
         "tradable": true,
         "weight": 6,
         "equippable": true,
-        "groups": [
-            "equipment",
-            "weapon",
-            "main_hand",
-            "crossbow"
-        ],
+        "groups": ["equipment", "weapon", "main_hand", "crossbow"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -54,6 +49,318 @@
         },
         "metadata": {
             "wikiId": "Crossbow"
+        }
+    },
+    "rs:bronze_crossbow": {
+        "game_id": 9174,
+        "examine": "A bronze crossbow.",
+        "tradable": true,
+        "weight": 4,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "crossbow"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 18
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                },
+                "ammunition": "bolts",
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_crossbow"
+        }
+    },
+    "rs:iron_crossbow": {
+        "game_id": 9177,
+        "examine": "An iron crossbow.",
+        "tradable": true,
+        "weight": 4,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "crossbow"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 26
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 42
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                },
+                "ammunition": "bolts",
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_crossbow"
+        }
+    },
+    "rs:steel_crossbow": {
+        "game_id": 9179,
+        "examine": "A steel crossbow.",
+        "tradable": true,
+        "weight": 5,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "crossbow"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 31
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 54
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                },
+                "ammunition": "bolts",
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_crossbow"
+        }
+    },
+    "rs:mithril_crossbow": {
+        "game_id": 9181,
+        "examine": "A mithril crossbow.",
+        "tradable": true,
+        "weight": 5,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "crossbow"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 36
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 66
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                },
+                "ammunition": "bolts",
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_crossbow"
+        }
+    },
+    "rs:adamant_crossbow": {
+        "game_id": 9183,
+        "examine": "An adamantite crossbow.",
+        "tradable": true,
+        "weight": 6,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "crossbow"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 46
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 78
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                },
+                "ammunition": "bolts",
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_crossbow"
+        }
+    },
+    "rs:rune_crossbow": {
+        "game_id": 9185,
+        "examine": "A runite crossbow.",
+        "tradable": true,
+        "weight": 6,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "crossbow"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 61
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 90
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                },
+                "ammunition": "bolts",
+                "attack_range": 7
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_crossbow"
         }
     }
 }

@@ -441,5 +441,323 @@
             "wikiId": "Fire_battlestaff",
             "rune_substitute": "fire"
         }
+    },
+    "rs:mystic_air_staff": {
+        "game_id": 1405,
+        "examine": "It's a slightly magical stick.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "attack": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 10,
+                "slash": -1,
+                "crush": 40,
+                "magic": 14,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 14,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 50,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_air_staff",
+            "rune_substitute": "air"
+        }
+    },
+    "rs:mystic_water_staff": {
+        "game_id": 1403,
+        "examine": "It's a slightly magical stick.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "attack": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 10,
+                "slash": -1,
+                "crush": 40,
+                "magic": 14,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 14,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 50,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_water_staff",
+            "rune_substitute": "water"
+        }
+    },
+    "rs:mystic_earth_staff": {
+        "game_id": 1407,
+        "examine": "It's a slightly magical stick.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "attack": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 10,
+                "slash": -1,
+                "crush": 40,
+                "magic": 14,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 14,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 50,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_earth_staff",
+            "rune_substitute": "earth"
+        }
+    },
+    "rs:mystic_fire_staff": {
+        "game_id": 1401,
+        "examine": "It's a slightly magical stick.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "attack": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 10,
+                "slash": -1,
+                "crush": 40,
+                "magic": 14,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 14,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 50,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_fire_staff",
+            "rune_substitute": "fire"
+        }
+    },
+    "rs:lava_battlestaff": {
+        "game_id": 3053,
+        "examine": "It's a slightly magical stick.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "battlestaff"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 30,
+                    "attack": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 7,
+                "slash": -1,
+                "crush": 28,
+                "magic": 12,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 12,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 35,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Lava_battlestaff",
+            "rune_substitute": ["fire", "earth"]
+        }
+    },
+    "rs:mud_battlestaff": {
+        "game_id": 6562,
+        "examine": "It's a slightly magical stick.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "battlestaff"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 30,
+                    "magic": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 7,
+                "slash": -1,
+                "crush": 28,
+                "magic": 12,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 12,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 35,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mud_battlestaff",
+            "rune_substitute": ["water", "earth"]
+        }
     }
 }

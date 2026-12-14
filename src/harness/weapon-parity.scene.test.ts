@@ -53,6 +53,11 @@ const cases: Array<[string, WeaponCase]> = [
     ['shortbow', { weapon: 841, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 4, sound: 2693 }],
     ['longbow', { weapon: 839, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 6, sound: 2700 }],
     ['crossbow', { weapon: 837, ammunition: { itemId: 877, amount: 50 }, tab: 79, animation: 427, speed: 6, sound: 2695 }],
+    [
+        'rune crossbow, runite bolts',
+        { weapon: 9185, ammunition: { itemId: 9144, amount: 50 }, tab: 79, animation: 4230, speed: 6, sound: 2695 },
+    ],
+    ['mystic fire staff', { weapon: 1401, tab: 90, animation: 419, speed: 5, sound: 2560 }],
     ['bronze darts', { weapon: 806, tab: 91, animation: 929, speed: 3, sound: 2696 }],
     ['bronze javelins', { weapon: 825, tab: 91, animation: 929, speed: 6, sound: 2699 }],
 ];
