@@ -1,0 +1,187 @@
+import { z } from 'zod';
+import { Emote } from '@engine/world/actor/dialogue';
+
+/**
+ * The data model of a dynamic quest: a saga (who, where, what, how it can end), its acts, and the beats that grow
+ * during play. Everything here is data that the interpreter plays; nothing in it is code. The same schemas check
+ * hand-written files at load and, later, what a game-master seat stages.
+ *
+ * See RuneJS/DYNAMIC-QUESTS-PLAN.md sections 2 and 3.
+ */
+
+/** A name local to one quest: a cast role, a place, a saga item, a flag, an ending, a beat, an option. */
+export const LocalId = z.string().regex(/^[a-z0-9_]+$/, 'lower case letters, digits and underscores');
+
+/** A server config key such as `rs:bucket`. */
+export const ConfigKey = z.string().regex(/^rs:[A-Za-z0-9_:]+$/, 'a config key such as rs:bucket');
+
+export const SkillName = z.enum([
+    'attack',
+    'defence',
+    'strength',
+    'hitpoints',
+    'ranged',
+    'prayer',
+    'magic',
+    'cooking',
+    'woodcutting',
+    'fletching',
+    'fishing',
+    'firemaking',
+    'crafting',
+    'smithing',
+    'mining',
+    'herblore',
+    'agility',
+    'thieving',
+    'slayer',
+    'farming',
+    'runecrafting',
+    'construction',
+]);
+
+/** An item a beat names: one of the saga's items by its local id, or any configured item by key. */
+export const ItemRef = z.union([LocalId, ConfigKey]);
+
+export const Condition = z.union([
+    z.strictObject({ flag: LocalId }),
+    z.strictObject({ notFlag: LocalId }),
+    z.strictObject({ hasItem: ItemRef, count: z.int().positive().optional() }),
+    z.strictObject({ lacksItem: ItemRef }),
+    z.strictObject({ skill: SkillName, atLeast: z.int().min(1).max(99) }),
+]);
+export type Condition = z.infer<typeof Condition>;
+
+export const Effect = z.union([
+    z.strictObject({ setFlag: LocalId }),
+    z.strictObject({ clearFlag: LocalId }),
+    /** Only the saga's own items can be given: the saga's item list is the quest's whole economy. */
+    z.strictObject({ give: LocalId, count: z.int().positive().optional() }),
+    z.strictObject({ take: ItemRef, count: z.int().positive().optional() }),
+    /** Moves the quest to an act. Act 1 starts the quest. */
+    z.strictObject({ act: z.int().min(1) }),
+    z.strictObject({ complete: LocalId }),
+]);
+export type Effect = z.infer<typeof Effect>;
+
+export const Line = z.strictObject({
+    /** `npc` is the cast member the player is dealing with; `text` is a plain narration box. */
+    who: z.enum(['npc', 'player', 'text']),
+    emote: z.enum(Emote).optional(),
+    text: z.string().min(1).max(400),
+});
+export type Line = z.infer<typeof Line>;
+
+export const Option = z.strictObject({
+    id: LocalId,
+    text: z.string().min(1).max(60),
+    when: z.array(Condition).optional(),
+    /** An existing beat this option leads to. Without it, the beat whose entry is `after` this option. */
+    goto: LocalId.optional(),
+    /** Closes the conversation: nothing follows this option. */
+    end: z.literal(true).optional(),
+});
+export type Option = z.infer<typeof Option>;
+
+export const Trigger = z.union([
+    z.strictObject({ talk: LocalId }),
+    z.strictObject({ use: ItemRef, on: LocalId }),
+    z.strictObject({ kill: LocalId }),
+]);
+export type Trigger = z.infer<typeof Trigger>;
+
+/**
+ * Where a beat is entered from. A trigger beat answers something the player did to a cast member: in the acts it
+ * lists (all acts, the not-started act 0 included, when absent), when its conditions hold. Its conditions are the
+ * flags it reads: two players who agree on them get the same beat. A continuation follows an option of another beat.
+ */
+export const Entry = z.union([
+    z.strictObject({
+        on: Trigger,
+        acts: z.array(z.int().min(0)).min(1).optional(),
+        when: z.array(Condition).optional(),
+    }),
+    z.strictObject({ after: z.strictObject({ beat: LocalId, option: LocalId }) }),
+]);
+export type Entry = z.infer<typeof Entry>;
+
+export const Beat = z.strictObject({
+    id: LocalId,
+    entry: Entry,
+    lines: z.array(Line).min(1),
+    /** Applied once every line has been shown, before the options. A conversation abandoned midway applies nothing. */
+    effects: z.array(Effect).optional(),
+    options: z.array(Option).min(2).max(5).optional(),
+    /** One sentence for the quest journal, written from the player's side. */
+    journal: z.string().max(200).optional(),
+});
+export type Beat = z.infer<typeof Beat>;
+
+export const CastMember = z.strictObject({
+    role: LocalId,
+    npc: ConfigKey,
+    /** The name over the chathead; the NPC's cache name when absent. The right-click menu always shows the cache name. */
+    name: z.string().min(1).max(40).optional(),
+    /** Who this is and how they speak, for whoever writes their beats. */
+    voice: z.string().optional(),
+    /** What they say when no beat answers. */
+    idle: z.string().min(1).max(200),
+});
+export type CastMember = z.infer<typeof CastMember>;
+
+export const Place = z.strictObject({
+    id: LocalId,
+    x: z.int(),
+    y: z.int(),
+    level: z.int().min(0).max(3).optional(),
+    description: z.string(),
+});
+
+export const SagaItem = z.strictObject({
+    id: LocalId,
+    item: ConfigKey,
+    /** What the item is in this story. */
+    as: z.string(),
+});
+export type SagaItem = z.infer<typeof SagaItem>;
+
+export const Act = z.strictObject({
+    n: z.int().min(1),
+    title: z.string(),
+    goal: z.string(),
+    /** The journal's summary of this act while it is the current one. */
+    journal: z.string().max(300),
+});
+export type Act = z.infer<typeof Act>;
+
+export const Ending = z.strictObject({
+    id: LocalId,
+    summary: z.string(),
+    journal: z.string().max(300),
+});
+
+export const Saga = z.strictObject({
+    id: z.string().regex(/^dq:[a-z0-9_]+$/, 'dq:<name>'),
+    title: z.string().min(1).max(40),
+    /** The quest-tab line this quest takes over (widget 274's child): an unimplemented quest's line. */
+    questTabId: z.int(),
+    points: z.int().min(1).max(10),
+    premise: z.string(),
+    tone: z.string(),
+    inspirations: z.array(z.string()),
+    rules: z.array(z.string()),
+    cast: z.array(CastMember).min(1),
+    places: z.array(Place),
+    items: z.array(SagaItem),
+    acts: z.array(Act).min(1),
+    endings: z.array(Ending).min(1),
+    journal: z.strictObject({ notStarted: z.string().max(300) }),
+    rewards: z.strictObject({
+        text: z.array(z.string()).max(5),
+        xp: z.partialRecord(SkillName, z.int().positive()).optional(),
+        /** The item shown on the completion scroll. */
+        scrollItem: ConfigKey.optional(),
+    }),
+    budget: z.strictObject({ maxBeats: z.int().positive() }),
+});
+export type Saga = z.infer<typeof Saga>;

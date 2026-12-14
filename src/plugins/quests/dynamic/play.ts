@@ -1,0 +1,200 @@
+import { findItem, widgets } from '@engine/config/config-handler';
+import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import type { SkillName } from '@engine/world/actor/skills';
+import { logger } from '@runejs/common';
+import { type QuestActor, applyEffects, conditionHolds, conditionsHold, effectsBlocked } from './rules';
+import type { Beat, CastMember, Line, Option, Trigger } from './schema';
+import { type DynamicQuestState, questState } from './state';
+import type { DynamicQuest } from './store';
+
+/**
+ * A place where the graph has no beat yet: a trigger nothing answers in the player's state, or an option nothing
+ * follows. Phase 1 only logs them; the quest service queues them for a game master.
+ */
+export type Frontier =
+    | { quest: string; kind: 'trigger'; act: number; trigger: Trigger; flags: string[] }
+    | { quest: string; kind: 'option'; beat: string; option: string };
+
+export interface FrontierSink {
+    reached(frontier: Frontier, player: Player): void;
+}
+
+export const loggingFrontierSink: FrontierSink = {
+    reached: (frontier, player) => logger.info(`[dynamic quests] ${player.username} reached a frontier: ${JSON.stringify(frontier)}`),
+};
+
+/** What a cast member says when an option leads to a beat nobody has written yet. */
+const FRONTIER_LINE = 'Hmm. Let me think on that. Come back to me in a little while.';
+
+/**
+ * Answers something the player did in a quest: plays the beat the graph holds for it, then the beats that follow
+ * the options the player picks, until the conversation ends.
+ */
+export const runTrigger = async (
+    quest: DynamicQuest,
+    player: Player,
+    npc: Npc | null,
+    trigger: Trigger,
+    frontiers: FrontierSink = loggingFrontierSink,
+): Promise<void> => {
+    const state = questState(player, quest.id);
+    const actor = playerActor(player, quest.id);
+    const beat = quest.triggerBeat(state.act, trigger, condition => conditionHolds(quest, state, actor, condition));
+    const member = castFor(quest, trigger);
+
+    if (!beat) {
+        frontiers.reached({ quest: quest.id, kind: 'trigger', act: state.act, trigger, flags: [...state.flags] }, player);
+        if ('talk' in trigger && npc && member) {
+            await dialogue([player, speaker(npc, member)], [npcLine(Emote.GENERIC, member.idle)]);
+        }
+        return;
+    }
+
+    let current: Beat | null = beat;
+    while (current) {
+        const chosen = await playBeat(quest, player, npc, member, current, state, actor);
+        if (!chosen || chosen.end) {
+            return;
+        }
+
+        const next = quest.continuation(current, chosen.id);
+        if (!next) {
+            frontiers.reached({ quest: quest.id, kind: 'option', beat: current.id, option: chosen.id }, player);
+            if (npc && member) {
+                await dialogue([player, speaker(npc, member)], [npcLine(Emote.WONDERING, FRONTIER_LINE)]);
+            }
+            return;
+        }
+
+        current = next;
+    }
+};
+
+/**
+ * Plays one beat: its lines, then its effects (all or nothing), then its options. Returns the option the player
+ * picked, or null when the beat ended there: no options, effects that could not apply, or the player walked away.
+ */
+async function playBeat(
+    quest: DynamicQuest,
+    player: Player,
+    npc: Npc | null,
+    member: CastMember | undefined,
+    beat: Beat,
+    state: DynamicQuestState,
+    actor: QuestActor,
+): Promise<Option | null> {
+    const participants = npc && member ? [player, speaker(npc, member)] : [player];
+    const shown = await dialogue(participants, beat.lines.map(toDialogueLine));
+    if (!shown) {
+        return null;
+    }
+
+    const blocked = effectsBlocked(quest, actor, beat.effects);
+    if (blocked) {
+        actor.message(blocked);
+        return null;
+    }
+
+    applyEffects(quest, state, actor, beat.effects);
+    if (beat.journal && !state.journal.includes(beat.id)) {
+        state.journal.push(beat.id);
+    }
+
+    const visible = (beat.options ?? []).filter(option => conditionsHold(quest, state, actor, option.when));
+    if (visible.length === 0) {
+        return null;
+    }
+    if (visible.length === 1) {
+        return visible[0];
+    }
+
+    let chosen: Option | null = null;
+    const list = visible.flatMap(option => [
+        option.text,
+        [
+            execute(() => {
+                chosen = option;
+            }),
+        ],
+    ]);
+    // The dialogue engine reads `options` and the tag from this function's parameter names.
+    const answered = await dialogue(participants, [(options, tag_choice) => list]);
+    return answered ? chosen : null;
+}
+
+/** The dialogue engine names a line's speaker by the parameter name of the function that returns it. */
+const npcLine = (emote: Emote, text: string) => (npc: unknown) => [emote, text];
+const playerLine = (emote: Emote, text: string) => (player: unknown) => [emote, text];
+const textLine = (content: string) => (text: unknown) => content;
+
+const toDialogueLine = (line: Line) => {
+    const emote = line.emote ? Emote[line.emote] : Emote.GENERIC;
+    switch (line.who) {
+        case 'npc':
+            return npcLine(emote, line.text);
+        case 'player':
+            return playerLine(emote, line.text);
+        case 'text':
+            return textLine(line.text);
+    }
+};
+
+const speaker = (npc: Npc, member: CastMember) => ({ npc, key: 'npc', name: member.name });
+
+const castFor = (quest: DynamicQuest, trigger: Trigger): CastMember | undefined =>
+    quest.cast('talk' in trigger ? trigger.talk : 'kill' in trigger ? trigger.kill : trigger.on);
+
+/** The player as the rules see them, in one quest. */
+export const playerActor = (player: Player, questId: string): QuestActor => {
+    const gameId = (itemKey: string): number | null => findItem(itemKey)?.gameId ?? null;
+    return {
+        itemAmount: itemKey => {
+            const id = gameId(itemKey);
+            return id === null ? 0 : player.inventory.amount(id) + player.equipment.amount(id);
+        },
+        inventoryAmount: itemKey => {
+            const id = gameId(itemKey);
+            return id === null ? 0 : player.inventory.amount(id);
+        },
+        skillLevel: skill => player.skills.getLevel(skill as SkillName),
+        openSlots: () => player.inventory.getOpenSlotCount(),
+        stackable: itemKey => findItem(itemKey)?.stackable ?? false,
+        give: (itemKey, count) => {
+            const id = gameId(itemKey);
+            if (id === null) {
+                return;
+            }
+            if (findItem(itemKey)?.stackable) {
+                player.giveItem({ itemId: id, amount: count });
+                return;
+            }
+            for (let i = 0; i < count; i++) {
+                player.giveItem(id);
+            }
+        },
+        take: (itemKey, count) => {
+            const id = gameId(itemKey);
+            if (id === null) {
+                return;
+            }
+            if (findItem(itemKey)?.stackable) {
+                const slot = player.inventory.findIndex(id);
+                const stack = player.inventory.items[slot];
+                if (stack && stack.amount > count) {
+                    stack.amount -= count;
+                    player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, slot, stack);
+                    return;
+                }
+                player.removeItem(slot);
+                return;
+            }
+            for (let i = 0; i < count; i++) {
+                player.removeFirstItem(id);
+            }
+        },
+        setProgress: progress => player.setQuestProgress(questId, progress),
+        message: text => player.outgoingPackets.chatboxMessage(text),
+    };
+};

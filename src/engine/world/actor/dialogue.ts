@@ -174,6 +174,8 @@ export interface AdditionalOptions {
 interface NpcParticipant {
     npc: Npc | number | string;
     key: string;
+    // The name over the chathead; the NPC's cache name when absent.
+    name?: string;
 }
 
 class DialogueFunction {
@@ -207,6 +209,7 @@ interface ActorDialogueAction extends DialogueAction {
 
 interface NpcDialogueAction extends ActorDialogueAction {
     npcId: number;
+    name?: string;
 }
 
 interface PlayerDialogueAction extends ActorDialogueAction {
@@ -353,6 +356,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
 
             let dialogueDetails: [Emote, string];
             let npc: Npc | number | string = -1;
+            let npcName: string | undefined;
 
             if (dialogueType !== 'player') {
                 const participant = npcParticipants.find(p => p.key === dialogueType) as NpcParticipant;
@@ -362,6 +366,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                 }
 
                 npc = participant.npc;
+                npcName = participant.name;
                 if (typeof npc !== 'number') {
                     if (typeof npc === 'string') {
                         npc = findNpc(npc).gameId;
@@ -400,6 +405,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
 
                         const npcDialogueAction: NpcDialogueAction = {
                             npcId: npc as number,
+                            name: npcName,
                             animation,
                             lines,
                             tag: tag || '',
@@ -415,6 +421,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                         if (i === dialogueTree.length - 1 && lines.length <= 4) {
                             const npcDialogueAction: NpcDialogueAction = {
                                 npcId: npc as number,
+                                name: npcName,
                                 animation,
                                 lines,
                                 tag: tag || '',
@@ -427,6 +434,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                 } else {
                     const npcDialogueAction: NpcDialogueAction = {
                         npcId: npc as number,
+                        name: npcName,
                         animation,
                         lines,
                         tag: tag || '',
@@ -592,9 +600,11 @@ async function runDialogueAction(
             tag = undefined;
 
             let npcId: number = -1;
+            let npcName: string | undefined;
 
             if (dialogueAction.type === 'NPC') {
                 npcId = (dialogueAction as NpcDialogueAction).npcId;
+                npcName = (dialogueAction as NpcDialogueAction).name;
 
                 if (npcId === -1) {
                     throw new Error('No npc found for dialogue action.');
@@ -617,10 +627,10 @@ async function runDialogueAction(
                 widgetId = npcWidgetIds[lines.length - 1];
                 player.outgoingPackets.setWidgetNpcHead(widgetId, 0, npcId);
 
-                const npcDetails = filestore.configStore.npcStore.getNpc(npcId);
+                const name = npcName ?? filestore.configStore.npcStore.getNpc(npcId)?.name;
 
-                if (npcDetails && npcDetails.name) {
-                    player.outgoingPackets.updateWidgetString(widgetId, 1, npcDetails.name);
+                if (name) {
+                    player.outgoingPackets.updateWidgetString(widgetId, 1, name);
                 }
             } else {
                 widgetId = playerWidgetIds[lines.length - 1];

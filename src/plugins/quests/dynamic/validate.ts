@@ -1,0 +1,214 @@
+import type { DynamicQuest } from './store';
+import type { Beat, Condition, Effect, Trigger } from './schema';
+
+/**
+ * What the validator needs to know about the game outside the quest. The server answers from its configs; tests
+ * answer from a fixture.
+ */
+export interface QuestCatalog {
+    npcExists(key: string): boolean;
+    itemExists(key: string): boolean;
+}
+
+export interface Finding {
+    severity: 'error' | 'warning';
+    where: string;
+    message: string;
+}
+
+/**
+ * The checks the schema cannot make: every name a beat uses resolves to something in the saga or the game, every
+ * link between beats lands, no two beats claim the same entry, and the quest can start. Errors stop a quest from
+ * loading; warnings are for whoever writes the next beat.
+ */
+export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Finding[] => {
+    const findings: Finding[] = [];
+    const saga = quest.saga;
+    const error = (where: string, message: string) => findings.push({ severity: 'error', where, message });
+    const warning = (where: string, message: string) => findings.push({ severity: 'warning', where, message });
+
+    const roles = new Set<string>();
+    const npcs = new Set<string>();
+    for (const member of saga.cast) {
+        if (roles.has(member.role)) {
+            error(`cast.${member.role}`, 'the role is cast twice');
+        }
+        if (npcs.has(member.npc)) {
+            error(`cast.${member.role}`, `${member.npc} plays two roles; a click on it could not tell which`);
+        }
+        if (!catalog.npcExists(member.npc)) {
+            error(`cast.${member.role}`, `${member.npc} is not a configured NPC`);
+        }
+        roles.add(member.role);
+        npcs.add(member.npc);
+    }
+
+    for (const item of saga.items) {
+        if (!catalog.itemExists(item.item)) {
+            error(`items.${item.id}`, `${item.item} is not a configured item`);
+        }
+    }
+
+    if (saga.rewards.scrollItem && !catalog.itemExists(saga.rewards.scrollItem)) {
+        error('rewards.scrollItem', `${saga.rewards.scrollItem} is not a configured item`);
+    }
+
+    const acts = saga.acts.map(act => act.n);
+    saga.acts.forEach((act, index) => {
+        if (act.n !== index + 1) {
+            error(`acts[${index}]`, `acts are numbered from 1 without gaps; expected ${index + 1}, found ${act.n}`);
+        }
+    });
+
+    const endings = new Set(saga.endings.map(ending => ending.id));
+    const beatIds = new Set<string>();
+    const entries = new Set<string>();
+
+    const checkItem = (where: string, ref: string) => {
+        if (ref.startsWith('rs:')) {
+            if (!catalog.itemExists(ref)) {
+                error(where, `${ref} is not a configured item`);
+            }
+        } else if (!quest.sagaItem(ref)) {
+            error(where, `${ref} is not one of the saga's items`);
+        }
+    };
+
+    const checkRole = (where: string, role: string) => {
+        if (!roles.has(role)) {
+            error(where, `${role} is not a cast role`);
+        }
+    };
+
+    const checkConditions = (where: string, conditions: Condition[] | undefined) => {
+        for (const condition of conditions ?? []) {
+            if ('hasItem' in condition) {
+                checkItem(where, condition.hasItem);
+            } else if ('lacksItem' in condition) {
+                checkItem(where, condition.lacksItem);
+            }
+        }
+    };
+
+    const checkTrigger = (where: string, trigger: Trigger) => {
+        if ('talk' in trigger) {
+            checkRole(where, trigger.talk);
+        } else if ('kill' in trigger) {
+            checkRole(where, trigger.kill);
+        } else {
+            checkRole(where, trigger.on);
+            checkItem(where, trigger.use);
+        }
+    };
+
+    const checkEffects = (where: string, effects: Effect[] | undefined) => {
+        for (const effect of effects ?? []) {
+            if ('give' in effect && !quest.sagaItem(effect.give)) {
+                error(where, `${effect.give} is not one of the saga's items; only those can be given`);
+            } else if ('take' in effect) {
+                checkItem(where, effect.take);
+            } else if ('act' in effect && !acts.includes(effect.act)) {
+                error(where, `act ${effect.act} does not exist`);
+            } else if ('complete' in effect && !endings.has(effect.complete)) {
+                error(where, `${effect.complete} is not one of the saga's endings`);
+            }
+        }
+    };
+
+    if (quest.list.length > saga.budget.maxBeats) {
+        error('budget', `${quest.list.length} beats, over the budget of ${saga.budget.maxBeats}`);
+    }
+
+    for (const beat of quest.list) {
+        const where = `beat ${beat.id}`;
+        if (beatIds.has(beat.id)) {
+            error(where, 'the id is used twice');
+        }
+        beatIds.add(beat.id);
+
+        const entry = beat.entry;
+        if ('after' in entry) {
+            const parent = quest.beat(entry.after.beat);
+            const option = parent?.options?.find(candidate => candidate.id === entry.after.option);
+            if (!parent) {
+                error(where, `follows ${entry.after.beat}, which does not exist`);
+            } else if (!option) {
+                error(where, `follows option ${entry.after.option}, which ${parent.id} does not have`);
+            } else if (option.goto || option.end) {
+                error(
+                    where,
+                    `follows option ${entry.after.option}, which already ${option.goto ? `leads to ${option.goto}` : 'ends the conversation'}`,
+                );
+            }
+
+            const key = `after:${entry.after.beat}/${entry.after.option}`;
+            if (entries.has(key)) {
+                error(where, `another beat already follows ${entry.after.beat}/${entry.after.option}`);
+            }
+            entries.add(key);
+        } else {
+            checkTrigger(where, entry.on);
+            checkConditions(where, entry.when);
+            for (const act of entry.acts ?? []) {
+                if (act !== 0 && !acts.includes(act)) {
+                    error(where, `act ${act} does not exist`);
+                }
+            }
+
+            const key = `on:${quest.triggerKey(entry.on)}|${[...(entry.acts ?? [])].sort().join(',')}|${conditionsKey(entry.when)}`;
+            if (entries.has(key)) {
+                error(where, 'another beat already answers this trigger in the same acts under the same conditions');
+            }
+            entries.add(key);
+        }
+
+        checkEffects(where, beat.effects);
+        checkOptions(beat, quest, error, warning, checkConditions);
+
+        const answersKill = 'on' in entry && 'kill' in entry.on;
+        if (answersKill && beat.lines.some(line => line.who === 'npc')) {
+            error(where, 'answers a kill with an NPC line, but the NPC is dead: use text or player lines');
+        }
+    }
+
+    const starts = quest.list.some(beat => (beat.effects ?? []).some(effect => 'act' in effect && effect.act === 1));
+    if (!starts) {
+        error('quest', 'no beat moves to act 1, so the quest can never start');
+    }
+
+    return findings;
+};
+
+function checkOptions(
+    beat: Beat,
+    quest: DynamicQuest,
+    error: (where: string, message: string) => void,
+    warning: (where: string, message: string) => void,
+    checkConditions: (where: string, conditions: Condition[] | undefined) => void,
+): void {
+    const seen = new Set<string>();
+    for (const option of beat.options ?? []) {
+        const where = `beat ${beat.id} option ${option.id}`;
+        if (seen.has(option.id)) {
+            error(where, 'the option id is used twice in this beat');
+        }
+        seen.add(option.id);
+        checkConditions(where, option.when);
+
+        if (option.goto && option.end) {
+            error(where, 'an option cannot both lead somewhere and end the conversation');
+        }
+        if (option.goto && !quest.beat(option.goto)) {
+            error(where, `leads to ${option.goto}, which does not exist`);
+        }
+        if (!option.goto && !option.end && !quest.continuation(beat, option.id)) {
+            warning(where, 'nothing follows this option yet: a frontier');
+        }
+    }
+}
+
+const conditionsKey = (conditions: Condition[] | undefined): string =>
+    (conditions ?? [])
+        .map(condition => JSON.stringify(condition))
+        .sort()
+        .join('&');

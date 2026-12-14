@@ -1,0 +1,226 @@
+import { mkdtempSync, mkdirSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
+import { renderJournal } from './journal';
+import { type QuestActor, applyEffects, conditionHolds, effectsBlocked } from './rules';
+import type { Beat, Saga } from './schema';
+import type { DynamicQuestState } from './state';
+import { DynamicQuest, readQuestDirectory } from './store';
+import { type QuestCatalog, validateQuest } from './validate';
+
+const saga: Saga = {
+    id: 'dq:test_grail',
+    title: 'The Test Grail',
+    questTabId: 77,
+    points: 2,
+    premise: 'A knight has lost a cup.',
+    tone: 'earnest',
+    inspirations: ['Arthurian legend'],
+    rules: [],
+    cast: [
+        { role: 'seneschal', npc: 'rs:test_knight', name: 'Sir Bedwyr', idle: 'Not now.' },
+        { role: 'thief', npc: 'rs:test_thief', idle: 'What?' },
+    ],
+    places: [],
+    items: [{ id: 'shard', item: 'rs:test_shard', as: 'a shard of the cup' }],
+    acts: [
+        { n: 1, title: 'The loss', goal: 'Find the shard', journal: 'Sir Bedwyr wants the shard found.' },
+        { n: 2, title: 'The return', goal: 'Bring it back', journal: 'I should take the shard to Sir Bedwyr.' },
+    ],
+    endings: [{ id: 'restored', summary: 'The cup is whole.', journal: 'I returned the shard.' }],
+    journal: { notStarted: 'I can start this quest by speaking to Sir Bedwyr in Camelot.' },
+    rewards: { text: ['2 Quest Points'], xp: { prayer: 100 } },
+    budget: { maxBeats: 50 },
+};
+
+const beat = (partial: Partial<Beat> & Pick<Beat, 'id' | 'entry'>): Beat => ({
+    lines: [{ who: 'npc', text: 'Hello.' }],
+    ...partial,
+});
+
+const beats: Beat[] = [
+    beat({
+        id: 'offer',
+        entry: { on: { talk: 'seneschal' }, acts: [0] },
+        options: [
+            { id: 'yes', text: 'I will help.' },
+            { id: 'no', text: 'No.', end: true },
+            { id: 'horse', text: 'What horse?' },
+        ],
+    }),
+    beat({ id: 'accepted', entry: { after: { beat: 'offer', option: 'yes' } }, effects: [{ act: 1 }], journal: 'I agreed to help.' }),
+    beat({ id: 'waiting', entry: { on: { talk: 'seneschal' }, acts: [1] } }),
+    beat({ id: 'waiting_insulted', entry: { on: { talk: 'seneschal' }, acts: [1], when: [{ flag: 'insulted' }] } }),
+    beat({ id: 'anytime', entry: { on: { talk: 'seneschal' } } }),
+    beat({
+        id: 'hand_in',
+        entry: { on: { use: 'shard', on: 'seneschal' }, acts: [2] },
+        effects: [{ take: 'shard' }, { complete: 'restored' }],
+    }),
+    beat({
+        id: 'robbed',
+        entry: { on: { kill: 'thief' }, acts: [1] },
+        lines: [{ who: 'text', text: 'The thief drops a shard.' }],
+        effects: [{ give: 'shard' }, { act: 2 }],
+        journal: 'I took the shard from a thief.',
+    }),
+];
+
+const catalog: QuestCatalog = {
+    npcExists: key => ['rs:test_knight', 'rs:test_thief'].includes(key),
+    itemExists: key => ['rs:test_shard', 'rs:bucket'].includes(key),
+};
+
+const fakeActor = (inventory: Record<string, number> = {}, slots = 28): QuestActor & { progress: (number | 'complete')[] } => {
+    const progress: (number | 'complete')[] = [];
+    return {
+        progress,
+        itemAmount: key => inventory[key] ?? 0,
+        inventoryAmount: key => inventory[key] ?? 0,
+        skillLevel: () => 1,
+        openSlots: () => slots,
+        stackable: () => false,
+        give: (key, count) => (inventory[key] = (inventory[key] ?? 0) + count),
+        take: (key, count) => (inventory[key] = (inventory[key] ?? 0) - count),
+        setProgress: value => progress.push(value),
+        message: () => undefined,
+    };
+};
+
+const freshState = (): DynamicQuestState => ({ act: 0, flags: [], journal: [] });
+
+describe('dynamic quest lookups', () => {
+    const quest = new DynamicQuest(saga, beats);
+    const holds = (state: DynamicQuestState) => (condition: Parameters<typeof conditionHolds>[3]) =>
+        conditionHolds(quest, state, fakeActor(), condition);
+
+    test('a trigger plays the beat for the act, specific acts before any-act beats', () => {
+        expect(quest.triggerBeat(0, { talk: 'seneschal' }, holds(freshState()))?.id).toBe('offer');
+        expect(quest.triggerBeat(1, { talk: 'seneschal' }, holds({ ...freshState(), act: 1 }))?.id).toBe('waiting');
+        expect(quest.triggerBeat(2, { talk: 'seneschal' }, holds({ ...freshState(), act: 2 }))?.id).toBe('anytime');
+    });
+
+    test('the beat with more conditions wins when they hold, so a flag the player set changes the answer', () => {
+        const insulted = { ...freshState(), act: 1, flags: ['insulted'] };
+        expect(quest.triggerBeat(1, { talk: 'seneschal' }, holds(insulted))?.id).toBe('waiting_insulted');
+    });
+
+    test('a saga item id and its config key are the same use trigger', () => {
+        const state = { ...freshState(), act: 2 };
+        expect(quest.triggerBeat(2, { use: 'shard', on: 'seneschal' }, holds(state))?.id).toBe('hand_in');
+        expect(quest.triggerBeat(2, { use: 'rs:test_shard', on: 'seneschal' }, holds(state))?.id).toBe('hand_in');
+    });
+
+    test('an option leads to the beat that follows it, or to nothing: a frontier', () => {
+        const offer = quest.beat('offer')!;
+        expect(quest.continuation(offer, 'yes')?.id).toBe('accepted');
+        expect(quest.continuation(offer, 'horse')).toBeNull();
+    });
+});
+
+describe('dynamic quest validation', () => {
+    test('the fixture is valid, and the unwritten option is a frontier warning', () => {
+        const findings = validateQuest(new DynamicQuest(saga, beats), catalog);
+        expect(findings.filter(finding => finding.severity === 'error')).toEqual([]);
+        expect(findings).toContainEqual({
+            severity: 'warning',
+            where: 'beat offer option horse',
+            message: 'nothing follows this option yet: a frontier',
+        });
+    });
+
+    test('names that do not resolve are errors', () => {
+        const broken = [
+            ...beats,
+            beat({ id: 'ghost', entry: { on: { talk: 'merlin' } } }),
+            beat({ id: 'gift', entry: { on: { talk: 'thief' } }, effects: [{ give: 'excalibur' }, { complete: 'smashed' }] }),
+            beat({ id: 'orphan', entry: { after: { beat: 'offer', option: 'no' } } }),
+            beat({ id: 'unknown', entry: { on: { talk: 'thief' }, when: [{ hasItem: 'rs:no_such_item' }] } }),
+        ];
+        const messages = validateQuest(new DynamicQuest(saga, broken), catalog)
+            .filter(finding => finding.severity === 'error')
+            .map(finding => `${finding.where}: ${finding.message}`);
+
+        expect(messages).toEqual([
+            'beat ghost: merlin is not a cast role',
+            "beat gift: excalibur is not one of the saga's items; only those can be given",
+            "beat gift: smashed is not one of the saga's endings",
+            'beat orphan: follows option no, which already ends the conversation',
+            'beat unknown: rs:no_such_item is not a configured item',
+        ]);
+    });
+
+    test('two beats claiming the same entry are an error, so the graph never depends on load order', () => {
+        const twice = [...beats, beat({ id: 'waiting_again', entry: { on: { talk: 'seneschal' }, acts: [1] } })];
+        const errors = validateQuest(new DynamicQuest(saga, twice), catalog).filter(finding => finding.severity === 'error');
+        expect(errors.map(finding => finding.where)).toEqual(['beat waiting_again']);
+    });
+
+    test('a quest that can never start is an error', () => {
+        const noStart = beats.filter(candidate => candidate.id !== 'accepted' && candidate.id !== 'robbed');
+        const errors = validateQuest(new DynamicQuest(saga, noStart), catalog).filter(finding => finding.severity === 'error');
+        expect(errors.map(finding => finding.message)).toContain('no beat moves to act 1, so the quest can never start');
+    });
+});
+
+describe('dynamic quest rules', () => {
+    const quest = new DynamicQuest(saga, beats);
+
+    test('effects move the act, set flags, give and take, and complete', () => {
+        const state = freshState();
+        const actor = fakeActor();
+        applyEffects(quest, state, actor, [{ act: 1 }, { setFlag: 'met' }, { give: 'shard' }]);
+        expect(state).toMatchObject({ act: 1, flags: ['met'] });
+        expect(actor.itemAmount('rs:test_shard')).toBe(1);
+
+        applyEffects(quest, state, actor, [{ take: 'shard' }, { complete: 'restored' }]);
+        expect(actor.itemAmount('rs:test_shard')).toBe(0);
+        expect(state.ending).toBe('restored');
+        expect(actor.progress).toEqual([1, 'complete']);
+    });
+
+    test('effects are all or nothing: a full inventory or a missing item blocks them', () => {
+        expect(effectsBlocked(quest, fakeActor({}, 0), [{ give: 'shard' }])).toBe("You don't have enough inventory space.");
+        expect(effectsBlocked(quest, fakeActor(), [{ take: 'shard' }])).toBe('You need to be carrying that in your inventory.');
+        // Taking frees the slot that the gift needs.
+        expect(effectsBlocked(quest, fakeActor({ 'rs:bucket': 1 }, 0), [{ take: 'rs:bucket' }, { give: 'shard' }])).toBeNull();
+    });
+});
+
+describe('dynamic quest journal', () => {
+    const quest = new DynamicQuest(saga, beats);
+
+    test('shows how to start, then what the player did and the current act, then the ending', () => {
+        expect(renderJournal(quest, freshState())).toContain('speaking to Sir Bedwyr');
+
+        const midway: DynamicQuestState = { act: 2, flags: [], journal: ['accepted', 'robbed'] };
+        expect(renderJournal(quest, midway).split('\n')).toEqual([
+            '<str><col=000000>I agreed to help.</col></str>',
+            '<str><col=000000>I took the shard from a thief.</col></str>',
+            '<col=000080>I should take the shard to Sir Bedwyr.</col>',
+        ]);
+
+        const done: DynamicQuestState = { ...midway, ending: 'restored' };
+        expect(renderJournal(quest, done)).toContain('QUEST COMPLETE!');
+    });
+});
+
+describe('dynamic quest files', () => {
+    test('a quest directory loads, and a schema problem names the file and the field', () => {
+        const root = mkdtempSync(join(tmpdir(), 'dq-'));
+        mkdirSync(join(root, 'beats'));
+        writeFileSync(join(root, 'saga.json'), JSON.stringify(saga));
+        writeFileSync(join(root, 'beats', 'act0.json'), JSON.stringify(beats.slice(0, 2)));
+        writeFileSync(join(root, 'beats', 'act1.json'), JSON.stringify(beats[2]));
+
+        const loaded = readQuestDirectory(root);
+        expect(loaded.problems).toEqual([]);
+        expect(loaded.quest?.list.map(candidate => candidate.id)).toEqual(['offer', 'accepted', 'waiting']);
+
+        writeFileSync(join(root, 'beats', 'bad.json'), JSON.stringify({ id: 'Bad Id', entry: { on: { talk: 'seneschal' } }, lines: [] }));
+        const broken = readQuestDirectory(root);
+        expect(broken.quest).toBeNull();
+        expect(broken.problems.some(problem => problem.includes('bad.json: id:'))).toBe(true);
+        expect(broken.problems.some(problem => problem.includes('bad.json: lines:'))).toBe(true);
+    });
+});
