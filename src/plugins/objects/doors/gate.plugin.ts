@@ -16,6 +16,14 @@ const gates = [
         secondaryOpen: 1556,
     },
     {
+        // Camelot's courtyard gate, among others; paired like 1551/1553 (the secondary leaf is the rotated model)
+        main: 1557,
+        mainOpen: 1560,
+        hinge: 'LEFT',
+        secondary: 1558,
+        secondaryOpen: 1561,
+    },
+    {
         main: 12986,
         mainOpen: 12988,
         hinge: 'LEFT',
@@ -238,7 +246,7 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: [1551, 1552, 1553, 1556, 12986, 12987, 12988, 12989],
+            objectIds: [1551, 1552, 1553, 1556, 1557, 1558, 1560, 1561, 12986, 12987, 12988, 12989],
             options: ['open', 'close'],
             walkTo: true,
             arriveDelay: false,
