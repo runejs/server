@@ -1,0 +1,48 @@
+{
+    "id": "arthur_kay_jug_v2",
+    "entry": {
+        "after": {
+            "beat": "arthur_grail",
+            "option": "kay"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "Kay's jug. The real one. While you stand there holding a cup that smells of lilies."
+        },
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "Merlin has the jug. He sent word. It is a jug, and it smells of gravy."
+        },
+        {
+            "who": "npc",
+            "emote": "SAD",
+            "text": "Did Kay promise you a pie? He promised me one in the spring. I am still waiting."
+        },
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "I'll pretend I didn't hear that. Now. What am I really to tell them?"
+        }
+    ],
+    "options": [
+        {
+            "id": "truth",
+            "text": "The truth: Bedivere had it all along.",
+            "goto": "arthur_truth"
+        },
+        {
+            "id": "peace",
+            "text": "That every one of them found a grail.",
+            "goto": "arthur_peace"
+        },
+        {
+            "id": "later",
+            "text": "Let me think about it.",
+            "end": true
+        }
+    ]
+}
