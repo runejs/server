@@ -4,7 +4,7 @@ import { join } from 'path';
 import { z } from 'zod';
 import type { Frontier } from './play';
 import type { LoadedQuest } from './registry';
-import { Area, Beat, type Condition, type World } from './schema';
+import { Area, Beat, type Condition, Home, type World } from './schema';
 import type { DynamicQuestState } from './state';
 import { DynamicQuest } from './store';
 import { type Finding, type QuestCatalog, validateQuest, validateWorld } from './validate';
@@ -406,19 +406,43 @@ export class QuestService {
             }));
         }
         const area = parsed.data;
-        const world: World = {
+        return this.writeWorld(loaded, {
             ...loaded.world,
             areas: [...loaded.world.areas.filter(existing => existing.id !== area.id), area],
-        };
-        const errors = validateWorld(world).filter(finding => finding.severity === 'error');
+        });
+    }
+
+    private writeWorld(loaded: LoadedQuest, world: World): Finding[] {
+        const errors = validateWorld(world, loaded.quest, this.catalog).filter(finding => finding.severity === 'error');
         if (errors.length > 0) {
             return errors;
         }
 
         writeFileSync(join(loaded.directory, 'world.json'), `${JSON.stringify(world, null, 4)}\n`);
-        this.canon.set(questId, { ...loaded, world });
+        this.canon.set(loaded.quest.id, { ...loaded, world });
         this.hooks.canonChanged?.();
         return [];
+    }
+
+    /**
+     * The keeper moves a cast member to where the story says they belong, or back where the game spawned them with
+     * `home: null`. Written to `world.json` at once; the plugin moves the NPC.
+     */
+    public setHome(questId: string, role: string, input: unknown): Finding[] {
+        const loaded = this.requireQuest(questId);
+        const homes = (loaded.world.homes ?? []).filter(home => home.role !== role);
+        if (input !== null) {
+            const parsed = Home.safeParse({ ...(input as object), role });
+            if (!parsed.success) {
+                return parsed.error.issues.map(issue => ({
+                    severity: 'error' as const,
+                    where: `home.${issue.path.join('.') || '(root)'}`,
+                    message: issue.message,
+                }));
+            }
+            homes.push(parsed.data);
+        }
+        return this.writeWorld(loaded, { ...loaded.world, homes });
     }
 
     public reload(quests: LoadedQuest[]): string[] {

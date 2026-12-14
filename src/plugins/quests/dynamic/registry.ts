@@ -21,6 +21,18 @@ export const configCatalog: QuestCatalog = {
         const options = filestore.configStore.objectStore.getObject(objectId)?.options ?? [];
         return !!object && options.some(candidate => candidate?.toLowerCase() === option.toLowerCase());
     },
+    standable: at => {
+        if (!activeWorld) {
+            return true;
+        }
+        const position = new Position(at.x, at.y, at.level);
+        if (activeWorld.chunkManager.getTile(position)?.blocked) {
+            return false;
+        }
+        const collision = activeWorld.chunkManager.getChunkForWorldPosition(position).collisionMap;
+        // Blocked floor, a solid object, or the edge of the map.
+        return ((collision.adjacency[at.x - collision.insetX]?.[at.y - collision.insetY] ?? 0) & 0x1280100) === 0;
+    },
     npcExists: key => !!npcMap[key] || !!npcMap[`${key}:0`],
     itemExists: key => {
         try {
@@ -51,7 +63,7 @@ export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: Qu
             continue;
         }
 
-        const findings = [...validateQuest(loaded.quest, catalog), ...validateWorld(loaded.world)];
+        const findings = [...validateQuest(loaded.quest, catalog), ...validateWorld(loaded.world, loaded.quest, catalog)];
         const errors = findings.filter(finding => finding.severity === 'error');
         for (const finding of findings.filter(finding => finding.severity === 'warning')) {
             logger.warn(`[dynamic quests] ${loaded.quest.id} ${finding.where}: ${finding.message}`);

@@ -21,6 +21,8 @@ export class NpcSpawn {
      * once stays beaten and the quest can remove it when it is done.
      */
     public respawns: boolean;
+    /** Where the game first spawned the NPC, and how far it wandered, before content gave it a new home. */
+    public original?: { position: Position; movementRadius: number };
 
     public constructor(
         npcKey: string,

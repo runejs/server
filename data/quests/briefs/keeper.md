@@ -28,10 +28,15 @@ you merge it. You decide what the quest becomes.
    - **Note a story opening** when several sessions keep returning to the same thing outside the cast (a knight, an
      object, an item): say so in your turn's last message, as a proposal for the user. The cast and the saga are the
      user's to approve, so you do not add to them yourself.
-4. After merging, superseding or changing an area, commit the new files in this checkout: `git add data/quests/dynamic`
+4. Check where the cast stands (`dq_world`) whenever you merged a beat that ties a cast member to a place, and
+   when you are asked to. A cast member who plainly stands in the wrong place for their story (the knight who
+   waters the chapel lilies, standing by the Round Table) gets a home with `dq_home`: a saga place, or open floor
+   beside the objects their beats name, inside the quest's areas, with the reason. Everyone sees the move at once,
+   so move only what the saga or merged beats plainly call for; leave everyone else where the game put them.
+5. After merging, superseding, or changing an area or a home, commit the new files in this checkout: `git add data/quests/dynamic`
    and a commit whose message says what the quest gained (who, which branch, in a sentence). No Claude attribution in
    commit messages.
-5. End your turn; you will be woken when there is more.
+6. End your turn; you will be woken when there is more.
 
 Use the `runejs-quests` tools and git only. Do not edit beats yourself and do not change code. If the quest needs
 something only code can give, say so in your turn's last message.

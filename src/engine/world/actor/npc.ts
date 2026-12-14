@@ -1,6 +1,6 @@
 import { findNpc } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
-import type { NpcSpawn } from '@engine/config/npc-spawn-config';
+import { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { directionData } from '@engine/world/direction';
@@ -18,7 +18,7 @@ import type { SkillName } from './skills';
 export class Npc extends Actor {
     public readonly uuid: string;
     public options: string[];
-    public readonly initialPosition: Position;
+    private _initialPosition: Position;
     public key: string;
     public varbitId: number = -1;
     public settingId: number = -1;
@@ -55,7 +55,7 @@ export class Npc extends Actor {
         this.key = npcSpawn.npcKey;
         this.uuid = v4();
         this.position = npcSpawn.spawnPosition.clone();
-        this.initialPosition = this.position.clone();
+        this._initialPosition = this.position.clone();
         this.npcSpawn = npcSpawn;
 
         if (instance) {
@@ -201,8 +201,34 @@ export class Npc extends Actor {
     public async reset(): Promise<void> {
         return new Promise<void>(resolve => {
             this.updateFlags.reset();
+            // The jump has been sent: from the next tick the NPC moves as usual again.
+            if (this.metadata.teleporting) {
+                this.metadata.teleporting = undefined;
+            }
             resolve();
         });
+    }
+
+    /**
+     * Gives the NPC a new home, and moves it there at once: where it wanders from (within `movementRadius`) and where
+     * it comes back after it dies. Players who could see it lose it, and those near the new home see it appear.
+     */
+    public rehome(home: Position, movementRadius: number = this._movementRadius): void {
+        const { npcKey, faceDirection, respawns } = this.npcSpawn;
+        const original = this.original;
+        this.npcSpawn = new NpcSpawn(npcKey, home.clone(), movementRadius, faceDirection, respawns);
+        this.npcSpawn.original = original;
+        this._initialPosition = home.clone();
+        this._movementRadius = movementRadius;
+
+        const chunks = activeWorld.chunkManager;
+        const from = chunks.getChunkForWorldPosition(this.position);
+        this.teleport(home.clone());
+        const to = chunks.getChunkForWorldPosition(this.position);
+        if (from !== to) {
+            from.removeNpc(this);
+            to.addNpc(this);
+        }
     }
 
     /**
@@ -275,6 +301,16 @@ export class Npc extends Actor {
 
     public get position(): Position {
         return super.position;
+    }
+
+    /** Where the game first spawned the NPC and how far it wandered there, whatever homes it has had since. */
+    public get original(): { position: Position; movementRadius: number } {
+        return this.npcSpawn.original ?? { position: this.npcSpawn.spawnPosition, movementRadius: this.npcSpawn.movementRadius };
+    }
+
+    /** Where the NPC was spawned, or its home since `rehome`: it wanders around this. */
+    public get initialPosition(): Position {
+        return this._initialPosition;
     }
 
     public get name(): string {

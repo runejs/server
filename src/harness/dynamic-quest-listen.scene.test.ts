@@ -38,6 +38,7 @@ describe('a dynamic quest listening in its area', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let pelleas: string;
+    let gudrun: string;
 
     const observations = async (): Promise<Observations> =>
         (await handleAdminRequest({ op: 'dq_observations', quest: QUEST })) as Observations;
@@ -46,10 +47,12 @@ describe('a dynamic quest listening in its area', () => {
         scene = await Scene.create({ seed: 11 });
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         const spawned = await scene.spawnNpc('rs:sir_pelleas', { x: 3223, y: 3218 });
+        const romeo = await scene.spawnNpc('rs:romeo', { x: 3220, y: 3214 });
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
         pelleas = `npc:${spawned.worldIndex}`;
+        gudrun = `npc:${romeo.worldIndex}`;
     });
 
     afterAll(async () => {
@@ -106,5 +109,39 @@ describe('a dynamic quest listening in its area', () => {
         expect((await observations()).recorded).toEqual(
             expect.arrayContaining([expect.objectContaining({ kind: 'visit', inside: true, target: 'chunk:404,402,0' })]),
         );
+    });
+
+    it('moves a cast member to the home the keeper gives them, where the player sees them, and back again', async () => {
+        const seenAt = async () => (await player.look()).entities.find(entity => entity.ref === gudrun)?.at;
+        const world = async () =>
+            (await handleAdminRequest({ op: 'dq_world', quest: QUEST })) as {
+                cast: { role: string; standing: unknown; around: string[] }[];
+            };
+
+        const [woman] = (await world()).cast;
+        expect(woman).toMatchObject({ role: 'woman', standing: { x: 3220, y: 3214, level: 0 } });
+        expect(woman.around.length).toBeGreaterThan(0);
+
+        const home = { at: { x: 3228, y: 3222, level: 0 }, radius: 0, reason: 'she waits by the gate' };
+        expect(await handleAdminRequest({ op: 'dq_home', quest: QUEST, role: 'woman', home })).toEqual({ errors: [] });
+        expect(JSON.parse(readFileSync(worldFile, 'utf8')).homes).toEqual([{ role: 'woman', ...home }]);
+        await time.advance(2);
+        expect(await seenAt()).toMatchObject({ x: 3228, y: 3222 });
+        // Only the cast member the quest's area holds moves: the game's own Romeo stays in Varrock.
+        const romeos = scene.world.npcList.filter(npc => npc?.key === 'rs:romeo').map(npc => `${npc.position.x},${npc.position.y}`);
+        expect(romeos.sort()).toEqual(['3211,3424', '3228,3222']);
+        await time.advance(10);
+        expect(await seenAt()).toMatchObject({ x: 3228, y: 3222 });
+
+        const wall = { ...home, at: { x: 3213, y: 3222, level: 0 } };
+        expect(
+            (await handleAdminRequest({ op: 'dq_home', quest: QUEST, role: 'woman', home: wall })) as { errors: { message: string }[] },
+        ).toEqual({
+            errors: [expect.objectContaining({ message: expect.stringMatching(/inside one of the quest's areas|nobody can stand/) })],
+        });
+
+        expect(await handleAdminRequest({ op: 'dq_home', quest: QUEST, role: 'woman' })).toEqual({ errors: [] });
+        await time.advance(2);
+        expect(await seenAt()).toMatchObject({ x: 3220, y: 3214 });
     });
 });
