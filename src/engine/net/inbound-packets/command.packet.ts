@@ -1,3 +1,4 @@
+import { ZERO_TERMINATED } from '@engine/net/client-packet-sizes';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import { type Player, Rights } from '@engine/world/actor/player/player';
 
@@ -23,8 +24,9 @@ const commandPacket = (player: Player, packet: PacketData) => {
 
 export default [
     {
+        // The console and the shift-click move: text ending in a zero byte, with no size before it
         opcode: 246,
-        size: -3,
+        size: ZERO_TERMINATED,
         handler: commandPacket,
     },
     {

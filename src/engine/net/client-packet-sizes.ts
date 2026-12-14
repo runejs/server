@@ -8,6 +8,19 @@
  * sent through putPacket alone: 205 and 210 (a size byte follows), and the ten interface button options 9, 46, 53,
  * 84, 94, 111, 130, 157, 193 and 213 (an int and a short).
  */
+/** A message with no size at all, only text ending in a zero byte: the client's console and move commands (246). */
+export const ZERO_TERMINATED = -4;
+
+/** How many bytes from `start` up to and including the first zero byte, or null while it has not arrived yet. */
+export const zeroTerminatedLength = (bytes: Uint8Array, start: number, end: number): number | null => {
+    for (let index = start; index < end; index++) {
+        if (bytes[index] === 0) {
+            return index - start + 1;
+        }
+    }
+    return null;
+};
+
 export const CLIENT_PACKET_SIZES: ReadonlyMap<number, number> = new Map([
     [0, 2],
     [9, 6],
@@ -74,6 +87,7 @@ export const CLIENT_PACKET_SIZES: ReadonlyMap<number, number> = new Map([
     [231, 13],
     [238, 4],
     [240, 8],
+    [246, ZERO_TERMINATED],
     [244, 6],
     [247, 2],
     [248, -1],
