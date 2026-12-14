@@ -1,19 +1,4 @@
 {
-    "rs:gnome_stronghold_agility_course": {
-        "game_id": 2150
-    },
-    "rs:gnomeball_game": {
-        "game_id": 751
-    },
-    "rs:agility_pyramid": {
-        "game_id": 6970
-    },
-    "rs:ape_atoll_agility_course": {
-        "game_id": 4024
-    },
-    "rs:wilderness_course": {
-        "game_id": 553
-    },
     "rs:agility_jump_green": {
         "game_id": 6518
     },

@@ -2,6 +2,7 @@ import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
+import _ from 'lodash';
 
 export type WeaponStyle =
     | 'axe'
@@ -239,6 +240,34 @@ export class ItemDetails {
         return Math.floor(this.lowAlchValue * 0.25);
     }
 }
+
+/**
+ * An item as the server serves it, by key or game id: a game id finds the last key loaded with it, a key with no
+ * entry of its own its `:0` variation, and the cache's definition is merged over the config (so the cache's name,
+ * stackability and the like win). The config entry is merged into, as `findItem` always has.
+ */
+export const resolveItem = (
+    itemKey: number | string,
+    {
+        items,
+        itemIds,
+        fromCache,
+    }: { items: Record<string, ItemDetails>; itemIds: Record<number, string>; fromCache: (gameId: number) => object | null | undefined },
+): ItemDetails | null => {
+    let gameId: number | null = typeof itemKey === 'number' ? itemKey : null;
+    const key = typeof itemKey === 'number' ? itemIds[itemKey] : itemKey;
+    let item: ItemDetails | undefined;
+    if (key) {
+        item = items[key] ?? items[`${key}:0`];
+        if (item?.gameId) {
+            gameId = item.gameId;
+        }
+    }
+    if (gameId) {
+        item = _.merge(item, fromCache(gameId));
+    }
+    return item ? new ItemDetails(item) : null;
+};
 
 export function translateItemConfig(key: string | undefined, config: ItemConfiguration): any {
     return {

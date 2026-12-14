@@ -7,7 +7,7 @@
             "name": "Prayers",
             "lines": [
                 {
-                    "item": "rs:prayer_guide",
+                    "item": "rs:unstrung_symbol",
                     "text": "While any of your prayers are active, your prayer\\n points will drain. Once you have run out of prayer\\n points, you will no longer be able to use prayers.\\n Visit an altar to recharge your prayer points.",
                     "level": ""
                 },

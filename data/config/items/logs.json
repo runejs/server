@@ -76,5 +76,14 @@
         "tradable": true,
         "weight": 1,
         "equippable": false
+    },
+    "rs:magic_pyre_logs": {
+        "game_id": 3448,
+        "examine": "Magic logs prepared with sacred oil for a funeral pyre.",
+        "tradable": true,
+        "weight": 1.36,
+        "metadata": {
+            "wikiId": "Magic_pyre_logs"
+        }
     }
 }

@@ -99,3 +99,77 @@ describe('items once configured without equipment data', () => {
         expect(self().getEquippedItem('off_hand')?.itemId).toBe(UNLIT_BUG_LANTERN);
     });
 });
+
+/**
+ * A stack of opal bolts, one of the items above, fired from a crossbow: the bolts the player is given take a single
+ * slot, go to the quiver whole, are spent one a shot, and the ones that land under the goblin come back up as a
+ * stack.
+ */
+describe('a stack of opal bolts fired from a crossbow', () => {
+    const OPAL_BOLTS = 879;
+    const BRONZE_CROSSBOW = 9174;
+    const GIVEN = 20;
+    const GOBLIN_TILE = { x: 3225, y: 3218 };
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let slotsBefore: number;
+    let quivered: number | undefined;
+    let left: number | undefined;
+    let struck: boolean;
+
+    const self = () => scene.world.findPlayer(scene.username)!;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 31 });
+        scene.placePlayer({
+            at: { x: 3222, y: 3218 },
+            skills: { ranged: 40, hitpoints: 40, defence: 40 },
+            equipment: { main_hand: BRONZE_CROSSBOW },
+            inventory: [{ itemId: OPAL_BOLTS, amount: GIVEN }],
+            settings: { autoRetaliateEnabled: false },
+        });
+        const goblin = await scene.spawnNpc('rs:goblin', GOBLIN_TILE, 'WEST', { respawn: false });
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(2);
+        slotsBefore = self().inventory.items.filter(item => item).length;
+        await player.click('item:0', 'Wield');
+        await time.advance(2);
+        quivered = self().getEquippedItem('quiver')?.amount;
+        const target = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.index === goblin.worldIndex)!;
+        await player.click(target.ref, 'Attack');
+        const { observations } = await time.advance(16);
+        struck = observations.some(observation => observation.type === 'npc.hit' && observation.index === goblin.worldIndex);
+        left = self().getEquippedItem('quiver')?.amount;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes one slot when given, and goes to the quiver whole', () => {
+        expect(slotsBefore).toBe(1);
+        expect(quivered).toBe(GIVEN);
+    });
+
+    it('is spent a bolt a shot at the goblin', () => {
+        expect(struck).toBe(true);
+        expect(left).toBeLessThan(GIVEN);
+        expect(left).toBeGreaterThan(0);
+    });
+
+    it('comes back up from the ground as one stack', async () => {
+        const dropped = (await player.look(6)).groundItems.filter(item => item.id === OPAL_BOLTS);
+        expect(dropped.length).toBeGreaterThan(0);
+        for (const pile of dropped) {
+            await player.click(pile.ref, 'Take');
+            await time.advance(6);
+        }
+        const carried = self().inventory.items.filter(item => item?.itemId === OPAL_BOLTS);
+        expect(carried).toHaveLength(1);
+        expect(carried[0]!.amount).toBe(dropped.reduce((sum, pile) => sum + pile.amount, 0));
+    });
+});
