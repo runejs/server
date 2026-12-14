@@ -1566,6 +1566,11 @@ export class Player extends Actor {
         return this._outgoingPackets;
     }
 
+    /** Whether this login created the account: there was no save for the name. */
+    public get newAccount(): boolean {
+        return this.firstTimePlayer;
+    }
+
     public get loginDate(): Date {
         return this._loginDate;
     }
