@@ -33,7 +33,7 @@ you merge it. You decide what the quest becomes.
    waters the chapel lilies, standing by the Round Table) gets a home with `dq_home`: a saga place, or open floor
    beside the objects their beats name, inside the quest's areas, with the reason. Everyone sees the move at once,
    so move only what the saga or merged beats plainly call for; leave everyone else where the game put them.
-5. After merging, superseding, or changing an area or a home, commit the new files in this checkout: `git add data/quests/dynamic`
+5. After merging, superseding, or changing an area or a home: {{canonStep}} the new files in this checkout: `git add data/quests/dynamic`
    and a commit whose message says what the quest gained (who, which branch, in a sentence). No Claude attribution in
    commit messages.
 6. End your turn; you will be woken when there is more.
