@@ -1,0 +1,49 @@
+{
+    "rs:delrith": {
+        "game_id": 879,
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 7,
+            "attack": 32,
+            "strength": 25,
+            "defence": 27
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 4,
+            "demon": true,
+            "attack_requires": {
+                "weapons": ["rs:silverlight"],
+                "message": "I'd rather not. He looks scary",
+                "carried_message": "Maybe I'd better wield silverlight first."
+            },
+            "sounds": {
+                "defend": 399,
+                "death": 398
+            }
+        },
+        "animations": {
+            "attack": 64,
+            "defend": 65,
+            "death": 67
+        },
+        "metadata": {
+            "level": 27,
+            "wikiId": "Delrith"
+        }
+    }
+}

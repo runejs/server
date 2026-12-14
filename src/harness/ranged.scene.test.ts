@@ -18,7 +18,8 @@ const FENCE = 2068;
 const RAILING = 14;
 const ARROWS = 12;
 const BRONZE_DART = 806;
-const THROW = 582;
+// human_stake2 in 2004scape; 582 is a goblin chat animation
+const THROW = 929;
 const DARTS = 4;
 const CROSSBOW_GUARD = 'rs:guard:1';
 const GUARD_ID = 10;

@@ -1,0 +1,127 @@
+import { random, randomBetween } from '@engine/util/rng';
+import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { isPlayer } from '@engine/world/actor/util';
+import { isPraying } from '../prayer/prayers';
+import { drainCurrentStat } from './effects';
+import { queueHit } from './hits';
+import { npcDetailsOf } from './npc-details';
+import { playerDefenceRoll } from './rolls';
+import { npcEffectiveLevel, roll } from './formulas';
+/**
+ * Dragonfire as 2004scape's `npc/scripts/dragon.rs2` and `quest_dragon/scripts/elvarg.rs2` have it. A dragon
+ * with a `combat.dragonfire` block breathes instead of biting on a share of its turns at melee range (a quarter
+ * for every dragon of 2006), by the `chromatic` rules of the world's dragons or Elvarg's hotter `elvarg` ones.
+ */
+
+export const ANTI_DRAGON_SHIELD = 1540;
+const BREATH_ANIMATION = 84;
+const BREATH_GRAPHIC = 1;
+const BREATH_HEIGHT = 92;
+// 2004scape's `dragonbreath`, matched to the cache by content
+const BREATH_SOUND = 585;
+
+/**
+ * An antifire potion lasts six minutes (`%dragonresist = map_clock + 600`).
+ */
+export const ANTIFIRE_TICKS = 600;
+
+export const antifireActive = (player: Player): boolean =>
+    typeof player.metadata.antifireUntil === 'number' && player.tickQueue.currentTick < player.metadata.antifireUntil;
+
+export const drinkAntifire = (player: Player): void => {
+    player.metadata.antifireUntil = player.tickQueue.currentTick + ANTIFIRE_TICKS;
+};
+
+const wearsShield = (player: Player): boolean => player.getEquippedItem('off_hand')?.itemId === ANTI_DRAGON_SHIELD;
+
+/**
+ * The breath of a dragon of the world: thirty at most, fifty when its magic roll beats the player's defence; the
+ * anti-dragon shield holds it to five and Protect from Magic to ten; an antifire potion takes fifteen off.
+ */
+const chromaticMaxHit = (npc: Npc, player: Player): number => {
+    let maxHit = 30;
+    if (wearsShield(player)) {
+        maxHit = 5;
+        player.sendMessage('Your shield absorbs most of the dragon fire!');
+    } else if (isPraying(player, 'protect_from_magic')) {
+        maxHit = 10;
+    } else {
+        const attackType = npcDetailsOf(npc)?.combat?.attackType ?? 'slash';
+        const attackRoll = roll(npcEffectiveLevel(npc.skills.magic.level), 0);
+        if (randomBetween(0, attackRoll) > randomBetween(0, playerDefenceRoll(player, attackType))) {
+            maxHit += 20;
+            player.sendMessage("You're horribly burnt by the dragon fire!");
+        } else {
+            player.sendMessage('You manage to resist some of the dragon fire!');
+        }
+    }
+    if (antifireActive(player)) {
+        maxHit -= 15;
+    }
+    return maxHit;
+};
+
+/**
+ * Elvarg's breath: seventy at most. The shield takes sixty off, and with it the prayer and the potion three each;
+ * without it they take fifteen each.
+ */
+const elvargMaxHit = (player: Player): number => {
+    let maxHit = 70;
+    if (wearsShield(player)) {
+        player.sendMessage('Your shield absorbs most of the dragon fire!');
+        maxHit -= 60;
+        if (isPraying(player, 'protect_from_magic')) {
+            maxHit -= 3;
+            player.sendMessage('Your prayers resist some of the dragon fire!');
+        }
+        if (antifireActive(player)) {
+            maxHit -= 3;
+            player.sendMessage('Your potion protects you from the heat of the dragon fire!');
+        }
+    } else {
+        if (isPraying(player, 'protect_from_magic')) {
+            maxHit -= 15;
+        }
+        if (antifireActive(player)) {
+            maxHit -= 15;
+        }
+    }
+    return maxHit;
+};
+
+/**
+ * The most a breath can burn this player for, after their shield, prayer and potion, and telling them how it was
+ * taken. Never below nothing.
+ */
+export const dragonfireMaxHit = (npc: Npc, player: Player): number => {
+    const rules = npcDetailsOf(npc)?.combat?.dragonfire?.rules ?? 'chromatic';
+    return Math.max(0, rules === 'elvarg' ? elvargMaxHit(player) : chromaticMaxHit(npc, player));
+};
+
+/**
+ * Whether this turn of the dragon's is breath rather than a bite.
+ */
+export const breathesThisTurn = (npc: Npc, target: Actor): boolean => {
+    const dragonfire = npcDetailsOf(npc)?.combat?.dragonfire;
+    return dragonfire !== undefined && isPlayer(target) && random() < dragonfire.chance;
+};
+
+/**
+ * The breath: the animation, the fire graphic and the sound, then a hit of up to the protected maximum that no
+ * protection prayer turns aside; Elvarg's also takes a tenth of the player's prayer.
+ */
+export const breathe = (npc: Npc, player: Player): void => {
+    const rules = npcDetailsOf(npc)?.combat?.dragonfire?.rules ?? 'chromatic';
+    player.interfaceState.closeAllSlots();
+    npc.playAnimation(BREATH_ANIMATION);
+    npc.playGraphics({ id: BREATH_GRAPHIC, delay: 0, height: BREATH_HEIGHT });
+    player.playSound(BREATH_SOUND);
+    const maxHit = dragonfireMaxHit(npc, player);
+    if (rules === 'elvarg') {
+        drainCurrentStat(player, 'prayer', 0, 10);
+    }
+    const damage = randomBetween(0, maxHit);
+    queueHit(player, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: 0 });
+};

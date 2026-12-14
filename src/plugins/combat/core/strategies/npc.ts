@@ -2,9 +2,11 @@ import { findItem } from '@engine/config/config-handler';
 import { random, randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
+import { isPlayer } from '@engine/world/actor/util';
 import type { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, underAttackBy } from '../combat-state';
+import { breathe, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, isDrained } from '../effects';
 import { magicHitDelay, rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
@@ -166,6 +168,11 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             if (details?.combat?.type === 'magic') {
                 attacker.playAnimation(animations.length > 0 ? animations[0] : CAST_ANIMATION);
                 await castSpell(npc, target);
+                return;
+            }
+            // A dragon breathes on some of its turns instead of biting
+            if (isPlayer(target) && breathesThisTurn(npc, target)) {
+                breathe(npc, target);
                 return;
             }
             if (animations.length > 0) {

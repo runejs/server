@@ -6,13 +6,7 @@
         "tradable": true,
         "weight": 1.814,
         "equippable": true,
-        "groups": [
-            "equipment",
-            "weapon",
-            "main_hand",
-            "dragon_metal",
-            "longsword"
-        ],
+        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "longsword"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -46,10 +40,10 @@
                 "style": "slash_sword",
                 "animations": {
                     "attack": {
-                        "slash": 451,
-                        "stab": 412
+                        "slash": 390,
+                        "stab": 386
                     },
-                    "block": 404
+                    "block": 388
                 },
                 "special_attack": {
                     "energy": 25,
@@ -59,6 +53,108 @@
         },
         "metadata": {
             "wikiId": "Dragon_longsword"
+        }
+    },
+    "rs:excalibur": {
+        "game_id": 35,
+        "examine": "This used to belong to King Arthur.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "longsword"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 20
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 20,
+                "slash": 29,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 25,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                },
+                "special_attack": {
+                    "energy": 100,
+                    "key": "rs:excalibur"
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Excalibur"
+        }
+    },
+    "rs:silverlight": {
+        "game_id": 2402,
+        "examine": "The magical sword 'Silverlight'.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "longsword"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 9,
+                "slash": 14,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 12,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                },
+                "demonbane": true
+            }
+        },
+        "metadata": {
+            "wikiId": "Silverlight"
         }
     }
 }

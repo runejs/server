@@ -1,0 +1,77 @@
+{
+    "presets": {
+        "rs:dragon_base": {
+            "killable": true,
+            "offensive_stats": {
+                "speed": 4,
+                "attack": 0,
+                "strength": 0
+            },
+            "defensive_stats": {
+                "stab": 20,
+                "slash": 40,
+                "crush": 40,
+                "magic": 30,
+                "ranged": 20
+            },
+            "combat": {
+                "type": "melee",
+                "attack_type": "slash",
+                "dragonfire": {
+                    "chance": 0.25
+                }
+            },
+            "animations": {
+                "attack": [80, 91],
+                "defend": 89,
+                "death": 92
+            }
+        }
+    },
+    "rs:green_dragon": {
+        "extends": "rs:dragon_base",
+        "game_id": 941,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 75,
+            "attack": 68,
+            "strength": 68,
+            "defence": 68,
+            "magic": 68
+        },
+        "combat": {
+            "aggressive": true,
+            "aggression_radius": 4,
+            "max_range": 6
+        },
+        "drop_table": [{ "itemKey": "rs:bones_dragon", "frequency": "always", "amount": 1 }],
+        "metadata": {
+            "level": 79,
+            "wikiId": "Green_dragon"
+        }
+    },
+    "rs:elvarg": {
+        "extends": "rs:dragon_base",
+        "game_id": 742,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 70,
+            "strength": 70,
+            "defence": 70,
+            "magic": 70
+        },
+        "combat": {
+            "max_range": 7,
+            "dragonfire": {
+                "chance": 0.25,
+                "rules": "elvarg"
+            }
+        },
+        "drop_table": [{ "itemKey": "rs:bones_dragon", "frequency": "always", "amount": 1 }],
+        "metadata": {
+            "level": 83,
+            "wikiId": "Elvarg"
+        }
+    }
+}

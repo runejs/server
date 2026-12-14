@@ -50,6 +50,11 @@ const defenceRoll = (defender: Actor, attackType: AttackType): number => {
 };
 
 /**
+ * A player's defence roll against an attack of the given type, for rolls made outside a swing (dragonfire).
+ */
+export const playerDefenceRoll = (player: Player, attackType: AttackType): number => defenceRoll(player, attackType);
+
+/**
  * An NPC's spell: its magic level plus nine against its magic attack bonus; the maximum hit is the spell's.
  */
 export const npcMagicRoll = (npc: Npc, maxHit: number): MeleeRoll => ({

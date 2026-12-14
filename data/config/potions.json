@@ -1,0 +1,91 @@
+{
+    "___source": "Effects from 2004scape's consume_effects.dbrow ([stat, constant, percent]); magic, super restore, Saradomin brew and combat potions postdate it and come from the OSRS wiki. doses run from four to one; the last leaves a vial.",
+    "rs:attack_potion": {
+        "doses": [2428, 121, 123, 125],
+        "message": "You drink some of your attack potion.",
+        "boost": [["attack", 3, 10]]
+    },
+    "rs:strength_potion": {
+        "doses": [113, 115, 117, 119],
+        "message": "You drink some of your strength potion.",
+        "boost": [["strength", 3, 10]]
+    },
+    "rs:defence_potion": {
+        "doses": [2432, 133, 135, 137],
+        "message": "You drink some of your defence potion.",
+        "boost": [["defence", 3, 10]]
+    },
+    "rs:super_attack": {
+        "doses": [2436, 145, 147, 149],
+        "message": "You drink some of your super attack potion.",
+        "boost": [["attack", 5, 15]]
+    },
+    "rs:super_strength": {
+        "doses": [2440, 157, 159, 161],
+        "message": "You drink some of your super strength potion.",
+        "boost": [["strength", 5, 15]]
+    },
+    "rs:super_defence": {
+        "doses": [2442, 163, 165, 167],
+        "message": "You drink some of your super defence potion.",
+        "boost": [["defence", 5, 15]]
+    },
+    "rs:combat_potion": {
+        "doses": [9739, 9741, 9743, 9745],
+        "message": "You drink some of your combat potion.",
+        "boost": [["attack", 3, 10], ["strength", 3, 10]]
+    },
+    "rs:ranging_potion": {
+        "doses": [2444, 169, 171, 173],
+        "message": "You drink some of your ranging potion.",
+        "boost": [["ranged", 4, 10]]
+    },
+    "rs:magic_potion": {
+        "doses": [3040, 3042, 3044, 3046],
+        "message": "You drink some of your magic potion.",
+        "boost": [["magic", 4, 0]]
+    },
+    "rs:prayer_potion": {
+        "doses": [2434, 139, 141, 143],
+        "message": "You drink some of your restore prayer potion.",
+        "heal": [["prayer", 7, 25]]
+    },
+    "rs:restore_potion": {
+        "doses": [2430, 127, 129, 131],
+        "message": "You drink some of your stat restoration potion.",
+        "heal": [["attack", 10, 30], ["defence", 10, 30], ["strength", 10, 30], ["ranged", 10, 30], ["magic", 10, 30]]
+    },
+    "rs:super_restore": {
+        "doses": [3024, 3026, 3028, 3030],
+        "message": "You drink some of your super restore potion.",
+        "heal": [["attack", 8, 25], ["defence", 8, 25], ["strength", 8, 25], ["ranged", 8, 25], ["magic", 8, 25], ["prayer", 8, 25]]
+    },
+    "rs:zamorak_brew": {
+        "doses": [2450, 189, 191, 193],
+        "message": "You drink some of the foul liquid.",
+        "boost": [["attack", 2, 20], ["strength", 2, 12]],
+        "drain": [["defence", 2, 10], ["hitpoints", 0, 12]],
+        "heal": [["prayer", 0, 10]]
+    },
+    "rs:saradomin_brew": {
+        "doses": [6685, 6687, 6689, 6691],
+        "message": "You drink some of the foul liquid.",
+        "boost": [["hitpoints", 2, 15], ["defence", 2, 20]],
+        "drain": [["attack", 2, 10], ["strength", 2, 10], ["ranged", 2, 10], ["magic", 2, 10]]
+    },
+    "rs:antipoison": {
+        "doses": [2446, 175, 177, 179],
+        "message": "You drink some of your antipoison potion.",
+        "cure_poison": 5
+    },
+    "rs:superantipoison": {
+        "doses": [2448, 181, 183, 185],
+        "message": "You drink some of your super antipoison potion.",
+        "cure_poison": 20
+    },
+    "rs:antifire_potion": {
+        "doses": [2452, 2454, 2456, 2458],
+        "message": "You drink some of your dragon potion.",
+        "antifire": true
+    }
+}

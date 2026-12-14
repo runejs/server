@@ -32,6 +32,7 @@ export type ActionType =
     | 'equipment_change'
     | 'combat_modifier'
     | 'combat_hit'
+    | 'npc_defeat'
     | 'npc_death'
     | 'player_death';
 

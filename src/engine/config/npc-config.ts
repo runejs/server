@@ -43,6 +43,16 @@ export interface NpcPresetConfiguration {
  * How an NPC fights, as written in its config. Every field is optional; the defaults describe a passive melee
  * NPC that fights back when hit.
  */
+/**
+ * Weapons a fight with an NPC depends on: one of `weapons` (item keys) must be wielded. `message` is what the
+ * player is told when none is, and `carried_message` what they are told when one is in their pack instead.
+ */
+export interface NpcWeaponRequirement {
+    weapons: string[];
+    message?: string;
+    carried_message?: string;
+}
+
 export interface NpcCombatServerConfig {
     type?: CombatType;
     // The equipment bonus the NPC's melee rolls against on its target; crush when unset
@@ -71,6 +81,16 @@ export interface NpcCombatServerConfig {
     sounds?: { attack?: number; defend?: number; death?: number };
     // The poison its blows carry: the severity a hit of more than nothing leaves on the target
     poison_severity?: number;
+    // Refuses an attack, by hand or by spell, from a player who wields none of these (Delrith and Silverlight)
+    attack_requires?: NpcWeaponRequirement;
+    // A killing blow from a player who wields none of these restores it to full hitpoints instead (the Black
+    // Knight Titan and Excalibur)
+    death_requires?: NpcWeaponRequirement;
+    // A demon, struck harder by a demonbane weapon such as Silverlight
+    demon?: boolean;
+    // A dragon's breath: the share of its turns at melee range it breathes on, and whose rules weigh the
+    // player's shield, prayer and potion (`chromatic` when unset, or `elvarg`)
+    dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg' };
 }
 
 export interface NpcCombatConfig {
@@ -88,6 +108,10 @@ export interface NpcCombatConfig {
     retreatHitpoints?: number;
     poisonSeverity?: number;
     sounds?: { attack?: number; defend?: number; death?: number };
+    attackRequires?: NpcWeaponRequirement;
+    deathRequires?: NpcWeaponRequirement;
+    demon: boolean;
+    dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg' };
 }
 
 export interface NpcServerConfig {
@@ -163,6 +187,10 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   retreatHitpoints: config.combat.retreat_hitpoints,
                   poisonSeverity: config.combat.poison_severity,
                   sounds: config.combat.sounds,
+                  attackRequires: config.combat.attack_requires,
+                  deathRequires: config.combat.death_requires,
+                  demon: config.combat.demon ?? false,
+                  dragonfire: config.combat.dragonfire,
               }
             : undefined,
         offensiveStats: config.offensive_stats
@@ -183,6 +211,43 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
     });
 }
 
+/**
+ * Lays `over` on `under` for raw NPC configs: objects merge key by key, while a list in `over` replaces the one
+ * beneath it, so an NPC's own drop table is not padded out by its preset's.
+ */
+const mergeRaw = <T>(under: T, over: unknown): T =>
+    _.mergeWith({}, under, over, (_under: unknown, overValue: unknown) => (Array.isArray(overValue) ? overValue : undefined));
+
+/**
+ * An NPC config with its `extends` chain resolved: each preset (itself resolved first, so presets may extend
+ * presets) is laid down in order and the NPC's own words go on top. Resolving the raw config, before translation
+ * fills in its defaults, is what lets an NPC override one field of its preset.
+ */
+export const resolveNpcExtends = (
+    config: NpcServerConfig,
+    presets: NpcPresetConfiguration,
+    seen: ReadonlySet<string> = new Set(),
+): NpcServerConfig => {
+    const { extends: extensions, ...own } = config;
+    if (!extensions) {
+        return config;
+    }
+    let resolved = {} as NpcServerConfig;
+    for (const presetKey of typeof extensions === 'string' ? [extensions] : extensions) {
+        const preset = presets[presetKey];
+        if (!preset) {
+            logger.warn(`NPC preset ${presetKey} not found`);
+            continue;
+        }
+        if (seen.has(presetKey)) {
+            logger.warn(`NPC preset ${presetKey} extends itself`);
+            continue;
+        }
+        resolved = mergeRaw(resolved, resolveNpcExtends(preset as NpcServerConfig, presets, new Set([...seen, presetKey])));
+    }
+    return mergeRaw(resolved, own);
+};
+
 export async function loadNpcConfigurations(path: string): Promise<{
     npcs: { [key: string]: NpcDetails };
     npcIds: { [key: number]: string };
@@ -194,52 +259,47 @@ export async function loadNpcConfigurations(path: string): Promise<{
 
     const files = await loadConfigurationFiles<{ presets: NpcPresetConfiguration | undefined } & { [key: string]: NpcServerConfig }>(path);
 
-    files.forEach(npcConfigs => {
-        const npcKeys = Object.keys(npcConfigs);
-        npcKeys.forEach(key => {
-            if (key === 'presets') {
-                npcPresets = { ...npcPresets, ...npcConfigs[key] };
-            } else {
-                const npcConfig = npcConfigs[key] as NpcServerConfig;
-                if (!isNaN(npcConfig.game_id)) {
-                    npcIds[npcConfig.game_id] = key;
-                    npcs[key] = {
-                        ...translateNpcServerConfig(key, npcConfig),
-                        ...filestore.configStore.npcStore.getNpc(npcConfig.game_id),
-                    };
-                }
-                if (npcConfig.variations) {
-                    for (const variation of npcConfig.variations) {
-                        try {
-                            const subKey = key + ':' + variation.suffix;
-                            const baseItem = JSON.parse(
-                                JSON.stringify({
-                                    ...translateNpcServerConfig(key, npcConfig),
-                                    ...filestore.configStore.npcStore.getNpc(npcConfig.game_id),
-                                }),
-                            );
+    // Presets first, from every file, since an NPC may extend a preset written in another file
+    for (const npcConfigs of files) {
+        if (npcConfigs.presets) {
+            npcPresets = { ...npcPresets, ...npcConfigs.presets };
+        }
+    }
 
-                            // The variation is laid over the base before either is translated, so the defaults
-                            // translation fills in (melee, not aggressive, range one) come from the base's own
-                            // words rather than overwriting them
-                            const { variations: _variations, ...baseConfig } = npcConfig;
-                            const variationConfig = _.merge({}, baseConfig, variation) as NpcServerConfig;
-                            const subBaseItem = JSON.parse(
-                                JSON.stringify({
-                                    ...translateNpcServerConfig(subKey, variationConfig),
-                                    ...filestore.configStore.npcStore.getNpc(variation.game_id),
-                                }),
-                            );
-                            npcIds[variation.game_id] = subKey;
-                            npcs[subKey] = _.merge(baseItem, subBaseItem);
-                        } catch (error) {
-                            logger.error(`Error registering npc variant ${key}_${variation.suffix}`);
-                            logger.error(error);
-                        }
+    files.forEach(npcConfigs => {
+        for (const key of Object.keys(npcConfigs)) {
+            if (key === 'presets') {
+                continue;
+            }
+            const npcConfig = resolveNpcExtends(npcConfigs[key] as NpcServerConfig, npcPresets);
+            if (!isNaN(npcConfig.game_id)) {
+                npcIds[npcConfig.game_id] = key;
+                npcs[key] = {
+                    ...translateNpcServerConfig(key, npcConfig),
+                    ...filestore.configStore.npcStore.getNpc(npcConfig.game_id),
+                };
+            }
+            if (npcConfig.variations) {
+                for (const variation of npcConfig.variations) {
+                    try {
+                        const subKey = key + ':' + variation.suffix;
+                        // The variation is laid over the base before either is translated, so the defaults
+                        // translation fills in (melee, not aggressive, range one) come from the base's own
+                        // words rather than overwriting them
+                        const { variations: _variations, ...baseConfig } = npcConfig;
+                        const variationConfig = mergeRaw(baseConfig, resolveNpcExtends(variation, npcPresets)) as NpcServerConfig;
+                        npcIds[variation.game_id] = subKey;
+                        npcs[subKey] = {
+                            ...translateNpcServerConfig(subKey, variationConfig),
+                            ...filestore.configStore.npcStore.getNpc(variationConfig.game_id),
+                        } as NpcDetails;
+                    } catch (error) {
+                        logger.error(`Error registering npc variant ${key}_${variation.suffix}`);
+                        logger.error(error);
                     }
                 }
             }
-        });
+        }
     });
 
     return { npcs, npcIds, npcPresets };

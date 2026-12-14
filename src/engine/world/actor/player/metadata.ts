@@ -125,6 +125,11 @@ export type PlayerMetadata = {
     specialArmed: boolean;
 
     /**
+     * The tick an antifire potion's resistance to dragonfire runs out. Owned by the combat plugins.
+     */
+    antifireUntil: number;
+
+    /**
      * Whether or not the player is casting a spell that immobilizes them.
      * Different from the base Actor class's teleport metadata property. A use
      * case for this is to prevent the player from teleporting multiple times

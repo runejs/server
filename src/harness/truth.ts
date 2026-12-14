@@ -1,3 +1,4 @@
+import { type EquipmentSlot, getEquipmentSlot } from '@engine/config/item-config';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
@@ -33,6 +34,8 @@ export interface PlayerTruth {
         username: string;
         position: { x: number; y: number; level: number };
         inventory: Array<{ slot: number; itemId: number; amount: number }>;
+        /** What is worn, by equipment slot name */
+        equipment: Partial<Record<EquipmentSlot, number>>;
         skills: Record<string, { level: number; exp: number }>;
         /** Run energy as a whole percentage */
         runEnergy: number;
@@ -93,6 +96,11 @@ export const playerTruth = (player: Player): PlayerTruth => {
             inventory: player.inventory.items
                 .map((item, slot) => (item ? { slot, itemId: item.itemId, amount: item.amount } : null))
                 .filter((item): item is { slot: number; itemId: number; amount: number } => item !== null),
+            equipment: Object.fromEntries(
+                player.equipment.items
+                    .map((item, index) => (item ? [getEquipmentSlot(index), item.itemId] : null))
+                    .filter((entry): entry is [EquipmentSlot, number] => entry !== null),
+            ),
             skills,
             runEnergy: Math.floor(player.runEnergy / 100),
             combat: {

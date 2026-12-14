@@ -6,7 +6,7 @@ import { loadItemSpawnConfigurations } from '@engine/config/item-spawn-config';
 import type { MusicTrack } from '@engine/config/music-regions-config';
 import { loadMusicRegionConfigurations } from '@engine/config/music-regions-config';
 import type { NpcDetails, NpcPresetConfiguration } from '@engine/config/npc-config';
-import { loadNpcConfigurations, translateNpcServerConfig } from '@engine/config/npc-config';
+import { loadNpcConfigurations } from '@engine/config/npc-config';
 import type { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { loadNpcSpawnConfigurations } from '@engine/config/npc-spawn-config';
 import type { Shop } from '@engine/config/shop-config';
@@ -171,30 +171,14 @@ export const findNpc = (inputKey: number | string): NpcDetails => {
 
     // A game id resolves to its key; a key is looked up as it is, then as its first variation
     const key = typeof inputKey === 'number' ? npcIdMap[inputKey] : inputKey;
-    let npc = npcMap[key];
-    if (!npc) {
-        npc = npcMap[`${key}:0`];
-    }
+    const npc = npcMap[key] ?? npcMap[`${key}:0`];
 
     if (!npc) {
         logger.warn(`NPC ${inputKey} is not yet configured on the server and a matching cache NPC was not provided.`);
         throw new Error(`NPC ${inputKey} is not yet configured on the server and a matching cache NPC was not provided.`);
     }
 
-    if (npc.extends) {
-        let extensions = npc.extends;
-        if (typeof extensions === 'string') {
-            extensions = [extensions];
-        }
-
-        extensions.forEach(extKey => {
-            const extensionNpc = npcPresetMap[extKey];
-            if (extensionNpc) {
-                npc = _.merge(npc, translateNpcServerConfig(undefined, extensionNpc));
-            }
-        });
-    }
-
+    // Presets were resolved when the configs were loaded (`resolveNpcExtends`)
     return npc;
 };
 

@@ -6,13 +6,7 @@
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": [
-            "equipment",
-            "bronze_metal",
-            "javelin",
-            "weapon",
-            "main_hand"
-        ],
+        "groups": ["equipment", "bronze_metal", "javelin", "weapon", "main_hand"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -47,7 +41,7 @@
                 "attack_range": 5,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 },
@@ -68,13 +62,7 @@
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": [
-            "equipment",
-            "iron_metal",
-            "javelin",
-            "weapon",
-            "main_hand"
-        ],
+        "groups": ["equipment", "iron_metal", "javelin", "weapon", "main_hand"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -109,7 +97,7 @@
                 "attack_range": 5,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 },
@@ -130,13 +118,7 @@
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": [
-            "equipment",
-            "steel_metal",
-            "javelin",
-            "weapon",
-            "main_hand"
-        ],
+        "groups": ["equipment", "steel_metal", "javelin", "weapon", "main_hand"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -171,7 +153,7 @@
                 "attack_range": 5,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 },
@@ -192,13 +174,7 @@
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": [
-            "equipment",
-            "mithril_metal",
-            "javelin",
-            "weapon",
-            "main_hand"
-        ],
+        "groups": ["equipment", "mithril_metal", "javelin", "weapon", "main_hand"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -233,7 +209,7 @@
                 "attack_range": 5,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 },
@@ -254,13 +230,7 @@
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": [
-            "equipment",
-            "adamant_metal",
-            "javelin",
-            "weapon",
-            "main_hand"
-        ],
+        "groups": ["equipment", "adamant_metal", "javelin", "weapon", "main_hand"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -295,7 +265,7 @@
                 "attack_range": 5,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 },
@@ -316,13 +286,7 @@
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": [
-            "equipment",
-            "rune_metal",
-            "javelin",
-            "weapon",
-            "main_hand"
-        ],
+        "groups": ["equipment", "rune_metal", "javelin", "weapon", "main_hand"],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -357,7 +321,7 @@
                 "attack_range": 5,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 },

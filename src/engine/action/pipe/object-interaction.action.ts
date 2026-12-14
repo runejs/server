@@ -19,7 +19,24 @@ export interface ObjectInteractionActionHook extends ActionHook<ObjectInteractio
     // Whether arriving delays the player for a tick, to line the action up with the last step. Defaults to true;
     // doors and ladders decline it, since the player is meant to pass straight through.
     arriveDelay?: boolean;
+    // [optional] The tile, or tiles, of the object this hook is for. A hook pinned to the object's tile replaces the
+    // hooks for that object id in general, so content can give one bookcase or chest its own behaviour.
+    at?: TileCoords | TileCoords[];
 }
+
+/**
+ * A tile, as an object hook's `at` names it.
+ */
+export interface TileCoords {
+    x: number;
+    y: number;
+    level: number;
+}
+
+const isAt = (hook: ObjectInteractionActionHook, position: Position): boolean =>
+    (Array.isArray(hook.at) ? hook.at : [hook.at!]).some(
+        tile => tile.x === position.x && tile.y === position.y && tile.level === position.level,
+    );
 
 /**
  * The object action hook handler function to be called when the hook's conditions are met.
@@ -76,8 +93,15 @@ const objectInteractionActionPipe = (
     // Find all object action plugins that reference this location object
     let matchingHooks = getActionHooks<ObjectInteractionActionHook>('object_interaction').filter(
         plugin =>
-            questHookFilter(player, plugin) && advancedNumberHookFilter(plugin.objectIds, landscapeObject.objectId, plugin.options, option),
+            questHookFilter(player, plugin) &&
+            advancedNumberHookFilter(plugin.objectIds, landscapeObject.objectId, plugin.options, option) &&
+            (plugin.at === undefined || isAt(plugin, position)),
     );
+    const pinnedHere = matchingHooks.filter(plugin => plugin.at !== undefined);
+
+    if (pinnedHere.length !== 0) {
+        matchingHooks = pinnedHere;
+    }
     const questActions = matchingHooks.filter(plugin => plugin.questRequirement !== undefined);
 
     if (questActions.length !== 0) {
