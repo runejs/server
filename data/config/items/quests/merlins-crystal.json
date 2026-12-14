@@ -1,0 +1,20 @@
+{
+    "rs:black_candle": {
+        "game_id": 38,
+        "examine": "A spooky candle.",
+        "tradable": false,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Black_candle"
+        }
+    },
+    "rs:lit_black_candle": {
+        "game_id": 32,
+        "examine": "A lit spooky candle.",
+        "tradable": false,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Black_candle"
+        }
+    }
+}

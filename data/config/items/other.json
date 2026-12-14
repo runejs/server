@@ -7,5 +7,14 @@
         "game_id": 5733,
         "tradable": false,
         "examine": "Yuk!"
+    },
+    "rs:poison_chalice": {
+        "game_id": 197,
+        "examine": "A cup of a strange brew...",
+        "tradable": true,
+        "weight": 0.056,
+        "metadata": {
+            "wikiId": "Poison_chalice"
+        }
     }
 }
