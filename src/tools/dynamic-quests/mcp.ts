@@ -1,0 +1,133 @@
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
+import { AdminClient } from '../../harness/live';
+import { outputStream } from '../item-config/output';
+
+/**
+ * `runejs-quests`: the dynamic quests' game-master and keeper tools for Claude seats, one tool per `dq_*` admin op
+ * of a running game server. All logic lives in the server's quest service; this only forwards. See
+ * RuneJS/DYNAMIC-QUESTS-PLAN.md section 4.2.
+ *
+ * The server's admin channel must be open (`adminPort` in its config). The port comes from `RUNEJS_ADMIN_PORT`
+ * (default 43590) and the host from `RUNEJS_ADMIN_HOST` (default loopback).
+ *
+ *   claude mcp add runejs-quests -e RUNEJS_ADMIN_PORT=43590 -- npm --prefix /path/to/server run -s quests:mcp
+ */
+
+const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });
+
+const GAME_MASTER =
+    'You are a game master for a dynamic quest: players reach frontiers (an option or an action nobody has written a beat for), and you write the beat. ';
+
+/** Sends one admin op and returns its result. */
+export type AdminCall = (op: string, params?: Record<string, unknown>) => Promise<unknown>;
+
+export const createQuestServer = (adminCall: AdminCall): McpServer => {
+    const server = new McpServer({ name: 'runejs-quests', version: '0.1.0' });
+    const call = async (op: string, params: Record<string, unknown> = {}) => json(await adminCall(op, params));
+
+    server.registerTool(
+        'dq_next_frontier',
+        {
+            description: `${GAME_MASTER}Claims the most urgent open frontier (a player waiting first, then prefetches, oldest first), for one player or any, and returns it with its context pack: the saga, the player's state and path, the beat it follows, its neighbours, the flags in use, the beat schema and the rules. Returns null when nothing is open. Answer with dq_stage_beat, or give it back with dq_defer.`,
+            inputSchema: { player: z.string().optional() },
+        },
+        ({ player }) => call('dq_next', player ? { player } : {}),
+    );
+
+    server.registerTool(
+        'dq_context',
+        {
+            description: 'The context pack for one frontier, as dq_next_frontier returns it, without claiming it.',
+            inputSchema: { frontier: z.string() },
+        },
+        ({ frontier }) => call('dq_context', { frontier }),
+    );
+
+    server.registerTool(
+        'dq_stage_beat',
+        {
+            description:
+                "Stages one beat (JSON matching the context's schema) as the answer to a frontier. The server checks that it answers exactly that frontier, holds for the player, moves the quest at most one act, and validates with the rest of the quest; on any problem nothing is staged and the errors say what to fix. A staged beat plays for that player at once; the keeper decides whether it becomes canon for everyone.",
+            inputSchema: { frontier: z.string(), beat: z.record(z.string(), z.unknown()) },
+        },
+        ({ frontier, beat }) => call('dq_stage', { frontier, beat }),
+    );
+
+    server.registerTool(
+        'dq_defer',
+        {
+            description:
+                'Gives a frontier back without a beat, with the reason: for example the story needs a mechanic the beat vocabulary lacks (say which), or it cannot be answered without contradicting the saga. The cast member keeps deflecting until someone answers it.',
+            inputSchema: { frontier: z.string(), reason: z.string() },
+        },
+        ({ frontier, reason }) => call('dq_defer', { frontier, reason }),
+    );
+
+    server.registerTool(
+        'dq_frontiers',
+        {
+            description: 'Lists frontiers, optionally for one player or in one status (queued, claimed, staged, deferred).',
+            inputSchema: { player: z.string().optional(), status: z.enum(['queued', 'claimed', 'staged', 'deferred']).optional() },
+        },
+        ({ player, status }) => call('dq_frontiers', { ...(player ? { player } : {}), ...(status ? { status } : {}) }),
+    );
+
+    server.registerTool(
+        'dq_staged',
+        {
+            description:
+                "Keeper: every staged beat that is not canon yet, oldest first, with the player it was written for and the frontier it answers. Read each against the saga's premise, tone and rules, and merge or reject it.",
+            inputSchema: {},
+        },
+        () => call('dq_staged'),
+    );
+
+    server.registerTool(
+        'dq_merge',
+        {
+            description:
+                "Keeper: makes a staged beat canon, written into the quest's folder, so it plays for every player who reaches that frontier. Fails, with the errors, when it no longer validates against canon.",
+            inputSchema: { quest: z.string(), player: z.string(), beat: z.string() },
+        },
+        ({ quest, player, beat }) => call('dq_merge', { quest, player, beat }),
+    );
+
+    server.registerTool(
+        'dq_reject',
+        {
+            description:
+                'Keeper: takes a staged beat out of play, with the reason. The player it was written for keeps it in their history; its frontier goes back to the queue with the reason, for the next game master.',
+            inputSchema: { quest: z.string(), player: z.string(), beat: z.string(), reason: z.string() },
+        },
+        ({ quest, player, beat, reason }) => call('dq_reject', { quest, player, beat, reason }),
+    );
+
+    return server;
+};
+
+if (require.main === module) {
+    for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
+        process.on(signal, () => process.exit(0));
+    }
+
+    const port = Number(process.env.RUNEJS_ADMIN_PORT ?? 43590);
+    const host = process.env.RUNEJS_ADMIN_HOST ?? '127.0.0.1';
+    // A connection per call: calls are rare, and a game server that restarted between two calls just works.
+    const adminCall: AdminCall = async (op, params = {}) => {
+        const client = await AdminClient.connect(port, host);
+        try {
+            return await client.call(op, params);
+        } finally {
+            client.close();
+        }
+    };
+
+    createQuestServer(adminCall)
+        .connect(new StdioServerTransport(process.stdin, outputStream()))
+        .catch(error => {
+            process.stderr.write(`${error?.stack || error}\n`);
+            process.exit(1);
+        });
+}

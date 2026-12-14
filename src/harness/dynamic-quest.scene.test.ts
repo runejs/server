@@ -2,6 +2,9 @@ import { mkdtempSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { findItem } from '@engine/config/config-handler';
+import type { ContextPack } from '../plugins/quests/dynamic/context';
+import type { FrontierRecord } from '../plugins/quests/dynamic/service';
+import { handleAdminRequest } from '@server/admin/admin-server';
 import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -82,6 +85,42 @@ describe('playing a dynamic quest', () => {
         await clickChat('Why do you need a bucket?');
         await untilChat('Hmm. Let me think on that. Come back to me in a little while.');
         await clickChat('Click here to continue');
+        expect(progress()).toBe(0);
+    });
+
+    it('hands the frontier to a game master, and plays the beat it stages when the player asks again', async () => {
+        const next = (await handleAdminRequest({ op: 'dq_next' })) as { record: FrontierRecord; context: ContextPack };
+        expect(next.record.frontier).toEqual({ quest: QUEST, kind: 'option', beat: 'ask', option: 'why' });
+        expect(next.context.write.entry).toEqual({ after: { beat: 'ask', option: 'why' } });
+        expect(next.context.frontier.optionText).toBe('Why do you need a bucket?');
+
+        const result = await handleAdminRequest({
+            op: 'dq_stage',
+            frontier: next.record.id,
+            beat: {
+                id: 'why_bucket',
+                entry: next.context.write.entry,
+                lines: [{ who: 'npc', emote: 'SAD', text: 'My old one has a hole in it. The goats drink from the bottom.' }],
+                options: [
+                    { id: 'help', text: "I'll find you one.", goto: 'agreed' },
+                    { id: 'no', text: 'Goats?', end: true },
+                ],
+            },
+        });
+        expect(result).toEqual({ staged: true, beat: 'why_bucket', errors: [] });
+
+        const hail = await time.advance(1);
+        expect(JSON.stringify(hail)).toContain('Gudrun the Patient would like another word with you.');
+
+        await player.click(gudrun, 'Talk-to');
+        await untilChat('You there. Have you seen a bucket?');
+        await clickChat('Click here to continue');
+        await untilChat('Why do you need a bucket?');
+        await clickChat('Why do you need a bucket?');
+        await untilChat('My old one has a hole in it. The goats drink from the bottom.');
+        await clickChat('Click here to continue');
+        await untilChat('Goats?');
+        await clickChat('Goats?');
         expect(progress()).toBe(0);
     });
 
