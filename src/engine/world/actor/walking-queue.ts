@@ -17,6 +17,11 @@ export class WalkingQueue {
 
     private queue: Position[];
     private _valid: boolean;
+    /**
+     * Whether a step of the walk being planned was refused: the walk ends where it was, and nothing after it is
+     * added until the queue is cleared for another.
+     */
+    private blocked = false;
 
     public constructor(private readonly actor: Actor) {
         this.queue = [];
@@ -29,6 +34,7 @@ export class WalkingQueue {
 
     public clear(): void {
         this.queue = [];
+        this.blocked = false;
     }
 
     public getLastPosition(): Position {
@@ -39,13 +45,20 @@ export class WalkingQueue {
         }
     }
 
+    /**
+     * Adds the steps from the end of the walk to a tile, a tile at a time, straight then diagonal as the client
+     * draws a waypoint. A step that cannot be taken ends the walk there: the actor walks up to it and stops, and
+     * later waypoints are ignored, since they lay beyond it.
+     */
     public add(x: number, y: number, positionMetadata?: { [key: string]: any }): void {
+        if (this.blocked) {
+            return;
+        }
+
         let lastPosition = this.getLastPosition();
 
-        let lastX = lastPosition.x;
-        let lastY = lastPosition.y;
-        let diffX = x - lastX;
-        let diffY = y - lastY;
+        let diffX = x - lastPosition.x;
+        let diffY = y - lastPosition.y;
 
         const stepsBetween = Math.max(Math.abs(diffX), Math.abs(diffY));
 
@@ -58,36 +71,19 @@ export class WalkingQueue {
                 diffY += diffY < 0 ? 1 : -1;
             }
 
-            lastX = x - diffX;
-            lastY = y - diffY;
+            const newPosition = new Position(x - diffX, y - diffY, this.actor.position.level);
 
-            const newPosition = new Position(lastX, lastY, this.actor.position.level);
-
-            if (this.actor.pathfinding.canMoveTo(lastPosition, newPosition)) {
-                lastPosition = newPosition;
-                newPosition.metadata = {
-                    ...newPosition.metadata,
-                    ...positionMetadata,
-                };
-                this.queue.push(newPosition);
-            } else {
-                this.valid = false;
-                break;
+            if (!this.actor.pathfinding.canMoveTo(lastPosition, newPosition)) {
+                this.blocked = true;
+                return;
             }
-        }
 
-        if (lastX !== x || (lastY !== y && this.valid)) {
-            const newPosition = new Position(x, y, this.actor.position.level);
-
-            if (this.actor.pathfinding.canMoveTo(lastPosition, newPosition)) {
-                newPosition.metadata = {
-                    ...newPosition.metadata,
-                    ...positionMetadata,
-                };
-                this.queue.push(newPosition);
-            } else {
-                this.valid = false;
-            }
+            lastPosition = newPosition;
+            newPosition.metadata = {
+                ...newPosition.metadata,
+                ...positionMetadata,
+            };
+            this.queue.push(newPosition);
         }
     }
 
