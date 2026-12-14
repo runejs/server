@@ -105,6 +105,9 @@ describe('planting a story and superseding a beat while the server runs', () => 
         });
         expect(result).toEqual({ errors: [] });
 
+        // Back from the bookcase to where Lancelot is in view
+        await player.walkTo(2761, 3515);
+        await time.advance(4);
         await player.click((await lancelot()).ref, 'Talk-to');
         const seen = await chat.through(["What's a horse?"]);
         expect(seen).toEqual(expect.arrayContaining(['How large?', "What's a horse?", 'Goodbye.']));

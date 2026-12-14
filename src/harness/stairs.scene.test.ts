@@ -28,8 +28,18 @@ describe('staircases', () => {
         if (!stairs) {
             throw new Error(`No staircase ${id} at ${x},${y} in view.`);
         }
+        const from = (await player.look(0)).self.level;
         await player.click(stairs.ref, option);
-        await time.advance(14);
+        // A flight is climbed from its foot, which may be round the far side of it
+        for (let tick = 0; tick < 30; tick++) {
+            await time.advance(1);
+            const self = (await player.look(0)).self;
+            if (self.level !== from) {
+                // Settled on the landing
+                await time.advance(2);
+                break;
+            }
+        }
         const self = (await player.look(0)).self;
         return { ...self.position, level: self.level };
     };
