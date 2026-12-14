@@ -18,7 +18,7 @@
                     {
                         "every": 4,
                         "shout": "Feel the edge of Camelot's blade!",
-                        "damage": [4, 10]
+                        "damage": [3, 7]
                     }
                 ]
             },
@@ -35,15 +35,15 @@
                         "impactGraphic": 60,
                         "target": "around-player",
                         "tiles": 3,
-                        "every": 6,
+                        "every": 8,
                         "warning": 2,
-                        "damage": [2, 6],
+                        "damage": [2, 5],
                         "message": "Dust trickles from the ceiling..."
                     }
                 ],
                 "specials": [
                     {
-                        "every": 3,
+                        "every": 4,
                         "shout": "Kneel!",
                         "slam": {
                             "radius": 1,
@@ -51,7 +51,7 @@
                             "warning": 2
                         },
                         "targetGraphic": 60,
-                        "damage": [6, 12]
+                        "damage": [4, 8]
                     }
                 ]
             },
@@ -74,9 +74,9 @@
                         "impactGraphic": 60,
                         "target": "arena",
                         "tiles": 5,
-                        "every": 5,
+                        "every": 7,
                         "warning": 2,
-                        "damage": [3, 8],
+                        "damage": [2, 6],
                         "message": "The ceiling groans..."
                     }
                 ],
@@ -86,7 +86,7 @@
                         "shout": "Mother, strike them down!",
                         "projectile": 127,
                         "targetGraphic": 128,
-                        "damage": [4, 9]
+                        "damage": [3, 7]
                     }
                 ]
             }
