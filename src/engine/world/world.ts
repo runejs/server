@@ -458,25 +458,66 @@ export class World {
         });
     }
 
+    /**
+     * Spawns an NPC by config key or cache id.
+     *
+     * An NPC without a config is keyed `unknown_<id>`: it appears and can be clicked, but no hook can name it, so a
+     * quest's cast needs configs. The instance is the global world unless given, as an instance or its id; an NPC is
+     * seen only by players whose instance it shares. With `respawn: false` it never comes back after dying, and
+     * `npc.despawn()` removes it.
+     */
     public async spawnNpc(
         npcKey: string | number,
         position: Position,
         face: Direction,
         movementRadius: number = 0,
-        instanceId: string = activeWorld.globalInstance.instanceId,
+        instance: WorldInstance | string | null = null,
+        options: { respawn?: boolean } = {},
     ): Promise<Npc> {
         if (!npcKey) {
             throw new Error('NPC key must be provided.');
         }
 
         const npcData = findNpc(npcKey);
-        const npc = new Npc(npcData, new NpcSpawn(npcData.key ? npcData.key : `unknown_${npcData}`, position, movementRadius, face));
-
-        // TODO (jkm) this function doesn't use the passed in `instanceId`!
+        const key = npcData.key ?? `unknown_${npcData.gameId}`;
+        const npc = new Npc(
+            npcData,
+            new NpcSpawn(key, position, movementRadius, face, options.respawn ?? true),
+            this.resolveInstance(instance),
+        );
 
         await this.registerNpc(npc);
 
         return npc;
+    }
+
+    /**
+     * The world instance with this id: the global one, or the shared or personal instance of a player online.
+     */
+    public resolveInstance(instance: WorldInstance | string | null): WorldInstance {
+        if (instance === null) {
+            return this.globalInstance;
+        }
+        if (instance instanceof WorldInstance) {
+            return instance;
+        }
+        if (instance === this.globalInstance.instanceId) {
+            return this.globalInstance;
+        }
+
+        for (const player of this.playerList) {
+            if (!player) {
+                continue;
+            }
+            if (player.personalInstance.instanceId === instance) {
+                return player.personalInstance;
+            }
+            if (player.instance.instanceId === instance) {
+                return player.instance;
+            }
+        }
+
+        throw new Error(`No world instance ${instance}.`);
     }
 
     public spawnScenery(): void {

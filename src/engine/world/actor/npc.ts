@@ -42,6 +42,10 @@ export class Npc extends Actor {
     private quadtreeKey: QuadtreeKey | null = null;
     private _exists: boolean = true;
     private npcSpawn: NpcSpawn;
+    /**
+     * The id the NPC was spawned as. A transform changes `id`; a respawn brings back the original.
+     */
+    private readonly spawnedAsId: number;
     private _initialized: boolean = false;
 
     public constructor(npcDetails: NpcDetails | number, npcSpawn: NpcSpawn, instance: WorldInstance | null = null) {
@@ -77,6 +81,8 @@ export class Npc extends Actor {
                 skillNames.forEach(skillName => this.skills.setLevel(skillName as SkillName, npcDetails.skills?.[skillName] ?? 1));
             }
         }
+
+        this.spawnedAsId = this.id;
 
         const cacheDetails = filestore.configStore.npcStore.getNpc(this.id);
         if (cacheDetails) {
@@ -125,6 +131,10 @@ export class Npc extends Actor {
         );
     }
 
+    /**
+     * Removes the NPC from the world. With `respawn`, an NPC whose spawn allows it comes back after its respawn time,
+     * as the NPC it was spawned as and in the same instance.
+     */
     public kill(respawn: boolean = true): void {
         this.destroy();
 
@@ -136,10 +146,25 @@ export class Npc extends Actor {
             this.quadtreeKey = null;
         }
 
-        if (respawn) {
-            const npcDetails = findNpc(this.id);
-            activeWorld.scheduleNpcRespawn(new Npc(npcDetails, this.npcSpawn));
+        if (respawn && this.npcSpawn.respawns) {
+            const npcDetails = findNpc(this.spawnedAsId);
+            activeWorld.scheduleNpcRespawn(new Npc(npcDetails, this.npcSpawn, this._instance));
         }
+    }
+
+    /**
+     * Takes the NPC out of the world for good, whatever its spawn says about respawning: how a quest removes the
+     * NPCs it spawned once it no longer needs them.
+     */
+    public despawn(): void {
+        this.kill(false);
+    }
+
+    /**
+     * Whether this NPC comes back after it dies.
+     */
+    public get respawns(): boolean {
+        return this.npcSpawn.respawns;
     }
 
     public async tick(): Promise<void> {

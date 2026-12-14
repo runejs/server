@@ -16,12 +16,24 @@ export class NpcSpawn {
     public spawnPosition: Position;
     public movementRadius: number;
     public faceDirection: Direction;
+    /**
+     * Whether the NPC comes back after it dies. A spawn that a quest owns sets this to false, so that a boss beaten
+     * once stays beaten and the quest can remove it when it is done.
+     */
+    public respawns: boolean;
 
-    public constructor(npcKey: string, spawnPosition: Position, movementRadius: number = 0, faceDirection: Direction = 'WEST') {
+    public constructor(
+        npcKey: string,
+        spawnPosition: Position,
+        movementRadius: number = 0,
+        faceDirection: Direction = 'WEST',
+        respawns: boolean = true,
+    ) {
         this.npcKey = npcKey;
         this.spawnPosition = spawnPosition;
         this.movementRadius = movementRadius;
         this.faceDirection = faceDirection;
+        this.respawns = respawns;
     }
 }
 

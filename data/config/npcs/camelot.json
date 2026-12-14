@@ -1,0 +1,62 @@
+{
+    "rs:king_arthur": {
+        "game_id": 251,
+        "metadata": { "wikiId": "King_Arthur" }
+    },
+    "rs:merlin": {
+        "game_id": 213,
+        "metadata": { "wikiId": "Merlin" }
+    },
+    "rs:merlin_crystal": {
+        "game_id": 249,
+        "metadata": { "wikiId": "Merlin" }
+    },
+    "rs:sir_lancelot": {
+        "game_id": 239,
+        "metadata": { "wikiId": "Sir_Lancelot" }
+    },
+    "rs:sir_gawain": {
+        "game_id": 240,
+        "metadata": { "wikiId": "Sir_Gawain" }
+    },
+    "rs:sir_kay": {
+        "game_id": 241,
+        "metadata": { "wikiId": "Sir_Kay" }
+    },
+    "rs:sir_bedivere": {
+        "game_id": 242,
+        "metadata": { "wikiId": "Sir_Bedivere" }
+    },
+    "rs:sir_tristram": {
+        "game_id": 243,
+        "metadata": { "wikiId": "Sir_Tristram" }
+    },
+    "rs:sir_pelleas": {
+        "game_id": 244,
+        "metadata": { "wikiId": "Sir_Pelleas" }
+    },
+    "rs:sir_lucan": {
+        "game_id": 245,
+        "metadata": { "wikiId": "Sir_Lucan" }
+    },
+    "rs:sir_palomedes": {
+        "game_id": 246,
+        "metadata": { "wikiId": "Sir_Palomedes" }
+    },
+    "rs:galahad": {
+        "game_id": 218,
+        "metadata": { "wikiId": "Galahad" }
+    },
+    "rs:lady_of_the_lake": {
+        "game_id": 250,
+        "metadata": { "wikiId": "The_Lady_of_the_Lake" }
+    },
+    "rs:beggar": {
+        "game_id": 252,
+        "metadata": { "wikiId": "Beggar_(Merlin's_Crystal)" }
+    },
+    "rs:morgan_le_faye": {
+        "game_id": 248,
+        "metadata": { "wikiId": "Morgan_Le_Faye" }
+    }
+}

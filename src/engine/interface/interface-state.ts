@@ -209,7 +209,7 @@ export class InterfaceState {
         widget = (widget as Widget) || null;
 
         this.tabs[type] = widget;
-        this.player.outgoingPackets.sendTabWidget(tabIndex[type], widget === null ? -1 : widget.widgetId);
+        this.player.setSidebarWidget(tabIndex[type], widget === null ? null : widget.widgetId);
     }
 
     public getTab(type: TabType): Widget | null {

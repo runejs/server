@@ -692,6 +692,12 @@ export class Player extends Actor {
      */
     public setSidebarWidget(sidebarId: SidebarTab, widgetId: number | null): void {
         this.outgoingPackets.sendTabWidget(sidebarId, widgetId || null);
+
+        if (widgetId === widgets.questTab) {
+            // Putting the quest tab back after another interface held the slot reloads it from the cache, which
+            // drops the server's colours and any borrowed line's text
+            this.updateQuestTab();
+        }
     }
 
     /**
@@ -787,6 +793,7 @@ export class Player extends Actor {
         this.metadata.lastPosition = originalPosition;
         this.position = newPosition;
         this.metadata.teleporting = true;
+        this.stepped(originalPosition, newPosition, true);
 
         this.updateFlags.mapRegionUpdateRequired = updateRegion;
         this.lastMapRegionUpdatePosition = newPosition;
@@ -802,6 +809,21 @@ export class Player extends Actor {
             if (updateRegion) {
                 this.actionPipeline.call('region_change', regionChangeActionFactory(this, originalPosition, newPosition, true));
             }
+        }
+    }
+
+    /**
+     * Tells the area hooks that the player went from one tile to another: a walk step, a run step or a teleport.
+     */
+    public stepped(from: Position, to: Position, teleporting: boolean): void {
+        if (from.equals(to)) {
+            return;
+        }
+        if (actionHookMap.area_enter?.length) {
+            this.actionPipeline.call('area_enter', this, from, to, teleporting);
+        }
+        if (actionHookMap.area_leave?.length) {
+            this.actionPipeline.call('area_leave', this, from, to, teleporting);
         }
     }
 
@@ -1281,6 +1303,10 @@ export class Player extends Actor {
     /**
      * Updates the player's quest tab progress.
      */
+    /**
+     * Sends the quest tab's server-side state: the quest point total, each quest line's colour, and the text of the
+     * lines that quests borrow.
+     */
     private updateQuestTab(): void {
         this.outgoingPackets.updateClientConfig(widgetScripts.questPoints, this.getQuestPoints());
 
@@ -1304,7 +1330,11 @@ export class Player extends Actor {
                 color = colors.red;
             }
 
-            this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: color });
+            this.modifyWidget(widgets.questTab, {
+                childId: questData.questTabId,
+                textColor: color,
+                ...(questData.questTabText !== undefined ? { text: questData.questTabText } : {}),
+            });
         });
     }
 
