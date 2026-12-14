@@ -99,6 +99,36 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
     );
 
     server.registerTool(
+        'dq_observations',
+        {
+            description:
+                'Keeper: what players did in the quest\'s areas, recorded and never answered on the spot. Returns `world` (the areas), `signals` (things repeated in enough separate play sessions since you last looked, which is why the director woke you) and `recorded` (the busiest of everything else, most sessions first). Each entry has a `key`, `kind` (npc, object, use, pickup, drop, kill, pass, visit), what it was done to, `sessions`, `players`, the quest `acts` they were in, and `inside`: false means just outside an area. Most signals deserve nothing: settle them as "ignored". Act only when the story would plainly gain: a knight players keep trying to talk to could become a minor cast member (a saga change, which goes to the user), and players repeatedly just outside an area mean the area should grow (dq_area). Settle every signal with dq_settle, or it will be raised again.',
+            inputSchema: { quest: z.string(), limit: z.number().int().positive().optional() },
+        },
+        ({ quest, limit }) => call('dq_observations', { quest, ...(limit ? { limit } : {}) }),
+    );
+
+    server.registerTool(
+        'dq_settle',
+        {
+            description:
+                'Keeper: marks a signal from dq_observations as looked at: "ignored" (the default for almost everything) or "acted", with a one-line note of why. It stays quiet until as many new sessions repeat it again.',
+            inputSchema: { quest: z.string(), key: z.string(), verdict: z.enum(['ignored', 'acted']), note: z.string() },
+        },
+        ({ quest, key, verdict, note }) => call('dq_settle', { quest, key, verdict, note }),
+    );
+
+    server.registerTool(
+        'dq_area',
+        {
+            description:
+                'Keeper: adds an area to the quest\'s world, or redraws the one with the same id: { "id", "description", "from": { "x", "y" } (south-west corner), "to": { "x", "y" } (north-east corner), "levels"?: [0, 1, 2] }. Corners are inclusive; keep them on 8-tile chunk edges (from a multiple of 8, to one less than a multiple of 8). Grow an area when signals show players going just outside it; shrink one whose parts nobody visits. At most 192 tiles across. Written to world.json at once; commit it like a merged beat.',
+            inputSchema: { quest: z.string(), area: z.record(z.string(), z.unknown()) },
+        },
+        ({ quest, area }) => call('dq_area', { quest, area }),
+    );
+
+    server.registerTool(
         'dq_reload',
         {
             description:

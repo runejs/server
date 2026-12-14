@@ -7,7 +7,7 @@ import { type QuestActor, applyEffects, conditionHolds, effectsBlocked } from '.
 import { type Beat, type Condition, Line, type Saga } from './schema';
 import { QuestService } from './service';
 import type { DynamicQuestState } from './state';
-import { DynamicQuest, readQuestDirectory } from './store';
+import { DynamicQuest, emptyWorld, readQuestDirectory } from './store';
 import { type QuestCatalog, validateQuest } from './validate';
 
 const saga: Saga = {
@@ -327,7 +327,7 @@ describe('the quest service', () => {
         mkdirSync(join(questDirectory, 'beats'), { recursive: true });
         let clock = 1000;
         const service = new QuestService(
-            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory }],
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory, world: emptyWorld() }],
             join(root, 'staging'),
             catalog,
             {
@@ -447,7 +447,7 @@ describe('the quest service', () => {
         const answered: string[] = [];
         const root = mkdtempSync(join(tmpdir(), 'dq-service-'));
         const service = new QuestService(
-            [{ quest: new DynamicQuest(saga, beats), directory: join(root, 'quest') }],
+            [{ quest: new DynamicQuest(saga, beats), directory: join(root, 'quest'), world: emptyWorld() }],
             join(root, 'staging'),
             catalog,
             {
@@ -482,7 +482,7 @@ describe('the quest service', () => {
         const { service, root, questDirectory } = setup();
         const record = service.reached('alice', offerHorse, act1(), 'waiting');
         const again = new QuestService(
-            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory }],
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory, world: emptyWorld() }],
             join(root, 'staging'),
             catalog,
         );
@@ -563,7 +563,7 @@ describe('planted objects', () => {
         mkdirSync(join(questDirectory, 'beats'), { recursive: true });
         let changes = 0;
         const service = new QuestService(
-            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory }],
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory, world: emptyWorld() }],
             join(root, 'staging'),
             catalog,
             {
@@ -593,10 +593,48 @@ describe('planted objects', () => {
         };
         expect(service.stage(record.id, sneaky).errors[0].where).toBe('beat.supersedes');
 
-        expect(service.reload([{ quest: new DynamicQuest(saga, beats), directory: questDirectory }])).toEqual([saga.id]);
+        expect(service.reload([{ quest: new DynamicQuest(saga, beats), directory: questDirectory, world: emptyWorld() }])).toEqual([
+            saga.id,
+        ]);
         expect(service.questFor('bob', saga.id).triggerBeat(0, { talk: 'seneschal' }, () => true)?.id).toBe('offer');
         expect(changes).toBe(3);
     });
 
     const act1 = (): DynamicQuestState => ({ act: 1, flags: [], journal: [], played: [] });
+});
+
+describe('quest worlds', () => {
+    test('the keeper adds and redraws areas in world.json, and a quest reads it back', () => {
+        const root = mkdtempSync(join(tmpdir(), 'dq-world-'));
+        const questDirectory = join(root, 'quest');
+        mkdirSync(join(questDirectory, 'beats'), { recursive: true });
+        writeFileSync(join(questDirectory, 'saga.json'), JSON.stringify(saga));
+        writeFileSync(join(questDirectory, 'beats', 'all.json'), JSON.stringify(beats));
+        let changes = 0;
+        const service = new QuestService(
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory, world: emptyWorld() }],
+            join(root, 'staging'),
+            catalog,
+            { canonChanged: () => changes++ },
+        );
+        const hall = { id: 'hall', description: 'The hall', from: { x: 2744, y: 3488 }, to: { x: 2767, y: 3511 } };
+
+        expect(service.setArea(saga.id, hall)).toEqual([]);
+        expect(service.setArea(saga.id, { ...hall, to: { x: 2775, y: 3519 } })).toEqual([]);
+        expect(service.setArea(saga.id, { ...hall, id: 'everything', to: { x: 3744, y: 3519 } })[0].message).toContain('at most');
+        expect(service.setArea(saga.id, { id: 'hall' })[0].where).toBe('area.description');
+
+        expect(service.world(saga.id).areas).toEqual([{ ...hall, to: { x: 2775, y: 3519 } }]);
+        expect(readQuestDirectory(questDirectory).world).toEqual(service.world(saga.id));
+        expect(changes).toBe(2);
+    });
+
+    test('a world file that does not match the schema keeps the quest from loading', () => {
+        const directory = mkdtempSync(join(tmpdir(), 'dq-badworld-'));
+        writeFileSync(join(directory, 'saga.json'), JSON.stringify(saga));
+        writeFileSync(join(directory, 'world.json'), JSON.stringify({ areas: [{ id: 'hall' }] }));
+        const loaded = readQuestDirectory(directory);
+        expect(loaded.quest).toBeNull();
+        expect(loaded.problems[0]).toContain('world.json: areas.0.description');
+    });
 });

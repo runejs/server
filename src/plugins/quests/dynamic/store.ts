@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
-import { Beat, type CastMember, type Condition, Saga, type SagaItem, type Trigger } from './schema';
+import { Beat, type CastMember, type Condition, Saga, type SagaItem, type Trigger, World } from './schema';
 
 /**
  * One dynamic quest as loaded from `data/quests/dynamic/<name>/`: the saga, and its beats indexed by where they are
@@ -200,13 +200,18 @@ export const dynamicQuestRoot = (): string => process.env.RUNEJS_DYNAMIC_QUESTS 
 export interface LoadedQuestFiles {
     directory: string;
     quest: DynamicQuest | null;
+    /** `world.json`, or a world with no areas when the quest has none. */
+    world: World;
     problems: string[];
 }
 
+/** A quest without `world.json` listens nowhere. */
+export const emptyWorld = (): World => ({ areas: [] });
+
 /**
- * Reads one quest directory: `saga.json` and `beats/*.json`, each beat file one beat or a list of beats. A file
- * that does not parse or does not match the schema is a problem and the quest is not loaded; the problems name
- * the file and the field.
+ * Reads one quest directory: `saga.json`, `beats/*.json` (each file one beat or a list of beats) and, when the
+ * quest listens anywhere, `world.json`. A file that does not parse or does not match the schema is a problem and
+ * the quest is not loaded; the problems name the file and the field.
  */
 export const readQuestDirectory = (directory: string): LoadedQuestFiles => {
     const problems: string[] = [];
@@ -227,11 +232,14 @@ export const readQuestDirectory = (directory: string): LoadedQuestFiles => {
         }
     }
 
-    if (!saga || problems.length > 0) {
-        return { directory, quest: null, problems };
+    const worldFile = join(directory, 'world.json');
+    const world = existsSync(worldFile) ? parseFile(worldFile, World, problems) : emptyWorld();
+
+    if (!saga || !world || problems.length > 0) {
+        return { directory, quest: null, world: world ?? emptyWorld(), problems };
     }
 
-    return { directory, quest: new DynamicQuest(saga, beats), problems };
+    return { directory, quest: new DynamicQuest(saga, beats), world, problems };
 };
 
 /** Every quest directory under the root. */

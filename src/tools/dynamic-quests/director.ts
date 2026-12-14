@@ -157,13 +157,20 @@ class Director {
         for (const file of staged) {
             quests.set(file.quest, (quests.get(file.quest) ?? 0) + 1);
         }
-        for (const [quest, count] of quests) {
+        const signals = new Map(
+            ((await this.admin('dq_signals')) as { quest: string; signals: number }[]).map(summary => [summary.quest, summary.signals]),
+        );
+        for (const quest of new Set([...quests.keys(), ...signals.keys()])) {
+            const work = [
+                quests.has(quest) ? `${quests.get(quest)} staged beat(s) of ${quest} await you: merge or reject them.` : '',
+                signals.has(quest) ? `${signals.get(quest)} observation signal(s) in ${quest}: read dq_observations and settle each.` : '',
+            ];
             await this.ensure(
                 safeTitle(`dq-keeper-${quest.replace(/^dq:/, '')}`),
                 process.cwd(),
                 'keeper.md',
                 { quest },
-                `[dq-director] ${count} staged beat(s) of ${quest} await you. Merge or reject them.`,
+                `[dq-director] ${work.filter(Boolean).join(' ')}`,
             );
         }
     }

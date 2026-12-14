@@ -1,4 +1,4 @@
-import type { Beat, Condition, Effect, Trigger } from './schema';
+import type { Beat, Condition, Effect, Trigger, World } from './schema';
 import type { DynamicQuest } from './store';
 
 /**
@@ -286,3 +286,27 @@ const conditionsKey = (conditions: Condition[] | undefined): string =>
         .map(condition => JSON.stringify(condition))
         .sort()
         .join('&');
+
+/** No area may cover more than this many tiles a side: a quest listens to its places, not to the whole map. */
+export const AREA_MAX_SIDE = 192;
+
+/** Checks a quest's areas: unique ids, corners the right way round, and no area bigger than a few regions. */
+export const validateWorld = (world: World): Finding[] => {
+    const findings: Finding[] = [];
+    const ids = new Set<string>();
+    world.areas.forEach((area, index) => {
+        const where = `world.areas[${index}] ${area.id}`;
+        if (ids.has(area.id)) {
+            findings.push({ severity: 'error', where, message: 'another area already has this id' });
+        }
+        ids.add(area.id);
+        if (area.from.x > area.to.x || area.from.y > area.to.y) {
+            findings.push({ severity: 'error', where, message: '"from" is the south-west corner and "to" the north-east one' });
+        }
+        const side = Math.max(area.to.x - area.from.x, area.to.y - area.from.y) + 1;
+        if (side > AREA_MAX_SIDE) {
+            findings.push({ severity: 'error', where, message: `${side} tiles across; an area is at most ${AREA_MAX_SIDE}` });
+        }
+    });
+    return findings;
+};

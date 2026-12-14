@@ -1,0 +1,10 @@
+{
+    "areas": [
+        {
+            "id": "camelot",
+            "description": "Camelot castle, every floor, and the courtyard before its gate: the chunks from 2744,3480 to 2775,3519.",
+            "from": { "x": 2744, "y": 3480 },
+            "to": { "x": 2775, "y": 3519 }
+        }
+    ]
+}

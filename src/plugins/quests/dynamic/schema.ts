@@ -182,6 +182,29 @@ export const Place = z.strictObject({
     description: z.string(),
 });
 
+const Corner = z.strictObject({ x: z.int(), y: z.int() });
+
+/**
+ * A stretch of the world the quest listens to: what players do there is recorded for the keeper, never answered on
+ * the spot. `from` is the south-west corner and `to` the north-east one, both inclusive; all floors unless `levels`.
+ */
+export const Area = z.strictObject({
+    id: LocalId,
+    description: z.string().min(1),
+    from: Corner,
+    to: Corner,
+    levels: z.array(z.int().min(0).max(3)).min(1).optional(),
+});
+export type Area = z.infer<typeof Area>;
+
+/** `world.json` beside the saga: the parts of the quest the keeper shapes as players play. */
+export const World = z.strictObject({
+    areas: z.array(Area),
+    /** How many separate play sessions must do the same thing before the keeper hears of it; 2 when absent. */
+    signalAfter: z.int().min(1).optional(),
+});
+export type World = z.infer<typeof World>;
+
 export const SagaItem = z.strictObject({
     id: LocalId,
     item: ConfigKey,

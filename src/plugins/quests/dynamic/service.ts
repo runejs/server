@@ -4,10 +4,10 @@ import { join } from 'path';
 import { z } from 'zod';
 import type { Frontier } from './play';
 import type { LoadedQuest } from './registry';
-import { Beat, type Condition } from './schema';
+import { Area, Beat, type Condition, type World } from './schema';
 import type { DynamicQuestState } from './state';
 import { DynamicQuest } from './store';
-import { type Finding, type QuestCatalog, validateQuest } from './validate';
+import { type Finding, type QuestCatalog, validateQuest, validateWorld } from './validate';
 
 /**
  * The quest service: the frontiers players have reached, the beats game masters stage for them, and the keeper's
@@ -294,7 +294,7 @@ export class QuestService {
         writeFileSync(join(beats, `grown-${beatId}.json`), `${JSON.stringify(file.beat, null, 4)}\n`);
         rmSync(join(this.stagingDirectory(questId, player), `${beatId}.json`));
 
-        this.canon.set(questId, { quest: merged, directory: loaded.directory });
+        this.canon.set(questId, { ...loaded, quest: merged });
         this.forget(questId);
         this.resolveWith(questId, player, file.beat);
         this.hooks.canonChanged?.();
@@ -332,7 +332,7 @@ export class QuestService {
         const beats = join(loaded.directory, 'beats');
         mkdirSync(beats, { recursive: true });
         writeFileSync(join(beats, `grown-${beat.id}.json`), `${JSON.stringify(beat, null, 4)}\n`);
-        this.canon.set(questId, { quest: updated, directory: loaded.directory });
+        this.canon.set(questId, { ...loaded, quest: updated });
         this.forget(questId);
         this.hooks.canonChanged?.();
         return [];
@@ -386,6 +386,41 @@ export class QuestService {
     }
 
     /** Reads every quest's folder again (a hand edit, a pulled commit) and replaces canon with what loads. */
+    /** Where the quest listens. */
+    public world(questId: string): World {
+        return this.requireQuest(questId).world;
+    }
+
+    /**
+     * The keeper adds an area to the quest's world, or redraws one with the same id: to follow where players go.
+     * It is written to `world.json` in the quest's folder at once, like a supersede.
+     */
+    public setArea(questId: string, input: unknown): Finding[] {
+        const loaded = this.requireQuest(questId);
+        const parsed = Area.safeParse(input);
+        if (!parsed.success) {
+            return parsed.error.issues.map(issue => ({
+                severity: 'error' as const,
+                where: `area.${issue.path.join('.') || '(root)'}`,
+                message: issue.message,
+            }));
+        }
+        const area = parsed.data;
+        const world: World = {
+            ...loaded.world,
+            areas: [...loaded.world.areas.filter(existing => existing.id !== area.id), area],
+        };
+        const errors = validateWorld(world).filter(finding => finding.severity === 'error');
+        if (errors.length > 0) {
+            return errors;
+        }
+
+        writeFileSync(join(loaded.directory, 'world.json'), `${JSON.stringify(world, null, 4)}\n`);
+        this.canon.set(questId, { ...loaded, world });
+        this.hooks.canonChanged?.();
+        return [];
+    }
+
     public reload(quests: LoadedQuest[]): string[] {
         const reloaded: string[] = [];
         for (const loaded of quests) {
@@ -587,7 +622,7 @@ const StagedFileSchema = z.object({
     reason: z.string().optional(),
 });
 
-const questFolder = (questId: string): string => questId.replace(/[^a-z0-9_]/g, '_');
+export const questFolder = (questId: string): string => questId.replace(/[^a-z0-9_]/g, '_');
 
 /** One player's frontier, the same id every time they reach it. */
 export const frontierId = (player: string, frontier: Frontier): string => {

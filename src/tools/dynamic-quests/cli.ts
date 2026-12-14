@@ -1,8 +1,8 @@
 import { setupConfig } from '@server/game/game-server';
-import { outputStream } from '../item-config/output';
 import { configCatalog } from '../../plugins/quests/dynamic/registry';
 import { dynamicQuestRoot, readQuestDirectories } from '../../plugins/quests/dynamic/store';
 import { type Finding, validateQuest } from '../../plugins/quests/dynamic/validate';
+import { outputStream } from '../item-config/output';
 
 /**
  * Checks every dynamic quest the way the server does when it loads them, against this checkout's configs and cache,

@@ -51,3 +51,7 @@ export const setFlag = (state: DynamicQuestState, flag: string): void => {
 export const clearFlag = (state: DynamicQuestState, flag: string): void => {
     state.flags = state.flags.filter(existing => existing !== flag);
 };
+
+/** The act the player is in, without creating a quest record for a player who never started it: 0 then. */
+export const currentAct = (player: Player, questId: string): number =>
+    (player.quests.find(quest => quest.questId === questId)?.metadata?.dynamic as DynamicQuestState | undefined)?.act ?? 0;

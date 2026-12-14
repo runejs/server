@@ -4,8 +4,9 @@ import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
 import { filestore } from '@server/game/game-server';
 import { findBoss } from '../../bosses/boss-registry';
+import type { World } from './schema';
 import { type DynamicQuest, dynamicQuestRoot, readQuestDirectories } from './store';
-import { type QuestCatalog, validateQuest } from './validate';
+import { type QuestCatalog, validateQuest, validateWorld } from './validate';
 
 /** The game's configs as the validator sees them. */
 export const configCatalog: QuestCatalog = {
@@ -34,6 +35,8 @@ export interface LoadedQuest {
     quest: DynamicQuest;
     /** The quest's directory, where merged beats are written. */
     directory: string;
+    /** Where the quest listens: `world.json`. */
+    world: World;
 }
 
 /**
@@ -48,7 +51,7 @@ export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: Qu
             continue;
         }
 
-        const findings = validateQuest(loaded.quest, catalog);
+        const findings = [...validateQuest(loaded.quest, catalog), ...validateWorld(loaded.world)];
         const errors = findings.filter(finding => finding.severity === 'error');
         for (const finding of findings.filter(finding => finding.severity === 'warning')) {
             logger.warn(`[dynamic quests] ${loaded.quest.id} ${finding.where}: ${finding.message}`);
@@ -61,7 +64,7 @@ export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: Qu
             continue;
         }
 
-        quests.push({ quest: loaded.quest, directory: loaded.directory });
+        quests.push({ quest: loaded.quest, directory: loaded.directory, world: loaded.world });
     }
 
     return quests;

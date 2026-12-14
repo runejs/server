@@ -1,3 +1,5 @@
+import { join } from 'path';
+import { ActionPipeline } from '@engine/action/action-pipeline';
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
@@ -20,12 +22,14 @@ import { standDown } from '../../combat/core/turn-on';
 import { type BossSummary, type NearbyObject, contextFor, frontierRole } from './context';
 import { endFight, onBossWon } from './fights';
 import { renderJournal } from './journal';
+import { observationOf } from './listen';
+import { type Observation, ObservationLog, chunkTarget } from './observe';
 import { type FrontierSink, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests } from './registry';
 import { conditionHolds } from './rules';
 import type { Trigger } from './schema';
-import { type FrontierRecord, QuestService } from './service';
-import { questState } from './state';
+import { type FrontierRecord, QuestService, questFolder } from './service';
+import { currentAct, questState } from './state';
 import type { DynamicQuest } from './store';
 import { turnedCastMember } from './turned';
 
@@ -308,6 +312,73 @@ const withContext = (record: FrontierRecord) => ({
     context: contextFor(service.questFor(record.player, record.quest), record, bosses(), nearbyObjects(record)),
 });
 
+/**
+ * Listening: what players do in a quest's areas goes to the observation log, for the keeper to read. Nothing here
+ * answers the player or changes what the action does; the observer only looks.
+ */
+const observations = new ObservationLog(questId => join(stagingRoot(), questFolder(questId), 'observations.json'));
+
+/** One id per login, so the log can tell five clicks in one sitting from five players. */
+const sessions = new WeakMap<Player, string>();
+const sessionOf = (player: Player): string => {
+    let session = sessions.get(player);
+    if (!session) {
+        session = `${player.username}-${Date.now().toString(36)}`;
+        sessions.set(player, session);
+    }
+    return session;
+};
+
+const observeFor = (player: Player, observation: Observation): void => {
+    for (const quest of service.quests()) {
+        observations.record(
+            quest.id,
+            service.world(quest.id),
+            player.username,
+            sessionOf(player),
+            currentAct(player, quest.id),
+            observation,
+        );
+    }
+};
+
+ActionPipeline.observe((action, args) => {
+    const seen = observationOf(action, args, npcKey => castKeys.includes(npcKey));
+    if (seen) {
+        observeFor(seen.player, seen.observation);
+    }
+});
+
+/** How often where players stand is sampled: every 10 ticks, six seconds. */
+const VISIT_SAMPLE_TICKS = 10;
+let sampling = false;
+
+/** Samples where players stand, once the world is running; the first login starts it. */
+const startSampling = (): void => {
+    if (sampling || !activeWorld) {
+        return;
+    }
+    sampling = true;
+    let ticks = 0;
+    activeWorld.tickComplete.subscribe(() => {
+        if (++ticks % VISIT_SAMPLE_TICKS !== 0) {
+            return;
+        }
+        for (const player of activeWorld.playerList) {
+            if (!player) {
+                continue;
+            }
+            const at = { x: player.position.x, y: player.position.y, level: player.position.level };
+            observeFor(player, { kind: 'visit', target: chunkTarget(at), name: `chunk ${at.x >> 3},${at.y >> 3}`, at });
+        }
+    });
+};
+
+const loggedIn = ({ player }: { player: Player }): void => {
+    sessionOf(player);
+    startSampling();
+};
+
 /** The game-master and keeper surface, served on the admin channel and wrapped as MCP tools by `runejs-quests`. */
 registerAdminOp('dq_frontiers', request =>
     service.list({ player: optionalText(request, 'player'), status: optionalText(request, 'status') as FrontierRecord['status'] }),
@@ -327,6 +398,32 @@ registerAdminOp('dq_reject', request => {
 });
 registerAdminOp('dq_plant', request => service.plant(text(request, 'quest'), text(request, 'player'), request.beat));
 registerAdminOp('dq_supersede', request => ({ errors: service.supersede(text(request, 'quest'), request.beat) }));
+/** For the director: how many observations of each quest wait on the keeper. */
+registerAdminOp('dq_signals', () =>
+    service
+        .quests()
+        .map(quest => ({ quest: quest.id, signals: observations.signals(quest.id, service.world(quest.id)).length }))
+        .filter(summary => summary.signals > 0),
+);
+/** For the keeper: the quest's areas, what waits on it, and the busiest of everything else recorded. */
+registerAdminOp('dq_observations', request => {
+    const quest = text(request, 'quest');
+    const world = service.world(quest);
+    const limit = typeof request.limit === 'number' ? request.limit : 40;
+    return {
+        world,
+        signals: observations.signals(quest, world).map(signal => signal.entry),
+        recorded: observations.entries(quest).slice(0, limit),
+    };
+});
+registerAdminOp('dq_settle', request => {
+    const verdict = text(request, 'verdict');
+    if (verdict !== 'ignored' && verdict !== 'acted') {
+        throw new Error('verdict is "ignored" or "acted"');
+    }
+    return observations.settle(text(request, 'quest'), text(request, 'key'), verdict, text(request, 'note'));
+});
+registerAdminOp('dq_area', request => ({ errors: service.setArea(text(request, 'quest'), request.area) }));
 /** Reads the quest folders and the boss files again: hand edits, or commits pulled from elsewhere, with no restart. */
 registerAdminOp('dq_reload', () => {
     reloadBosses();
@@ -388,6 +485,7 @@ export default {
     quests: service.quests().map(toQuest),
     // Registered whether or not anything is cast or planted yet: they read the arrays above, which can fill later.
     hooks: [
+        { type: 'player_init', handler: loggedIn },
         { type: 'npc_interaction', npcs: castKeys, options: 'talk-to', walkTo: true, handler: talk },
         { type: 'npc_death', npcs: castKeys, handler: kill },
         // No key filter: a cast member a quest turned has another NPC's key while it fights.

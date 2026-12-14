@@ -62,11 +62,26 @@ export interface RunnableHooks<T = any> {
 }
 
 /**
+ * Sees an action as it is dispatched, before any hook runs, with the arguments its pipe receives. Observers only
+ * look: they cannot claim, change or stop the action, and one that throws is logged and skipped.
+ */
+export type ActionObserver = (action: string, args: readonly unknown[]) => void;
+
+/**
  * A specific actor's action pipeline handler.
  * Records action pipes and distributes content actions from the game engine down to execute plugin hooks.
  */
 export class ActionPipeline {
     private static pipes = new Map<string, ActionPipeHandler>();
+    private static observers: ActionObserver[] = [];
+
+    /** Adds an observer of every dispatched action; returns the function that removes it. */
+    public static observe(observer: ActionObserver): () => void {
+        ActionPipeline.observers.push(observer);
+        return () => {
+            ActionPipeline.observers = ActionPipeline.observers.filter(candidate => candidate !== observer);
+        };
+    }
 
     public constructor(public readonly actor: Actor) {}
 
@@ -79,6 +94,15 @@ export class ActionPipeline {
     }
 
     public async call(action: ActionType, ...args: any[]): Promise<void> {
+        for (const observer of ActionPipeline.observers) {
+            try {
+                observer(action.toString(), args);
+            } catch (error) {
+                logger.error(`An observer of ${action.toString()} failed`);
+                logger.error(error);
+            }
+        }
+
         const actionHandler = ActionPipeline.pipes.get(action.toString());
         if (actionHandler) {
             try {
