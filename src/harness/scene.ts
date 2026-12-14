@@ -68,9 +68,21 @@ export class Scene {
     private secondPlacement: PlayerPlacement | null = null;
     private secondClient: ClientProcess | null = null;
     private begun = false;
+    private lockstep: Lockstep | null = null;
+
+    /**
+     * The scene's world and servers, until it is destroyed. A test file keeps its scenes alive in its hooks'
+     * closures until the file ends, so a destroyed scene must let go of its world.
+     */
+    private get harness(): HarnessWorld {
+        if (!this.harnessWorld) {
+            throw new Error('This scene has been destroyed.');
+        }
+        return this.harnessWorld;
+    }
 
     private constructor(
-        private readonly harness: HarnessWorld,
+        private harnessWorld: HarnessWorld | null,
         private readonly options: SceneOptions,
     ) {}
 
@@ -174,6 +186,7 @@ export class Scene {
             links.push({ client: this.secondClient, socket: () => this.serverPlayer(SECOND_USERNAME)?.socket ?? null });
         }
         const time = new Lockstep(this.harness.world, this.harness.tickDriver!, links);
+        this.lockstep = time;
 
         for (let index = 0; index < links.length; index++) {
             await this.reachLoginScreen(time, index);
@@ -221,11 +234,18 @@ export class Scene {
     }
 
     public async destroy(): Promise<void> {
+        if (!this.harnessWorld) {
+            return;
+        }
         await this.client?.close();
         this.client = null;
         await this.secondClient?.close();
         this.secondClient = null;
         await this.harness.close();
+        // Let go of the world: the test file's closures keep this scene and its clock until the file ends
+        this.lockstep?.release();
+        this.lockstep = null;
+        this.harnessWorld = null;
     }
 
     private serverPlayer(username: string = HARNESS_USERNAME): Player | null {

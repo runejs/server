@@ -961,5 +961,57 @@
         "metadata": {
             "wikiId": "Iban's_staff"
         }
+    },
+    "rs:ancient_staff": {
+        "game_id": 4675,
+        "examine": "A magical staff of ancient origin...",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "staff"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 50,
+                    "attack": 50
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 10,
+                "slash": -1,
+                "crush": 40,
+                "magic": 15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 50,
+                "prayer": -1,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Ancient_staff"
+        }
     }
 }

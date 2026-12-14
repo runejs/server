@@ -1,12 +1,18 @@
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import { Skill } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { inMultiwayArea } from '../areas';
 import { clearAutocast } from '../autocast';
-import { applySpellEffects, spellEffectAllowed } from '../effects';
+import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
+import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
 import { magicHitDelay } from '../formulas';
 import { queueHit } from '../hits';
 import { fireProjectile } from '../projectiles';
+import { npcDetailsOf } from '../npc-details';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound } from '../sounds';
@@ -42,6 +48,69 @@ export interface MagicOptions {
     autocast?: boolean;
 }
 
+/**
+ * The most an Ancient burst or barrage strikes at once, the target included.
+ */
+const MAX_AREA_TARGETS = 9;
+
+/**
+ * What else a burst or barrage strikes: NPCs that can fight, standing within a tile of the target.
+ */
+const areaTargets = (caster: Player, target: Actor): Npc[] =>
+    activeWorld
+        .findNearbyNpcs(target.position, 3, caster.instance.instanceId)
+        .filter(
+            npc =>
+                npc !== target &&
+                !isDying(npc) &&
+                npcDetailsOf(npc)?.combat !== undefined &&
+                Math.max(Math.abs(npc.position.x - target.position.x), Math.abs(npc.position.y - target.position.y)) <= 1,
+        )
+        .slice(0, MAX_AREA_TARGETS - 1);
+
+/**
+ * The spell striking one target: the projectile, the roll, the splash or the impact and the spell's effects, and
+ * the hit queued for the flight. An Ice spell's hold, a Smoke spell's poison and a Blood spell's healing come with
+ * a successful roll, as the other effects do.
+ */
+const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promise<void> => {
+    const distance = distanceToFootprint(caster, target);
+    const delay = magicHitDelay(distance);
+    if (spell.graphics.projectile !== undefined) {
+        fireProjectile(caster, target, spell.graphics.projectile, distance);
+    }
+    const hit = await resolveSwing(caster, target, playerMagicRoll(caster, spellMaxHit(caster, spell)), 'magic', delay);
+    const landingCycles = delay * 30;
+    if (!hit.accurate) {
+        hit.splat = false;
+        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
+        playFightSound([caster, target], spell.sounds?.fail, landingCycles);
+    } else {
+        target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
+        playFightSound([caster, target], spell.sounds?.hit, landingCycles);
+        if (isNpc(target)) {
+            playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
+        }
+        applySpellEffects(target, spell);
+        if (spell.freezeOnHit && !target.isFrozen() && !isImmuneToFreeze(target)) {
+            target.walkingQueue.clear();
+            target.freeze(isNpc(target) ? spell.freezeOnHit + 1 : spell.freezeOnHit);
+        }
+        hit.poison = spell.poison;
+        if (spell.healOfDamage) {
+            const share = spell.healOfDamage;
+            hit.landed = () => {
+                const healed = Math.min(maxHitpointsOf(caster), hitpointsOf(caster) + Math.floor(hit.damage * share));
+                setHitpoints(caster, healed);
+            };
+        }
+        if (!spellDamages(spell)) {
+            hit.splat = false;
+        }
+    }
+    queueHit(target, hit);
+};
+
 export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStrategy => ({
     reach: (attacker: Actor, target: Actor): boolean => withinReach(attacker, target, SPELL_RANGE),
 
@@ -64,35 +133,19 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         consumeRunes(attacker, spell);
         attacker.skills.addExp(Skill.MAGIC, spell.experience);
 
-        const distance = distanceToFootprint(attacker, target);
-        const delay = magicHitDelay(distance);
         attacker.playAnimation(spell.animation ?? CAST_ANIMATION);
         if (spell.graphics.cast !== undefined) {
             attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
         }
-        if (spell.graphics.projectile !== undefined) {
-            fireProjectile(attacker, target, spell.graphics.projectile, distance);
-        }
-
-        const hit = await resolveSwing(attacker, target, playerMagicRoll(attacker, spellMaxHit(attacker, spell)), 'magic', delay);
-        const landingCycles = delay * 30;
         playFightSound([attacker, target], spell.sounds?.cast);
-        if (!hit.accurate) {
-            hit.splat = false;
-            target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
-            playFightSound([attacker, target], spell.sounds?.fail, landingCycles);
-        } else {
-            target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
-            playFightSound([attacker, target], spell.sounds?.hit, landingCycles);
-            if (isNpc(target)) {
-                playFightSound([attacker], npcSoundsOf(target).defend, landingCycles);
-            }
-            applySpellEffects(target, spell);
-            if (!spellDamages(spell)) {
-                hit.splat = false;
+        await strike(attacker, target, spell);
+        // An Ancient burst or barrage, in a multi-way area, strikes everything within a tile of the target too, each
+        // with a roll of its own, for the one set of runes
+        if (spell.area && inMultiwayArea(target.position)) {
+            for (const other of areaTargets(attacker, target)) {
+                await strike(attacker, other, spell);
             }
         }
-        queueHit(target, hit);
         return options.autocast ? undefined : false;
     },
 });
