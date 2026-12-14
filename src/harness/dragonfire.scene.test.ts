@@ -124,12 +124,8 @@ describe('Elvarg breathing from afar', () => {
         expect(distance).toBeGreaterThan(1);
     });
 
-    it('burns the player when the blast lands, after its flight rather than with the breath', () => {
-        // 2004scape lands it floor((51 - 5 + 10 × distance) / 30) ticks on; this engine lands a delayed hit an NPC
-        // queues on a player a tick sooner than that (COMBAT-GAPS.md gap 21), so the flight is checked, not its tick
-        const flight = Math.floor((51 - 5 + 10 * distance) / 30);
-        expect(ticksToLand).toBeGreaterThanOrEqual(flight - 1);
-        expect(ticksToLand).toBeLessThanOrEqual(flight);
-        expect(ticksToLand).toBeGreaterThan(0);
+    it('burns the player as the blast lands, the flight after the breath', () => {
+        // 2004scape's elvarg_dragon_fire_ap queues the damage for floor((51 - 5 + 10 × distance) / 30) ticks
+        expect(ticksToLand).toBe(Math.floor((51 - 5 + 10 * distance) / 30));
     });
 });

@@ -88,9 +88,17 @@ export interface TickTask {
  * @see {@link https://osrs-docs.com/docs/mechanics/delays/} - OSRS Delay System
  */
 
+/**
+ * The world's turn order as the queues need it: which world tick is being played, and whether actors are taking
+ * their turns in it right now. The world sets it; nothing else should.
+ */
+export const turnClock = { tick: 0, inProgress: false };
+
 export class TickQueue {
     /** Current game tick counter */
     public currentTick: number = 0;
+    /** The world tick in which this queue last took its turn */
+    private lastTurn: number | null = null;
     /** List of queued tasks */
     private tasks: TickTask[] = [];
     private readonly interruptions: Subscription;
@@ -183,7 +191,7 @@ export class TickQueue {
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             reject: rejectFunc!,
             type,
-            startTick: this.currentTick,
+            startTick: this.startTickForRequest(),
         };
 
         this.tasks.push(task);
@@ -201,6 +209,7 @@ export class TickQueue {
      */
     public tick(): void {
         this.currentTick++;
+        this.lastTurn = turnClock.tick;
 
         // A strong task present at the start of the tick clears any queued weak tasks
         if (this.hasStrongTask()) {
@@ -240,6 +249,17 @@ export class TickQueue {
                 }
             }
         } while (processedTasks > 0 && this.tasks.length > 0);
+    }
+
+    /**
+     * Where a request starts counting. A request one actor makes on another during the world's turns, before that
+     * other has had its own turn this tick (an NPC hitting a player, since NPCs go first), counts from this tick,
+     * as the game's queue delays do: the queue's counter has not yet moved for it, so it starts one on. Anything
+     * else counts from the counter as it stands, input between ticks included.
+     */
+    private startTickForRequest(): number {
+        const turnStillToCome = turnClock.inProgress && this.lastTurn !== turnClock.tick;
+        return turnStillToCome ? this.currentTick + 1 : this.currentTick;
     }
 
     private shouldCompleteTask(task: TickTask): boolean {
