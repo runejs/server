@@ -1,0 +1,240 @@
+{
+    "presets": {
+        "rs:knight_base": {
+            "killable": true,
+            "combat": {
+                "type": "melee",
+                "attack_type": "slash",
+                "sounds": {
+                    "attack": 2500,
+                    "death": 512
+                }
+            },
+            "animations": {
+                "attack": 390,
+                "defend": 388,
+                "death": 836
+            }
+        },
+        "rs:black_knight_base": {
+            "extends": "rs:knight_base",
+            "respawn_time": 50,
+            "skills": {
+                "hitpoints": 42,
+                "attack": 25,
+                "strength": 25,
+                "defence": 25
+            },
+            "offensive_stats": {
+                "speed": 5,
+                "attack": 18,
+                "strength": 16
+            },
+            "defensive_stats": {
+                "stab": 73,
+                "slash": 76,
+                "crush": 70,
+                "magic": -11,
+                "ranged": 72
+            },
+            "drop_table": [
+                { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },
+                { "itemKey": "rs:coins", "frequency": "21/128", "amount": 35 },
+                { "itemKey": "rs:coins", "frequency": "14/128", "amount": 1 },
+                { "itemKey": "rs:coins", "frequency": "11/128", "amount": 6 },
+                { "itemKey": "rs:coins", "frequency": "10/128", "amount": 58 },
+                { "itemKey": "rs:coins", "frequency": "9/128", "amount": 12 },
+                { "itemKey": "rs:coins", "frequency": "2/128", "amount": 80 },
+                { "itemKey": "rs:iron_sword", "frequency": "4/128", "amount": 1 },
+                { "itemKey": "rs:iron_full_helm", "frequency": "2/128", "amount": 1 },
+                { "itemKey": "rs:steel_mace", "frequency": "1/128", "amount": 1 },
+                { "itemKey": "rs:mithril_arrow", "frequency": "4/128", "amount": 3 },
+                { "itemKey": "rs:body_rune", "frequency": "3/128", "amount": 9 },
+                { "itemKey": "rs:chaos_rune", "frequency": "3/128", "amount": 6 },
+                { "itemKey": "rs:earth_rune", "frequency": "3/128", "amount": 10 },
+                { "itemKey": "rs:death_rune", "frequency": "2/128", "amount": 2 },
+                { "itemKey": "rs:law_rune", "frequency": "2/128", "amount": 3 },
+                { "itemKey": "rs:cosmic_rune", "frequency": "1/128", "amount": 7 },
+                { "itemKey": "rs:mind_rune", "frequency": "1/128", "amount": 2 },
+                { "itemKey": "rs:tin_ore", "frequency": "1/128", "amount": 1 },
+                { "itemKey": "rs:bread", "frequency": "1/128", "amount": 1 }
+            ],
+            "metadata": {
+                "level": 33,
+                "wikiId": "Black_Knight"
+            }
+        }
+    },
+    "rs:black_knight": {
+        "extends": "rs:black_knight_base",
+        "game_id": 178
+    },
+    "rs:black_knight_aggressive": {
+        "extends": "rs:black_knight_base",
+        "game_id": 179,
+        "combat": {
+            "aggressive": true,
+            "aggression_radius": 5,
+            "sounds": {
+                "attack": 2503,
+                "death": 512
+            }
+        }
+    },
+    "rs:white_knight": {
+        "extends": "rs:knight_base",
+        "game_id": 19,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 52,
+            "attack": 27,
+            "strength": 29,
+            "defence": 21
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 30,
+            "strength": 31
+        },
+        "defensive_stats": {
+            "stab": 83,
+            "slash": 76,
+            "crush": 70,
+            "magic": -11,
+            "ranged": 74
+        },
+        "combat": {
+            "sounds": {
+                "attack": 2502,
+                "death": 512
+            }
+        },
+        "animations": {
+            "attack": 406,
+            "defend": 388,
+            "death": 836
+        },
+        "drop_table": [
+            { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },
+            { "itemKey": "rs:iron_longsword", "frequency": "2/128", "amount": 1 },
+            { "itemKey": "rs:steel_sword", "frequency": "1/128", "amount": 1 },
+            { "itemKey": "rs:steel_med_helm", "frequency": "1/128", "amount": 1 },
+            { "itemKey": "rs:mind_rune", "frequency": "11/128", "amount": 5 }
+        ],
+        "metadata": {
+            "level": 36,
+            "wikiId": "White_Knight"
+        }
+    },
+    "rs:renegade_knight": {
+        "extends": "rs:knight_base",
+        "game_id": 237,
+        "respawn_time": 500,
+        "skills": {
+            "hitpoints": 48,
+            "attack": 28,
+            "strength": 28,
+            "defence": 28
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 20,
+            "strength": 16
+        },
+        "defensive_stats": {
+            "stab": 99,
+            "slash": 82,
+            "crush": 62,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "sounds": {
+                "attack": 2549,
+                "death": 512
+            }
+        },
+        "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }],
+        "metadata": {
+            "level": 37,
+            "wikiId": "Renegade_Knight"
+        }
+    },
+    "rs:sir_mordred": {
+        "extends": "rs:knight_base",
+        "game_id": 247,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 38,
+            "attack": 33,
+            "strength": 33,
+            "defence": 33
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 20,
+            "strength": 16
+        },
+        "defensive_stats": {
+            "stab": 99,
+            "slash": 82,
+            "crush": 45,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "max_range": 3,
+            "sounds": {
+                "attack": 2503,
+                "death": 512
+            }
+        },
+        "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }],
+        "metadata": {
+            "level": 39,
+            "wikiId": "Sir_Mordred"
+        }
+    },
+    "rs:black_knight_titan": {
+        "game_id": 221,
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 142,
+            "attack": 91,
+            "strength": 100,
+            "defence": 91
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 27,
+            "strength": 22
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 27,
+            "crush": 18,
+            "magic": 1000,
+            "ranged": 1000
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 0,
+            "sounds": {
+                "attack": 2566,
+                "death": 512
+            }
+        },
+        "animations": {
+            "attack": 128,
+            "defend": 129,
+            "death": 131
+        },
+        "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }],
+        "metadata": {
+            "level": 120,
+            "wikiId": "Black_Knight_Titan"
+        }
+    }
+}

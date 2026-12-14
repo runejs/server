@@ -183,6 +183,43 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
     });
 }
 
+/**
+ * Lays `over` on `under` for raw NPC configs: objects merge key by key, while a list in `over` replaces the one
+ * beneath it, so an NPC's own drop table is not padded out by its preset's.
+ */
+const mergeRaw = <T>(under: T, over: unknown): T =>
+    _.mergeWith({}, under, over, (_under: unknown, overValue: unknown) => (Array.isArray(overValue) ? overValue : undefined));
+
+/**
+ * An NPC config with its `extends` chain resolved: each preset (itself resolved first, so presets may extend
+ * presets) is laid down in order and the NPC's own words go on top. Resolving the raw config, before translation
+ * fills in its defaults, is what lets an NPC override one field of its preset.
+ */
+export const resolveNpcExtends = (
+    config: NpcServerConfig,
+    presets: NpcPresetConfiguration,
+    seen: ReadonlySet<string> = new Set(),
+): NpcServerConfig => {
+    const { extends: extensions, ...own } = config;
+    if (!extensions) {
+        return config;
+    }
+    let resolved = {} as NpcServerConfig;
+    for (const presetKey of typeof extensions === 'string' ? [extensions] : extensions) {
+        const preset = presets[presetKey];
+        if (!preset) {
+            logger.warn(`NPC preset ${presetKey} not found`);
+            continue;
+        }
+        if (seen.has(presetKey)) {
+            logger.warn(`NPC preset ${presetKey} extends itself`);
+            continue;
+        }
+        resolved = mergeRaw(resolved, resolveNpcExtends(preset as NpcServerConfig, presets, new Set([...seen, presetKey])));
+    }
+    return mergeRaw(resolved, own);
+};
+
 export async function loadNpcConfigurations(path: string): Promise<{
     npcs: { [key: string]: NpcDetails };
     npcIds: { [key: number]: string };
@@ -194,52 +231,47 @@ export async function loadNpcConfigurations(path: string): Promise<{
 
     const files = await loadConfigurationFiles<{ presets: NpcPresetConfiguration | undefined } & { [key: string]: NpcServerConfig }>(path);
 
-    files.forEach(npcConfigs => {
-        const npcKeys = Object.keys(npcConfigs);
-        npcKeys.forEach(key => {
-            if (key === 'presets') {
-                npcPresets = { ...npcPresets, ...npcConfigs[key] };
-            } else {
-                const npcConfig = npcConfigs[key] as NpcServerConfig;
-                if (!isNaN(npcConfig.game_id)) {
-                    npcIds[npcConfig.game_id] = key;
-                    npcs[key] = {
-                        ...translateNpcServerConfig(key, npcConfig),
-                        ...filestore.configStore.npcStore.getNpc(npcConfig.game_id),
-                    };
-                }
-                if (npcConfig.variations) {
-                    for (const variation of npcConfig.variations) {
-                        try {
-                            const subKey = key + ':' + variation.suffix;
-                            const baseItem = JSON.parse(
-                                JSON.stringify({
-                                    ...translateNpcServerConfig(key, npcConfig),
-                                    ...filestore.configStore.npcStore.getNpc(npcConfig.game_id),
-                                }),
-                            );
+    // Presets first, from every file, since an NPC may extend a preset written in another file
+    for (const npcConfigs of files) {
+        if (npcConfigs.presets) {
+            npcPresets = { ...npcPresets, ...npcConfigs.presets };
+        }
+    }
 
-                            // The variation is laid over the base before either is translated, so the defaults
-                            // translation fills in (melee, not aggressive, range one) come from the base's own
-                            // words rather than overwriting them
-                            const { variations: _variations, ...baseConfig } = npcConfig;
-                            const variationConfig = _.merge({}, baseConfig, variation) as NpcServerConfig;
-                            const subBaseItem = JSON.parse(
-                                JSON.stringify({
-                                    ...translateNpcServerConfig(subKey, variationConfig),
-                                    ...filestore.configStore.npcStore.getNpc(variation.game_id),
-                                }),
-                            );
-                            npcIds[variation.game_id] = subKey;
-                            npcs[subKey] = _.merge(baseItem, subBaseItem);
-                        } catch (error) {
-                            logger.error(`Error registering npc variant ${key}_${variation.suffix}`);
-                            logger.error(error);
-                        }
+    files.forEach(npcConfigs => {
+        for (const key of Object.keys(npcConfigs)) {
+            if (key === 'presets') {
+                continue;
+            }
+            const npcConfig = resolveNpcExtends(npcConfigs[key] as NpcServerConfig, npcPresets);
+            if (!isNaN(npcConfig.game_id)) {
+                npcIds[npcConfig.game_id] = key;
+                npcs[key] = {
+                    ...translateNpcServerConfig(key, npcConfig),
+                    ...filestore.configStore.npcStore.getNpc(npcConfig.game_id),
+                };
+            }
+            if (npcConfig.variations) {
+                for (const variation of npcConfig.variations) {
+                    try {
+                        const subKey = key + ':' + variation.suffix;
+                        // The variation is laid over the base before either is translated, so the defaults
+                        // translation fills in (melee, not aggressive, range one) come from the base's own
+                        // words rather than overwriting them
+                        const { variations: _variations, ...baseConfig } = npcConfig;
+                        const variationConfig = mergeRaw(baseConfig, resolveNpcExtends(variation, npcPresets)) as NpcServerConfig;
+                        npcIds[variation.game_id] = subKey;
+                        npcs[subKey] = {
+                            ...translateNpcServerConfig(subKey, variationConfig),
+                            ...filestore.configStore.npcStore.getNpc(variationConfig.game_id),
+                        } as NpcDetails;
+                    } catch (error) {
+                        logger.error(`Error registering npc variant ${key}_${variation.suffix}`);
+                        logger.error(error);
                     }
                 }
             }
-        });
+        }
     });
 
     return { npcs, npcIds, npcPresets };
