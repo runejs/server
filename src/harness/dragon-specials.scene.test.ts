@@ -77,6 +77,54 @@ describe.each([
     });
 });
 
+/**
+ * Shove pushes what it stuns a tile straight back, as the client draws it, and the stun holds it there.
+ */
+describe("Shove's knock-back", () => {
+    const DRAGON_SPEAR = 1249;
+    const SPEAR_TAB = 87;
+    const STUN_TICKS = 3;
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let goblinIndex: number;
+    let pushedTo: { x: number; y: number } | undefined;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 104 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { attack: LEVEL, strength: LEVEL, defence: LEVEL, hitpoints: LEVEL },
+            equipment: { main_hand: DRAGON_SPEAR },
+        });
+        goblinIndex = (await scene.spawnNpc('rs:goblin', GOBLIN_TILE)).worldIndex;
+        ({ player, time } = await scene.begin());
+        await clickSpecial(player, time, SPEAR_TAB);
+        await player.click((await goblin(player)).ref, 'Attack');
+        await time.until({ observation: 'self.animation', where: { id: 1064 }, maxTicks: 8 });
+        await time.advance(1);
+        pushedTo = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === goblinIndex)?.at;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('pushes the goblin a tile straight away from the spear', () => {
+        expect(pushedTo).toMatchObject({ x: GOBLIN_TILE.x + 1, y: GOBLIN_TILE.y });
+        expect(scene.truth().npcs.find(npc => npc.index === goblinIndex)?.position).toMatchObject({
+            x: GOBLIN_TILE.x + 1,
+            y: GOBLIN_TILE.y,
+        });
+    });
+
+    it('holds it there while the stun lasts', async () => {
+        await time.advance(STUN_TICKS - 2);
+        const at = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === goblinIndex)?.at;
+        expect(at).toMatchObject({ x: GOBLIN_TILE.x + 1, y: GOBLIN_TILE.y });
+    });
+});
+
 describe('Sanctuary, the Excalibur special', () => {
     const EXCALIBUR = 35;
     let scene: Scene;
