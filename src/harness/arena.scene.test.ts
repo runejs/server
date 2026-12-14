@@ -3,8 +3,9 @@ import { fadeIn, fadeOut } from '@engine/interface/fade';
 import { actionHookMap } from '@engine/plugins/loader';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
-import { type Arena, openArena } from '@engine/world/arena';
+import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
 import { Position } from '@engine/world/position';
+import { queueHit } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -31,6 +32,8 @@ describe('a quest arena', () => {
     let arena: Arena | undefined;
     let knight: Npc | undefined;
     const overlays: Array<number | null> = [];
+    const reasons: ArenaCloseReason[] = [];
+    const heard = (arenaToWatch: Arena) => arenaToWatch.onClose(reason => reasons.push(reason));
     const seen: Record<string, unknown> = {};
 
     const npcIds = async (channel: PlayerChannel) =>
@@ -89,6 +92,7 @@ describe('a quest arena', () => {
         await time.advanceAll(30);
         seen.knightBack = activeWorld.npcList.some(npc => npc && npc.id === BLACK_KNIGHT && npc.instanceId === arena?.instance.instanceId);
 
+        heard(arena!);
         arena!.close();
         await time.advanceAll(4);
         seen.arenaOpenAfterClose = arena!.open;
@@ -110,6 +114,7 @@ describe('a quest arena', () => {
 
         // A one-chunk arena, walked out of
         const small = openArena(owner, { around: owner.position, radiusChunks: 0 });
+        heard(small);
         await time.advanceAll(2);
         const walkStart = owner.position.copy();
         await player.walkTo(walkStart.x, walkStart.y - 9);
@@ -117,14 +122,37 @@ describe('a quest arena', () => {
         seen.walkedOutClosed = !small.open && owner.instance === activeWorld.globalInstance;
         seen.walkedOutStays = owner.position.y < walkStart.y - 4;
 
+        // A sealed one-chunk arena, which the same walk cannot leave
+        const sealed = openArena(owner, { around: owner.position, radiusChunks: 0, sealed: true });
+        await time.advanceAll(2);
+        const sealedStart = owner.position.copy();
+        await player.walkTo(sealedStart.x, sealedStart.y + 9);
+        await time.advanceAll(14);
+        seen.sealedStillOpen = sealed.open;
+        // Walking north, the player is held on the arena's last row rather than stopped short by a wall
+        seen.sealedInside = owner.position.y === sealed.bounds.y + sealed.bounds.h - 1;
+        sealed.close();
+        await time.advanceAll(2);
+
+        // A death in an arena closes it as a death, and the player comes back in Lumbridge
+        const deadly = openArena(owner, { around: owner.position });
+        heard(deadly);
+        await time.advanceAll(2);
+        queueHit(owner, { source: null, damage: 200, kind: 'hit', delay: 0 });
+        await time.advanceAll(14);
+        seen.diedOut = !deadly.open;
+        seen.respawnedAt = { x: owner.position.x, y: owner.position.y };
+
+        await player.walkTo(owner.position.x, owner.position.y);
         const teleported = openArena(owner, { around: owner.position });
+        heard(teleported);
         await time.advanceAll(2);
         owner.teleport(new Position(2757, 3478, 0));
         await time.advanceAll(3);
         seen.teleportClosed = !teleported.open && owner.arena === null && owner.instance === activeWorld.globalInstance;
 
         const before = owner.position.copy();
-        openArena(owner, { around: new Position(before.x, before.y + 2, 0) });
+        heard(openArena(owner, { around: new Position(before.x, before.y + 2, 0) }));
         await time.advanceAll(2);
         owner.logout();
         seen.savedAt = { x: owner.position.x, y: owner.position.y };
@@ -182,6 +210,20 @@ describe('a quest arena', () => {
     it('closes when the player walks out of its chunks, leaving them where they walked', () => {
         expect(seen.walkedOutClosed).toBe(true);
         expect(seen.walkedOutStays).toBe(true);
+    });
+
+    it('keeps a sealed arena shut to a player walking out', () => {
+        expect(seen.sealedStillOpen).toBe(true);
+        expect(seen.sealedInside).toBe(true);
+    });
+
+    it('closes as a death when the player dies in it', () => {
+        expect(seen.diedOut).toBe(true);
+        expect(seen.respawnedAt).toEqual({ x: 3222, y: 3218 });
+    });
+
+    it('says why each arena closed', () => {
+        expect(reasons).toEqual(['closed', 'walked-out', 'death', 'teleport', 'logout']);
     });
 
     it('closes when the player teleports out', () => {

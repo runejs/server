@@ -31,3 +31,15 @@ export const fadeIn = async (player: Player, ticksPerStep: number = 1): Promise<
     }
     player.interfaceState.closeScreenOverlayWidget();
 };
+
+/**
+ * Leaves the game view darkened at a level, for darkness that lasts (a cave, a snuffed candle): 0 is none, 1 to 3
+ * are the fade's steps from lightest, and 4 is black.
+ */
+export const setDarkness = (player: Player, level: 0 | 1 | 2 | 3 | 4): void => {
+    if (level === 0) {
+        player.interfaceState.closeScreenOverlayWidget();
+        return;
+    }
+    player.interfaceState.openScreenOverlayWidget([...FADE_STEPS, BLACK][level - 1]);
+};

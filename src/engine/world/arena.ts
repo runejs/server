@@ -13,25 +13,34 @@ import { v4 } from 'uuid';
  * player alone, and fight, walk and chase on the real collision, since the copy stands where the place does.
  *
  * It closes, putting the player back in the shared world, on `close()` (back where they were when it opened), on
- * any teleport it did not make (the player arrives where the teleport takes them; a death's respawn is one), when
- * the player walks out of its chunks, and on logout (saved where they were when it opened).
+ * any teleport it did not make (the player arrives where the teleport takes them), on death (the respawn's
+ * teleport), when the player walks out of its chunks unless it is sealed, and on logout (saved where they were when
+ * it opened). `onClose` hears why.
  */
 export interface Arena {
     readonly instance: WorldInstance;
     /** The tiles the copy covers: whole chunks around where it opened. */
     readonly bounds: Area;
     readonly open: boolean;
+    /** The player is dying here: the respawn's teleport that follows closes the arena as a death. */
+    markDying(): void;
+    /** Calls the listener once, when the arena closes, with the reason. */
+    onClose(listener: (reason: ArenaCloseReason) => void): void;
     /** Where a world position is inside the copy, and back. The copy stands where the place does. */
     toArena(position: Position): Position;
     fromArena(position: Position): Position;
     close(): void;
 }
 
+export type ArenaCloseReason = 'closed' | 'teleport' | 'death' | 'walked-out' | 'logout';
+
 export interface ArenaOptions {
     /** The middle of the copy. The player is moved to this tile inside it. */
     around: Position;
     /** How many chunks (8 tiles) the copy reaches past the middle one, each way. 1 makes a 24-tile square. */
     radiusChunks?: number;
+    /** A sealed arena cannot be walked out of: a step past its edge puts the player back on the last tile inside. */
+    sealed?: boolean;
 }
 
 const CHUNK = 8;
@@ -41,6 +50,9 @@ class PrivateArena implements Arena {
     public readonly bounds: Area;
     private readonly start: Position;
     private readonly walked: Subscription;
+    private readonly listeners: Array<(reason: ArenaCloseReason) => void> = [];
+    private lastInside: Position;
+    private dying = false;
     private closed = false;
 
     public constructor(
@@ -62,18 +74,32 @@ class PrivateArena implements Arena {
         };
 
         player.instance = this.instance;
-        player.teleport(new Position(around.x, around.y, around.level));
+        this.lastInside = new Position(around.x, around.y, around.level);
+        player.teleport(this.lastInside.copy());
         player.refreshChunks();
 
         this.walked = player.walkingQueue.movementEvent.subscribe(position => {
-            if (!areaContains(this.bounds, position)) {
-                this.leave();
+            if (areaContains(this.bounds, position)) {
+                this.lastInside = position.copy();
+            } else if (options.sealed) {
+                // Put back inside without leaving: a teleport the arena makes itself
+                player.teleport(this.lastInside.copy(), true, true);
+            } else {
+                this.leave('walked-out');
             }
         });
     }
 
     public get open(): boolean {
         return !this.closed;
+    }
+
+    public onClose(listener: (reason: ArenaCloseReason) => void): void {
+        this.listeners.push(listener);
+    }
+
+    public markDying(): void {
+        this.dying = true;
     }
 
     public toArena(position: Position): Position {
@@ -85,7 +111,7 @@ class PrivateArena implements Arena {
     }
 
     public close(): void {
-        if (this.leave()) {
+        if (this.leave('closed')) {
             this.player.teleport(this.start);
         }
     }
@@ -94,17 +120,21 @@ class PrivateArena implements Arena {
      * Puts the player back in the shared world, where they stand; for a teleport out, the teleport moves them on.
      * Returns whether the arena was still open.
      */
-    public leave(): boolean {
+    public leave(reason: ArenaCloseReason): boolean {
         if (this.closed) {
             return false;
         }
         this.closed = true;
+        const why = reason === 'teleport' && this.dying ? 'death' : reason;
         this.walked.unsubscribe();
         this.player.leftArena(this);
         // Leaving the instance empty also removes the NPCs that were spawned into it
         this.player.instance = activeWorld.globalInstance;
         this.player.updateFlags.mapRegionUpdateRequired = true;
         this.player.refreshChunks();
+        for (const listener of this.listeners) {
+            listener(why);
+        }
         return true;
     }
 

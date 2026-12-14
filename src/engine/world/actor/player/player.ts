@@ -3,7 +3,6 @@ import type { AddressInfo, Socket } from 'net';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
 import {
-    newPlayerKit,
     findItem,
     findMusicTrack,
     findNpc,
@@ -11,6 +10,7 @@ import {
     findSongIdByRegionId,
     itemMap,
     musicRegions,
+    newPlayerKit,
     npcIdMap,
     widgets,
 } from '@engine/config/config-handler';
@@ -365,7 +365,7 @@ export class Player extends Actor {
         // A player who logs out in an arena is saved where they were before it opened
         const arena = this._arena;
         if (arena) {
-            arena.leave();
+            arena.leave('logout');
             this.position = arena.returnPosition;
         }
 
@@ -834,9 +834,11 @@ export class Player extends Actor {
      * @param newPosition The player's new position.
      * @param updateRegion Whether or not to sync the player's map region with their client. Defaults to true.
      */
-    public teleport(newPosition: Position, updateRegion: boolean = true): void {
+    public teleport(newPosition: Position, updateRegion: boolean = true, withinArena: boolean = false): void {
         // A teleport the arena did not make takes the player out of it, to wherever the teleport goes
-        this._arena?.leave();
+        if (!withinArena) {
+            this._arena?.leave('teleport');
+        }
         this.walkingQueue.clear();
         const originalPosition = this.position.copy();
         this.metadata.lastPosition = originalPosition;
