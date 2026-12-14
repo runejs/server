@@ -2,7 +2,7 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
-import { turnOn } from '@plugins/combat/core/turn-on';
+import { standDown, turnOn } from '@plugins/combat/core/turn-on';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -151,5 +151,71 @@ describe('Sir Lancelot turned on the player', () => {
         expect(fight.observations.some(observation => observation.type === 'npc.hit' && observation.index === lancelot.worldIndex)).toBe(
             true,
         );
+    });
+});
+
+/**
+ * A turned knight standing down, as a quest has a beaten one yield: the fight ends without a death, he is Sir
+ * Lancelot again with none of the black knight's stats, at his own full hitpoints, and the world keeps ticking.
+ */
+describe('Sir Lancelot standing down', () => {
+    const SIR_LANCELOT = 239;
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let lancelot: Npc;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 95 });
+        scene.placePlayer({ at: PLAYER, skills: { attack: 60, strength: 60, defence: 60, hitpoints: 60 } });
+        lancelot = await scene.spawnNpc(SIR_LANCELOT, { x: PLAYER.x + 1, y: PLAYER.y });
+        ({ player, time } = await scene.begin());
+        const harness = activeWorld.findPlayer('harness')!;
+        turnOn(lancelot, harness, { as: 'rs:black_knight' });
+        await time.until({ observation: 'self.hit', maxTicks: 15 });
+        standDown(lancelot, harness, { as: 'rs:sir_lancelot' });
+        await time.advance(6);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is himself again, fighting no one, with none of the black knight in him', async () => {
+        expect((await npcNamed(player, 'Sir Lancelot'))?.options).not.toContain('Attack');
+        const state = scene.truth().npcs.find(npc => npc.index === lancelot.worldIndex)!;
+        expect(state.target).toBeNull();
+        expect(state.dying).toBe(false);
+        expect(state.skills.attack).toBe(1);
+        expect(state.hitpoints).toBe(state.maxHitpoints);
+        expect(scene.truth().player.combat.target).toBeNull();
+    });
+});
+
+/**
+ * An NPC that wanders, set down far beyond its bounds: it used to roll tiles for ever looking for one within its
+ * radius, hanging the tick. Now it stays put and the world moves on.
+ */
+describe('a wandering goblin far from home', () => {
+    let scene: Scene;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 96 });
+        scene.placePlayer({ at: PLAYER });
+        ({ time } = await scene.begin());
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('does not hang the world', async () => {
+        const goblin = await activeWorld.spawnNpc('rs:goblin', new Position(PLAYER.x + 3, PLAYER.y), 'WEST', 1, null, { respawn: false });
+        goblin.teleport(new Position(PLAYER.x + 3, PLAYER.y + 10));
+        goblin.initiateRandomMovement();
+        const before = scene.truth().tick;
+        await time.advance(10);
+        expect(scene.truth().tick).toBe(before + 10);
     });
 });

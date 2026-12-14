@@ -28,6 +28,10 @@ import { WalkingQueue } from './walking-queue';
  */
 const FACE_ACTOR_AUTO_CLEAR_TICKS = 33;
 
+/**
+ * How many tiles a wandering actor tries before it stays put this tick.
+ */
+const MAX_WANDER_TRIES = 20;
 export type ActorType = 'player' | 'npc';
 
 /**
@@ -400,8 +404,14 @@ export abstract class Actor {
         let px = this.position.x;
         let py = this.position.y;
         let movementAllowed = false;
+        // Tries are bounded: an NPC led far from its spawn (beyond its radius and the four tiles a try can reach)
+        // could never roll a tile within bounds, and an unbounded loop would hang the tick
+        let tries = 0;
 
         while (!movementAllowed) {
+            if (tries++ === MAX_WANDER_TRIES) {
+                return;
+            }
             px = this.position.x;
             py = this.position.y;
 

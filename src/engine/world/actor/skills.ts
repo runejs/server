@@ -343,6 +343,13 @@ export class Skills extends SkillShortcuts {
         this._values[skillId].level = level;
     }
 
+    /**
+     * Every skill back to its starting value: level 1, and 10 hitpoints.
+     */
+    public reset(): void {
+        this._values = this.defaultValues();
+    }
+
     private defaultValues(): SkillValue[] {
         const values: SkillValue[] = [];
         skillDetails.forEach(() => values.push({ exp: 0, level: 1 }));

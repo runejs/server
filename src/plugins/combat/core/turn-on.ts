@@ -37,7 +37,7 @@ export const turnOn = (npc: Npc, player: Player, options: TurnOnOptions = {}): b
 /**
  * Ends a fight between an NPC and a player without a death, as a quest does when a beaten foe yields: neither
  * swings again (each one's fight loop sees its target gone on its next tick and stops), the NPC becomes `as` again
- * if given, at full hitpoints, and wanders as before.
+ * if given, with that NPC's own skills, at full hitpoints, and wanders as before if its spawn lets it.
  */
 export const standDown = (npc: Npc, player: Player, options: { as?: string } = {}): void => {
     for (const actor of [npc, player]) {
@@ -54,5 +54,8 @@ export const standDown = (npc: Npc, player: Player, options: { as?: string } = {
     state.maxHitpoints = state.hitpointsBeforeTurn ?? state.maxHitpoints ?? npc.skills.hitpoints.level;
     delete state.hitpointsBeforeTurn;
     setHitpoints(npc, maxHitpointsOf(npc));
-    npc.initiateRandomMovement();
+    // Back to wandering only where its spawn lets it, as the fight loop's own end has it
+    if (npc.movementRadius > 0) {
+        npc.initiateRandomMovement();
+    }
 };
