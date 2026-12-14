@@ -1,0 +1,63 @@
+{
+    "id": "morgan_step_early",
+    "entry": {
+        "on": {
+            "talk": "morgan"
+        },
+        "acts": [
+            3
+        ],
+        "when": [
+            {
+                "flag": "false_knight_beaten"
+            }
+        ]
+    },
+    "lines": [
+        {
+            "who": "text",
+            "text": "The woman on the keep's step looks you up and down, then looks past you down the road, counting who followed."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "No banner. No trumpets. Mud to the knees. You must be from Arthur."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "Someone paid a lad a silver penny to steal three grails."
+        },
+        {
+            "who": "npc",
+            "emote": "LAUGH_EVIL",
+            "text": "Someone? I paid him. A whole penny. I'll not have a stranger take the credit."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "Since you've walked all this way, I suppose I must be gracious. Stand there. No, there. Out of my light."
+        }
+    ],
+    "effects": [
+        {
+            "setFlag": "knows_keep"
+        },
+        {
+            "act": 4
+        }
+    ],
+    "options": [
+        {
+            "id": "wait",
+            "text": "Go on, then.",
+            "goto": "morgan_meets"
+        },
+        {
+            "id": "leave",
+            "text": "I'll come back later.",
+            "end": true
+        }
+    ],
+    "journal": "At Keep Le Faye, Morgan Le Faye admitted she hired the white knight herself."
+}

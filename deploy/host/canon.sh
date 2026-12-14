@@ -18,6 +18,8 @@ case "${1:-}" in
         ;;
     push)
         tar -C "$repo/data/quests/dynamic" -c . | ssh "$RUNEJS_HOST" "docker cp - '$id:/usr/src/app/data/quests/dynamic/'"
+        # docker cp keeps this Mac's owner on the files; the server runs as node and must be able to write merges.
+        ssh "$RUNEJS_HOST" "docker exec -u 0 '$id' chown -R node:node /usr/src/app/data/quests/dynamic"
         echo "Pushed. Reload it on the server with the dq_reload admin op (the runejs-quests MCP tool dq_reload)."
         ;;
     *)

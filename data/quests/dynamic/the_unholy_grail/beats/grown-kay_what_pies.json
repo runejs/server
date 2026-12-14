@@ -1,0 +1,48 @@
+{
+    "id": "kay_what_pies",
+    "entry": {
+        "after": {
+            "beat": "kay_pie_ask_v2",
+            "option": "what_pies"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "Why? So you know which one to take? I wasn't born yesterday. I was born the day before, and I counted the pies."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "Meat pies, for the knights. Apple pies, for the King. A redberry pie, for me, which nobody else is to think about."
+        },
+        {
+            "who": "npc",
+            "emote": "ANGRY",
+            "text": "You're thinking about it. I can see you thinking about it."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "I'm really not."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "Hm. Tell the King my grail's the real one, and we'll see about a meat pie. Small one."
+        }
+    ],
+    "options": [
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "Goodbye, Sir Kay.",
+            "end": true
+        }
+    ]
+}

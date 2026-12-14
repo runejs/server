@@ -82,3 +82,41 @@ describe('the last dose of a prayer potion', () => {
         expect(messages(seen)).toContain('You have finished your potion.');
     });
 });
+
+/**
+ * A boost lasts through experience: hitting something for Attack experience used to tell the client the level the
+ * experience alone gives, so the boost vanished from the skills tab at the first hit.
+ */
+describe('a boost while fighting', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 23 });
+        scene.placePlayer({ at: PLAYER, skills: { attack: LEVEL, strength: LEVEL, hitpoints: 60 }, inventory: [SUPER_ATTACK_4] });
+        const goblin = await scene.spawnNpc('rs:goblin', { x: PLAYER.x + 2, y: PLAYER.y });
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+        await player.click('item:0', 'Drink');
+        await time.advance(3);
+        await player.click(`npc:${goblin.worldIndex}`, 'Attack');
+    });
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('keeps Attack boosted on the server and in the client after Attack experience comes in', async () => {
+        const boosted = LEVEL + 5 + Math.floor((LEVEL * 15) / 100);
+        const exp = scene.truth().player.skills.attack.exp;
+        for (let tick = 0; tick < 40 && scene.truth().player.skills.attack.exp === exp; tick++) {
+            await time.advance(1);
+        }
+        expect(scene.truth().player.skills.attack.exp).toBeGreaterThan(exp);
+        await time.advance(1);
+        expect(scene.truth().player.skills.attack.level).toBe(boosted);
+        expect((await player.look()).skills.attack).toMatchObject({ level: boosted, baseLevel: LEVEL });
+    });
+});
