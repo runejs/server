@@ -25,4 +25,11 @@ export interface GameServerConfig {
      * Interface the admin channel binds. Defaults to loopback; a container publishes it to the host's loopback.
      */
     adminHost?: string;
+    /**
+     * Who may create an account by logging in with a new name: anyone ('open', the default) or only the names in
+     * `invitedPlayers` ('invited'). Existing accounts always log in. A server reachable from the internet should be
+     * 'invited': a new player can start a game-master seat.
+     */
+    newAccounts?: 'open' | 'invited';
+    invitedPlayers?: string[];
 }
