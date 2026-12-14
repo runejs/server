@@ -120,3 +120,31 @@ describe('a boost while fighting', () => {
         expect((await player.look()).skills.attack).toMatchObject({ level: boosted, baseLevel: LEVEL });
     });
 });
+
+describe('a dose of energy potion', () => {
+    const ENERGY_POTION_4 = 3008;
+    const ENERGY_POTION_3 = 3010;
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 25 });
+        scene.placePlayer({ at: PLAYER, runEnergy: 50, inventory: [ENERGY_POTION_4] });
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+        await player.click('item:0', 'Drink');
+        await time.advance(2);
+    });
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('gives back a tenth of full run energy and leaves three doses', () => {
+        expect(scene.truth().player.runEnergy).toBe(60);
+        expect(scene.world.findPlayer(scene.username)!.inventory.items[0]?.itemId).toBe(ENERGY_POTION_3);
+    });
+});

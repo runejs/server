@@ -45,6 +45,9 @@ const apply = async (player: Player, potion: Potion): Promise<void> => {
     if (potion.antifire) {
         drinkAntifire(player);
     }
+    if (potion.energy) {
+        player.setRunEnergy(player.runEnergy + potion.energy * 100);
+    }
     if (potion.cure_poison !== undefined) {
         // Immunity already longer than this potion's is kept (`min(%poison, -5)`)
         curePoison(player, Math.max(potion.cure_poison, -Math.min(0, poisonOf(player))));

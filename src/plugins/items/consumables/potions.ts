@@ -10,7 +10,7 @@ export type StatChange = [SkillName, number, number];
  * A potion from `data/config/potions.json`: its item ids from four doses to one, the line it says, and what it
  * does. `boost` raises over the base, `heal` restores towards it, `drain` lowers from the current level (from
  * hitpoints, as damage), `cure_poison` cures and leaves that many poison-timer runs of immunity, `antifire`
- * resists dragonfire.
+ * resists dragonfire, `energy` gives back that percent of run energy.
  */
 export interface Potion {
     key: string;
@@ -22,6 +22,8 @@ export interface Potion {
     cure_poison?: number;
     // Dragonfire resistance, from the dose on, for the antifire potion's six minutes
     antifire?: boolean;
+    // Run energy given back, in percent of full
+    energy?: number;
 }
 
 export const potions: Potion[] = Object.entries(table as unknown as Record<string, Omit<Potion, 'key'> | string>)
