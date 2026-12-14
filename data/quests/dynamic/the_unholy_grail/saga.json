@@ -100,7 +100,7 @@
         "notStarted": "I can start this quest by speaking to King Arthur in his throne room in Camelot."
     },
     "rewards": {
-        "text": ["2 Quest Points", "1,500 Prayer XP", "The gratitude of Camelot"],
+        "text": ["1,500 Prayer XP", "The gratitude of Camelot"],
         "xp": { "prayer": 1500 },
         "scrollItem": "rs:holy_grail"
     },

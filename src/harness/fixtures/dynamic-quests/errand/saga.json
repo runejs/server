@@ -13,6 +13,6 @@
     "acts": [{ "n": 1, "title": "The bucket", "goal": "Bring Gudrun a bucket", "journal": "Gudrun wants a bucket." }],
     "endings": [{ "id": "traded", "summary": "She got her bucket.", "journal": "I gave Gudrun a bucket for her pot." }],
     "journal": { "notStarted": "I can start this quest by talking to Gudrun." },
-    "rewards": { "text": ["1 Quest Point"], "xp": { "cooking": 50 } },
+    "rewards": { "text": ["50 Cooking XP"], "xp": { "cooking": 50 } },
     "budget": { "maxBeats": 10 }
 }

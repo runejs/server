@@ -5,9 +5,10 @@ import { findItem } from '@engine/config/config-handler';
 import type { ContextPack } from '../plugins/quests/dynamic/context';
 import type { FrontierRecord } from '../plugins/quests/dynamic/service';
 import { handleAdminRequest } from '@server/admin/admin-server';
-import type { PlayerChannel, WidgetView } from './player';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 
 // The plugin reads its quests when the world loads it, so the fixture root has to be set before the scene boots.
 process.env.RUNEJS_DYNAMIC_QUESTS = join(__dirname, 'fixtures', 'dynamic-quests');
@@ -28,32 +29,7 @@ describe('playing a dynamic quest', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let gudrun: string;
-
-    const chatbox = async (): Promise<WidgetView[]> =>
-        ((await player.interfaces()).widgets.chatbox ?? []).filter(widget => widget.text && widget.visible);
-
-    const chatText = async (): Promise<string[]> => (await chatbox()).map(widget => widget.text!);
-
-    /** Advances until the chatbox shows the text (wrapped over lines or not), and returns what it shows. */
-    const untilChat = async (text: string, maxTicks = 10): Promise<string[]> => {
-        for (let tick = 0; tick < maxTicks; tick++) {
-            const shown = await chatText();
-            if (shown.includes(text) || shown.join(' ').includes(text)) {
-                return shown;
-            }
-            await time.advance(1);
-        }
-        throw new Error(`the chatbox never showed "${text}"; it shows ${JSON.stringify(await chatText())}`);
-    };
-
-    const clickChat = async (text: string): Promise<void> => {
-        const widget = (await chatbox()).find(candidate => candidate.text === text);
-        if (!widget) {
-            throw new Error(`no "${text}" in the chatbox; it shows ${JSON.stringify(await chatText())}`);
-        }
-        await player.click(widget.ref);
-        await time.advance(1);
-    };
+    let chat: Conversation;
 
     const progress = () => scene.world.findPlayer(scene.username)!.getQuest(QUEST).progress;
 
@@ -65,6 +41,7 @@ describe('playing a dynamic quest', () => {
         player = begun.player;
         time = begun.time;
         gudrun = `npc:${spawned.worldIndex}`;
+        chat = new Conversation(player, time);
     });
 
     afterAll(async () => {
@@ -73,18 +50,18 @@ describe('playing a dynamic quest', () => {
 
     it('opens with the cast name and the first beat', async () => {
         await player.click(gudrun, 'Talk-to');
-        const shown = await untilChat('You there. Have you seen a bucket?');
+        const shown = await chat.until('You there. Have you seen a bucket?');
         expect(shown).toContain('Gudrun the Patient');
     });
 
     it('offers the beat options, and an option nobody has written yet gets the frontier line', async () => {
-        await clickChat('Click here to continue');
-        const options = await untilChat('Why do you need a bucket?');
+        await chat.click('Click here to continue');
+        const options = await chat.until('Why do you need a bucket?');
         expect(options).toEqual(expect.arrayContaining(["I'll find you one.", 'Why do you need a bucket?', 'No.']));
 
-        await clickChat('Why do you need a bucket?');
-        await untilChat('Hmm. Let me think on that. Come back to me in a little while.');
-        await clickChat('Click here to continue');
+        await chat.click('Why do you need a bucket?');
+        await chat.until('Hmm. Let me think on that. Come back to me in a little while.');
+        await chat.click('Click here to continue');
         expect(progress()).toBe(0);
     });
 
@@ -113,35 +90,35 @@ describe('playing a dynamic quest', () => {
         expect(JSON.stringify(hail)).toContain('Gudrun the Patient would like another word with you.');
 
         await player.click(gudrun, 'Talk-to');
-        await untilChat('You there. Have you seen a bucket?');
-        await clickChat('Click here to continue');
-        await untilChat('Why do you need a bucket?');
-        await clickChat('Why do you need a bucket?');
-        await untilChat('My old one has a hole in it. The goats drink from the bottom.');
-        await clickChat('Click here to continue');
-        await untilChat('Goats?');
-        await clickChat('Goats?');
+        await chat.until('You there. Have you seen a bucket?');
+        await chat.click('Click here to continue');
+        await chat.until('Why do you need a bucket?');
+        await chat.click('Why do you need a bucket?');
+        await chat.until('My old one has a hole in it. The goats drink from the bottom.');
+        await chat.click('Click here to continue');
+        await chat.until('Goats?');
+        await chat.click('Goats?');
         expect(progress()).toBe(0);
     });
 
     it('starts the quest when the player agrees', async () => {
         await player.click(gudrun, 'Talk-to');
-        await untilChat('You there. Have you seen a bucket?');
-        await clickChat('Click here to continue');
-        await untilChat("I'll find you one.");
-        await clickChat("I'll find you one.");
-        await untilChat('Click here to continue');
-        expect(await chatText()).toContain("I'll find you one.");
-        await clickChat('Click here to continue');
-        await untilChat('Good. Bring it here.');
-        await clickChat('Click here to continue');
+        await chat.until('You there. Have you seen a bucket?');
+        await chat.click('Click here to continue');
+        await chat.until("I'll find you one.");
+        await chat.click("I'll find you one.");
+        await chat.until('Click here to continue');
+        expect(await chat.text()).toContain("I'll find you one.");
+        await chat.click('Click here to continue');
+        await chat.until('Good. Bring it here.');
+        await chat.click('Click here to continue');
         expect(progress()).toBe(1);
     });
 
     it('answers the next talk from the act the player is in', async () => {
         await player.click(gudrun, 'Talk-to');
-        await untilChat('Well? Where is my bucket?');
-        await clickChat('Click here to continue');
+        await chat.until('Well? Where is my bucket?');
+        await chat.click('Click here to continue');
     });
 
     it('completes when the bucket is used on the cast member, taking it and giving the pot', async () => {
@@ -154,8 +131,8 @@ describe('playing a dynamic quest', () => {
         expect(use).toBeDefined();
         await player.click(gudrun, use!.option);
 
-        await untilChat('You hand Gudrun the bucket. She gives you her old pot.');
-        await clickChat('Click here to continue');
+        await chat.until('You hand Gudrun the bucket. She gives you her old pot.');
+        await chat.click('Click here to continue');
         await time.advance(1);
 
         const inventory = scene.world.findPlayer(scene.username)!.inventory;
