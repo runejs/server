@@ -1,0 +1,126 @@
+[
+    {
+        "id": "gawain_road",
+        "entry": {
+            "on": {
+                "talk": "gawain"
+            },
+            "acts": [
+                3
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "Keep Le Faye? I've been. Well, near it. Well, I fell off a wall near it."
+            },
+            {
+                "who": "npc",
+                "text": "Morgan Le Faye asked my hermit for 'a cup that has done good without knowing it'. He gave her his bowl. She threw it at him."
+            },
+            {
+                "who": "npc",
+                "text": "South, past the hills. Her son Mordred minds the door. Big lad. Hits like a door, too. 'Tis but a scratch."
+            }
+        ],
+        "effects": [
+            {
+                "setFlag": "knows_keep"
+            },
+            {
+                "act": 4
+            }
+        ],
+        "journal": "Sir Gawain says Morgan Le Faye wants 'a cup that has done good without knowing it'. Her keep is south, past the hills."
+    },
+    {
+        "id": "kay_road",
+        "entry": {
+            "on": {
+                "talk": "kay"
+            },
+            "acts": [
+                3
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "Keep Le Faye's steward buys from me. Never pies. Cups. Plain ones, dozens of them, and every one comes back."
+            },
+            {
+                "who": "npc",
+                "text": "'Not new,' the note says. 'Old. In use.' I don't sell old cups. Nobody sells old cups. Go and ask her yourself; it's south, past the hills."
+            }
+        ],
+        "effects": [
+            {
+                "setFlag": "knows_keep"
+            },
+            {
+                "act": 4
+            }
+        ],
+        "journal": "Sir Kay says Morgan Le Faye keeps sending back new cups: she wants an old one, 'in use'. Her keep is south, past the hills."
+    },
+    {
+        "id": "merlin_road",
+        "entry": {
+            "on": {
+                "talk": "merlin"
+            },
+            "acts": [
+                3
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "The crystal has started speaking to me again. It showed a keep on the south road, and a woman turning cups over in her hands."
+            },
+            {
+                "who": "npc",
+                "text": "She won't find it. She's looking for something golden. Everyone is."
+            }
+        ],
+        "effects": [
+            {
+                "setFlag": "knows_keep"
+            },
+            {
+                "act": 4
+            }
+        ],
+        "journal": "Merlin saw Morgan Le Faye at her keep, south past the hills, looking for something golden. He says she will not find it."
+    },
+    {
+        "id": "arthur_road",
+        "entry": {
+            "on": {
+                "talk": "arthur"
+            },
+            "acts": [
+                3
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "The south road. Keep Le Faye. Morgan. Of course it's Morgan; she's wanted everything I wanted since we were children."
+            },
+            {
+                "who": "npc",
+                "text": "Go south, past the hills. Mind her son. And do bring my grails back, if they're anywhere. They're not real, but they're ours."
+            }
+        ],
+        "effects": [
+            {
+                "setFlag": "knows_keep"
+            },
+            {
+                "act": 4
+            }
+        ],
+        "journal": "King Arthur says the lady is his half-sister, Morgan Le Faye, at her keep south past the hills."
+    }
+]

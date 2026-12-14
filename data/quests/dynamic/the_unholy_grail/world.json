@@ -11,6 +11,18 @@
                 "x": 2775,
                 "y": 3519
             }
+        },
+        {
+            "id": "keep_le_faye",
+            "description": "Keep Le Faye and the ground before its door: the chunks from 2744,3384 to 2791,3423.",
+            "from": {
+                "x": 2744,
+                "y": 3384
+            },
+            "to": {
+                "x": 2791,
+                "y": 3423
+            }
         }
     ],
     "homes": [

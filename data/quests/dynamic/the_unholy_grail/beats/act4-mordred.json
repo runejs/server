@@ -1,0 +1,156 @@
+[
+    {
+        "id": "morgan_meets",
+        "entry": {
+            "on": {
+                "talk": "morgan"
+            },
+            "acts": [
+                4
+            ]
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "A woman in dark green waits at the keep's door, turning a plain new cup over in her hands. She drops it."
+            },
+            {
+                "who": "npc",
+                "text": "Arthur's errand-runner. You beat my hireling, and now you want what I want."
+            },
+            {
+                "who": "npc",
+                "text": "I'll save us both the walk. Mordred! Come and meet our guest."
+            }
+        ],
+        "options": [
+            {
+                "id": "fight",
+                "text": "Let him come."
+            },
+            {
+                "id": "together",
+                "text": "We could look for it together."
+            },
+            {
+                "id": "why",
+                "text": "Why do you want it?"
+            }
+        ]
+    },
+    {
+        "id": "morgan_fight",
+        "entry": {
+            "after": {
+                "beat": "morgan_meets",
+                "option": "fight"
+            }
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "Sir Mordred steps out of the keep, already swinging."
+            }
+        ],
+        "effects": [
+            {
+                "fight": true,
+                "boss": "boss:sir_mordred"
+            }
+        ]
+    },
+    {
+        "id": "morgan_together",
+        "entry": {
+            "after": {
+                "beat": "morgan_meets",
+                "option": "together"
+            }
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "Together. How sweet. Mordred, darling, the stranger wants to share.",
+                "emote": "LAUGH"
+            }
+        ],
+        "effects": [
+            {
+                "fight": true,
+                "boss": "boss:sir_mordred"
+            }
+        ]
+    },
+    {
+        "id": "morgan_why",
+        "entry": {
+            "after": {
+                "beat": "morgan_meets",
+                "option": "why"
+            }
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "Because Arthur wants it, and I wanted everything Arthur wanted first. Mordred! Manners."
+            }
+        ],
+        "effects": [
+            {
+                "fight": true,
+                "boss": "boss:sir_mordred"
+            }
+        ]
+    },
+    {
+        "id": "morgan_mordred_beaten",
+        "entry": {
+            "on": {
+                "defeat": "morgan"
+            },
+            "acts": [
+                4
+            ]
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "Sir Mordred kneels, breathing hard, and laughs at you through his teeth."
+            },
+            {
+                "who": "text",
+                "text": "'You're all hunting gold,' he says. 'Cups on altars, cups in vaults. Go home and look at what Camelot actually uses.'"
+            },
+            {
+                "who": "npc",
+                "text": "Don't tell them things, dear. Go inside."
+            }
+        ],
+        "effects": [
+            {
+                "setFlag": "mordred_beaten"
+            },
+            {
+                "act": 5
+            }
+        ],
+        "journal": "Sir Mordred laughed that everyone is hunting gold, and told me to go home and look at what Camelot actually uses."
+    },
+    {
+        "id": "morgan_after",
+        "entry": {
+            "on": {
+                "talk": "morgan"
+            },
+            "acts": [
+                5
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "Go away. Mordred is sulking. He gets that from his uncle."
+            }
+        ]
+    }
+]
