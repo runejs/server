@@ -9,6 +9,7 @@ import type { UpdateFlags } from '@engine/world/actor/update-flags';
 import { isPlayer } from '@engine/world/actor/util';
 import type { Player } from '../player';
 import { SyncTask, appendMovement, registerNewActors, syncTrackedActors } from './actor-sync';
+import { stanceAnimations } from './stance';
 
 /**
  * Handles the chonky player synchronization packet.
@@ -307,15 +308,8 @@ export class PlayerSyncTask extends SyncTask<void> {
                 player.appearance.skinColor,
             ].forEach(color => appearanceData.put(color));
 
-            let animations = [
-                0x328, // stand
-                0x337, // stand turn
-                0x333, // walk
-                0x334, // turn 180
-                0x335, // turn 90
-                0x336, // turn 90 reverse
-                0x338, // run
-            ];
+            const wielded = player.getEquippedItem('main_hand');
+            let animations = stanceAnimations(wielded ? findItem(wielded.itemId)?.equipmentData?.weaponInfo?.animations : undefined);
 
             if (player.savedMetadata.npcTransformation) {
                 const npc = findNpc(player.savedMetadata.npcTransformation);

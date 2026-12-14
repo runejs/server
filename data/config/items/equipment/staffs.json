@@ -13,7 +13,8 @@
                         "attack": {
                             "crush": 419
                         },
-                        "block": 420
+                        "block": 420,
+                        "stand": 813
                     }
                 }
             }

@@ -140,6 +140,7 @@ describe('a fire battlestaff and a shield', () => {
     const FIRE_BATTLESTAFF = 1393;
     const RUNE_KITESHIELD = 1201;
     let scene: Scene;
+    let player: PlayerChannel;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 82 });
@@ -149,13 +150,21 @@ describe('a fire battlestaff and a shield', () => {
             equipment: { main_hand: FIRE_BATTLESTAFF },
             inventory: [RUNE_KITESHIELD],
         });
-        const { player, time } = await scene.begin();
+        let time: Lockstep;
+        ({ player, time } = await scene.begin());
         await player.click('item:0', 'Wear');
         await time.advance(2);
     }, 180_000);
 
     afterAll(async () => {
         await scene.destroy();
+    });
+
+    it("stand ready with the staff's stance, an animation the client knows", async () => {
+        // human_staffready for staves and spears, human_ds_ready for the dragon longsword
+        for (const id of [813, 809]) {
+            expect((await player.animation(id)).exists).toBe(true);
+        }
     });
 
     it('are worn together', () => {

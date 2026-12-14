@@ -43,7 +43,8 @@
                         "slash": 390,
                         "stab": 386
                     },
-                    "block": 388
+                    "block": 388,
+                    "stand": 809
                 },
                 "special_attack": {
                     "energy": 25,
