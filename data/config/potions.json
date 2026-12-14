@@ -82,5 +82,10 @@
         "doses": [2448, 181, 183, 185],
         "message": "You drink some of your super antipoison potion.",
         "cure_poison": 20
+    },
+    "rs:antifire_potion": {
+        "doses": [2452, 2454, 2456, 2458],
+        "message": "You drink some of your dragon potion.",
+        "antifire": true
     }
 }

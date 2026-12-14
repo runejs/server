@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
+import { drinkAntifire } from '@plugins/combat/core/dragonfire';
 import { boostStat, drainCurrentStat, healStat } from '@plugins/combat/core/effects';
 import { land } from '@plugins/combat/core/hits';
 import { curePoison, poisonOf } from '@plugins/combat/core/poison';
@@ -40,6 +41,9 @@ const apply = async (player: Player, potion: Potion): Promise<void> => {
         } else {
             drainCurrentStat(player, skill, constant, percent);
         }
+    }
+    if (potion.antifire) {
+        drinkAntifire(player);
     }
     if (potion.cure_poison !== undefined) {
         // Immunity already longer than this potion's is kept (`min(%poison, -5)`)
