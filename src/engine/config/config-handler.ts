@@ -55,6 +55,10 @@ export async function loadGameConfigurations(): Promise<void> {
         keyToId: key => (itemMap[key] ?? itemMap[`${key}:0`])?.gameId ?? null,
         idExists: id => !!filestore.configStore.itemStore.getItem(id),
         stackable: id => !!filestore.configStore.itemStore.getItem(id)?.stackable,
+        requirements: id => {
+            const key = itemIdMap[id];
+            return (key && findItem(key)?.equipmentData?.requirements?.skills) || {};
+        },
     });
 
     const { npcs, npcIds, npcPresets } = await loadNpcConfigurations('data/config/npcs/');

@@ -43,7 +43,15 @@ describe('a new player', () => {
         expect(self().equipment.items[3]?.itemId).toBe(id('rs:iron_scimitar'));
         expect(self().bank.amount(id('rs:steel_platebody'))).toBe(1);
         expect(self().bank.amount(2428)).toBe(3);
-        expect(self().skills.getLevel('attack')).toBe(30);
+        // Three levels above what the kit's gear needs: mithril (20 attack and defence), rune thrownaxes (40 ranged);
+        // strength, hitpoints and magic as the config sets them.
+        const levels = Object.fromEntries(
+            (['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic'] as const).map(skill => [
+                skill,
+                self().skills.getLevel(skill),
+            ]),
+        );
+        expect(levels).toEqual({ attack: 23, strength: 23, defence: 23, hitpoints: 23, ranged: 43, magic: 16 });
     });
 
     it('is not handed anything the quest gives out', () => {

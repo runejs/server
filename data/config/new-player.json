@@ -1,7 +1,8 @@
 {
-    "___comment": "A brand-new player starts here with this. Set up for the dynamic quests demo: Seers' Village bank, a short walk west of Camelot, with a bank for the fights a game master may write. Nothing the quest itself hands out is here (no grails, no Holy Grail, no Excalibur).",
+    "___comment": "A brand-new player starts here with this. Skills: every skill the kit's gear needs is set 3 levels above its requirement (skillMargin); strength and hitpoints match attack, and magic is 3 above fire strike's 13, since no item states those. Set up for the dynamic quests demo: Seers' Village bank, a short walk west of Camelot, with a bank for the fights a game master may write. Nothing the quest itself hands out is here (no grails, no Holy Grail, no Excalibur).",
     "position": { "x": 2725, "y": 3492 },
-    "skills": { "attack": 30, "strength": 30, "defence": 30, "hitpoints": 30 },
+    "skillMargin": 3,
+    "skills": { "strength": 23, "hitpoints": 23, "magic": 16 },
     "equipment": {
         "main_hand": "rs:iron_scimitar",
         "torso": "rs:leather_body",

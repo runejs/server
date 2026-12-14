@@ -4,9 +4,15 @@ const items: ItemResolver = {
     keyToId: key => ({ 'rs:coins': 995, 'rs:lobster': 379, 'rs:iron_scimitar': 1323 })[key] ?? null,
     idExists: id => [995, 379, 1323, 2428].includes(id),
     stackable: id => id === 995,
+    requirements: id => (id === 1323 ? { attack: 20 } : {}),
 };
 
 describe('the new-player config', () => {
+    test('a skill margin raises every skill the kit requires to that requirement plus the margin', () => {
+        const kit = resolveNewPlayerConfig({ bank: ['rs:iron_scimitar'], skillMargin: 5, skills: { attack: 10, strength: 22 } }, items);
+        expect(kit.skills).toEqual({ attack: 25, strength: 22 });
+    });
+
     test('resolves keys and cache ids, slots and skills', () => {
         const kit = resolveNewPlayerConfig(
             {

@@ -16,6 +16,12 @@ export interface NewPlayerConfig {
     inventory?: KitItem[];
     bank?: KitItem[];
     equipment?: Partial<Record<EquipmentSlot, KitItem>>;
+    /**
+     * Levels above what the kit needs: every skill some item of the kit requires (to wield or wear it) starts at
+     * that requirement plus this many levels.
+     */
+    skillMargin?: number;
+    /** Starting levels for skills no item states a requirement for (strength, hitpoints, magic for spells). */
     skills?: Partial<Record<SkillName, number>>;
 }
 
@@ -40,6 +46,8 @@ export interface ItemResolver {
     idExists(id: number): boolean;
     /** Whether the item stacks in the inventory. The bank stacks everything. */
     stackable(id: number): boolean;
+    /** The skill levels needed to wield or wear the item. */
+    requirements(id: number): Partial<Record<string, number>>;
 }
 
 /**
@@ -107,6 +115,20 @@ export const resolveNewPlayerConfig = (config: NewPlayerConfig, items: ItemResol
             continue;
         }
         kit.skills[skill as SkillName] = level!;
+    }
+
+    if (config.skillMargin !== undefined) {
+        if (!Number.isInteger(config.skillMargin) || config.skillMargin < 0) {
+            problems.push('skillMargin: a whole number of levels, 0 or more');
+        } else {
+            const everything = [...kit.inventory, ...kit.bank, ...kit.equipment];
+            for (const { itemId } of everything) {
+                for (const [skill, required] of Object.entries(items.requirements(itemId))) {
+                    const level = Math.min(99, required! + config.skillMargin);
+                    kit.skills[skill as SkillName] = Math.max(kit.skills[skill as SkillName] ?? 1, level);
+                }
+            }
+        }
     }
 
     if (problems.length > 0) {
