@@ -14,7 +14,13 @@ import { AdminClient } from '../../harness/live';
  * Run from the server folder, with the Claudiverse credentials in the environment (a Claudiverse seat has them):
  *
  *   CLAUDIVERSE_URL=... CLAUDIVERSE_TOKEN=... node dist/tools/dynamic-quests/director.js \
- *       --admin-port 43610 [--interval 10] [--seats <dir>] [--model <id>] [--cv-spawn <cv-spawn.sh>] [--seat-mcp <cfg>] [--once]
+ *       --admin-port 43610 [--interval 10] [--seats <dir>] [--model <id>] [--max-seats 5] [--fleet runejs]
+ *       [--runtime <claude bin>] [--cv-spawn <cv-spawn.sh>] [--seat-mcp <cfg>] [--once]
+ *
+ * Seats are spawned through the Claudiverse account pool (--pooled), in the `runejs` fleet, on the stock+mod
+ * runtime, at most --max-seats alive and at least ten seconds apart; Claudiverse has no per-fleet cap of its own.
+ * A seat is stopped by killing its tmux session by exact name (`tmux kill-session -t "=<title>"`), never by pkill
+ * on a pattern; its title stays held for up to ~40 minutes, so a respawn takes a suffixed title.
  *
  * Seats are titled `dq-gm-<player>` and `dq-keeper-<quest>`. A game master works in an empty folder of its own under
  * `--seats`; the keeper works in this server checkout, where it commits what it merges.
@@ -28,8 +34,14 @@ interface Options {
     seatsDir: string;
     cvSpawn: string;
     seatMcp?: string;
-    /** The model seats run on. Always passed: a seat runtime's own default may be a model the seat cannot use. */
+    /** The model seats run on. Always passed: without it a seat takes whatever the shared settings last held. */
     model: string;
+    /** The Claudiverse fleet the seats belong to. */
+    fleet: string;
+    /** The Claude Code runtime seats start with: the current Claude Code with the claudiverse mod. */
+    runtime: string;
+    /** The most quest seats alive at once; Claudiverse has no cap of its own per fleet. */
+    maxSeats: number;
     once: boolean;
 }
 
@@ -44,6 +56,12 @@ interface CvSession {
 /** How long after a spawn or a wake before the same seat is woken again. */
 const WAKE_GAP_MS = 60_000;
 
+/** The least time between two spawns: each Claude Code start is a burst of work for this machine. */
+const SPAWN_GAP_MS = 10_000;
+
+/** How many titles to try when a seat's title is still held by an ended seat (Claudiverse clears those within ~40 minutes). */
+const TITLE_SUFFIXES = 9;
+
 const options = (): Options => {
     const args = process.argv.slice(2);
     const value = (flag: string): string | undefined => {
@@ -57,6 +75,9 @@ const options = (): Options => {
         cvSpawn: value('--cv-spawn') ?? join(homedir(), 'Documents', 'projects', 'claudiverse', 'orchestrator', 'cv-spawn.sh'),
         seatMcp: value('--seat-mcp'),
         model: value('--model') ?? 'claude-opus-5-5',
+        fleet: value('--fleet') ?? 'runejs',
+        runtime: value('--runtime') ?? join(homedir(), '.claudiverse', 'runtimes', 'stock+mod', 'current'),
+        maxSeats: Number(value('--max-seats') ?? 5),
         once: args.includes('--once'),
     };
 };
@@ -75,7 +96,8 @@ class Claudiverse {
         this.token = token;
     }
 
-    public async running(title: string): Promise<CvSession | null> {
+    /** The sessions with exactly this title. */
+    public async titled(title: string): Promise<CvSession[]> {
         const response = await fetch(`${this.url}/api/sessions?title=${encodeURIComponent(title)}`, {
             headers: { Authorization: `Bearer ${this.token}` },
         });
@@ -83,11 +105,7 @@ class Claudiverse {
             throw new Error(`Claudiverse sessions: HTTP ${response.status}`);
         }
         const { sessions } = (await response.json()) as { sessions?: CvSession[] };
-        return (
-            (sessions ?? []).find(
-                session => session.title === title && session.status === 'running' && session.activity !== 'disconnected',
-            ) ?? null
-        );
+        return (sessions ?? []).filter(session => session.title === title);
     }
 
     /** Sends a message to an idle seat; a busy seat refuses it, and finds the work itself on its next call. */
@@ -102,9 +120,18 @@ class Claudiverse {
     }
 }
 
+/** A seat that is running and connected. A killed seat can read running, with activity disconnected, for a while. */
+const live = (session: CvSession): boolean => session.status === 'running' && session.activity !== 'disconnected';
+
+/** Claudiverse titles are 1-64 of [A-Za-z0-9._-]. */
+const safeTitle = (title: string): string => title.replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 60);
+
 class Director {
     private readonly lastTouched = new Map<string, number>();
     private readonly cv = new Claudiverse();
+    /** The live seat behind each base title, once found or spawned. */
+    private readonly seats = new Map<string, CvSession>();
+    private lastSpawn = 0;
 
     public constructor(private readonly options: Options) {}
 
@@ -118,7 +145,7 @@ class Director {
         }
         for (const [player, count] of players) {
             await this.ensure(
-                `dq-gm-${player}`,
+                safeTitle(`dq-gm-${player}`),
                 join(this.options.seatsDir, `gm-${player}`),
                 'game-master.md',
                 { player },
@@ -132,7 +159,7 @@ class Director {
         }
         for (const [quest, count] of quests) {
             await this.ensure(
-                `dq-keeper-${quest.replace(/^dq:/, '')}`,
+                safeTitle(`dq-keeper-${quest.replace(/^dq:/, '')}`),
                 process.cwd(),
                 'keeper.md',
                 { quest },
@@ -141,20 +168,42 @@ class Director {
         }
     }
 
-    /** Wakes the seat if it is running, spawns it if not; neither more often than once a minute. */
-    private async ensure(title: string, workdir: string, brief: string, fill: Record<string, string>, wake: string): Promise<void> {
+    /**
+     * Wakes the seat if it is alive, spawns it if not; neither more often than once a minute per seat. A seat stays
+     * alive between turns (an idle seat costs nothing), so a spawn only happens for a new player or quest, or after a
+     * seat ended. Spawns are spaced and capped.
+     */
+    private async ensure(base: string, workdir: string, brief: string, fill: Record<string, string>, wake: string): Promise<void> {
         const now = Date.now();
-        if (now - (this.lastTouched.get(title) ?? 0) < WAKE_GAP_MS) {
+        if (now - (this.lastTouched.get(base) ?? 0) < WAKE_GAP_MS) {
             return;
         }
-        this.lastTouched.set(title, now);
 
-        const session = await this.cv.running(title);
-        if (session) {
-            const status = await this.cv.wake(session, wake);
-            log(`woke ${title}: ${status}`);
+        const seat = await this.liveSeat(base);
+        if (seat) {
+            this.lastTouched.set(base, now);
+            const status = await this.cv.wake(seat, wake);
+            log(`woke ${seat.title}: ${status}`);
             return;
         }
+
+        if (now - this.lastSpawn < SPAWN_GAP_MS) {
+            return;
+        }
+        const alive = await this.liveSeatCount();
+        if (alive >= this.options.maxSeats) {
+            log(`not spawning for ${base}: ${alive} quest seats are alive, the most allowed (--max-seats)`);
+            this.lastTouched.set(base, now);
+            return;
+        }
+        const title = await this.freeTitle(base);
+        if (!title) {
+            log(`not spawning for ${base}: every suffixed title is still held by an ended seat`);
+            this.lastTouched.set(base, now);
+            return;
+        }
+        this.lastTouched.set(base, now);
+        this.lastSpawn = now;
 
         mkdirSync(workdir, { recursive: true });
         // Briefs live with the staging data, never in a seat's working folder: the keeper's is this checkout.
@@ -168,6 +217,14 @@ class Director {
             title,
             '--model',
             this.options.model,
+            // Through the account pool, paced across accounts, rather than on the operator's own login.
+            '--pooled',
+            '--fleet',
+            this.options.fleet,
+            '--origin',
+            'spawn',
+            '--bin',
+            this.options.runtime,
             '--mcp',
             this.questsMcpConfig(),
             '--prompt-file',
@@ -178,6 +235,40 @@ class Director {
         }
         await run(this.options.cvSpawn, spawnArgs, { timeout: 120_000 });
         log(`spawned ${title} in ${workdir}`);
+    }
+
+    /** The live seat for a base title: any live one under the base or a suffixed title. */
+    private async liveSeat(base: string): Promise<CvSession | null> {
+        for (const title of titlesFor(base)) {
+            const found = (await this.cv.titled(title)).find(live);
+            if (found) {
+                this.seats.set(base, found);
+                return found;
+            }
+        }
+        this.seats.delete(base);
+        return null;
+    }
+
+    /** The first title for a base that no running session holds, live or ended. */
+    private async freeTitle(base: string): Promise<string | null> {
+        for (const title of titlesFor(base)) {
+            if (!(await this.cv.titled(title)).some(session => session.status === 'running')) {
+                return title;
+            }
+        }
+        return null;
+    }
+
+    /** How many of the seats this director knows of are still alive. */
+    private async liveSeatCount(): Promise<number> {
+        let count = 0;
+        for (const seat of this.seats.values()) {
+            if ((await this.cv.titled(seat.title)).some(live)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /** The MCP config that gives a seat the `runejs-quests` tools against this server. */
@@ -214,6 +305,8 @@ class Director {
         }
     }
 }
+
+const titlesFor = (base: string): string[] => [base, ...Array.from({ length: TITLE_SUFFIXES - 1 }, (_, i) => `${base}-${i + 2}`)];
 
 const render = (brief: string, fill: Record<string, string>): string => {
     const path = join('data', 'quests', 'briefs', brief);
