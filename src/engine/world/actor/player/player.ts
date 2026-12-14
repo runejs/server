@@ -1,3 +1,4 @@
+import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import EventEmitter from 'events';
 import type { AddressInfo, Socket } from 'net';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
@@ -238,7 +239,7 @@ export class Player extends Actor {
         this.outgoingPackets.sendUpdateAllWidgetItems(widgets.equipment, this.equipment);
         for (const item of this.equipment.items) {
             if (item) {
-                await this.actionPipeline.call('equipment_change', this, item.itemId, 'EQUIP');
+                await this.equipmentEvent(item.itemId, 'equip');
             }
         }
 
@@ -1140,7 +1141,7 @@ export class Player extends Actor {
                 return false;
             }
 
-            this.actionPipeline.call('equipment_change', this, itemToUnequip.itemId, 'UNEQUIP', slot);
+            this.equipmentEvent(itemToUnequip.itemId, 'unequip', slot);
 
             this.equipment.remove(slotIndex, false);
             this.inventory.remove(itemSlot, false);
@@ -1160,9 +1161,16 @@ export class Player extends Actor {
             }
         }
 
-        this.actionPipeline.call('equipment_change', this, itemId, 'equip', slot);
+        this.equipmentEvent(itemId, 'equip', slot);
         this.equipmentChanged();
         return true;
+    }
+
+    /**
+     * Tells content an item was put on or taken off, typed so a hook's event filter always matches what is sent.
+     */
+    public equipmentEvent(itemId: number, eventType: EquipmentChangeType, slot?: EquipmentSlot): Promise<void> {
+        return this.actionPipeline.call('equipment_change', this, itemId, eventType, slot);
     }
 
     public equipmentChanged(): void {
@@ -1223,7 +1231,7 @@ export class Player extends Actor {
             return true;
         }
 
-        this.actionPipeline.call('equipment_change', this, itemInSlot.itemId, 'unequip', slot);
+        this.equipmentEvent(itemInSlot.itemId, 'unequip', slot);
 
         this.equipment.remove(slotIndex);
         this.inventory.set(inventorySlot, itemInSlot);
