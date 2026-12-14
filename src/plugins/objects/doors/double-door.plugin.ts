@@ -5,10 +5,19 @@ import { Position } from '@engine/world/position';
 import { action as doorAction } from '@plugins/objects/doors/door.plugin';
 import { logger } from '@runejs/common';
 
+/**
+ * Pairs of leaves, left then right, closed and open. The left leaf's partner is a tile along the wall from it, the
+ * way the hinge side turns (2004Scape's open_double_doors_left and _right).
+ */
 const doubleDoors = [
     {
         closed: [1516, 1519],
         open: [1517, 1520],
+    },
+    {
+        // The wrought-iron double gates, Camelot's main gate among them
+        closed: [1557, 1558],
+        open: [1560, 1561],
     },
 ];
 
@@ -74,10 +83,11 @@ const action: objectInteractionActionHandler = details => {
 
     const otherDoorPosition = new Position(door.x + deltaX, door.y + deltaY, door.level);
 
-    const { object: otherDoor } = activeWorld.findObjectAtLocation(player, otherDoorId, otherDoorPosition);
-    if (!otherDoor) {
-        return;
-    }
+    const { object: otherDoor, cacheOriginal: otherCacheOriginal } = activeWorld.findObjectAtLocation(
+        player,
+        otherDoorId,
+        otherDoorPosition,
+    );
 
     // TODO (Jameskmonger) fix the 'as any' here, I used it to satisfy TypeScript strict checks
     doorAction({
@@ -88,14 +98,17 @@ const action: objectInteractionActionHandler = details => {
         cacheOriginal,
         option: opening ? 'open' : 'close',
     });
-    doorAction({
-        player,
-        object: otherDoor,
-        objectConfig: null as any,
-        position: otherDoorPosition,
-        cacheOriginal,
-        option: opening ? 'open' : 'close',
-    });
+    // The game swings the partner leaf only when it is where it should be: the clicked one swings regardless
+    if (otherDoor) {
+        doorAction({
+            player,
+            object: otherDoor,
+            objectConfig: null as any,
+            position: otherDoorPosition,
+            cacheOriginal: otherCacheOriginal,
+            option: opening ? 'open' : 'close',
+        });
+    }
 };
 
 export default {
@@ -103,7 +116,7 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: [1519, 1516, 1517, 1520],
+            objectIds: [1519, 1516, 1517, 1520, 1557, 1558, 1560, 1561],
             options: ['open', 'close'],
             walkTo: true,
             arriveDelay: false,

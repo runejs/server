@@ -3,8 +3,18 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import { WNES, directionData } from '@engine/world/direction';
 import type { LandscapeObject } from '@runejs/filestore';
 
+interface DoorConfig {
+    closed: number;
+    open: number;
+    hinge: 'LEFT' | 'RIGHT';
+    /**
+     * A gate creaks rather than a door's knock when it swings.
+     */
+    gate?: boolean;
+}
+
 // @TODO move to yaml config
-const doors = [
+const doors: DoorConfig[] = [
     {
         closed: 1530,
         open: 1531,
@@ -50,6 +60,20 @@ const doors = [
         closed: 13001,
         open: 13002,
         hinge: 'RIGHT',
+    },
+    {
+        // The wrought-iron double gates, Camelot's main gate among them: two leaves, each turning about its own
+        // hinge like a double door's (2004Scape's loc_1557 and fencegate_l)
+        closed: 1557,
+        open: 1560,
+        hinge: 'LEFT',
+        gate: true,
+    },
+    {
+        closed: 1558,
+        open: 1561,
+        hinge: 'RIGHT',
+        gate: true,
     },
 ];
 
@@ -99,8 +123,12 @@ export const action: objectInteractionActionHandler = ({ player, object: door, p
     };
 
     player.instance.toggleGameObjects(replacementDoor, door, !cacheOriginal);
-    // 70 = close gate, 71 = open gate, 62 = open door, 60 = close door
-    player.playSound(opening ? soundIds.openDoor : soundIds.closeDoor, 7);
+
+    if (doorConfig.gate) {
+        player.playSound(opening ? soundIds.openGate : soundIds.closeGate, 7);
+    } else {
+        player.playSound(opening ? soundIds.openDoor : soundIds.closeDoor, 7);
+    }
 };
 
 export default {
