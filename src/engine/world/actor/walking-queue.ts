@@ -170,6 +170,9 @@ export class WalkingQueue {
 
             this.actor.lastMovementPosition = this.actor.position;
             this.actor.position = walkPosition;
+            if (isPlayer(this.actor)) {
+                this.actor.stepped(originalPosition, walkPosition, false);
+            }
 
             let runDir = -1;
 
@@ -184,6 +187,7 @@ export class WalkingQueue {
                     if (runDir !== -1) {
                         this.actor.lastMovementPosition = this.actor.position;
                         this.actor.position = runPosition;
+                        this.actor.stepped(walkPosition, runPosition, false);
                     }
                 }
             }

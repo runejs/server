@@ -793,6 +793,7 @@ export class Player extends Actor {
         this.metadata.lastPosition = originalPosition;
         this.position = newPosition;
         this.metadata.teleporting = true;
+        this.stepped(originalPosition, newPosition, true);
 
         this.updateFlags.mapRegionUpdateRequired = updateRegion;
         this.lastMapRegionUpdatePosition = newPosition;
@@ -808,6 +809,21 @@ export class Player extends Actor {
             if (updateRegion) {
                 this.actionPipeline.call('region_change', regionChangeActionFactory(this, originalPosition, newPosition, true));
             }
+        }
+    }
+
+    /**
+     * Tells the area hooks that the player went from one tile to another: a walk step, a run step or a teleport.
+     */
+    public stepped(from: Position, to: Position, teleporting: boolean): void {
+        if (from.equals(to)) {
+            return;
+        }
+        if (actionHookMap.area_enter?.length) {
+            this.actionPipeline.call('area_enter', this, from, to, teleporting);
+        }
+        if (actionHookMap.area_leave?.length) {
+            this.actionPipeline.call('area_leave', this, from, to, teleporting);
         }
     }
 
