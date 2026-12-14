@@ -1,7 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { startCombat } from './combat-loop';
-import { combatStateOf, isDying } from './combat-state';
+import { combatStateOf, isDying, maxHitpointsOf, setHitpoints } from './combat-state';
 import { npcDetailsOf } from './npc-details';
 import { npcStrategy } from './strategies/npc';
 
@@ -21,8 +21,10 @@ export interface TurnOnOptions {
  */
 export const turnOn = (npc: Npc, player: Player, options: TurnOnOptions = {}): boolean => {
     if (options.as) {
+        const state = combatStateOf(npc);
+        state.hitpointsBeforeTurn ??= maxHitpointsOf(npc);
         npc.changeType(options.as);
-        combatStateOf(npc).maxHitpoints = npc.skills.hitpoints.level;
+        state.maxHitpoints = npc.skills.hitpoints.level;
     }
     if (!npcDetailsOf(npc)?.combat || isDying(npc) || isDying(player)) {
         return false;
@@ -30,4 +32,27 @@ export const turnOn = (npc: Npc, player: Player, options: TurnOnOptions = {}): b
     npc.haltRandomMovement();
     startCombat(npc, player, npcStrategy(npc));
     return true;
+};
+
+/**
+ * Ends a fight between an NPC and a player without a death, as a quest does when a beaten foe yields: neither
+ * swings again (each one's fight loop sees its target gone on its next tick and stops), the NPC becomes `as` again
+ * if given, at full hitpoints, and wanders as before.
+ */
+export const standDown = (npc: Npc, player: Player, options: { as?: string } = {}): void => {
+    for (const actor of [npc, player]) {
+        const state = combatStateOf(actor);
+        if (state.target === npc || state.target === player) {
+            state.target = null;
+        }
+    }
+    const state = combatStateOf(npc);
+    if (options.as) {
+        npc.changeType(options.as);
+    }
+    // Back as itself, it has its own full hitpoints again: those it had before it was turned, when it was.
+    state.maxHitpoints = state.hitpointsBeforeTurn ?? state.maxHitpoints ?? npc.skills.hitpoints.level;
+    delete state.hitpointsBeforeTurn;
+    setHitpoints(npc, maxHitpointsOf(npc));
+    npc.initiateRandomMovement();
 };

@@ -26,6 +26,8 @@ export interface CombatState {
     maxHitpoints: number | null;
     // Poison severity: positive and poisoned, zero and clear, negative and immune for that many timer runs
     poison: number;
+    // An NPC turned into another to fight (turnOn's `as`): its own full hitpoints, restored when it stands down
+    hitpointsBeforeTurn?: number;
 }
 
 export const combatStateOf = (actor: Actor): CombatState => {
