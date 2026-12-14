@@ -66,16 +66,29 @@ export const action: objectInteractionActionHandler = async details => {
     player.teleport(newPosition);
 };
 
+/**
+ * Ladders whose script waits the arrive delay before the climb, as 2004Scape's do for 1746 to 1748: a player who has
+ * just walked up stands beside the ladder a tick before climbing. 12964 to 12966 came after 2004Scape's maps and
+ * are taken to be the same ladders.
+ */
+const ARRIVE_DELAYED_IDS = [1746, 1747, 1748, 12964, 12965, 12966];
+
+/**
+ * Climbed the tick the player gets there: the Wizards' Tower ladders (2147, 2148) and the staircases this plugin
+ * still takes straight up or down (1738 to 1740), none of which wait the arrive delay in 2004Scape's scripts.
+ */
+const UNDELAYED_IDS = [1738, 1739, 1740, 2147, 2148];
+
+const hook = (objectIds: number[], arriveDelay: boolean) => ({
+    type: 'object_interaction' as const,
+    objectIds,
+    options: ['climb', 'climb-up', 'climb-down'],
+    walkTo: true,
+    arriveDelay,
+    handler: action,
+});
+
 export default {
     pluginId: 'rs:ladders',
-    hooks: [
-        {
-            type: 'object_interaction',
-            objectIds: [1738, 1739, 1740, 1746, 1747, 1748, 2147, 2148, 12964, 12965, 12966],
-            options: ['climb', 'climb-up', 'climb-down'],
-            walkTo: true,
-            arriveDelay: false,
-            handler: action,
-        },
-    ],
+    hooks: [hook(ARRIVE_DELAYED_IDS, true), hook(UNDELAYED_IDS, false)],
 };
