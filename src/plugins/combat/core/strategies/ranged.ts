@@ -29,6 +29,8 @@ export interface ShotOptions {
     // The animation and launch graphic of a special, in place of the style's and the ammunition's
     animation?: number;
     launchGraphic?: number;
+    // The graphic that flies, in place of the ammunition's
+    travelGraphic?: number;
     // The roll to shoot with, in place of the player's plain ranged roll
     roll?: (plain: MeleeRoll) => MeleeRoll;
     // The shot cannot miss
@@ -54,7 +56,7 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     attacker.playAnimation(options.animation ?? attackAnimationFor(attacker, style));
     playFightSound([attacker, target], swingSoundOf(attacker, style));
     attacker.playGraphics({ id: options.launchGraphic ?? projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
-    fireProjectile(attacker, target, projectile.travel, distance);
+    fireProjectile(attacker, target, options.travelGraphic ?? projectile.travel, distance);
     // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
     const struck = target.position.copy();
     const plain = playerRangedRoll(attacker);
