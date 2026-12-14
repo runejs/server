@@ -1,0 +1,41 @@
+[
+    {
+        "id": "arthur_intro",
+        "entry": { "on": { "talk": "arthur" }, "acts": [0] },
+        "lines": [
+            { "who": "npc", "emote": "HAPPY", "text": "Ah, a stranger! Splendid. Tell me, stranger, do you know anything about grails?" },
+            { "who": "player", "emote": "WONDERING", "text": "Grails?" },
+            { "who": "npc", "emote": "GENERIC", "text": "Holy ones. Cups, roughly. My knights have sought the Holy Grail for eleven years, and this week they found it." },
+            { "who": "npc", "emote": "SAD", "text": "Three times." }
+        ],
+        "options": [
+            { "id": "three", "text": "Three times?" },
+            { "id": "help", "text": "I could help you work out which one is real." },
+            { "id": "coconuts", "text": "Why can I hear coconuts?" },
+            { "id": "no", "text": "I'm not much of a grail person.", "end": true }
+        ]
+    },
+    {
+        "id": "arthur_three",
+        "entry": { "after": { "beat": "arthur_intro", "option": "three" } },
+        "lines": [
+            { "who": "npc", "emote": "GENERIC", "text": "Sir Lancelot found one in a dragon's lair. Sir Gawain found one in a hermit's cave. Sir Kay found one in the kitchens, which he insists are very perilous." },
+            { "who": "npc", "emote": "SAD", "text": "Each swears his is the true Grail, and they have taken to hitting each other with them. The Round Table is becoming the Round Brawl." }
+        ],
+        "options": [
+            { "id": "help", "text": "I could help you work out which one is real.", "goto": "arthur_accept" },
+            { "id": "no", "text": "Good luck with that.", "end": true }
+        ]
+    },
+    {
+        "id": "arthur_accept",
+        "entry": { "after": { "beat": "arthur_intro", "option": "help" } },
+        "lines": [
+            { "who": "player", "emote": "GENERIC", "text": "I could help you work out which one is real." },
+            { "who": "npc", "emote": "HAPPY", "text": "Would you? Bring me all three. Merlin has been in a mood since that business with the crystal, but he knows a grail when he sees one." },
+            { "who": "npc", "emote": "GENERIC", "text": "Lancelot will be somewhere with good light, admiring himself. Gawain will be bleeding. Kay will be wherever the food is." }
+        ],
+        "effects": [{ "act": 1 }],
+        "journal": "King Arthur asked me to bring him the three grails his knights have found, so that Merlin can say which is real."
+    }
+]

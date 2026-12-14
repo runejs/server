@@ -32,6 +32,7 @@
         "harness:mcp": "node dist/harness/mcp/server.js 3>&1 1>&2",
         "items": "node dist/tools/item-config/cli.js 3>&1 1>&2",
         "items:mcp": "node dist/tools/item-config/mcp.js 3>&1 1>&2",
+        "quests": "node dist/tools/dynamic-quests/cli.js 3>&1 1>&2",
         "typecheck": "tsc -p ./ --noEmit"
     },
     "repository": {

@@ -1,0 +1,108 @@
+{
+    "id": "dq:the_unholy_grail",
+    "title": "The Unholy Grail",
+    "questTabId": 77,
+    "points": 2,
+    "premise": "After eleven years of questing, the Knights of the Round Table have found the Holy Grail. Three times, this week. Sir Lancelot, Sir Gawain and Sir Kay each swear their grail is the true one, and they have taken to hitting each other with them. King Arthur, who would like to get back to his lunch, asks a stranger to settle it. None of the three is the Grail: quiet Sir Bedivere has had the real one all along, and has been watering the chapel lilies with it, because nobody told him what it was.",
+    "tone": "Earnest characters in a ridiculous situation. Nobody winks at the player. The knights are vain, hungry and proud, never cruel; Arthur is weary and kind; Merlin is sulking. Short lines; the joke is in what people take seriously.",
+    "inspirations": [
+        "Arthurian legend and the Grail romances (public domain)",
+        "Monty Python and the Holy Grail: tone, coconuts, 'Tis but a scratch (homage)",
+        "The Bible: 'the last shall be first'; the cup of the Last Supper"
+    ],
+    "rules": [
+        "None of the three knights' grails is the Holy Grail, whatever the player says.",
+        "Sir Bedivere does not know what he has until the player tells him.",
+        "Merlin never gives a straight answer twice.",
+        "Nobody in Camelot owns a horse."
+    ],
+    "cast": [
+        {
+            "role": "arthur",
+            "npc": "rs:king_arthur",
+            "voice": "Weary, kind, a little pompous; wants this settled so he can eat.",
+            "idle": "Not now, I'm thinking about lunch."
+        },
+        {
+            "role": "lancelot",
+            "npc": "rs:sir_lancelot",
+            "voice": "Vain, polished, speaks of himself in noble terms; easily wounded, easily flattered.",
+            "idle": "Please don't stand between me and the window. The light is very good there."
+        },
+        {
+            "role": "gawain",
+            "npc": "rs:sir_gawain",
+            "voice": "Cheerful and bleeding. Treats every injury as a scratch.",
+            "idle": "Don't mind me. 'Tis but a scratch."
+        },
+        {
+            "role": "kay",
+            "npc": "rs:sir_kay",
+            "voice": "The seneschal. Grumpy, hungry, suspicious about pies. Will bargain.",
+            "idle": "If you're after the pies, I've counted them."
+        },
+        {
+            "role": "bedivere",
+            "npc": "rs:sir_bedivere",
+            "voice": "Gentle, humble, slightly vague; loves the chapel lilies.",
+            "idle": "Mind the lilies."
+        },
+        {
+            "role": "merlin",
+            "npc": "rs:merlin",
+            "voice": "Sulking since the business with the crystal. Cryptic on purpose.",
+            "idle": "I'm brooding. Come back later."
+        }
+    ],
+    "places": [
+        { "id": "throne_room", "x": 2764, "y": 3515, "description": "King Arthur's throne room, Camelot ground floor." },
+        { "id": "chapel", "x": 2749, "y": 3496, "level": 1, "description": "Camelot's chapel, with its altar and Bedivere's lilies." }
+    ],
+    "items": [
+        { "id": "lancelot_grail", "item": "rs:steel_med_helm", "as": "Sir Lancelot's grail, which looks a great deal like a polished helmet" },
+        { "id": "gawain_grail", "item": "rs:bowl", "as": "Sir Gawain's grail, a hermit's wooden soup bowl" },
+        { "id": "kay_grail", "item": "rs:jug", "as": "Sir Kay's grail, a jug from behind the third cauldron" },
+        { "id": "holy_grail", "item": "rs:holy_grail", "as": "The Holy Grail, which smells faintly of lilies" }
+    ],
+    "acts": [
+        {
+            "n": 1,
+            "title": "Three Grails",
+            "goal": "Collect the grails of Sir Lancelot, Sir Gawain and Sir Kay and bring word to King Arthur.",
+            "journal": "King Arthur wants all three grails his knights have found. Sir Lancelot, Sir Gawain and Sir Kay are somewhere in Camelot."
+        },
+        {
+            "n": 2,
+            "title": "The Testing",
+            "goal": "Take the three grails to Merlin to learn which is real.",
+            "journal": "I should take the three grails to Merlin. He will know which one is real."
+        },
+        {
+            "n": 3,
+            "title": "The Humble Knight",
+            "goal": "Find the true Grail, which smells of lilies, and bring it to King Arthur.",
+            "journal": "The true Grail smells of lilies, and whoever has it does not know it. Then I must tell King Arthur."
+        }
+    ],
+    "endings": [
+        {
+            "id": "truth",
+            "summary": "The player tells Arthur the truth; Bedivere is honoured and the three knights are embarrassed.",
+            "journal": "I told King Arthur the truth. Sir Bedivere now sits at his right hand, and the lilies have a cup of their own."
+        },
+        {
+            "id": "peace",
+            "summary": "The player tells Arthur every knight found a grail; the peace is kept and the real one goes back to the lilies.",
+            "journal": "I told King Arthur that every knight had found a grail. Nobody hits anybody now, and the Holy Grail is back with the lilies."
+        }
+    ],
+    "journal": {
+        "notStarted": "I can start this quest by speaking to King Arthur in his throne room in Camelot."
+    },
+    "rewards": {
+        "text": ["2 Quest Points", "1,500 Prayer XP", "The gratitude of Camelot"],
+        "xp": { "prayer": 1500 },
+        "scrollItem": "rs:holy_grail"
+    },
+    "budget": { "maxBeats": 300 }
+}

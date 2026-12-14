@@ -86,6 +86,8 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
                 checkItem(where, condition.hasItem);
             } else if ('lacksItem' in condition) {
                 checkItem(where, condition.lacksItem);
+            } else if ('ending' in condition && !endings.has(condition.ending)) {
+                error(where, `${condition.ending} is not one of the saga's endings`);
             }
         }
     };

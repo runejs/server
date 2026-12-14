@@ -1,0 +1,82 @@
+[
+    {
+        "id": "bedivere_first",
+        "entry": { "on": { "talk": "bedivere" }, "acts": [3], "when": [{ "notFlag": "got_grail" }] },
+        "lines": [
+            { "who": "npc", "emote": "HAPPY", "text": "Oh, hello. Mind the lilies, they've only just been watered." },
+            { "who": "text", "text": "Sir Bedivere is holding a plain old cup. It smells faintly of lilies." }
+        ],
+        "options": [
+            { "id": "cup", "text": "That cup. Where did you get it?" },
+            { "id": "lilies", "text": "Lovely lilies." }
+        ]
+    },
+    {
+        "id": "bedivere_cup",
+        "entry": { "after": { "beat": "bedivere_first", "option": "cup" } },
+        "lines": [
+            { "who": "npc", "emote": "GENERIC", "text": "This? It was on the chapel altar when I came to Camelot. Nobody was using it, and the lilies were thirsty." },
+            { "who": "player", "emote": "GENERIC", "text": "Bedivere, I think that's the Holy Grail." },
+            { "who": "npc", "emote": "SHOCKED", "text": "Is it? Oh dear. I've had it eleven years. I hope it doesn't mind the lilies." },
+            { "who": "npc", "emote": "WORRIED", "text": "You'd better take it to the King. He'll know what to do with it. He usually does, after lunch." }
+        ],
+        "effects": [{ "give": "holy_grail" }, { "setFlag": "got_grail" }],
+        "journal": "Sir Bedivere had the Holy Grail all along. He has been watering the chapel lilies with it for eleven years."
+    },
+    {
+        "id": "bedivere_done",
+        "entry": { "on": { "talk": "bedivere" }, "acts": [3], "when": [{ "flag": "got_grail" }] },
+        "lines": [{ "who": "npc", "emote": "WORRIED", "text": "Do tell the King the lilies aren't to blame." }]
+    },
+    {
+        "id": "arthur_lilies",
+        "entry": { "on": { "talk": "arthur" }, "acts": [3] },
+        "lines": [{ "who": "npc", "emote": "WONDERING", "text": "Lilies? Merlin said lilies? Well, go and smell things, then." }]
+    },
+    {
+        "id": "arthur_grail",
+        "entry": { "on": { "talk": "arthur" }, "acts": [3], "when": [{ "hasItem": "holy_grail" }] },
+        "lines": [
+            { "who": "npc", "emote": "SHOCKED", "text": "Is that... it is! It smells of lilies!" },
+            { "who": "npc", "emote": "WORRIED", "text": "Now, what am I to tell my knights? Lancelot has already ordered a tapestry." }
+        ],
+        "options": [
+            { "id": "truth", "text": "The truth: Bedivere had it all along." },
+            { "id": "peace", "text": "That every one of them found a grail." },
+            { "id": "kay", "text": "That Sir Kay's jug was the real one.", "when": [{ "flag": "promised_kay" }] }
+        ]
+    },
+    {
+        "id": "arthur_truth",
+        "entry": { "after": { "beat": "arthur_grail", "option": "truth" } },
+        "lines": [
+            { "who": "npc", "emote": "GENERIC", "text": "The truth. Yes. A king should be honest with his knights, even when they are wearing their grails on their heads." },
+            { "who": "npc", "emote": "HAPPY", "text": "Bedivere shall sit at my right hand, and the lilies shall have a cup of their own. Thank you, stranger." }
+        ],
+        "effects": [{ "take": "holy_grail" }, { "complete": "truth" }]
+    },
+    {
+        "id": "arthur_peace",
+        "entry": { "after": { "beat": "arthur_grail", "option": "peace" } },
+        "lines": [
+            { "who": "npc", "emote": "LAUGH", "text": "A grail for every knight! Lancelot keeps his helmet, Gawain his soup, Kay his jug, and nobody hits anybody." },
+            { "who": "npc", "emote": "HAPPY", "text": "And the real one goes back to Bedivere and the lilies, where it is clearly happiest. You're wiser than you look." }
+        ],
+        "effects": [{ "take": "holy_grail" }, { "complete": "peace" }]
+    },
+    {
+        "id": "arthur_after_truth",
+        "entry": { "on": { "talk": "arthur" }, "acts": [3], "when": [{ "ending": "truth" }] },
+        "lines": [{ "who": "npc", "emote": "HAPPY", "text": "Lunch at last. Bedivere is saying grace. It's mostly about lilies." }]
+    },
+    {
+        "id": "arthur_after_peace",
+        "entry": { "on": { "talk": "arthur" }, "acts": [3], "when": [{ "ending": "peace" }] },
+        "lines": [{ "who": "npc", "emote": "HAPPY", "text": "Three grails and not a single bruise all week. Well, Gawain has bruises, but he says they're scratches." }]
+    },
+    {
+        "id": "kay_betrayed",
+        "entry": { "on": { "talk": "kay" }, "acts": [3], "when": [{ "ending": "truth" }, { "flag": "promised_kay" }] },
+        "lines": [{ "who": "npc", "emote": "ANGRY", "text": "You promised. I'm counting the pies twice from now on, and both times you're not getting one." }]
+    }
+]

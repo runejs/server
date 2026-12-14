@@ -52,6 +52,7 @@ const beats: Beat[] = [
     beat({ id: 'waiting', entry: { on: { talk: 'seneschal' }, acts: [1] } }),
     beat({ id: 'waiting_insulted', entry: { on: { talk: 'seneschal' }, acts: [1], when: [{ flag: 'insulted' }] } }),
     beat({ id: 'anytime', entry: { on: { talk: 'seneschal' } } }),
+    beat({ id: 'thanks', entry: { on: { talk: 'seneschal' }, acts: [2], when: [{ ending: 'restored' }] } }),
     beat({
         id: 'hand_in',
         entry: { on: { use: 'shard', on: 'seneschal' }, acts: [2] },
@@ -103,6 +104,11 @@ describe('dynamic quest lookups', () => {
     test('the beat with more conditions wins when they hold, so a flag the player set changes the answer', () => {
         const insulted = { ...freshState(), act: 1, flags: ['insulted'] };
         expect(quest.triggerBeat(1, { talk: 'seneschal' }, holds(insulted))?.id).toBe('waiting_insulted');
+    });
+
+    test('after the quest, the cast answers by how it ended', () => {
+        const ended = { ...freshState(), act: 2, ending: 'restored' };
+        expect(quest.triggerBeat(2, { talk: 'seneschal' }, holds(ended))?.id).toBe('thanks');
     });
 
     test('a saga item id and its config key are the same use trigger', () => {

@@ -49,6 +49,8 @@ export const Condition = z.union([
     z.strictObject({ hasItem: ItemRef, count: z.int().positive().optional() }),
     z.strictObject({ lacksItem: ItemRef }),
     z.strictObject({ skill: SkillName, atLeast: z.int().min(1).max(99) }),
+    /** The quest ended this way. Lets the cast answer differently after the quest, by how it ended. */
+    z.strictObject({ ending: LocalId }),
 ]);
 export type Condition = z.infer<typeof Condition>;
 

@@ -34,6 +34,9 @@ export const conditionHolds = (quest: DynamicQuest, state: DynamicQuestState, ac
     if ('lacksItem' in condition) {
         return actor.itemAmount(quest.itemKey(condition.lacksItem)) === 0;
     }
+    if ('ending' in condition) {
+        return state.ending === condition.ending;
+    }
     return actor.skillLevel(condition.skill) >= condition.atLeast;
 };
 
