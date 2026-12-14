@@ -44,7 +44,8 @@
                         "slash": 2081,
                         "crush": 2082
                     },
-                    "block": 2079
+                    "block": 2079,
+                    "stand": 813
                 }
             }
         },
@@ -96,7 +97,8 @@
                         "slash": 380,
                         "crush": 382
                     },
-                    "block": 383
+                    "block": 383,
+                    "stand": 813
                 },
                 "special_attack": {
                     "energy": 25,

@@ -125,6 +125,8 @@ export class Npc extends Actor {
     public changeType(npcKey: string): void {
         const npcDetails = findNpc(npcKey);
         this.key = npcDetails.key ?? npcKey;
+        // The skills too are the new NPC's alone: nothing the old one had outlives the change
+        this.skills.reset();
         this.applyDetails(npcDetails);
         this.updateFlags.appearanceUpdateRequired = true;
     }

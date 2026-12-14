@@ -165,7 +165,8 @@
                     "attack": {
                         "crush": 419
                     },
-                    "block": 420
+                    "block": 420,
+                    "stand": 813
                 }
             }
         },
@@ -398,7 +399,8 @@
                         "slash": 2081,
                         "crush": 2082
                     },
-                    "block": 2079
+                    "block": 2079,
+                    "stand": 813
                 }
             }
         },
