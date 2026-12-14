@@ -1,15 +1,15 @@
 import { mkdtempSync } from 'fs';
-import { createConnection, type Socket } from 'net';
+import { type Socket, createConnection } from 'net';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { createInterface } from 'readline';
 
 import type { SkillName } from '@engine/world/actor/skills';
 import type { Item } from '@engine/world/items/item';
-import { type Advance, type Clock, type Observation, type Until, type UntilOptions, advanceUntil } from './clock';
 import { ensureClientCache } from './client/client-cache';
 import { writeClientConfig } from './client/client-config';
 import { ClientProcess } from './client/client-process';
+import { type Advance, type Clock, type Observation, type Until, type UntilOptions, advanceUntil } from './clock';
 import { sessionUsername } from './identity';
 import { PlayerChannel } from './player';
 import type { PlayerPlacement } from './save';
@@ -68,7 +68,12 @@ export class AdminClient {
     private nextId = 1;
 
     private constructor(private readonly socket: Socket) {
-        createInterface({ input: socket }).on('line', line => this.receive(line));
+        // A reset (the server restarting) must not take down whoever holds the client: the close below rejects
+        // every call still waiting, and the error itself has nothing more to say.
+        createInterface({ input: socket })
+            .on('line', line => this.receive(line))
+            .on('error', () => undefined);
+        socket.on('error', () => undefined);
         socket.on('close', () => {
             for (const waiting of this.pending.values()) {
                 waiting.reject(new Error('The admin connection closed.'));

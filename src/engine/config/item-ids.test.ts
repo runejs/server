@@ -196,6 +196,38 @@ const NAMED_OTHERWISE: Array<[keys: string[], reason: string]> = [
  */
 const UNSTACKED: Array<[ids: number[], reason: string]> = [];
 
+/**
+ * Items the game lets a player eat that cannot be eaten here yet, and why.
+ */
+const NOT_EATEN_YET: Array<[ids: number[], reason: string]> = [
+    [
+        [247, 464, 1883, 1967, 1971, 2379, 2398],
+        'their own effects in 2004scape, not built: jangerberries, strange fruit, the bad ugthanki kebab, the Draynor cabbage, kebab, rock cake, nightshade',
+    ],
+    [
+        [403, 1851, 1869, 1871, 1875, 1942, 1957, 1984, 2114],
+        '2004scape has no eat row for them: edible seaweed, tenti pineapple, chopped and raw vegetables, rotten apple, a whole pineapple',
+    ],
+    [
+        [
+            2152, 2154, 2156, 2158, 2160, 2162, 2173, 2179, 2181, 2183, 2185, 2187, 2189, 2191, 2193, 2195, 2197, 2203, 2205, 2207, 2209,
+            2211, 2213, 2215, 2217, 2219, 2221, 2223, 2225, 2227, 2229, 2231, 2233, 2235, 2237, 2239, 2241, 2243, 2245, 2251, 2253, 2255,
+            2257, 2259, 2261, 2263, 2265, 2267, 2269, 2271, 2273, 2275, 2277, 2279, 2281,
+        ],
+        'gnome cooking (battas, crunchies, bowls, toad legs, worms), not built',
+    ],
+    [
+        [
+            3146, 3151, 3162, 3168, 3177, 3228, 3373, 3381, 4012, 4014, 4291, 4293, 4485, 4517, 4558, 4559, 4560, 4561, 4562, 4563, 4564,
+            4608, 4620, 5004, 5504, 5733, 5972, 5982, 5984, 5988, 6202, 6206, 6297, 6299, 6311, 6469, 6701, 6768, 6794, 6883, 6961, 6962,
+            6963, 6965, 6969, 7054, 7062, 7070, 7086, 7088, 7223, 7228, 7479, 7509, 7510, 7521, 7523, 7524, 7525, 7526, 7572, 7573, 7574,
+            7575, 7579, 7928, 7929, 7930, 7931, 7932, 7933, 7934, 7943, 9052, 9475, 9527, 9529, 9531, 9533, 9535, 9538, 9540, 9542, 9544,
+            9547, 9549, 9551, 9553,
+        ],
+        'foods that came after 2004scape, not configured yet',
+    ],
+];
+
 const sing = (word: string): string => (word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word);
 const words = (text: string): string =>
     text
@@ -254,6 +286,29 @@ describe('items found by game id', () => {
             .filter(id => keyWords(itemIds[id]) !== words(cacheItem(id)!.name!))
             .map(id => `${id} "${cacheItem(id)!.name}" resolves to ${itemIds[id]}`);
         expect(misnamed).toEqual([]);
+    });
+
+    it('can be eaten when the game lets a player eat them', () => {
+        const allowed = new Set(NOT_EATEN_YET.flatMap(([ids]) => ids));
+        const uneatable: string[] = [];
+        for (let id = 0; id < 20000; id++) {
+            if (allowed.has(id) || !(cacheItem(id)?.widgetOptions ?? []).some(option => /^eat$/i.test(option ?? ''))) {
+                continue;
+            }
+            const item = resolve(id);
+            if (!(item?.consumable && item.metadata?.consume_effects?.skills)) {
+                uneatable.push(`${id} "${cacheItem(id)!.name}" resolves to ${itemIds[id] ?? 'no key'}`);
+            }
+        }
+        expect(uneatable).toEqual([]);
+    });
+
+    it('heal only as something the game lets a player eat or drink', () => {
+        const misplaced = Object.entries(items)
+            .filter(([, item]) => item.metadata?.consume_effects?.skills && item.gameId !== undefined)
+            .filter(([, item]) => !(cacheItem(item.gameId)?.widgetOptions ?? []).some(option => /^(eat|drink)$/i.test(option ?? '')))
+            .map(([key, item]) => `${key} heals, on ${item.gameId} "${cacheItem(item.gameId)?.name}"`);
+        expect(misplaced).toEqual([]);
     });
 
     it('stack when the cache stacks them', () => {

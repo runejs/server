@@ -21,17 +21,6 @@
             }
         }
     },
-    "rs:meat": {
-        "extends": "rs:food",
-        "game_id": 2142,
-        "metadata": {
-            "consume_effects": {
-                "skills": {
-                    "hitpoints": 3
-                }
-            }
-        }
-    },
     "rs:shrimps": {
         "extends": "rs:food",
         "game_id": 315,
@@ -76,21 +65,9 @@
             }
         }
     },
-    "rs:karambwan": {
-        "extends": "rs:food",
-        "game_id": 3142,
-        "metadata": {
-            "consume_effects": {
-                "clock": "special_food",
-                "skills": {
-                    "hitpoints": 18
-                }
-            }
-        }
-    },
     "rs:ugthanki_kebab": {
         "extends": "rs:food",
-        "game_id": 1883,
+        "game_id": 1885,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -101,14 +78,15 @@
     },
     "rs:herring": {
         "extends": "rs:food",
-        "game_id": 345,
+        "game_id": 347,
         "metadata": {
             "consume_effects": {
                 "skills": {
                     "hitpoints": 5
                 }
             }
-        }
+        },
+        "examine": "Some nicely cooked fish."
     },
     "rs:mackerel": {
         "extends": "rs:food",
@@ -332,7 +310,7 @@
     },
     "rs:uncooked_meat_pie": {
         "extends": "rs:food",
-        "game_id": 2320
+        "game_id": 2319
     },
     "rs:redberry_pie": {
         "extends": "rs:food",
@@ -1194,6 +1172,18 @@
         "extends": "rs:food",
         "game_id": 3142
     },
+    "rs:cooked_karambwan": {
+        "extends": "rs:food",
+        "game_id": 3144,
+        "metadata": {
+            "consume_effects": {
+                "clock": "special_food",
+                "skills": {
+                    "hitpoints": 18
+                }
+            }
+        }
+    },
     "rs:raw_shark": {
         "extends": "rs:food",
         "game_id": 383
@@ -1206,17 +1196,16 @@
         "extends": "rs:food",
         "game_id": 389
     },
-    "rs:raw_leaping_salmon": {
-        "extends": "rs:food",
-        "game_id": 11330
-    },
-    "rs:raw_leaping_sturgeon": {
-        "extends": "rs:food",
-        "game_id": 11332
-    },
     "rs:cheese": {
-        "tradable": true,
-        "game_id": 1985
+        "extends": "rs:food",
+        "game_id": 1985,
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
     },
     "rs:pitta_bread": {
         "tradable": true,
@@ -1229,5 +1218,318 @@
     "rs:baked_potato": {
         "tradable": "true",
         "game_id": 6701
+    },
+    "rs:giant_carp": {
+        "extends": "rs:food",
+        "game_id": 337,
+        "examine": "Some nicely cooked fish.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        }
+    },
+    "rs:ugthanki_meat": {
+        "extends": "rs:food",
+        "game_id": 1861,
+        "examine": "Freshly cooked ugthanki meat.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        }
+    },
+    "rs:pumpkin": {
+        "extends": "rs:food",
+        "game_id": 1959,
+        "examine": "Happy Halloween.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 14
+                }
+            }
+        }
+    },
+    "rs:easter_egg": {
+        "extends": "rs:food",
+        "game_id": 1961,
+        "examine": "Happy Easter.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 14
+                }
+            }
+        }
+    },
+    "rs:banana": {
+        "extends": "rs:food",
+        "game_id": 1963,
+        "examine": "Mmm this looks tasty.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:cabbage": {
+        "extends": "rs:food",
+        "game_id": 1965,
+        "examine": "Yuck I don't like cabbage.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 1
+                }
+            }
+        }
+    },
+    "rs:spinach_roll": {
+        "extends": "rs:food",
+        "game_id": 1969,
+        "examine": "A home made spinach thing.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:chocolate_bar": {
+        "extends": "rs:food",
+        "game_id": 1973,
+        "examine": "Mmmmmmm chocolate.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        }
+    },
+    "rs:tomato": {
+        "extends": "rs:food",
+        "game_id": 1982,
+        "examine": "This would make good ketchup.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:curry": {
+        "extends": "rs:food",
+        "game_id": 2011,
+        "examine": "It's a spicy hot curry.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 19
+                },
+                "replaced_by": "rs:bowl"
+            }
+        }
+    },
+    "rs:lemon": {
+        "extends": "rs:food",
+        "game_id": 2102,
+        "examine": "A fresh lemon.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:lemon_chunks": {
+        "extends": "rs:food",
+        "game_id": 2104,
+        "examine": "Fresh chunks of lemon.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:lemon_slices": {
+        "extends": "rs:food",
+        "game_id": 2106,
+        "examine": "Fresh lemon slices.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:orange": {
+        "extends": "rs:food",
+        "game_id": 2108,
+        "examine": "A fresh orange.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:orange_chunks": {
+        "extends": "rs:food",
+        "game_id": 2110,
+        "examine": "Fresh chunks of orange.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:orange_slices": {
+        "extends": "rs:food",
+        "game_id": 2112,
+        "examine": "Fresh orange slices.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:pineapple_chunks": {
+        "extends": "rs:food",
+        "game_id": 2116,
+        "examine": "Fresh chunks of pineapple.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:pineapple_ring": {
+        "extends": "rs:food",
+        "game_id": 2118,
+        "examine": "Exotic fruit.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:lime": {
+        "extends": "rs:food",
+        "game_id": 2120,
+        "examine": "A fresh lime.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:lime_chunks": {
+        "extends": "rs:food",
+        "game_id": 2122,
+        "examine": "Fresh chunks of lime.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:lime_slices": {
+        "extends": "rs:food",
+        "game_id": 2124,
+        "examine": "Fresh lime slices.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:dwellberries": {
+        "extends": "rs:food",
+        "game_id": 2126,
+        "examine": "Some rather pretty blue berries.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        }
+    },
+    "rs:equa_leaves": {
+        "extends": "rs:food",
+        "game_id": 2128,
+        "examine": "Small sweet smelling leaves.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 1
+                }
+            }
+        }
+    },
+    "rs:pot_of_cream": {
+        "extends": "rs:food",
+        "game_id": 2130,
+        "examine": "Fresh cream.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 1
+                }
+            }
+        }
+    },
+    "rs:cooked_oomlie_wrap": {
+        "extends": "rs:food",
+        "game_id": 2343,
+        "examine": "Deliciously cooked oomlie meat in a palm leaf pouch.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 14
+                }
+            }
+        }
+    },
+    "rs:monkfish": {
+        "extends": "rs:food",
+        "game_id": 7946,
+        "examine": "A tasty fish.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 16
+                }
+            }
+        }
     }
 }

@@ -7,7 +7,7 @@
             "name": "Meats",
             "lines": [
                 {
-                    "item": "rs:meat",
+                    "item": "rs:cooked_meat",
                     "text": "Meat",
                     "level": 1
                 },
@@ -32,7 +32,7 @@
                     "level": 1
                 },
                 {
-                    "item": "rs:karambwan",
+                    "item": "rs:cooked_karambwan",
                     "text": "Members: Karambwan",
                     "level": 1
                 },
