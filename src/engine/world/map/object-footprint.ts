@@ -35,21 +35,3 @@ export const objectFootprint = (object: LandscapeObject): ObjectFootprint => {
 
     return { x: object.x, y: object.y, level: object.level, width, height };
 };
-
-/**
- * The tiles around the footprint, nearest to `from` first, which is where an actor stands to use the object.
- */
-export const tilesAround = (footprint: ObjectFootprint, from: { x: number; y: number }): { x: number; y: number }[] => {
-    const tiles: { x: number; y: number }[] = [];
-    for (let x = footprint.x - 1; x <= footprint.x + footprint.width; x++) {
-        for (let y = footprint.y - 1; y <= footprint.y + footprint.height; y++) {
-            const inside = x >= footprint.x && x < footprint.x + footprint.width && y >= footprint.y && y < footprint.y + footprint.height;
-            if (!inside) {
-                tiles.push({ x, y });
-            }
-        }
-    }
-
-    const distance = (tile: { x: number; y: number }): number => (tile.x - from.x) ** 2 + (tile.y - from.y) ** 2;
-    return tiles.sort((a, b) => distance(a) - distance(b));
-};

@@ -261,6 +261,105 @@ export class Pathfinding {
         return path.reverse();
     }
 
+    /**
+     * Walks to the nearest tile `isReached` accepts, other than the one the actor stands on, by the route the
+     * client plans for a click on an object: breadth first, a diagonal counting as one step, trying west, east,
+     * south, north, then the diagonals, and stopping at the first tile taken off the queue that is accepted. The
+     * server planning the same route is what has a player stop where the client showed them going. Whether a walk
+     * was set.
+     */
+    public walkToReach(isReached: (x: number, y: number) => boolean, searchRadius: number = 16): boolean {
+        const path = this.routeToReach(isReached, searchRadius);
+        if (!path) {
+            return false;
+        }
+
+        const walkingQueue = this.actor.walkingQueue;
+        walkingQueue.clear();
+        walkingQueue.valid = true;
+        for (const step of path) {
+            walkingQueue.add(step.x, step.y);
+        }
+        return walkingQueue.moving();
+    }
+
+    /**
+     * The collision flags of a tile as this actor's instance has them: its own where it has changed the tile, the
+     * world map's elsewhere.
+     */
+    public tileFlags(x: number, y: number, level: number): number {
+        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(new Position(x, y, level));
+        const localX = x - chunk.collisionMap.insetX;
+        const localY = y - chunk.collisionMap.insetY;
+        const instanced = this.instance.getInstancedChunk(chunk.position.x, chunk.position.y, chunk.position.level).collisionMap.adjacency[
+            localX
+        ][localY];
+        return instanced ?? chunk.collisionMap.adjacency[localX][localY] ?? 0;
+    }
+
+    /**
+     * The tiles from the actor to the first accepted tile, the actor's own excluded, or null when none can be reached
+     * within the search square.
+     */
+    private routeToReach(isReached: (x: number, y: number) => boolean, searchRadius: number): { x: number; y: number }[] | null {
+        const { x: originX, y: originY, level } = this.actor.position;
+        const size = searchRadius * 2 + 1;
+        const lowestX = originX - searchRadius;
+        const lowestY = originY - searchRadius;
+        const indexOf = (x: number, y: number): number => (x - lowestX) * size + (y - lowestY);
+        const inside = (x: number, y: number): boolean => x >= lowestX && x < lowestX + size && y >= lowestY && y < lowestY + size;
+
+        const cameFrom = new Int32Array(size * size).fill(-1);
+        const start = indexOf(originX, originY);
+        cameFrom[start] = start;
+        const queue: number[] = [start];
+
+        // The client's order, with the masks it tests the step against
+        const steps: [number, number, (x: number, y: number) => boolean][] = [
+            [-1, 0, (x, y) => this.canPathNSEW(new Position(x - 1, y, level), 0x1280108)],
+            [1, 0, (x, y) => this.canPathNSEW(new Position(x + 1, y, level), 0x1280180)],
+            [0, -1, (x, y) => this.canPathNSEW(new Position(x, y - 1, level), 0x1280102)],
+            [0, 1, (x, y) => this.canPathNSEW(new Position(x, y + 1, level), 0x1280120)],
+            [-1, -1, (x, y) => this.canPathDiagonally(x, y, new Position(x - 1, y - 1, level), -1, -1, 0x128010e, 0x1280108, 0x1280102)],
+            [1, -1, (x, y) => this.canPathDiagonally(x, y, new Position(x + 1, y - 1, level), 1, -1, 0x1280183, 0x1280180, 0x1280102)],
+            [-1, 1, (x, y) => this.canPathDiagonally(x, y, new Position(x - 1, y + 1, level), -1, 1, 0x1280138, 0x1280108, 0x1280120)],
+            [1, 1, (x, y) => this.canPathDiagonally(x, y, new Position(x + 1, y + 1, level), 1, 1, 0x12801e0, 0x1280180, 0x1280120)],
+        ];
+
+        for (let head = 0; head < queue.length; head++) {
+            if (this.stopped) {
+                return null;
+            }
+
+            const current = queue[head];
+            const x = lowestX + Math.floor(current / size);
+            const y = lowestY + (current % size);
+
+            if (current !== start && isReached(x, y)) {
+                const path: { x: number; y: number }[] = [];
+                for (let index = current; index !== start; index = cameFrom[index]) {
+                    path.push({ x: lowestX + Math.floor(index / size), y: lowestY + (index % size) });
+                }
+                return path.reverse();
+            }
+
+            for (const [dx, dy, open] of steps) {
+                const nextX = x + dx;
+                const nextY = y + dy;
+                if (!inside(nextX, nextY)) {
+                    continue;
+                }
+                const next = indexOf(nextX, nextY);
+                if (cameFrom[next] === -1 && open(x, y)) {
+                    cameFrom[next] = current;
+                    queue.push(next);
+                }
+            }
+        }
+
+        return null;
+    }
+
     public canMoveTo(origin: Position, destination: Position): boolean {
         const destinationChunk: Chunk = activeWorld.chunkManager.getChunkForWorldPosition(destination);
         const tile: Tile = activeWorld.chunkManager.getTile(destination);
