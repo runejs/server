@@ -41,6 +41,12 @@ const doors = [
         hinge: 'RIGHT',
     },
     {
+        // Camelot's upper floor, among others; a standard door, which the game turns clockwise to open
+        closed: 1512,
+        open: 1515,
+        hinge: 'RIGHT',
+    },
+    {
         closed: 13001,
         open: 13002,
         hinge: 'RIGHT',
@@ -102,7 +108,9 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: [1530, 4465, 4467, 3014, 3017, 3018, 3019, 1536, 1537, 1533, 1531, 1534, 12348, 11993, 11994, 13001, 13002],
+            objectIds: [
+                1530, 4465, 4467, 3014, 3017, 3018, 3019, 1536, 1537, 1533, 1531, 1534, 12348, 11993, 11994, 13001, 13002, 1512, 1515,
+            ],
             options: ['open', 'close'],
             walkTo: true,
             arriveDelay: false,
