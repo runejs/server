@@ -1,0 +1,47 @@
+{
+    "rs:holy_table_napkin": {
+        "game_id": 15,
+        "examine": "A cloth given to me by Sir Galahad.",
+        "tradable": false,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Holy_table_napkin"
+        }
+    },
+    "rs:magic_whistle": {
+        "game_id": 16,
+        "examine": "A small tin whistle.",
+        "tradable": false,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Magic_whistle"
+        }
+    },
+    "rs:grail_bell": {
+        "game_id": 17,
+        "examine": "I wonder what happens when I ring it?",
+        "tradable": false,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Grail_bell"
+        }
+    },
+    "rs:magic_gold_feather": {
+        "game_id": 18,
+        "examine": "It will point the way for me.",
+        "tradable": false,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Magic_gold_feather"
+        }
+    },
+    "rs:holy_grail": {
+        "game_id": 19,
+        "examine": "A holy and powerful artefact.",
+        "tradable": false,
+        "weight": 0.085,
+        "metadata": {
+            "wikiId": "Holy_grail_(item)"
+        }
+    }
+}

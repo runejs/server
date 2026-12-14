@@ -221,5 +221,39 @@
         "metadata": {
             "wikiId": "Amulet_of_accuracy"
         }
+    },
+    "rs:holy_symbol": {
+        "game_id": 1718,
+        "examine": "A blessed holy symbol of Saradomin.",
+        "tradable": true,
+        "weight": 0.007,
+        "equippable": true,
+        "groups": ["equipment", "neck", "symbol"],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 2,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 8,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Holy_symbol"
+        }
     }
 }

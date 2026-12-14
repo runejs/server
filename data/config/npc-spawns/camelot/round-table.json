@@ -1,0 +1,69 @@
+[
+    {
+        "npc": "rs:king_arthur",
+        "spawn_x": 2764,
+        "spawn_y": 3515,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_lancelot",
+        "spawn_x": 2759,
+        "spawn_y": 3515,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_gawain",
+        "spawn_x": 2763,
+        "spawn_y": 3506,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_kay",
+        "spawn_x": 2761,
+        "spawn_y": 3497,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_bedivere",
+        "spawn_x": 2766,
+        "spawn_y": 3511,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_tristram",
+        "spawn_x": 2755,
+        "spawn_y": 3512,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_pelleas",
+        "spawn_x": 2761,
+        "spawn_y": 3503,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_lucan",
+        "spawn_x": 2754,
+        "spawn_y": 3515,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_palomedes",
+        "spawn_x": 2754,
+        "spawn_y": 3509,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

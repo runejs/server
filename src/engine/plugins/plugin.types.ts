@@ -22,6 +22,8 @@ import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command
 import type { PlayerDeathActionHook } from '@engine/action/pipe/player-death.action';
 import type { PlayerInitActionHook } from '@engine/action/pipe/player-init.action';
 import type { PlayerInteractionActionHook } from '@engine/action/pipe/player-interaction.action';
+import type { AreaEnterActionHook } from '@engine/action/pipe/area-enter.action';
+import type { AreaLeaveActionHook } from '@engine/action/pipe/area-leave.action';
 import type { RegionChangeActionHook } from '@engine/action/pipe/region-change.action';
 import type { SpawnedItemInteractionHook } from '@engine/action/pipe/spawned-item-interaction.action';
 import type { WidgetInteractionActionHook } from '@engine/action/pipe/widget-interaction.action';
@@ -57,6 +59,8 @@ export type PluginHook =
     | HookOf<'player_command', PlayerCommandActionHook>
     | HookOf<'player_interaction', PlayerInteractionActionHook>
     | HookOf<'region_change', RegionChangeActionHook>
+    | HookOf<'area_enter', AreaEnterActionHook>
+    | HookOf<'area_leave', AreaLeaveActionHook>
     | HookOf<'equipment_change', EquipmentChangeActionHook>
     | HookOf<'combat_modifier', CombatModifierActionHook>
     | HookOf<'combat_hit', CombatHitActionHook>

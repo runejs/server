@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:lady_of_the_lake",
+        "spawn_x": 2924,
+        "spawn_y": 3405,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    }
+]

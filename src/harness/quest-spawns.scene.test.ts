@@ -8,8 +8,9 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * NPCs that content adds at run time, the way a quest stages a fight: they die for good rather than coming back
- * on the spawn files' timer, and one added to a player's instance is seen in that instance alone. The `::npc`
+ * NPCs that content adds at run time, the way a quest stages a fight: one spawned with `respawn: false` dies for
+ * good rather than coming back on the spawn files' timer, and one added to a player's instance is seen in that
+ * instance alone. The `::npc`
  * command, given a configured NPC's game id, spawns one that can be fought.
  */
 const PLAYER = { x: 3222, y: 3218 };
@@ -26,7 +27,7 @@ describe('a goblin a quest spawned, killed', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 91 });
         scene.placePlayer({ at: PLAYER, skills: { attack: 60, strength: 60, hitpoints: 40 } });
-        await scene.spawnNpc('rs:goblin', { x: PLAYER.x + 1, y: PLAYER.y });
+        await scene.spawnNpc('rs:goblin', { x: PLAYER.x + 1, y: PLAYER.y }, 'SOUTH', { respawn: false });
         const { player, time } = await scene.begin();
         before = goblinCount();
         await player.click((await npcNamed(player, 'Goblin'))!.ref, 'Attack');
@@ -72,7 +73,7 @@ describe('a black knight spawned in a player instance', () => {
 
     it('is refused when the instance does not exist', async () => {
         await expect(activeWorld.spawnNpc('rs:black_knight', new Position(PLAYER.x + 2, PLAYER.y), 'WEST', 0, 'nowhere')).rejects.toThrow(
-            'No instance nowhere',
+            'No world instance nowhere.',
         );
     });
 });

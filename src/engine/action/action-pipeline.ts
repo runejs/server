@@ -27,6 +27,8 @@ export type ActionType =
     | 'player_command'
     | 'player_interaction'
     | 'region_change'
+    | 'area_enter'
+    | 'area_leave'
     | 'equipment_change'
     | 'combat_modifier'
     | 'combat_hit'

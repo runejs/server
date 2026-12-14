@@ -459,28 +459,32 @@ export class World {
     }
 
     /**
-     * Adds an NPC to the world at run time. It stands in the given instance, seen only by the players in it, and
-     * does not come back when it dies unless `respawns` says so: the spawn files are what fill the world for good.
+     * Spawns an NPC by config key or cache id.
+     *
+     * An NPC without a config is keyed `unknown_<id>`: it appears and can be clicked, but no hook can name it, so a
+     * quest's cast needs configs. The instance is the global world unless given, as an instance or its id; an NPC is
+     * seen only by players whose instance it shares. With `respawn: false` it never comes back after dying, and
+     * `npc.despawn()` removes it.
      */
     public async spawnNpc(
         npcKey: string | number,
         position: Position,
         face: Direction,
         movementRadius: number = 0,
-        instanceId: string = activeWorld.globalInstance.instanceId,
-        { respawns = false }: { respawns?: boolean } = {},
+        instance: WorldInstance | string | null = null,
+        options: { respawn?: boolean } = {},
     ): Promise<Npc> {
         if (!npcKey) {
             throw new Error('NPC key must be provided.');
         }
 
-        const instance = this.findInstance(instanceId);
-        if (!instance) {
-            throw new Error(`No instance ${instanceId} to spawn ${npcKey} in.`);
-        }
         const npcData = findNpc(npcKey);
-        const spawn = new NpcSpawn(npcData.key ? npcData.key : `unknown_${npcData.gameId}`, position, movementRadius, face, respawns);
-        const npc = new Npc(npcData, spawn, instance === this.globalInstance ? null : instance);
+        const key = npcData.key ?? `unknown_${npcData.gameId}`;
+        const npc = new Npc(
+            npcData,
+            new NpcSpawn(key, position, movementRadius, face, options.respawn ?? true),
+            this.resolveInstance(instance),
+        );
 
         await this.registerNpc(npc);
 
@@ -488,25 +492,32 @@ export class World {
     }
 
     /**
-     * The instance with the given id: the global one, or one an online player stands in or owns. Instances have no
-     * registry of their own; a player's is the only kind content makes.
+     * The world instance with this id: the global one, or the shared or personal instance of a player online.
      */
-    public findInstance(instanceId: string): WorldInstance | null {
-        if (instanceId === this.globalInstance.instanceId) {
+    public resolveInstance(instance: WorldInstance | string | null): WorldInstance {
+        if (instance === null) {
             return this.globalInstance;
         }
+        if (instance instanceof WorldInstance) {
+            return instance;
+        }
+        if (instance === this.globalInstance.instanceId) {
+            return this.globalInstance;
+        }
+
         for (const player of this.playerList) {
             if (!player) {
                 continue;
             }
-            if (player.instance.instanceId === instanceId) {
-                return player.instance;
-            }
-            if (player.personalInstance.instanceId === instanceId) {
+            if (player.personalInstance.instanceId === instance) {
                 return player.personalInstance;
             }
+            if (player.instance.instanceId === instance) {
+                return player.instance;
+            }
         }
-        return null;
+
+        throw new Error(`No world instance ${instance}.`);
     }
 
     public spawnScenery(): void {

@@ -17,8 +17,8 @@ export class NpcSpawn {
     public movementRadius: number;
     public faceDirection: Direction;
     /**
-     * Whether an NPC from this spawn comes back after it dies. The spawn files' NPCs do; one that content adds at
-     * run time (a quest's foe, an admin's test subject) does not, as the game's `npc_add` does not.
+     * Whether the NPC comes back after it dies. A spawn that a quest owns sets this to false, so that a boss beaten
+     * once stays beaten and the quest can remove it when it is done.
      */
     public respawns: boolean;
 
