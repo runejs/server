@@ -6,7 +6,8 @@ import type { Lockstep } from './time';
 /**
  * How soon a staircase takes the player up, counted in ticks of the client's own view. In 2004Scape's scripts
  * Camelot's staircase (1725) has no arrive delay and moves the player the tick the climb runs; Keep Le Faye's
- * (1722) waits the arrive delay, a tick when the player has just walked up, and then moves them.
+ * (1722) waits the arrive delay, a tick when the player has just walked up, and then moves them; Lumbridge castle's
+ * (1738) has none, like Camelot's.
  */
 describe('how soon a staircase is climbed', () => {
     let scene: Scene;
@@ -74,6 +75,10 @@ describe('how soon a staircase is climbed', () => {
         // Keep Le Faye's ground-floor staircase, its foot on the south side
         await teleport(2769, 3400);
         results.keepWalkedUp = await climb(1722, { x: 2769, y: 3404 }, { x: 2769, y: 3403 });
+
+        // Lumbridge castle's south staircase, climbed from the north
+        await teleport(3206, 3210);
+        results.lumbridgeWalkedUp = await climb(1738, { x: 3204, y: 3207 }, { x: 3205, y: 3209 });
     });
 
     afterAll(async () => {
@@ -91,5 +96,10 @@ describe('how soon a staircase is climbed', () => {
 
     it('shows a player who walked to the foot of Keep Le Faye’s staircase there for the one tick of the arrive delay', () => {
         expect(results.keepWalkedUp.ticksShownAtFoot).toBe(1);
+    });
+
+    it('takes a player who walked to Lumbridge castle’s staircase up as they arrive, never showing them at it', () => {
+        expect(results.lumbridgeWalkedUp.ticksToClimb).toBeGreaterThan(0);
+        expect(results.lumbridgeWalkedUp.ticksShownAtFoot).toBe(0);
     });
 });

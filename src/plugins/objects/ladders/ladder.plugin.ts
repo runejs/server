@@ -74,10 +74,10 @@ export const action: objectInteractionActionHandler = async details => {
 const ARRIVE_DELAYED_IDS = [1746, 1747, 1748, 12964, 12965, 12966];
 
 /**
- * Climbed the tick the player gets there: the Wizards' Tower ladders (2147, 2148) and the staircases this plugin
- * still takes straight up or down (1738 to 1740), none of which wait the arrive delay in 2004Scape's scripts.
+ * Climbed the tick the player gets there: the Wizards' Tower ladders (2147, 2148), which do not wait the arrive
+ * delay in 2004Scape's scripts.
  */
-const UNDELAYED_IDS = [1738, 1739, 1740, 2147, 2148];
+const UNDELAYED_IDS = [2147, 2148];
 
 const hook = (objectIds: number[], arriveDelay: boolean) => ({
     type: 'object_interaction' as const,

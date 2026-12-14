@@ -1,10 +1,12 @@
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 
 /**
- * Staircases land where the game put the far end, not straight above: up and down Camelot's west stair, and through
- * all three floors of Keep Le Faye, walking from one flight to the next.
+ * Staircases land where the game put the far end, not straight above: up and down Camelot's west stair, through
+ * all three floors of Keep Le Faye, walking from one flight to the next, and of Lumbridge castle, and up and down
+ * the Seers' pub stairs from beside them.
  */
 describe('staircases', () => {
     type Where = { x: number; y: number; level: number };
@@ -94,6 +96,70 @@ describe('staircases', () => {
                 { x: 2769, y: 3401, level: 2 },
                 { x: 2769, y: 3397, level: 1 },
                 { x: 2769, y: 3403, level: 0 },
+            ]);
+        });
+    });
+    describe('Lumbridge castle', () => {
+        let scene: Scene;
+        const landings: Where[] = [];
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: 10 });
+            // In the castle's south wing, east of the south staircase
+            scene.placePlayer({ at: { x: 3207, y: 3210 } });
+            const { player, time } = await scene.begin();
+            landings.push(await climb(player, time, 1738, 3204, 3207, 'Climb-up', { x: 3205, y: 3209 }));
+            landings.push(await climb(player, time, 1739, 3204, 3207, 'Climb-up'));
+            landings.push(await climb(player, time, 1740, 3205, 3208, 'Climb-down'));
+
+            // The middle flight goes both ways, and asks which as the game does
+            const stairs = (await player.look(8)).entities.find(
+                e => e.type === 'object' && e.id === 1739 && e.at.x === 3204 && e.at.y === 3207,
+            );
+            await player.click(stairs!.ref, 'Climb');
+            const chat = new Conversation(player, time);
+            await chat.until('Climb up or down the stairs?');
+            await chat.click('Climb down the stairs.');
+            await time.advance(2);
+            const { self } = await player.look(0);
+            landings.push({ ...self.position, level: self.level });
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('climbs the south staircase to the top and back down, landing north of it on every floor', () => {
+            expect(landings).toEqual([
+                { x: 3205, y: 3209, level: 1 },
+                { x: 3205, y: 3209, level: 2 },
+                { x: 3205, y: 3209, level: 1 },
+                { x: 3205, y: 3209, level: 0 },
+            ]);
+        });
+    });
+
+    describe('Seers Village pub', () => {
+        let scene: Scene;
+        const landings: Where[] = [];
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: 13 });
+            // West of the staircase, which is climbed from that side as well as from its foot
+            scene.placePlayer({ at: { x: 2695, y: 3496 } });
+            const { player, time } = await scene.begin();
+            landings.push(await climb(player, time, 1738, 2698, 3496, 'Climb-up'));
+            landings.push(await climb(player, time, 1740, 2698, 3496, 'Climb-down'));
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('lands where the game puts the far end, not straight above or below where the player stood', () => {
+            expect(landings).toEqual([
+                { x: 2698, y: 3495, level: 1 },
+                { x: 2697, y: 3496, level: 0 },
             ]);
         });
     });

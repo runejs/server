@@ -1,22 +1,32 @@
 /**
  * Where each staircase leads. A staircase's model spans several tiles and its far end is on another floor, so
  * unlike a ladder (straight up or down) every one has its own landing: `to` is a tile, `by` an offset from where the
- * player stands.
+ * player stands. A staircase that goes both ways (1739, with Climb-up and Climb-down) has `to` for up and `down`
+ * for down.
  *
- * Ported from 2004scape's `ladders+stairs/scripts/stairs.rs2` for the four ids below. Every entry was checked
- * against the 435 cache: the staircase with that id stands on that tile there (bridge tiles taken a level down, as
- * the client does). The entries whose tile holds a different id in this cache (Falador, Draynor and Rimmington,
+ * Ported from 2004scape's `ladders+stairs/scripts/stairs.rs2` for the ids below. Every entry was checked against
+ * the 435 cache: the staircase with that id stands on that tile there (bridge tiles taken a level down, as the
+ * client does), and for 1738 to 1740 every landing is a tile the server lets a player stand on. The entries whose
+ * tile holds a different id in this cache (Falador, Draynor, Rimmington, Port Sarim, the Wizards' Tower and others,
  * rebuilt with 11734-11737 and others by 2006) were left out.
  */
 export interface Staircase {
     id: number;
     at: [x: number, y: number, level: number];
     to?: [x: number, y: number, level: number];
+    down?: [x: number, y: number, level: number];
     by?: { dx: number; dy: number; dlevel: number };
     where?: string;
 }
 
-export const STAIRCASE_IDS = [1722, 1723, 1725, 1726];
+export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1740];
+
+/**
+ * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province, the Warriors' Guild,
+ * Varrock palace's top floor, Morytania and a few more): rather than going nowhere, they go straight up or down a
+ * level from where the player stands, as they did before they had landings.
+ */
+export const STRAIGHT_UP_OR_DOWN_IDS = [1738, 1739, 1740];
 
 export const STAIRCASES: Staircase[] = [
     { id: 1722, at: [2662, 3321, 0], to: [2665, 3321, 1], where: 'Ardougne House - level 0' },
@@ -88,4 +98,72 @@ export const STAIRCASES: Staircase[] = [
     { id: 1726, at: [2796, 3196, 1], to: [2796, 3194, 0], where: 'Brimhaven house' },
     { id: 1726, at: [2759, 3196, 1], to: [2759, 3199, 0], where: 'Brimhaven house' },
     { id: 1726, at: [2750, 3511, 1], to: [2750, 3509, 0], where: 'Camelot castle' },
+    { id: 1738, at: [3204, 3207, 0], to: [3205, 3209, 1], where: 'Lumbridge Castle South - level 0' },
+    { id: 1738, at: [3204, 3229, 0], to: [3205, 3228, 1], where: 'Lumbridge Castle North - level 0' },
+    { id: 1738, at: [2572, 3240, 0], to: [2571, 3241, 1], where: 'Clock Tower - level 0' },
+    { id: 1738, at: [2648, 3310, 0], to: [2649, 3312, 1], where: 'Ardougne House - level 0' },
+    { id: 1738, at: [2673, 3300, 0], to: [2675, 3300, 1], where: 'Ardougne House - level 0' },
+    { id: 1738, at: [2746, 3460, 0], to: [2745, 3461, 1], where: 'Party Room East - level 0' },
+    { id: 1738, at: [2728, 3460, 0], to: [2729, 3462, 1], where: 'Party Room West - level 0' },
+    { id: 1738, at: [2698, 3496, 0], to: [2698, 3495, 1], where: 'Seers Village Pub - level 0' },
+    { id: 1738, at: [3255, 3421, 0], to: [3255, 3420, 1], where: 'Varrock East Bank - level 0' },
+    { id: 1738, at: [3237, 3447, 0], to: [3239, 3447, 1], where: 'Varrock House - level 0' },
+    { id: 1738, at: [2898, 3428, 0], to: [2898, 3427, 1], where: 'Taverley Sanfew House - level 0' },
+    { id: 1738, at: [3202, 3497, 0], to: [3203, 3496, 1], where: 'Varrock Palace Northwest Tower - level 0' },
+    { id: 1738, at: [3218, 3496, 0], to: [3220, 3496, 1], where: 'Varrock Palace North East - level 0' },
+    { id: 1738, at: [2572, 3325, 0], to: [2574, 3325, 1], where: 'Ardy, The Flying Horse - level 0' },
+    { id: 1738, at: [2566, 3322, 0], to: [2566, 3321, 1], where: 'Ardy, house connected to Flying Horse - level 0' },
+    { id: 1738, at: [2531, 3294, 0], to: [2531, 3293, 1], where: 'West Ardy Church - level 0' },
+    { id: 1738, at: [2542, 3324, 0], to: [2543, 3326, 1], where: 'West Ardy house 02 - level 0' },
+    { id: 1738, at: [2616, 3208, 0], to: [2618, 3208, 1], where: 'Monastery East - level 0' },
+    { id: 1738, at: [2595, 3208, 0], to: [2597, 3208, 1], where: 'Monastery West - level 0' },
+    { id: 1738, at: [2895, 3513, 0], to: [2897, 3513, 1], where: "Heroes' Guild - level 0" },
+    { id: 1738, at: [3144, 3447, 0], to: [3143, 3448, 1], where: 'Cooking Guild' },
+    { id: 1738, at: [3258, 3487, 0], to: [3258, 3486, 1], where: 'Varrock church' },
+    { id: 1738, at: [3312, 3185, 0], to: [3314, 3185, 1], where: 'Al Kharid General Store' },
+    { id: 1738, at: [2517, 3429, 0], to: [2518, 3431, 1], where: 'Hadley house - ground floor' },
+    { id: 1738, at: [3082, 3124, 0], to: [3084, 3124, 1], where: 'Tutorial island Quest Guide house - ground floor' },
+    { id: 1738, at: [2761, 4680, 0], to: [2762, 4682, 1], where: 'Grail castle (quest) - ground floor' },
+    { id: 1738, at: [2776, 4683, 0], to: [2777, 4685, 1], where: 'Grail castle (quest) - ground floor' },
+    { id: 1738, at: [2633, 4680, 0], to: [2634, 4682, 1], where: 'Grail castle - ground floor' },
+    { id: 1738, at: [2648, 4683, 0], to: [2649, 4685, 1], where: 'Grail castle- ground floor' },
+    { id: 1738, at: [3115, 3107, 0], to: [3117, 3107, 1], where: 'Tutorial Church - ground floor' },
+    { id: 1738, at: [3221, 3472, 2], to: [3223, 3472, 3], where: 'Varrock castle east tower - level 2' },
+    { id: 1739, at: [3204, 3207, 1], to: [3205, 3209, 2], down: [3205, 3209, 0], where: 'Lumbridge Castle South - level 1' },
+    { id: 1739, at: [3204, 3229, 1], to: [3206, 3229, 2], down: [3205, 3228, 0], where: 'Lumbridge Castle North - level 1' },
+    { id: 1739, at: [2572, 3240, 1], to: [2571, 3241, 2], down: [2572, 3242, 0], where: 'Clock Tower - level 1' },
+    { id: 1739, at: [3202, 3497, 1], to: [3204, 3497, 2], down: [3203, 3496, 0], where: 'Varrock Palace Northwest Tower - level 1' },
+    { id: 1739, at: [3258, 3487, 1], to: [3258, 3486, 2], down: [3258, 3486, 0], where: 'Varrock church' },
+    { id: 1739, at: [3258, 3487, 2], to: [3258, 3486, 3], down: [3258, 3486, 1], where: 'Varrock church' },
+    { id: 1740, at: [3205, 3208, 2], to: [3205, 3209, 1], where: 'Lumbridge Castle South - level 2' },
+    { id: 1740, at: [3205, 3229, 2], to: [3205, 3228, 1], where: 'Lumbridge Castle North - level 2' },
+    { id: 1740, at: [2572, 3241, 2], to: [2572, 3242, 1], where: 'Clock Tower - level 2' },
+    { id: 1740, at: [2649, 3311, 1], to: [2650, 3311, 0], where: 'Ardougne House - level 1' },
+    { id: 1740, at: [2674, 3300, 1], to: [2674, 3299, 0], where: 'Ardougne House - level 1' },
+    { id: 1740, at: [2746, 3461, 1], to: [2746, 3462, 0], where: 'Party Room East - level 1' },
+    { id: 1740, at: [2729, 3461, 1], to: [2730, 3461, 0], where: 'Party Room West - level 1' },
+    { id: 1740, at: [2698, 3496, 1], to: [2697, 3496, 0], where: 'Seers Village Pub - level 1' },
+    { id: 1740, at: [3255, 3421, 1], to: [3254, 3421, 0], where: 'Varrock East Bank - level 0' },
+    { id: 1740, at: [2898, 3428, 1], to: [2897, 3428, 0], where: 'Taverley Sanfew House - level 1' },
+    { id: 1740, at: [3203, 3497, 2], to: [3203, 3496, 1], where: 'Varrock Palace Northwest Tower - level 2' },
+    { id: 1740, at: [3219, 3496, 1], to: [3220, 3496, 0], where: 'Varrock Palace North East - level 1' },
+    { id: 1740, at: [2573, 3325, 1], to: [2573, 3324, 0], where: 'Ardy, The Flying Horse - level 1' },
+    { id: 1740, at: [2566, 3322, 1], to: [2565, 3322, 0], where: 'Ardy, house connected to Flying Horse - level 1' },
+    { id: 1740, at: [2531, 3294, 1], to: [2530, 3294, 0], where: 'West Ardy Church - level 1' },
+    { id: 1740, at: [2543, 3325, 1], to: [2544, 3325, 0], where: 'West Ardy house 02 - level 1' },
+    { id: 1740, at: [2617, 3208, 1], to: [2617, 3207, 0], where: 'Monastery East - level 1' },
+    { id: 1740, at: [2596, 3208, 1], to: [2596, 3207, 0], where: 'Monastery West - level 1' },
+    { id: 1740, at: [2896, 3513, 1], to: [2896, 3512, 0], where: "Heroes' Guild - level 1" },
+    { id: 1740, at: [3144, 3448, 1], to: [3143, 3448, 0], where: 'Cooking guild' },
+    { id: 1740, at: [3238, 3447, 1], to: [3239, 3447, 0], where: 'Varrock house' },
+    { id: 1740, at: [3258, 3487, 3], to: [3258, 3486, 2], where: 'Varrock church' },
+    { id: 1740, at: [3313, 3185, 1], to: [3313, 3184, 0], where: 'Al Kharid General Store' },
+    { id: 1740, at: [2518, 3430, 1], to: [2519, 3430, 0], where: 'Hadley house - level 1' },
+    { id: 1740, at: [2762, 4681, 1], to: [2763, 4681, 0], where: 'Grail castle (quest) - level 1' },
+    { id: 1740, at: [2777, 4684, 1], to: [2778, 4684, 0], where: 'Grail castle (quest) - level 1' },
+    { id: 1740, at: [2634, 4681, 1], to: [2635, 4681, 0], where: 'Grail castle (quest) - level 1' },
+    { id: 1740, at: [2649, 4684, 1], to: [2650, 4684, 0], where: 'Grail castle - level 1' },
+    { id: 1740, at: [3083, 3124, 1], to: [3084, 3124, 0], where: 'Tutorial island Quest Guide house - 1st floor' },
+    { id: 1740, at: [3116, 3107, 1], to: [3117, 3107, 0], where: 'Tutorial Church - upper floor' },
+    { id: 1740, at: [3222, 3472, 3], to: [3222, 3471, 2], where: 'Varrock castle east tower - level 3' },
 ];

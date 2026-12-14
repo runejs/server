@@ -1,7 +1,9 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
-import { STAIRCASES, STAIRCASE_IDS, type Staircase } from './staircases';
+import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } from './staircases';
 
 /**
  * Staircases whose script waits the arrive delay before the climb, as 2004Scape's do for 1722 and 1723: a player
@@ -10,26 +12,67 @@ import { STAIRCASES, STAIRCASE_IDS, type Staircase } from './staircases';
  */
 const ARRIVE_DELAYED_IDS = [1722, 1723];
 
+type Way = 'up' | 'down';
+
 export const findStaircase = (id: number, at: Position): Staircase | undefined =>
     STAIRCASES.find(stairs => stairs.id === id && stairs.at[0] === at.x && stairs.at[1] === at.y && stairs.at[2] === at.level);
 
-export const landingFor = (stairs: Staircase, from: Position): Position =>
-    stairs.to
+export const landingFor = (stairs: Staircase, from: Position, way: Way = 'up'): Position => {
+    if (way === 'down' && stairs.down) {
+        return new Position(stairs.down[0], stairs.down[1], stairs.down[2]);
+    }
+    return stairs.to
         ? new Position(stairs.to[0], stairs.to[1], stairs.to[2])
         : new Position(from.x + stairs.by!.dx, from.y + stairs.by!.dy, from.level + stairs.by!.dlevel);
+};
+
+/**
+ * The jump to the far end, at once, as 2004scape's p_telejump.
+ */
+const climb = (player: Player, landing: Position, way: Way, name: string): void => {
+    player.sendMessage(`You climb ${way} the ${name}.`);
+    player.teleport(landing);
+};
 
 export const action: objectInteractionActionHandler = ({ player, object, objectConfig, position, option }) => {
     const stairs = findStaircase(object.objectId, position);
-    if (!stairs) {
+    const name = (objectConfig.name || 'staircase').toLowerCase();
+
+    if (!stairs && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
         logger.warn(`Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing.`);
         player.sendMessage('These stairs do not lead anywhere yet.');
         return;
     }
+    if (!stairs) {
+        logger.warn(
+            `Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing; going straight up or down.`,
+        );
+    }
 
-    const name = (objectConfig.name || 'staircase').toLowerCase();
-    player.sendMessage(`You climb ${option === 'climb-down' ? 'down' : 'up'} the ${name}.`);
-    // The climb is a jump to the far end, at once, as 2004Scape's p_telejump
-    player.teleport(landingFor(stairs, player.position));
+    const landing = (way: Way): Position => {
+        if (stairs) {
+            return landingFor(stairs, player.position, way);
+        }
+        const { x, y, level } = player.position;
+        return new Position(x, y, level + (way === 'up' ? 1 : -1));
+    };
+
+    if (option === 'climb') {
+        // A staircase that goes both ways asks which, as 2004scape's stair_options does
+        dialogueAction(player)
+            .then(async d => d.options('Climb up or down the stairs?', ['Climb up the stairs.', 'Climb down the stairs.']))
+            .then(d => {
+                d.close();
+                if (d.action === 1 || d.action === 2) {
+                    const chosen: Way = d.action === 1 ? 'up' : 'down';
+                    climb(player, landing(chosen), chosen, name);
+                }
+            });
+        return;
+    }
+
+    const way: Way = option === 'climb-down' ? 'down' : 'up';
+    climb(player, landing(way), way, name);
 };
 
 export default {
@@ -38,14 +81,14 @@ export default {
         {
             type: 'object_interaction',
             objectIds: ARRIVE_DELAYED_IDS,
-            options: ['climb-up', 'climb-down'],
+            options: ['climb', 'climb-up', 'climb-down'],
             walkTo: true,
             handler: action,
         },
         {
             type: 'object_interaction',
             objectIds: STAIRCASE_IDS.filter(id => !ARRIVE_DELAYED_IDS.includes(id)),
-            options: ['climb-up', 'climb-down'],
+            options: ['climb', 'climb-up', 'climb-down'],
             walkTo: true,
             arriveDelay: false,
             handler: action,
