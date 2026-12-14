@@ -35,6 +35,8 @@ export interface ShotOptions {
     roll?: (plain: MeleeRoll) => MeleeRoll;
     // The shot cannot miss
     guaranteed?: boolean;
+    // Runs as the hit lands, with the damage it dealt (Soulshot's drain)
+    onLanded?: (damage: number) => void;
 }
 
 /**
@@ -66,7 +68,10 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     hit.poison = venomOf(ammunition, RANGED_POISON_CHANCE, RANGED_POISON_PENALTY);
     const left = spendAmmunition(attacker, ammunition);
 
-    hit.landed = () => dropSpentAmmunition(attacker, ammunition, struck);
+    hit.landed = () => {
+        dropSpentAmmunition(attacker, ammunition, struck);
+        options.onLanded?.(hit.damage);
+    };
     queueHit(target, hit);
     showBlock(target, delay * 30 + NPC_BLOCK_DELAY);
     if (isNpc(target)) {

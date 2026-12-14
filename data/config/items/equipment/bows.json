@@ -578,5 +578,61 @@
         "metadata": {
             "wikiId": "Ogre_bow"
         }
+    },
+    "rs:seercull": {
+        "game_id": 6724,
+        "examine": "An ancient Fremennik bow that was once used to battle the Moon Clan.",
+        "tradable": true,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "seercull"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 50
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 69
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "ammunition": "arrows",
+                "attack_range": 8,
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                },
+                "special_attack": {
+                    "energy": 100,
+                    "key": "rs:seercull"
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Seercull"
+        }
     }
 }

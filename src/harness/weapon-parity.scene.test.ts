@@ -55,6 +55,7 @@ const cases: Array<[string, WeaponCase]> = [
     ['shortbow', { weapon: 841, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 4, sound: 2693 }],
     ['longbow', { weapon: 839, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 6, sound: 2700 }],
     ['ogre bow, ogre arrows', { weapon: 2883, ammunition: { itemId: 2866, amount: 50 }, tab: 77, animation: 426, speed: 7, sound: 2693 }],
+    ['Seercull, bronze arrows', { weapon: 6724, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 5, sound: 2693 }],
     ['crossbow', { weapon: 837, ammunition: { itemId: 877, amount: 50 }, tab: 79, animation: 427, speed: 6, sound: 2695 }],
     [
         'rune crossbow, runite bolts',
