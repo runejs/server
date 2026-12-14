@@ -13,6 +13,47 @@ const validate: (level: number) => boolean = level => {
  */
 const CLIMB_TICKS = 1;
 
+/**
+ * Ladders that land on a set tile, as 2004Scape's scripts have them, rather than straight above or below the player
+ * (or, between a cellar and the surface, a fixed offset from the player): the Wizards' Tower and its cellar, whose
+ * ladders are reached from more than one side. Checked against the 435 cache: each ladder stands on its tile, and
+ * each landing is one a player can stand on.
+ */
+const LANDINGS: { id: number; at: [x: number, y: number, level: number]; to: [x: number, y: number, level: number] }[] = [
+    // wizards_tower_laddertop: down into the cellar
+    { id: 2147, at: [3104, 3162, 0], to: [3104, 9576, 0] },
+    // wizards_tower_ladder: up into the tower
+    { id: 2148, at: [3103, 9576, 0], to: [3105, 3162, 0] },
+];
+
+const landingAt = (id: number, at: Position): Position | null => {
+    const landing = LANDINGS.find(
+        ladder => ladder.id === id && ladder.at[0] === at.x && ladder.at[1] === at.y && ladder.at[2] === at.level,
+    );
+    return landing ? new Position(landing.to[0], landing.to[1], landing.to[2]) : null;
+};
+
+/**
+ * Straight above or below the player; from the surface to a cellar (y 6400 and above) and back, 6414 tiles north or
+ * south and a tile across.
+ */
+const landingFrom = (position: Position, up: boolean): Position => {
+    const newPosition = new Position(position.x, position.y, position.level);
+    newPosition.level = position.level + (up ? 1 : -1);
+    if (position.level === 0) {
+        if (newPosition.level === 1 && position.y >= 6400) {
+            newPosition.level = 0;
+            newPosition.y -= 6414;
+            newPosition.x++;
+        } else if (newPosition.level === -1) {
+            newPosition.level = 0;
+            newPosition.y += 6414;
+            newPosition.x--;
+        }
+    }
+    return newPosition;
+};
+
 export const action: objectInteractionActionHandler = async details => {
     const { player, option } = details;
 
@@ -43,24 +84,9 @@ export const action: objectInteractionActionHandler = async details => {
         return;
     }
     const up = option === 'climb-up';
-    const { position } = player;
-    const newPosition = new Position(position.x, position.y, position.level);
-    newPosition.level = position.level + (up ? 1 : -1);
-    if (position.level === 0) {
-        if (newPosition.level === 1 && position.y >= 6400) {
-            newPosition.level = 0;
-            newPosition.y -= 6414;
-            newPosition.x++;
-        } else if (newPosition.level === -1) {
-            newPosition.level = 0;
-            newPosition.y += 6414;
-            newPosition.x--;
-        }
-    }
+    const newPosition = landingAt(details.object.objectId, details.position) ?? landingFrom(player.position, up);
     if (!validate(newPosition.level)) return;
-    if (!ladderObjectName.startsWith('Stair')) {
-        player.playAnimation(up ? 828 : 827);
-    }
+    player.playAnimation(up ? 828 : 827);
     player.sendMessage(`You climb ${option.slice(6)} the ${ladderObjectName.toLowerCase()}.`);
     await player.delayManager.applyDelay(CLIMB_TICKS);
     player.teleport(newPosition);
