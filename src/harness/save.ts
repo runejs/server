@@ -35,6 +35,11 @@ export interface PlayerPlacement {
      * Quest progress the account logs in with, by quest id: a stage number, or 'complete'.
      */
     quests?: { [questId: string]: number | 'complete' };
+    /**
+     * Write no save: the account logs in for the first time, set up by the server's new-player config, and sees the
+     * character-design screen. Every other field is ignored.
+     */
+    newPlayer?: boolean;
 }
 
 const DEFAULT_SPAWN = { x: 3231, y: 3239, level: 0 };
