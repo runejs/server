@@ -43,6 +43,7 @@ import { MusicPlayerMode } from '@engine/world/sound/music';
 import type { QuadtreeKey } from '@engine/world/world';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
+import { chatHuffman } from '@engine/util/huffman';
 import { Subject } from 'rxjs';
 import { v4 } from 'uuid';
 import { Actor } from '../actor';
@@ -959,6 +960,14 @@ export class Player extends Actor {
             }
         }
         return this._equipment.has(item);
+    }
+
+    /**
+     * Makes the player say the text over their head and in the chatboxes of those around, as a script's `say`
+     * does: a special's shout, a line a quest puts in their mouth.
+     */
+    public forceChat(text: string): void {
+        this.updateFlags.addChatMessage({ color: 0, effects: 0, data: chatHuffman(filestore).encodeChat(text) });
     }
 
     public getEquippedItem(equipmentSlot: EquipmentSlot): Item | null {

@@ -101,6 +101,11 @@ describe('Sanctuary, the Excalibur special', () => {
         expect(seen.some(observation => observation.type === 'self.graphic' && observation.id === 247)).toBe(true);
     });
 
+    it("is shouted, in the chatbox under the player's name", async () => {
+        const line = (await player.look(1)).chat.find(entry => entry.text.toLowerCase() === 'for camelot!');
+        expect(line?.name?.toLowerCase()).toContain('harness');
+    });
+
     it('raises Defence eight over the base, for the whole bar', async () => {
         expect(scene.truth().player.skills.defence.level).toBe(LEVEL + 8);
         expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(0);
