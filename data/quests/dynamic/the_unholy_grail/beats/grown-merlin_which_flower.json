@@ -1,0 +1,43 @@
+{
+    "id": "merlin_which_flower",
+    "entry": {
+        "after": {
+            "beat": "merlin_crystal_tale",
+            "option": "which_flower"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "EVIL_STARE",
+            "text": "You see? That is exactly what the King said. In exactly that voice."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "A white one. Or a pale one, in poor light. It looked thirsty, and somebody was being kind to it."
+        },
+        {
+            "who": "player",
+            "emote": "WONDERING",
+            "text": "That isn't much to go on."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "No. Take it up with the crystal. I'm not."
+        }
+    ],
+    "options": [
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "Enjoy your brooding.",
+            "end": true
+        }
+    ]
+}
