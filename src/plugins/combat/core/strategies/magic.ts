@@ -7,6 +7,7 @@ import { Skill } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { inMultiwayArea } from '../areas';
 import { clearAutocast } from '../autocast';
+import { spellbookOf } from '../spellbook';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
 import { magicHitDelay } from '../formulas';
@@ -120,7 +121,8 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         if (!isPlayer(attacker)) {
             return false;
         }
-        if (!canCast(attacker, spell)) {
+        // A spell of the other book cannot be cast, as a staff set to an Ancient spell finds after the altar
+        if (!canCast(attacker, spell) || (spell.book ?? 'standard') !== spellbookOf(attacker)) {
             // A staff that cannot cast its spell forgets it, as the game's does
             if (options.autocast) {
                 clearAutocast(attacker);

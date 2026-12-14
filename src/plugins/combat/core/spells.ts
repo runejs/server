@@ -47,8 +47,6 @@ export interface CombatSpell {
     healOfDamage?: number;
     // How many ticks a hit holds the target (Ice spells); unlike a binding, a held target is struck all the same
     freezeOnHit?: number;
-    // Whether a staff may be set to cast it; the curses and bindings cannot
-    autocast?: boolean;
     // The sound of the cast, the one at the impact for spells that have one, and the splash
     sounds?: { cast: number; hit?: number; fail: number };
 }
@@ -60,11 +58,6 @@ export const ANCIENT_SPELLBOOK_WIDGET = config.ancientWidget;
 export const CAST_ANIMATION = config.animation;
 export const SPLASH_GRAPHIC = config.splash;
 export const combatSpells: readonly CombatSpell[] = config.spells;
-
-/**
- * The spells a staff may autocast, in the order the autocast list shows them.
- */
-export const autocastSpells: readonly CombatSpell[] = combatSpells.filter(spell => spell.autocast !== false && spell.book !== 'ancient');
 
 /**
  * The spell a button of a spellbook casts: the two books number their buttons each on their own.
