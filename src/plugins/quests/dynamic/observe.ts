@@ -4,9 +4,11 @@ import { z } from 'zod';
 import type { Area, World } from './schema';
 
 /**
- * What players do in a quest's areas, recorded for the keeper and never answered on the spot. The keeper reads a
- * digest on its own schedule and mostly leaves things be; the director wakes it only when the same thing has been
- * done in enough separate play sessions (a signal). Clicking one thing five times is one session, not five.
+ * What players do in a quest's areas, recorded for the keeper and never answered on the spot; the director wakes
+ * the keeper when something becomes a signal. Anything done to an NPC outside the cast (talking to it, using an item
+ * on it, killing it) signals every time it happens again: the keeper weighs every such NPC. Objects and the rest
+ * signal only once enough separate play sessions repeat them (clicking one thing five times is one session), since
+ * which objects matter, and where, is the keeper's decision and most of them should stay ordinary.
  *
  * Activity just outside an area is recorded too, marked `inside: false`: it is how the keeper sees that players go
  * further than the area reaches, and redraws it.
@@ -38,6 +40,8 @@ export interface Observation {
 const Settled = z.strictObject({
     /** The sessions counted when the keeper settled it: it signals again only after as many more. */
     sessions: z.int(),
+    /** The times counted when the keeper settled it: an NPC signals again on the next one. */
+    count: z.int().optional(),
     verdict: z.enum(['ignored', 'acted']),
     note: z.string(),
     at: z.number(),
@@ -107,6 +111,20 @@ const entryKey = (area: string, inside: boolean, observation: Observation): stri
 /** Sessions counted since the keeper last settled the entry, or in all if it never has. */
 export const freshSessions = (entry: ObservationEntry): number => entry.sessions.length - (entry.settled?.sessions ?? 0);
 
+/** Done to an NPC outside the cast: a config key target (objects are ids, items are picked up or dropped). */
+const toNpc = (entry: ObservationEntry): boolean => ['npc', 'use', 'kill'].includes(entry.kind) && entry.target.startsWith('rs:');
+
+/** NPCs signal on every new interaction since the keeper settled them; the rest once `after` new sessions repeat them. */
+const isSignal = (entry: ObservationEntry, after: number): boolean => {
+    if (!signals(entry)) {
+        return false;
+    }
+    if (toNpc(entry)) {
+        return entry.count > (entry.settled?.count ?? 0);
+    }
+    return freshSessions(entry) >= after;
+};
+
 export interface Signal {
     quest: string;
     entry: ObservationEntry;
@@ -171,8 +189,9 @@ export class ObservationLog {
         }
         entries.set(key, entry);
 
-        // Counting the same session again changes nothing the keeper decides on: it waits for the next new thing.
-        if (added || entry.count === 1) {
+        // Another click by the same session changes nothing the keeper decides on, except for an NPC, which signals
+        // on every interaction.
+        if (added || entry.count === 1 || toNpc(entry)) {
             this.write(questId);
         }
         return entry;
@@ -183,11 +202,14 @@ export class ObservationLog {
         return [...this.entriesOf(questId).values()].sort((a, b) => b.sessions.length - a.sessions.length || b.last - a.last);
     }
 
-    /** What the keeper should look at: repeated in at least `signalAfter` sessions since it last settled it. */
+    /**
+     * What the keeper should look at: an NPC interaction it has not seen yet, or anything else repeated in at least
+     * `signalAfter` sessions since it last settled it.
+     */
     public signals(questId: string, world: World): Signal[] {
         const after = world.signalAfter ?? DEFAULT_SIGNAL_AFTER;
         return this.entries(questId)
-            .filter(entry => signals(entry) && freshSessions(entry) >= after)
+            .filter(entry => isSignal(entry, after))
             .map(entry => ({ quest: questId, entry }));
     }
 
@@ -197,7 +219,7 @@ export class ObservationLog {
         if (!entry) {
             throw new Error(`no observation ${key} in ${questId}`);
         }
-        entry.settled = { sessions: entry.sessions.length, verdict, note, at: this.now() };
+        entry.settled = { sessions: entry.sessions.length, count: entry.count, verdict, note, at: this.now() };
         this.write(questId);
         return entry;
     }
