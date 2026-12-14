@@ -403,6 +403,22 @@ export class World {
     }
 
     /**
+     * Finds the NPCs within the given distance of a player that the player can see: those of the player's instance
+     * and those spawned into the player's personal instance.
+     */
+    public findNpcsVisibleTo(player: Player, distance: number): Npc[] {
+        return this.npcTree
+            .colliding({
+                x: player.position.x - distance / 2,
+                y: player.position.y - distance / 2,
+                width: distance,
+                height: distance,
+            })
+            .map(quadree => quadree.actor as Npc)
+            .filter(npc => npc.visibleTo(player));
+    }
+
+    /**
      * Finds all Players within the given distance from the given position.
      * @param position The center position to search from.
      * @param distance The maximum distance to search for Players.

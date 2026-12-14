@@ -88,6 +88,11 @@ export class InterfaceState {
     private readonly player: Player;
     private _screenOverlayWidget: number | null;
     private _chatOverlayWidget: number | null;
+    /**
+     * Whether the client is showing a chat dialogue (a level-up box), which it keeps in a slot of its own that
+     * closing all widgets leaves alone. It goes away only when the player continues it or the server clears it.
+     */
+    private chatDialogueShown = false;
 
     public constructor(player: Player) {
         this.tabs = {
@@ -162,7 +167,21 @@ export class InterfaceState {
 
         this.closed.next({ widget, widgetId, data });
         this.widgetSlots[widget.slot] = null;
+        if (widget.slot === 'chatbox' && widget.multi) {
+            this.clearChatDialogue();
+        }
         this.player.interrupt('interface');
+    }
+
+    /**
+     * Takes a chat dialogue off the client, which nothing else would: the server forgetting the widget leaves it on
+     * screen, where it takes the clicks meant for the next conversation.
+     */
+    private clearChatDialogue(): void {
+        if (this.chatDialogueShown) {
+            this.chatDialogueShown = false;
+            this.player.outgoingPackets.showChatDialogue(-1);
+        }
     }
 
     public openWidget(widgetId: number, options: WidgetOptions): Widget {
@@ -281,8 +300,10 @@ export class InterfaceState {
             if (multi) {
                 // Dialogue Widget
                 packets.showChatDialogue(widgetId);
+                this.chatDialogueShown = true;
             } else {
                 // Chatbox Widget
+                this.clearChatDialogue();
                 packets.showChatboxWidget(widgetId);
             }
         } else if (slot === 'tabarea') {
@@ -307,6 +328,9 @@ export class InterfaceState {
     }
 
     private clearSlots(): void {
+        if (this.widgetSlots.chatbox?.multi) {
+            this.clearChatDialogue();
+        }
         this.widgetSlots.full = null;
         this.widgetSlots.screen = null;
         this.widgetSlots.chatbox = null;

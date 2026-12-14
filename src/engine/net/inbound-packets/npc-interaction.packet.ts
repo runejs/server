@@ -21,7 +21,8 @@ const npcInteractionPacket = (player: Player, packet: PacketData) => {
     }
 
     const npc = activeWorld.npcList[npcIndex];
-    if (!npc) {
+    // An NPC in another player's personal instance is not there for this one
+    if (!npc || !npc.visibleTo(player)) {
         return;
     }
 

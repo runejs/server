@@ -2,6 +2,7 @@ import { findNpc } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
 import type { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { activeWorld } from '@engine/world';
+import type { Player } from '@engine/world/actor/player/player';
 import { directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Position } from '@engine/world/position';
@@ -300,5 +301,14 @@ export class Npc extends Actor {
 
     public get instanceId(): string | null {
         return this.instance?.instanceId ?? null;
+    }
+
+    /**
+     * Whether the player can see the NPC: it shares the player's instance, or it was spawned into the player's
+     * personal instance, for that player alone.
+     */
+    public visibleTo(player: Player): boolean {
+        const instanceId = this.instanceId;
+        return instanceId === player.instance.instanceId || instanceId === player.personalInstance.instanceId;
     }
 }

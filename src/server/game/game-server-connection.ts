@@ -80,15 +80,14 @@ export class GameServerConnection {
             return;
         }
 
-        // read packet data
-        let packetData: ByteBuffer | null = null;
+        // read packet data; a packet with no data (the client closing its interfaces) is handled all the same
+        const packetData = new ByteBuffer(this.activePacketSize);
         if (this.activePacketSize !== 0) {
-            packetData = new ByteBuffer(this.activePacketSize);
             this.activeBuffer.copy(packetData, 0, this.activeBuffer.readerIndex, this.activeBuffer.readerIndex + this.activePacketSize);
             this.activeBuffer.readerIndex += this.activePacketSize;
         }
 
-        if (packetData && !handlePacket(this.player, this.activePacketId, this.activePacketSize, packetData)) {
+        if (!handlePacket(this.player, this.activePacketId, this.activePacketSize, packetData)) {
             logger.error(
                 `Player packets out of sync for ${this.player.username}, resetting packet buffer...`,
                 `If you're seeing this, there's a packet that needs fixing. :)`,

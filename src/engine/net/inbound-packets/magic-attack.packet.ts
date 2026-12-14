@@ -18,7 +18,8 @@ const magicAttackPacket = (player: Player, packet: PacketData) => {
     const widgetChildId = packed & 0xffff;
 
     const npc = activeWorld.npcList[npcWorldIndex];
-    if (!npc) {
+    // An NPC in another player's personal instance is not there for this one
+    if (!npc || !npc.visibleTo(player)) {
         return;
     }
 

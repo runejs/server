@@ -34,7 +34,7 @@ export class NpcSyncTask extends SyncTask<void> {
                 })
                 .filter(collision => {
                     const npc = (collision?.actor as Npc) || null;
-                    return npc && npc.initialized && npc.instanceId === this.player.instance.instanceId;
+                    return npc && npc.initialized && npc.visibleTo(this.player);
                 });
 
             this.player.trackedNpcs = syncTrackedActors(
