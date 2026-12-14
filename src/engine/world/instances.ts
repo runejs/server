@@ -232,16 +232,14 @@ export class WorldInstance {
     }
 
     /**
-     * Adds a world item to the view of any nearby players in this instance.
+     * Adds a world item to the view of the players in this instance whose client draws its tile.
      * @param worldItem The world item that was added.
      * @param excludePlayer [optional] A specific player to not show this world item update to.
      * Usually this is used when a player drops the item and it should appear for them immediately, but have a delay
      * before being shown to other players in the instance.
      */
     public worldItemAdded(worldItem: WorldItem, excludePlayer?: Player): void {
-        const nearbyPlayers = activeWorld.findNearbyPlayers(worldItem.position, 16, this.instanceId) || [];
-
-        nearbyPlayers.forEach(player => {
+        this.playersSyncedWith(worldItem.position).forEach(player => {
             if (excludePlayer && excludePlayer.equals(player)) {
                 return;
             }
@@ -251,13 +249,11 @@ export class WorldInstance {
     }
 
     /**
-     * Removes a world item from the view of any nearby players in this instance.
+     * Removes a world item from the view of the players in this instance whose client draws its tile.
      * @param worldItem The world item that was removed.
      */
     public worldItemRemoved(worldItem: WorldItem): void {
-        const nearbyPlayers = activeWorld.findNearbyPlayers(worldItem.position, 16, this.instanceId) || [];
-
-        nearbyPlayers.forEach(player => player.outgoingPackets.removeWorldItem(worldItem, worldItem.position));
+        this.playersSyncedWith(worldItem.position).forEach(player => player.outgoingPackets.removeWorldItem(worldItem, worldItem.position));
     }
 
     /**
@@ -451,8 +447,9 @@ export class WorldInstance {
 
     /**
      * The players of this instance whose client holds the tile's chunk: the chunks around a player's own, which
-     * the server sends in full as they come into range. A change to an object goes to all of them, or a client
-     * that is shown the chunk keeps an open door shut, and plans its walks around a door the server has opened.
+     * the server sends in full as they come into range. A change to an object or a ground item goes to all of
+     * them, or a client that is shown the chunk keeps an open door shut, and plans its walks around a door the
+     * server has opened, or keeps showing an item someone has picked up.
      */
     private playersSyncedWith(position: Position): Player[] {
         const chunk = activeWorld.chunkManager.getChunkForWorldPosition(position);
