@@ -40,10 +40,10 @@
                 "style": "slash_sword",
                 "animations": {
                     "attack": {
-                        "slash": 451,
-                        "stab": 412
+                        "slash": 390,
+                        "stab": 386
                     },
-                    "block": 404
+                    "block": 388
                 },
                 "special_attack": {
                     "energy": 25,

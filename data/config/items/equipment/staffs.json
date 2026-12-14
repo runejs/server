@@ -6,7 +6,7 @@
             "groups": ["equipment", "weapon", "main_hand", "staff"],
             "equipment_data": {
                 "equipment_slot": "main_hand",
-                "equipment_type": "two_handed",
+                "equipment_type": "one_handed",
                 "weapon_info": {
                     "style": "magical_staff",
                     "animations": {

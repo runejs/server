@@ -43,7 +43,7 @@
                         "stab": 400,
                         "slash": 451
                     },
-                    "block": 397
+                    "block": 388
                 }
             }
         },
@@ -94,7 +94,7 @@
                         "stab": 400,
                         "slash": 451
                     },
-                    "block": 397
+                    "block": 388
                 },
                 "special_attack": {
                     "energy": 25,

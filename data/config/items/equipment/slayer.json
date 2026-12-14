@@ -139,7 +139,7 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 4,
+                "speed": 5,
                 "stab": 7,
                 "slash": -1,
                 "crush": 25,

@@ -37,13 +37,16 @@
                 "magic_damage": 0
             },
             "weapon_info": {
-                "style": "mace",
+                "style": "hammer",
                 "animations": {
                     "attack": {
-                        "crush": 401,
-                        "stab": 412
+                        "crush": 1665
                     },
-                    "block": 403
+                    "block": 1666
+                },
+                "special_attack": {
+                    "energy": 50,
+                    "key": "rs:granite_maul"
                 }
             }
         },

@@ -41,7 +41,7 @@
                 "attack_range": 3,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 }
@@ -49,7 +49,10 @@
         },
         "metadata": {
             "wikiId": "Bronze_dart",
-            "projectile": { "launch": 232, "travel": 226 }
+            "projectile": {
+                "launch": 232,
+                "travel": 226
+            }
         }
     },
     "rs:iron_dart": {
@@ -93,7 +96,7 @@
                 "attack_range": 3,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 }
@@ -101,7 +104,10 @@
         },
         "metadata": {
             "wikiId": "Iron_dart",
-            "projectile": { "launch": 233, "travel": 227 }
+            "projectile": {
+                "launch": 233,
+                "travel": 227
+            }
         }
     },
     "rs:steel_dart": {
@@ -145,7 +151,7 @@
                 "attack_range": 3,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 }
@@ -153,7 +159,10 @@
         },
         "metadata": {
             "wikiId": "Steel_dart",
-            "projectile": { "launch": 234, "travel": 228 }
+            "projectile": {
+                "launch": 234,
+                "travel": 228
+            }
         }
     },
     "rs:mithril_dart": {
@@ -197,7 +206,7 @@
                 "attack_range": 3,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 }
@@ -205,7 +214,10 @@
         },
         "metadata": {
             "wikiId": "Mithril_dart",
-            "projectile": { "launch": 235, "travel": 229 }
+            "projectile": {
+                "launch": 235,
+                "travel": 229
+            }
         }
     },
     "rs:adamant_dart": {
@@ -249,7 +261,7 @@
                 "attack_range": 3,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 }
@@ -257,7 +269,10 @@
         },
         "metadata": {
             "wikiId": "Adamant_dart",
-            "projectile": { "launch": 236, "travel": 230 }
+            "projectile": {
+                "launch": 236,
+                "travel": 230
+            }
         }
     },
     "rs:rune_dart": {
@@ -301,7 +316,7 @@
                 "attack_range": 3,
                 "animations": {
                     "attack": {
-                        "shoot": 582
+                        "shoot": 929
                     },
                     "block": 424
                 }
@@ -309,7 +324,10 @@
         },
         "metadata": {
             "wikiId": "Rune_dart",
-            "projectile": { "launch": 237, "travel": 231 }
+            "projectile": {
+                "launch": 237,
+                "travel": 231
+            }
         }
     }
 }

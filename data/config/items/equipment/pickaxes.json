@@ -58,8 +58,8 @@
             "weapon_info": {
                 "animations": {
                     "attack": {
-                        "stab": 412,
-                        "crush": 401
+                        "stab": 401,
+                        "crush": 400
                     },
                     "block": 397
                 }
@@ -106,8 +106,8 @@
             "weapon_info": {
                 "animations": {
                     "attack": {
-                        "stab": 412,
-                        "crush": 401
+                        "stab": 401,
+                        "crush": 400
                     },
                     "block": 397
                 }
@@ -154,8 +154,8 @@
             "weapon_info": {
                 "animations": {
                     "attack": {
-                        "stab": 412,
-                        "crush": 401
+                        "stab": 401,
+                        "crush": 400
                     },
                     "block": 397
                 }
@@ -202,8 +202,8 @@
             "weapon_info": {
                 "animations": {
                     "attack": {
-                        "stab": 412,
-                        "crush": 401
+                        "stab": 401,
+                        "crush": 400
                     },
                     "block": 397
                 }
@@ -250,8 +250,8 @@
             "weapon_info": {
                 "animations": {
                     "attack": {
-                        "stab": 412,
-                        "crush": 401
+                        "stab": 401,
+                        "crush": 400
                     },
                     "block": 397
                 }
@@ -298,8 +298,8 @@
             "weapon_info": {
                 "animations": {
                     "attack": {
-                        "stab": 412,
-                        "crush": 401
+                        "stab": 401,
+                        "crush": 400
                     },
                     "block": 397
                 }

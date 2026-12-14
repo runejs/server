@@ -51,7 +51,7 @@
                         "stab": 400,
                         "slash": 451
                     },
-                    "block": 397
+                    "block": 388
                 }
             }
         },
@@ -89,13 +89,13 @@
                 "magic_damage": 0
             },
             "weapon_info": {
-                "style": "slash_sword",
+                "style": "dagger",
                 "animations": {
                     "attack": {
-                        "slash": 451,
-                        "stab": 412
+                        "stab": 386,
+                        "slash": 390
                     },
-                    "block": 404
+                    "block": 388
                 }
             }
         },
@@ -136,10 +136,10 @@
                 "style": "slash_sword",
                 "animations": {
                     "attack": {
-                        "slash": 451,
-                        "stab": 412
+                        "slash": 390,
+                        "stab": 386
                     },
-                    "block": 404
+                    "block": 388
                 }
             }
         },
@@ -180,10 +180,10 @@
                 "style": "slash_sword",
                 "animations": {
                     "attack": {
-                        "slash": 451,
-                        "stab": 412
+                        "slash": 390,
+                        "stab": 386
                     },
-                    "block": 404
+                    "block": 388
                 }
             }
         },
@@ -200,7 +200,7 @@
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
-                "speed": 4,
+                "speed": 5,
                 "stab": 8,
                 "slash": -2,
                 "crush": 16,
@@ -225,7 +225,7 @@
                 "animations": {
                     "attack": {
                         "crush": 401,
-                        "stab": 412
+                        "stab": 400
                     },
                     "block": 403
                 }
