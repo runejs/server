@@ -15,10 +15,10 @@ const SPECIAL_BUTTON = 10;
 const SPECIAL_ENERGY_VARP = 300;
 const LEVEL = 70;
 
-const clickSpecial = async (player: PlayerChannel, time: Lockstep, tab: number): Promise<void> => {
+const clickSpecial = async (player: PlayerChannel, time: Lockstep, tab: number, button = SPECIAL_BUTTON): Promise<void> => {
     await player.openTab(COMBAT_TAB);
     await time.advance(1);
-    await player.click(`widget:${(tab << 16) | SPECIAL_BUTTON}`);
+    await player.click(`widget:${(tab << 16) | button}`);
 };
 
 const goblin = async (player: PlayerChannel) =>
@@ -142,5 +142,53 @@ describe('Rampage, the dragon battleaxe special', () => {
         }
         expect(skills.strength.level).toBe(LEVEL + 10 + Math.floor((4 * Math.floor(LEVEL / 10)) / 4));
         expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(0);
+    });
+});
+
+/**
+ * Chain-hit, the rune thrownaxe's special, in Barbarian Village's multi-way ground: the axe strikes the goblin it
+ * is thrown at and springs to the one beside it, a tenth of the bar for each.
+ */
+describe('Chain-hit, the rune thrownaxe special, among goblins', () => {
+    const RUNE_THROWNAXE = 805;
+    const FIELD = { x: 3080, y: 3424 };
+    let scene: Scene;
+    let player: PlayerChannel;
+    let seen: Observation[];
+    let first: number;
+    let second: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 104 });
+        scene.placePlayer({
+            at: FIELD,
+            skills: { ranged: LEVEL, hitpoints: LEVEL },
+            equipment: { main_hand: { itemId: RUNE_THROWNAXE, amount: 20 } },
+        });
+        first = (await scene.spawnNpc('rs:goblin', { x: FIELD.x + 3, y: FIELD.y })).worldIndex;
+        second = (await scene.spawnNpc('rs:goblin', { x: FIELD.x + 5, y: FIELD.y + 1 })).worldIndex;
+        let time: Lockstep;
+        ({ player, time } = await scene.begin());
+        await clickSpecial(player, time, 91, 8);
+        const target = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.index === first)!;
+        await player.click(target.ref, 'Attack');
+        seen = (await time.until({ observation: 'self.animation', where: { id: 1068 }, maxTicks: 8 })).observations;
+        seen.push(...(await time.advance(6)).observations);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is thrown with its own animation, which the client knows', async () => {
+        expect((await player.animation(1068)).exists).toBe(true);
+        expect(seen.some(observation => observation.type === 'self.animation' && observation.id === 1068)).toBe(true);
+    });
+
+    it('strikes both goblins, a tenth of the bar each', async () => {
+        for (const index of [first, second]) {
+            expect(seen.some(observation => observation.type === 'npc.hit' && observation.index === index)).toBe(true);
+        }
+        expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(800);
     });
 });

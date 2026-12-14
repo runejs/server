@@ -120,5 +120,323 @@
                 }
             }
         ]
+    },
+    "rs:bronze_spear": {
+        "game_id": 1237,
+        "examine": "A bronze tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "spear"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 5,
+                "slash": 5,
+                "crush": 5,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 6,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_spear"
+        }
+    },
+    "rs:iron_spear": {
+        "game_id": 1239,
+        "examine": "An iron tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "spear"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 8,
+                "slash": 8,
+                "crush": 8,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_spear"
+        }
+    },
+    "rs:steel_spear": {
+        "game_id": 1241,
+        "examine": "A steel tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "spear"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 12,
+                "slash": 12,
+                "crush": 12,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 12,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_spear"
+        }
+    },
+    "rs:mithril_spear": {
+        "game_id": 1243,
+        "examine": "A mithril tipped spear.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "spear"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 20
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 17,
+                "slash": 17,
+                "crush": 17,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 18,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_spear"
+        }
+    },
+    "rs:adamant_spear": {
+        "game_id": 1245,
+        "examine": "An adamantite tipped spear.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "spear"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 24,
+                "slash": 24,
+                "crush": 24,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 28,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_spear"
+        }
+    },
+    "rs:rune_spear": {
+        "game_id": 1247,
+        "examine": "A rune tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "spear"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 36,
+                "slash": 36,
+                "crush": 36,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 42,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_spear"
+        }
     }
 }

@@ -1,0 +1,342 @@
+{
+    "rs:bronze_thrownaxe": {
+        "game_id": 800,
+        "examine": "A finely balanced throwing axe.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "thrownaxe"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 4
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 5,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 4,
+                "animations": {
+                    "attack": {
+                        "shoot": 929
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2706
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_thrownaxe",
+            "projectile": {
+                "launch": 43,
+                "travel": 36
+            }
+        }
+    },
+    "rs:iron_thrownaxe": {
+        "game_id": 801,
+        "examine": "A finely balanced throwing axe.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "thrownaxe"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 5
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 7,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 4,
+                "animations": {
+                    "attack": {
+                        "shoot": 929
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2706
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_thrownaxe",
+            "projectile": {
+                "launch": 42,
+                "travel": 35
+            }
+        }
+    },
+    "rs:steel_thrownaxe": {
+        "game_id": 802,
+        "examine": "A finely balanced throwing axe.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "thrownaxe"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 11,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 4,
+                "animations": {
+                    "attack": {
+                        "shoot": 929
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2706
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_thrownaxe",
+            "projectile": {
+                "launch": 44,
+                "travel": 37
+            }
+        }
+    },
+    "rs:mithril_thrownaxe": {
+        "game_id": 803,
+        "examine": "A finely balanced throwing axe.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "thrownaxe"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 20
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 12
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 16,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 4,
+                "animations": {
+                    "attack": {
+                        "shoot": 929
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2706
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_thrownaxe",
+            "projectile": {
+                "launch": 45,
+                "travel": 38
+            }
+        }
+    },
+    "rs:adamant_thrownaxe": {
+        "game_id": 804,
+        "examine": "A finely balanced throwing axe.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "thrownaxe"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 17
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 23,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 4,
+                "animations": {
+                    "attack": {
+                        "shoot": 929
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2706
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_thrownaxe",
+            "projectile": {
+                "launch": 46,
+                "travel": 39
+            }
+        }
+    },
+    "rs:rune_thrownaxe": {
+        "game_id": 805,
+        "examine": "A finely balanced throwing axe.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "thrownaxe"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 26
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 36,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "attack_range": 4,
+                "animations": {
+                    "attack": {
+                        "shoot": 929
+                    },
+                    "block": 424
+                },
+                "attack_sound": 2706,
+                "special_attack": {
+                    "energy": 10,
+                    "key": "rs:rune_thrownaxe"
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_thrownaxe",
+            "projectile": {
+                "launch": 48,
+                "travel": 41
+            }
+        }
+    }
+}

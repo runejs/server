@@ -47,6 +47,7 @@ const cases: Array<[string, WeaponCase]> = [
     ['rune halberd', { weapon: 3202, tab: 84, animation: 440, speed: 7, sound: 2562 }],
     ['rune pickaxe', { weapon: 1275, tab: 83, animation: 401, speed: 5, sound: 2498 }],
     ['leaf-bladed spear', { weapon: 4158, tab: 87, animation: 2080, speed: 5, sound: 2562 }],
+    ['rune spear', { weapon: 1247, tab: 87, animation: 428, speed: 6, sound: 2562 }],
     ['dragon spear', { weapon: 1249, tab: 87, animation: 381, speed: 6, sound: 2562 }],
     ['abyssal whip', { weapon: 4151, tab: 93, animation: 1658, speed: 4, sound: 2720 }],
     ['fire battlestaff', { weapon: 1393, tab: 90, animation: 419, speed: 5, sound: 2560 }],
@@ -58,6 +59,8 @@ const cases: Array<[string, WeaponCase]> = [
         { weapon: 9185, ammunition: { itemId: 9144, amount: 50 }, tab: 79, animation: 4230, speed: 6, sound: 2695 },
     ],
     ['mystic fire staff', { weapon: 1401, tab: 90, animation: 419, speed: 5, sound: 2560 }],
+    ['rune knives', { weapon: 868, tab: 91, animation: 929, speed: 3, sound: 2707 }],
+    ['rune thrownaxes', { weapon: 805, tab: 91, animation: 929, speed: 5, sound: 2706 }],
     ['bronze darts', { weapon: 806, tab: 91, animation: 929, speed: 3, sound: 2696 }],
     ['bronze javelins', { weapon: 825, tab: 91, animation: 929, speed: 6, sound: 2699 }],
 ];
