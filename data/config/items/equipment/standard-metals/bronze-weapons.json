@@ -57,7 +57,19 @@
         },
         "metadata": {
             "wikiId": "Bronze_dagger"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1221,
+                "examine": "This dagger is poisoned.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:bronze_sword": {
         "game_id": 1277,

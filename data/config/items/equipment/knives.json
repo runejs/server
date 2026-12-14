@@ -53,7 +53,19 @@
                 "launch": 220,
                 "travel": 213
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 871,
+                "examine": "A finely balanced throwing knife.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:bronze_knife": {
         "game_id": 864,
@@ -109,7 +121,19 @@
                 "launch": 219,
                 "travel": 212
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 870,
+                "examine": "A finely balanced throwing knife.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:steel_knife": {
         "game_id": 865,
@@ -165,7 +189,19 @@
                 "launch": 221,
                 "travel": 214
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 872,
+                "examine": "A finely balanced throwing knife.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:mithril_knife": {
         "game_id": 866,
@@ -221,7 +257,19 @@
                 "launch": 223,
                 "travel": 216
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 873,
+                "examine": "A finely balanced throwing knife.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:adamant_knife": {
         "game_id": 867,
@@ -277,7 +325,19 @@
                 "launch": 224,
                 "travel": 217
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 875,
+                "examine": "A finely balanced throwing knife.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:rune_knife": {
         "game_id": 868,
@@ -333,7 +393,19 @@
                 "launch": 225,
                 "travel": 218
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 876,
+                "examine": "A finely balanced throwing knife.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:black_knife": {
         "game_id": 869,
@@ -389,6 +461,18 @@
                 "launch": 222,
                 "travel": 215
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 874,
+                "examine": "A finely balanced throwing knife.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     }
 }

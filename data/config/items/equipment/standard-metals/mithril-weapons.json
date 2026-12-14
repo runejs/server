@@ -101,7 +101,19 @@
         },
         "metadata": {
             "wikiId": "Mithril_dagger"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1225,
+                "examine": "A poisoned Mithril dagger.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:mithril_sword": {
         "game_id": 1285,

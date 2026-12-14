@@ -172,7 +172,19 @@
         },
         "metadata": {
             "wikiId": "Bronze_spear"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1251,
+                "examine": "A bronze tipped spear.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:iron_spear": {
         "game_id": 1239,
@@ -225,7 +237,19 @@
         },
         "metadata": {
             "wikiId": "Iron_spear"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1253,
+                "examine": "An iron tipped spear.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:steel_spear": {
         "game_id": 1241,
@@ -278,7 +302,19 @@
         },
         "metadata": {
             "wikiId": "Steel_spear"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1255,
+                "examine": "A steel tipped spear.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:mithril_spear": {
         "game_id": 1243,
@@ -331,7 +367,19 @@
         },
         "metadata": {
             "wikiId": "Mithril_spear"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1257,
+                "examine": "A mithril tipped spear.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:adamant_spear": {
         "game_id": 1245,
@@ -384,7 +432,19 @@
         },
         "metadata": {
             "wikiId": "Adamant_spear"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1259,
+                "examine": "An adamantite tipped spear.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:rune_spear": {
         "game_id": 1247,
@@ -437,6 +497,18 @@
         },
         "metadata": {
             "wikiId": "Rune_spear"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1261,
+                "examine": "A rune tipped spear.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     }
 }

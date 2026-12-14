@@ -101,7 +101,19 @@
         },
         "metadata": {
             "wikiId": "Iron_dagger"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1219,
+                "examine": "The blade is covered with poison.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:iron_sword": {
         "game_id": 1279,

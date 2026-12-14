@@ -57,7 +57,19 @@
         },
         "metadata": {
             "wikiId": "Rune_dagger"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1229,
+                "examine": "The blade is covered with a nasty poison.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:rune_sword": {
         "game_id": 1289,
