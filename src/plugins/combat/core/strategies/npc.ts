@@ -1,5 +1,6 @@
 import type { NpcAttackAction, NpcAttackReplacement } from '@engine/action/pipe/npc-attack.action';
 import { findItem } from '@engine/config/config-handler';
+import type { NpcAttackConfig } from '@engine/config/npc-config';
 import { random, randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
@@ -11,6 +12,7 @@ import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesT
 import { applySpellEffects, isDrained } from '../effects';
 import { magicHitDelay, rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
+import { chooseAttack, farthestReach, npcAttacksOf } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import { npcSoundsOf, playFightSound } from '../sounds';
 import { fireProjectile } from '../projectiles';
@@ -48,20 +50,20 @@ export const retaliationDelay = (npc: Npc): number => Math.floor((npcDetailsOf(n
  * An NPC's shot: the launch graphic over it, the projectile to every player in view, the hit queued for the
  * flight with the block timed to its arrival, and now and then what it shot falling at the target's feet.
  */
-const shoot = async (npc: Npc, target: Actor): Promise<void> => {
+const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const combat = npcDetailsOf(npc)?.combat;
     const distance = distanceToFootprint(npc, target);
     const delay = rangedHitDelay(distance);
-    if (combat?.projectile?.launch !== undefined) {
-        npc.playGraphics({ id: combat.projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
+    if (attack.projectile?.launch !== undefined) {
+        npc.playGraphics({ id: attack.projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
     }
-    if (combat?.projectile) {
-        fireProjectile(npc, target, combat.projectile.travel, distance);
+    if (attack.projectile) {
+        fireProjectile(npc, target, attack.projectile.travel, distance);
     }
     const struck = target.position.copy();
     const hit = await resolveSwing(npc, target, npcRangedRoll(npc), 'ranged', delay);
     hit.poison = combat?.poisonSeverity;
-    const ammunition = combat?.ammunition ? findItem(combat.ammunition) : null;
+    const ammunition = attack.ammunition ? findItem(attack.ammunition) : null;
     if (ammunition) {
         hit.landed = () => {
             if (random() < AMMUNITION_DROP_CHANCE) {
@@ -84,9 +86,8 @@ const IMPACT_HEIGHT = 124;
  * for the flight with the impact on the target, or the splash and no splat when the roll fails. A curse or a
  * binding takes at once on a successful roll, and is not cast at all while the target is still under one.
  */
-const castSpell = async (npc: Npc, target: Actor): Promise<void> => {
-    const combat = npcDetailsOf(npc)?.combat;
-    const spell = combat?.spell ? spellByKey(combat.spell) : undefined;
+const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
+    const spell = attack.spell ? spellByKey(attack.spell) : undefined;
     if (!spell) {
         return;
     }
@@ -119,7 +120,8 @@ const castSpell = async (npc: Npc, target: Actor): Promise<void> => {
  */
 export const npcStrategy = (npc: Npc): AttackStrategy => {
     const details = npcDetailsOf(npc);
-    const range = details?.combat?.attackRange ?? 1;
+    const attacks = npcAttacksOf(npc);
+    const range = farthestReach(attacks);
     // How far from its spawn an NPC will pursue: its wander radius and a little, as the game defaults it
     const maxRange = details?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
     const speed = details?.offensiveStats?.speed || DEFAULT_NPC_SPEED;
@@ -191,9 +193,11 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 }
                 return;
             }
-            if (details?.combat?.type === 'magic') {
-                attacker.playAnimation(animations.length > 0 ? animations[0] : CAST_ANIMATION);
-                await castSpell(npc, target);
+            // Of the ways it attacks, one that reaches: the reach check that let this turn through found one
+            const attack = chooseAttack(npc, target, attacks) ?? attacks[0];
+            if (attack.type === 'magic') {
+                attacker.playAnimation(attack.animation ?? (animations.length > 0 ? animations[0] : CAST_ANIMATION));
+                await castSpell(npc, target, attack);
                 return;
             }
             // A dragon that keeps its distance breathes, and may close in for the next turn; up close it may back
@@ -215,15 +219,17 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 breathe(npc, target);
                 return;
             }
-            if (animations.length > 0) {
+            if (attack.animation !== undefined) {
+                attacker.playAnimation(attack.animation);
+            } else if (animations.length > 0) {
                 attacker.playAnimation(animations[randomBetween(0, animations.length - 1)]);
             }
             playFightSound([target], npcSoundsOf(npc).attack);
-            if (details?.combat?.type === 'ranged') {
-                await shoot(npc, target);
+            if (attack.type === 'ranged') {
+                await shoot(npc, target, attack);
                 return;
             }
-            const hit = await resolveMelee(attacker, target, npcMeleeRoll(npc));
+            const hit = await resolveMelee(attacker, target, npcMeleeRoll(npc, attack.attackType));
             hit.poison = details?.combat?.poisonSeverity;
             queueHit(target, hit);
             showBlock(target);

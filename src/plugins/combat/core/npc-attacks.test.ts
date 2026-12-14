@@ -1,0 +1,51 @@
+import type { NpcAttackConfig } from '@engine/config/npc-config';
+import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
+import { chooseAttack, farthestReach } from './npc-attacks';
+
+let roll = 0;
+const rolls: number[] = [];
+jest.mock('@engine/util/rng', () => ({
+    random: () => {
+        rolls.push(roll);
+        return roll;
+    },
+}));
+// Within reach when the attack reaches at least as far as the target stands
+let distance = 1;
+jest.mock('./reach', () => ({ withinMeleeReach: (_npc: unknown, _target: unknown, range: number) => range >= distance }));
+jest.mock('./npc-details', () => ({ npcDetailsOf: () => null }));
+
+const npc = {} as Npc;
+const target = {} as Actor;
+const bite: NpcAttackConfig = { type: 'melee', attackType: 'stab', attackRange: 1, weight: 3 };
+const bolt: NpcAttackConfig = { type: 'magic', attackType: 'magic', attackRange: 8, spell: 'rs:fire_strike', weight: 1 };
+
+describe('an NPC with more than one way to attack', () => {
+    beforeEach(() => {
+        rolls.length = 0;
+    });
+
+    it('reaches as far as its farthest attack', () => {
+        expect(farthestReach([bite, bolt])).toBe(8);
+    });
+
+    it('casts from afar, the only way that reaches, without rolling for it', () => {
+        distance = 5;
+        expect(chooseAttack(npc, target, [bite, bolt])).toBe(bolt);
+        expect(rolls).toEqual([]);
+    });
+
+    it('picks by weight when both reach', () => {
+        distance = 1;
+        roll = 0.5;
+        expect(chooseAttack(npc, target, [bite, bolt])).toBe(bite);
+        roll = 0.8;
+        expect(chooseAttack(npc, target, [bite, bolt])).toBe(bolt);
+    });
+
+    it('has nothing when no attack reaches', () => {
+        distance = 9;
+        expect(chooseAttack(npc, target, [bite, bolt])).toBeNull();
+    });
+});
