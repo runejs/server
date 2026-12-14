@@ -7,6 +7,9 @@ import { logger } from '@runejs/common';
 import { type QuestActor, applyEffects, conditionHolds, conditionsHold, effectsBlocked } from './rules';
 import type { Beat, CastMember, Line, Option, Trigger } from './schema';
 import { type DynamicQuestState, questState, recordPlayed } from './state';
+import { forgetTurned, markTurned } from './turned';
+import { triggerRole } from './context';
+import { turnOn } from '../../combat/core/turn-on';
 import type { DynamicQuest } from './store';
 
 /**
@@ -29,6 +32,9 @@ export const loggingFrontierSink: FrontierSink = {
     prefetch: () => undefined,
 };
 
+/** What a beaten cast member says when nobody has written what it says on being beaten. */
+const YIELD_LINE = 'Enough! I yield. Let me catch my breath.';
+
 /** What a cast member says when an option leads to a beat nobody has written yet. */
 const FRONTIER_LINE = 'Hmm. Let me think on that. Come back to me in a little while.';
 
@@ -44,14 +50,16 @@ export const runTrigger = async (
     frontiers: FrontierSink = loggingFrontierSink,
 ): Promise<void> => {
     const state = questState(player, quest.id);
-    const actor = playerActor(player, quest.id);
-    const beat = quest.triggerBeat(state.act, trigger, condition => conditionHolds(quest, state, actor, condition));
+    const role = triggerRole(trigger);
     const member = castFor(quest, trigger);
+    const actor = playerActor(player, quest.id, npc && member ? { npc, role, castKey: member.npc } : undefined);
+    const beat = quest.triggerBeat(state.act, trigger, condition => conditionHolds(quest, state, actor, condition));
 
     if (!beat) {
         frontiers.reached({ quest: quest.id, kind: 'trigger', act: state.act, trigger, flags: [...state.flags] }, player, state);
-        if ('talk' in trigger && npc && member) {
-            await dialogue([player, speaker(npc, member)], [npcLine(Emote.GENERIC, member.idle)]);
+        if (npc && member && ('talk' in trigger || 'defeat' in trigger)) {
+            const line = 'talk' in trigger ? member.idle : YIELD_LINE;
+            await dialogue([player, speaker(npc, member)], [npcLine(Emote.GENERIC, line)]);
         }
         return;
     }
@@ -157,11 +165,17 @@ const toDialogueLine = (line: Line) => {
 
 const speaker = (npc: Npc, member: CastMember) => ({ npc, key: 'npc', name: member.name });
 
-const castFor = (quest: DynamicQuest, trigger: Trigger): CastMember | undefined =>
-    quest.cast('talk' in trigger ? trigger.talk : 'kill' in trigger ? trigger.kill : trigger.on);
+const castFor = (quest: DynamicQuest, trigger: Trigger): CastMember | undefined => quest.cast(triggerRole(trigger));
 
-/** The player as the rules see them, in one quest. */
-export const playerActor = (player: Player, questId: string): QuestActor => {
+/** The cast member the player is dealing with in a beat, for the effects that act on it. */
+export interface Counterpart {
+    npc: Npc;
+    role: string;
+    castKey: string;
+}
+
+/** The player as the rules see them, in one quest, dealing with `counterpart` when there is one. */
+export const playerActor = (player: Player, questId: string, counterpart?: Counterpart): QuestActor => {
     const gameId = (itemKey: string): number | null => findItem(itemKey)?.gameId ?? null;
     return {
         itemAmount: itemKey => {
@@ -209,6 +223,17 @@ export const playerActor = (player: Player, questId: string): QuestActor => {
             }
         },
         setProgress: progress => player.setQuestProgress(questId, progress),
+        fight: as => {
+            if (!counterpart) {
+                logger.warn(`[dynamic quests] a fight effect in ${questId} with no cast member present`);
+                return;
+            }
+            markTurned(counterpart.npc, { quest: questId, role: counterpart.role, castKey: counterpart.castKey });
+            if (!turnOn(counterpart.npc, player, { as })) {
+                forgetTurned(counterpart.npc);
+                logger.warn(`[dynamic quests] ${counterpart.castKey} in ${questId} could not fight${as ? ` as ${as}` : ''}`);
+            }
+        },
         message: text => player.outgoingPackets.chatboxMessage(text),
     };
 };

@@ -1,5 +1,6 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
+import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findItem, findNpc } from '@engine/config/config-handler';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
@@ -18,6 +19,8 @@ import { conditionHolds } from './rules';
 import type { Trigger } from './schema';
 import { type FrontierRecord, QuestService } from './service';
 import { questState } from './state';
+import { forgetTurned, turnedCastMember } from './turned';
+import { standDown } from '../../combat/core/turn-on';
 import type { DynamicQuest } from './store';
 
 /**
@@ -155,6 +158,32 @@ const use: itemOnNpcActionHandler = ({ player, npc, item }) => {
     void answer(player, npc.key, role => ({ use: itemKey, on: role }), npc);
 };
 
+/**
+ * A cast member beaten in a fight yields instead of dying: always when a quest turned it on the player (the story
+ * must not lose it), and otherwise only when a defeat beat answers for this player, so that a cast member who is a
+ * fighter by nature can still be killed and answer a kill beat.
+ */
+const defeat: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
+    if (!killer || !isPlayer(killer)) {
+        return;
+    }
+    const turned = turnedCastMember(npc);
+    const castKey = turned?.castKey ?? npc.key;
+    const casting = questsCasting(killer, castKey);
+    if (casting.length === 0) {
+        return;
+    }
+    const answered = casting.some(({ quest, role }) => quest.triggerBeat(questState(killer, quest.id).act, { defeat: role }, () => true));
+    if (!turned && !answered) {
+        return;
+    }
+
+    spare();
+    standDown(npc, killer, { as: npc.key !== castKey ? castKey : undefined });
+    forgetTurned(npc);
+    await answer(killer, castKey, role => ({ defeat: role }), npc);
+};
+
 const kill: npcDeathActionHandler = async ({ npc, killer }) => {
     if (!killer || !isPlayer(killer)) {
         return;
@@ -244,6 +273,8 @@ export default {
             : [
                   { type: 'npc_interaction', npcs: castKeys, options: 'talk-to', walkTo: true, handler: talk },
                   { type: 'npc_death', npcs: castKeys, handler: kill },
+                  // No key filter: a cast member a quest turned has another NPC's key while it fights.
+                  { type: 'npc_defeat', handler: defeat },
                   ...(usedItemIds.length === 0
                       ? []
                       : [{ type: 'item_on_npc', npcs: castKeys, itemIds: usedItemIds, walkTo: true, handler: use }]),

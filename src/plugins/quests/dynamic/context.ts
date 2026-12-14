@@ -43,7 +43,7 @@ const RULES = [
     'Answer with one beat. Its entry must be exactly the entry given here.',
     'Speakers: "npc" is the cast member of this role, "player" the player, "text" a narration box. Keep each line under about 150 characters; 2 to 6 lines is usual.',
     'Options (2 to 5) are what the player can say next. An option with "goto" leads to an existing beat: prefer that when the story converges. An option with neither "goto" nor "end" becomes a new frontier that a game master writes when a player picks it.',
-    'Effects: only the saga\'s own items can be given. "act" may only move the quest one act forward, and "complete" only end it from the last act.',
+    'Effects: only the saga\'s own items can be given. "act" may only move the quest one act forward, and "complete" only end it from the last act. "fight" makes the cast member attack the player (as "as", an NPC that can fight, when it cannot): the beat must have no options, since the fight ends the conversation, and the player beating it is the "defeat" trigger, where it yields.',
     'A trigger beat\'s "when" lists what the beat depends on. Anything that changes what the beat says or does must be a condition there or in an earlier beat\'s flags, never something only this player happened to do. Wording may be coloured by the path; logic may not.',
     "Keep to the saga's premise, tone and rules. Never contradict a beat in the path.",
     'Homage and parody are welcome: references, in-jokes, short iconic quotes. No long verbatim passages, no retold copyrighted plots, no copyrighted character playing themselves.',
@@ -87,6 +87,10 @@ export const contextFor = (quest: DynamicQuest, record: FrontierRecord): Context
     };
 };
 
+/** The cast role a trigger concerns. */
+export const triggerRole = (trigger: Trigger): string =>
+    'talk' in trigger ? trigger.talk : 'kill' in trigger ? trigger.kill : 'defeat' in trigger ? trigger.defeat : trigger.on;
+
 /** The cast role a frontier belongs to: who answers it. */
 export const frontierRole = (quest: DynamicQuest, frontier: Frontier): string | null =>
     frontier.kind === 'option' ? roleOf(quest, quest.beat(frontier.beat), undefined) : roleOf(quest, undefined, frontier.trigger);
@@ -94,7 +98,7 @@ export const frontierRole = (quest: DynamicQuest, frontier: Frontier): string | 
 /** The cast role a beat answers: its trigger's, or for a continuation, the role of the beat it follows. */
 const roleOf = (quest: DynamicQuest, beat: Beat | undefined, trigger: Trigger | undefined): string | null => {
     if (trigger) {
-        return 'talk' in trigger ? trigger.talk : 'kill' in trigger ? trigger.kill : trigger.on;
+        return triggerRole(trigger);
     }
 
     const seen = new Set<string>();

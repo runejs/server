@@ -117,6 +117,10 @@ export class DynamicQuest {
             return `kill:${trigger.kill}`;
         }
 
+        if ('defeat' in trigger) {
+            return `defeat:${trigger.defeat}`;
+        }
+
         return `use:${this.itemKey(trigger.use)}>${trigger.on}`;
     }
 }

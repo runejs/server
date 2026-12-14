@@ -97,6 +97,8 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
             checkRole(where, trigger.talk);
         } else if ('kill' in trigger) {
             checkRole(where, trigger.kill);
+        } else if ('defeat' in trigger) {
+            checkRole(where, trigger.defeat);
         } else {
             checkRole(where, trigger.on);
             checkItem(where, trigger.use);
@@ -113,6 +115,8 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
                 error(where, `act ${effect.act} does not exist`);
             } else if ('complete' in effect && !endings.has(effect.complete)) {
                 error(where, `${effect.complete} is not one of the saga's endings`);
+            } else if ('fight' in effect && effect.as && !catalog.npcExists(effect.as)) {
+                error(where, `${effect.as} is not a configured NPC`);
             }
         }
     };
@@ -167,6 +171,16 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
         checkEffects(where, beat.effects);
         checkOptions(beat, quest, error, warning, checkConditions);
 
+        if ((beat.effects ?? []).some(effect => 'fight' in effect)) {
+            if (beat.options?.length) {
+                error(where, 'a beat that starts a fight cannot offer options: the fight ends the conversation');
+            }
+            const root = rootTrigger(quest, beat);
+            if (root && ('kill' in root || 'defeat' in root)) {
+                error(where, 'a fight needs the cast member standing there; it cannot follow a kill or a defeat');
+            }
+        }
+
         const answersKill = 'on' in entry && 'kill' in entry.on;
         if (answersKill && beat.lines.some(line => line.who === 'npc')) {
             error(where, 'answers a kill with an NPC line, but the NPC is dead: use text or player lines');
@@ -208,6 +222,20 @@ function checkOptions(
         }
     }
 }
+
+/** The trigger a beat's conversation started from: its own, or that of the beat it follows. */
+const rootTrigger = (quest: DynamicQuest, beat: Beat): Trigger | null => {
+    const seen = new Set<string>();
+    let current: Beat | undefined = beat;
+    while (current && !seen.has(current.id)) {
+        seen.add(current.id);
+        if ('on' in current.entry) {
+            return current.entry.on;
+        }
+        current = quest.beat(current.entry.after.beat);
+    }
+    return null;
+};
 
 const conditionsKey = (conditions: Condition[] | undefined): string =>
     (conditions ?? [])

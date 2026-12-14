@@ -63,6 +63,11 @@ export const Effect = z.union([
     /** Moves the quest to an act. Act 1 starts the quest. */
     z.strictObject({ act: z.int().min(1) }),
     z.strictObject({ complete: LocalId }),
+    /**
+     * The cast member the player is dealing with attacks them, first becoming `as` (an NPC that can fight) when it
+     * cannot. Beating it is the `defeat` trigger: it yields rather than dies.
+     */
+    z.strictObject({ fight: z.literal(true), as: ConfigKey.optional() }),
 ]);
 export type Effect = z.infer<typeof Effect>;
 
@@ -89,6 +94,8 @@ export const Trigger = z.union([
     z.strictObject({ talk: LocalId }),
     z.strictObject({ use: ItemRef, on: LocalId }),
     z.strictObject({ kill: LocalId }),
+    /** The player beat the cast member in a fight. It yields, back as itself, and this beat plays. */
+    z.strictObject({ defeat: LocalId }),
 ]);
 export type Trigger = z.infer<typeof Trigger>;
 

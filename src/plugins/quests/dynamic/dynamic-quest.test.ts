@@ -87,6 +87,7 @@ const fakeActor = (inventory: Record<string, number> = {}, slots = 28): QuestAct
         take: (key, count) => (inventory[key] = (inventory[key] ?? 0) - count),
         setProgress: value => progress.push(value),
         message: () => undefined,
+        fight: () => undefined,
     };
 };
 
@@ -158,6 +159,46 @@ describe('dynamic quest validation', () => {
         ]);
     });
 
+    test('a fight needs the cast member present, ends the conversation, and turns into an NPC that exists', () => {
+        const fights = [
+            ...beats,
+            beat({ id: 'duel', entry: { on: { talk: 'thief' }, acts: [2] }, effects: [{ fight: true, as: 'rs:test_knight' }] }),
+            beat({
+                id: 'duel_talk',
+                entry: { on: { talk: 'thief' }, acts: [1], when: [{ flag: 'x' }] },
+                effects: [{ fight: true, as: 'rs:no_such_npc' }],
+                options: [
+                    { id: 'a', text: 'A', end: true },
+                    { id: 'b', text: 'B', end: true },
+                ],
+            }),
+            beat({
+                id: 'after_kill',
+                entry: { on: { kill: 'seneschal' }, acts: [2] },
+                lines: [{ who: 'text', text: 'It stirs.' }],
+                effects: [{ fight: true }],
+            }),
+            beat({ id: 'yielded', entry: { on: { defeat: 'thief' }, acts: [2] } }),
+            beat({ id: 'ghost_yield', entry: { on: { defeat: 'merlin' } } }),
+        ];
+        const messages = validateQuest(new DynamicQuest(saga, fights), catalog)
+            .filter(finding => finding.severity === 'error')
+            .map(finding => `${finding.where}: ${finding.message}`);
+
+        expect(messages).toEqual([
+            'beat duel_talk: rs:no_such_npc is not a configured NPC',
+            'beat duel_talk: a beat that starts a fight cannot offer options: the fight ends the conversation',
+            'beat after_kill: a fight needs the cast member standing there; it cannot follow a kill or a defeat',
+            'beat ghost_yield: merlin is not a cast role',
+        ]);
+    });
+
+    test('a defeat beat is found like any trigger', () => {
+        const quest = new DynamicQuest(saga, [...beats, beat({ id: 'yielded', entry: { on: { defeat: 'thief' }, acts: [2] } })]);
+        expect(quest.triggerBeat(2, { defeat: 'thief' }, () => true)?.id).toBe('yielded');
+        expect(quest.triggerBeat(1, { defeat: 'thief' }, () => true)).toBeNull();
+    });
+
     test('two beats claiming the same entry are an error, so the graph never depends on load order', () => {
         const twice = [...beats, beat({ id: 'waiting_again', entry: { on: { talk: 'seneschal' }, acts: [1] } })];
         const errors = validateQuest(new DynamicQuest(saga, twice), catalog).filter(finding => finding.severity === 'error');
@@ -185,6 +226,13 @@ describe('dynamic quest rules', () => {
         expect(actor.itemAmount('rs:test_shard')).toBe(0);
         expect(state.ending).toBe('restored');
         expect(actor.progress).toEqual([1, 'complete']);
+    });
+
+    test('a fight effect turns the cast member on the player', () => {
+        const fought: (string | undefined)[] = [];
+        const actor = { ...fakeActor(), fight: (as?: string) => fought.push(as) };
+        applyEffects(quest, freshState(), actor, [{ setFlag: 'challenged' }, { fight: true, as: 'rs:test_knight' }]);
+        expect(fought).toEqual(['rs:test_knight']);
     });
 
     test('effects are all or nothing: a full inventory or a missing item blocks them', () => {
