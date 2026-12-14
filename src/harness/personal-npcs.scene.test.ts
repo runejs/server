@@ -12,7 +12,7 @@ describe('an NPC for one player', () => {
     const FIRST = { x: 3222, y: 3218 };
     const SECOND = { x: 3224, y: 3218 };
     const KNIGHT_AT = new Position(3223, 3220, 0);
-    const GAWAIN = 240;
+    const KNIGHT = 243;
     const SHOUT = 'Only you can hear me.';
 
     let scene: Scene;
@@ -28,8 +28,8 @@ describe('an NPC for one player', () => {
     let talk: string[];
     let presentAfterLogout: boolean;
 
-    const seesGawain = async (channel: PlayerChannel) =>
-        (await channel.look(8)).entities.some(entity => entity.type === 'npc' && entity.id === GAWAIN);
+    const seesKnight = async (channel: PlayerChannel) =>
+        (await channel.look(8)).entities.some(entity => entity.type === 'npc' && entity.id === KNIGHT);
     const overheads = (observations: Observation[]) =>
         observations.filter(o => o.type === 'npc.chat').map(o => String((o as { text?: unknown }).text));
 
@@ -43,20 +43,20 @@ describe('an NPC for one player', () => {
         time = begun.time;
 
         const owner = scene.world.findPlayer(scene.username)!;
-        const gawain = await scene.world.spawnNpc('rs:sir_gawain', KNIGHT_AT, 'SOUTH', 0, owner.personalInstance, { respawn: false });
+        const knight = await scene.world.spawnNpc('rs:sir_tristram', KNIGHT_AT, 'SOUTH', 0, owner.personalInstance, { respawn: false });
         await time.advanceAll(2);
 
-        ownerSees = await seesGawain(player);
-        otherSees = await seesGawain(second);
-        ownerTruthKnows = scene.truthOf(scene.username).npcs.some(npc => npc.key === 'rs:sir_gawain');
-        otherTruthKnows = scene.truthOf(scene.secondUsername).npcs.some(npc => npc.key === 'rs:sir_gawain');
+        ownerSees = await seesKnight(player);
+        otherSees = await seesKnight(second);
+        ownerTruthKnows = scene.truthOf(scene.username).npcs.some(npc => npc.key === 'rs:sir_tristram');
+        otherTruthKnows = scene.truthOf(scene.secondUsername).npcs.some(npc => npc.key === 'rs:sir_tristram');
 
-        gawain.say(SHOUT);
+        knight.say(SHOUT);
         const [toOwner, toOther] = await time.advanceAll(2);
         ownerHeard = overheads(toOwner);
         otherHeard = overheads(toOther);
 
-        const ref = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.id === GAWAIN)!.ref;
+        const ref = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.id === KNIGHT)!.ref;
         await player.click(ref, 'Talk-to');
         talk = (await time.advance(4)).observations
             .filter(o => o.type === 'message.ReceiveChatboxMessage')
@@ -64,7 +64,7 @@ describe('an NPC for one player', () => {
 
         owner.logout();
         await time.advanceAll(2);
-        presentAfterLogout = scene.world.npcList.some(npc => npc && npc.uuid === gawain.uuid);
+        presentAfterLogout = scene.world.npcList.some(npc => npc && npc.uuid === knight.uuid);
     }, 240_000);
 
     afterAll(async () => {
@@ -87,8 +87,8 @@ describe('an NPC for one player', () => {
     });
 
     it('answers its owner under its config key', () => {
-        // No plugin talks for Gawain; the fallback names the key the hooks match on
-        expect(talk.join('\n')).toContain('rs:sir_gawain');
+        // No plugin talks for Sir Tristram (Gawain is in a quest's cast); the fallback names the key the hooks match on
+        expect(talk.join('\n')).toContain('rs:sir_tristram');
     });
 
     it('leaves when its owner logs out', () => {
