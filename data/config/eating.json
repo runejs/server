@@ -1,0 +1,180 @@
+{
+    "___source": "2004scape's consume_messages.dbrow and consume.rs2. first and second are a food's two lines (null: none; absent: \"You eat the <name>.\" and nothing); healedFirst replaces first, and healed is the second line, when the food restored hitpoints (null: none; absent: \"It heals some health.\"); said speaks second aloud. ticks is how soon the next bite may follow, where it is not three.",
+    "rs:cabbage": {
+        "first": "You eat the cabbage. Yuck!",
+        "healed": "It heals some health anyway."
+    },
+    "rs:anchovies": {
+        "healed": "They heal some health."
+    },
+    "rs:shrimps": {
+        "healed": "They heal some health."
+    },
+    "rs:ugthanki_kebab": {
+        "second": "Yum!",
+        "said": true
+    },
+    "rs:pumpkin": {
+        "healed": null
+    },
+    "rs:easter_egg": {
+        "healed": null
+    },
+    "rs:spinach_roll": {
+        "healed": "It tastes a bit weird, but it fills you up."
+    },
+    "rs:asgarnian_ale": {
+        "first": "You drink the ale. You feel slightly reinvigorated...",
+        "second": "...and slightly dizzy too.",
+        "healed": null
+    },
+    "rs:dragon_bitter": {
+        "first": "You drink the Dragon Bitter. You feel slightly reinvigorated...",
+        "second": "...and slightly dizzy too.",
+        "healed": null
+    },
+    "rs:cake:0": {
+        "first": "You eat part of the cake.",
+        "ticks": 2
+    },
+    "rs:cake:1": {
+        "first": "You eat some more of the cake.",
+        "ticks": 2
+    },
+    "rs:chocolate_cake:0": {
+        "first": "You eat part of the chocolate cake.",
+        "ticks": 2
+    },
+    "rs:chocolate_cake:1": {
+        "first": "You eat some more of the chocolate cake.",
+        "ticks": 2
+    },
+    "rs:chocolate_cake:2": {
+        "first": "You eat the slice of chocolate cake.",
+        "ticks": 3
+    },
+    "rs:lemon_chunks": {
+        "first": "You eat the lemon chunks; they're very sour.",
+        "healed": "They heal some health."
+    },
+    "rs:lemon_slices": {
+        "first": "You eat the lemon slices; they're very sour.",
+        "healed": "They heal some health."
+    },
+    "rs:lemon": {
+        "first": "You eat the lemon; it's very sour."
+    },
+    "rs:orange_chunks": {
+        "first": "You eat the orange chunks. Yum.",
+        "healed": "They heal some health."
+    },
+    "rs:orange_slices": {
+        "first": "You eat the orange slices. Yum.",
+        "healed": "They heal some health."
+    },
+    "rs:pineapple_chunks": {
+        "first": "You eat the pineapple chunks. Yum.",
+        "healed": "They heal some health."
+    },
+    "rs:lime": {
+        "first": "You eat the lime; it's quite sour."
+    },
+    "rs:lime_chunks": {
+        "first": "You eat the lime chunks; they're quite sour.",
+        "healed": "They heal some health."
+    },
+    "rs:lime_slices": {
+        "first": "You eat the lime slices; they're quite sour.",
+        "healed": "They heal some health."
+    },
+    "rs:dwellberries": {
+        "first": "You eat the berries. They're quite tasty.",
+        "healed": "They heal some health."
+    },
+    "rs:equa_leaves": {
+        "first": "You eat the leaves; chewy but tasty.",
+        "healed": "They heal some health."
+    },
+    "rs:pot_of_cream": {
+        "first": "You eat the cream. You get some on your nose."
+    },
+    "rs:cooked_oomlie_wrap": {
+        "first": "You eat the oomlie meat; it tastes very gamy."
+    },
+    "rs:apple_pie:0": {
+        "first": "You eat half the apple pie.",
+        "healed": null,
+        "ticks": 1
+    },
+    "rs:redberry_pie:0": {
+        "first": "You eat half the redberry pie.",
+        "healed": null,
+        "ticks": 1
+    },
+    "rs:meat_pie:0": {
+        "first": "You eat half the meat pie.",
+        "healed": null,
+        "ticks": 1
+    },
+    "rs:meat_pie:1": {
+        "first": "You eat the remaining meat pie.",
+        "healed": null,
+        "ticks": 2
+    },
+    "rs:redberry_pie:1": {
+        "first": "You eat the remaining redberry pie.",
+        "healed": null,
+        "ticks": 2
+    },
+    "rs:apple_pie:1": {
+        "first": "You eat the remaining apple pie.",
+        "healed": null,
+        "ticks": 2
+    },
+    "rs:plain_pizza:0": {
+        "first": "You eat half of the pizza.",
+        "ticks": 1
+    },
+    "rs:meat_pizza:0": {
+        "first": "You eat half of the meat pizza.",
+        "healed": null,
+        "ticks": 1
+    },
+    "rs:anchovy_pizza:0": {
+        "first": "You eat half of the anchovy pizza.",
+        "healed": null,
+        "ticks": 1
+    },
+    "rs:pineapple_pizza:0": {
+        "first": "You eat half of the pineapple pizza.",
+        "healed": null,
+        "ticks": 1
+    },
+    "rs:plain_pizza:1": {
+        "first": "You eat the remaining pizza.",
+        "ticks": 2
+    },
+    "rs:meat_pizza:1": {
+        "first": "You eat the remaining meat pizza.",
+        "healed": null,
+        "ticks": 2
+    },
+    "rs:anchovy_pizza:1": {
+        "first": "You eat the remaining anchovy pizza.",
+        "healed": null,
+        "ticks": 2
+    },
+    "rs:pineapple_pizza:1": {
+        "first": "You eat the remaining pineapple pizza.",
+        "healed": null,
+        "ticks": 2
+    },
+    "rs:wine": {
+        "first": "You drink the wine.",
+        "second": "It makes you feel a bit dizzy.",
+        "healed": "It makes you feel a bit dizzy, but it heals some health."
+    },
+    "rs:cake:2": {
+        "ticks": 3
+    }
+}
