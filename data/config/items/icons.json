@@ -5,14 +5,8 @@
     "rs:gnomeball_game": {
         "game_id": 751
     },
-    "rs:werewolf_skullball_game": {
-        "game_id": 1061
-    },
     "rs:agility_pyramid": {
         "game_id": 6970
-    },
-    "rs:barbarian_outpost_agility_course": {
-        "game_id": 1365
     },
     "rs:ape_atoll_agility_course": {
         "game_id": 4024
