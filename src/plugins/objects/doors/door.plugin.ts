@@ -50,9 +50,11 @@ const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Lumbridge and Varrock's castles, among others: a single door, which turns clockwise like every other
+        // (2004Scape's poordooropen, category door_closed)
         closed: 1536,
         open: 1537,
-        hinge: 'LEFT',
+        hinge: 'RIGHT',
     },
     {
         closed: 11993,
