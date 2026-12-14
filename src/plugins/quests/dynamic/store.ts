@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'fs';
+import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { Beat, type CastMember, type Condition, Saga, type SagaItem, type Trigger } from './schema';
 

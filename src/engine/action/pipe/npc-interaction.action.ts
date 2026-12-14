@@ -5,6 +5,7 @@ import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filt
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
+import { logger } from '@runejs/common';
 
 /**
  * Defines an npc action hook.
@@ -70,12 +71,14 @@ const npcInteractionActionPipe = (
     }
 
     if (matchingHooks.length === 0) {
+        // Not every NPC has something to say: the player gets an ordinary game answer, the server log the details.
         player.outgoingPackets.chatboxMessage(
-            `Unhandled NPC interaction: ${option} ${morphedNpc?.key || npc.key} (id-${morphedNpc?.gameId || npc.id}) @ ${position.x},${position.y},${position.level}`,
+            option === 'talk-to' ? `${morphedNpc?.name || npc.name} is not interested in talking.` : 'Nothing interesting happens.',
         );
-        if (morphedNpc) {
-            player.outgoingPackets.chatboxMessage(`Note: (id-${morphedNpc.gameId}) is a morphed NPC. The parent NPC is (id-${npc.id}).`);
-        }
+        logger.info(
+            `Unhandled NPC interaction: ${option} ${morphedNpc?.key || npc.key} (id-${morphedNpc?.gameId || npc.id}) @ ` +
+                `${position.x},${position.y},${position.level}${morphedNpc ? `, morphed from id-${npc.id}` : ''}`,
+        );
         return null;
     }
 

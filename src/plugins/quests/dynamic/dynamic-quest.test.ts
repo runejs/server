@@ -1,12 +1,12 @@
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { contextFor } from './context';
 import { renderJournal } from './journal';
 import { type QuestActor, applyEffects, conditionHolds, effectsBlocked } from './rules';
-import type { Beat, Condition, Saga } from './schema';
-import type { DynamicQuestState } from './state';
+import { type Beat, type Condition, Line, type Saga } from './schema';
 import { QuestService } from './service';
+import type { DynamicQuestState } from './state';
 import { DynamicQuest, readQuestDirectory } from './store';
 import { type QuestCatalog, validateQuest } from './validate';
 
@@ -146,6 +146,11 @@ describe('dynamic quest validation', () => {
             beat({ id: 'gift', entry: { on: { talk: 'thief' } }, effects: [{ give: 'excalibur' }, { complete: 'smashed' }] }),
             beat({ id: 'orphan', entry: { after: { beat: 'offer', option: 'no' } } }),
             beat({ id: 'unknown', entry: { on: { talk: 'thief' }, when: [{ hasItem: 'rs:no_such_item' }] } }),
+            beat({
+                id: 'pictured',
+                entry: { on: { use: 'shard', on: 'thief' } },
+                lines: [{ who: 'item', item: 'chalice', text: 'A cup that is not there.' }],
+            }),
         ];
         const messages = validateQuest(new DynamicQuest(saga, broken), catalog)
             .filter(finding => finding.severity === 'error')
@@ -157,7 +162,16 @@ describe('dynamic quest validation', () => {
             "beat gift: smashed is not one of the saga's endings",
             'beat orphan: follows option no, which already ends the conversation',
             'beat unknown: rs:no_such_item is not a configured item',
+            "beat pictured.lines[0].item: chalice is not one of the saga's items",
         ]);
+    });
+
+    test('an item line names its item, and only item lines do', () => {
+        const parse = (line: unknown) => Line.safeParse(line).success;
+        expect(parse({ who: 'item', item: 'shard', text: 'The shard glints.' })).toBe(true);
+        expect(parse({ who: 'item', item: 'rs:bronze_sword', text: 'A plain sword.' })).toBe(true);
+        expect(parse({ who: 'item', text: 'Something glints.' })).toBe(false);
+        expect(parse({ who: 'text', item: 'shard', text: 'The shard glints.' })).toBe(false);
     });
 
     test('a fight needs the cast member present, ends the conversation, and turns into an NPC that exists', () => {

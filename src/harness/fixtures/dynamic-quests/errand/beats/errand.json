@@ -27,7 +27,7 @@
     {
         "id": "traded",
         "entry": { "on": { "use": "rs:bucket", "on": "woman" }, "acts": [1] },
-        "lines": [{ "who": "text", "text": "You hand Gudrun the bucket. She gives you her old pot." }],
+        "lines": [{ "who": "item", "item": "pot", "text": "You hand Gudrun the bucket. She gives you her old pot." }],
         "effects": [{ "take": "rs:bucket" }, { "give": "pot" }, { "complete": "traded" }]
     }
 ]
