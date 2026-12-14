@@ -18,6 +18,7 @@ import type { ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
+import { type NewPlayerKit, emptyKit, loadNewPlayerKit } from '@engine/config/new-player-config';
 
 export let itemMap: { [key: string]: ItemDetails };
 export let itemGroupMap: Record<string, Record<string, boolean>>;
@@ -32,6 +33,7 @@ export let musicRegions: MusicTrack[] = [];
 export let itemSpawns: ItemSpawn[] = [];
 export let shopMap: { [key: string]: Shop };
 export let xteaRegions: { [key: number]: XteaRegion };
+export let newPlayerKit: NewPlayerKit = emptyKit();
 
 export const musicRegionMap = new Map<number, number>();
 export const widgets: { [key: string]: any } = require('../../../data/config/widgets.json');
@@ -48,6 +50,12 @@ export async function loadGameConfigurations(): Promise<void> {
     itemGroupMap = itemGroups;
     itemIdMap = itemIds;
     itemPresetMap = itemPresets;
+
+    newPlayerKit = loadNewPlayerKit('data/config/new-player.json', {
+        keyToId: key => (itemMap[key] ?? itemMap[`${key}:0`])?.gameId ?? null,
+        idExists: id => !!filestore.configStore.itemStore.getItem(id),
+        stackable: id => !!filestore.configStore.itemStore.getItem(id)?.stackable,
+    });
 
     const { npcs, npcIds, npcPresets } = await loadNpcConfigurations('data/config/npcs/');
     npcMap = npcs;

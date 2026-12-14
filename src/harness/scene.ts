@@ -159,8 +159,10 @@ export class Scene {
     public async begin(): Promise<{ player: PlayerChannel; time: Lockstep; second?: PlayerChannel }> {
         this.assertNotBegun('begin');
         this.begun = true;
-        writePlacedSave(this.harness.saveDir, HARNESS_USERNAME, this.placement);
-        if (this.secondPlacement) {
+        if (!this.placement.newPlayer) {
+            writePlacedSave(this.harness.saveDir, HARNESS_USERNAME, this.placement);
+        }
+        if (this.secondPlacement && !this.secondPlacement.newPlayer) {
             writePlacedSave(this.harness.saveDir, SECOND_USERNAME, this.secondPlacement);
         }
         const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));

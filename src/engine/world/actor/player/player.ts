@@ -3,6 +3,7 @@ import type { AddressInfo, Socket } from 'net';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
 import {
+    newPlayerKit,
     findItem,
     findMusicTrack,
     findNpc,
@@ -1466,8 +1467,18 @@ export class Player extends Actor {
 
             this._lastAddress = playerSave.lastLogin?.address || (this._socket?.address() as AddressInfo)?.address || '127.0.0.1';
         } else {
-            // Brand new player logging in
-            this.position = new Position(3231, 3239);
+            // Brand new player logging in: where and with what the new-player config says, else Lumbridge with nothing
+            const kit = newPlayerKit;
+            this.position = kit.position ? new Position(kit.position.x, kit.position.y, kit.position.level) : new Position(3231, 3239);
+            this.inventory.setAll(kit.inventory.map(item => ({ ...item })));
+            this.bank.setAll(kit.bank.map(item => ({ ...item })));
+            for (const { index, itemId, amount } of kit.equipment) {
+                this.equipment.set(index, { itemId, amount });
+            }
+            for (const [skill, level] of Object.entries(kit.skills)) {
+                this.skills.setLevel(skill as SkillName, level!);
+                this.skills.setExp(skill as SkillName, this.skills.getExpForLevel(level!));
+            }
             this._appearance = defaultAppearance();
             this._rights = Rights.USER;
             this.savedMetadata = {

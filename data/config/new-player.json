@@ -1,0 +1,43 @@
+{
+    "___comment": "A brand-new player starts here with this. Set up for the dynamic quests demo: Seers' Village bank, a short walk west of Camelot, with a bank for the fights a game master may write. Nothing the quest itself hands out is here (no grails, no Holy Grail, no Excalibur).",
+    "position": { "x": 2725, "y": 3492 },
+    "skills": { "attack": 30, "strength": 30, "defence": 30, "hitpoints": 30 },
+    "equipment": {
+        "main_hand": "rs:iron_scimitar",
+        "torso": "rs:leather_body",
+        "hands": "rs:leather_gloves",
+        "feet": "rs:leather_boots"
+    },
+    "inventory": [{ "item": "rs:coins", "amount": 250 }, "rs:lobster", "rs:lobster", "rs:lobster", "rs:lobster"],
+    "bank": [
+        { "item": "rs:coins", "amount": 5000 },
+        "rs:steel_full_helm",
+        "rs:steel_platebody",
+        "rs:steel_platelegs",
+        "rs:steel_kiteshield",
+        "rs:mithril_full_helm",
+        "rs:mithril_platebody",
+        "rs:mithril_platelegs",
+        "rs:mithril_kiteshield",
+        "rs:steel_longsword",
+        "rs:mithril_scimitar",
+        "rs:amulet_of_strength",
+        { "item": "rs:rune_thrownaxe", "amount": 50 },
+        "rs:shortbow",
+        { "item": "rs:iron_arrow", "amount": 300 },
+        "rs:staff_of_air",
+        { "item": "rs:air_rune", "amount": 300 },
+        { "item": "rs:mind_rune", "amount": 300 },
+        { "item": "rs:water_rune", "amount": 200 },
+        { "item": "rs:earth_rune", "amount": 200 },
+        { "item": "rs:fire_rune", "amount": 200 },
+        { "item": 2428, "amount": 3 },
+        { "item": 113, "amount": 3 },
+        { "item": 2432, "amount": 3 },
+        { "item": "rs:swordfish", "amount": 20 },
+        { "item": "rs:trout", "amount": 30 },
+        { "item": "rs:cake", "amount": 5 },
+        "rs:tinderbox",
+        "rs:hammer"
+    ]
+}
