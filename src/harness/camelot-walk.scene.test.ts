@@ -282,20 +282,85 @@ describe('walking about Camelot', () => {
             });
         });
 
+        describe('the first floor', () => {
+            // The west tower room's door, closing the west edge of its tile; the room is to the west
+            const DOOR = { id: 1533, x: 2752, y: 3494 };
+            // The throne room's double door, closing the north edge of its two tiles; the room is to the north
+            const LEFT = { id: 1516, x: 2761, y: 3505 };
+            const RIGHT = { id: 1519, x: 2762, y: 3505 };
+
+            let openedDoor: Used;
+            let throughDoor: Where;
+            let openedDoubleDoor: Used;
+            let throughDoubleDoor: Where;
+
+            beforeAll(async () => {
+                await teleport(2749, 3493, 1);
+                openedDoor = await use(player, time, DOOR.id, DOOR, 'Open', [DOOR, { x: 2751, y: 3494 }]);
+                await player.walkTo(2753, 3494);
+                await time.advance(4);
+                throughDoor = await where(player);
+
+                await teleport(2762, 3508, 1);
+                openedDoubleDoor = await use(player, time, RIGHT.id, RIGHT, 'Open', [
+                    LEFT,
+                    RIGHT,
+                    { x: 2761, y: 3506 },
+                    { x: 2762, y: 3506 },
+                ]);
+                await player.walkTo(2762, 3504);
+                await time.advance(6);
+                throughDoubleDoor = await where(player);
+            });
+
+            it('opens the tower room door from inside, standing across its edge', () => {
+                expect(openedDoor.stoodOn).toEqual({ x: 2751, y: 3494, level: 1 });
+            });
+
+            it('swings the tower room door into the room, as the game turns a door', () => {
+                expect(openedDoor.after).toEqual(['1534@2751,3494']);
+            });
+
+            it('lets the player through the tower room door', () => {
+                expect(throughDoor).toEqual({ x: 2753, y: 3494, level: 1 });
+            });
+
+            it('opens the throne room doors from inside, standing across the leaf clicked', () => {
+                expect(openedDoubleDoor.stoodOn).toEqual({ x: 2762, y: 3506, level: 1 });
+            });
+
+            it('swings both throne room leaves open about their own hinges', () => {
+                expect(openedDoubleDoor.after).toEqual(['1517@2761,3506', '1520@2762,3506']);
+            });
+
+            it('lets the player out through the throne room doors', () => {
+                expect(throughDoubleDoor).toEqual({ x: 2762, y: 3504, level: 1 });
+            });
+        });
+
         describe('the west staircase', () => {
             // Two by three, climbed from its foot on the south side
             const STAIRS = { id: 1725, x: 2750, y: 3510 };
             let climbed: { stoodOn: Where | null; landed: Where | null };
+            let lastStepOnGround: Tile | undefined;
 
             beforeAll(async () => {
                 // Beside the staircase, east of it
                 await teleport(2753, 3511);
+                // The climb goes the tick the player reaches the foot, so the client never draws them standing
+                // there: where they stepped is read from the server
+                const steps: Tile[] = [];
+                const watching = scene.world
+                    .findPlayer(scene.username)!
+                    .walkingQueue.movementEvent.subscribe(step => step.level === 0 && steps.push({ x: step.x, y: step.y }));
                 climbed = await climb(player, time, STAIRS.id, STAIRS, 'Climb-up');
+                watching.unsubscribe();
+                lastStepOnGround = steps[steps.length - 1];
             });
 
             it('is climbed from its foot, not from its side', () => {
-                expect(climbed.stoodOn?.y).toBe(3509);
-                expect([2750, 2751]).toContain(climbed.stoodOn?.x);
+                expect(lastStepOnGround?.y).toBe(3509);
+                expect([2750, 2751]).toContain(lastStepOnGround?.x);
             });
 
             it('lands on the first floor beyond its top', () => {

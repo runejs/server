@@ -1,6 +1,6 @@
 import { readdirSync } from 'fs';
 import { join } from 'path';
-import { CLIENT_PACKET_SIZES } from './client-packet-sizes';
+import { CLIENT_PACKET_SIZES, ZERO_TERMINATED, zeroTerminatedLength } from './client-packet-sizes';
 
 interface Definition {
     opcode: number;
@@ -29,5 +29,13 @@ describe("the client's packet sizes", () => {
     test('include the third interface item option, which the server once threw away', () => {
         expect(CLIENT_PACKET_SIZES.get(163)).toBe(8);
         expect(registered().some(packet => packet.opcode === 163)).toBe(true);
+    });
+
+    test('a command is read up to its zero byte, leaving the message behind it whole', () => {
+        // "move 1 2", its zero byte, then the opcode and one byte of the next message
+        const bytes = Uint8Array.from([...Buffer.from('move 1 2'), 0, 160, 1]);
+        expect(zeroTerminatedLength(bytes, 0, bytes.length)).toBe(9);
+        expect(zeroTerminatedLength(bytes, 0, 5)).toBeNull();
+        expect(CLIENT_PACKET_SIZES.get(246)).toBe(ZERO_TERMINATED);
     });
 });

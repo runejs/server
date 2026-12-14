@@ -1,6 +1,6 @@
 import type { Socket } from 'net';
 
-import { CLIENT_PACKET_SIZES } from '@engine/net/client-packet-sizes';
+import { CLIENT_PACKET_SIZES, ZERO_TERMINATED, zeroTerminatedLength } from '@engine/net/client-packet-sizes';
 import { handlePacket, incomingPackets } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
@@ -68,6 +68,19 @@ export class GameServerConnection {
             }
 
             this.activePacketSize = this.activeBuffer.get('byte', 'u');
+        }
+
+        // Text up to a zero byte: wait until the terminator is here, then take exactly that much
+        if (this.activePacketSize === ZERO_TERMINATED) {
+            const length = zeroTerminatedLength(
+                this.activeBuffer,
+                this.activeBuffer.readerIndex,
+                this.activeBuffer.readerIndex + this.activeBuffer.readable,
+            );
+            if (length === null) {
+                return;
+            }
+            this.activePacketSize = length;
         }
 
         // Packet has no set size

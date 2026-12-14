@@ -2,6 +2,7 @@ import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
+import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
@@ -75,13 +76,14 @@ const itemOnNpcActionPipe = (
     }
 
     if (matchingHooks.length === 0) {
-        player.outgoingPackets.chatboxMessage(
-            `Unhandled item on npc interaction: ${item.itemId} on ${morphedNpc?.name || npc.name} ` +
-                `(id-${morphedNpc?.gameId || npc.id}) @ ${position.x},${position.y},${position.level}`,
-        );
-        if (morphedNpc) {
-            player.outgoingPackets.chatboxMessage(`Note: (id-${morphedNpc.gameId}) is a morphed NPC. The parent NPC is (id-${npc.id}).`);
-        }
+        player.sendMessage('Nothing interesting happens.');
+        reportUnhandled(player, {
+            kind: 'item_on_npc',
+            target: morphedNpc?.key || npc.key,
+            name: morphedNpc?.name || npc.name,
+            used: itemKey(item.itemId),
+            at: { x: position.x, y: position.y, level: position.level },
+        });
         return null;
     }
 
