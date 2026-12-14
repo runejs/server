@@ -89,3 +89,47 @@ describe.each([
         expect(messages(breath.seen).some(line => lines.includes(line))).toBe(true);
     });
 });
+
+/**
+ * Elvarg keeps her distance and breathes from it, as 2004scape's Elvarg does: the first breath reaches a player
+ * standing six tiles off, as a fire blast that lands with its flight, hot enough to burn through no protection.
+ */
+describe('Elvarg breathing from afar', () => {
+    const ELVARG_TILE = { x: 3228, y: 3216 };
+    let scene: Scene;
+    let distance: number;
+    let ticksToLand: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 122 });
+        scene.placePlayer({ at: PLAYER, skills: { defence: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+        await scene.spawnNpc('rs:elvarg', ELVARG_TILE, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        const until = await time.until({ observation: 'npc.animation', where: { animation: BREATH }, maxTicks: 40 });
+        const breath = until.observations.find(observation => observation.type === 'npc.animation' && observation.animation === BREATH)!;
+        expect(breath).toBeDefined();
+        // Her footprint spans the player's row, so the distance is along x alone
+        distance = scene.truth().npcs.find(npc => npc.key === 'rs:elvarg')!.position.x - PLAYER.x;
+        const landed = await time.until({ observation: 'self.hit', maxTicks: 8 });
+        const hit = landed.observations.find(observation => observation.type === 'self.hit')!;
+        expect(hit).toBeDefined();
+        ticksToLand = Number(hit.tick) - Number(breath.tick);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('breathes without closing in', () => {
+        expect(distance).toBeGreaterThan(1);
+    });
+
+    it('burns the player when the blast lands, after its flight rather than with the breath', () => {
+        // 2004scape lands it floor((51 - 5 + 10 × distance) / 30) ticks on; this engine lands a delayed hit an NPC
+        // queues on a player a tick sooner than that (COMBAT-GAPS.md gap 21), so the flight is checked, not its tick
+        const flight = Math.floor((51 - 5 + 10 * distance) / 30);
+        expect(ticksToLand).toBeGreaterThanOrEqual(flight - 1);
+        expect(ticksToLand).toBeLessThanOrEqual(flight);
+        expect(ticksToLand).toBeGreaterThan(0);
+    });
+});

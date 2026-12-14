@@ -70,6 +70,8 @@ export interface DeathDropOptions {
     skulled?: boolean;
     // A player who sees the drop before anyone else, as a killer does
     owner?: Player;
+    // Takes what is lost in place of the ground, and no bones fall
+    onLost?: (lost: Item[]) => void;
 }
 
 /**
@@ -79,7 +81,7 @@ export interface DeathDropOptions {
 export const dropOnDeath = (
     player: Player,
     where: Position,
-    { skulled = false, owner }: DeathDropOptions = {},
+    { skulled = false, owner, onLost }: DeathDropOptions = {},
 ): { kept: Item[]; lost: Item[] } => {
     const divided = divideOnDeath(carried(player), keptCount(player, skulled));
 
@@ -87,12 +89,16 @@ export const dropOnDeath = (
     player.equipment.clear();
     player.equipmentChanged();
 
-    for (const item of divided.lost) {
-        player.instance.spawnWorldItem(item, where, { expires: DEATH_DROP_TICKS, owner });
-    }
-    const bones = findItem(BONES);
-    if (bones) {
-        player.instance.spawnWorldItem({ itemId: bones.gameId, amount: 1 }, where, { expires: DEATH_DROP_TICKS, owner });
+    if (onLost) {
+        onLost(divided.lost);
+    } else {
+        for (const item of divided.lost) {
+            player.instance.spawnWorldItem(item, where, { expires: DEATH_DROP_TICKS, owner });
+        }
+        const bones = findItem(BONES);
+        if (bones) {
+            player.instance.spawnWorldItem({ itemId: bones.gameId, amount: 1 }, where, { expires: DEATH_DROP_TICKS, owner });
+        }
     }
     for (const item of divided.kept) {
         player.inventory.add(item);

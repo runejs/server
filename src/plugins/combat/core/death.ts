@@ -1,9 +1,11 @@
 import type { NpcDeathAction } from '@engine/action/pipe/npc-death.action';
 import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action';
+import type { PlayerDeathRulesAction } from '@engine/action/pipe/player-death-rules.action';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { Position } from '@engine/world/position';
 import { combatStateOf, maxHitpointsOf, setHitpoints } from './combat-state';
 import { npcDetailsOf } from './npc-details';
 import { DEATH_SOUND_DISTANCE } from './sounds';
@@ -12,6 +14,11 @@ import { DEATH_SOUND_DISTANCE } from './sounds';
  * The player death sequence, and how long it plays before the respawn.
  */
 export const PLAYER_DEATH_ANIMATION = 836;
+
+/**
+ * Where a dead player comes back unless content says otherwise: Lumbridge, by the castle.
+ */
+export const PLAYER_RESPAWN = new Position(3222, 3218, 0);
 const PLAYER_DEATH_TICKS = 4;
 
 /**
@@ -73,7 +80,14 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
     }
 
     if (isPlayer(actor)) {
-        const action: PlayerDeathAction = { player: actor, killer };
+        // Content may change what the death costs and where the player comes back before the respawn reads it
+        const rulesAction: PlayerDeathRulesAction = {
+            player: actor,
+            killer,
+            rules: { dropItems: true, respawnAt: PLAYER_RESPAWN.copy() },
+        };
+        await actor.actionPipeline.call('player_death_rules', rulesAction);
+        const action: PlayerDeathAction = { player: actor, killer, rules: rulesAction.rules };
         await actor.actionPipeline.call('player_death', action);
     }
 };

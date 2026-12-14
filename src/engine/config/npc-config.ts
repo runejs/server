@@ -88,9 +88,10 @@ export interface NpcCombatServerConfig {
     death_requires?: NpcWeaponRequirement;
     // A demon, struck harder by a demonbane weapon such as Silverlight
     demon?: boolean;
-    // A dragon's breath: the share of its turns at melee range it breathes on, and whose rules weigh the
-    // player's shield, prayer and potion (`chromatic` when unset, or `elvarg`)
-    dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg' };
+    // A dragon's breath: the share of its turns at melee range it breathes on, whose rules weigh the player's
+    // shield, prayer and potion (`chromatic` when unset, or `elvarg`), and how far it breathes from when it keeps
+    // its distance (Elvarg's eight tiles; a dragon without `range` breathes only at melee range)
+    dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg'; range?: number };
 }
 
 export interface NpcCombatConfig {
@@ -111,7 +112,7 @@ export interface NpcCombatConfig {
     attackRequires?: NpcWeaponRequirement;
     deathRequires?: NpcWeaponRequirement;
     demon: boolean;
-    dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg' };
+    dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg'; range?: number };
 }
 
 export interface NpcServerConfig {

@@ -33,6 +33,9 @@ export type ActionType =
     | 'combat_modifier'
     | 'combat_hit'
     | 'npc_defeat'
+    | 'npc_attack'
+    | 'player_defeat'
+    | 'player_death_rules'
     | 'npc_death'
     | 'player_death';
 

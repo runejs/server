@@ -1,3 +1,4 @@
+import type { NpcAttackAction, NpcAttackReplacement } from '@engine/action/pipe/npc-attack.action';
 import { findItem } from '@engine/config/config-handler';
 import { random, randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
@@ -6,7 +7,7 @@ import { isPlayer } from '@engine/world/actor/util';
 import type { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, underAttackBy } from '../combat-state';
-import { breathe, breathesThisTurn } from '../dragonfire';
+import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, isDrained } from '../effects';
 import { magicHitDelay, rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
@@ -122,13 +123,21 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
     // How far from its spawn an NPC will pursue: its wander radius and a little, as the game defaults it
     const maxRange = details?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
     const speed = details?.offensiveStats?.speed || DEFAULT_NPC_SPEED;
+    // A dragon that breathes from afar starts each fight keeping its distance
+    const breathRange = details?.combat?.dragonfire?.range;
+    if (breathRange !== undefined) {
+        combatStateOf(npc).breathMode = 'range';
+    }
+    const keepingDistance = (): boolean => breathRange !== undefined && combatStateOf(npc).breathMode === 'range';
     const attackAnimations = details?.combatAnimations?.attack;
     const animations = Array.isArray(attackAnimations) ? attackAnimations : attackAnimations !== undefined ? [attackAnimations] : [];
 
     return {
-        reach: (attacker: Actor, target: Actor): boolean => withinMeleeReach(attacker, target, range),
+        reach: (attacker: Actor, target: Actor): boolean =>
+            withinMeleeReach(attacker, target, keepingDistance() ? (breathRange ?? range) : range),
 
-        approach: (attacker: Actor, target: Actor): Position[] => (range === 1 ? meleeApproachTiles(attacker, target) : []),
+        approach: (attacker: Actor, target: Actor): Position[] =>
+            range === 1 && !keepingDistance() ? meleeApproachTiles(attacker, target) : [],
 
         pursuit: 'direct',
 
@@ -165,12 +174,43 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
         speed: (): number => speed,
 
         perform: async (attacker: Actor, target: Actor): Promise<void> => {
+            // Content may make this turn something else, as a boss's special
+            const replaced: { with: NpcAttackReplacement | null } = { with: null };
+            const action: NpcAttackAction = {
+                npc,
+                target,
+                replace: (perform, options = {}) => {
+                    replaced.with = { perform, speed: options.speed };
+                },
+            };
+            await npc.actionPipeline.call('npc_attack', action);
+            if (replaced.with) {
+                await replaced.with.perform();
+                if (replaced.with.speed !== undefined) {
+                    combatStateOf(npc).nextAttackTick = npc.tickQueue.currentTick + replaced.with.speed;
+                }
+                return;
+            }
             if (details?.combat?.type === 'magic') {
                 attacker.playAnimation(animations.length > 0 ? animations[0] : CAST_ANIMATION);
                 await castSpell(npc, target);
                 return;
             }
-            // A dragon breathes on some of its turns instead of biting
+            // A dragon that keeps its distance breathes, and may close in for the next turn; up close it may back
+            // off again, and breathes on some of its turns instead of biting
+            if (breathRange !== undefined && isPlayer(target)) {
+                const state = combatStateOf(npc);
+                if (state.breathMode === 'range') {
+                    breatheFromAfar(npc, target);
+                    if (random() < BREATH_CLOSES_IN) {
+                        state.breathMode = 'melee';
+                    }
+                    return;
+                }
+                if (random() < BREATH_BACKS_OFF) {
+                    state.breathMode = 'range';
+                }
+            }
             if (isPlayer(target) && breathesThisTurn(npc, target)) {
                 breathe(npc, target);
                 return;

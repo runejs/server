@@ -1,5 +1,6 @@
 import type { CombatHit, CombatHitAction } from '@engine/action/pipe/combat-hit.action';
 import type { NpcDefeatAction } from '@engine/action/pipe/npc-defeat.action';
+import type { PlayerDefeatAction } from '@engine/action/pipe/player-defeat.action';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -51,6 +52,25 @@ export const queueHit = (target: Actor, hit: PendingHit): void => {
         () => land(target, hit).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );
+};
+
+export interface DamageOptions {
+    damage: number;
+    // Who dealt it, credited and fought back against; none for a hazard, which neither draws retaliation nor counts
+    // as being attacked for the single-way rules
+    source?: Actor | null;
+    // A red splat, or a green one for poison
+    kind?: 'hit' | 'poison';
+    // Ticks until it lands
+    delay?: number;
+}
+
+/**
+ * Deals damage that is no swing's, as a boss's special or a hazard does: it lands like any hit (the splat, the
+ * `combat_hit` hooks, a defeat or a death), but no roll is made and no protection prayer turns it aside.
+ */
+export const dealDamage = (target: Actor, { damage, source = null, kind = 'hit', delay = 0 }: DamageOptions): void => {
+    queueHit(target, { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay });
 };
 
 /**
@@ -130,18 +150,29 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     await target.actionPipeline.call('combat_hit', action);
 
     // Read again rather than trusting `remaining`: a combat_hit hook may have healed the target
-    if (hitpointsOf(target) === 0 && !state.dying && !(isNpc(target) && (await spared(target, source)))) {
+    if (hitpointsOf(target) === 0 && !state.dying && !(await spared(target, source))) {
         // The death runs for its own ticks; the hit that caused it has landed
         die(target, topDamageDealer(state)).catch(error => logger.error('Error running a death', error));
     }
 };
 
 /**
- * Whether an NPC brought to nothing lives on. One that only certain weapons can finish
- * (`combat.death_requires`) is restored to full hitpoints when the blow came from anything else, as the Black
- * Knight Titan is without Excalibur; then content may spare it through `npc_defeat`.
+ * Whether an actor brought to nothing lives on. A player lives on when content spares them through
+ * `player_defeat`. An NPC that only certain weapons can finish (`combat.death_requires`) is restored to full
+ * hitpoints when the blow came from anything else, as the Black Knight Titan is without Excalibur; then content may
+ * spare it through `npc_defeat`.
  */
-const spared = async (npc: Npc, source: Actor | null): Promise<boolean> => {
+const spared = async (target: Actor, source: Actor | null): Promise<boolean> => {
+    if (isPlayer(target)) {
+        let spare = false;
+        const action: PlayerDefeatAction = { player: target, killer: source, spare: () => (spare = true) };
+        await target.actionPipeline.call('player_defeat', action);
+        return spare;
+    }
+    if (!isNpc(target)) {
+        return false;
+    }
+    const npc = target;
     const killer = source && isPlayer(source) ? source : null;
     const requirement = npcDetailsOf(npc)?.combat?.deathRequires;
     if (requirement && !(killer && wieldsRequiredWeapon(killer, requirement))) {
