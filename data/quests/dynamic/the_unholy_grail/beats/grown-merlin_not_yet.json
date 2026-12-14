@@ -1,0 +1,50 @@
+{
+    "id": "merlin_not_yet",
+    "entry": {
+        "on": {
+            "talk": "merlin"
+        },
+        "acts": [
+            1
+        ],
+        "when": []
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "Arthur sent you. I can tell. You have the look of someone who has been promised lunch."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "He wants to know which grail is real."
+        },
+        {
+            "who": "npc",
+            "emote": "EVIL_STARE",
+            "text": "Then he should have asked the crystal. Oh, wait. He did. And look how that went."
+        },
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "Gather the grails and show them to Arthur first. He likes to be shown things. Then, and only then, you may bother me."
+        }
+    ],
+    "options": [
+        {
+            "id": "which",
+            "text": "Can't you just tell me which one is real?"
+        },
+        {
+            "id": "fetch",
+            "text": "I'll fetch the grails.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "I'll leave you to it.",
+            "end": true
+        }
+    ]
+}
