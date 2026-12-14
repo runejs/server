@@ -1,0 +1,124 @@
+import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { random } from '@engine/util/rng';
+import type { LandscapeObject } from '@runejs/filestore';
+
+/**
+ * The furniture of the game's houses and castles, with the game's own lines: bookcases, crates, boxes and sacks
+ * that hold nothing, and chests, drawers and the spooky wardrobe that open, can be searched and shut. Ported from
+ * 2004scape's `general_use` scripts; every crate there is an empty one. Its rare "find something nice" roll is
+ * left out.
+ *
+ * Content gives one particular piece its own behaviour with an object hook pinned to its tile (`at`), which
+ * replaces these hooks there: a quest's clue in a bookcase, a chest with something in it.
+ */
+
+const OPEN_CHEST_ANIMATION = 536;
+const CLOSE_ANIMATION = 535;
+const OPEN_WARDROBE_ANIMATION = 545;
+const CHEST_OPEN_SOUND = 52;
+const CHEST_CLOSE_SOUND = 51;
+// How long a chest or drawer stays open before it shuts itself, and the wardrobe
+const STAYS_OPEN_TICKS = 300;
+const WARDROBE_STAYS_OPEN_TICKS = 500;
+// One wardrobe in 21 has a skeleton in it
+const SKELETON_CHANCE = 21;
+
+const BOOKCASES = [380, 381];
+const CRATES = [354, 355, 356, 357, 358, 366];
+const BOXES = [359, 360, 361];
+const SACKS = [365];
+const CHEST = { closed: 375, open: 378 };
+const DRAWERS = [
+    { closed: 348, open: 349 },
+    { closed: 350, open: 351 },
+    { closed: 352, open: 353 },
+];
+const WARDROBE = { closed: 388, open: 389, skeleton: 390 };
+
+const BOOKCASE_LINES = [
+    'None of them look very interesting.',
+    'You find nothing to interest you.',
+    "You don't find anything that you'd ever want to read.",
+    "It's full of books, but none of them look very interesting.",
+];
+
+const say =
+    (message: string): objectInteractionActionHandler =>
+    ({ player }) =>
+        player.sendMessage(message);
+
+const searchBookcase: objectInteractionActionHandler = async ({ player }) => {
+    player.sendMessage('You search the bookcase...');
+    await player.delayManager.applyDelay(1);
+    player.sendMessage(BOOKCASE_LINES[Math.floor(random() * BOOKCASE_LINES.length)]);
+};
+
+const open =
+    (openId: (object: LandscapeObject) => number, animation: number, ticks: number, sound?: number): objectInteractionActionHandler =>
+    ({ player, object }) => {
+        player.playAnimation(animation);
+        if (sound !== undefined) {
+            player.playSound(sound, 7);
+        }
+        void player.instance.replaceGameObject(openId(object), object, ticks);
+    };
+
+const shut =
+    (closedId: number, sound?: number): objectInteractionActionHandler =>
+    ({ player, object }) => {
+        player.playAnimation(CLOSE_ANIMATION);
+        if (sound !== undefined) {
+            player.playSound(sound, 7);
+        }
+        player.instance.despawnGameObject(object);
+        player.instance.showGameObject({ ...object, objectId: closedId });
+    };
+
+const hook = (objectIds: number[], options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
+    type: 'object_interaction',
+    objectIds,
+    options,
+    walkTo: true,
+    handler,
+});
+
+export default {
+    pluginId: 'rs:furniture',
+    hooks: [
+        hook(BOOKCASES, 'search', searchBookcase),
+        hook(CRATES, 'search', say('You search the crate but find nothing.')),
+        hook(BOXES, 'search', say('There is nothing interesting in these boxes.')),
+        hook(SACKS, 'search', say("There's nothing interesting in these sacks.")),
+
+        hook(
+            [CHEST.closed],
+            'open',
+            open(() => CHEST.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CHEST_OPEN_SOUND),
+        ),
+        hook([CHEST.open], 'search', say('You find nothing.')),
+        hook([CHEST.open], 'shut', shut(CHEST.closed, CHEST_CLOSE_SOUND)),
+
+        ...DRAWERS.flatMap(drawers => [
+            hook(
+                [drawers.closed],
+                'open',
+                open(() => drawers.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS),
+            ),
+            hook([drawers.open], 'search', say('The drawers are empty.')),
+            hook([drawers.open], 'shut', shut(drawers.closed)),
+        ]),
+
+        hook(
+            [WARDROBE.closed],
+            'open',
+            open(
+                () => (Math.floor(random() * SKELETON_CHANCE) === 0 ? WARDROBE.skeleton : WARDROBE.open),
+                OPEN_WARDROBE_ANIMATION,
+                WARDROBE_STAYS_OPEN_TICKS,
+            ),
+        ),
+        hook([WARDROBE.open], 'search', say('The wardrobe is empty.')),
+        hook([WARDROBE.skeleton], 'search', say("Eek! There's a skeleton in there.")),
+        hook([WARDROBE.open, WARDROBE.skeleton], 'close', shut(WARDROBE.closed)),
+    ],
+};
