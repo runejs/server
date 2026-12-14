@@ -9,7 +9,16 @@
         }
     },
     "rs:cooked_meat": {
-        "game_id": 2142
+        "extends": "rs:food",
+        "game_id": 2142,
+        "examine": "Mmm this looks tasty.",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        }
     },
     "rs:burnt_meat": {
         "game_id": 2146
