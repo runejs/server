@@ -313,6 +313,14 @@ export class PlayerChannel {
     }
 
     /**
+     * Holds a key down, or lets it go, by the client's key code (81 is shift). The client reads it when it handles
+     * the next click: an admin's shift-click on the minimap sends a move command instead of a walk.
+     */
+    public key(code: number, down: boolean): Promise<{ code: number; down: boolean }> {
+        return this.client.call('key', { code, down: down ? 1 : 0 });
+    }
+
+    /**
      * Writes the current frame as a PNG. Evidence, not an oracle. The path is resolved here because the client
      * process has a working directory of its own.
      */
