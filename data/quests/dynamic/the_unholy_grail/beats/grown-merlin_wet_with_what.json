@@ -1,0 +1,43 @@
+{
+    "id": "merlin_wet_with_what",
+    "entry": {
+        "after": {
+            "beat": "merlin_truth_fragment",
+            "option": "wet"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "EVIL_STARE",
+            "text": "There. You see? I give you one answer and you want another. That's how it started with the crystal."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "Water, perhaps. Or dew. Or tears. The crystal shows things; it doesn't label them. I've asked."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "That's not an answer."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "No. I gave you the answer a moment ago. This is the brooding. Go and look at things."
+        }
+    ],
+    "options": [
+        {
+            "id": "think",
+            "text": "I'll think about it.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "Enjoy your brooding.",
+            "end": true
+        }
+    ]
+}
