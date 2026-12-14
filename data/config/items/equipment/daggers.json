@@ -91,10 +91,10 @@
                 "style": "dagger",
                 "animations": {
                     "attack": {
-                        "stab": 400,
-                        "slash": 451
+                        "stab": 376,
+                        "slash": 377
                     },
-                    "block": 388
+                    "block": 378
                 },
                 "special_attack": {
                     "energy": 25,

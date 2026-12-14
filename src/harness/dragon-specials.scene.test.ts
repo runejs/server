@@ -1,0 +1,141 @@
+import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * The specials of the dragon weapons and Excalibur, through the client. A swing special is armed with the tab's
+ * button and is the next blow; Sanctuary and Rampage happen at the click. Each takes its share of the bar
+ * (varp 300, in tenths of a percent) and shows its own animation and graphic.
+ */
+const PLAYER = { x: 3222, y: 3218 };
+const GOBLIN_TILE = { x: 3223, y: 3218 };
+const COMBAT_TAB = 0;
+const SPECIAL_BUTTON = 10;
+const SPECIAL_ENERGY_VARP = 300;
+const LEVEL = 70;
+
+const clickSpecial = async (player: PlayerChannel, time: Lockstep, tab: number): Promise<void> => {
+    await player.openTab(COMBAT_TAB);
+    await time.advance(1);
+    await player.click(`widget:${(tab << 16) | SPECIAL_BUTTON}`);
+};
+
+const goblin = async (player: PlayerChannel) =>
+    (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin')!;
+
+describe.each([
+    ['Shatter, the dragon mace', { weapon: 1434, tab: 88, animation: 1060, graphic: 251, energy: 25, damages: true }],
+    ['Sever, the dragon scimitar', { weapon: 4587, tab: 81, animation: 1872, graphic: 347, energy: 55, damages: true }],
+    ['Powerstab, the dragon 2h sword', { weapon: 7158, tab: 82, animation: 3157, graphic: 559, energy: 60, damages: true }],
+    ['Shove, the dragon spear', { weapon: 1249, tab: 87, animation: 1064, graphic: 253, energy: 25, damages: false }],
+])('%s', (_name, expected) => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let seen: Observation[];
+    let goblinIndex: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 101 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { attack: LEVEL, strength: LEVEL, defence: LEVEL, hitpoints: LEVEL },
+            equipment: { main_hand: expected.weapon },
+        });
+        goblinIndex = (await scene.spawnNpc('rs:goblin', GOBLIN_TILE)).worldIndex;
+        ({ player, time } = await scene.begin());
+        await clickSpecial(player, time, expected.tab);
+        await player.click((await goblin(player)).ref, 'Attack');
+        seen = (await time.until({ observation: 'self.animation', where: { id: expected.animation }, maxTicks: 8 })).observations;
+        seen.push(...(await time.advance(1)).observations);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('has an animation the client knows', async () => {
+        expect((await player.animation(expected.animation)).exists).toBe(true);
+    });
+
+    it('is the armed blow, with its animation and graphic', () => {
+        expect(seen.some(observation => observation.type === 'self.animation' && observation.id === expected.animation)).toBe(true);
+        expect(seen.some(observation => observation.type === 'self.graphic' && observation.id === expected.graphic)).toBe(true);
+    });
+
+    it('takes its share of the bar', async () => {
+        expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(1000 - expected.energy * 10);
+    });
+
+    it(expected.damages ? 'strikes the goblin' : 'stuns the goblin without striking it', () => {
+        const struck = seen.some(observation => observation.type === 'npc.hit' && observation.index === goblinIndex);
+        expect(struck).toBe(expected.damages);
+        if (!expected.damages) {
+            expect(scene.truth().npcs.find(npc => npc.index === goblinIndex)?.frozen).toBe(true);
+        }
+    });
+});
+
+describe('Sanctuary, the Excalibur special', () => {
+    const EXCALIBUR = 35;
+    let scene: Scene;
+    let player: PlayerChannel;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 102 });
+        scene.placePlayer({ at: PLAYER, skills: { attack: LEVEL, defence: LEVEL }, equipment: { main_hand: EXCALIBUR } });
+        let time: Lockstep;
+        ({ player, time } = await scene.begin());
+        await clickSpecial(player, time, 81);
+        seen = (await time.advance(2)).observations;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('happens at the click, with its animation and graphic', () => {
+        expect(seen.some(observation => observation.type === 'self.animation' && observation.id === 1168)).toBe(true);
+        expect(seen.some(observation => observation.type === 'self.graphic' && observation.id === 247)).toBe(true);
+    });
+
+    it('raises Defence eight over the base, for the whole bar', async () => {
+        expect(scene.truth().player.skills.defence.level).toBe(LEVEL + 8);
+        expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(0);
+    });
+});
+
+describe('Rampage, the dragon battleaxe special', () => {
+    const DRAGON_BATTLEAXE = 1377;
+    let scene: Scene;
+    let player: PlayerChannel;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 103 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { attack: LEVEL, strength: LEVEL, defence: LEVEL, ranged: LEVEL, magic: LEVEL },
+            equipment: { main_hand: DRAGON_BATTLEAXE },
+        });
+        let time: Lockstep;
+        ({ player, time } = await scene.begin());
+        await clickSpecial(player, time, 75);
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes a tenth from Attack, Defence, Ranged and Magic and gives Strength ten and a quarter of it', async () => {
+        const { skills } = scene.truth().player;
+        const drained = LEVEL - Math.floor(LEVEL / 10);
+        for (const skill of ['attack', 'defence', 'ranged', 'magic']) {
+            expect(skills[skill].level).toBe(drained);
+        }
+        expect(skills.strength.level).toBe(LEVEL + 10 + Math.floor((4 * Math.floor(LEVEL / 10)) / 4));
+        expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(0);
+    });
+});

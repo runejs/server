@@ -51,5 +51,72 @@
         "metadata": {
             "wikiId": "Guthan's_warspear"
         }
+    },
+    "rs:dragon_spear": {
+        "game_id": 1249,
+        "examine": "A dragon tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "spear"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 60
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 55,
+                "slash": 55,
+                "crush": 55,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 5,
+                "crush": 5,
+                "magic": 5,
+                "ranged": 5
+            },
+            "skill_bonuses": {
+                "strength": 60,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 381,
+                        "slash": 380,
+                        "crush": 382
+                    },
+                    "block": 383
+                },
+                "special_attack": {
+                    "energy": 25,
+                    "key": "rs:dragon_spear"
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragon_spear"
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1263,
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     }
 }

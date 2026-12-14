@@ -37,6 +37,18 @@ export const registerSpecialAttack = (key: string, handler: SpecialAttackHandler
 
 export const specialAttackHandler = (key: string): SpecialAttackHandler | undefined => handlers.get(key);
 
+/**
+ * Performs a special that takes no swing: it happens the moment the bar is clicked, in or out of a fight, with the
+ * energy already taken (Excalibur's Sanctuary, the dragon battleaxe's Rampage).
+ */
+export type InstantSpecialHandler = (player: Player) => void | Promise<void>;
+
+const instantHandlers = new Map<string, InstantSpecialHandler>();
+
+export const registerInstantSpecial = (key: string, handler: InstantSpecialHandler): void => {
+    instantHandlers.set(key, handler);
+};
+
 export const specialOf = (weapon: ItemDetails | null): SpecialAttack | undefined => weapon?.equipmentData?.weaponInfo?.special_attack;
 
 export const specialEnergyOf = (player: Player): number => {
@@ -58,10 +70,32 @@ export const setSpecialArmed = (player: Player, armed: boolean): void => {
 };
 
 /**
- * The tab's special attack button: arms or disarms the special of a weapon that has one.
+ * Takes the special's energy, or says there is not enough and takes nothing.
  */
-export const toggleSpecial = (player: Player): void => {
-    if (!specialOf(wieldedWeapon(player))) {
+const spendSpecialEnergy = (player: Player, special: SpecialAttack): boolean => {
+    const cost = special.energy * 10;
+    if (specialEnergyOf(player) < cost) {
+        player.sendMessage("You don't have enough power left.");
+        return false;
+    }
+    setSpecialEnergy(player, specialEnergyOf(player) - cost);
+    return true;
+};
+
+/**
+ * The tab's special attack button: performs a special that takes no swing at once, and arms or disarms any
+ * other special of a weapon that has one.
+ */
+export const toggleSpecial = async (player: Player): Promise<void> => {
+    const special = specialOf(wieldedWeapon(player));
+    if (!special) {
+        return;
+    }
+    const instant = instantHandlers.get(special.key);
+    if (instant) {
+        if (spendSpecialEnergy(player, special)) {
+            await instant(player);
+        }
         return;
     }
     setSpecialArmed(player, !isSpecialArmed(player));
@@ -96,15 +130,8 @@ export const takeSpecial = (player: Player): SpecialAttackHandler | null => {
         setSpecialArmed(player, false);
         return null;
     }
-    const cost = special.energy * 10;
-    if (specialEnergyOf(player) < cost) {
-        player.sendMessage("You don't have enough power left.");
-        setSpecialArmed(player, false);
-        return null;
-    }
-    setSpecialEnergy(player, specialEnergyOf(player) - cost);
     setSpecialArmed(player, false);
-    return handler;
+    return spendSpecialEnergy(player, special) ? handler : null;
 };
 
 const regenerating = new WeakSet<Player>();

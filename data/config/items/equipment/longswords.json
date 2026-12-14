@@ -99,6 +99,10 @@
                         "stab": 386
                     },
                     "block": 388
+                },
+                "special_attack": {
+                    "energy": 100,
+                    "key": "rs:excalibur"
                 }
             }
         },

@@ -29,15 +29,22 @@ export const baseLevelOf = (actor: Actor, skill: SkillName): number => {
 export const isDrained = (actor: Actor, skill: SkillName): boolean => actor.skills.get(skill).level < baseLevelOf(actor, skill);
 
 /**
+ * Sets a stat's current level, telling a player's client. Boosts and drains wear back to the base level on the
+ * regeneration timers.
+ */
+export const setStat = (actor: Actor, skill: SkillName, level: number): void => {
+    actor.skills.setLevel(skill, level);
+    if (isPlayer(actor)) {
+        actor.outgoingPackets.updateSkill(actor.skills.getSkillId(skill), level, actor.skills.get(skill).exp);
+    }
+};
+
+/**
  * Lowers the stat by the constant plus the percentage of the base level, never below zero, as `stat_sub`.
  */
 export const drainStat = (actor: Actor, skill: SkillName, constant: number, percent: number): void => {
     const current = actor.skills.get(skill).level;
-    const lowered = Math.max(0, current - Math.floor(constant + (baseLevelOf(actor, skill) * percent) / 100));
-    actor.skills.setLevel(skill, lowered);
-    if (isPlayer(actor)) {
-        actor.outgoingPackets.updateSkill(actor.skills.getSkillId(skill), lowered, actor.skills.get(skill).exp);
-    }
+    setStat(actor, skill, Math.max(0, current - Math.floor(constant + (baseLevelOf(actor, skill) * percent) / 100)));
 };
 
 /**

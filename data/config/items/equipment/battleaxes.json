@@ -1,0 +1,57 @@
+{
+    "rs:dragon_battleaxe": {
+        "game_id": 1377,
+        "examine": "A vicious looking axe.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "battleaxe"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 60
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": -2,
+                "slash": 70,
+                "crush": 65,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": -1
+            },
+            "skill_bonuses": {
+                "strength": 85,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "axe",
+                "animations": {
+                    "attack": {
+                        "slash": 395,
+                        "crush": 401
+                    },
+                    "block": 397
+                },
+                "special_attack": {
+                    "energy": 100,
+                    "key": "rs:dragon_battleaxe"
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragon_battleaxe"
+        }
+    }
+}
