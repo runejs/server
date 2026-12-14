@@ -19,14 +19,24 @@ export interface CombatSpell {
     experience: number;
     // The most the spell can hit; a spell without one does no damage and shows no splat, only its effect
     maxHit?: number;
+    // A maximum that grows with the caster's Magic level: base plus a point per `divisor` levels (Magic Dart)
+    maxHitFromLevel?: { base: number; divisor: number };
     // The cast animation when it is not the book's usual one
     animation?: number;
-    // The graphic over the caster, the one that flies, and the one on the target
-    graphics: { cast: number; projectile: number; impact: number };
+    // The graphic over the caster, the one that flies, and the one on the target; the god spells strike where
+    // the target stands, with no cast graphic and nothing that flies
+    graphics: { cast?: number; projectile?: number; impact: number };
     // A curse: the skill it lowers, by a constant plus a percentage of the target's base level
     drain?: { skill: SkillName; constant: number; percent: number };
     // A binding: how many ticks the target is held for
     freeze?: number;
+    // A god spell's drain on a hit: the stat lowered, as a curse lowers it, but only while it is not already
+    // lowered and without refusing the cast when it is
+    drainOnHit?: { skill: SkillName; constant: number; percent: number };
+    // The staff it must be cast with, and what the player is told without it
+    staff?: { items: string[]; message: string };
+    // Only the undead can be struck by it (Crumble Undead)
+    undeadOnly?: boolean;
     // Whether a staff may be set to cast it; the curses and bindings cannot
     autocast?: boolean;
     // The sound of the cast, the one at the impact for spells that have one, and the splash
@@ -101,6 +111,13 @@ export const canCast = (player: Player, spell: CombatSpell): boolean => {
         player.sendMessage('Your Magic level is not high enough for this spell.');
         return false;
     }
+    if (spell.staff) {
+        const wielded = wieldedWeapon(player)?.key;
+        if (!wielded || !spell.staff.items.includes(wielded)) {
+            player.sendMessage(spell.staff.message);
+            return false;
+        }
+    }
     for (const rune of runesNeeded(player, spell)) {
         if (player.inventory.amount(rune.itemId) < rune.amount) {
             player.sendMessage(`You do not have enough ${runeName(rune.key)} Runes to cast this spell.`);
@@ -109,6 +126,19 @@ export const canCast = (player: Player, spell: CombatSpell): boolean => {
     }
     return true;
 };
+
+/**
+ * The most the spell can hit for this caster.
+ */
+export const spellMaxHit = (caster: Player, spell: CombatSpell): number =>
+    spell.maxHitFromLevel
+        ? spell.maxHitFromLevel.base + Math.floor(caster.skills.magic.level / spell.maxHitFromLevel.divisor)
+        : (spell.maxHit ?? 0);
+
+/**
+ * Whether the spell does damage, and so shows a splat.
+ */
+export const spellDamages = (spell: CombatSpell): boolean => spell.maxHit !== undefined || spell.maxHitFromLevel !== undefined;
 
 /**
  * Takes the spell's runes from the inventory, stack by stack.

@@ -96,8 +96,12 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     }
     const distance = distanceToFootprint(npc, target);
     const delay = magicHitDelay(distance);
-    npc.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
-    fireProjectile(npc, target, spell.graphics.projectile, distance);
+    if (spell.graphics.cast !== undefined) {
+        npc.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
+    }
+    if (spell.graphics.projectile !== undefined) {
+        fireProjectile(npc, target, spell.graphics.projectile, distance);
+    }
 
     const hit = await resolveSwing(npc, target, npcMagicRoll(npc, spell.maxHit ?? 0), 'magic', delay);
     const landingCycles = delay * 30;
