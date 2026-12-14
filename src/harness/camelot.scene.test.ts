@@ -1,5 +1,4 @@
 import { Position } from '@engine/world/position';
-import type { Observation } from './clock';
 import type { Look, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -16,8 +15,6 @@ describe('Camelot', () => {
     const COURTYARD = { x: 2758, y: 3495 };
     const THRONE_ROOM = { x: 2763, y: 3513 };
 
-    const chatOf = (observations: Observation[]) =>
-        observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String((o as { message?: unknown }).message));
     const objectAt = (look: Look, x: number, y: number) => look.entities.filter(e => e.type === 'object' && e.at.x === x && e.at.y === y);
 
     let scene: Scene;
@@ -68,7 +65,7 @@ describe('Camelot', () => {
 
     describe('the Round Table', () => {
         let arthurInClient: { name: string | null; options: string[] } | undefined;
-        let arthurTalk: string[];
+        let arthurKey: string | undefined;
         let knightKeys: string[];
 
         beforeAll(async () => {
@@ -76,8 +73,7 @@ describe('Camelot', () => {
             await time.advance(4);
             const arthur = (await player.look(8)).entities.find(e => e.type === 'npc' && e.id === 251);
             arthurInClient = arthur && { name: arthur.name, options: arthur.options };
-            await player.click(arthur!.ref, 'Talk-to');
-            arthurTalk = chatOf((await time.advance(8)).observations);
+            arthurKey = scene.world.npcList.find(npc => npc && npc.worldIndex === arthur?.index)?.key;
             knightKeys = scene.world.npcList.filter(npc => npc && npc.key.startsWith('rs:sir_')).map(npc => npc.key);
         });
 
@@ -86,8 +82,8 @@ describe('Camelot', () => {
         });
 
         it('knows Arthur by his key, so a quest can hook him', () => {
-            // No plugin talks for Arthur yet: the fallback names the key the hooks match on
-            expect(arthurTalk.join('\n')).toContain('rs:king_arthur');
+            // The key the hooks match on; read from the server, since a quest may answer him
+            expect(arthurKey).toBe('rs:king_arthur');
         });
 
         it('seats the eight knights', () => {
