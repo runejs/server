@@ -221,6 +221,10 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 0,
+            "death_requires": {
+                "weapons": ["rs:excalibur"],
+                "message": "Maybe you need something more to beat the titan?"
+            },
             "sounds": {
                 "attack": 2566,
                 "death": 512

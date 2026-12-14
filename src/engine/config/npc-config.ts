@@ -43,6 +43,16 @@ export interface NpcPresetConfiguration {
  * How an NPC fights, as written in its config. Every field is optional; the defaults describe a passive melee
  * NPC that fights back when hit.
  */
+/**
+ * Weapons a fight with an NPC depends on: one of `weapons` (item keys) must be wielded. `message` is what the
+ * player is told when none is, and `carried_message` what they are told when one is in their pack instead.
+ */
+export interface NpcWeaponRequirement {
+    weapons: string[];
+    message?: string;
+    carried_message?: string;
+}
+
 export interface NpcCombatServerConfig {
     type?: CombatType;
     // The equipment bonus the NPC's melee rolls against on its target; crush when unset
@@ -71,6 +81,13 @@ export interface NpcCombatServerConfig {
     sounds?: { attack?: number; defend?: number; death?: number };
     // The poison its blows carry: the severity a hit of more than nothing leaves on the target
     poison_severity?: number;
+    // Refuses an attack, by hand or by spell, from a player who wields none of these (Delrith and Silverlight)
+    attack_requires?: NpcWeaponRequirement;
+    // A killing blow from a player who wields none of these restores it to full hitpoints instead (the Black
+    // Knight Titan and Excalibur)
+    death_requires?: NpcWeaponRequirement;
+    // A demon, struck harder by a demonbane weapon such as Silverlight
+    demon?: boolean;
 }
 
 export interface NpcCombatConfig {
@@ -88,6 +105,9 @@ export interface NpcCombatConfig {
     retreatHitpoints?: number;
     poisonSeverity?: number;
     sounds?: { attack?: number; defend?: number; death?: number };
+    attackRequires?: NpcWeaponRequirement;
+    deathRequires?: NpcWeaponRequirement;
+    demon: boolean;
 }
 
 export interface NpcServerConfig {
@@ -163,6 +183,9 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   retreatHitpoints: config.combat.retreat_hitpoints,
                   poisonSeverity: config.combat.poison_severity,
                   sounds: config.combat.sounds,
+                  attackRequires: config.combat.attack_requires,
+                  deathRequires: config.combat.death_requires,
+                  demon: config.combat.demon ?? false,
               }
             : undefined,
         offensiveStats: config.offensive_stats

@@ -989,7 +989,7 @@ export class Player extends Actor {
                 .filter(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level))
                 .map(([skill, level]) => `You need to be at least level ${level} ${skill} to equip this item.`),
             ...Object.entries(requirements.quests || {})
-                .filter(([quest, stage]) => this.hasQuestRequirement(quest, stage))
+                .filter(([quest, stage]) => !this.hasQuestRequirement(quest, stage))
                 .map(
                     ([quest]) =>
                         `You must progress further in the ${quest.replace(/^([a-z]+:)/gm, '').replace(/_/g, ' ')} quest to equip this item.`,

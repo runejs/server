@@ -116,6 +116,11 @@ export interface WeaponInfo {
      * The sound of a swing with this weapon, when it is not the one its weapon style plays (a longbow's).
      */
     attack_sound?: number;
+    /**
+     * Whether the weapon is a bane of demons: its melee maximum hit is three fifths higher against an NPC whose
+     * combat block says `demon` (Silverlight).
+     */
+    demonbane?: boolean;
 }
 
 export interface ItemMetadata {

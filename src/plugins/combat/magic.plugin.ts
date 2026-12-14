@@ -1,10 +1,8 @@
 import type { magiconnpcActionHandler } from '@engine/action/pipe/magic-on-npc.action';
 import type { magicOnPlayerActionHandler } from '@engine/action/pipe/magic-on-player.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { inMultiwayArea } from './core/areas';
 import { startCombat } from './core/combat-loop';
-import { isDying, underAttackBy } from './core/combat-state';
-import { npcDetailsOf } from './core/npc-details';
+import { mayAttackNpc } from './core/npc-rules';
 import { canAttackPlayer, pvpStrategy } from './core/pvp';
 import { SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
 import { magic } from './core/strategies/magic';
@@ -17,22 +15,8 @@ const cast: magiconnpcActionHandler = ({ player, npc, buttonId }) => {
     if (!spell) {
         return;
     }
-    if (!npcDetailsOf(npc)?.combat) {
-        player.sendMessage("You can't attack that.");
+    if (!mayAttackNpc(player, npc) || !canCast(player, spell)) {
         return;
-    }
-    if (isDying(npc) || !canCast(player, spell)) {
-        return;
-    }
-    if (!inMultiwayArea(npc.position)) {
-        if (underAttackBy(player).some(attacker => attacker !== npc)) {
-            player.sendMessage("I'm already under attack!");
-            return;
-        }
-        if (underAttackBy(npc).some(attacker => attacker !== player)) {
-            player.sendMessage('Someone else is fighting that.');
-            return;
-        }
     }
     startCombat(player, npc, magic(spell));
 };

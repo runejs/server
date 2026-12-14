@@ -1,5 +1,7 @@
 import type { CombatHit, CombatHitAction } from '@engine/action/pipe/combat-hit.action';
+import type { NpcDefeatAction } from '@engine/action/pipe/npc-defeat.action';
 import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { DamageType } from '@engine/world/actor/update-flags';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
@@ -8,6 +10,7 @@ import { blockAnimationFor } from './attack-styles';
 import { combatStateOf, hitpointsOf, maxHitpointsOf, setHitpoints, topDamageDealer } from './combat-state';
 import { die } from './death';
 import { npcDetailsOf } from './npc-details';
+import { wieldsRequiredWeapon } from './npc-rules';
 
 /**
  * A hit on its way to a target.
@@ -126,8 +129,30 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const action: CombatHitAction = { hit: struck, source, target, poison: venom };
     await target.actionPipeline.call('combat_hit', action);
 
-    if (remaining === 0 && !state.dying) {
+    // Read again rather than trusting `remaining`: a combat_hit hook may have healed the target
+    if (hitpointsOf(target) === 0 && !state.dying && !(isNpc(target) && (await spared(target, source)))) {
         // The death runs for its own ticks; the hit that caused it has landed
         die(target, topDamageDealer(state)).catch(error => logger.error('Error running a death', error));
     }
+};
+
+/**
+ * Whether an NPC brought to nothing lives on. One that only certain weapons can finish
+ * (`combat.death_requires`) is restored to full hitpoints when the blow came from anything else, as the Black
+ * Knight Titan is without Excalibur; then content may spare it through `npc_defeat`.
+ */
+const spared = async (npc: Npc, source: Actor | null): Promise<boolean> => {
+    const killer = source && isPlayer(source) ? source : null;
+    const requirement = npcDetailsOf(npc)?.combat?.deathRequires;
+    if (requirement && !(killer && wieldsRequiredWeapon(killer, requirement))) {
+        setHitpoints(npc, maxHitpointsOf(npc));
+        if (requirement.message) {
+            killer?.sendMessage(requirement.message);
+        }
+        return true;
+    }
+    let spare = false;
+    const action: NpcDefeatAction = { npc, killer: source, spare: () => (spare = true) };
+    await npc.actionPipeline.call('npc_defeat', action);
+    return spare;
 };
