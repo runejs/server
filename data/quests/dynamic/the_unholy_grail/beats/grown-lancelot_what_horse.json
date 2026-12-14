@@ -1,0 +1,47 @@
+{
+    "id": "lancelot_what_horse",
+    "entry": {
+        "after": {
+            "beat": "lancelot_dragon_tale_v2",
+            "option": "what_horse"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "A horse is a sort of large, noble dog that a knight sits upon. Or so the romances say. I have seen drawings."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "The King insists he has one. It sounds remarkably like two halves of a coconut. I have never seen it, and I have been too polite to ask."
+        },
+        {
+            "who": "text",
+            "text": "Somewhere in the castle, something goes clip-clop."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "In any case, a knight of my bearing hardly needs one. I am quite noble enough on foot."
+        }
+    ],
+    "options": [
+        {
+            "id": "flatter",
+            "text": "It's the most beautiful grail I have ever seen.",
+            "goto": "lancelot_flattered"
+        },
+        {
+            "id": "helmet",
+            "text": "That's still a helmet.",
+            "goto": "lancelot_mocked"
+        },
+        {
+            "id": "bye",
+            "text": "I'll leave you to the light.",
+            "end": true
+        }
+    ]
+}
