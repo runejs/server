@@ -7,77 +7,77 @@
             "name": "Potions",
             "lines": [
                 {
-                    "item": "rs:herblore_attack_potion",
+                    "item": "rs:eye_of_newt",
                     "text": "Attack potion\\nGuam leaf & eye of newt",
                     "level": 3
                 },
                 {
-                    "item": "rs:herblore_anti_poison_potion",
+                    "item": "rs:unicorn_horn_dust",
                     "text": "Anti-poison potion\\nMarrentil & ground unicorn horn",
                     "level": 5
                 },
                 {
-                    "item": "rs:herblore_relicyms_balm",
+                    "item": "rs:rogues_purse",
                     "text": "Relicym's balm",
                     "level": 8
                 },
                 {
-                    "item": "rs:herblore_strength_potion",
+                    "item": "rs:limpwurt_root",
                     "text": "Strength potion\\nTarromin & limpwurt root",
                     "level": 12
                 },
                 {
-                    "item": "rs:herblore_serum_207",
+                    "item": "rs:ashes",
                     "text": "Serum 207\\nTarromin & ashes",
                     "level": 15
                 },
                 {
-                    "item": "rs:herblore_stat_restore_potion",
+                    "item": "rs:red_spiders_eggs",
                     "text": "Stat restore potion\\nHarralander & red spiders' eggs",
                     "level": 22
                 },
                 {
-                    "item": "rs:guthix_balance_potion",
+                    "item": "rs:ashes",
                     "text": "Guthix balance potion",
                     "level": 22
                 },
                 {
-                    "item": "rs:herblore_energy_potion",
+                    "item": "rs:chocolate_dust",
                     "text": "Energy potion\\nHarralander & chocolate dust",
                     "level": 26
                 },
                 {
-                    "item": "rs:herblore_defence_potion",
+                    "item": "rs:white_berries",
                     "text": "Defence potion\\nRanarr weed & white berries",
                     "level": 30
                 },
                 {
-                    "item": "rs:herblore_combat_potion",
+                    "item": "rs:goat_horn_dust",
                     "text": "Combat potion\\nHarralander & ground desert goat horn",
                     "level": 36
                 },
                 {
-                    "item": "rs:herblore_prayer_restore_potion",
+                    "item": "rs:snape_grass",
                     "text": "Prayer restore potion\\nRanarr weed & snape grass",
                     "level": 38
                 },
                 {
-                    "item": "rs:herblore_super_attack_potion",
+                    "item": "rs:eye_of_newt",
                     "text": "Super attack potion\\nIrit leaf & eye of newt",
                     "level": 45
                 },
                 {
-                    "item": "rs:herblore_super_anti_poison_potion",
+                    "item": "rs:unicorn_horn_dust",
                     "text": "Super anti-poison potion\\nIrit leaf & ground unicorn horn",
                     "level": 48
                 },
                 {
-                    "item": "rs:herblore_fishing_potion",
+                    "item": "rs:snape_grass",
                     "text": "Fishing potion\\nAvantoe & snape grass",
                     "level": 50
                 },
                 {
-                    "item": "rs:herblore_super_energy_potion",
+                    "item": "rs:mort_myre_fungi",
                     "text": "Super energy potion\\nAvantoe & Mort Myre fungi",
                     "level": 52
                 },
@@ -87,67 +87,67 @@
                     "level": 53
                 },
                 {
-                    "item": "rs:herblore_super_strength_potion",
+                    "item": "rs:limpwurt_root",
                     "text": "Super strength potion\\nKwuarm & limpwurt root",
                     "level": 55
                 },
                 {
-                    "item": "rs:herblore_magic_essence_potion",
+                    "item": "rs:gorak_claws",
                     "text": "Magic essence potion\\nStar flower & ground gorak's claw",
                     "level": 57
                 },
                 {
-                    "item": "rs:herblore_weapon_poison",
+                    "item": "rs:blue_dragon_scale",
                     "text": "Weapon Poison\\nKwuarm & ground blue dragon scale",
                     "level": 60
                 },
                 {
-                    "item": "rs:herblore_super_defence_potion",
+                    "item": "rs:white_berries",
                     "text": "Super defence potion\\nCadantine & white berries",
                     "level": 66
                 },
                 {
-                    "item": "rs:herblore_antidote_plus",
+                    "item": "rs:yew_roots",
                     "text": "Antidote+\\nCoconut milk, toadflax & yew roots",
                     "level": 68
                 },
                 {
-                    "item": "rs:herblore_anti_firebreath_potion",
+                    "item": "rs:blue_dragon_scale",
                     "text": "Anti-firebreath potion\\nLantadyme & ground blue dragon scale",
                     "level": 69
                 },
                 {
-                    "item": "rs:herblore_ranging_potion",
+                    "item": "rs:wine_of_zamorak",
                     "text": "Ranging potion\\nDwarf weed & wine of Zamorak",
                     "level": 72
                 },
                 {
-                    "item": "rs:herblore_weapon_poison_plus",
+                    "item": "rs:cactus_spine",
                     "text": "Weapon poison(+)\\nCoconut milk, cactus spine & red spiders' eggs",
                     "level": 73
                 },
                 {
-                    "item": "rs:herblore_magic_potion",
+                    "item": "rs:potato_cactus",
                     "text": "Magic potion\\nLantadyme & potato cactus",
                     "level": 76
                 },
                 {
-                    "item": "rs:herblore_zamorak_brew",
+                    "item": "rs:jangerberries",
                     "text": "Zamorak brew\\nTorstol & jangerberries",
                     "level": 78
                 },
                 {
-                    "item": "rs:herblore_antidote_plus_plus",
+                    "item": "rs:magic_roots",
                     "text": "Antidote++\\nCoconut milk, irit leaf & magic tree roots",
                     "level": 79
                 },
                 {
-                    "item": "rs:herblore_saradomin_brew",
+                    "item": "rs:crushed_nest",
                     "text": "Saradomin brew\\nToadflax & crushed birdnest",
                     "level": 81
                 },
                 {
-                    "item": "rs:herblore_weapon_poison_plus_plus",
+                    "item": "rs:poisonivy_berries",
                     "text": "Weapon poison(++)\\nCoconut milk, nightshade & poison ivy berries",
                     "level": 82
                 }
@@ -157,7 +157,7 @@
             "name": "Herbs",
             "lines": [
                 {
-                    "item": "rs:guam_leaf",
+                    "item": "rs:herb_guam",
                     "text": "Guam leaf",
                     "level": 3
                 },

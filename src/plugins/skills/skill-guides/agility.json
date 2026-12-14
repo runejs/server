@@ -7,12 +7,12 @@
             "name": "Courses",
             "lines": [
                 {
-                    "item": "rs:gnome_stronghold_agility_course",
+                    "item": "rs:swamp_toad",
                     "text": "Gnome Stronghold Agility Course",
                     "level": 1
                 },
                 {
-                    "item": "rs:gnomeball_game",
+                    "item": "rs:gnomeball",
                     "text": "Gnomeball Game",
                     "level": 1
                 },
@@ -22,7 +22,7 @@
                     "level": 25
                 },
                 {
-                    "item": "rs:agility_pyramid",
+                    "item": "rs:pyramid_top",
                     "text": "Agility Pyramid",
                     "level": 30
                 },
@@ -32,12 +32,12 @@
                     "level": 35
                 },
                 {
-                    "item": "rs:ape_atoll_agility_course",
+                    "item": "rs:monkey_greegree",
                     "text": "Ape Atoll Agility Course",
                     "level": 48
                 },
                 {
-                    "item": "rs:wilderness_course",
+                    "item": "rs:ghosts_skull",
                     "text": "Wilderness Course",
                     "level": 52
                 },

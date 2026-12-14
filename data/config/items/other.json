@@ -16,5 +16,59 @@
         "metadata": {
             "wikiId": "Poison_chalice"
         }
+    },
+    "rs:ghosts_skull": {
+        "game_id": 553,
+        "examine": "Ooooh spooky!",
+        "tradable": false,
+        "weight": 0.08,
+        "metadata": {
+            "wikiId": "Ghost's_skull"
+        }
+    },
+    "rs:swamp_toad": {
+        "game_id": 2150,
+        "examine": "A slippery little blighter.",
+        "tradable": true,
+        "weight": 0.5,
+        "metadata": {
+            "wikiId": "Swamp_toad_(item)"
+        }
+    },
+    "rs:monkey_greegree": {
+        "game_id": 4024,
+        "examine": "A magical talisman in the shape of a small ninja monkey head.",
+        "tradable": false,
+        "weight": 0.085,
+        "metadata": {
+            "wikiId": "Ninja_monkey_greegree_(small)"
+        }
+    },
+    "rs:pyramid_top": {
+        "game_id": 6970,
+        "examine": "It's a solid gold pyramid!",
+        "tradable": false,
+        "weight": 11.339,
+        "metadata": {
+            "wikiId": "Pyramid_top"
+        }
+    },
+    "rs:unstrung_symbol": {
+        "game_id": 1714,
+        "examine": "It needs a string so I can wear it.",
+        "tradable": true,
+        "weight": 0.004,
+        "metadata": {
+            "wikiId": "Unstrung_symbol"
+        }
+    },
+    "rs:gnomeball": {
+        "game_id": 751,
+        "examine": "A ball from the game Gnomeball",
+        "tradable": true,
+        "weight": 0.5,
+        "metadata": {
+            "wikiId": "Gnomeball"
+        }
     }
 }

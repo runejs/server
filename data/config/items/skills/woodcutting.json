@@ -55,8 +55,48 @@
     },
     "rs:machete": {
         "game_id": 975,
-        "examine": "A short blade for cutting through jungle.",
+        "examine": "A jungle specific slashing device.",
         "tradable": true,
-        "weight": 1.8
+        "weight": 1.8,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "machete"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 6,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 5,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Machete"
+        }
     }
 }

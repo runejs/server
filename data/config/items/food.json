@@ -842,7 +842,6 @@
             }
         }
     },
-
     "rs:nettle_tea": {
         "extends": "rs:beverage",
         "game_id": 4239,
@@ -974,7 +973,6 @@
             }
         }
     },
-
     "rs:spicy_sauce": {
         "extends": "rs:food",
         "game_id": 7072,
@@ -1205,14 +1203,6 @@
         "game_id": 395
     },
     "rs:raw_manta_ray": {
-        "extends": "rs:food",
-        "game_id": 389
-    },
-    "rs:raw_manta_ray": {
-        "extends": "rs:food",
-        "game_id": 389
-    },
-    "rs:raw_leaping_trout": {
         "extends": "rs:food",
         "game_id": 389
     },

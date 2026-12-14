@@ -237,7 +237,7 @@
             "name": "Herbs",
             "lines": [
                 {
-                    "item": "rs:guam_leaf",
+                    "item": "rs:herb_guam",
                     "text": "Guam leaf",
                     "level": 9
                 },

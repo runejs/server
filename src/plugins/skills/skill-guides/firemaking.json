@@ -97,7 +97,7 @@
             "name": "Barbarian",
             "lines": [
                 {
-                    "item": "rs:normal_pyre_ships",
+                    "item": "rs:pyre_logs",
                     "text": "Normal Pyre Ships (with 11 Crafting)",
                     "level": 11
                 },
@@ -112,7 +112,7 @@
                     "level": 21
                 },
                 {
-                    "item": "rs:oak_pyre_ships",
+                    "item": "rs:oak_pyre_logs",
                     "text": "Oak Pyre Ships (with 25 Crafting)",
                     "level": 25
                 },
@@ -122,12 +122,12 @@
                     "level": 35
                 },
                 {
-                    "item": "rs:willow_pyre_ships",
+                    "item": "rs:willow_pyre_logs",
                     "text": "Willow Pyre Ships (with 40 Crafting)",
                     "level": 40
                 },
                 {
-                    "item": "rs:teak_pyre_ships",
+                    "item": "rs:teak_pyre_logs",
                     "text": "Teak Pyre Ships (with 45 Crafting)",
                     "level": 45
                 },
@@ -142,12 +142,12 @@
                     "level": 55
                 },
                 {
-                    "item": "rs:maple_pyre_ships",
+                    "item": "rs:maple_pyre_logs",
                     "text": "Maple Pyre Ships (with 55 Crafting)",
                     "level": 55
                 },
                 {
-                    "item": "rs:mahogany_pyre_ships",
+                    "item": "rs:mahogany_pyre_logs",
                     "text": "Mahogany Pyre Ships (with 60 Crafting)",
                     "level": 60
                 },
@@ -157,7 +157,7 @@
                     "level": 65
                 },
                 {
-                    "item": "rs:yew_pyre_ships",
+                    "item": "rs:yew_pyre_logs",
                     "text": "Yew Pyre Ships (with 70 Crafting)",
                     "level": 70
                 },
@@ -172,7 +172,7 @@
                     "level": 80
                 },
                 {
-                    "item": "rs:magic_pyre_ships",
+                    "item": "rs:magic_pyre_logs",
                     "text": "Magic Pyre Ships",
                     "level": 85
                 },

@@ -1,10 +1,11 @@
 import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
-import { ItemDetails, loadItemConfigurations } from '@engine/config/item-config';
+import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
 import { loadItemSpawnConfigurations } from '@engine/config/item-spawn-config';
 import type { MusicTrack } from '@engine/config/music-regions-config';
 import { loadMusicRegionConfigurations } from '@engine/config/music-regions-config';
+import { type NewPlayerKit, emptyKit, loadNewPlayerKit } from '@engine/config/new-player-config';
 import type { NpcDetails, NpcPresetConfiguration } from '@engine/config/npc-config';
 import { loadNpcConfigurations } from '@engine/config/npc-config';
 import type { NpcSpawn } from '@engine/config/npc-spawn-config';
@@ -18,7 +19,6 @@ import type { ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
-import { type NewPlayerKit, emptyKit, loadNewPlayerKit } from '@engine/config/new-player-config';
 
 export let itemMap: { [key: string]: ItemDetails };
 export let itemGroupMap: Record<string, Record<string, boolean>>;
@@ -126,36 +126,14 @@ export const findItem = (itemKey: number | string): ItemDetails | null => {
     if (!itemKey) {
         return null;
     }
-
-    let gameId: number | null = null;
-    if (typeof itemKey === 'number') {
-        gameId = itemKey;
-        itemKey = itemIdMap[gameId];
-
-        if (!itemKey) {
-            logger.warn(`Item ${gameId} is not yet registered on the server.`);
-        }
+    if (typeof itemKey === 'number' && !itemIdMap[itemKey]) {
+        logger.warn(`Item ${itemKey} is not yet registered on the server.`);
     }
-
-    let item;
-
-    if (itemKey) {
-        item = itemMap[itemKey];
-        if (!item) {
-            // Try fetching variation with suffix 0
-            item = itemMap[`${itemKey}:0`];
-        }
-        if (item?.gameId) {
-            gameId = item.gameId;
-        }
-    }
-
-    if (gameId) {
-        const cacheItem = filestore.configStore.itemStore.getItem(gameId);
-        item = _.merge(item, cacheItem);
-    }
-
-    return item ? new ItemDetails(item) : null;
+    return resolveItem(itemKey, {
+        items: itemMap,
+        itemIds: itemIdMap,
+        fromCache: gameId => filestore.configStore.itemStore.getItem(gameId),
+    });
 };
 
 export const findNpc = (inputKey: number | string): NpcDetails => {

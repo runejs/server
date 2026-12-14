@@ -1,5 +1,176 @@
 {
     "rs:eye_of_newt": {
         "game_id": 221
+    },
+    "rs:unicorn_horn_dust": {
+        "game_id": 235,
+        "examine": "Finely ground horn of Unicorn.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "Unicorn_horn_dust"
+        }
+    },
+    "rs:limpwurt_root": {
+        "game_id": 225,
+        "examine": "The root of a limpwurt plant.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "Limpwurt_root"
+        }
+    },
+    "rs:chocolate_dust": {
+        "game_id": 1975,
+        "examine": "It's ground up chocolate.",
+        "tradable": true,
+        "weight": 0.15,
+        "metadata": {
+            "wikiId": "Chocolate_dust"
+        }
+    },
+    "rs:white_berries": {
+        "game_id": 239,
+        "examine": "Sour berries, used in potions.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "White_berries"
+        }
+    },
+    "rs:toads_legs": {
+        "game_id": 2152,
+        "examine": "They're a gnome delicacy apparently.",
+        "tradable": true,
+        "weight": 0.15,
+        "metadata": {
+            "wikiId": "Toad's_legs"
+        }
+    },
+    "rs:goat_horn_dust": {
+        "game_id": 9736,
+        "examine": "Finely ground desert goat horn.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Goat_horn_dust"
+        }
+    },
+    "rs:mort_myre_fungi": {
+        "game_id": 2970,
+        "examine": "A mushroom from the swamps of Mort Myre.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Mort_myre_fungus"
+        }
+    },
+    "rs:gorak_claws": {
+        "game_id": 9016,
+        "examine": "Oversized nail clippings.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Gorak_claws"
+        }
+    },
+    "rs:blue_dragon_scale": {
+        "game_id": 243,
+        "examine": "A large shiny scale.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Blue_dragon_scale"
+        }
+    },
+    "rs:yew_roots": {
+        "game_id": 6049,
+        "examine": "The roots of the Yew tree.",
+        "tradable": true,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Yew_roots"
+        }
+    },
+    "rs:cactus_spine": {
+        "game_id": 6016,
+        "examine": "Don't prick yourself with this.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Cactus_spine"
+        }
+    },
+    "rs:potato_cactus": {
+        "game_id": 3138,
+        "examine": "How am I supposed to eat that?!",
+        "tradable": true,
+        "weight": 0.5,
+        "metadata": {
+            "wikiId": "Potato_cactus"
+        }
+    },
+    "rs:jangerberries": {
+        "game_id": 247,
+        "examine": "They don't look very ripe.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "Jangerberries"
+        }
+    },
+    "rs:magic_roots": {
+        "game_id": 6051,
+        "examine": "The roots of the Magic tree.",
+        "tradable": true,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Magic_roots"
+        }
+    },
+    "rs:crushed_nest": {
+        "game_id": 6693,
+        "examine": "A crushed bird's nest.",
+        "tradable": true,
+        "weight": 0.002,
+        "metadata": {
+            "wikiId": "Crushed_nest"
+        }
+    },
+    "rs:poisonivy_berries": {
+        "game_id": 6018,
+        "examine": "They look sweet and juicy, but only a fool would eat them.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "Poison_ivy_berries"
+        }
+    },
+    "rs:ashes": {
+        "game_id": 592,
+        "examine": "A heap of ashes.",
+        "tradable": true,
+        "weight": 0.056,
+        "metadata": {
+            "wikiId": "Ashes"
+        }
+    },
+    "rs:red_spiders_eggs": {
+        "game_id": 223,
+        "examine": "Eewww.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "Red_spiders'_eggs"
+        }
+    },
+    "rs:snape_grass": {
+        "game_id": 231,
+        "examine": "Strange spikey grass.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "Snape_grass"
+        }
     }
 }

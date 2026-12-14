@@ -3,6 +3,7 @@ import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
 import { objectSize } from '@engine/action/pipe/object-interaction.action';
+import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
@@ -84,10 +85,14 @@ const itemOnObjectActionPipe = (
     }
 
     if (matchingHooks.length === 0) {
-        player.outgoingPackets.chatboxMessage(
-            `Unhandled item on object interaction: ${item.itemId} on ${objectConfig.name} ` +
-                `(id-${landscapeObject.objectId}) @ ${position.x},${position.y},${position.level}`,
-        );
+        player.sendMessage('Nothing interesting happens.');
+        reportUnhandled(player, {
+            kind: 'item_on_object',
+            target: String(landscapeObject.objectId),
+            name: objectConfig.name ?? `object ${landscapeObject.objectId}`,
+            used: itemKey(item.itemId),
+            at: { x: position.x, y: position.y, level: position.level },
+        });
         return null;
     }
 
