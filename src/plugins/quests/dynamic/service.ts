@@ -19,7 +19,11 @@ import { type Finding, type QuestCatalog, validateQuest } from './validate';
  */
 
 export type FrontierPriority = 'waiting' | 'prefetch';
-export type FrontierStatus = 'queued' | 'claimed' | 'staged' | 'deferred';
+/**
+ * `ruling`: another player's game master has already staged a beat that answers this frontier; it waits for the
+ * keeper to merge that beat (and so answer it) or reject it (and so queue it for this player's own game master).
+ */
+export type FrontierStatus = 'queued' | 'claimed' | 'staged' | 'deferred' | 'ruling';
 
 export interface FrontierRecord {
     id: string;
@@ -33,6 +37,8 @@ export interface FrontierRecord {
     createdAt: number;
     claimedAt?: number;
     beat?: string;
+    /** For a ruling: the player whose staged beat answers it. */
+    stagedBy?: string;
     reason?: string;
 }
 
@@ -129,6 +135,12 @@ export class QuestService {
             status: 'queued',
             createdAt: this.now(),
         };
+        const pending = this.pendingAnswer(record);
+        if (pending) {
+            record.status = 'ruling';
+            record.beat = pending.beat.id;
+            record.stagedBy = pending.player;
+        }
         this.frontiers.set(id, record);
         this.writeQueue();
         return record;
@@ -241,16 +253,22 @@ export class QuestService {
         return record;
     }
 
-    /** Every staged beat awaiting the keeper, oldest first. */
-    public staged(): (StagedFile & { quest: string })[] {
+    /**
+     * Every staged beat awaiting the keeper: first those other players are waiting on (`wantedBy`), then the oldest.
+     */
+    public staged(): (StagedFile & { quest: string; wantedBy: string[] })[] {
+        const wanted = (questId: string, beatId: string) =>
+            this.list({ status: 'ruling' })
+                .filter(record => record.quest === questId && record.beat === beatId)
+                .map(record => record.player);
         return [...this.canon.keys()]
             .flatMap(questId =>
                 this.stagingPlayers(questId).flatMap(player =>
-                    this.stagedFiles(questId, player).map(file => ({ ...file, quest: questId })),
+                    this.stagedFiles(questId, player).map(file => ({ ...file, quest: questId, wantedBy: wanted(questId, file.beat.id) })),
                 ),
             )
             .filter(file => file.status === 'staged')
-            .sort((a, b) => a.stagedAt - b.stagedAt);
+            .sort((a, b) => Number(b.wantedBy.length > 0) - Number(a.wantedBy.length > 0) || a.stagedAt - b.stagedAt);
     }
 
     /**
@@ -273,6 +291,7 @@ export class QuestService {
 
         this.canon.set(questId, { quest: merged, directory: loaded.directory });
         this.forget(questId);
+        this.resolveWith(questId, player, file.beat);
         return [];
     }
 
@@ -283,14 +302,62 @@ export class QuestService {
         file.reason = reason;
         writeFileSync(join(this.stagingDirectory(questId, player), `${beatId}.json`), `${JSON.stringify(file, null, 4)}\n`);
 
-        const record = this.frontiers.get(file.frontier);
-        if (record) {
+        const waiting = this.list({ status: 'ruling' }).filter(record => record.quest === questId && record.beat === beatId);
+        const own = this.frontiers.get(file.frontier);
+        for (const record of [...(own ? [own] : []), ...waiting]) {
             record.status = 'queued';
             record.reason = `rejected: ${reason}`;
             delete record.beat;
-            this.writeQueue();
+            delete record.stagedBy;
         }
+        this.writeQueue();
         this.perPlayer.delete(`${player}|${questId}`);
+    }
+
+    /**
+     * After a merge, every other player's open frontier the merged beat answers is answered: those waiting on the
+     * keeper's ruling, and those queued before the beat was staged. A player waiting at one is told.
+     */
+    private resolveWith(questId: string, author: string, beat: Beat): void {
+        for (const record of this.list()) {
+            if (record.quest !== questId || record.player === author || !['queued', 'claimed', 'ruling'].includes(record.status)) {
+                continue;
+            }
+            const answers =
+                record.status === 'ruling'
+                    ? record.beat === beat.id
+                    : this.entryProblem(record, this.questFor(record.player, questId), beat) === null;
+            if (!answers) {
+                continue;
+            }
+            record.status = 'staged';
+            record.beat = beat.id;
+            delete record.stagedBy;
+            if (record.priority === 'waiting') {
+                this.hooks.answered?.(record, beat);
+            }
+        }
+        this.writeQueue();
+    }
+
+    /** Another player's staged beat that already answers this frontier, if there is one. */
+    private pendingAnswer(record: FrontierRecord): { player: string; beat: Beat } | null {
+        const quest = this.questFor(record.player, record.quest);
+        for (const player of this.stagingPlayers(record.quest)) {
+            if (player === record.player) {
+                continue;
+            }
+            for (const file of this.stagedFiles(record.quest, player)) {
+                if (
+                    file.status === 'staged' &&
+                    this.entryProblem(record, quest, file.beat) === null &&
+                    !spineProblem(record, quest, file.beat)
+                ) {
+                    return { player, beat: file.beat };
+                }
+            }
+        }
+        return null;
     }
 
     /** Why a beat cannot answer this frontier, or null when it can. */

@@ -348,6 +348,52 @@ describe('the quest service', () => {
         expect(pack.schema).toHaveProperty('properties.entry');
     });
 
+    test("a frontier another player's staged beat answers waits for the keeper instead of a second beat", () => {
+        const { service } = setup();
+        const alices = service.reached('alice', offerHorse, act1(), 'waiting');
+        service.stage(alices.id, horseBeat());
+
+        const bobs = service.reached('bob', offerHorse, act1(), 'waiting');
+        expect(bobs).toMatchObject({ status: 'ruling', beat: 'horse_answer', stagedBy: 'alice' });
+        expect(service.next('bob')).toBeNull();
+        expect(service.staged().map(file => [file.beat.id, file.wantedBy])).toEqual([['horse_answer', ['bob']]]);
+    });
+
+    test('merging the beat answers everyone waiting on it, and tells those who wait', () => {
+        const answered: string[] = [];
+        const root = mkdtempSync(join(tmpdir(), 'dq-service-'));
+        const service = new QuestService(
+            [{ quest: new DynamicQuest(saga, beats), directory: join(root, 'quest') }],
+            join(root, 'staging'),
+            catalog,
+            {
+                answered: record => answered.push(record.player),
+            },
+        );
+        const alices = service.reached('alice', offerHorse, act1(), 'prefetch');
+        // Carol reached it before Alice's game master answered, so hers is an ordinary queued frontier.
+        const carols = service.reached('carol', offerHorse, act1(), 'waiting');
+        service.stage(alices.id, horseBeat());
+        const bobs = service.reached('bob', offerHorse, act1(), 'waiting');
+
+        service.merge(saga.id, 'alice', 'horse_answer');
+        expect(service.frontier(bobs.id)).toMatchObject({ status: 'staged', beat: 'horse_answer' });
+        expect(service.frontier(carols.id)).toMatchObject({ status: 'staged', beat: 'horse_answer' });
+        expect(answered.sort()).toEqual(['bob', 'carol']);
+    });
+
+    test('rejecting the beat sends those waiting on it to their own game master', () => {
+        const { service } = setup();
+        const alices = service.reached('alice', offerHorse, act1(), 'waiting');
+        service.stage(alices.id, horseBeat());
+        const bobs = service.reached('bob', offerHorse, act1(), 'waiting');
+
+        service.reject(saga.id, 'alice', 'horse_answer', 'off tone');
+        expect(service.frontier(bobs.id)).toMatchObject({ status: 'queued', reason: 'rejected: off tone' });
+        expect(service.frontier(bobs.id)?.beat).toBeUndefined();
+        expect(service.next('bob')?.id).toBe(bobs.id);
+    });
+
     test('the queue survives a restart', () => {
         const { service, root, questDirectory } = setup();
         const record = service.reached('alice', offerHorse, act1(), 'waiting');

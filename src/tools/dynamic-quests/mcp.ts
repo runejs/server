@@ -68,8 +68,12 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
     server.registerTool(
         'dq_frontiers',
         {
-            description: 'Lists frontiers, optionally for one player or in one status (queued, claimed, staged, deferred).',
-            inputSchema: { player: z.string().optional(), status: z.enum(['queued', 'claimed', 'staged', 'deferred']).optional() },
+            description:
+                "Lists frontiers, optionally for one player or in one status: queued, claimed, staged, deferred, or ruling (waiting on the keeper's decision about another player's staged beat that answers it).",
+            inputSchema: {
+                player: z.string().optional(),
+                status: z.enum(['queued', 'claimed', 'staged', 'deferred', 'ruling']).optional(),
+            },
         },
         ({ player, status }) => call('dq_frontiers', { ...(player ? { player } : {}), ...(status ? { status } : {}) }),
     );
@@ -78,7 +82,7 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'dq_staged',
         {
             description:
-                "Keeper: every staged beat that is not canon yet, oldest first, with the player it was written for and the frontier it answers. Read each against the saga's premise, tone and rules, and merge or reject it.",
+                "Keeper: every staged beat that is not canon yet, with the player it was written for, the frontier it answers, and `wantedBy`: other players standing at the same point, waiting for your decision. Those come first; decide them first. Read each against the saga's premise, tone and rules, and merge or reject it.",
             inputSchema: {},
         },
         () => call('dq_staged'),

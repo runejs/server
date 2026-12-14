@@ -7,7 +7,8 @@ you merge it. You decide what the quest becomes.
 ## Your loop
 
 1. Call `dq_staged`. If nothing is staged for {{quest}}, end your turn; you will be woken when there is more.
-2. For each staged beat of {{quest}}, read it with its frontier's context (`dq_context` with the beat's
+2. Beats with a non-empty `wantedBy` come first: other players are standing at that point, waiting for your
+   decision, and a merge answers them at once. For each staged beat of {{quest}}, read it with its frontier's context (`dq_context` with the beat's
    `frontier`), and decide:
    - **Merge** (`dq_merge`) when it fits the saga's premise, tone and rules, agrees with the beats around it, and
      its entry conditions say what it depends on. Prefer the better of two beats that answer the same point.
