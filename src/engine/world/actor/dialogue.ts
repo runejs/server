@@ -1,5 +1,4 @@
-import { filter } from 'rxjs/operators';
-import { findNpc } from '@engine/config/config-handler';
+import { findItem, findNpc } from '@engine/config/config-handler';
 import { wrapText } from '@engine/util/strings';
 import { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
@@ -9,6 +8,7 @@ import { logger } from '@runejs/common';
 import type { ParentWidget, TextWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
+import { filter } from 'rxjs/operators';
 
 export enum Emote {
     POMPOUS = 'POMPOUS',
@@ -113,6 +113,19 @@ const optionWidgetIds = [228, 230, 232, 234, 235];
 const continuableTextWidgetIds = [210, 211, 212, 213, 214];
 const textWidgetIds = [215, 216, 217, 218, 219];
 const titledTextWidgetId = 372;
+/**
+ * The chatbox boxes that show an item beside one to four lines of text, by line count. The item model is child 0;
+ * the text children are listed top to bottom, which is not their child order.
+ */
+const itemWidgets = [
+    { widgetId: 249, lineChildren: [1] },
+    { widgetId: 251, lineChildren: [2, 1] },
+    { widgetId: 253, lineChildren: [2, 1, 4] },
+    { widgetId: 255, lineChildren: [2, 1, 4, 5] },
+];
+/** How large the item is drawn, in percent of its inventory size. */
+const itemDialogueZoom = 150;
+export const itemDialogueWidgetIds = itemWidgets.map(widget => widget.widgetId);
 
 /**
  * Wraps dialogue text into multiple lines.
@@ -219,6 +232,11 @@ interface PlayerDialogueAction extends ActorDialogueAction {
 interface TextDialogueAction extends DialogueAction {
     lines: string[];
     canContinue: boolean;
+}
+
+interface ItemDialogueAction extends DialogueAction {
+    itemId: number;
+    lines: string[];
 }
 
 interface TitledTextDialogueAction extends DialogueAction {
@@ -335,6 +353,20 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             const text: string = dialogueAction();
             const lines = wrapDialogueText(text, 'TEXT');
             parsedDialogueTree.push({ lines, tag, type: 'TEXT', canContinue: false } as TextDialogueAction);
+        } else if (dialogueType === 'item') {
+            // Text beside a picture of an item, four lines to a box.
+
+            const [item, text]: [number | string, string] = dialogueAction();
+            const itemId = typeof item === 'number' ? item : findItem(item)?.gameId;
+            if (itemId === undefined) {
+                logger.error(`Item dialogue names an unknown item: ${item}`);
+                continue;
+            }
+
+            const lines = wrapDialogueText(text, 'ACTOR');
+            for (let start = 0; start < lines.length; start += 4) {
+                parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM' } as ItemDialogueAction);
+            }
         } else if (dialogueType === 'titled') {
             // Text-only dialogue (no option to continue).
 
@@ -533,6 +565,19 @@ async function runDialogueAction(
             for (let i = 0; i < lines.length; i++) {
                 player.outgoingPackets.updateWidgetString(widgetId, i, lines[i]);
             }
+        }
+    } else if (dialogueAction.type === 'ITEM') {
+        // Text beside an item.
+
+        if (tag === undefined || dialogueAction.tag === tag) {
+            tag = undefined;
+
+            const { itemId, lines } = dialogueAction as ItemDialogueAction;
+            const widget = itemWidgets[lines.length - 1];
+            widgetId = widget.widgetId;
+
+            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, itemDialogueZoom);
+            lines.forEach((line, index) => player.outgoingPackets.updateWidgetString(widgetId, widget.lineChildren[index], line));
         }
     } else if (dialogueAction.type === 'TITLED') {
         // Text-only dialogue.

@@ -2,9 +2,9 @@ import { mkdtempSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { findItem } from '@engine/config/config-handler';
+import { handleAdminRequest } from '@server/admin/admin-server';
 import type { ContextPack } from '../plugins/quests/dynamic/context';
 import type { FrontierRecord } from '../plugins/quests/dynamic/service';
-import { handleAdminRequest } from '@server/admin/admin-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -122,7 +122,7 @@ describe('playing a dynamic quest', () => {
         await chat.click('Click here to continue');
     });
 
-    it('completes when the bucket is used on the cast member, taking it and giving the pot', async () => {
+    it('completes when the bucket is used on the cast member, showing and giving the pot', async () => {
         await player.openTab(INVENTORY_TAB);
         await time.advance(1);
         await player.click('item:0', 'Use');
@@ -133,6 +133,8 @@ describe('playing a dynamic quest', () => {
         await player.click(gudrun, use!.option);
 
         await chat.until('You hand Gudrun the bucket. She gives you her old pot.');
+        const pictured = (await player.interfaces()).widgets.chatbox?.find(widget => widget.itemId !== undefined && widget.visible);
+        expect(pictured?.itemId).toBe(findItem('rs:pot')!.gameId);
         await chat.click('Click here to continue');
         await time.advance(1);
 

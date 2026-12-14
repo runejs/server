@@ -1,11 +1,11 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
-import type { TileCoords, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { questMap } from '@engine/plugins/loader';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import type { TileCoords, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem, findNpc } from '@engine/config/config-handler';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
+import { questMap } from '@engine/plugins/loader';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -14,8 +14,11 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
 import { type AdminRequest, registerAdminOp } from '@server/admin/admin-server';
 import { filestore } from '@server/game/game-server';
+import { fightOf } from '../../bosses/boss-fight';
 import { loadBosses, reloadBosses } from '../../bosses/boss-registry';
+import { standDown } from '../../combat/core/turn-on';
 import { type BossSummary, type NearbyObject, contextFor, frontierRole } from './context';
+import { endFight, onBossWon } from './fights';
 import { renderJournal } from './journal';
 import { type FrontierSink, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests } from './registry';
@@ -23,11 +26,8 @@ import { conditionHolds } from './rules';
 import type { Trigger } from './schema';
 import { type FrontierRecord, QuestService } from './service';
 import { questState } from './state';
-import { fightOf } from '../../bosses/boss-fight';
-import { endFight, onBossWon } from './fights';
-import { turnedCastMember } from './turned';
-import { standDown } from '../../combat/core/turn-on';
 import type { DynamicQuest } from './store';
+import { turnedCastMember } from './turned';
 
 /**
  * Dynamic quests: every quest under `data/quests/dynamic` that loads and validates is registered as a quest, and
@@ -186,7 +186,12 @@ const defeat: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
     }
 
     spare();
-    const speaker = turned ? await endFight(npc, killer, turned) : (standDown(npc, killer), npc);
+    let speaker: Npc | null = npc;
+    if (turned) {
+        speaker = await endFight(npc, killer, turned);
+    } else {
+        standDown(npc, killer);
+    }
     await answer(killer, castKey, role => ({ defeat: role }), speaker);
 };
 

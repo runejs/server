@@ -4,11 +4,11 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
+import { triggerRole } from './context';
+import { startFight } from './fights';
 import { type QuestActor, applyEffects, conditionHolds, conditionsHold, effectsBlocked } from './rules';
 import type { Beat, CastMember, Line, Option, Trigger } from './schema';
 import { type DynamicQuestState, questState, recordPlayed } from './state';
-import { triggerRole } from './context';
-import { startFight } from './fights';
 import type { DynamicQuest } from './store';
 
 /**
@@ -107,7 +107,10 @@ async function playBeat(
     frontiers: FrontierSink,
 ): Promise<Option | null> {
     const participants = npc && member ? [player, speaker(npc, member)] : [player];
-    const shown = await dialogue(participants, beat.lines.map(toDialogueLine));
+    const shown = await dialogue(
+        participants,
+        beat.lines.map(line => toDialogueLine(quest, line)),
+    );
     if (!shown) {
         return null;
     }
@@ -158,8 +161,9 @@ async function playBeat(
 const npcLine = (emote: Emote, text: string) => (npc: unknown) => [emote, text];
 const playerLine = (emote: Emote, text: string) => (player: unknown) => [emote, text];
 const textLine = (content: string) => (text: unknown) => content;
+const itemLine = (itemKey: string, content: string) => (item: unknown) => [itemKey, content];
 
-const toDialogueLine = (line: Line) => {
+const toDialogueLine = (quest: DynamicQuest, line: Line) => {
     const emote = line.emote ? Emote[line.emote] : Emote.GENERIC;
     switch (line.who) {
         case 'npc':
@@ -168,6 +172,8 @@ const toDialogueLine = (line: Line) => {
             return playerLine(emote, line.text);
         case 'text':
             return textLine(line.text);
+        case 'item':
+            return itemLine(quest.itemKey(line.item as string), line.text);
     }
 };
 

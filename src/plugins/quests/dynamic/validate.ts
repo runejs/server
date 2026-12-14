@@ -1,5 +1,5 @@
-import type { DynamicQuest } from './store';
 import type { Beat, Condition, Effect, Trigger } from './schema';
+import type { DynamicQuest } from './store';
 
 /**
  * What the validator needs to know about the game outside the quest. The server answers from its configs; tests
@@ -207,6 +207,11 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
             }
         }
 
+        beat.lines.forEach((line, index) => {
+            if (line.item !== undefined) {
+                checkItem(`${where}.lines[${index}].item`, line.item);
+            }
+        });
         checkEffects(where, beat.effects);
         checkOptions(beat, quest, error, warning, checkConditions);
 

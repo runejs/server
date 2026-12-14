@@ -1,5 +1,5 @@
-import type { Arena } from '@engine/world/arena';
 import type { Npc } from '@engine/world/actor/npc';
+import type { Arena } from '@engine/world/arena';
 
 /**
  * The cast members a quest has turned on a player. Turning one hostile can change it into another NPC (a knight

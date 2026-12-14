@@ -1,5 +1,5 @@
-import { z } from 'zod';
 import { Emote } from '@engine/world/actor/dialogue';
+import { z } from 'zod';
 
 /**
  * The data model of a dynamic quest: a saga (who, where, what, how it can end), its acts, and the beats that grow
@@ -82,12 +82,22 @@ export const Effect = z.union([
 ]);
 export type Effect = z.infer<typeof Effect>;
 
-export const Line = z.strictObject({
-    /** `npc` is the cast member the player is dealing with; `text` is a plain narration box. */
-    who: z.enum(['npc', 'player', 'text']),
-    emote: z.enum(Emote).optional(),
-    text: z.string().min(1).max(400),
-});
+export const Line = z
+    .strictObject({
+        /**
+         * `npc` is the cast member the player is dealing with; `text` is a plain narration box; `item` is a narration
+         * box with a picture of `item` beside it, for the moment an item changes hands or is looked at closely.
+         */
+        who: z.enum(['npc', 'player', 'text', 'item']),
+        emote: z.enum(Emote).optional(),
+        /** The item an `item` line shows: one of the saga's items, or any item by its config key (rs:...). */
+        item: ItemRef.optional(),
+        text: z.string().min(1).max(400),
+    })
+    .refine(line => (line.who === 'item') === (line.item !== undefined), {
+        message: 'an item line names its item, and only item lines do',
+        path: ['item'],
+    });
 export type Line = z.infer<typeof Line>;
 
 export const Option = z.strictObject({

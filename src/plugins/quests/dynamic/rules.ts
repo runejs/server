@@ -1,6 +1,6 @@
 import type { Condition, Effect } from './schema';
-import type { DynamicQuest } from './store';
 import { type DynamicQuestState, clearFlag, hasFlag, setFlag } from './state';
+import type { DynamicQuest } from './store';
 
 /**
  * The part of a player that conditions read and effects change. `playerActor` adapts a real player; tests use a

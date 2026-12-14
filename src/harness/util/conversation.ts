@@ -11,9 +11,11 @@ export class Conversation {
         private readonly time: Lockstep,
     ) {}
 
-    /** The visible chatbox widgets that carry text. */
+    /** The visible chatbox widgets that carry text, top to bottom as they read: child order is not reading order. */
     public async widgets(): Promise<WidgetView[]> {
-        return ((await this.player.interfaces()).widgets.chatbox ?? []).filter(widget => widget.text && widget.visible);
+        return ((await this.player.interfaces()).widgets.chatbox ?? [])
+            .filter(widget => widget.text && widget.visible)
+            .sort((a, b) => a.y - b.y || a.x - b.x);
     }
 
     public async text(): Promise<string[]> {
