@@ -1,0 +1,18 @@
+{
+    "id": "dq:harness_errand",
+    "title": "The Harness Errand",
+    "questTabId": 33,
+    "points": 1,
+    "premise": "A barbarian needs a bucket and will trade her pot for one.",
+    "tone": "plain",
+    "inspirations": [],
+    "rules": [],
+    "cast": [{ "role": "woman", "npc": "rs:romeo", "name": "Gudrun the Patient", "idle": "Hm." }],
+    "places": [],
+    "items": [{ "id": "pot", "item": "rs:pot", "as": "Gudrun's old pot" }],
+    "acts": [{ "n": 1, "title": "The bucket", "goal": "Bring Gudrun a bucket", "journal": "Gudrun wants a bucket." }],
+    "endings": [{ "id": "traded", "summary": "She got her bucket.", "journal": "I gave Gudrun a bucket for her pot." }],
+    "journal": { "notStarted": "I can start this quest by talking to Gudrun." },
+    "rewards": { "text": ["1 Quest Point"], "xp": { "cooking": 50 } },
+    "budget": { "maxBeats": 10 }
+}

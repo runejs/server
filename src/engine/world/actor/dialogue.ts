@@ -712,9 +712,11 @@ export async function dialogue(
     player.metadata.dialogueTree = parsedDialogueTree;
 
     try {
-        await runParsedDialogue(player, parsedDialogueTree, undefined, additionalOptions);
+        // False when the player closed the chatbox before the end (walked off, clicked something else), so that
+        // callers do not treat an abandoned conversation as a finished one.
+        const finished = await runParsedDialogue(player, parsedDialogueTree, undefined, additionalOptions);
         player.interfaceState.closeAllSlots();
-        return true;
+        return finished;
     } catch (error) {
         player.interfaceState.closeAllSlots();
         logger.warn(error);

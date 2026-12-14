@@ -1,0 +1,33 @@
+[
+    {
+        "id": "ask",
+        "entry": { "on": { "talk": "woman" }, "acts": [0] },
+        "lines": [{ "who": "npc", "emote": "WORRIED", "text": "You there. Have you seen a bucket?" }],
+        "options": [
+            { "id": "help", "text": "I'll find you one." },
+            { "id": "why", "text": "Why do you need a bucket?" },
+            { "id": "no", "text": "No.", "end": true }
+        ]
+    },
+    {
+        "id": "agreed",
+        "entry": { "after": { "beat": "ask", "option": "help" } },
+        "lines": [
+            { "who": "player", "text": "I'll find you one." },
+            { "who": "npc", "emote": "HAPPY", "text": "Good. Bring it here." }
+        ],
+        "effects": [{ "act": 1 }, { "setFlag": "agreed" }],
+        "journal": "Gudrun asked me for a bucket."
+    },
+    {
+        "id": "waiting",
+        "entry": { "on": { "talk": "woman" }, "acts": [1] },
+        "lines": [{ "who": "npc", "text": "Well? Where is my bucket?" }]
+    },
+    {
+        "id": "traded",
+        "entry": { "on": { "use": "rs:bucket", "on": "woman" }, "acts": [1] },
+        "lines": [{ "who": "text", "text": "You hand Gudrun the bucket. She gives you her old pot." }],
+        "effects": [{ "take": "rs:bucket" }, { "give": "pot" }, { "complete": "traded" }]
+    }
+]

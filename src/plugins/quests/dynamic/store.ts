@@ -135,7 +135,8 @@ const bySpecificity = (a: Beat, b: Beat): number => {
     return a.id.localeCompare(b.id);
 };
 
-export const dynamicQuestRoot = (): string => join('data', 'quests', 'dynamic');
+/** Where quests are read from: `RUNEJS_DYNAMIC_QUESTS` when set (scene tests point it at fixtures), else the data folder. */
+export const dynamicQuestRoot = (): string => process.env.RUNEJS_DYNAMIC_QUESTS || join('data', 'quests', 'dynamic');
 
 export interface LoadedQuestFiles {
     directory: string;
