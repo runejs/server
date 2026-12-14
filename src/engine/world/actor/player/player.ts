@@ -23,12 +23,14 @@ import type { Isaac } from '@engine/net/isaac';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
+import { chatHuffman } from '@engine/util/huffman';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { questPointsFor } from '@engine/world/actor/player/quest';
+import type { Arena, PrivateArena } from '@engine/world/arena';
 import { itemIds } from '@engine/world/config/item-ids';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -43,7 +45,6 @@ import { MusicPlayerMode } from '@engine/world/sound/music';
 import type { QuadtreeKey } from '@engine/world/world';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
-import { chatHuffman } from '@engine/util/huffman';
 import { Subject } from 'rxjs';
 import { v4 } from 'uuid';
 import { Actor } from '../actor';
@@ -177,6 +178,7 @@ export class Player extends Actor {
     private _carryWeight: number;
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
+    private _arena: PrivateArena | null = null;
     private quadtreeKey: QuadtreeKey | null = null;
     private privateMessageIndex: number = 1;
 
@@ -359,6 +361,13 @@ export class Player extends Actor {
             logger.warn(`Player ${this.username} has no quadtree key on logout.`);
         }
 
+        // A player who logs out in an arena is saved where they were before it opened
+        const arena = this._arena;
+        if (arena) {
+            arena.leave();
+            this.position = arena.returnPosition;
+        }
+
         this.save();
 
         // NPCs spawned for this player alone leave with them
@@ -445,6 +454,35 @@ export class Player extends Actor {
      * already tracked by the player - all the new chunks that are coming into view.
      * @param chunk The player's new active map chunk.
      */
+    /**
+     * The arena the player is in, if any: a private copy of a place (see `openArena`).
+     */
+    public get arena(): Arena | null {
+        return this._arena;
+    }
+
+    public enteredArena(arena: PrivateArena): void {
+        this._arena = arena;
+    }
+
+    public leftArena(arena: PrivateArena): void {
+        if (this._arena === arena) {
+            this._arena = null;
+        }
+    }
+
+    /**
+     * Sends every nearby chunk's state again after the next sync, from the player's current instance: after the
+     * player changes instance, what the client shows of doors and other changed objects belongs to the old one.
+     */
+    public refreshChunks(): void {
+        this._nearbyChunks = [];
+        if (!this.metadata.updateChunk) {
+            const chunk = activeWorld.chunkManager.getChunkForWorldPosition(this.position);
+            this.metadata.updateChunk = { newChunk: chunk, oldChunk: chunk };
+        }
+    }
+
     public chunkChanged(chunk: Chunk): void {
         const nearbyChunks = activeWorld.chunkManager.getSurroundingChunks(chunk);
         if (this._nearbyChunks.length === 0) {
@@ -796,6 +834,8 @@ export class Player extends Actor {
      * @param updateRegion Whether or not to sync the player's map region with their client. Defaults to true.
      */
     public teleport(newPosition: Position, updateRegion: boolean = true): void {
+        // A teleport the arena did not make takes the player out of it, to wherever the teleport goes
+        this._arena?.leave();
         this.walkingQueue.clear();
         const originalPosition = this.position.copy();
         this.metadata.lastPosition = originalPosition;

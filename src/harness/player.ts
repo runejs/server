@@ -74,6 +74,8 @@ export interface Look {
         chatbox: number | null;
         fullscreen: number | null;
         dialogue: number | null;
+        /** The walkable overlay over the game view, such as a fade */
+        walkable: number | null;
         currentTab: number;
         tabs: number[];
     };
