@@ -1,0 +1,52 @@
+{
+    "id": "kay_pie_ask_v2",
+    "entry": {
+        "after": {
+            "beat": "kay_before",
+            "option": "pie"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "SHOCKED",
+            "text": "A pie. You walk up to me, in my own courtyard, and ask for a pie. To my face."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "At least you asked. Gawain just bled on the tray and said the crumbs were scabs."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "Pies are for knights who have done something. Go and tell the King my grail's the real one, then we'll talk."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "That sounds like a bribe."
+        },
+        {
+            "who": "npc",
+            "emote": "ANGRY",
+            "text": "It's a bargain. A bribe is when you don't count the pies afterwards."
+        }
+    ],
+    "options": [
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "what_pies",
+            "text": "What sort of pies are they?"
+        },
+        {
+            "id": "bye",
+            "text": "Goodbye, Sir Kay.",
+            "end": true
+        }
+    ]
+}
