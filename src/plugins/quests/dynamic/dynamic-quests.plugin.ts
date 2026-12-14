@@ -1,8 +1,7 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
-import { findItem, widgets } from '@engine/config/config-handler';
+import { findItem } from '@engine/config/config-handler';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -154,13 +153,6 @@ const kill: npcDeathActionHandler = async ({ npc, killer }) => {
     await answer(killer, npc.key, role => ({ kill: role }), null);
 };
 
-/** Each quest takes over an unimplemented quest's line in the quest tab. */
-const nameQuestLines: playerInitActionHandler = ({ player }) => {
-    for (const quest of canon) {
-        player.modifyWidget(widgets.questTab, { childId: quest.saga.questTabId, text: quest.saga.title });
-    }
-};
-
 const toQuest = (quest: DynamicQuest): Quest => {
     const saga = quest.saga;
     const journal = (player: Player) => renderJournal(service.questFor(player.username, quest.id), questState(player, quest.id));
@@ -172,6 +164,8 @@ const toQuest = (quest: DynamicQuest): Quest => {
     return new Quest({
         id: saga.id,
         questTabId: saga.questTabId,
+        // The line is an unimplemented quest's; the player re-sends this text on login and after tab swaps.
+        questTabText: saga.title,
         name: saga.title,
         points: saga.points,
         journalHandler,
@@ -236,7 +230,6 @@ export default {
     pluginId: 'rs:dynamic_quests',
     quests: canon.map(toQuest),
     hooks: [
-        { type: 'player_init', handler: nameQuestLines },
         ...(castKeys.length === 0
             ? []
             : [

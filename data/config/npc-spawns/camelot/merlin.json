@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:merlin",
+        "spawn_x": 2760,
+        "spawn_y": 3513,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    }
+]
