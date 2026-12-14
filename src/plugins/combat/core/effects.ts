@@ -40,6 +40,41 @@ export const setStat = (actor: Actor, skill: SkillName, level: number): void => 
 };
 
 /**
+ * Raises the stat by the constant plus the percentage of its base level, to no more than that over the base,
+ * as the game's `stat_boost`; a stat already higher is left as it is.
+ */
+export const boostStat = (actor: Actor, skill: SkillName, constant: number, percent: number): void => {
+    const base = baseLevelOf(actor, skill);
+    const boost = constant + Math.floor((base * percent) / 100);
+    const current = actor.skills.get(skill).level;
+    const boosted = Math.min(current + boost, base + boost);
+    if (boosted > current) {
+        setStat(actor, skill, boosted);
+    }
+};
+
+/**
+ * Restores a lowered stat by the constant plus the percentage of its base level, never past the base, as the
+ * game's `stat_heal`.
+ */
+export const healStat = (actor: Actor, skill: SkillName, constant: number, percent: number): void => {
+    const base = baseLevelOf(actor, skill);
+    const current = actor.skills.get(skill).level;
+    if (current < base) {
+        setStat(actor, skill, Math.min(base, current + constant + Math.floor((base * percent) / 100)));
+    }
+};
+
+/**
+ * Lowers the stat by the constant plus the percentage of its current level, never below zero, as the game's
+ * `stat_drain`.
+ */
+export const drainCurrentStat = (actor: Actor, skill: SkillName, constant: number, percent: number): void => {
+    const current = actor.skills.get(skill).level;
+    setStat(actor, skill, Math.max(0, current - constant - Math.floor((current * percent) / 100)));
+};
+
+/**
  * Lowers the stat by the constant plus the percentage of the base level, never below zero, as `stat_sub`.
  */
 export const drainStat = (actor: Actor, skill: SkillName, constant: number, percent: number): void => {
