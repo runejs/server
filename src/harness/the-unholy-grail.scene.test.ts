@@ -19,6 +19,9 @@ process.env.RUNEJS_DQ_STAGING = mkdtempSync(join(tmpdir(), 'dq-staging-'));
  */
 describe('playing The Unholy Grail', () => {
     const QUEST = 'dq:the_unholy_grail';
+    // The quest-complete scroll and its close button.
+    const QUEST_REWARD = 277;
+    const QUEST_REWARD_CLOSE = 15;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -120,18 +123,15 @@ describe('playing The Unholy Grail', () => {
         const scrollText = scroll.map(widget => widget.text ?? '');
         expect(scrollText).toContain('You have completed The Unholy Grail!');
         expect(scrollText.filter(text => text === '2 Quest Points')).toHaveLength(1);
-        // The harness cannot hit the scroll's close button (a graphic in a hover-only layer), so the player walks a
-        // step, as a player may, which closes it.
-        const here = self().position;
-        await player.walkTo(here.x, here.y - 1);
+        // The close button is drawn only while hovered; clicking it is what reveals it.
+        await player.click(`widget:${(QUEST_REWARD << 16) | QUEST_REWARD_CLOSE}`, 'Close');
         await time.advance(2);
         expect((await player.interfaces()).interfaces.screen).toBeNull();
     });
 
     it('Sir Kay remembers the broken promise', async () => {
         await talkTo('Sir Kay', { x: 2761, y: 3499, level: 0 });
-        // Read, not played through: after the completion scroll the harness cannot click this chatbox's continue
-        // (its menu comes back empty), although the same line is clickable earlier in the quest.
-        await chat.until("You promised. I'm counting the pies twice");
+        const seen = await chat.through([]);
+        expect(seen.join(' ')).toContain("You promised. I'm counting the pies twice");
     });
 });
