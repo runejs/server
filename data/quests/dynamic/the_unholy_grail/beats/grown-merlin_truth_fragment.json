@@ -1,0 +1,53 @@
+{
+    "id": "merlin_truth_fragment",
+    "entry": {
+        "on": {
+            "talk": "merlin"
+        },
+        "acts": [
+            5
+        ],
+        "when": [
+            {
+                "flag": "mordred_beaten"
+            }
+        ]
+    },
+    "lines": [
+        {
+            "who": "text",
+            "text": "Merlin has turned his chair round. He is looking at the crystal again, warily, the way one looks at a cat that has knocked things off shelves."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "So Mordred laughed at you. He laughs at me too. It's the only thing he and his mother agree on."
+        },
+        {
+            "who": "npc",
+            "emote": "WONDERING",
+            "text": "The crystal shows me the Grail now, every morning. Never gold. Never on a shelf. It is always wet, and never with wine."
+        },
+        {
+            "who": "npc",
+            "emote": "EVIL_STARE",
+            "text": "And whoever holds it is always last in line for lunch. Don't ask me who. I've said more than I like already."
+        }
+    ],
+    "options": [
+        {
+            "id": "wet",
+            "text": "Wet with what, then?"
+        },
+        {
+            "id": "think",
+            "text": "I'll think about it.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "Enjoy your brooding.",
+            "end": true
+        }
+    ]
+}

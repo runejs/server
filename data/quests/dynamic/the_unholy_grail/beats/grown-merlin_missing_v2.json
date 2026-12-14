@@ -1,0 +1,30 @@
+{
+    "id": "merlin_missing_v2",
+    "supersedes": "merlin_missing",
+    "entry": {
+        "on": {
+            "talk": "merlin"
+        },
+        "acts": [
+            2
+        ]
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "Two grails? One? Careless. Come back when you have all three. I'll be here, brooding."
+        }
+    ],
+    "options": [
+        {
+            "id": "taken",
+            "text": "The white knight took them!"
+        },
+        {
+            "id": "bye",
+            "text": "I'll find them.",
+            "end": true
+        }
+    ]
+}
