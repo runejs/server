@@ -58,6 +58,18 @@ const inventoryOption4 = buffer => {
     return { widgetId, containerId, itemId, slot };
 };
 
+/**
+ * The third option on an item in an interface that sends the newer item messages (the client's
+ * WidgetV2ItemInteraction): slot and item little-endian, then the widget and container as a big-endian int.
+ */
+const inventoryOption3 = buffer => {
+    const slot = buffer.get('short', 'u', 'le');
+    const itemId = buffer.get('short', 'u', 'le');
+    const widgetId = buffer.get('short', 'u');
+    const containerId = buffer.get('short', 'u');
+    return { widgetId, containerId, itemId, slot };
+};
+
 const itemInteractionPacket = (player: Player, packet: PacketData) => {
     const { packetId } = packet;
     const packets = {
@@ -68,6 +80,7 @@ const itemInteractionPacket = (player: Player, packet: PacketData) => {
         102: { packetDef: option5, optionNumber: 2 },
         98: { packetDef: inventoryOption4, optionNumber: 4 },
         240: { packetDef: inventoryOption1, optionNumber: 1 },
+        163: { packetDef: inventoryOption3, optionNumber: 3 },
     };
 
     const packetDetails = packets[packetId];
@@ -113,6 +126,11 @@ export default [
     },
     {
         opcode: 102,
+        size: 8,
+        handler: itemInteractionPacket,
+    },
+    {
+        opcode: 163,
         size: 8,
         handler: itemInteractionPacket,
     },
