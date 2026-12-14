@@ -270,13 +270,17 @@ export class Skills extends SkillShortcuts {
 
         this.setExp(skill, finalExp);
 
+        // The current level keeps any boost or drain: a level gained raises it by as much, as in the game, and the
+        // client is told the current level, not the one the experience alone gives.
+        if (currentLevel !== finalLevel) {
+            this.setLevel(skill, this.get(skill).level + (finalLevel - currentLevel));
+        }
+
         if (isPlayer(this.actor)) {
-            this.actor.outgoingPackets.updateSkill(this.getSkillId(skill), finalLevel, finalExp);
+            this.actor.outgoingPackets.updateSkill(this.getSkillId(skill), this.get(skill).level, finalExp);
         }
 
         if (currentLevel !== finalLevel) {
-            this.setLevel(skill, finalLevel);
-
             if (isPlayer(this.actor)) {
                 const achievementDetails = skillDetails[this.getSkillId(skill)];
                 if (!achievementDetails) {

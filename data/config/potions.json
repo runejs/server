@@ -87,5 +87,10 @@
         "doses": [2452, 2454, 2456, 2458],
         "message": "You drink some of your dragon potion.",
         "antifire": true
+    },
+    "rs:energy_potion": {
+        "doses": [3008, 3010, 3012, 3014],
+        "message": "You drink some of your energy potion.",
+        "energy": 10
     }
 }
