@@ -1,0 +1,18 @@
+{
+    "id": "dq:harness_plant",
+    "title": "The Harness Bestiary",
+    "questTabId": 37,
+    "points": 1,
+    "premise": "Sir Lancelot boasts of a dragon; the bookcase beside him may know more.",
+    "tone": "plain",
+    "inspirations": [],
+    "rules": ["Nobody in Camelot owns a horse."],
+    "cast": [{ "role": "lancelot", "npc": "rs:sir_lancelot", "idle": "Mind the light." }],
+    "places": [],
+    "items": [],
+    "acts": [{ "n": 1, "title": "The dragon", "goal": "Hear about the dragon", "journal": "Sir Lancelot told me of a dragon." }],
+    "endings": [{ "id": "read", "summary": "The player reads the bestiary.", "journal": "I read about dragons." }],
+    "journal": { "notStarted": "I can start this quest by talking to Sir Lancelot." },
+    "rewards": { "text": ["Some wisdom"] },
+    "budget": { "maxBeats": 20 }
+}

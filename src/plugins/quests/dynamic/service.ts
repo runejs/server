@@ -62,6 +62,8 @@ export interface QuestServiceHooks {
     conditionsFor?(player: string, quest: DynamicQuest): ((condition: Condition) => boolean) | null;
     /** A beat was staged for a frontier the player was waiting at. */
     answered?(record: FrontierRecord, beat: Beat): void;
+    /** What can play changed: a merge, a supersede, a plant or a reload. The plugin refreshes its hooks. */
+    canonChanged?(): void;
     now?(): number;
 }
 
@@ -205,6 +207,9 @@ export class QuestService {
         }
 
         const beat = parsed.data;
+        if (beat.supersedes) {
+            return failure('beat.supersedes', 'a frontier is answered with a new beat; only the keeper replaces one (dq_supersede)');
+        }
         const quest = this.questFor(record.player, record.quest);
         const entryProblem = this.entryProblem(record, quest, beat);
         if (entryProblem) {
@@ -292,7 +297,109 @@ export class QuestService {
         this.canon.set(questId, { quest: merged, directory: loaded.directory });
         this.forget(questId);
         this.resolveWith(questId, player, file.beat);
+        this.hooks.canonChanged?.();
         return [];
+    }
+
+    /**
+     * The keeper replaces a canon beat with a new version (`supersedes`, the same entry): to add an option a player
+     * would want, say. It goes straight into the quest's folder; later players get it, and a conversation already
+     * in the old version carries on.
+     */
+    public supersede(questId: string, input: unknown): Finding[] {
+        const loaded = this.requireQuest(questId);
+        const parsed = Beat.safeParse(input);
+        if (!parsed.success) {
+            return parsed.error.issues.map(issue => ({
+                severity: 'error' as const,
+                where: `beat.${issue.path.join('.') || '(root)'}`,
+                message: issue.message,
+            }));
+        }
+        const beat = parsed.data;
+        if (!beat.supersedes || !loaded.quest.beat(beat.supersedes)) {
+            return [{ severity: 'error', where: 'beat.supersedes', message: 'name the canon beat this one replaces' }];
+        }
+        if (this.beatIdTaken(questId, beat.id)) {
+            return [{ severity: 'error', where: 'beat.id', message: `${beat.id} is already used in this quest; choose another` }];
+        }
+
+        const updated = new DynamicQuest(loaded.quest.saga, [...loaded.quest.list, beat]);
+        const errors = validateQuest(updated, this.catalog).filter(finding => finding.severity === 'error');
+        if (errors.length > 0) {
+            return errors;
+        }
+        const beats = join(loaded.directory, 'beats');
+        mkdirSync(beats, { recursive: true });
+        writeFileSync(join(beats, `grown-${beat.id}.json`), `${JSON.stringify(beat, null, 4)}\n`);
+        this.canon.set(questId, { quest: updated, directory: loaded.directory });
+        this.forget(questId);
+        this.hooks.canonChanged?.();
+        return [];
+    }
+
+    /**
+     * A game master plants a story in one object near a cast member: a beat whose entry is that object, on its
+     * tile, with one option. It is staged for the player the game master writes for (who finds it at once) and goes
+     * to the keeper like any other staged beat. It answers no frontier: objects never make frontiers.
+     */
+    public plant(questId: string, player: string, input: unknown): StageResult {
+        const parsed = Beat.safeParse(input);
+        if (!parsed.success) {
+            return {
+                staged: false,
+                errors: parsed.error.issues.map(issue => ({
+                    severity: 'error' as const,
+                    where: `beat.${issue.path.join('.') || '(root)'}`,
+                    message: issue.message,
+                })),
+            };
+        }
+        const beat = parsed.data;
+        if (!('on' in beat.entry) || !('object' in beat.entry.on)) {
+            return failure(
+                'beat.entry',
+                'a planted beat enters from an object: { "on": { "object": id, "at": { x, y }, "option": "Search" } }',
+            );
+        }
+        if (beat.supersedes) {
+            return failure('beat.supersedes', 'only the keeper replaces a beat (dq_supersede)');
+        }
+        if (this.beatIdTaken(questId, beat.id)) {
+            return failure('beat.id', `${beat.id} is already used in this quest; choose another`);
+        }
+        const quest = this.questFor(player, questId);
+        const errors = validateQuest(new DynamicQuest(quest.saga, [...quest.list, beat]), this.catalog).filter(
+            finding => finding.severity === 'error',
+        );
+        if (errors.length > 0) {
+            return { staged: false, errors };
+        }
+
+        const file: StagedFile = { beat, frontier: 'plant', player, stagedAt: this.now(), status: 'staged' };
+        const directory = this.stagingDirectory(questId, player);
+        mkdirSync(directory, { recursive: true });
+        writeFileSync(join(directory, `${beat.id}.json`), `${JSON.stringify(file, null, 4)}\n`);
+        this.perPlayer.delete(`${player}|${questId}`);
+        this.hooks.canonChanged?.();
+        return { staged: true, beat: beat.id, errors: [] };
+    }
+
+    /** Reads every quest's folder again (a hand edit, a pulled commit) and replaces canon with what loads. */
+    public reload(quests: LoadedQuest[]): string[] {
+        const reloaded: string[] = [];
+        for (const loaded of quests) {
+            this.canon.set(loaded.quest.id, loaded);
+            this.forget(loaded.quest.id);
+            reloaded.push(loaded.quest.id);
+        }
+        this.hooks.canonChanged?.();
+        return reloaded;
+    }
+
+    /** Every staged beat a player may already be playing: the plugin's hooks must listen for what they need. */
+    public stagedBeats(): Beat[] {
+        return this.staged().map(file => file.beat);
     }
 
     /** Takes a staged beat out of play. The player it was written for keeps it in their journal and history. */

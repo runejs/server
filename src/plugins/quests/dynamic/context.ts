@@ -38,6 +38,11 @@ export interface ContextPack {
     index: { id: string; entry: Beat['entry']; first: string }[];
     /** The bosses a fight effect can name, with what they are. */
     bosses: BossSummary[];
+    /**
+     * The objects with options near the cast member: what a story could be planted in (dq_plant). Planting is a
+     * choice for the story to make, rarely; nothing here asks to be used.
+     */
+    nearby: NearbyObject[];
     schema: unknown;
 }
 
@@ -46,11 +51,20 @@ const RULES = [
     'Speakers: "npc" is the cast member of this role, "player" the player, "text" a narration box. Keep each line under about 150 characters; 2 to 6 lines is usual.',
     'Options (2 to 5) are what the player can say next. An option with "goto" leads to an existing beat: prefer that when the story converges. An option with neither "goto" nor "end" becomes a new frontier that a game master writes when a player picks it.',
     'Effects: only the saga\'s own items can be given. "act" may only move the quest one act forward, and "complete" only end it from the last act. "fight" makes the cast member attack the player (as "as", an NPC that can fight, when it cannot): the beat must have no options, since the fight ends the conversation, and the player beating it is the "defeat" trigger, where it yields. A fight happens in a private arena the player fades into, against a copy nobody else sees; "arena": false fights in the shared world instead, where every nearby player sees it. "boss" (one of `bosses`) sends the player against that boss, with its phases, in an arena; winning plays this cast member\'s defeat beat.',
+    'Objects: `nearby` lists the objects around the cast member. Leave them ordinary unless the beat you write points at one; then plant its own beat in it with dq_plant (text or player lines, conditions so it only shows once the story points there). Never plant to make the world busier.',
     'A trigger beat\'s "when" lists what the beat depends on. Anything that changes what the beat says or does must be a condition there or in an earlier beat\'s flags, never something only this player happened to do. Wording may be coloured by the path; logic may not.',
     "Keep to the saga's premise, tone and rules. Never contradict a beat in the path.",
     'Homage and parody are welcome: references, in-jokes, short iconic quotes. No long verbatim passages, no retold copyrighted plots, no copyrighted character playing themselves.',
     "Journal: one sentence from the player's side, only when the beat changes the story.",
 ];
+
+/** An object a game master could plant a story in. */
+export interface NearbyObject {
+    object: number;
+    name: string;
+    at: { x: number; y: number; level: number };
+    options: string[];
+}
 
 /** A boss a fight effect can name, as the context pack lists it. */
 export interface BossSummary {
@@ -59,7 +73,12 @@ export interface BossSummary {
     npc: string;
 }
 
-export const contextFor = (quest: DynamicQuest, record: FrontierRecord, bosses: BossSummary[] = []): ContextPack => {
+export const contextFor = (
+    quest: DynamicQuest,
+    record: FrontierRecord,
+    bosses: BossSummary[] = [],
+    nearby: NearbyObject[] = [],
+): ContextPack => {
     const frontier = record.frontier;
     const parent = frontier.kind === 'option' ? quest.beat(frontier.beat) : undefined;
     const optionText = parent?.options?.find(option => option.id === (frontier.kind === 'option' ? frontier.option : ''))?.text;
@@ -93,13 +112,22 @@ export const contextFor = (quest: DynamicQuest, record: FrontierRecord, bosses: 
         flags: flagsIn(quest),
         index: quest.list.map(beat => ({ id: beat.id, entry: beat.entry, first: beat.lines[0]?.text ?? '' })),
         bosses,
+        nearby,
         schema: z.toJSONSchema(Beat),
     };
 };
 
-/** The cast role a trigger concerns. */
-export const triggerRole = (trigger: Trigger): string =>
-    'talk' in trigger ? trigger.talk : 'kill' in trigger ? trigger.kill : 'defeat' in trigger ? trigger.defeat : trigger.on;
+/** The cast role a trigger concerns; none for a planted object. */
+export const triggerRole = (trigger: Trigger): string | null =>
+    'talk' in trigger
+        ? trigger.talk
+        : 'kill' in trigger
+          ? trigger.kill
+          : 'defeat' in trigger
+            ? trigger.defeat
+            : 'use' in trigger
+              ? trigger.on
+              : null;
 
 /** The cast role a frontier belongs to: who answers it. */
 export const frontierRole = (quest: DynamicQuest, frontier: Frontier): string | null =>

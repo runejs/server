@@ -11,6 +11,8 @@ export class DynamicQuest {
     private readonly beats = new Map<string, Beat>();
     private readonly triggered = new Map<string, Beat[]>();
     private readonly continued = new Map<string, Beat>();
+    /** For a beat another replaced, the beat that replaced it. */
+    private readonly successors = new Map<string, string>();
 
     /** Every beat as read, duplicates included, so validation can see them. */
     public readonly list: readonly Beat[];
@@ -30,9 +32,19 @@ export class DynamicQuest {
         }
         for (const beat of beats) {
             this.beats.set(beat.id, beat);
+            if (beat.supersedes) {
+                this.successors.set(beat.supersedes, beat.id);
+            }
+        }
+        // Only the newest version of a beat is looked up; continuations are keyed by a beat's first version, so a
+        // conversation in an old version and one in the new find the same beats after an option.
+        for (const beat of beats) {
+            if (this.successors.has(beat.id)) {
+                continue;
+            }
             const entry = beat.entry;
             if ('after' in entry) {
-                this.continued.set(continuationKey(entry.after.beat, entry.after.option), beat);
+                this.continued.set(continuationKey(this.firstVersion(entry.after.beat), entry.after.option), beat);
                 continue;
             }
 
@@ -53,6 +65,37 @@ export class DynamicQuest {
 
     public beat(id: string): Beat | undefined {
         return this.beats.get(id);
+    }
+
+    /** The newest version of a beat: the beat itself, or the last that replaced it. */
+    public latest(id: string): Beat | undefined {
+        let current = id;
+        const seen = new Set<string>();
+        while (this.successors.has(current) && !seen.has(current)) {
+            seen.add(current);
+            current = this.successors.get(current)!;
+        }
+        return this.beats.get(current);
+    }
+
+    /** Whether a newer version of this beat replaced it. */
+    public superseded(id: string): boolean {
+        return this.successors.has(id);
+    }
+
+    /** The first version of a beat, which every later version shares its continuations with. */
+    public firstVersion(id: string): string {
+        let current = id;
+        const seen = new Set<string>();
+        while (!seen.has(current)) {
+            seen.add(current);
+            const previous = this.beats.get(current)?.supersedes;
+            if (!previous || !this.beats.has(previous)) {
+                break;
+            }
+            current = previous;
+        }
+        return current;
     }
 
     public cast(role: string): CastMember | undefined {
@@ -101,10 +144,10 @@ export class DynamicQuest {
     public continuation(beat: Beat, optionId: string): Beat | null {
         const option = beat.options?.find(candidate => candidate.id === optionId);
         if (option?.goto) {
-            return this.beats.get(option.goto) ?? null;
+            return this.latest(option.goto) ?? null;
         }
 
-        return this.continued.get(continuationKey(beat.id, optionId)) ?? null;
+        return this.continued.get(continuationKey(this.firstVersion(beat.id), optionId)) ?? null;
     }
 
     /** A trigger as an index key, with items reduced to config keys so a saga id and its key are the same event. */
@@ -119,6 +162,10 @@ export class DynamicQuest {
 
         if ('defeat' in trigger) {
             return `defeat:${trigger.defeat}`;
+        }
+
+        if ('object' in trigger) {
+            return `object:${trigger.object}@${trigger.at.x},${trigger.at.y},${trigger.at.level ?? 0}/${trigger.option.toLowerCase()}`;
         }
 
         return `use:${this.itemKey(trigger.use)}>${trigger.on}`;

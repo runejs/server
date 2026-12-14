@@ -1,0 +1,48 @@
+{
+    "id": "kay_pie_count",
+    "entry": {
+        "after": {
+            "beat": "kay_first",
+            "option": "pies"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "What pies? Exactly. That's what a pie thief would say. Innocent face, wandering eyes."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "Forty-one pies, in the larder, for the King's lunch. Forty-one this morning. Forty-one now. Forty-one when you leave."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "I only came about the Grail."
+        },
+        {
+            "who": "npc",
+            "emote": "ANGRY",
+            "text": "So you say. Well, my Grail stays with me unless you give me a reason it shouldn't."
+        }
+    ],
+    "options": [
+        {
+            "id": "promise",
+            "text": "I'll tell the King yours is the real one.",
+            "goto": "kay_promised"
+        },
+        {
+            "id": "honest",
+            "text": "I'll take it to the King and let Merlin decide.",
+            "goto": "kay_honest"
+        },
+        {
+            "id": "bye",
+            "text": "Enjoy your pies, Sir Kay.",
+            "end": true
+        }
+    ]
+}

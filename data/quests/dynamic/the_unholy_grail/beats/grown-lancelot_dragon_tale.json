@@ -1,0 +1,53 @@
+{
+    "id": "lancelot_dragon_tale",
+    "entry": {
+        "after": {
+            "beat": "lancelot_first",
+            "option": "dragon"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "Ah. You have heard of it. Naturally. I rode alone into the lair of a terrible dragon. Well, walked. Nobody in Camelot owns a horse."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "The beast was out, as it happens. Fled, I assume, at the rumour of my approach. But the lair was unmistakably draconic. Very scorched."
+        },
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "And there, among the bones of some lesser knight, lay the Grail. Gleaming. Rather like me."
+        },
+        {
+            "who": "player",
+            "emote": "WONDERING",
+            "text": "Among the bones of a knight?"
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "Near them. In the general region of his head. It is a coincidence, and I will thank you not to dwell on it."
+        }
+    ],
+    "options": [
+        {
+            "id": "flatter",
+            "text": "It's the most beautiful grail I have ever seen.",
+            "goto": "lancelot_flattered"
+        },
+        {
+            "id": "helmet",
+            "text": "That's a helmet.",
+            "goto": "lancelot_mocked"
+        },
+        {
+            "id": "bye",
+            "text": "A thrilling tale. I'll be going.",
+            "end": true
+        }
+    ]
+}

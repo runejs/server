@@ -1,0 +1,49 @@
+{
+    "id": "gawain_before",
+    "entry": {
+        "on": {
+            "talk": "gawain"
+        },
+        "acts": [
+            0
+        ],
+        "when": []
+    },
+    "lines": [
+        {
+            "who": "text",
+            "text": "Sir Gawain has a fresh dent in his forehead and is smiling broadly."
+        },
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "Hello, stranger! Don't mind the blood. 'Tis but a scratch."
+        },
+        {
+            "who": "player",
+            "emote": "WORRIED",
+            "text": "That's quite a lot of blood."
+        },
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "Is it? I hadn't looked. Lancelot and I were discussing grails. Vigorously. The King will tell you all about it, he's in the throne room."
+        }
+    ],
+    "options": [
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "who",
+            "text": "Lancelot did this to you?"
+        },
+        {
+            "id": "bye",
+            "text": "Get well soon, Sir Gawain.",
+            "end": true
+        }
+    ]
+}

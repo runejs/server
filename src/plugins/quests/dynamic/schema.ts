@@ -107,6 +107,16 @@ export const Trigger = z.union([
     z.strictObject({ kill: LocalId }),
     /** The player beat the cast member in a fight. It yields, back as itself, and this beat plays. */
     z.strictObject({ defeat: LocalId }),
+    /**
+     * One particular map object, on its tile, used with one option: a planted object. Only objects a beat names this
+     * way take part in a quest; every other object keeps its ordinary behaviour, and none of them ever makes a
+     * frontier. There is no cast member here, so its beats have no `npc` lines.
+     */
+    z.strictObject({
+        object: z.int().nonnegative(),
+        at: z.strictObject({ x: z.int(), y: z.int(), level: z.int().min(0).max(3).optional() }),
+        option: z.string().min(1),
+    }),
 ]);
 export type Trigger = z.infer<typeof Trigger>;
 
@@ -127,6 +137,11 @@ export type Entry = z.infer<typeof Entry>;
 
 export const Beat = z.strictObject({
     id: LocalId,
+    /**
+     * The beat this one replaces: the same entry, written again (to add an option, say). Later players get this
+     * version; a conversation already in it still finds what follows, since continuations follow the first version.
+     */
+    supersedes: LocalId.optional(),
     entry: Entry,
     lines: z.array(Line).min(1),
     /** Applied once every line has been shown, before the options. A conversation abandoned midway applies nothing. */

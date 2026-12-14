@@ -1,0 +1,43 @@
+{
+    "id": "bedivere_never_quested",
+    "entry": {
+        "after": {
+            "beat": "bedivere_early",
+            "option": "grail"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "WONDERING",
+            "text": "Once. I set out on a Tuesday with a sword and a sandwich. I got as far as the chapel door, and the lilies were drooping."
+        },
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "So I stayed. That was eleven years ago. They're doing ever so well now."
+        },
+        {
+            "who": "player",
+            "emote": "WONDERING",
+            "text": "Would you know the Grail if you saw it?"
+        },
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "Oh, I should think so. It's a cup, isn't it? Very holy. Glowing, probably. I'm sure I'd notice."
+        }
+    ],
+    "options": [
+        {
+            "id": "good_luck",
+            "text": "I'm sure you would.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "Good luck with the lilies.",
+            "end": true
+        }
+    ]
+}
