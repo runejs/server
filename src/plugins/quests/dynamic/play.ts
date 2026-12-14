@@ -6,7 +6,7 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
 import { type QuestActor, applyEffects, conditionHolds, conditionsHold, effectsBlocked } from './rules';
 import type { Beat, CastMember, Line, Option, Trigger } from './schema';
-import { type DynamicQuestState, questState } from './state';
+import { type DynamicQuestState, questState, recordPlayed } from './state';
 import type { DynamicQuest } from './store';
 
 /**
@@ -18,11 +18,15 @@ export type Frontier =
     | { quest: string; kind: 'option'; beat: string; option: string };
 
 export interface FrontierSink {
-    reached(frontier: Frontier, player: Player): void;
+    /** The player is at a frontier now, and is waiting for it. */
+    reached(frontier: Frontier, player: Player, state: DynamicQuestState): void;
+    /** The player has been shown an option nothing follows yet; they may pick it soon. */
+    prefetch(frontier: Frontier, player: Player, state: DynamicQuestState): void;
 }
 
 export const loggingFrontierSink: FrontierSink = {
     reached: (frontier, player) => logger.info(`[dynamic quests] ${player.username} reached a frontier: ${JSON.stringify(frontier)}`),
+    prefetch: () => undefined,
 };
 
 /** What a cast member says when an option leads to a beat nobody has written yet. */
@@ -45,7 +49,7 @@ export const runTrigger = async (
     const member = castFor(quest, trigger);
 
     if (!beat) {
-        frontiers.reached({ quest: quest.id, kind: 'trigger', act: state.act, trigger, flags: [...state.flags] }, player);
+        frontiers.reached({ quest: quest.id, kind: 'trigger', act: state.act, trigger, flags: [...state.flags] }, player, state);
         if ('talk' in trigger && npc && member) {
             await dialogue([player, speaker(npc, member)], [npcLine(Emote.GENERIC, member.idle)]);
         }
@@ -54,14 +58,14 @@ export const runTrigger = async (
 
     let current: Beat | null = beat;
     while (current) {
-        const chosen = await playBeat(quest, player, npc, member, current, state, actor);
+        const chosen = await playBeat(quest, player, npc, member, current, state, actor, frontiers);
         if (!chosen || chosen.end) {
             return;
         }
 
         const next = quest.continuation(current, chosen.id);
         if (!next) {
-            frontiers.reached({ quest: quest.id, kind: 'option', beat: current.id, option: chosen.id }, player);
+            frontiers.reached({ quest: quest.id, kind: 'option', beat: current.id, option: chosen.id }, player, state);
             if (npc && member) {
                 await dialogue([player, speaker(npc, member)], [npcLine(Emote.WONDERING, FRONTIER_LINE)]);
             }
@@ -84,6 +88,7 @@ async function playBeat(
     beat: Beat,
     state: DynamicQuestState,
     actor: QuestActor,
+    frontiers: FrontierSink,
 ): Promise<Option | null> {
     const participants = npc && member ? [player, speaker(npc, member)] : [player];
     const shown = await dialogue(participants, beat.lines.map(toDialogueLine));
@@ -98,6 +103,7 @@ async function playBeat(
     }
 
     applyEffects(quest, state, actor, beat.effects);
+    recordPlayed(state, beat.id);
     if (beat.journal && !state.journal.includes(beat.id)) {
         state.journal.push(beat.id);
     }
@@ -105,6 +111,14 @@ async function playBeat(
     const visible = (beat.options ?? []).filter(option => conditionsHold(quest, state, actor, option.when));
     if (visible.length === 0) {
         return null;
+    }
+
+    // Options nobody has written yet are queued as soon as they are shown, so that the beat is often ready by the
+    // time the player has read the list and picked one.
+    for (const option of visible) {
+        if (!option.end && !quest.continuation(beat, option.id)) {
+            frontiers.prefetch({ quest: quest.id, kind: 'option', beat: beat.id, option: option.id }, player, state);
+        }
     }
     if (visible.length === 1) {
         return visible[0];

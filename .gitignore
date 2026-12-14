@@ -28,3 +28,6 @@ yarn-error.log*
 /.vs
 
 /coverage/
+
+# Dynamic quests: staged beats and the frontier queue (see src/plugins/quests/dynamic/service.ts)
+.dq-staging/

@@ -15,12 +15,18 @@ export const configCatalog: QuestCatalog = {
     },
 };
 
+export interface LoadedQuest {
+    quest: DynamicQuest;
+    /** The quest's directory, where merged beats are written. */
+    directory: string;
+}
+
 /**
  * Reads and validates every dynamic quest. A quest with a schema problem or a validation error is left out, with
  * every problem logged; warnings are logged and the quest loads.
  */
-export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: QuestCatalog = configCatalog): DynamicQuest[] => {
-    const quests: DynamicQuest[] = [];
+export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: QuestCatalog = configCatalog): LoadedQuest[] => {
+    const quests: LoadedQuest[] = [];
     for (const loaded of readQuestDirectories(root)) {
         if (!loaded.quest) {
             logger.error(`[dynamic quests] ${loaded.directory} was not loaded:\n  ${loaded.problems.join('\n  ')}`);
@@ -40,7 +46,7 @@ export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: Qu
             continue;
         }
 
-        quests.push(loaded.quest);
+        quests.push({ quest: loaded.quest, directory: loaded.directory });
     }
 
     return quests;

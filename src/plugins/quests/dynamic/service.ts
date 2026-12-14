@@ -1,0 +1,444 @@
+import { createHash } from 'crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import { join } from 'path';
+import { z } from 'zod';
+import type { Frontier } from './play';
+import type { LoadedQuest } from './registry';
+import { Beat, type Condition } from './schema';
+import type { DynamicQuestState } from './state';
+import { DynamicQuest } from './store';
+import { type Finding, type QuestCatalog, validateQuest } from './validate';
+
+/**
+ * The quest service: the frontiers players have reached, the beats game masters stage for them, and the keeper's
+ * merges into canon. See RuneJS/DYNAMIC-QUESTS-PLAN.md section 4.
+ *
+ * Canon is the quest directory under `data/quests/dynamic`. Staged beats live under the staging root, one folder
+ * per quest and player: a staged beat plays for the player it was written for at once, and for everyone else once
+ * the keeper merges it. The frontier queue is kept in the staging root too, so a restart loses nothing.
+ */
+
+export type FrontierPriority = 'waiting' | 'prefetch';
+export type FrontierStatus = 'queued' | 'claimed' | 'staged' | 'deferred';
+
+export interface FrontierRecord {
+    id: string;
+    quest: string;
+    player: string;
+    frontier: Frontier;
+    /** The player's quest state when they reached it: what the beat written for it has to fit. */
+    state: DynamicQuestState;
+    priority: FrontierPriority;
+    status: FrontierStatus;
+    createdAt: number;
+    claimedAt?: number;
+    beat?: string;
+    reason?: string;
+}
+
+export interface StagedFile {
+    beat: Beat;
+    frontier: string;
+    player: string;
+    stagedAt: number;
+    status: 'staged' | 'rejected';
+    reason?: string;
+}
+
+export interface StageResult {
+    staged: boolean;
+    beat?: string;
+    errors: Finding[];
+}
+
+export interface QuestServiceHooks {
+    /** The conditions as they hold for an online player right now; null when the player is offline. */
+    conditionsFor?(player: string, quest: DynamicQuest): ((condition: Condition) => boolean) | null;
+    /** A beat was staged for a frontier the player was waiting at. */
+    answered?(record: FrontierRecord, beat: Beat): void;
+    now?(): number;
+}
+
+/** A claim not answered within this long goes back to the queue. */
+export const CLAIM_TIMEOUT_MS = 10 * 60 * 1000;
+
+export class QuestService {
+    private readonly canon = new Map<string, LoadedQuest>();
+    private readonly frontiers = new Map<string, FrontierRecord>();
+    private readonly perPlayer = new Map<string, DynamicQuest>();
+
+    public constructor(
+        quests: LoadedQuest[],
+        private readonly stagingRoot: string,
+        private readonly catalog: QuestCatalog,
+        private readonly hooks: QuestServiceHooks = {},
+    ) {
+        for (const loaded of quests) {
+            this.canon.set(loaded.quest.id, loaded);
+        }
+        for (const record of this.readQueue()) {
+            this.frontiers.set(record.id, record);
+        }
+    }
+
+    public quests(): DynamicQuest[] {
+        return [...this.canon.values()].map(loaded => loaded.quest);
+    }
+
+    /** The quest as one player plays it: canon, plus the beats staged for them that the keeper has not rejected. */
+    public questFor(player: string, questId: string): DynamicQuest {
+        const loaded = this.requireQuest(questId);
+        const key = `${player}|${questId}`;
+        const cached = this.perPlayer.get(key);
+        if (cached) {
+            return cached;
+        }
+
+        const files = this.stagedFiles(questId, player);
+        const quest = new DynamicQuest(
+            loaded.quest.saga,
+            [...loaded.quest.list, ...files.filter(file => file.status === 'staged').map(file => file.beat)],
+            files.filter(file => file.status === 'rejected').map(file => file.beat),
+        );
+        this.perPlayer.set(key, quest);
+        return quest;
+    }
+
+    /**
+     * Records a frontier a player reached. The same frontier reached twice by one player is one record; reaching
+     * it while waiting raises a prefetch to the front of the queue.
+     */
+    public reached(player: string, frontier: Frontier, state: DynamicQuestState, priority: FrontierPriority): FrontierRecord {
+        const id = frontierId(player, frontier);
+        const existing = this.frontiers.get(id);
+        if (existing) {
+            if (priority === 'waiting' && existing.priority === 'prefetch') {
+                existing.priority = 'waiting';
+                this.writeQueue();
+            }
+            return existing;
+        }
+
+        const record: FrontierRecord = {
+            id,
+            quest: frontier.quest,
+            player,
+            frontier,
+            state: structuredClone(state),
+            priority,
+            status: 'queued',
+            createdAt: this.now(),
+        };
+        this.frontiers.set(id, record);
+        this.writeQueue();
+        return record;
+    }
+
+    public frontier(id: string): FrontierRecord | undefined {
+        return this.frontiers.get(id);
+    }
+
+    public list(filter: { player?: string; status?: FrontierStatus } = {}): FrontierRecord[] {
+        return [...this.frontiers.values()].filter(
+            record => (!filter.player || record.player === filter.player) && (!filter.status || record.status === filter.status),
+        );
+    }
+
+    /**
+     * Claims the most urgent open frontier, for one player or any: a player waiting before a prefetch, then the
+     * oldest. A claim that was never answered is reclaimable after `CLAIM_TIMEOUT_MS`.
+     */
+    public next(player?: string): FrontierRecord | null {
+        const now = this.now();
+        const open = this.list({ player }).filter(
+            record => record.status === 'queued' || (record.status === 'claimed' && now - (record.claimedAt ?? 0) > CLAIM_TIMEOUT_MS),
+        );
+        open.sort((a, b) => Number(b.priority === 'waiting') - Number(a.priority === 'waiting') || a.createdAt - b.createdAt);
+
+        const record = open[0];
+        if (!record) {
+            return null;
+        }
+
+        record.status = 'claimed';
+        record.claimedAt = now;
+        this.writeQueue();
+        return record;
+    }
+
+    /**
+     * Stages a beat for a frontier. The beat must answer exactly that frontier, its conditions must hold for the
+     * player who reached it, and the quest with the beat added must still validate. On success the beat plays for
+     * that player from their next click.
+     */
+    public stage(frontierId: string, input: unknown): StageResult {
+        const record = this.frontiers.get(frontierId);
+        if (!record) {
+            return failure('frontier', `no frontier ${frontierId}`);
+        }
+        if (record.status === 'staged') {
+            return failure('frontier', `frontier ${frontierId} already has beat ${record.beat}`);
+        }
+
+        const parsed = Beat.safeParse(input);
+        if (!parsed.success) {
+            return {
+                staged: false,
+                errors: parsed.error.issues.map(issue => ({
+                    severity: 'error' as const,
+                    where: `beat.${issue.path.join('.') || '(root)'}`,
+                    message: issue.message,
+                })),
+            };
+        }
+
+        const beat = parsed.data;
+        const quest = this.questFor(record.player, record.quest);
+        const entryProblem = this.entryProblem(record, quest, beat);
+        if (entryProblem) {
+            return failure('beat.entry', entryProblem);
+        }
+        const spine = spineProblem(record, quest, beat);
+        if (spine) {
+            return failure('beat.effects', spine);
+        }
+        if (this.beatIdTaken(record.quest, beat.id)) {
+            return failure('beat.id', `${beat.id} is already used in this quest; choose another`);
+        }
+
+        const withBeat = new DynamicQuest(quest.saga, [...quest.list, beat]);
+        const errors = validateQuest(withBeat, this.catalog).filter(finding => finding.severity === 'error');
+        if (errors.length > 0) {
+            return { staged: false, errors };
+        }
+
+        const file: StagedFile = { beat, frontier: record.id, player: record.player, stagedAt: this.now(), status: 'staged' };
+        const directory = this.stagingDirectory(record.quest, record.player);
+        mkdirSync(directory, { recursive: true });
+        writeFileSync(join(directory, `${beat.id}.json`), `${JSON.stringify(file, null, 4)}\n`);
+        this.perPlayer.delete(`${record.player}|${record.quest}`);
+
+        record.status = 'staged';
+        record.beat = beat.id;
+        delete record.reason;
+        this.writeQueue();
+
+        if (record.priority === 'waiting') {
+            this.hooks.answered?.(record, beat);
+        }
+        return { staged: true, beat: beat.id, errors: [] };
+    }
+
+    /** Gives a frontier back: the game master could not answer it now. The NPC keeps deflecting. */
+    public defer(frontierId: string, reason: string): FrontierRecord {
+        const record = this.frontiers.get(frontierId);
+        if (!record) {
+            throw new Error(`no frontier ${frontierId}`);
+        }
+        record.status = 'deferred';
+        record.reason = reason;
+        this.writeQueue();
+        return record;
+    }
+
+    /** Every staged beat awaiting the keeper, oldest first. */
+    public staged(): (StagedFile & { quest: string })[] {
+        return [...this.canon.keys()]
+            .flatMap(questId =>
+                this.stagingPlayers(questId).flatMap(player =>
+                    this.stagedFiles(questId, player).map(file => ({ ...file, quest: questId })),
+                ),
+            )
+            .filter(file => file.status === 'staged')
+            .sort((a, b) => a.stagedAt - b.stagedAt);
+    }
+
+    /**
+     * Makes a staged beat canon: it moves into the quest's directory and plays for everyone. Fails when it no
+     * longer validates against canon, for example because another player's beat for the same entry was merged first.
+     */
+    public merge(questId: string, player: string, beatId: string): Finding[] {
+        const loaded = this.requireQuest(questId);
+        const file = this.requireStaged(questId, player, beatId);
+        const merged = new DynamicQuest(loaded.quest.saga, [...loaded.quest.list, file.beat]);
+        const errors = validateQuest(merged, this.catalog).filter(finding => finding.severity === 'error');
+        if (errors.length > 0) {
+            return errors;
+        }
+
+        const beats = join(loaded.directory, 'beats');
+        mkdirSync(beats, { recursive: true });
+        writeFileSync(join(beats, `grown-${beatId}.json`), `${JSON.stringify(file.beat, null, 4)}\n`);
+        rmSync(join(this.stagingDirectory(questId, player), `${beatId}.json`));
+
+        this.canon.set(questId, { quest: merged, directory: loaded.directory });
+        this.forget(questId);
+        return [];
+    }
+
+    /** Takes a staged beat out of play. The player it was written for keeps it in their journal and history. */
+    public reject(questId: string, player: string, beatId: string, reason: string): void {
+        const file = this.requireStaged(questId, player, beatId);
+        file.status = 'rejected';
+        file.reason = reason;
+        writeFileSync(join(this.stagingDirectory(questId, player), `${beatId}.json`), `${JSON.stringify(file, null, 4)}\n`);
+
+        const record = this.frontiers.get(file.frontier);
+        if (record) {
+            record.status = 'queued';
+            record.reason = `rejected: ${reason}`;
+            delete record.beat;
+            this.writeQueue();
+        }
+        this.perPlayer.delete(`${player}|${questId}`);
+    }
+
+    /** Why a beat cannot answer this frontier, or null when it can. */
+    private entryProblem(record: FrontierRecord, quest: DynamicQuest, beat: Beat): string | null {
+        const frontier = record.frontier;
+        const entry = beat.entry;
+        if (frontier.kind === 'option') {
+            if (!('after' in entry) || entry.after.beat !== frontier.beat || entry.after.option !== frontier.option) {
+                return `this frontier needs entry { "after": { "beat": "${frontier.beat}", "option": "${frontier.option}" } }`;
+            }
+            return null;
+        }
+
+        if (!('on' in entry) || quest.triggerKey(entry.on) !== quest.triggerKey(frontier.trigger)) {
+            return `this frontier needs entry.on ${JSON.stringify(frontier.trigger)}`;
+        }
+        if (!entry.acts || !entry.acts.includes(frontier.act)) {
+            return `entry.acts must name act ${frontier.act}, the act the player is in`;
+        }
+
+        const live = this.hooks.conditionsFor?.(record.player, quest) ?? null;
+        const flagsOnly = (condition: Condition) => {
+            if ('flag' in condition) {
+                return record.state.flags.includes(condition.flag);
+            }
+            if ('notFlag' in condition) {
+                return !record.state.flags.includes(condition.notFlag);
+            }
+            if ('ending' in condition) {
+                return record.state.ending === condition.ending;
+            }
+            return true;
+        };
+        const failing = (entry.when ?? []).filter(condition => !(live ?? flagsOnly)(condition));
+        if (failing.length > 0) {
+            return `entry.when does not hold for the player who reached this frontier: ${JSON.stringify(failing)}`;
+        }
+        return null;
+    }
+
+    private beatIdTaken(questId: string, beatId: string): boolean {
+        if (this.requireQuest(questId).quest.beat(beatId)) {
+            return true;
+        }
+        return this.stagingPlayers(questId).some(player => existsSync(join(this.stagingDirectory(questId, player), `${beatId}.json`)));
+    }
+
+    private forget(questId: string): void {
+        for (const key of [...this.perPlayer.keys()]) {
+            if (key.endsWith(`|${questId}`)) {
+                this.perPlayer.delete(key);
+            }
+        }
+    }
+
+    private requireQuest(questId: string): LoadedQuest {
+        const loaded = this.canon.get(questId);
+        if (!loaded) {
+            throw new Error(`no dynamic quest ${questId}`);
+        }
+        return loaded;
+    }
+
+    private requireStaged(questId: string, player: string, beatId: string): StagedFile {
+        const file = this.stagedFiles(questId, player).find(candidate => candidate.beat.id === beatId);
+        if (!file || file.status !== 'staged') {
+            throw new Error(`no staged beat ${beatId} for ${player} in ${questId}`);
+        }
+        return file;
+    }
+
+    private stagingDirectory(questId: string, player: string): string {
+        return join(this.stagingRoot, questFolder(questId), player);
+    }
+
+    private stagingPlayers(questId: string): string[] {
+        const directory = join(this.stagingRoot, questFolder(questId));
+        return existsSync(directory)
+            ? readdirSync(directory, { withFileTypes: true })
+                  .filter(entry => entry.isDirectory())
+                  .map(entry => entry.name)
+            : [];
+    }
+
+    private stagedFiles(questId: string, player: string): StagedFile[] {
+        const directory = this.stagingDirectory(questId, player);
+        if (!existsSync(directory)) {
+            return [];
+        }
+        return readdirSync(directory)
+            .filter(name => name.endsWith('.json'))
+            .sort()
+            .map(name => StagedFileSchema.parse(JSON.parse(readFileSync(join(directory, name), 'utf8'))) as StagedFile);
+    }
+
+    private queueFile(): string {
+        return join(this.stagingRoot, 'frontiers.json');
+    }
+
+    private readQueue(): FrontierRecord[] {
+        return existsSync(this.queueFile()) ? (JSON.parse(readFileSync(this.queueFile(), 'utf8')) as FrontierRecord[]) : [];
+    }
+
+    private writeQueue(): void {
+        mkdirSync(this.stagingRoot, { recursive: true });
+        writeFileSync(this.queueFile(), `${JSON.stringify([...this.frontiers.values()], null, 2)}\n`);
+    }
+
+    private now(): number {
+        return this.hooks.now?.() ?? Date.now();
+    }
+}
+
+const StagedFileSchema = z.object({
+    beat: Beat,
+    frontier: z.string(),
+    player: z.string(),
+    stagedAt: z.number(),
+    status: z.enum(['staged', 'rejected']),
+    reason: z.string().optional(),
+});
+
+const questFolder = (questId: string): string => questId.replace(/[^a-z0-9_]/g, '_');
+
+/** One player's frontier, the same id every time they reach it. */
+export const frontierId = (player: string, frontier: Frontier): string => {
+    const key =
+        frontier.kind === 'option'
+            ? `${frontier.quest}|after|${frontier.beat}/${frontier.option}|${player}`
+            : `${frontier.quest}|on|${JSON.stringify(frontier.trigger)}|${frontier.act}|${[...frontier.flags].sort().join(',')}|${player}`;
+    return createHash('sha1').update(key).digest('hex').slice(0, 12);
+};
+
+/**
+ * A game master grows branches, not the spine: a beat may move the quest at most one act forward, and may end it
+ * only from the last act.
+ */
+const spineProblem = (record: FrontierRecord, quest: DynamicQuest, beat: Beat): string | null => {
+    const act = record.state.act;
+    for (const effect of beat.effects ?? []) {
+        if ('act' in effect && effect.act !== act && effect.act !== act + 1) {
+            return `the player is in act ${act}; a beat may move the quest to act ${act + 1} at most, not ${effect.act}`;
+        }
+        if ('complete' in effect && act !== quest.saga.acts.length) {
+            return `the quest can only be completed from its last act (${quest.saga.acts.length}); the player is in act ${act}`;
+        }
+    }
+    return null;
+};
+
+const failure = (where: string, message: string): StageResult => ({ staged: false, errors: [{ severity: 'error', where, message }] });

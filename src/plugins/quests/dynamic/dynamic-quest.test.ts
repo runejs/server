@@ -1,10 +1,12 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from 'fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
+import { contextFor } from './context';
 import { renderJournal } from './journal';
 import { type QuestActor, applyEffects, conditionHolds, effectsBlocked } from './rules';
-import type { Beat, Saga } from './schema';
+import type { Beat, Condition, Saga } from './schema';
 import type { DynamicQuestState } from './state';
+import { QuestService } from './service';
 import { DynamicQuest, readQuestDirectory } from './store';
 import { type QuestCatalog, validateQuest } from './validate';
 
@@ -228,5 +230,132 @@ describe('dynamic quest files', () => {
         expect(broken.quest).toBeNull();
         expect(broken.problems.some(problem => problem.includes('bad.json: id:'))).toBe(true);
         expect(broken.problems.some(problem => problem.includes('bad.json: lines:'))).toBe(true);
+    });
+});
+
+describe('the quest service', () => {
+    const offerHorse = { quest: saga.id, kind: 'option' as const, beat: 'offer', option: 'horse' };
+    const act1 = (flags: string[] = []): DynamicQuestState => ({ act: 1, flags, journal: [], played: ['offer', 'accepted'] });
+
+    const setup = () => {
+        const root = mkdtempSync(join(tmpdir(), 'dq-service-'));
+        const questDirectory = join(root, 'quest');
+        mkdirSync(join(questDirectory, 'beats'), { recursive: true });
+        let clock = 1000;
+        const service = new QuestService(
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory }],
+            join(root, 'staging'),
+            catalog,
+            {
+                now: () => clock++,
+            },
+        );
+        return { service, questDirectory, root };
+    };
+
+    const horseBeat = (id = 'horse_answer'): Beat => ({
+        id,
+        entry: { after: { beat: 'offer', option: 'horse' } },
+        lines: [{ who: 'npc', text: 'The horse is a figure of speech.' }],
+    });
+
+    test('a frontier is recorded once per player, and waiting at it outranks a prefetch', () => {
+        const { service } = setup();
+        const prefetched = service.reached('alice', offerHorse, act1(), 'prefetch');
+        const trigger = { quest: saga.id, kind: 'trigger' as const, act: 1, trigger: { talk: 'thief' }, flags: [] };
+        service.reached('alice', trigger, act1(), 'waiting');
+        expect(service.reached('alice', offerHorse, act1(), 'waiting').id).toBe(prefetched.id);
+        expect(service.list()).toHaveLength(2);
+
+        // Both are waiting now, so the older one comes first.
+        expect(service.next()?.id).toBe(prefetched.id);
+        expect(service.next()?.frontier.kind).toBe('trigger');
+        expect(service.next()).toBeNull();
+    });
+
+    test('a staged beat must answer the frontier it was claimed for', () => {
+        const { service } = setup();
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        const wrong = { ...horseBeat(), entry: { after: { beat: 'offer', option: 'yes' } } };
+        expect(service.stage(record.id, wrong).errors[0].message).toContain('"option": "horse"');
+
+        const reused = { ...horseBeat(), id: 'offer' };
+        expect(service.stage(record.id, reused).errors[0].message).toContain('already used');
+    });
+
+    test('a staged beat cannot skip acts or end the quest early', () => {
+        const { service } = setup();
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        const skipping = { ...horseBeat(), effects: [{ act: 3 }] };
+        expect(service.stage(record.id, skipping).errors[0].message).toContain('act 2 at most');
+
+        const ending = { ...horseBeat(), effects: [{ complete: 'restored' }] };
+        expect(service.stage(record.id, ending).errors[0].message).toContain('only be completed from its last act');
+    });
+
+    test('a trigger beat must name the act and hold for the player who reached it', () => {
+        const { service } = setup();
+        const trigger = { quest: saga.id, kind: 'trigger' as const, act: 1, trigger: { talk: 'thief' }, flags: ['met'] };
+        const record = service.reached('alice', trigger, act1(['met']), 'waiting');
+        const beat = (when: Condition[]): Beat => ({
+            id: 'thief_talk',
+            entry: { on: { talk: 'thief' }, acts: [1], when },
+            lines: [{ who: 'npc', text: 'Nothing to see here.' }],
+        });
+        expect(service.stage(record.id, beat([{ flag: 'insulted' }])).errors[0].message).toContain('does not hold');
+        expect(service.stage(record.id, beat([{ flag: 'met' }])).staged).toBe(true);
+    });
+
+    test('a staged beat plays for its own player at once, and for others once merged', () => {
+        const { service, questDirectory } = setup();
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        const result = service.stage(record.id, horseBeat());
+        expect(result).toEqual({ staged: true, beat: 'horse_answer', errors: [] });
+        expect(service.frontier(record.id)?.status).toBe('staged');
+
+        const offerFor = (player: string) => service.questFor(player, saga.id).beat('offer')!;
+        expect(service.questFor('alice', saga.id).continuation(offerFor('alice'), 'horse')?.id).toBe('horse_answer');
+        expect(service.questFor('bob', saga.id).continuation(offerFor('bob'), 'horse')).toBeNull();
+
+        expect(service.staged().map(file => file.beat.id)).toEqual(['horse_answer']);
+        expect(service.merge(saga.id, 'alice', 'horse_answer')).toEqual([]);
+        expect(service.questFor('bob', saga.id).continuation(offerFor('bob'), 'horse')?.id).toBe('horse_answer');
+        expect(JSON.parse(readFileSync(join(questDirectory, 'beats', 'grown-horse_answer.json'), 'utf8')).id).toBe('horse_answer');
+        expect(service.staged()).toEqual([]);
+    });
+
+    test('a rejected beat stops playing, stays readable, and its frontier goes back to the queue', () => {
+        const { service } = setup();
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        service.stage(record.id, horseBeat());
+        service.reject(saga.id, 'alice', 'horse_answer', 'off tone');
+
+        const quest = service.questFor('alice', saga.id);
+        expect(quest.continuation(quest.beat('offer')!, 'horse')).toBeNull();
+        expect(quest.beat('horse_answer')).toBeDefined();
+        expect(service.frontier(record.id)).toMatchObject({ status: 'queued', reason: 'rejected: off tone' });
+    });
+
+    test('the context pack gives the entry to write, the role, the path and the neighbours', () => {
+        const { service } = setup();
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        const pack = contextFor(service.questFor('alice', saga.id), record);
+        expect(pack.write.entry).toEqual({ after: { beat: 'offer', option: 'horse' } });
+        expect(pack.role).toBe('seneschal');
+        expect(pack.frontier.optionText).toBe('What horse?');
+        expect(pack.path.map(beat => beat.id)).toEqual(['offer', 'accepted']);
+        expect(pack.neighbours.map(beat => beat.id)).toEqual(['accepted']);
+        expect(pack.schema).toHaveProperty('properties.entry');
+    });
+
+    test('the queue survives a restart', () => {
+        const { service, root, questDirectory } = setup();
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        const again = new QuestService(
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory }],
+            join(root, 'staging'),
+            catalog,
+        );
+        expect(again.frontier(record.id)?.frontier).toEqual(offerHorse);
     });
 });

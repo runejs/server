@@ -25,7 +25,7 @@ import type { LandscapeObject } from '@runejs/filestore';
  * without meeting the character-design screen; an existing account is left exactly as it is.
  */
 
-interface AdminRequest {
+export interface AdminRequest {
     id?: number;
     op?: string;
     [param: string]: unknown;
@@ -56,6 +56,18 @@ const requireTile = (at: unknown): Tile => {
         throw new Error('at must be { x, y, level? }');
     }
     return tile;
+};
+
+export type AdminOpHandler = (request: AdminRequest) => unknown | Promise<unknown>;
+
+const pluginOps = new Map<string, AdminOpHandler>();
+
+/**
+ * Lets a plugin answer admin ops of its own (the dynamic quests' `dq_*`), so the channel's core stays the
+ * Director's powers. The core ops cannot be replaced; registering a plugin op again (plugins reloaded) replaces it.
+ */
+export const registerAdminOp = (op: string, handler: AdminOpHandler): void => {
+    pluginOps.set(op, handler);
 };
 
 export const handleAdminRequest = async (request: AdminRequest): Promise<unknown> => {
@@ -136,8 +148,13 @@ export const handleAdminRequest = async (request: AdminRequest): Promise<unknown
             writePlacedSave(saveDirectory(), username, { at, skills, inventory, equipment, rights });
             return { username, created: true };
         }
-        default:
-            throw new Error(`Unknown op: ${String(request.op)}`);
+        default: {
+            const handler = pluginOps.get(String(request.op));
+            if (!handler) {
+                throw new Error(`Unknown op: ${String(request.op)}`);
+            }
+            return handler(request);
+        }
     }
 };
 

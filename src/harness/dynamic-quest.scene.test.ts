@@ -1,3 +1,5 @@
+import { mkdtempSync } from 'fs';
+import { tmpdir } from 'os';
 import { join } from 'path';
 import { findItem } from '@engine/config/config-handler';
 import type { PlayerChannel, WidgetView } from './player';
@@ -6,6 +8,8 @@ import type { Lockstep } from './time';
 
 // The plugin reads its quests when the world loads it, so the fixture root has to be set before the scene boots.
 process.env.RUNEJS_DYNAMIC_QUESTS = join(__dirname, 'fixtures', 'dynamic-quests');
+// Frontiers and staged beats go to a folder of the scene's own, not the server's.
+process.env.RUNEJS_DQ_STAGING = mkdtempSync(join(tmpdir(), 'dq-staging-'));
 
 /**
  * A dynamic quest played through the real client: the fixture `errand` quest (Romeo, cast as "Gudrun the Patient")

@@ -15,11 +15,19 @@ export class DynamicQuest {
     /** Every beat as read, duplicates included, so validation can see them. */
     public readonly list: readonly Beat[];
 
+    /**
+     * @param archived Beats that no longer play but that a player's journal or history may still name: a staged beat
+     * the keeper rejected. `beat(id)` finds them; no lookup returns them.
+     */
     public constructor(
         public readonly saga: Saga,
         beats: Beat[],
+        archived: Beat[] = [],
     ) {
         this.list = beats;
+        for (const beat of archived) {
+            this.beats.set(beat.id, beat);
+        }
         for (const beat of beats) {
             this.beats.set(beat.id, beat);
             const entry = beat.entry;

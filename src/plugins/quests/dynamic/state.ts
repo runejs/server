@@ -11,10 +11,21 @@ export interface DynamicQuestState {
     flags: string[];
     /** The beats whose journal sentence the player has earned, in the order they were played. */
     journal: string[];
+    /** The last beats the player saw, oldest first: the path a game master reads before writing the next one. */
+    played?: string[];
     ending?: string;
 }
 
-const emptyState = (): DynamicQuestState => ({ act: 0, flags: [], journal: [] });
+/** How many played beats are remembered. */
+export const PLAYED_KEPT = 30;
+
+const emptyState = (): DynamicQuestState => ({ act: 0, flags: [], journal: [], played: [] });
+
+export const recordPlayed = (state: DynamicQuestState, beatId: string): void => {
+    const played = state.played ?? [];
+    played.push(beatId);
+    state.played = played.slice(-PLAYED_KEPT);
+};
 
 /** The player's state in a quest, created on first use. The returned object is the saved one: mutate it in place. */
 export const questState = (player: Player, questId: string): DynamicQuestState => {
