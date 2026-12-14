@@ -1,7 +1,7 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findItem } from '@engine/config/config-handler';
+import { findItem, findNpc } from '@engine/config/config-handler';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -61,9 +61,18 @@ const hail = (record: FrontierRecord): void => {
     if (!player || !member) {
         return;
     }
-    const name = member.name ?? 'Someone';
+    const name = member.name ?? castName(member.npc);
     castMemberNear(player, member.npc)?.say('Ah, there you are. I have thought about what you said.');
     player.sendMessage(`${name} would like another word with you.`);
+};
+
+/** A cast member's own name, for one the saga does not rename. */
+const castName = (npcKey: string): string => {
+    try {
+        return findNpc(npcKey).name ?? 'Someone';
+    } catch {
+        return 'Someone';
+    }
 };
 
 const frontierSink: FrontierSink = {
