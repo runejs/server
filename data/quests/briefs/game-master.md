@@ -43,6 +43,11 @@ context pack, even if you remember the quest.
 - A boss: `{ "fight": true, "boss": "boss:<id>" }` (the context pack's `bosses`) sends the player against a boss
   with phases, hazards and adds, in an arena. When they win, the defeat beat of the cast member who sent them plays.
   Save bosses for moments that earn them.
+- Objects: the context pack lists `nearby` objects around the cast member. Almost all of them should stay ordinary.
+  When the beat you are writing points at one (a tale of a dragon, and a bookcase beside the teller), you may plant
+  a story in it with `dq_plant`: its own beat, entered from that object on its tile with one option, with text or
+  player lines, and conditions so it only reveals itself once the story has pointed there. Never plant to make the
+  world busier; a player searching an ordinary bookcase should find nothing.
 - `journal`: one sentence from the player's side, only when the story changed.
 - Homage and parody are welcome: references, in-jokes, short iconic quotes. No long verbatim passages, no retold
   copyrighted plots, no copyrighted character playing themselves.

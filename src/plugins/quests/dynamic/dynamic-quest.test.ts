@@ -475,3 +475,114 @@ describe('the quest service', () => {
         expect(again.frontier(record.id)?.frontier).toEqual(offerHorse);
     });
 });
+
+describe('new versions of beats', () => {
+    // A second version of the offer, adding a question; the old options keep their ids.
+    const offerV2: Beat = {
+        id: 'offer_v2',
+        supersedes: 'offer',
+        entry: { on: { talk: 'seneschal' }, acts: [0] },
+        lines: [{ who: 'npc', text: 'Hello again.' }],
+        options: [
+            { id: 'yes', text: 'I will help.' },
+            { id: 'no', text: 'No.', end: true },
+            { id: 'horse', text: 'What horse?' },
+            { id: 'what_horse', text: "What's a horse?" },
+        ],
+    };
+
+    test('the new version answers its entry, and what followed the old options still follows', () => {
+        const quest = new DynamicQuest(saga, [...beats, offerV2]);
+        expect(quest.triggerBeat(0, { talk: 'seneschal' }, () => true)?.id).toBe('offer_v2');
+        // A conversation in either version finds the beat that follows "yes".
+        expect(quest.continuation(quest.beat('offer_v2')!, 'yes')?.id).toBe('accepted');
+        expect(quest.continuation(quest.beat('offer')!, 'yes')?.id).toBe('accepted');
+        expect(quest.continuation(quest.beat('offer_v2')!, 'what_horse')).toBeNull();
+        expect(validateQuest(quest, catalog).filter(finding => finding.severity === 'error')).toEqual([]);
+    });
+
+    test('a new version must keep the entry, and a beat is replaced by one version only', () => {
+        const moved = { ...offerV2, entry: { on: { talk: 'thief' }, acts: [0] } } as Beat;
+        const rival = { ...offerV2, id: 'offer_v2b' };
+        const errors = validateQuest(new DynamicQuest(saga, [...beats, moved, rival]), catalog)
+            .filter(finding => finding.severity === 'error')
+            .map(finding => `${finding.where}: ${finding.message}`);
+        expect(errors).toEqual(
+            expect.arrayContaining([
+                'beat offer_v2: supersedes offer but enters differently: a new version must keep the entry',
+                'beat offer_v2: offer is already superseded by offer_v2b',
+            ]),
+        );
+    });
+});
+
+describe('planted objects', () => {
+    const bookcase = { object: 380, at: { x: 2759, y: 3517, level: 1 }, option: 'Search' };
+    const plantedBeat = (lines: Beat['lines']): Beat => ({
+        id: 'bestiary',
+        entry: { on: bookcase, acts: [1], when: [{ flag: 'heard_dragon' }] },
+        lines,
+    });
+
+    test('a planted beat answers only its object, on its tile, with its option, in the right state', () => {
+        const quest = new DynamicQuest(saga, [...beats, plantedBeat([{ who: 'text', text: 'A bestiary of dragons.' }])]);
+        const holds = (flags: string[]) => (condition: Condition) => 'flag' in condition && flags.includes(condition.flag);
+        expect(quest.triggerBeat(1, { ...bookcase, option: 'search' }, holds(['heard_dragon']))?.id).toBe('bestiary');
+        expect(quest.triggerBeat(1, bookcase, holds([]))).toBeNull();
+        expect(quest.triggerBeat(1, { ...bookcase, at: { x: 2763, y: 3517, level: 1 } }, holds(['heard_dragon']))).toBeNull();
+    });
+
+    test('a planted object has nobody to speak, and must be where the beat says', () => {
+        const objectCatalog = { ...catalog, objectAt: () => false };
+        const errors = validateQuest(new DynamicQuest(saga, [...beats, plantedBeat([{ who: 'npc', text: 'Boo.' }])]), objectCatalog)
+            .filter(finding => finding.severity === 'error')
+            .map(finding => finding.message);
+        expect(errors).toEqual([
+            'no object 380 with option Search at 2759,3517,1',
+            'a planted object has no cast member to speak: use text or player lines',
+        ]);
+    });
+
+    test('the service plants for a player, supersedes into canon, refuses a game master superseding, and reloads', () => {
+        const root = mkdtempSync(join(tmpdir(), 'dq-hot-'));
+        const questDirectory = join(root, 'quest');
+        mkdirSync(join(questDirectory, 'beats'), { recursive: true });
+        let changes = 0;
+        const service = new QuestService(
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory }],
+            join(root, 'staging'),
+            catalog,
+            {
+                canonChanged: () => changes++,
+            },
+        );
+
+        expect(service.plant(saga.id, 'alice', plantedBeat([{ who: 'text', text: 'A bestiary of dragons.' }]))).toEqual({
+            staged: true,
+            beat: 'bestiary',
+            errors: [],
+        });
+        expect(service.questFor('alice', saga.id).beat('bestiary')).toBeDefined();
+        expect(service.questFor('bob', saga.id).beat('bestiary')).toBeUndefined();
+
+        const offerV2: Beat = { ...beats[0], id: 'offer_v2', supersedes: 'offer', lines: [{ who: 'npc', text: 'Again.' }] };
+        expect(service.supersede(saga.id, offerV2)).toEqual([]);
+        expect(service.questFor('bob', saga.id).triggerBeat(0, { talk: 'seneschal' }, () => true)?.id).toBe('offer_v2');
+        expect(JSON.parse(readFileSync(join(questDirectory, 'beats', 'grown-offer_v2.json'), 'utf8')).supersedes).toBe('offer');
+
+        const record = service.reached('alice', { quest: saga.id, kind: 'option', beat: 'offer', option: 'horse' }, act1(), 'waiting');
+        const sneaky = {
+            id: 'sneaky',
+            supersedes: 'accepted',
+            entry: { after: { beat: 'offer', option: 'horse' } },
+            lines: [{ who: 'npc', text: 'x' }],
+        };
+        expect(service.stage(record.id, sneaky).errors[0].where).toBe('beat.supersedes');
+
+        expect(service.reload([{ quest: new DynamicQuest(saga, beats), directory: questDirectory }])).toEqual([saga.id]);
+        expect(service.questFor('bob', saga.id).triggerBeat(0, { talk: 'seneschal' }, () => true)?.id).toBe('offer');
+        expect(changes).toBe(3);
+    });
+
+    const act1 = (): DynamicQuestState => ({ act: 1, flags: [], journal: [], played: [] });
+});

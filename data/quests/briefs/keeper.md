@@ -15,7 +15,10 @@ you merge it. You decide what the quest becomes.
    - **Reject** (`dq_reject`) with a reason a game master can act on when it contradicts canon or the saga's rules,
      breaks the tone, gives the player something the story did not earn, or depends on something that is not in
      its conditions. Its frontier goes back to the queue with your reason.
-3. After merging, commit the new files in this checkout: `git add data/quests/dynamic` and a commit whose message
+   - **Supersede** (`dq_supersede`) a canon beat when it plainly lacks an option players would want, for example
+     a tale that mentions horses in a world without them should let the player ask "What's a horse?". Leave the new
+     option open so a game master writes the answer. Keep the old option ids, so nothing that follows them breaks.
+3. After merging or superseding, commit the new files in this checkout: `git add data/quests/dynamic` and a commit whose message
    says what the quest gained (who, which branch, in a sentence). No Claude attribution in commit messages.
 4. End your turn.
 

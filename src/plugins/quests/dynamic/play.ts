@@ -31,6 +31,9 @@ export const loggingFrontierSink: FrontierSink = {
     prefetch: () => undefined,
 };
 
+/** What a planted object answers when none of its beats is for this player now. */
+const NOTHING_HERE = 'You find nothing of interest.';
+
 /** What a beaten cast member says when nobody has written what it says on being beaten. */
 const YIELD_LINE = 'Enough! I yield. Let me catch my breath.';
 
@@ -51,8 +54,14 @@ export const runTrigger = async (
     const state = questState(player, quest.id);
     const role = triggerRole(trigger);
     const member = castFor(quest, trigger);
-    const actor = playerActor(player, quest.id, npc && member ? { npc, role, castKey: member.npc } : undefined);
+    const actor = playerActor(player, quest.id, npc && member && role ? { npc, role, castKey: member.npc } : undefined);
     const beat = quest.triggerBeat(state.act, trigger, condition => conditionHolds(quest, state, actor, condition));
+
+    if (!beat && 'object' in trigger) {
+        // A planted object with nothing for this player now is just an object: no frontier, nobody is asked.
+        actor.message(NOTHING_HERE);
+        return;
+    }
 
     if (!beat) {
         frontiers.reached({ quest: quest.id, kind: 'trigger', act: state.act, trigger, flags: [...state.flags] }, player, state);
@@ -164,7 +173,10 @@ const toDialogueLine = (line: Line) => {
 
 const speaker = (npc: Npc, member: CastMember) => ({ npc, key: 'npc', name: member.name });
 
-const castFor = (quest: DynamicQuest, trigger: Trigger): CastMember | undefined => quest.cast(triggerRole(trigger));
+const castFor = (quest: DynamicQuest, trigger: Trigger): CastMember | undefined => {
+    const role = triggerRole(trigger);
+    return role ? quest.cast(role) : undefined;
+};
 
 /** The cast member the player is dealing with in a beat, for the effects that act on it. */
 export interface Counterpart {

@@ -79,6 +79,36 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
     );
 
     server.registerTool(
+        'dq_plant',
+        {
+            description:
+                'Plants a story in one object near a cast member (one of the context pack\'s `nearby` objects): a beat whose entry is { "on": { "object": <id>, "at": { "x", "y", "level" }, "option": "Search" }, "acts": [...], "when": [...] }, with text or player lines only (no cast member is there). It is staged for that player and goes to the keeper like any beat. Plant rarely: only where the story you are writing points (Lancelot\'s dragon tale and the bookcase beside him), never to make the world busier. Objects never make frontiers; an unplanted object stays ordinary.',
+            inputSchema: { quest: z.string(), player: z.string(), beat: z.record(z.string(), z.unknown()) },
+        },
+        ({ quest, player, beat }) => call('dq_plant', { quest, player, beat }),
+    );
+
+    server.registerTool(
+        'dq_supersede',
+        {
+            description:
+                'Keeper: replaces a canon beat with a new version, written straight into canon. The new beat names the old in `supersedes`, keeps its entry, and keeps the option ids that already lead somewhere; use it to add an option players would plainly want ("What\'s a horse?" in a tale that mentions one) or to fix a line. Later players get the new version; a conversation in the old one carries on.',
+            inputSchema: { quest: z.string(), beat: z.record(z.string(), z.unknown()) },
+        },
+        ({ quest, beat }) => call('dq_supersede', { quest, beat }),
+    );
+
+    server.registerTool(
+        'dq_reload',
+        {
+            description:
+                'Reads the quest folders and boss files again, so hand edits or commits pulled from elsewhere take effect without restarting the server.',
+            inputSchema: {},
+        },
+        () => call('dq_reload'),
+    );
+
+    server.registerTool(
         'dq_staged',
         {
             description:

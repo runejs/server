@@ -1,4 +1,7 @@
 import { findItem, npcMap } from '@engine/config/config-handler';
+import { activeWorld } from '@engine/world';
+import { Position } from '@engine/world/position';
+import { filestore } from '@server/game/game-server';
 import { findBoss } from '../../bosses/boss-registry';
 import { logger } from '@runejs/common';
 import { type DynamicQuest, dynamicQuestRoot, readQuestDirectories } from './store';
@@ -7,6 +10,16 @@ import { type QuestCatalog, validateQuest } from './validate';
 /** The game's configs as the validator sees them. */
 export const configCatalog: QuestCatalog = {
     bossExists: id => !!findBoss(id),
+    // Only checkable with a world loaded; the offline validate command has none and takes planted objects on trust.
+    objectAt: (objectId, at, option) => {
+        if (!activeWorld) {
+            return true;
+        }
+        const position = new Position(at.x, at.y, at.level);
+        const object = activeWorld.chunkManager.getChunkForWorldPosition(position).getFilestoreLandscapeObject(objectId, position);
+        const options = filestore.configStore.objectStore.getObject(objectId)?.options ?? [];
+        return !!object && options.some(candidate => candidate?.toLowerCase() === option.toLowerCase());
+    },
     npcExists: key => !!npcMap[key] || !!npcMap[`${key}:0`],
     itemExists: key => {
         try {

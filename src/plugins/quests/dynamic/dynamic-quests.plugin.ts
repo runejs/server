@@ -1,6 +1,8 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
+import type { TileCoords, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { questMap } from '@engine/plugins/loader';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findItem, findNpc } from '@engine/config/config-handler';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
@@ -11,8 +13,9 @@ import { Quest } from '@engine/world/actor/player/quest';
 import type { SkillName } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
 import { type AdminRequest, registerAdminOp } from '@server/admin/admin-server';
-import { loadBosses } from '../../bosses/boss-registry';
-import { type BossSummary, contextFor, frontierRole } from './context';
+import { filestore } from '@server/game/game-server';
+import { loadBosses, reloadBosses } from '../../bosses/boss-registry';
+import { type BossSummary, type NearbyObject, contextFor, frontierRole } from './context';
 import { renderJournal } from './journal';
 import { type FrontierSink, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests } from './registry';
@@ -56,6 +59,8 @@ const service = new QuestService(loadDynamicQuests(), stagingRoot(), configCatal
         return condition => conditionHolds(quest, state, actor, condition);
     },
     answered: record => hail(record),
+    // Read at the time of a change, long after this module has loaded.
+    canonChanged: () => refreshHooks(),
 });
 
 /** Tells a waiting player that the cast member has thought of an answer. */
@@ -90,32 +95,30 @@ const frontierSink: FrontierSink = {
     },
 };
 
-const canon = service.quests();
-
-const castKeys = [...new Set(canon.flatMap(quest => quest.saga.cast.map(member => member.npc)))];
-
+/**
+ * What the hooks listen for. The hooks hold these arrays and read them on every action, so refilling them in place
+ * (`refreshHooks`, on every merge, supersede, plant and reload) changes what the server answers without a restart:
+ * a cast member a new saga brings, an item a new beat names, an object a game master planted.
+ */
+const castKeys: string[] = [];
 /** The game ids of every item some beat answers being used on a cast member. */
-const usedItemIds = [
-    ...new Set(
-        canon.flatMap(quest =>
-            quest.list.flatMap(beat => {
-                const entry = beat.entry;
-                if (!('on' in entry) || !('use' in entry.on)) {
-                    return [];
-                }
-                const id = findItem(quest.itemKey(entry.on.use))?.gameId;
-                return id === undefined ? [] : [id];
-            }),
-        ),
-    ),
-];
+const usedItemIds: number[] = [];
+/** Planted objects: their ids, their options (lower case, as the hooks compare them) and their tiles. */
+const plantedObjectIds: number[] = [];
+const plantedOptions: string[] = [];
+const plantedTiles: TileCoords[] = [];
+
+const refill = <T>(target: T[], values: Iterable<T>): void => {
+    target.splice(0, target.length, ...values);
+};
 
 /**
  * The quests an NPC is cast in, as this player plays them: those the player is in the middle of first, then those
  * not started, then finished ones, so a cast member shared by two quests answers for the one that matters now.
  */
 const questsCasting = (player: Player, npcKey: string): { quest: DynamicQuest; role: string }[] =>
-    canon
+    service
+        .quests()
         .flatMap(quest => {
             const member = quest.castByNpc(npcKey);
             return member ? [{ quest: service.questFor(player.username, quest.id), role: member.role }] : [];
@@ -192,6 +195,14 @@ onBossWon(async (player, party, speaker) => {
     await answer(player, party.castKey, role => ({ defeat: role }), speaker);
 });
 
+/** A planted object: the first quest with a beat for it plays; none, and it is just an object. */
+const search: objectInteractionActionHandler = async ({ player, object, position, option }) => {
+    const trigger: Trigger = { object: object.objectId, at: { x: position.x, y: position.y, level: position.level }, option };
+    const quests = service.quests().map(quest => service.questFor(player.username, quest.id));
+    const planted = quests.find(quest => quest.triggerBeat(questState(player, quest.id).act, trigger, () => true));
+    await runTrigger(planted ?? quests[0], player, null, trigger, frontierSink);
+};
+
 const kill: npcDeathActionHandler = async ({ npc, killer }) => {
     if (!killer || !isPlayer(killer)) {
         return;
@@ -255,9 +266,41 @@ let bossSummaries: BossSummary[] | null = null;
 const bosses = (): BossSummary[] =>
     (bossSummaries ??= [...loadBosses().entries()].map(([id, boss]) => ({ id, name: boss.name ?? id, npc: boss.npc })));
 
+/** How far from a cast member an object can be and still be offered for planting. */
+const NEARBY_DISTANCE = 6;
+
+/** The objects with options near the cast member a frontier belongs to, as it stands now. */
+const nearbyObjects = (record: FrontierRecord): NearbyObject[] => {
+    const quest = service.quests().find(candidate => candidate.id === record.quest);
+    const role = quest ? frontierRole(quest, record.frontier) : null;
+    const member = quest && role ? quest.cast(role) : undefined;
+    const player = findOnline(record.player);
+    const npc = member && player ? castMemberNear(player, member.npc) : null;
+    if (!npc) {
+        return [];
+    }
+
+    const centre = npc.position;
+    const chunk = activeWorld.chunkManager.getChunkForWorldPosition(centre);
+    const found: NearbyObject[] = [];
+    for (const area of [chunk, ...activeWorld.chunkManager.getSurroundingChunks(chunk)]) {
+        for (const object of area.filestoreLandscapeObjects.values()) {
+            if (object.level !== centre.level || Math.max(Math.abs(object.x - centre.x), Math.abs(object.y - centre.y)) > NEARBY_DISTANCE) {
+                continue;
+            }
+            const config = filestore.configStore.objectStore.getObject(object.objectId);
+            const options = (config?.options ?? []).filter((option): option is string => !!option && option !== 'null');
+            if (config?.name && options.length > 0) {
+                found.push({ object: object.objectId, name: config.name, at: { x: object.x, y: object.y, level: object.level }, options });
+            }
+        }
+    }
+    return found;
+};
+
 const withContext = (record: FrontierRecord) => ({
     record,
-    context: contextFor(service.questFor(record.player, record.quest), record, bosses()),
+    context: contextFor(service.questFor(record.player, record.quest), record, bosses(), nearbyObjects(record)),
 });
 
 /** The game-master and keeper surface, served on the admin channel and wrapped as MCP tools by `runejs-quests`. */
@@ -277,21 +320,82 @@ registerAdminOp('dq_reject', request => {
     service.reject(text(request, 'quest'), text(request, 'player'), text(request, 'beat'), text(request, 'reason'));
     return { rejected: request.beat };
 });
+registerAdminOp('dq_plant', request => service.plant(text(request, 'quest'), text(request, 'player'), request.beat));
+registerAdminOp('dq_supersede', request => ({ errors: service.supersede(text(request, 'quest'), request.beat) }));
+/** Reads the quest folders and the boss files again: hand edits, or commits pulled from elsewhere, with no restart. */
+registerAdminOp('dq_reload', () => {
+    reloadBosses();
+    bossSummaries = null;
+    return { reloaded: service.reload(loadDynamicQuests()) };
+});
+
+/** Refills what the hooks listen for from canon and staged beats, and registers sagas that arrived since boot. */
+const refreshHooks = (): void => {
+    const quests = service.quests();
+    const byId = new Map(quests.map(quest => [quest.id, quest]));
+    const beats = [
+        ...quests.flatMap(quest => quest.list.map(beat => ({ quest, beat }))),
+        ...service.staged().flatMap(file => {
+            const quest = byId.get(file.quest);
+            return quest ? [{ quest, beat: file.beat }] : [];
+        }),
+    ];
+
+    refill(castKeys, new Set(quests.flatMap(quest => quest.saga.cast.map(member => member.npc))));
+
+    const items = new Set<number>();
+    const objects = new Set<number>();
+    const options = new Set<string>();
+    const tiles = new Map<string, TileCoords>();
+    for (const { quest, beat } of beats) {
+        const entry = beat.entry;
+        if (!('on' in entry)) {
+            continue;
+        }
+        if ('use' in entry.on) {
+            const id = findItem(quest.itemKey(entry.on.use))?.gameId;
+            if (id !== undefined) {
+                items.add(id);
+            }
+        } else if ('object' in entry.on) {
+            const at = { x: entry.on.at.x, y: entry.on.at.y, level: entry.on.at.level ?? 0 };
+            objects.add(entry.on.object);
+            options.add(entry.on.option.toLowerCase());
+            tiles.set(`${at.x},${at.y},${at.level}`, at);
+        }
+    }
+    refill(usedItemIds, items);
+    refill(plantedObjectIds, objects);
+    refill(plantedOptions, options);
+    refill(plantedTiles, tiles.values());
+
+    for (const quest of quests) {
+        if (!questMap[quest.id]) {
+            questMap[quest.id] = toQuest(quest);
+        }
+    }
+};
+
+refreshHooks();
 
 export default {
     pluginId: 'rs:dynamic_quests',
-    quests: canon.map(toQuest),
+    quests: service.quests().map(toQuest),
+    // Registered whether or not anything is cast or planted yet: they read the arrays above, which can fill later.
     hooks: [
-        ...(castKeys.length === 0
-            ? []
-            : [
-                  { type: 'npc_interaction', npcs: castKeys, options: 'talk-to', walkTo: true, handler: talk },
-                  { type: 'npc_death', npcs: castKeys, handler: kill },
-                  // No key filter: a cast member a quest turned has another NPC's key while it fights.
-                  { type: 'npc_defeat', handler: defeat },
-                  ...(usedItemIds.length === 0
-                      ? []
-                      : [{ type: 'item_on_npc', npcs: castKeys, itemIds: usedItemIds, walkTo: true, handler: use }]),
-              ]),
+        { type: 'npc_interaction', npcs: castKeys, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_death', npcs: castKeys, handler: kill },
+        // No key filter: a cast member a quest turned has another NPC's key while it fights.
+        { type: 'npc_defeat', handler: defeat },
+        { type: 'item_on_npc', npcs: castKeys, itemIds: usedItemIds, walkTo: true, handler: use },
+        // Pinned to the planted tiles, so it replaces an object's ordinary behaviour there and nowhere else.
+        {
+            type: 'object_interaction',
+            objectIds: plantedObjectIds,
+            options: plantedOptions,
+            at: plantedTiles,
+            walkTo: true,
+            handler: search,
+        },
     ],
 };

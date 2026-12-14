@@ -8,6 +8,8 @@ import type { Beat, Condition, Effect, Trigger } from './schema';
 export interface QuestCatalog {
     npcExists(key: string): boolean;
     itemExists(key: string): boolean;
+    /** Whether this object stands on this tile with this option. Without it, planted objects are not checked. */
+    objectAt?(objectId: number, at: { x: number; y: number; level: number }, option: string): boolean;
     /** Whether a boss with this id is defined. Without it, boss ids are not checked. */
     bossExists?(id: string): boolean;
 }
@@ -101,6 +103,11 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
             checkRole(where, trigger.kill);
         } else if ('defeat' in trigger) {
             checkRole(where, trigger.defeat);
+        } else if ('object' in trigger) {
+            const at = { ...trigger.at, level: trigger.at.level ?? 0 };
+            if (catalog.objectAt && !catalog.objectAt(trigger.object, at, trigger.option)) {
+                error(where, `no object ${trigger.object} with option ${trigger.option} at ${at.x},${at.y},${at.level}`);
+            }
         } else {
             checkRole(where, trigger.on);
             checkItem(where, trigger.use);
@@ -142,9 +149,24 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
         }
         beatIds.add(beat.id);
 
+        if (beat.supersedes) {
+            const replaced = quest.beat(beat.supersedes);
+            if (!replaced) {
+                error(where, `supersedes ${beat.supersedes}, which does not exist`);
+            } else if (JSON.stringify(replaced.entry) !== JSON.stringify(beat.entry)) {
+                error(where, `supersedes ${beat.supersedes} but enters differently: a new version must keep the entry`);
+            }
+            const rivals = quest.list.filter(other => other.id !== beat.id && other.supersedes === beat.supersedes);
+            if (rivals.length > 0) {
+                error(where, `${beat.supersedes} is already superseded by ${rivals.map(other => other.id).join(', ')}`);
+            }
+        }
+        // A replaced beat still loads (players' histories name it) but no longer answers anything.
+        const replaced = quest.superseded(beat.id);
+
         const entry = beat.entry;
         if ('after' in entry) {
-            const parent = quest.beat(entry.after.beat);
+            const parent = quest.latest(entry.after.beat);
             const option = parent?.options?.find(candidate => candidate.id === entry.after.option);
             if (!parent) {
                 error(where, `follows ${entry.after.beat}, which does not exist`);
@@ -157,11 +179,13 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
                 );
             }
 
-            const key = `after:${entry.after.beat}/${entry.after.option}`;
-            if (entries.has(key)) {
+            const key = `after:${quest.firstVersion(entry.after.beat)}/${entry.after.option}`;
+            if (!replaced && entries.has(key)) {
                 error(where, `another beat already follows ${entry.after.beat}/${entry.after.option}`);
             }
-            entries.add(key);
+            if (!replaced) {
+                entries.add(key);
+            }
         } else {
             checkTrigger(where, entry.on);
             checkConditions(where, entry.when);
@@ -172,10 +196,15 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
             }
 
             const key = `on:${quest.triggerKey(entry.on)}|${[...(entry.acts ?? [])].sort().join(',')}|${conditionsKey(entry.when)}`;
-            if (entries.has(key)) {
+            if (!replaced && entries.has(key)) {
                 error(where, 'another beat already answers this trigger in the same acts under the same conditions');
             }
-            entries.add(key);
+            if (!replaced) {
+                entries.add(key);
+            }
+            if ('object' in entry.on && beat.lines.some(line => line.who === 'npc')) {
+                error(where, 'a planted object has no cast member to speak: use text or player lines');
+            }
         }
 
         checkEffects(where, beat.effects);
