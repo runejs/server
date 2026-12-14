@@ -122,15 +122,10 @@ export class WorldInstance {
 
         const { chunk: instancedChunk, mods } = this.getTileModifications(position);
 
-        if (owner) {
-            // If this world item is only visible to one player initially, we setup a timeout to spawn it for all other
-            // players after 100 game cycles.
-            try {
-                owner.outgoingPackets.setWorldItem(worldItem, worldItem.position);
-            } catch (error) {
-                logger.error(`Error spawning world item ${worldItem?.itemId} at ${worldItem?.position?.key}`, error);
-                throw error;
-            }
+        if (owner && this.isSyncedWith(owner, position)) {
+            // Shown to its owner at once, when their client holds the tile; otherwise it reaches them with the
+            // chunk, as it comes into range. Everyone else is shown it after OWNED_ITEM_REVEAL_TICKS
+            owner.outgoingPackets.setWorldItem(worldItem, worldItem.position);
         }
 
         mods.worldItems.push(worldItem);
@@ -452,12 +447,20 @@ export class WorldInstance {
      * server has opened, or keeps showing an item someone has picked up.
      */
     private playersSyncedWith(position: Position): Player[] {
-        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(position);
         // The farthest a player can stand from a tile in a chunk they hold: two chunks and the rest of their own
         const reach = (SURROUNDING_CHUNK_RADIUS + 1) * 8;
         return (activeWorld.findNearbyPlayers(position, reach * 2, this.instanceId) || []).filter(player =>
-            player.nearbyChunks.some(nearby => nearby.equals(chunk)),
+            this.isSyncedWith(player, position),
         );
+    }
+
+    /**
+     * Whether the player's client holds the tile's chunk, and so can be told of a change there: a packet for any
+     * other tile cannot be placed, its offsets out of range.
+     */
+    private isSyncedWith(player: Player, position: Position): boolean {
+        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(position);
+        return player.nearbyChunks.some(nearby => nearby.equals(chunk));
     }
 
     /**
