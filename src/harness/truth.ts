@@ -71,7 +71,7 @@ export const playerTruth = (player: Player): PlayerTruth => {
         }
     });
 
-    const npcs = activeWorld.findNearbyNpcs(player.position, NPC_TRUTH_DISTANCE, player.instance.instanceId).map<NpcTruth>(npc => ({
+    const npcs = activeWorld.findNpcsVisibleTo(player, NPC_TRUTH_DISTANCE).map<NpcTruth>(npc => ({
         key: npc.key,
         index: npc.worldIndex,
         position: { x: npc.position.x, y: npc.position.y, level: npc.position.level },

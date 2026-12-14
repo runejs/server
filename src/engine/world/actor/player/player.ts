@@ -360,6 +360,13 @@ export class Player extends Actor {
 
         this.save();
 
+        // NPCs spawned for this player alone leave with them
+        for (const npc of activeWorld.npcList) {
+            if (npc && npc.instanceId === this.personalInstance.instanceId) {
+                npc.despawn();
+            }
+        }
+
         this.destroy();
 
         this.walkingQueue.movementEvent.complete();
