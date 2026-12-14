@@ -44,7 +44,43 @@
         "game_id": 4535
     },
     "rs:harpie_bug_lanterns": {
-        "game_id": 7051
+        "game_id": 7051,
+        "examine": "A lantern to aid attacking Harpie bugs.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": ["equipment", "off_hand", "lantern"],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "slayer": 33
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bug_lantern"
+        }
     },
     "rs:bullseye_lanterns": {
         "game_id": 4544
