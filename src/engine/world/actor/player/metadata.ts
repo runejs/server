@@ -16,6 +16,11 @@ import type { Subject, Subscription } from 'rxjs';
  */
 export type PlayerMetadata = {
     /**
+     * The version a release client reported after logging in; absent for a development client.
+     */
+    clientRelease: number;
+
+    /**
      * The player's client configuration options (varps).
      */
     configs: number[];
