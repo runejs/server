@@ -1,0 +1,44 @@
+{
+    "id": "bedivere_early",
+    "entry": {
+        "on": {
+            "talk": "bedivere"
+        },
+        "acts": [
+            1
+        ],
+        "when": []
+    },
+    "lines": [
+        {
+            "who": "text",
+            "text": "Sir Bedivere is kneeling among the chapel lilies, humming to them."
+        },
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "Oh, hello. Mind the lilies. They don't like shouting, and there's been a great deal of shouting this week."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "The other knights are fighting over grails."
+        },
+        {
+            "who": "npc",
+            "emote": "WONDERING",
+            "text": "Are they? How exciting for them. I'm sure one of them is right. I've never been much good at questing; I get distracted by things that need watering."
+        }
+    ],
+    "options": [
+        {
+            "id": "grail",
+            "text": "Have you ever looked for the Grail?"
+        },
+        {
+            "id": "bye",
+            "text": "I'll leave you to your lilies.",
+            "end": true
+        }
+    ]
+}
