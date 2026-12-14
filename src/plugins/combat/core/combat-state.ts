@@ -30,6 +30,9 @@ export interface CombatState {
     hitpointsBeforeTurn?: number;
     // A dragon that breathes from afar: whether it is keeping its distance or has closed in to bite
     breathMode?: 'range' | 'melee';
+    // A fight content started (turnOn): where it began and how far from there the NPC follows its target, in
+    // place of the leash its spawn gives it
+    leash?: { x: number; y: number; range: number };
 }
 
 export const combatStateOf = (actor: Actor): CombatState => {

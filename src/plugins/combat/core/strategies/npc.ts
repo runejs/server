@@ -150,13 +150,17 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
         check: (attacker: Actor, target: Actor): 'attack' | 'wait' | 'end' => {
             // The target has led the NPC too far from home: it lets go and goes back to what it was doing. One
             // that shoots keeps a target as far as its max range and its attack range together, as the game does
-            const dx = Math.abs(target.position.x - npc.initialPosition.x);
-            const dy = Math.abs(target.position.y - npc.initialPosition.y);
+            // A fight content started carries a leash of its own, from where it began
+            const leash = combatStateOf(npc).leash;
+            const home = leash ?? npc.initialPosition;
+            const reachFromHome = leash?.range ?? maxRange;
+            const dx = Math.abs(target.position.x - home.x);
+            const dy = Math.abs(target.position.y - home.y);
             if (range > 1) {
-                if (Math.max(dx, dy) > maxRange + range) {
+                if (Math.max(dx, dy) > reachFromHome + range) {
                     return 'end';
                 }
-            } else if (Math.max(dx, dy) > maxRange + 1 || (dx === maxRange + 1 && dy === maxRange + 1)) {
+            } else if (Math.max(dx, dy) > reachFromHome + 1 || (dx === reachFromHome + 1 && dy === reachFromHome + 1)) {
                 return 'end';
             }
             // Hurt enough, it runs rather than fights
