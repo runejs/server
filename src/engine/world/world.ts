@@ -15,6 +15,7 @@ import { TaskScheduler } from '@engine/task/task-scheduler';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Npc } from '@engine/world/actor/npc';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { Player } from '@engine/world/actor/player/player';
 import { ExamineCache } from '@engine/world/config/examine-data';
 import { parseScenerySpawns } from '@engine/world/config/scenery-spawns';
@@ -594,10 +595,18 @@ export class World {
             // hit on an NPC waits for the NPC's next turn, one tick later. Each pass settles before the next so a
             // continuation a turn started (a roll that awaited a pipe) has queued its effect where the next pass
             // will see it, and so the sync reads update flags that are complete for the tick
-            await Promise.all(activeNpcs.map(async npc => npc.tick()));
-            await settled();
-            await Promise.all(activePlayers.map(async player => player.tick()));
-            await settled();
+            // While the turns are played, a queue request on an actor whose turn is still to come counts from this
+            // tick (TickQueue.startTickForRequest)
+            turnClock.tick = this._currentTick;
+            turnClock.inProgress = true;
+            try {
+                await Promise.all(activeNpcs.map(async npc => npc.tick()));
+                await settled();
+                await Promise.all(activePlayers.map(async player => player.tick()));
+                await settled();
+            } finally {
+                turnClock.inProgress = false;
+            }
 
             await Promise.all(activePlayers.map(async player => player.update()));
             await Promise.all([...activePlayers.map(async player => player.reset()), ...activeNpcs.map(async npc => npc.reset())]);
