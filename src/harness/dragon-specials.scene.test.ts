@@ -192,3 +192,50 @@ describe('Chain-hit, the rune thrownaxe special, among goblins', () => {
         expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(800);
     });
 });
+
+/**
+ * Soulshot, the Seercull's special: the whole bar for an arrow that lowers the target's Magic by what it dealt.
+ */
+describe('Soulshot, the Seercull special, on a dark wizard', () => {
+    const SEERCULL = 6724;
+    const BRONZE_ARROWS = { itemId: 882, amount: 20 };
+    let scene: Scene;
+    let player: PlayerChannel;
+    let wizard: number;
+    let seen: Observation[];
+    let magicBefore: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 105 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { ranged: 99, hitpoints: 99, defence: 99 },
+            equipment: { main_hand: SEERCULL, quiver: BRONZE_ARROWS },
+            settings: { autoRetaliateEnabled: false },
+        });
+        wizard = (await scene.spawnNpc('rs:dark_wizard', { x: PLAYER.x + 4, y: PLAYER.y }, 'WEST', { respawn: false })).worldIndex;
+        let time: Lockstep;
+        ({ player, time } = await scene.begin());
+        magicBefore = scene.truth().npcs.find(npc => npc.index === wizard)!.skills.magic;
+        await clickSpecial(player, time, 77, 8);
+        const target = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.index === wizard)!;
+        await player.click(target.ref, 'Attack');
+        seen = (await time.until({ observation: 'npc.hit', where: { index: wizard }, maxTicks: 12 })).observations;
+        seen.push(...(await time.advance(1)).observations);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes the whole bar, with its own launch graphic', async () => {
+        expect(seen.some(observation => observation.type === 'self.graphic' && observation.id === 472)).toBe(true);
+        expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(0);
+    });
+
+    it("lowers the wizard's Magic by the damage it dealt", () => {
+        const hit = seen.find(observation => observation.type === 'npc.hit' && observation.index === wizard)!;
+        const magic = scene.truth().npcs.find(npc => npc.index === wizard)!.skills.magic;
+        expect(magic).toBe(Math.max(0, magicBefore - Number(hit.damage)));
+    });
+});

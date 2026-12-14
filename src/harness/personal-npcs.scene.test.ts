@@ -86,9 +86,9 @@ describe('an NPC for one player', () => {
         expect(otherHeard).not.toContain(SHOUT);
     });
 
-    it('answers its owner under its config key', () => {
-        // No plugin talks for Sir Tristram (Gawain is in a quest's cast); the fallback names the key the hooks match on
-        expect(talk.join('\n')).toContain('rs:sir_tristram');
+    it('answers its owner as the NPC its config key names', () => {
+        // No plugin talks for Sir Tristram (Gawain is in a quest's cast): the fallback answers by the NPC's own name
+        expect(talk).toContain('Sir Tristram is not interested in talking.');
     });
 
     it('leaves when its owner logs out', () => {

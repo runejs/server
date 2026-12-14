@@ -125,6 +125,9 @@ export const applySpellEffects = (target: Actor, spell: CombatSpell): void => {
             target.sendMessage('You feel weakened.');
         }
     }
+    if (spell.drainOnHit && !isDrained(target, spell.drainOnHit.skill)) {
+        drainStat(target, spell.drainOnHit.skill, spell.drainOnHit.constant, spell.drainOnHit.percent);
+    }
     if (spell.freeze) {
         target.walkingQueue.clear();
         if (isNpc(target)) {

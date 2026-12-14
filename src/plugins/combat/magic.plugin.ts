@@ -2,6 +2,7 @@ import type { magiconnpcActionHandler } from '@engine/action/pipe/magic-on-npc.a
 import type { magicOnPlayerActionHandler } from '@engine/action/pipe/magic-on-player.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { startCombat } from './core/combat-loop';
+import { npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc } from './core/npc-rules';
 import { canAttackPlayer, pvpStrategy } from './core/pvp';
 import { SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
@@ -16,6 +17,10 @@ const cast: magiconnpcActionHandler = ({ player, npc, buttonId }) => {
         return;
     }
     if (!mayAttackNpc(player, npc) || !canCast(player, spell)) {
+        return;
+    }
+    if (spell.undeadOnly && !npcDetailsOf(npc)?.combat?.undead) {
+        player.sendMessage('This spell only affects skeletons, zombies, ghosts and shades.');
         return;
     }
     startCombat(player, npc, magic(spell));
