@@ -1,0 +1,49 @@
+{
+    "id": "merlin_before",
+    "entry": {
+        "on": {
+            "talk": "merlin"
+        },
+        "acts": [
+            0
+        ],
+        "when": []
+    },
+    "lines": [
+        {
+            "who": "text",
+            "text": "Merlin is sitting with his back to a large crystal, very deliberately not looking at it."
+        },
+        {
+            "who": "npc",
+            "emote": "SKEPTICAL",
+            "text": "I'm brooding. You may have noticed."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "What are you brooding about?"
+        },
+        {
+            "who": "npc",
+            "emote": "EVIL_STARE",
+            "text": "Grails. Knights. Lunch. The last, who shall be first. Go and ask the King; he's the one who wants things settled. I prefer them unsettled."
+        }
+    ],
+    "options": [
+        {
+            "id": "crystal",
+            "text": "What happened with the crystal?"
+        },
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "Enjoy your brooding.",
+            "end": true
+        }
+    ]
+}
