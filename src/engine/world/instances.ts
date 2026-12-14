@@ -222,6 +222,15 @@ export class WorldInstance {
     }
 
     /**
+     * Plays a graphic on a tile for the players of this instance who can see it.
+     */
+    public playGraphic(position: Position, id: number, height: number = 0, delay: number = 0): void {
+        for (const player of activeWorld.findNearbyPlayers(position, 32, this.instanceId) || []) {
+            player.outgoingPackets.sendStationaryGraphic(position, id, height, delay);
+        }
+    }
+
+    /**
      * Adds a world item to the view of any nearby players in this instance.
      * @param worldItem The world item that was added.
      * @param excludePlayer [optional] A specific player to not show this world item update to.

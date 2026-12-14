@@ -82,7 +82,6 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
     //packet - 129 - freezes client?
-    //packet - 202 - directly to login screen
 
     public sendProjectile(
         position: Position,
@@ -109,6 +108,22 @@ export class OutboundPacketHandler {
         packet.put(speed, 'SHORT', 'BIG_ENDIAN');
         packet.put(16);
         packet.put(64);
+        this.queue(packet);
+    }
+
+    /**
+     * A graphic played on a tile rather than on an actor: dust where rocks will fall, a lightning strike.
+     * `height` lifts it off the ground; `delay` holds it back, in client cycles of 20 ms.
+     */
+    public sendStationaryGraphic(position: Position, id: number, height: number = 0, delay: number = 0): void {
+        this.updateReferencePosition(position);
+
+        const packet = new Packet(202);
+        // The tile within the reference's chunk-local square, x in the high bits; the reference is the tile itself
+        packet.put(0);
+        packet.put(id, 'SHORT', 'BIG_ENDIAN');
+        packet.put(height);
+        packet.put(delay, 'SHORT', 'BIG_ENDIAN');
         this.queue(packet);
     }
 
