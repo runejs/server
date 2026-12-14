@@ -55,7 +55,7 @@ describe('playing The Unholy Grail', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 31 });
-        scene.placePlayer({ at: { x: 2763, y: 3512 } });
+        scene.placePlayer({ at: { x: 2763, y: 3512 }, skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 } });
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
@@ -101,12 +101,54 @@ describe('playing The Unholy Grail', () => {
         expect(state()?.act).toBe(2);
     });
 
-    it('Merlin keeps the three grails and speaks of lilies', async () => {
+    /** Fights whoever the boss fight puts in front of the player, until its arena closes. */
+    const winBossFight = async (foes: string[]): Promise<void> => {
+        await time.advance(12);
+        expect(self().arena?.open).toBe(true);
+        for (let round = 0; round < 60 && self().arena?.open; round++) {
+            const here = (await player.look(10)).entities.filter(entity => entity.type === 'npc' && foes.includes(entity.name ?? ''));
+            if (here[0]) {
+                await player.click(here[0].ref, 'Attack').catch(() => undefined);
+            }
+            await time.advance(10);
+        }
+        expect(self().arena).toBeFalsy();
+    };
+
+    it('Merlin starts his judgement, and a knight in white armour seizes the grails', async () => {
         await talkTo('Merlin');
-        const seen = await chat.through([]);
+        const seen = await chat.through(['Put those down.']);
         expect(seen.join(' ')).toContain('Helmet. Soup. Jug.');
         expect(carries('rs:steel_med_helm') || carries('rs:bowl') || carries('rs:jug')).toBe(false);
+        expect(state()?.act).toBe(2);
+    });
+
+    it('beating the False Knight unmasks a hired lad, and Merlin names the south road', async () => {
+        await winBossFight(['White Knight', 'Black Knight']);
+        await chat.until('a sunburnt lad with straw in his hair.', 60);
+        const seen = await chat.through([]);
+        expect(seen.join(' ')).toContain("fetch the cup that's never put away");
+        expect(seen.join(' ')).toContain('I hate being right.');
         expect(state()?.act).toBe(3);
+        expect(state()?.flags).toContain('false_knight_beaten');
+    });
+
+    it('Sir Gawain points the way to Keep Le Faye', async () => {
+        await talkTo('Sir Gawain');
+        const seen = await chat.through([]);
+        expect(seen.join(' ')).toContain('South, past the hills.');
+        expect(state()?.act).toBe(4);
+    });
+
+    it('Morgan Le Faye sends her son, and beaten, Mordred jeers about gold', async () => {
+        await talkTo('Morgan Le Faye');
+        await chat.through(['Why do you want it?']);
+        await winBossFight(['Sir Mordred', 'Renegade Knight']);
+        await chat.until('laughs at you through his teeth.', 60);
+        const seen = await chat.through([]);
+        expect(seen.join(' ')).toContain('look at what Camelot actually uses.');
+        expect(state()?.act).toBe(5);
+        expect(state()?.flags).toContain('mordred_beaten');
     });
 
     it('Sir Bedivere has had the Holy Grail all along', async () => {
@@ -130,7 +172,7 @@ describe('playing The Unholy Grail', () => {
         const scroll = (await player.interfaces()).widgets.screen ?? [];
         const scrollText = scroll.map(widget => widget.text ?? '');
         expect(scrollText).toContain('You have completed The Unholy Grail!');
-        expect(scrollText.filter(text => text === '2 Quest Points')).toHaveLength(1);
+        expect(scrollText.filter(text => text === '3 Quest Points')).toHaveLength(1);
         // The close button is drawn only while hovered; clicking it is what reveals it.
         await player.click(`widget:${(QUEST_REWARD << 16) | QUEST_REWARD_CLOSE}`, 'Close');
         await time.advance(2);

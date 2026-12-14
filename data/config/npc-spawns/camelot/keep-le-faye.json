@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:morgan_le_faye",
+        "spawn_x": 2760,
+        "spawn_y": 3402,
+        "movement_radius": 1,
+        "face": "EAST"
+    }
+]

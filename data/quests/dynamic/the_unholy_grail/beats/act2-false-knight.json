@@ -1,0 +1,229 @@
+[
+    {
+        "id": "merlin_false_knight_face",
+        "entry": {
+            "after": {
+                "beat": "merlin_judgement",
+                "option": "face"
+            }
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "The white knight laughs, a high and nervous laugh, and draws."
+            },
+            {
+                "who": "npc",
+                "text": "Do try not to break the crystal."
+            }
+        ],
+        "effects": [
+            {
+                "fight": true,
+                "boss": "boss:false_knight"
+            }
+        ]
+    },
+    {
+        "id": "merlin_false_knight_who",
+        "entry": {
+            "after": {
+                "beat": "merlin_judgement",
+                "option": "who"
+            }
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "'I am the Keeper of the True Grail!' says the knight, in a voice that cracks on 'Grail'. He swings at you."
+            }
+        ],
+        "effects": [
+            {
+                "fight": true,
+                "boss": "boss:false_knight"
+            }
+        ]
+    },
+    {
+        "id": "merlin_false_knight_beaten",
+        "entry": {
+            "on": {
+                "defeat": "merlin"
+            },
+            "acts": [
+                2
+            ]
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "The white knight sits down hard and his helm rolls away. Under it is a sunburnt lad with straw in his hair."
+            },
+            {
+                "who": "text",
+                "text": "'A lady off the south road paid me a silver penny,' he says. 'She said fetch the cup that's never put away.' Then he runs."
+            },
+            {
+                "who": "npc",
+                "text": "Helmet, soup, jug. None of them is it. Obviously. And the south road goes to Keep Le Faye. I hate being right."
+            }
+        ],
+        "effects": [
+            {
+                "setFlag": "false_knight_beaten"
+            },
+            {
+                "act": 3
+            }
+        ],
+        "journal": "The white knight was a hired lad. A lady on the south road told him to fetch 'the cup that's never put away'."
+    },
+    {
+        "id": "arthur_false_knight",
+        "entry": {
+            "after": {
+                "beat": "arthur_merlin",
+                "option": "challenge"
+            }
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "At the gate, the knight in white armour levels his sword at you."
+            }
+        ],
+        "effects": [
+            {
+                "fight": true,
+                "boss": "boss:false_knight"
+            }
+        ]
+    },
+    {
+        "id": "arthur_false_knight_beaten",
+        "entry": {
+            "on": {
+                "defeat": "arthur"
+            },
+            "acts": [
+                2
+            ]
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "The white knight sits down hard and his helm rolls away. Under it is a sunburnt lad with straw in his hair."
+            },
+            {
+                "who": "text",
+                "text": "'A lady off the south road paid me a silver penny,' he says. 'She said the true one's the cup nobody drinks from.' Then he runs."
+            },
+            {
+                "who": "npc",
+                "text": "A cup nobody drinks from. Then it's no use at lunch. He ran south. That's my half-sister's road."
+            }
+        ],
+        "effects": [
+            {
+                "setFlag": "false_knight_beaten"
+            },
+            {
+                "act": 3
+            }
+        ],
+        "journal": "The white knight was a hired lad. A lady on the south road told him the true Grail is 'the cup nobody drinks from'."
+    },
+    {
+        "id": "lancelot_false_knight",
+        "entry": {
+            "on": {
+                "talk": "lancelot"
+            },
+            "acts": [
+                2
+            ],
+            "when": [
+                {
+                    "flag": "got_lancelot"
+                }
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "That knight in white at the gate called my hair 'adequate'."
+            },
+            {
+                "who": "npc",
+                "text": "I would challenge him myself, but I've only just had it done."
+            }
+        ],
+        "options": [
+            {
+                "id": "go",
+                "text": "I'll deal with him."
+            },
+            {
+                "id": "no",
+                "text": "Fight your own battles.",
+                "end": true
+            }
+        ]
+    },
+    {
+        "id": "lancelot_false_knight_go",
+        "entry": {
+            "after": {
+                "beat": "lancelot_false_knight",
+                "option": "go"
+            }
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "The white knight sees Sir Lancelot watching from a window and starts posing. Then he sees you."
+            }
+        ],
+        "effects": [
+            {
+                "fight": true,
+                "boss": "boss:false_knight"
+            }
+        ]
+    },
+    {
+        "id": "lancelot_false_knight_beaten",
+        "entry": {
+            "on": {
+                "defeat": "lancelot"
+            },
+            "acts": [
+                2
+            ]
+        },
+        "lines": [
+            {
+                "who": "text",
+                "text": "The white knight sits down hard and his helm rolls away. Under it is a sunburnt lad with straw in his hair."
+            },
+            {
+                "who": "text",
+                "text": "'A lady off the south road paid me a silver penny,' he says. 'She said it'd be somewhere nobody looks: being useful.' Then he runs."
+            },
+            {
+                "who": "npc",
+                "text": "Useful! How vulgar. And the south road, of all roads. Nothing good has ever come up the south road."
+            }
+        ],
+        "effects": [
+            {
+                "setFlag": "false_knight_beaten"
+            },
+            {
+                "act": 3
+            }
+        ],
+        "journal": "The white knight was a hired lad. A lady on the south road told him the Grail is 'somewhere nobody looks: being useful'."
+    }
+]

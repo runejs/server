@@ -2,34 +2,118 @@
     {
         "id": "merlin_judgement",
         "entry": {
-            "on": { "talk": "merlin" },
-            "acts": [2],
-            "when": [{ "hasItem": "lancelot_grail" }, { "hasItem": "gawain_grail" }, { "hasItem": "kay_grail" }]
+            "on": {
+                "talk": "merlin"
+            },
+            "acts": [
+                2
+            ],
+            "when": [
+                {
+                    "hasItem": "lancelot_grail"
+                },
+                {
+                    "hasItem": "gawain_grail"
+                },
+                {
+                    "hasItem": "kay_grail"
+                }
+            ]
         },
         "lines": [
-            { "who": "npc", "emote": "SKEPTICAL", "text": "Three grails. How lovely. Put them on the table, would you? No, not that table. That one's a crystal." },
-            { "who": "text", "text": "Merlin peers into the helmet, sniffs the soup and taps the jug." },
-            { "who": "npc", "emote": "GENERIC", "text": "Helmet. Soup. Jug." },
-            { "who": "player", "emote": "WONDERING", "text": "So none of them is the Holy Grail?" },
-            { "who": "npc", "emote": "EVIL_STARE", "text": "The Grail is not found by the bold, or the hungry, or the vain. It is kept by one who does not know he has it." },
-            { "who": "npc", "emote": "GENERIC", "text": "It smells of lilies, I'm told. I'll keep these. Now go away; I'm sulking." }
+            {
+                "who": "npc",
+                "text": "Three grails. How lovely. Put them on the table, would you? No, not that table. That one's a crystal."
+            },
+            {
+                "who": "text",
+                "text": "Merlin peers into the helmet, sniffs the soup and taps the jug."
+            },
+            {
+                "who": "npc",
+                "text": "Helmet. Soup. Jug. Before I say anything I will regret..."
+            },
+            {
+                "who": "text",
+                "text": "Boots on the stair. A knight in white armour shoulders through the door, sweeps all three grails off the table and points a sword at you."
+            },
+            {
+                "who": "npc",
+                "text": "Oh, wonderful. Visitors.",
+                "emote": "ANGRY"
+            }
         ],
-        "effects": [{ "take": "lancelot_grail" }, { "take": "gawain_grail" }, { "take": "kay_grail" }, { "act": 3 }],
-        "journal": "Merlin told me none of the three is the Holy Grail. The real one smells of lilies, and whoever keeps it does not know he has it."
+        "effects": [
+            {
+                "take": "lancelot_grail"
+            },
+            {
+                "take": "gawain_grail"
+            },
+            {
+                "take": "kay_grail"
+            }
+        ],
+        "journal": "Before Merlin could judge the grails, a knight in white armour burst in and seized them.",
+        "options": [
+            {
+                "id": "face",
+                "text": "Put those down."
+            },
+            {
+                "id": "who",
+                "text": "Who sent you?"
+            }
+        ]
     },
     {
         "id": "merlin_missing",
-        "entry": { "on": { "talk": "merlin" }, "acts": [2] },
-        "lines": [{ "who": "npc", "emote": "SKEPTICAL", "text": "Two grails? One? Careless. Come back when you have all three. I'll be here, brooding." }]
-    },
-    {
-        "id": "merlin_lilies",
-        "entry": { "on": { "talk": "merlin" }, "acts": [3] },
-        "lines": [{ "who": "npc", "emote": "GENERIC", "text": "Lilies, I said. Do try to keep up." }]
+        "entry": {
+            "on": {
+                "talk": "merlin"
+            },
+            "acts": [
+                2
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "SKEPTICAL",
+                "text": "Two grails? One? Careless. Come back when you have all three. I'll be here, brooding."
+            }
+        ]
     },
     {
         "id": "arthur_merlin",
-        "entry": { "on": { "talk": "arthur" }, "acts": [2] },
-        "lines": [{ "who": "npc", "emote": "GENERIC", "text": "Merlin. Go and see Merlin. I can't tell a grail from a gravy boat." }]
+        "entry": {
+            "on": {
+                "talk": "arthur"
+            },
+            "acts": [
+                2
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "text": "Merlin, yes. But first: there's a knight in white armour at the gate calling himself the Keeper of the True Grail, and demanding ours."
+            },
+            {
+                "who": "npc",
+                "text": "Lancelot says his hair isn't ready. Would you see him off?"
+            }
+        ],
+        "options": [
+            {
+                "id": "challenge",
+                "text": "I'll see him off."
+            },
+            {
+                "id": "merlin",
+                "text": "I'll go to Merlin first.",
+                "end": true
+            }
+        ]
     }
 ]

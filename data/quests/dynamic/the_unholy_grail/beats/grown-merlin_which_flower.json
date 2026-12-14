@@ -9,22 +9,18 @@
     "lines": [
         {
             "who": "npc",
-            "emote": "EVIL_STARE",
             "text": "You see? That is exactly what the King said. In exactly that voice."
         },
         {
             "who": "npc",
-            "emote": "SKEPTICAL",
-            "text": "A white one. Or a pale one, in poor light. It looked thirsty, and somebody was being kind to it."
+            "text": "An ordinary morning. Kay counting pies. Gawain bleeding. Somebody being kind to something. The usual."
         },
         {
             "who": "player",
-            "emote": "WONDERING",
             "text": "That isn't much to go on."
         },
         {
             "who": "npc",
-            "emote": "SKEPTICAL",
             "text": "No. Take it up with the crystal. I'm not."
         }
     ],

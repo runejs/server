@@ -2,8 +2,8 @@
     "id": "dq:the_unholy_grail",
     "title": "The Unholy Grail",
     "questTabId": 77,
-    "points": 2,
-    "premise": "After eleven years of questing, the Knights of the Round Table have found the Holy Grail. Three times, this week. Sir Lancelot, Sir Gawain and Sir Kay each swear their grail is the true one, and they have taken to hitting each other with them. King Arthur, who would like to get back to his lunch, asks a stranger to settle it. None of the three is the Grail: quiet Sir Bedivere has had the real one all along, and has been watering the chapel lilies with it, because nobody told him what it was.",
+    "points": 3,
+    "premise": "After eleven years of questing, the Knights of the Round Table have found the Holy Grail. Three times, this week. Sir Lancelot, Sir Gawain and Sir Kay each swear their grail is the true one, and they have taken to hitting each other with them. King Arthur, who would like to get back to his lunch, asks a stranger to settle it. Before Merlin can judge the three, a knight in white armour storms in to seize them: a lad hired off the south road by Morgan Le Faye, who wants the Grail because Arthur does. The trail leads to Keep Le Faye, where her son Sir Mordred stands guard. Beaten, Mordred jeers that everyone is hunting gold. None of the three grails is real: quiet Sir Bedivere has had the true one all along and uses it every day, because nobody told him what it was. The player works that out from fragments; nobody hands it to them.",
     "tone": "Earnest characters in a ridiculous situation. Nobody winks at the player. The knights are vain, hungry and proud, never cruel; Arthur is weary and kind; Merlin is sulking. Short lines; the joke is in what people take seriously.",
     "inspirations": [
         "Arthurian legend and the Grail romances (public domain)",
@@ -14,7 +14,11 @@
         "None of the three knights' grails is the Holy Grail, whatever the player says.",
         "Sir Bedivere does not know what he has until the player tells him.",
         "Merlin never gives a straight answer twice.",
-        "Nobody in Camelot owns a horse."
+        "Nobody in Camelot owns a horse.",
+        "No hints point at the answer: nobody links the Grail to the chapel, the flowers, watering or Bedivere's cup before act 5, and no goal or journal ever does.",
+        "Clues are fragments: each route gives a different one, none names the Grail's keeper, and a player needs more than one to see it.",
+        "Morgan Le Faye wants the Grail because Arthur does. She does not know where it is either.",
+        "The False Knight and Sir Mordred are milestones: every player fights both, whichever way they come to them."
     ],
     "cast": [
         {
@@ -52,17 +56,56 @@
             "npc": "rs:merlin",
             "voice": "Sulking since the business with the crystal. Cryptic on purpose.",
             "idle": "I'm brooding. Come back later."
+        },
+        {
+            "role": "morgan",
+            "npc": "rs:morgan_le_faye",
+            "voice": "Arthur's half-sister. Silky, petty and theatrical; adores her son Mordred and treats him like a guard dog.",
+            "idle": "The keep is closed to visitors. And to Arthur."
         }
     ],
     "places": [
-        { "id": "throne_room", "x": 2764, "y": 3515, "description": "King Arthur's throne room, Camelot ground floor." },
-        { "id": "chapel", "x": 2749, "y": 3496, "level": 1, "description": "Camelot's chapel, with its altar and Bedivere's lilies." }
+        {
+            "id": "throne_room",
+            "x": 2764,
+            "y": 3515,
+            "description": "King Arthur's throne room, Camelot ground floor."
+        },
+        {
+            "id": "chapel",
+            "x": 2749,
+            "y": 3496,
+            "level": 1,
+            "description": "Camelot's chapel, with its altar and Bedivere's flowers."
+        },
+        {
+            "id": "keep_gate",
+            "x": 2760,
+            "y": 3402,
+            "description": "Outside Keep Le Faye's locked door, south of Camelot past the hills."
+        }
     ],
     "items": [
-        { "id": "lancelot_grail", "item": "rs:steel_med_helm", "as": "Sir Lancelot's grail, which looks a great deal like a polished helmet" },
-        { "id": "gawain_grail", "item": "rs:bowl", "as": "Sir Gawain's grail, a hermit's wooden soup bowl" },
-        { "id": "kay_grail", "item": "rs:jug", "as": "Sir Kay's grail, a jug from behind the third cauldron" },
-        { "id": "holy_grail", "item": "rs:holy_grail", "as": "The Holy Grail, which smells faintly of lilies" }
+        {
+            "id": "lancelot_grail",
+            "item": "rs:steel_med_helm",
+            "as": "Sir Lancelot's grail, which looks a great deal like a polished helmet"
+        },
+        {
+            "id": "gawain_grail",
+            "item": "rs:bowl",
+            "as": "Sir Gawain's grail, a hermit's wooden soup bowl"
+        },
+        {
+            "id": "kay_grail",
+            "item": "rs:jug",
+            "as": "Sir Kay's grail, a jug from behind the third cauldron"
+        },
+        {
+            "id": "holy_grail",
+            "item": "rs:holy_grail",
+            "as": "The Holy Grail. It is very plain."
+        }
     ],
     "acts": [
         {
@@ -73,36 +116,57 @@
         },
         {
             "n": 2,
-            "title": "The Testing",
+            "title": "The False Knight",
             "goal": "Take the three grails to Merlin to learn which is real.",
-            "journal": "I should take the three grails to Merlin. He will know which one is real."
+            "journal": "I should take the three grails to Merlin. He will know which one is real.",
+            "boss": "boss:false_knight"
         },
         {
             "n": 3,
-            "title": "The Humble Knight",
-            "goal": "Find the true Grail, which smells of lilies, and bring it to King Arthur.",
-            "journal": "The true Grail smells of lilies, and whoever has it does not know it. Then I must tell King Arthur."
+            "title": "The Road South",
+            "goal": "Find out who sent the white knight.",
+            "journal": "The white knight was a hired lad. Somebody on the south road wants the Grail as well."
+        },
+        {
+            "n": 4,
+            "title": "Sir Mordred",
+            "goal": "Go to Keep Le Faye, south of Camelot past the hills.",
+            "journal": "Keep Le Faye is south of Camelot, past the hills. Morgan Le Faye lives there, and her son Mordred guards the door.",
+            "boss": "boss:sir_mordred"
+        },
+        {
+            "n": 5,
+            "title": "The Truth",
+            "goal": "Find the true Grail and bring it to King Arthur.",
+            "journal": "Nobody has found the Grail. I should think about everything I have been told, and bring the real one to the King."
         }
     ],
     "endings": [
         {
             "id": "truth",
             "summary": "The player tells Arthur the truth; Bedivere is honoured and the three knights are embarrassed.",
-            "journal": "I told King Arthur the truth. Sir Bedivere now sits at his right hand, and the lilies have a cup of their own."
+            "journal": "I told King Arthur the truth. Sir Bedivere now sits at his right hand."
         },
         {
             "id": "peace",
-            "summary": "The player tells Arthur every knight found a grail; the peace is kept and the real one goes back to the lilies.",
-            "journal": "I told King Arthur that every knight had found a grail. Nobody hits anybody now, and the Holy Grail is back with the lilies."
+            "summary": "The player tells Arthur every knight found a grail; the peace is kept and the real one goes back to Bedivere.",
+            "journal": "I told King Arthur that every knight had found a grail. Nobody hits anybody now, and the real one is back with Sir Bedivere."
         }
     ],
     "journal": {
         "notStarted": "I can start this quest by speaking to King Arthur in his throne room in Camelot."
     },
     "rewards": {
-        "text": ["1,500 Prayer XP", "The gratitude of Camelot"],
-        "xp": { "prayer": 1500 },
+        "text": [
+            "3,000 Prayer XP",
+            "The gratitude of Camelot"
+        ],
+        "xp": {
+            "prayer": 3000
+        },
         "scrollItem": "rs:holy_grail"
     },
-    "budget": { "maxBeats": 300 }
+    "budget": {
+        "maxBeats": 500
+    }
 }
