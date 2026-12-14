@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:galahad",
+        "spawn_x": 2612,
+        "spawn_y": 3474,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]
