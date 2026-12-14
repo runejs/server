@@ -99,7 +99,7 @@ export const startTutorial = async (player: Player): Promise<void> => {
 
     defaultPlayerTabWidgets().forEach((widgetId: number, tabIndex: number) => {
         if (widgetId !== -1) {
-            player.outgoingPackets.sendTabWidget(tabIndex, widgetId === widgets.logoutTab ? widgetId : null);
+            player.setSidebarWidget(tabIndex, widgetId === widgets.logoutTab ? widgetId : null);
         }
     });
 
