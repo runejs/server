@@ -10,7 +10,7 @@ import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound } from '../sounds';
-import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes } from '../spells';
+import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellDamages, spellMaxHit } from '../spells';
 import type { AttackStrategy } from '../strategy';
 
 /**
@@ -67,10 +67,14 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         const distance = distanceToFootprint(attacker, target);
         const delay = magicHitDelay(distance);
         attacker.playAnimation(spell.animation ?? CAST_ANIMATION);
-        attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
-        fireProjectile(attacker, target, spell.graphics.projectile, distance);
+        if (spell.graphics.cast !== undefined) {
+            attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
+        }
+        if (spell.graphics.projectile !== undefined) {
+            fireProjectile(attacker, target, spell.graphics.projectile, distance);
+        }
 
-        const hit = await resolveSwing(attacker, target, playerMagicRoll(attacker, spell.maxHit ?? 0), 'magic', delay);
+        const hit = await resolveSwing(attacker, target, playerMagicRoll(attacker, spellMaxHit(attacker, spell)), 'magic', delay);
         const landingCycles = delay * 30;
         playFightSound([attacker, target], spell.sounds?.cast);
         if (!hit.accurate) {
@@ -84,7 +88,7 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
                 playFightSound([attacker], npcSoundsOf(target).defend, landingCycles);
             }
             applySpellEffects(target, spell);
-            if (spell.maxHit === undefined) {
+            if (!spellDamages(spell)) {
                 hit.splat = false;
             }
         }
