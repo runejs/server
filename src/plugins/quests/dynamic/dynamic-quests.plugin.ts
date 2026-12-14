@@ -14,6 +14,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import type { SkillName } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
+import { Position } from '@engine/world/position';
 import { type AdminRequest, registerAdminOp } from '@server/admin/admin-server';
 import { filestore } from '@server/game/game-server';
 import { fightOf } from '../../bosses/boss-fight';
@@ -23,7 +24,7 @@ import { type BossSummary, type NearbyObject, contextFor, frontierRole } from '.
 import { endFight, onBossWon } from './fights';
 import { renderJournal } from './journal';
 import { observationOf } from './listen';
-import { type Observation, ObservationLog, chunkTarget } from './observe';
+import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe';
 import { type FrontierSink, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests } from './registry';
 import { conditionHolds } from './rules';
@@ -285,11 +286,11 @@ const nearbyObjects = (record: FrontierRecord): NearbyObject[] => {
     const member = quest && role ? quest.cast(role) : undefined;
     const player = findOnline(record.player);
     const npc = member && player ? castMemberNear(player, member.npc) : null;
-    if (!npc) {
-        return [];
-    }
+    return npc ? objectsAround(npc.position).filter(object => object.options.length > 0) : [];
+};
 
-    const centre = npc.position;
+/** The named objects within a few tiles of a spot on its floor, with their options (none for scenery). */
+const objectsAround = (centre: Position): NearbyObject[] => {
     const chunk = activeWorld.chunkManager.getChunkForWorldPosition(centre);
     const found: NearbyObject[] = [];
     for (const area of [chunk, ...activeWorld.chunkManager.getSurroundingChunks(chunk)]) {
@@ -299,12 +300,70 @@ const nearbyObjects = (record: FrontierRecord): NearbyObject[] => {
             }
             const config = filestore.configStore.objectStore.getObject(object.objectId);
             const options = (config?.options ?? []).filter((option): option is string => !!option && option !== 'null');
-            if (config?.name && options.length > 0) {
+            if (config?.name && config.name !== 'null') {
                 found.push({ object: object.objectId, name: config.name, at: { x: object.x, y: object.y, level: object.level }, options });
             }
         }
     }
     return found;
+};
+
+/**
+ * Homes: a cast member whose quest gives them a home is moved there in the shared world, and moved back where the
+ * game spawned them when the home is taken away. Copies in arenas and personal instances are left alone.
+ */
+/** The cast member's NPC in the shared world: the one the game spawned inside one of the quest's areas. */
+const castInWorld = (quest: DynamicQuest, npcKey: string): Npc[] => {
+    const { areas } = service.world(quest.id);
+    return activeWorld.npcList.filter(npc => {
+        if (!npc || npc.key !== npcKey || npc.instance !== activeWorld.globalInstance || turnedCastMember(npc)) {
+            return false;
+        }
+        const { x, y, level } = npc.original.position;
+        return !!areaAt({ areas }, { x, y, level })?.inside;
+    });
+};
+
+const applyHomes = (): void => {
+    if (!activeWorld) {
+        return;
+    }
+    for (const quest of service.quests()) {
+        const homes = service.world(quest.id).homes ?? [];
+        for (const member of quest.saga.cast) {
+            const home = homes.find(candidate => candidate.role === member.role);
+            for (const npc of castInWorld(quest, member.npc)) {
+                const { position, movementRadius } = npc.original;
+                const target = home ? new Position(home.at.x, home.at.y, home.at.level) : position;
+                const radius = home ? (home.radius ?? movementRadius) : movementRadius;
+                if (!npc.initialPosition.equals(target) || npc.movementRadius !== radius) {
+                    npc.rehome(target, radius);
+                }
+            }
+        }
+    }
+};
+
+/** For the keeper: every cast member as they stand in the shared world, their home, and what is around them. */
+const castView = (questId: string) => {
+    const quest = service.quests().find(candidate => candidate.id === questId);
+    if (!quest) {
+        throw new Error(`no quest ${questId}`);
+    }
+    const homes = service.world(quest.id).homes ?? [];
+    return quest.saga.cast.map(member => {
+        const npc = activeWorld ? castInWorld(quest, member.npc)[0] : undefined;
+        const at = npc?.position;
+        return {
+            role: member.role,
+            npc: member.npc,
+            name: member.name ?? castName(member.npc),
+            voice: member.voice,
+            home: homes.find(home => home.role === member.role) ?? null,
+            standing: at ? { x: at.x, y: at.y, level: at.level } : null,
+            around: at ? [...new Set(objectsAround(at).map(object => object.name))].sort() : [],
+        };
+    });
 };
 
 const withContext = (record: FrontierRecord) => ({
@@ -374,9 +433,16 @@ const startSampling = (): void => {
     });
 };
 
+let housed = false;
+
 const loggedIn = ({ player }: { player: Player }): void => {
     sessionOf(player);
     startSampling();
+    // The world's NPCs exist by the first login; homes after that follow canon changes.
+    if (!housed) {
+        housed = true;
+        applyHomes();
+    }
 };
 
 /** The game-master and keeper surface, served on the admin channel and wrapped as MCP tools by `runejs-quests`. */
@@ -424,6 +490,15 @@ registerAdminOp('dq_settle', request => {
     return observations.settle(text(request, 'quest'), text(request, 'key'), verdict, text(request, 'note'));
 });
 registerAdminOp('dq_area', request => ({ errors: service.setArea(text(request, 'quest'), request.area) }));
+/** For the keeper: the quest's places, areas and homes, and where each cast member stands and what is around them. */
+registerAdminOp('dq_world', request => {
+    const quest = text(request, 'quest');
+    const saga = service.quests().find(candidate => candidate.id === quest)?.saga;
+    return { places: saga?.places ?? [], world: service.world(quest), cast: castView(quest) };
+});
+registerAdminOp('dq_home', request => ({
+    errors: service.setHome(text(request, 'quest'), text(request, 'role'), request.home === undefined ? null : request.home),
+}));
 /** Reads the quest folders and the boss files again: hand edits, or commits pulled from elsewhere, with no restart. */
 registerAdminOp('dq_reload', () => {
     reloadBosses();
@@ -433,6 +508,9 @@ registerAdminOp('dq_reload', () => {
 
 /** Refills what the hooks listen for from canon and staged beats, and registers sagas that arrived since boot. */
 const refreshHooks = (): void => {
+    if (housed) {
+        applyHomes();
+    }
     const quests = service.quests();
     const byId = new Map(quests.map(quest => [quest.id, quest]));
     const beats = [

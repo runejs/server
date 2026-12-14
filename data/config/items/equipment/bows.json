@@ -4,12 +4,7 @@
             "___animations": "shoot 426 and block 424 are the starting points in data/EQUIPMENT.md, not yet watched on a player",
             "tradable": true,
             "equippable": true,
-            "groups": [
-                "equipment",
-                "weapon",
-                "main_hand",
-                "bow"
-            ],
+            "groups": ["equipment", "weapon", "main_hand", "bow"],
             "equipment_data": {
                 "equipment_slot": "main_hand",
                 "equipment_type": "two_handed",
@@ -31,9 +26,7 @@
         "extends": "rs:bow_base",
         "examine": "Short but effective.",
         "weight": 1.36,
-        "groups": [
-            "shortbow"
-        ],
+        "groups": ["shortbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -74,9 +67,7 @@
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow.",
         "weight": 1.814,
-        "groups": [
-            "longbow"
-        ],
+        "groups": ["longbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -118,9 +109,7 @@
         "extends": "rs:bow_base",
         "examine": "A shortbow made out of oak, still effective.",
         "weight": 1.814,
-        "groups": [
-            "shortbow"
-        ],
+        "groups": ["shortbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -161,9 +150,7 @@
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow made out of oak.",
         "weight": 2.267,
-        "groups": [
-            "longbow"
-        ],
+        "groups": ["longbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -205,9 +192,7 @@
         "extends": "rs:bow_base",
         "examine": "A shortbow made out of willow, still effective.",
         "weight": 1.36,
-        "groups": [
-            "shortbow"
-        ],
+        "groups": ["shortbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -248,9 +233,7 @@
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow made out of willow.",
         "weight": 1.814,
-        "groups": [
-            "longbow"
-        ],
+        "groups": ["longbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -292,9 +275,7 @@
         "extends": "rs:bow_base",
         "examine": "A shortbow made out of Maple, still effective.",
         "weight": 1.36,
-        "groups": [
-            "shortbow"
-        ],
+        "groups": ["shortbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -335,9 +316,7 @@
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow made out of Maple.",
         "weight": 1.814,
-        "groups": [
-            "longbow"
-        ],
+        "groups": ["longbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -379,9 +358,7 @@
         "extends": "rs:bow_base",
         "examine": "A shortbow made out of yew, still effective.",
         "weight": 1.36,
-        "groups": [
-            "shortbow"
-        ],
+        "groups": ["shortbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -422,9 +399,7 @@
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow made out of yew.",
         "weight": 1.814,
-        "groups": [
-            "longbow"
-        ],
+        "groups": ["longbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -466,9 +441,7 @@
         "extends": "rs:bow_base",
         "examine": "Short and magical, but still effective.",
         "weight": 1.36,
-        "groups": [
-            "shortbow"
-        ],
+        "groups": ["shortbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -513,9 +486,7 @@
         "extends": "rs:bow_base",
         "examine": "A nice sturdy magical bow.",
         "weight": 1.814,
-        "groups": [
-            "longbow"
-        ],
+        "groups": ["longbow"],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -554,6 +525,58 @@
         },
         "metadata": {
             "wikiId": "Magic_longbow"
+        }
+    },
+    "rs:ogre_bow": {
+        "game_id": 2883,
+        "examine": "More powerful than a normal bow, useful against large game birds.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": ["equipment", "weapon", "main_hand", "bow"],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 7,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 38
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "ammunition": "ogre_arrows",
+                "attack_range": 10,
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Ogre_bow"
         }
     }
 }

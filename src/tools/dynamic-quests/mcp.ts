@@ -129,6 +129,36 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
     );
 
     server.registerTool(
+        'dq_world',
+        {
+            description:
+                "Keeper: the saga's places, the quest's world (areas and homes), and every cast member as they stand in the shared world: `standing` (their tile), `home` (the one you gave them, or null where the game spawned them) and `around` (the names of objects within six tiles). Use it to see whether each cast member stands somewhere their beats and the saga fit.",
+            inputSchema: { quest: z.string() },
+        },
+        ({ quest }) => call('dq_world', { quest }),
+    );
+
+    server.registerTool(
+        'dq_home',
+        {
+            description:
+                'Keeper: moves a cast member to where the story says they belong, for everyone, at once: { "at": { "x", "y", "level" }, "radius"?: tiles they wander (0 to 10), "reason": what in the saga or beats puts them there }. `home` omitted sends them back where the game spawned them. The tile must be inside one of the quest\'s areas and open floor; prefer a saga place or a spot beside the objects their beats name. Use it when a cast member plainly stands in the wrong place (the knight who waters the chapel lilies standing by the Round Table), not to rearrange the world. Written to world.json at once; commit it like a merged beat.',
+            inputSchema: {
+                quest: z.string(),
+                role: z.string(),
+                home: z
+                    .object({
+                        at: z.object({ x: z.number().int(), y: z.number().int(), level: z.number().int() }),
+                        radius: z.number().int().optional(),
+                        reason: z.string(),
+                    })
+                    .optional(),
+            },
+        },
+        ({ quest, role, home }) => call('dq_home', { quest, role, ...(home ? { home } : {}) }),
+    );
+
+    server.registerTool(
         'dq_reload',
         {
             description:

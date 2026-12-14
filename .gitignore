@@ -31,3 +31,4 @@ yarn-error.log*
 
 # Dynamic quests: staged beats and the frontier queue (see src/plugins/quests/dynamic/service.ts)
 .dq-staging/
+deploy/host/host.env

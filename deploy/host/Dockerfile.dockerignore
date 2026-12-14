@@ -1,0 +1,9 @@
+# Only what the image copies: dist, data (without saves), cache, the start script and the package files.
+*
+!package.json
+!package-lock.json
+!dist/**
+!data/**
+data/saves
+!cache/**
+!deploy/host/start.sh

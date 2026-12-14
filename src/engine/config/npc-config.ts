@@ -53,6 +53,33 @@ export interface NpcWeaponRequirement {
     carried_message?: string;
 }
 
+/**
+ * One of the ways an NPC that fights more than one way attacks: what the combat block's own `type`, `attack_type`,
+ * `attack_range`, `spell`, `projectile` and `ammunition` say for an NPC with one way, an `animation` of its own
+ * (the NPC's attack animations otherwise), and a `weight` among the others that can reach (1 when unset).
+ */
+export interface NpcAttackServerConfig {
+    type: CombatType;
+    attack_type?: AttackType;
+    attack_range?: number;
+    spell?: string;
+    projectile?: { launch?: number; travel: number };
+    ammunition?: string;
+    animation?: number;
+    weight?: number;
+}
+
+export interface NpcAttackConfig {
+    type: CombatType;
+    attackType: AttackType;
+    attackRange: number;
+    spell?: string;
+    projectile?: { launch?: number; travel: number };
+    ammunition?: string;
+    animation?: number;
+    weight: number;
+}
+
 export interface NpcCombatServerConfig {
     type?: CombatType;
     // The equipment bonus the NPC's melee rolls against on its target; crush when unset
@@ -92,6 +119,8 @@ export interface NpcCombatServerConfig {
     // shield, prayer and potion (`chromatic` when unset, or `elvarg`), and how far it breathes from when it keeps
     // its distance (Elvarg's eight tiles; a dragon without `range` breathes only at melee range)
     dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg'; range?: number };
+    // The ways it attacks when there is more than one: each turn it picks, by weight, among those that reach
+    attacks?: NpcAttackServerConfig[];
 }
 
 export interface NpcCombatConfig {
@@ -113,6 +142,8 @@ export interface NpcCombatConfig {
     deathRequires?: NpcWeaponRequirement;
     demon: boolean;
     dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg'; range?: number };
+    // Every way it attacks, its one way included when the config names no list
+    attacks: NpcAttackConfig[];
 }
 
 export interface NpcServerConfig {
@@ -165,6 +196,31 @@ export class NpcDetails extends NpcConfig {
     }
 }
 
+/**
+ * The ways an NPC attacks: its list, each entry filled from the combat block where it says nothing, or its one way.
+ */
+const translateNpcAttacks = (combat: NpcCombatServerConfig): NpcAttackConfig[] => {
+    const base: NpcAttackServerConfig = {
+        type: combat.type ?? 'melee',
+        attack_type: combat.attack_type,
+        attack_range: combat.attack_range,
+        spell: combat.spell,
+        projectile: combat.projectile,
+        ammunition: combat.ammunition,
+    };
+    return (combat.attacks?.length ? combat.attacks : [base]).map(attack => ({
+        type: attack.type ?? base.type,
+        attackType:
+            attack.attack_type ?? (attack.type === 'magic' ? 'magic' : attack.type === 'ranged' ? 'ranged' : (base.attack_type ?? 'crush')),
+        attackRange: attack.attack_range ?? (attack.type === base.type ? (base.attack_range ?? 1) : 1),
+        spell: attack.spell ?? base.spell,
+        projectile: attack.projectile ?? base.projectile,
+        ammunition: attack.ammunition ?? base.ammunition,
+        animation: attack.animation,
+        weight: attack.weight ?? 1,
+    }));
+};
+
 export function translateNpcServerConfig(npcKey: string | undefined, config: NpcServerConfig): NpcDetails {
     return new NpcDetails({
         key: npcKey,
@@ -192,6 +248,7 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
                   deathRequires: config.combat.death_requires,
                   demon: config.combat.demon ?? false,
                   dragonfire: config.combat.dragonfire,
+                  attacks: translateNpcAttacks(config.combat),
               }
             : undefined,
         offensiveStats: config.offensive_stats

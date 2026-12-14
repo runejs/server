@@ -200,7 +200,8 @@ export class Player extends Actor {
         this.clientUuid = clientUuid;
         this.username = username;
         this.passwordHash = password;
-        this._rights = Rights.ADMIN;
+        // Nobody is anything more until their save says so: loading it sets the rights (a new player's are USER).
+        this._rights = Rights.USER;
         this.isLowDetail = isLowDetail;
         this._outgoingPackets = new OutboundPacketHandler(this);
         this.playerUpdateTask = new PlayerSyncTask(this);

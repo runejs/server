@@ -15,7 +15,10 @@ import { AdminClient } from '../../harness/live';
  *
  *   CLAUDIVERSE_URL=... CLAUDIVERSE_TOKEN=... node dist/tools/dynamic-quests/director.js \
  *       --admin-port 43610 [--interval 10] [--seats <dir>] [--model <id>] [--max-seats 5] [--fleet runejs]
- *       [--runtime <claude bin>] [--cv-spawn <cv-spawn.sh>] [--seat-mcp <cfg>] [--once]
+ *       [--runtime <claude bin>] [--cv-spawn <cv-spawn.sh>] [--seat-mcp <cfg>] [--remote-canon] [--once]
+ *
+ * With the server on the Docker host (deploy/host), point --admin-port at deploy/host/tunnel.sh's local port and
+ * pass --remote-canon, so the keeper copies canon from the host before it commits.
  *
  * Seats are spawned through the Claudiverse account pool (--pooled), in the `runejs` fleet, on the stock+mod
  * runtime, at most --max-seats alive and at least ten seconds apart; Claudiverse has no per-fleet cap of its own.
@@ -42,6 +45,8 @@ interface Options {
     runtime: string;
     /** The most quest seats alive at once; Claudiverse has no cap of its own per fleet. */
     maxSeats: number;
+    /** The game server runs elsewhere (deploy/host): the keeper copies canon here with canon.sh before committing. */
+    remoteCanon: boolean;
     once: boolean;
 }
 
@@ -78,6 +83,7 @@ const options = (): Options => {
         fleet: value('--fleet') ?? 'runejs',
         runtime: value('--runtime') ?? join(homedir(), '.claudiverse', 'runtimes', 'stock+mod', 'current'),
         maxSeats: Number(value('--max-seats') ?? 5),
+        remoteCanon: args.includes('--remote-canon'),
         once: args.includes('--once'),
     };
 };
@@ -169,7 +175,12 @@ class Director {
                 safeTitle(`dq-keeper-${quest.replace(/^dq:/, '')}`),
                 process.cwd(),
                 'keeper.md',
-                { quest },
+                {
+                    quest,
+                    canonStep: this.options.remoteCanon
+                        ? 'The game server runs on another machine and writes canon there: first run `deploy/host/canon.sh pull` to copy it here. Then commit'
+                        : 'Commit',
+                },
                 `[dq-director] ${work.filter(Boolean).join(' ')}`,
             );
         }

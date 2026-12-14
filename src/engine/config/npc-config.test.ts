@@ -85,4 +85,30 @@ describe('loadNpcConfigurations', () => {
         expect(knight.combat?.attackType).toBe('slash');
         expect(knight.combatAnimations?.attack).toBe(390);
     });
+
+    it('reads a list of attacks, each filled from the combat block where it says nothing', async () => {
+        writeFileSync(
+            join(dir, 'c.json'),
+            JSON.stringify({
+                'rs:battle_mage': {
+                    game_id: 900,
+                    combat: {
+                        type: 'magic',
+                        spell: 'rs:fire_strike',
+                        attack_range: 8,
+                        attacks: [{ type: 'melee', attack_type: 'stab', weight: 3, animation: 412 }, { type: 'magic' }],
+                    },
+                },
+                'rs:archer': { game_id: 901, combat: { type: 'ranged', attack_range: 7, ammunition: 'rs:bronze_arrow' } },
+            }),
+        );
+        const { npcs } = await loadNpcConfigurations(dir);
+        expect(npcs['rs:battle_mage'].combat?.attacks).toEqual([
+            { type: 'melee', attackType: 'stab', attackRange: 1, spell: 'rs:fire_strike', animation: 412, weight: 3 },
+            { type: 'magic', attackType: 'magic', attackRange: 8, spell: 'rs:fire_strike', weight: 1 },
+        ]);
+        expect(npcs['rs:archer'].combat?.attacks).toEqual([
+            { type: 'ranged', attackType: 'ranged', attackRange: 7, ammunition: 'rs:bronze_arrow', weight: 1 },
+        ]);
+    });
 });

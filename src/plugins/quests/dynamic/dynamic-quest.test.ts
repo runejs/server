@@ -8,7 +8,7 @@ import { type Beat, type Condition, Line, type Saga } from './schema';
 import { QuestService } from './service';
 import type { DynamicQuestState } from './state';
 import { DynamicQuest, emptyWorld, readQuestDirectory } from './store';
-import { type QuestCatalog, validateQuest } from './validate';
+import { type QuestCatalog, validateQuest, validateWorld } from './validate';
 
 const saga: Saga = {
     id: 'dq:test_grail',
@@ -625,8 +625,61 @@ describe('quest worlds', () => {
         expect(service.setArea(saga.id, { id: 'hall' })[0].where).toBe('area.description');
 
         expect(service.world(saga.id).areas).toEqual([{ ...hall, to: { x: 2775, y: 3519 } }]);
+
+        const home = { at: { x: 2749, y: 3496, level: 1 }, radius: 2, reason: 'he keeps the chapel' };
+        expect(service.setHome(saga.id, 'seneschal', home)).toEqual([]);
+        expect(service.setHome(saga.id, 'seneschal', { ...home, at: { x: 2749, y: 3496, level: 1 }, radius: 3 })).toEqual([]);
+        expect(service.setHome(saga.id, 'seneschal', { at: home.at })[0].where).toBe('home.reason');
+        expect(service.world(saga.id).homes).toEqual([{ role: 'seneschal', ...home, radius: 3 }]);
         expect(readQuestDirectory(questDirectory).world).toEqual(service.world(saga.id));
-        expect(changes).toBe(2);
+        expect(service.setHome(saga.id, 'seneschal', null)).toEqual([]);
+        expect(service.world(saga.id).homes).toEqual([]);
+        expect(changes).toBe(5);
+    });
+
+    test('areas have unique ids, corners the right way round, and are not the whole map', () => {
+        const hall = { id: 'hall', description: 'The hall', from: { x: 2744, y: 3480 }, to: { x: 2775, y: 3519 } };
+        const messages = validateWorld(
+            {
+                areas: [
+                    hall,
+                    { ...hall, from: { x: 2775, y: 3480 }, to: { x: 2744, y: 3519 } },
+                    { id: 'kingdom', description: 'Everything', from: { x: 2000, y: 3000 }, to: { x: 3000, y: 3100 } },
+                ],
+            },
+            new DynamicQuest(saga, beats),
+            catalog,
+        ).map(finding => `${finding.where}: ${finding.message}`);
+        expect(messages).toEqual([
+            'world.areas[1] hall: another area already has this id',
+            'world.areas[1] hall: "from" is the south-west corner and "to" the north-east one',
+            'world.areas[2] kingdom: 1001 tiles across; an area is at most 192',
+        ]);
+    });
+
+    test('only the cast gets a home, one each, inside an area, where someone can stand', () => {
+        const hall = { id: 'hall', description: 'The hall', from: { x: 2744, y: 3480 }, to: { x: 2775, y: 3519 } };
+        const chapel = { role: 'seneschal', at: { x: 2749, y: 3496, level: 1 }, reason: 'he keeps the chapel' };
+        const walls = { ...catalog, standable: (at: { x: number }) => at.x !== 2750 };
+        const messages = validateWorld(
+            {
+                areas: [hall],
+                homes: [
+                    chapel,
+                    { ...chapel, at: { x: 2750, y: 3496, level: 1 } },
+                    { ...chapel, role: 'merlin' },
+                    { ...chapel, role: 'thief', at: { x: 3200, y: 3200, level: 0 } },
+                ],
+            },
+            new DynamicQuest(saga, beats),
+            walls,
+        ).map(finding => `${finding.where}: ${finding.message}`);
+        expect(messages).toEqual([
+            'world.homes[1] seneschal: this cast member already has a home',
+            'world.homes[1] seneschal: nobody can stand at 2750,3496,1',
+            'world.homes[2] merlin: merlin is not a cast role; only the cast can be moved',
+            "world.homes[3] thief: a home must be inside one of the quest's areas",
+        ]);
     });
 
     test('a world file that does not match the schema keeps the quest from loading', () => {

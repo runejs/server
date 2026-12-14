@@ -9,8 +9,10 @@ import { LoginResponseCode } from '@runejs/login-server';
 import { Isaac } from '@engine/net/isaac';
 import { activeWorld } from '@engine/world';
 import { Player } from '@engine/world/actor/player/player';
+import { playerExists } from '@engine/world/actor/player/player-data';
 import { serverConfig } from '@server/game/game-server';
 import { GameServerConnection } from '@server/game/game-server-connection';
+import { mayCreateAccount } from './account-gate';
 
 export type ServerType = 'game_server' | 'login_server' | 'update_server';
 
@@ -122,6 +124,11 @@ export class GatewayServer extends SocketServer {
                         // @TODO move to login server
                         buffer = new ByteBuffer(1);
                         buffer.put(LoginResponseCode.ALREADY_LOGGED_IN);
+                    } else if (!playerExists(username) && !mayCreateAccount(serverConfig, username)) {
+                        // A new name on a server that only takes invited players: told nothing more than a wrong password.
+                        logger.info(`${username} has no account and is not invited: login refused.`);
+                        buffer = new ByteBuffer(1);
+                        buffer.put(LoginResponseCode.INVALID_CREDENTIALS);
                     } else {
                         this.serverType = 'game_server';
                         await this.createPlayer([clientKey1, clientKey2], gameClientId, username, passwordHash, lowDetail ? 'low' : 'high');

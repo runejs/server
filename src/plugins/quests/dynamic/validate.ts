@@ -6,6 +6,8 @@ import type { DynamicQuest } from './store';
  * answer from a fixture.
  */
 export interface QuestCatalog {
+    /** Whether a tile is open floor an NPC can stand on; not checked when absent (no world loaded). */
+    standable?(at: { x: number; y: number; level: number }): boolean;
     npcExists(key: string): boolean;
     itemExists(key: string): boolean;
     /** Whether this object stands on this tile with this option. Without it, planted objects are not checked. */
@@ -290,9 +292,34 @@ const conditionsKey = (conditions: Condition[] | undefined): string =>
 /** No area may cover more than this many tiles a side: a quest listens to its places, not to the whole map. */
 export const AREA_MAX_SIDE = 192;
 
-/** Checks a quest's areas: unique ids, corners the right way round, and no area bigger than a few regions. */
-export const validateWorld = (world: World): Finding[] => {
+/**
+ * Checks a quest's world: areas with unique ids, corners the right way round and no bigger than a few regions; homes
+ * for cast members only, one each, inside one of the areas, on a tile someone can stand on.
+ */
+export const validateWorld = (world: World, quest: DynamicQuest, catalog: QuestCatalog): Finding[] => {
     const findings: Finding[] = [];
+    const housed = new Set<string>();
+    (world.homes ?? []).forEach((home, index) => {
+        const where = `world.homes[${index}] ${home.role}`;
+        if (!quest.cast(home.role)) {
+            findings.push({ severity: 'error', where, message: `${home.role} is not a cast role; only the cast can be moved` });
+        }
+        if (housed.has(home.role)) {
+            findings.push({ severity: 'error', where, message: 'this cast member already has a home' });
+        }
+        housed.add(home.role);
+        const { x, y, level } = home.at;
+        const inside = world.areas.some(
+            area =>
+                x >= area.from.x && x <= area.to.x && y >= area.from.y && y <= area.to.y && (!area.levels || area.levels.includes(level)),
+        );
+        if (!inside) {
+            findings.push({ severity: 'error', where, message: "a home must be inside one of the quest's areas" });
+        }
+        if (catalog.standable && !catalog.standable(home.at)) {
+            findings.push({ severity: 'error', where, message: `nobody can stand at ${x},${y},${level}` });
+        }
+    });
     const ids = new Set<string>();
     world.areas.forEach((area, index) => {
         const where = `world.areas[${index}] ${area.id}`;

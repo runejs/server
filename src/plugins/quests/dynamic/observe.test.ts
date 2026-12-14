@@ -3,7 +3,6 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe';
 import type { World } from './schema';
-import { validateWorld } from './validate';
 
 const world: World = {
     areas: [{ id: 'camelot', description: 'Camelot', from: { x: 2744, y: 3480 }, to: { x: 2775, y: 3519 } }],
@@ -35,21 +34,6 @@ describe('quest areas', () => {
         const upstairs: World = { areas: [{ ...world.areas[0], levels: [1] }] };
         expect(areaAt(upstairs, { x: 2760, y: 3505, level: 1 })?.inside).toBe(true);
         expect(areaAt(upstairs, { x: 2760, y: 3505, level: 0 })).toBeNull();
-    });
-
-    test('ids are unique, corners the right way round, and an area is not the whole map', () => {
-        const messages = validateWorld({
-            areas: [
-                world.areas[0],
-                { ...world.areas[0], from: { x: 2775, y: 3480 }, to: { x: 2744, y: 3519 } },
-                { id: 'kingdom', description: 'Everything', from: { x: 2000, y: 3000 }, to: { x: 3000, y: 3100 } },
-            ],
-        }).map(finding => `${finding.where}: ${finding.message}`);
-        expect(messages).toEqual([
-            'world.areas[1] camelot: another area already has this id',
-            'world.areas[1] camelot: "from" is the south-west corner and "to" the north-east one',
-            'world.areas[2] kingdom: 1001 tiles across; an area is at most 192',
-        ]);
     });
 });
 

@@ -1,0 +1,41 @@
+# /opt/runejs/compose.yaml on the Docker host. The code is synced to /opt/runejs/app by deploy.sh; the server's
+# config, with its private RSA key, lives only on the host in /opt/runejs/config (chmod 600, never synced).
+name: runejs
+services:
+  runejs:
+    image: runejs:local
+    build:
+      context: ./app
+      dockerfile: deploy/host/Dockerfile
+    restart: unless-stopped
+    # Stopping logs every player out, which writes their saves: give it time before Docker kills the container.
+    stop_grace_period: 30s
+    mem_limit: 4g
+    labels:
+      wud.watch: "false"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    ports:
+      - "43594:43594"
+      # The admin channel: reachable from the host only; the Mac running the quest seats tunnels to it over ssh.
+      - "127.0.0.1:43590:43590"
+    volumes:
+      - ./config:/usr/src/app/config:ro
+      - saves:/usr/src/app/data/saves
+      # Seeded from the image on first creation; from then on the server's canon (deploys do not replace it).
+      - quests:/usr/src/app/data/quests/dynamic
+      - staging:/usr/src/app/.dq-staging
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(43594,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+
+volumes:
+  saves:
+  quests:
+  staging:

@@ -197,9 +197,24 @@ export const Area = z.strictObject({
 });
 export type Area = z.infer<typeof Area>;
 
+/**
+ * Where a cast member lives, when the place the game spawns them does not fit the story: Bedivere, who waters the
+ * chapel lilies, stands in the chapel rather than by the Round Table. It applies to everyone, at once; the NPC
+ * wanders within `radius` of it and comes back to it after dying.
+ */
+export const Home = z.strictObject({
+    role: LocalId,
+    at: z.strictObject({ x: z.int(), y: z.int(), level: z.int().min(0).max(3) }),
+    radius: z.int().min(0).max(10).optional(),
+    /** Why there: what in the saga or the beats puts them there. */
+    reason: z.string().min(1),
+});
+export type Home = z.infer<typeof Home>;
+
 /** `world.json` beside the saga: the parts of the quest the keeper shapes as players play. */
 export const World = z.strictObject({
     areas: z.array(Area),
+    homes: z.array(Home).optional(),
     /** How many separate play sessions must do the same thing before the keeper hears of it; 2 when absent. */
     signalAfter: z.int().min(1).optional(),
 });
