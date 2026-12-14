@@ -8,6 +8,8 @@ services:
       context: ./app
       dockerfile: deploy/host/Dockerfile
     restart: unless-stopped
+    # Stopping logs every player out, which writes their saves: give it time before Docker kills the container.
+    stop_grace_period: 30s
     mem_limit: 4g
     labels:
       wud.watch: "false"
