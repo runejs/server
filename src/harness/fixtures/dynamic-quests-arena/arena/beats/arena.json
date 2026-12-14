@@ -1,0 +1,79 @@
+[
+    {
+        "id": "challenge",
+        "entry": {
+            "on": {
+                "talk": "knight"
+            },
+            "acts": [
+                0
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "ANGRY",
+                "text": "You there! Draw your weapon, and let us see who is the better knight."
+            }
+        ],
+        "options": [
+            {
+                "id": "fight",
+                "text": "Have at you!"
+            },
+            {
+                "id": "no",
+                "text": "No thanks.",
+                "end": true
+            }
+        ]
+    },
+    {
+        "id": "duel_starts",
+        "entry": {
+            "after": {
+                "beat": "challenge",
+                "option": "fight"
+            }
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "LAUGH",
+                "text": "En garde!"
+            }
+        ],
+        "effects": [
+            {
+                "act": 1
+            },
+            {
+                "fight": true,
+                "as": "rs:black_knight"
+            }
+        ]
+    },
+    {
+        "id": "yields",
+        "entry": {
+            "on": {
+                "defeat": "knight"
+            },
+            "acts": [
+                1
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "SAD",
+                "text": "Enough! I yield. You fight better than any knight I know."
+            }
+        ],
+        "effects": [
+            {
+                "complete": "humbled"
+            }
+        ]
+    }
+]

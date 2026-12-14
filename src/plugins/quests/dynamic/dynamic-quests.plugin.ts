@@ -19,7 +19,8 @@ import { conditionHolds } from './rules';
 import type { Trigger } from './schema';
 import { type FrontierRecord, QuestService } from './service';
 import { questState } from './state';
-import { forgetTurned, turnedCastMember } from './turned';
+import { endFight } from './fights';
+import { turnedCastMember } from './turned';
 import { standDown } from '../../combat/core/turn-on';
 import type { DynamicQuest } from './store';
 
@@ -179,9 +180,8 @@ const defeat: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
     }
 
     spare();
-    standDown(npc, killer, { as: npc.key !== castKey ? castKey : undefined });
-    forgetTurned(npc);
-    await answer(killer, castKey, role => ({ defeat: role }), npc);
+    const speaker = turned ? await endFight(npc, killer, turned) : (standDown(npc, killer), npc);
+    await answer(killer, castKey, role => ({ defeat: role }), speaker);
 };
 
 const kill: npcDeathActionHandler = async ({ npc, killer }) => {

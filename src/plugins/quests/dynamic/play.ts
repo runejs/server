@@ -7,9 +7,8 @@ import { logger } from '@runejs/common';
 import { type QuestActor, applyEffects, conditionHolds, conditionsHold, effectsBlocked } from './rules';
 import type { Beat, CastMember, Line, Option, Trigger } from './schema';
 import { type DynamicQuestState, questState, recordPlayed } from './state';
-import { forgetTurned, markTurned } from './turned';
 import { triggerRole } from './context';
-import { turnOn } from '../../combat/core/turn-on';
+import { startFight } from './fights';
 import type { DynamicQuest } from './store';
 
 /**
@@ -223,16 +222,12 @@ export const playerActor = (player: Player, questId: string, counterpart?: Count
             }
         },
         setProgress: progress => player.setQuestProgress(questId, progress),
-        fight: as => {
+        fight: (as, arena = true) => {
             if (!counterpart) {
                 logger.warn(`[dynamic quests] a fight effect in ${questId} with no cast member present`);
                 return;
             }
-            markTurned(counterpart.npc, { quest: questId, role: counterpart.role, castKey: counterpart.castKey });
-            if (!turnOn(counterpart.npc, player, { as })) {
-                forgetTurned(counterpart.npc);
-                logger.warn(`[dynamic quests] ${counterpart.castKey} in ${questId} could not fight${as ? ` as ${as}` : ''}`);
-            }
+            void startFight(player, { ...counterpart, quest: questId }, { as, arena });
         },
         message: text => player.outgoingPackets.chatboxMessage(text),
     };

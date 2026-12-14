@@ -229,10 +229,17 @@ describe('dynamic quest rules', () => {
     });
 
     test('a fight effect turns the cast member on the player', () => {
-        const fought: (string | undefined)[] = [];
-        const actor = { ...fakeActor(), fight: (as?: string) => fought.push(as) };
-        applyEffects(quest, freshState(), actor, [{ setFlag: 'challenged' }, { fight: true, as: 'rs:test_knight' }]);
-        expect(fought).toEqual(['rs:test_knight']);
+        const fought: [string | undefined, boolean | undefined][] = [];
+        const actor = { ...fakeActor(), fight: (as?: string, arena?: boolean) => fought.push([as, arena]) };
+        applyEffects(quest, freshState(), actor, [
+            { fight: true, as: 'rs:test_knight' },
+            { fight: true, arena: false },
+        ]);
+        // A fight is in an arena unless the beat says otherwise.
+        expect(fought).toEqual([
+            ['rs:test_knight', true],
+            [undefined, false],
+        ]);
     });
 
     test('effects are all or nothing: a full inventory or a missing item blocks them', () => {

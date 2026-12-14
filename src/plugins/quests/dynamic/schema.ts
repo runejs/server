@@ -65,9 +65,11 @@ export const Effect = z.union([
     z.strictObject({ complete: LocalId }),
     /**
      * The cast member the player is dealing with attacks them, first becoming `as` (an NPC that can fight) when it
-     * cannot. Beating it is the `defeat` trigger: it yields rather than dies.
+     * cannot. Beating it is the `defeat` trigger: it yields rather than dies. With `arena` (the default) the fight
+     * happens in a private copy of the place, faded into and out of, against a copy of the cast member that nobody
+     * else sees; without, the cast member itself turns, in the shared world.
      */
-    z.strictObject({ fight: z.literal(true), as: ConfigKey.optional() }),
+    z.strictObject({ fight: z.literal(true), as: ConfigKey.optional(), arena: z.boolean().optional() }),
 ]);
 export type Effect = z.infer<typeof Effect>;
 

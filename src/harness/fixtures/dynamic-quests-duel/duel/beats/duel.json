@@ -12,7 +12,7 @@
         "id": "duel_starts",
         "entry": { "after": { "beat": "challenge", "option": "fight" } },
         "lines": [{ "who": "npc", "emote": "LAUGH", "text": "En garde!" }],
-        "effects": [{ "act": 1 }, { "fight": true, "as": "rs:black_knight" }]
+        "effects": [{ "act": 1 }, { "fight": true, "as": "rs:black_knight", "arena": false }]
     },
     {
         "id": "yields",

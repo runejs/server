@@ -1,3 +1,4 @@
+import type { Arena } from '@engine/world/arena';
 import type { Npc } from '@engine/world/actor/npc';
 
 /**
@@ -9,6 +10,8 @@ export interface TurnedCastMember {
     quest: string;
     role: string;
     castKey: string;
+    /** For a fight in an arena: the arena, where this NPC is the cast member's private copy. */
+    arena?: Arena;
 }
 
 const turned = new Map<string, TurnedCastMember>();
