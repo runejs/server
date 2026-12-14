@@ -2,6 +2,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { activeWorld } from '@engine/world/index';
 import type { Item } from '@engine/world/items/item';
 import type { WorldItem } from '@engine/world/items/world-item';
+import { SURROUNDING_CHUNK_RADIUS } from '@engine/world/map/chunk-manager';
 import { CollisionMap } from '@engine/world/map/collision-map';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
@@ -363,8 +364,7 @@ export class WorldInstance {
 
         instancedChunk.collisionMap.markGameObject(object, true);
 
-        const nearbyPlayers = activeWorld.findNearbyPlayers(position, 16, this.instanceId) || [];
-        nearbyPlayers.forEach(player => player.outgoingPackets.setLocationObject(object, position));
+        this.playersSyncedWith(position).forEach(player => player.outgoingPackets.setLocationObject(object, position));
     }
 
     /**
@@ -396,8 +396,7 @@ export class WorldInstance {
 
         instancedChunk.collisionMap.markGameObject(object, false);
 
-        const nearbyPlayers = activeWorld.findNearbyPlayers(position, 16, this.instanceId) || [];
-        nearbyPlayers.forEach(player => player.outgoingPackets.removeLocationObject(object, position));
+        this.playersSyncedWith(position).forEach(player => player.outgoingPackets.removeLocationObject(object, position));
     }
 
     /**
@@ -414,8 +413,7 @@ export class WorldInstance {
 
         instancedChunk.collisionMap.markGameObject(object, false);
 
-        const nearbyPlayers = activeWorld.findNearbyPlayers(position, 16, this.instanceId) || [];
-        nearbyPlayers.forEach(player => player.outgoingPackets.removeLocationObject(object, position));
+        this.playersSyncedWith(position).forEach(player => player.outgoingPackets.removeLocationObject(object, position));
     }
 
     /**
@@ -448,8 +446,21 @@ export class WorldInstance {
 
         instancedChunk.collisionMap.markGameObject(object, true);
 
-        const nearbyPlayers = activeWorld.findNearbyPlayers(position, 16, this.instanceId) || [];
-        nearbyPlayers.forEach(player => player.outgoingPackets.setLocationObject(object, position));
+        this.playersSyncedWith(position).forEach(player => player.outgoingPackets.setLocationObject(object, position));
+    }
+
+    /**
+     * The players of this instance whose client holds the tile's chunk: the chunks around a player's own, which
+     * the server sends in full as they come into range. A change to an object goes to all of them, or a client
+     * that is shown the chunk keeps an open door shut, and plans its walks around a door the server has opened.
+     */
+    private playersSyncedWith(position: Position): Player[] {
+        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(position);
+        // The farthest a player can stand from a tile in a chunk they hold: two chunks and the rest of their own
+        const reach = (SURROUNDING_CHUNK_RADIUS + 1) * 8;
+        return (activeWorld.findNearbyPlayers(position, reach * 2, this.instanceId) || []).filter(player =>
+            player.nearbyChunks.some(nearby => nearby.equals(chunk)),
+        );
     }
 
     /**
