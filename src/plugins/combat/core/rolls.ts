@@ -98,12 +98,12 @@ export const playerMeleeRoll = (player: Player): MeleeRoll => {
 /**
  * An NPC's melee swing from its config: levels plus nine, bonuses from its offensive stats.
  */
-export const npcMeleeRoll = (npc: Npc): MeleeRoll => {
+export const npcMeleeRoll = (npc: Npc, attackType?: AttackType): MeleeRoll => {
     const details = npcDetailsOf(npc);
     return {
         attackRoll: roll(npcEffectiveLevel(npc.skills.attack.level), details?.offensiveStats?.attack ?? 0),
         maxHit: maxHit(npcEffectiveLevel(npc.skills.strength.level), details?.offensiveStats?.strength ?? 0),
-        attackType: details?.combat?.attackType ?? 'crush',
+        attackType: attackType ?? details?.combat?.attackType ?? 'crush',
     };
 };
 
