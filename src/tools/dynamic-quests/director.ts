@@ -37,6 +37,8 @@ interface CvSession {
     id: number;
     title: string;
     status: string;
+    /** `disconnected` once the seat's process is gone, while `status` can still say running. */
+    activity?: string;
 }
 
 /** How long after a spawn or a wake before the same seat is woken again. */
@@ -81,7 +83,11 @@ class Claudiverse {
             throw new Error(`Claudiverse sessions: HTTP ${response.status}`);
         }
         const { sessions } = (await response.json()) as { sessions?: CvSession[] };
-        return (sessions ?? []).find(session => session.title === title && session.status === 'running') ?? null;
+        return (
+            (sessions ?? []).find(
+                session => session.title === title && session.status === 'running' && session.activity !== 'disconnected',
+            ) ?? null
+        );
     }
 
     /** Sends a message to an idle seat; a busy seat refuses it, and finds the work itself on its next call. */
@@ -151,7 +157,10 @@ class Director {
         }
 
         mkdirSync(workdir, { recursive: true });
-        const promptFile = join(workdir, '.dq-brief.md');
+        // Briefs live with the staging data, never in a seat's working folder: the keeper's is this checkout.
+        const briefs = resolve('.dq-staging', 'briefs');
+        mkdirSync(briefs, { recursive: true });
+        const promptFile = join(briefs, `${title}.md`);
         writeFileSync(promptFile, render(brief, fill));
         const spawnArgs = [
             workdir,
@@ -180,9 +189,11 @@ class Director {
             JSON.stringify(
                 {
                     mcpServers: {
+                        // The server code logs to descriptor 1, so the MCP transport gets descriptor 3 and the logs
+                        // stderr, as the npm scripts do; started plainly, the server never answers the handshake.
                         'runejs-quests': {
-                            command: process.execPath,
-                            args: [resolve('dist', 'tools', 'dynamic-quests', 'mcp.js')],
+                            command: '/bin/sh',
+                            args: ['-c', `exec "${process.execPath}" "${resolve('dist', 'tools', 'dynamic-quests', 'mcp.js')}" 3>&1 1>&2`],
                             env: { RUNEJS_ADMIN_PORT: String(this.options.adminPort) },
                         },
                     },
