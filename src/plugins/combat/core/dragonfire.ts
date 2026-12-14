@@ -5,6 +5,8 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { isPraying } from '../prayer/prayers';
 import { drainCurrentStat } from './effects';
+import { fireProjectile } from './projectiles';
+import { distanceToFootprint } from './reach';
 import { queueHit } from './hits';
 import { npcDetailsOf } from './npc-details';
 import { playerDefenceRoll } from './rolls';
@@ -21,6 +23,12 @@ const BREATH_GRAPHIC = 1;
 const BREATH_HEIGHT = 92;
 // 2004scape's `dragonbreath`, matched to the cache by content
 const BREATH_SOUND = 585;
+
+// Elvarg's breath from afar: the fire blast's flight and impact. 2004scape plays `fire_wave_all`, which matches
+// no sound in this cache; the fire wave's cast sound stands in
+const FIREBLAST_TRAVEL = 130;
+const FIREBLAST_IMPACT = 131;
+const FAR_BREATH_SOUND = 162;
 
 /**
  * An antifire potion lasts six minutes (`%dragonresist = map_clock + 600`).
@@ -125,3 +133,32 @@ export const breathe = (npc: Npc, player: Player): void => {
     const damage = randomBetween(0, maxHit);
     queueHit(player, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: 0 });
 };
+
+/**
+ * The breath from afar, as Elvarg's `elvarg_dragon_fire_ap`: the fire blast flies at the player and the hit lands
+ * with it, `(51 - 5 + 10 × distance)` client cycles later; the same maximum as the breath at close range.
+ */
+export const breatheFromAfar = (npc: Npc, player: Player): void => {
+    const rules = npcDetailsOf(npc)?.combat?.dragonfire?.rules ?? 'chromatic';
+    player.interfaceState.closeAllSlots();
+    npc.playAnimation(BREATH_ANIMATION);
+    player.playSound(FAR_BREATH_SOUND);
+    const distance = distanceToFootprint(npc, player);
+    fireProjectile(npc, player, FIREBLAST_TRAVEL, distance);
+    const cycles = 51 - 5 + 10 * distance;
+    player.playGraphics({ id: FIREBLAST_IMPACT, delay: cycles, height: BREATH_HEIGHT });
+    const maxHit = dragonfireMaxHit(npc, player);
+    if (rules === 'elvarg') {
+        drainCurrentStat(player, 'prayer', 0, 10);
+    }
+    const damage = randomBetween(0, maxHit);
+    queueHit(player, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: Math.floor(cycles / 30) });
+};
+
+/**
+ * How a dragon that breathes from afar fights this turn, and whether it changes its mind for the next, as
+ * 2004scape's Elvarg does: keeping its distance it breathes, and half the time closes in; up close it goes back
+ * to its distance one time in eight, then breathes or bites as any dragon does.
+ */
+export const BREATH_CLOSES_IN = 1 / 2;
+export const BREATH_BACKS_OFF = 1 / 8;

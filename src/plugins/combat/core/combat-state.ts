@@ -28,6 +28,8 @@ export interface CombatState {
     poison: number;
     // An NPC turned into another to fight (turnOn's `as`): its own full hitpoints, restored when it stands down
     hitpointsBeforeTurn?: number;
+    // A dragon that breathes from afar: whether it is keeping its distance or has closed in to bite
+    breathMode?: 'range' | 'melee';
 }
 
 export const combatStateOf = (actor: Actor): CombatState => {

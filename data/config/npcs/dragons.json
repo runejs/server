@@ -44,7 +44,13 @@
             "aggression_radius": 4,
             "max_range": 6
         },
-        "drop_table": [{ "itemKey": "rs:bones_dragon", "frequency": "always", "amount": 1 }],
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
         "metadata": {
             "level": 79,
             "wikiId": "Green_dragon"
@@ -65,10 +71,19 @@
             "max_range": 7,
             "dragonfire": {
                 "chance": 0.25,
-                "rules": "elvarg"
-            }
+                "rules": "elvarg",
+                "range": 8
+            },
+            "aggressive": true,
+            "aggression_radius": 7
         },
-        "drop_table": [{ "itemKey": "rs:bones_dragon", "frequency": "always", "amount": 1 }],
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
         "metadata": {
             "level": 83,
             "wikiId": "Elvarg"
