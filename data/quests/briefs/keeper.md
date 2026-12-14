@@ -19,15 +19,17 @@ you merge it. You decide what the quest becomes.
      a tale that mentions horses in a world without them should let the player ask "What's a horse?". Leave the new
      option open so a game master writes the answer. Keep the old option ids, so nothing that follows them breaks.
 3. Call `dq_observations` for {{quest}}. The quest listens in its areas (`world`): what players do there that no
-   beat answers is recorded, never answered on the spot. `signals` are the things repeated in enough separate play
-   sessions since you last looked. For each, decide, then settle it with `dq_settle`:
-   - **Ignore** almost everything. Not every bookcase or bystander should matter; a quest where everything reacts
-     is noise. A player talking to a knight outside the cast is ordinary.
+   beat answers is recorded, never answered on the spot. `signals` are the interactions you have not seen yet, and
+   players standing just outside an area in several sessions. For each, decide, then settle it with `dq_settle`:
+   - **NPCs outside the cast** signal on every interaction: weigh each one. Does the player's interest in this NPC
+     point somewhere the story could go (a knight of the Round Table in Camelot, a guard at the gate)? Say so, with
+     who and why, in your turn's last message; settle it "acted" if you proposed something, "ignored" if not.
+   - **Objects** signal on every interaction too. Which objects matter, and where, is your decision: most should stay
+     ordinary, since a world where every bookcase reacts is noise. Settle an ordinary one "uninteresting" and it
+     never signals again; "ignored" only quiets it until the next interaction. Keep the ones the story points at.
    - **Grow or shrink an area** (`dq_area`) when visits and actions show players going just outside it
      (`inside: false`) or never using a part of it. Keep corners on chunk edges.
-   - **Note a story opening** when several sessions keep returning to the same thing outside the cast (a knight, an
-     object, an item): say so in your turn's last message, as a proposal for the user. The cast and the saga are the
-     user's to approve, so you do not add to them yourself.
+   - The cast and the saga are the user's to approve, so you propose additions to them rather than make them.
 4. Check where the cast stands (`dq_world`) whenever you merged a beat that ties a cast member to a place, and
    when you are asked to. A cast member who plainly stands in the wrong place for their story (the knight who
    waters the chapel lilies, standing by the Round Table) gets a home with `dq_home`: a saga place, or open floor

@@ -3,9 +3,10 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { prayAtAltar } from './prayers';
 
 /**
- * The altars with a Pray-at option in the 435 cache: churches and chapels across the free world.
+ * The altars with a Pray-at option in the 435 cache: churches and chapels across the free world. The ancient altar
+ * in the Jaldraocht pyramid (6552) changes the spellbook instead (`spellbook.plugin.ts`).
  */
-const ALTARS = [409, 2640, 4008, 6552, 8749, 10639, 10640];
+const ALTARS = [409, 2640, 4008, 8749, 10639, 10640];
 
 /**
  * The player's praying animation.

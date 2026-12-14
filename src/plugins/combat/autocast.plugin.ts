@@ -1,20 +1,25 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { showAttackStyleTab } from './attack-styles.plugin';
-import { AUTOCAST_CANCEL, AUTOCAST_CHOICE_WIDGET, setAutocast } from './core/autocast';
-import { autocastSpells, canCast } from './core/spells';
+import { autocastListByWidget, autocastLists, setAutocast } from './core/autocast';
+import { canCast, spellByKey } from './core/spells';
 
 /**
- * The spell list a staff's Spell style opens: its buttons are the combat spells in spellbook order, and
- * Cancel. Choosing one the player can cast sets the staff to it and brings the tab back; choosing one they
- * cannot says why and leaves the list up.
+ * A staff's spell list, opened by its Spell style: each button sets the spell the cache labels it with, and Cancel
+ * brings the tab back. Choosing one the player can cast sets the staff to it and brings the tab back; choosing one
+ * they cannot says why and leaves the list up.
  */
-const choose: buttonActionHandler = ({ player, buttonId }) => {
-    if (buttonId === AUTOCAST_CANCEL) {
+const choose: buttonActionHandler = ({ player, widgetId, buttonId }) => {
+    const list = autocastListByWidget(widgetId);
+    if (!list) {
+        return;
+    }
+    if (buttonId === list.cancel) {
         showAttackStyleTab(player);
         return;
     }
-    const spell = autocastSpells[buttonId];
+    const key = list.buttons[String(buttonId)];
+    const spell = key ? spellByKey(key) : undefined;
     if (!spell || !canCast(player, spell)) {
         return;
     }
@@ -24,7 +29,7 @@ const choose: buttonActionHandler = ({ player, buttonId }) => {
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:autocast',
-    hooks: [{ type: 'button', widgetIds: [AUTOCAST_CHOICE_WIDGET], handler: choose }],
+    hooks: [{ type: 'button', widgetIds: autocastLists.map(list => list.widget), handler: choose }],
 };
 
 export default plugin;

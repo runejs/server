@@ -63,14 +63,16 @@ export interface DamageOptions {
     kind?: 'hit' | 'poison';
     // Ticks until it lands
     delay?: number;
+    // A ring of recoil's return blow, which no ring recoils from in turn
+    recoil?: boolean;
 }
 
 /**
  * Deals damage that is no swing's, as a boss's special or a hazard does: it lands like any hit (the splat, the
  * `combat_hit` hooks, a defeat or a death), but no roll is made and no protection prayer turns it aside.
  */
-export const dealDamage = (target: Actor, { damage, source = null, kind = 'hit', delay = 0 }: DamageOptions): void => {
-    queueHit(target, { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay });
+export const dealDamage = (target: Actor, { damage, source = null, kind = 'hit', delay = 0, recoil }: DamageOptions): void => {
+    queueHit(target, { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil });
 };
 
 /**

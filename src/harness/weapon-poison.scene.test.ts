@@ -1,0 +1,134 @@
+import type { Npc } from '@engine/world/actor/npc';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
+import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * Weapon poison through the client: used on a stack of darts it poisons five and leaves an empty vial, used on a
+ * dagger it poisons the dagger, each with the game's line; poisoned darts thrown at a black knight poison it.
+ */
+const PLAYER = { x: 3222, y: 3218 };
+const INVENTORY_TAB = 3;
+const WEAPON_POISON = 187;
+const VIAL = 229;
+const BRONZE_DART = 806;
+const BRONZE_DART_P = 812;
+const BRONZE_DAGGER = 1205;
+const BRONZE_DAGGER_P = 1221;
+
+const messages = (observations: Observation[]): string[] =>
+    observations
+        .filter(observation => observation.type === 'message.ReceiveChatboxMessage')
+        .map(observation => String(observation.message));
+
+/**
+ * Uses the item in one slot on the item in another, as a player does: Use, then the second item's Use row.
+ */
+const useOn = async (player: PlayerChannel, time: Lockstep, from: number, to: number): Promise<Observation[]> => {
+    await player.openTab(INVENTORY_TAB);
+    await time.advance(1);
+    await player.click(`item:${from}`, 'Use');
+    await time.advance(1);
+    const row = (await player.menuFor(`item:${to}`)).menu.find(entry => entry.option.startsWith('Use'))!;
+    await player.click(`item:${to}`, row.option);
+    return (await time.advance(2)).observations;
+};
+
+describe('weapon poison', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 191 });
+        scene.placePlayer({
+            at: PLAYER,
+            inventory: [{ itemId: BRONZE_DART, amount: 12 }, WEAPON_POISON, BRONZE_DAGGER, WEAPON_POISON],
+        });
+        ({ player, time } = await scene.begin());
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('poisons five darts of a stack and leaves an empty vial', async () => {
+        const seen = await useOn(player, time, 1, 0);
+        expect(messages(seen)).toContain('You poison some darts.');
+        const inventory = scene.truth().player.inventory;
+        expect(inventory.find(item => item.itemId === BRONZE_DART)?.amount).toBe(7);
+        expect(inventory.find(item => item.itemId === BRONZE_DART_P)?.amount).toBe(5);
+        expect(inventory.find(item => item.slot === 1)?.itemId).toBe(VIAL);
+    });
+
+    it('poisons a dagger in its place', async () => {
+        const seen = await useOn(player, time, 3, 2);
+        expect(messages(seen)).toContain('You poison the dagger.');
+        const inventory = scene.truth().player.inventory;
+        expect(inventory.find(item => item.slot === 2)?.itemId).toBe(BRONZE_DAGGER_P);
+        expect(inventory.find(item => item.slot === 3)?.itemId).toBe(VIAL);
+    });
+});
+
+describe('weapon poison on part of a stack, with no room for the poisoned ones', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 193 });
+        scene.placePlayer({
+            at: PLAYER,
+            inventory: [{ itemId: BRONZE_DART, amount: 12 }, WEAPON_POISON, ...Array(26).fill(BRONZE_DAGGER)],
+        });
+        ({ player, time } = await scene.begin());
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('says so and keeps the darts and the poison', async () => {
+        const seen = await useOn(player, time, 1, 0);
+        expect(messages(seen)).toContain("You don't have enough inventory space.");
+        const inventory = scene.truth().player.inventory;
+        expect(inventory.find(item => item.slot === 0)).toMatchObject({ itemId: BRONZE_DART, amount: 12 });
+        expect(inventory.find(item => item.slot === 1)?.itemId).toBe(WEAPON_POISON);
+    });
+});
+
+describe('poisoned darts thrown at a black knight', () => {
+    let scene: Scene;
+    let knight: Npc;
+    let poisoned: boolean;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 192 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { ranged: 99, hitpoints: 99, defence: 99 },
+            equipment: { main_hand: { itemId: BRONZE_DART_P, amount: 100 } },
+            settings: { autoRetaliateEnabled: false },
+        });
+        knight = await scene.spawnNpc('rs:black_knight', { x: PLAYER.x + 3, y: PLAYER.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const target = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === knight.worldIndex)!;
+        await player.click(target.ref, 'Attack');
+        // Ranged poison takes one blow in eight that lands
+        poisoned = false;
+        for (let tick = 0; tick < 60 && !poisoned; tick++) {
+            await time.advance(1);
+            poisoned = combatStateOf(knight).poison > 0;
+        }
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('poisons it', () => {
+        expect(poisoned).toBe(true);
+    });
+});

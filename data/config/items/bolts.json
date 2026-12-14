@@ -40,7 +40,19 @@
                 "launch": 28,
                 "travel": 27
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 878,
+                "examine": "Vicious poisoned bolts.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:opal_bolt": {
         "game_id": 879

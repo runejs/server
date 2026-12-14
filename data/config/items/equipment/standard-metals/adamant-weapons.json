@@ -57,7 +57,19 @@
         },
         "metadata": {
             "wikiId": "Adamant_dagger"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1227,
+                "examine": "A very dangerous poisoned dagger.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:adamant_sword": {
         "game_id": 1287,

@@ -151,6 +151,27 @@ class SkillShortcuts implements SkillShortcutMap {
     woodcutting: SkillShortcut;
 }
 
+/**
+ * The combat level from base levels, as the game works it out: a quarter of Defence, Hitpoints and half of Prayer,
+ * plus the best of 0.325 of Attack and Strength together or 0.325 of one and a half times Ranged or Magic, rounded
+ * down each time (Ranged 99 with everything else at its start is level 50, not 51).
+ */
+export const combatLevelOf = (levels: {
+    attack: number;
+    strength: number;
+    defence: number;
+    hitpoints: number;
+    prayer: number;
+    ranged: number;
+    magic: number;
+}): number => {
+    const base = 0.25 * (levels.defence + levels.hitpoints + Math.floor(levels.prayer / 2));
+    const melee = 0.325 * (levels.attack + levels.strength);
+    const ranged = 0.325 * Math.floor((levels.ranged * 3) / 2);
+    const magic = 0.325 * Math.floor((levels.magic * 3) / 2);
+    return Math.floor(base + Math.max(melee, ranged, magic));
+};
+
 export class Skills extends SkillShortcuts {
     private static EXPERIENCE_LOOKUP_TABLE: number[] = [
         0, 83, 174, 276, 388, 512, 650, 801, 969, 1154, 1358, 1584, 1833, 2107, 2411, 2746, 3115, 3523, 3973, 4470, 5018, 5624, 6291, 7028,
@@ -201,11 +222,15 @@ export class Skills extends SkillShortcuts {
      * The combat level, from the levels the experience gives: a boost or a wound does not change it.
      */
     public getCombatLevel(): number {
-        const combatLevel = (this.defence.levelForExp + this.hitpoints.levelForExp + Math.floor(this.prayer.levelForExp / 2)) * 0.25;
-        const melee = (this.attack.levelForExp + this.strength.levelForExp) * 0.325;
-        const ranger = this.ranged.levelForExp * 0.4875;
-        const mage = this.magic.levelForExp * 0.4875;
-        return Math.floor(combatLevel + Math.max(melee, Math.max(ranger, mage)));
+        return combatLevelOf({
+            attack: this.attack.levelForExp,
+            strength: this.strength.levelForExp,
+            defence: this.defence.levelForExp,
+            hitpoints: this.hitpoints.levelForExp,
+            prayer: this.prayer.levelForExp,
+            ranged: this.ranged.levelForExp,
+            magic: this.magic.levelForExp,
+        });
     }
 
     public getLevel(skill: number | SkillName, ignoreLevelModifications: boolean = false): number {

@@ -1,150 +1,523 @@
 [
     {
         "id": "lancelot_first",
-        "entry": { "on": { "talk": "lancelot" }, "acts": [1], "when": [{ "notFlag": "got_lancelot" }, { "notFlag": "mocked_lancelot" }] },
+        "entry": {
+            "on": {
+                "talk": "lancelot"
+            },
+            "acts": [
+                1
+            ],
+            "when": [
+                {
+                    "notFlag": "got_lancelot"
+                },
+                {
+                    "notFlag": "mocked_lancelot"
+                }
+            ]
+        },
         "lines": [
-            { "who": "npc", "emote": "POMPOUS", "text": "Ah. Another admirer. You may look upon the Grail, but kindly do not breathe on it. I have only just polished it." },
-            { "who": "text", "text": "Sir Lancelot holds up a steel helmet. It is very shiny." }
+            {
+                "who": "npc",
+                "emote": "POMPOUS",
+                "text": "Ah. Another admirer. You may look upon the Grail, but kindly do not breathe on it. I have only just polished it."
+            },
+            {
+                "who": "text",
+                "text": "Sir Lancelot holds up a steel helmet. It is very shiny."
+            }
         ],
         "options": [
-            { "id": "flatter", "text": "It's the most beautiful grail I have ever seen." },
-            { "id": "helmet", "text": "That's a helmet." },
-            { "id": "dragon", "text": "Tell me about the dragon." }
+            {
+                "id": "flatter",
+                "text": "It's the most beautiful grail I have ever seen."
+            },
+            {
+                "id": "helmet",
+                "text": "That's a helmet."
+            },
+            {
+                "id": "dragon",
+                "text": "Tell me about the dragon."
+            }
         ]
     },
     {
         "id": "lancelot_flattered",
-        "entry": { "after": { "beat": "lancelot_first", "option": "flatter" } },
+        "entry": {
+            "after": {
+                "beat": "lancelot_first",
+                "option": "flatter"
+            }
+        },
         "lines": [
-            { "who": "npc", "emote": "HAPPY", "text": "You have a fine eye. Very well: take it to the King, and tell him Lancelot found it. Mention the dragon. Mention it twice." }
+            {
+                "who": "npc",
+                "emote": "HAPPY",
+                "text": "You have a fine eye. Very well: take it to the King, and tell him Lancelot found it. Mention the dragon. Mention it twice."
+            }
         ],
-        "effects": [{ "give": "lancelot_grail" }, { "setFlag": "got_lancelot" }, { "setFlag": "flattered_lancelot" }],
+        "effects": [
+            {
+                "give": "lancelot_grail"
+            },
+            {
+                "setFlag": "got_lancelot"
+            },
+            {
+                "setFlag": "flattered_lancelot"
+            }
+        ],
         "journal": "Sir Lancelot gave me his grail, which looks a great deal like a helmet."
     },
     {
         "id": "lancelot_mocked",
-        "entry": { "after": { "beat": "lancelot_first", "option": "helmet" } },
+        "entry": {
+            "after": {
+                "beat": "lancelot_first",
+                "option": "helmet"
+            }
+        },
         "lines": [
-            { "who": "npc", "emote": "ANGRY", "text": "It is a grail, shaped by the noblest of craftsmen to resemble a helmet, so that thieves would pass it by." },
-            { "who": "npc", "emote": "ANGRY", "text": "Begone." }
+            {
+                "who": "npc",
+                "emote": "ANGRY",
+                "text": "It is a grail, shaped by the noblest of craftsmen to resemble a helmet, so that thieves would pass it by."
+            },
+            {
+                "who": "npc",
+                "emote": "ANGRY",
+                "text": "Begone."
+            }
         ],
-        "effects": [{ "setFlag": "mocked_lancelot" }]
+        "effects": [
+            {
+                "setFlag": "mocked_lancelot"
+            }
+        ]
     },
     {
         "id": "lancelot_sulking",
-        "entry": { "on": { "talk": "lancelot" }, "acts": [1], "when": [{ "flag": "mocked_lancelot" }, { "notFlag": "got_lancelot" }] },
-        "lines": [{ "who": "npc", "emote": "ANGRY", "text": "I am not speaking to you." }],
+        "entry": {
+            "on": {
+                "talk": "lancelot"
+            },
+            "acts": [
+                1
+            ],
+            "when": [
+                {
+                    "flag": "mocked_lancelot"
+                },
+                {
+                    "notFlag": "got_lancelot"
+                }
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "ANGRY",
+                "text": "I am not speaking to you."
+            }
+        ],
         "options": [
-            { "id": "apologise", "text": "I'm sorry. It is clearly a grail." },
-            { "id": "insist", "text": "It's still a helmet.", "end": true }
+            {
+                "id": "apologise",
+                "text": "I'm sorry. It is clearly a grail."
+            },
+            {
+                "id": "insist",
+                "text": "It's still a helmet.",
+                "end": true
+            }
         ]
     },
     {
         "id": "lancelot_forgiven",
-        "entry": { "after": { "beat": "lancelot_sulking", "option": "apologise" } },
+        "entry": {
+            "after": {
+                "beat": "lancelot_sulking",
+                "option": "apologise"
+            }
+        },
         "lines": [
-            { "who": "npc", "emote": "POMPOUS", "text": "Hm. I accept your apology, on behalf of the Grail. Take it to the King, and do not let anyone call it a helmet." }
+            {
+                "who": "npc",
+                "emote": "POMPOUS",
+                "text": "Hm. I accept your apology, on behalf of the Grail. Take it to the King, and do not let anyone call it a helmet."
+            }
         ],
-        "effects": [{ "give": "lancelot_grail" }, { "setFlag": "got_lancelot" }, { "clearFlag": "mocked_lancelot" }],
+        "effects": [
+            {
+                "give": "lancelot_grail"
+            },
+            {
+                "setFlag": "got_lancelot"
+            },
+            {
+                "clearFlag": "mocked_lancelot"
+            }
+        ],
         "journal": "Sir Lancelot gave me his grail once I agreed that it was not a helmet."
     },
     {
         "id": "lancelot_done",
-        "entry": { "on": { "talk": "lancelot" }, "acts": [1, 2, 3], "when": [{ "flag": "got_lancelot" }] },
-        "lines": [{ "who": "npc", "emote": "POMPOUS", "text": "Has the King seen my Grail yet? Did you mention the dragon?" }]
+        "entry": {
+            "on": {
+                "talk": "lancelot"
+            },
+            "acts": [
+                1,
+                3,
+                4,
+                5
+            ],
+            "when": [
+                {
+                    "flag": "got_lancelot"
+                }
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "POMPOUS",
+                "text": "Has the King seen my Grail yet? Did you mention the dragon?"
+            }
+        ]
     },
     {
         "id": "gawain_first",
-        "entry": { "on": { "talk": "gawain" }, "acts": [1], "when": [{ "notFlag": "got_gawain" }] },
+        "entry": {
+            "on": {
+                "talk": "gawain"
+            },
+            "acts": [
+                1
+            ],
+            "when": [
+                {
+                    "notFlag": "got_gawain"
+                }
+            ]
+        },
         "lines": [
-            { "who": "npc", "emote": "HAPPY", "text": "Don't mind the blood. 'Tis but a scratch. Lancelot caught me with his grail." },
-            { "who": "player", "emote": "WONDERING", "text": "Is that your grail?" },
-            { "who": "text", "text": "Sir Gawain is holding a wooden bowl. There is soup in it." },
-            { "who": "npc", "emote": "HAPPY", "text": "It is! I found it in the cave of a hermit, who was eating out of it at the time. He seemed very surprised to learn what it was." }
+            {
+                "who": "npc",
+                "emote": "HAPPY",
+                "text": "Don't mind the blood. 'Tis but a scratch. Lancelot caught me with his grail."
+            },
+            {
+                "who": "player",
+                "emote": "WONDERING",
+                "text": "Is that your grail?"
+            },
+            {
+                "who": "text",
+                "text": "Sir Gawain is holding a wooden bowl. There is soup in it."
+            },
+            {
+                "who": "npc",
+                "emote": "HAPPY",
+                "text": "It is! I found it in the cave of a hermit, who was eating out of it at the time. He seemed very surprised to learn what it was."
+            }
         ],
         "options": [
-            { "id": "take", "text": "May I take it to the King?" },
-            { "id": "soup", "text": "There's soup in it." },
-            { "id": "hermit", "text": "Shouldn't you give it back to the hermit?" }
+            {
+                "id": "take",
+                "text": "May I take it to the King?"
+            },
+            {
+                "id": "soup",
+                "text": "There's soup in it."
+            },
+            {
+                "id": "hermit",
+                "text": "Shouldn't you give it back to the hermit?"
+            }
         ]
     },
     {
         "id": "gawain_gives",
-        "entry": { "after": { "beat": "gawain_first", "option": "take" } },
-        "lines": [{ "who": "npc", "emote": "HAPPY", "text": "Of course, of course. Mind the soup." }],
-        "effects": [{ "give": "gawain_grail" }, { "setFlag": "got_gawain" }],
+        "entry": {
+            "after": {
+                "beat": "gawain_first",
+                "option": "take"
+            }
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "HAPPY",
+                "text": "Of course, of course. Mind the soup."
+            }
+        ],
+        "effects": [
+            {
+                "give": "gawain_grail"
+            },
+            {
+                "setFlag": "got_gawain"
+            }
+        ],
         "journal": "Sir Gawain gave me his grail, a wooden bowl with a hermit's soup still in it."
     },
     {
         "id": "gawain_soup",
-        "entry": { "after": { "beat": "gawain_first", "option": "soup" } },
+        "entry": {
+            "after": {
+                "beat": "gawain_first",
+                "option": "soup"
+            }
+        },
         "lines": [
-            { "who": "npc", "emote": "SHOCKED", "text": "Holy soup!" },
-            { "who": "npc", "emote": "HAPPY", "text": "Take it, take it, before I drink it. And if the King asks, the soup was there when I found it." }
+            {
+                "who": "npc",
+                "emote": "SHOCKED",
+                "text": "Holy soup!"
+            },
+            {
+                "who": "npc",
+                "emote": "HAPPY",
+                "text": "Take it, take it, before I drink it. And if the King asks, the soup was there when I found it."
+            }
         ],
-        "effects": [{ "give": "gawain_grail" }, { "setFlag": "got_gawain" }, { "setFlag": "holy_soup" }],
+        "effects": [
+            {
+                "give": "gawain_grail"
+            },
+            {
+                "setFlag": "got_gawain"
+            },
+            {
+                "setFlag": "holy_soup"
+            }
+        ],
         "journal": "Sir Gawain gave me his grail, a wooden bowl of what he now calls holy soup."
     },
     {
         "id": "gawain_done",
-        "entry": { "on": { "talk": "gawain" }, "acts": [1, 2, 3], "when": [{ "flag": "got_gawain" }] },
-        "lines": [{ "who": "npc", "emote": "WORRIED", "text": "'Tis but a... no, actually, it's a bit more than a scratch now. Off you go." }]
+        "entry": {
+            "on": {
+                "talk": "gawain"
+            },
+            "acts": [
+                1,
+                2,
+                4,
+                5
+            ],
+            "when": [
+                {
+                    "flag": "got_gawain"
+                }
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "WORRIED",
+                "text": "'Tis but a... no, actually, it's a bit more than a scratch now. Off you go."
+            }
+        ]
     },
     {
         "id": "kay_first",
-        "entry": { "on": { "talk": "kay" }, "acts": [1], "when": [{ "notFlag": "got_kay" }] },
+        "entry": {
+            "on": {
+                "talk": "kay"
+            },
+            "acts": [
+                1
+            ],
+            "when": [
+                {
+                    "notFlag": "got_kay"
+                }
+            ]
+        },
         "lines": [
-            { "who": "npc", "emote": "ANGRY", "text": "If you're here about the pies, I counted them before you came in." },
-            { "who": "player", "emote": "GENERIC", "text": "I'm here about the Grail." },
-            { "who": "npc", "emote": "POMPOUS", "text": "My Grail. Found it in the kitchens, behind the third cauldron, where no knight has ever dared to look. Except me. Every day. For the pies." },
-            { "who": "text", "text": "Sir Kay is clutching a jug." }
+            {
+                "who": "npc",
+                "emote": "ANGRY",
+                "text": "If you're here about the pies, I counted them before you came in."
+            },
+            {
+                "who": "player",
+                "emote": "GENERIC",
+                "text": "I'm here about the Grail."
+            },
+            {
+                "who": "npc",
+                "emote": "POMPOUS",
+                "text": "My Grail. Found it in the kitchens, behind the third cauldron, where no knight has ever dared to look. Except me. Every day. For the pies."
+            },
+            {
+                "who": "text",
+                "text": "Sir Kay is clutching a jug."
+            }
         ],
         "options": [
-            { "id": "promise", "text": "I'll tell the King yours is the real one." },
-            { "id": "honest", "text": "I'll take it to the King and let Merlin decide." },
-            { "id": "pies", "text": "What pies?" }
+            {
+                "id": "promise",
+                "text": "I'll tell the King yours is the real one."
+            },
+            {
+                "id": "honest",
+                "text": "I'll take it to the King and let Merlin decide."
+            },
+            {
+                "id": "pies",
+                "text": "What pies?"
+            }
         ]
     },
     {
         "id": "kay_promised",
-        "entry": { "after": { "beat": "kay_first", "option": "promise" } },
-        "lines": [{ "who": "npc", "emote": "HAPPY", "text": "Now that's the sort of honesty I like. Here. Don't drop it, it's holy." }],
-        "effects": [{ "give": "kay_grail" }, { "setFlag": "got_kay" }, { "setFlag": "promised_kay" }],
+        "entry": {
+            "after": {
+                "beat": "kay_first",
+                "option": "promise"
+            }
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "HAPPY",
+                "text": "Now that's the sort of honesty I like. Here. Don't drop it, it's holy."
+            }
+        ],
+        "effects": [
+            {
+                "give": "kay_grail"
+            },
+            {
+                "setFlag": "got_kay"
+            },
+            {
+                "setFlag": "promised_kay"
+            }
+        ],
         "journal": "Sir Kay gave me his grail, a jug, once I promised to tell the King it was the real one."
     },
     {
         "id": "kay_honest",
-        "entry": { "after": { "beat": "kay_first", "option": "honest" } },
+        "entry": {
+            "after": {
+                "beat": "kay_first",
+                "option": "honest"
+            }
+        },
         "lines": [
-            { "who": "npc", "emote": "ANGRY", "text": "Merlin! That old crystal-botherer." },
-            { "who": "npc", "emote": "GENERIC", "text": "Fine. Take it. But if he says it's a jug, he's lying." }
+            {
+                "who": "npc",
+                "emote": "ANGRY",
+                "text": "Merlin! That old crystal-botherer."
+            },
+            {
+                "who": "npc",
+                "emote": "GENERIC",
+                "text": "Fine. Take it. But if he says it's a jug, he's lying."
+            }
         ],
-        "effects": [{ "give": "kay_grail" }, { "setFlag": "got_kay" }],
+        "effects": [
+            {
+                "give": "kay_grail"
+            },
+            {
+                "setFlag": "got_kay"
+            }
+        ],
         "journal": "Sir Kay gave me his grail, a jug, to be judged by Merlin."
     },
     {
         "id": "kay_done",
-        "entry": { "on": { "talk": "kay" }, "acts": [1, 2, 3], "when": [{ "flag": "got_kay" }] },
-        "lines": [{ "who": "npc", "emote": "SKEPTICAL", "text": "Have you told him yet? That it's mine?" }]
+        "entry": {
+            "on": {
+                "talk": "kay"
+            },
+            "acts": [
+                1,
+                2,
+                4,
+                5
+            ],
+            "when": [
+                {
+                    "flag": "got_kay"
+                }
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "SKEPTICAL",
+                "text": "Have you told him yet? That it's mine?"
+            }
+        ]
     },
     {
         "id": "arthur_waiting",
-        "entry": { "on": { "talk": "arthur" }, "acts": [1] },
-        "lines": [{ "who": "npc", "emote": "GENERIC", "text": "Have you found them? All three grails? No? Then why are you talking to me? Lancelot, Gawain, Kay. Off you go." }]
+        "entry": {
+            "on": {
+                "talk": "arthur"
+            },
+            "acts": [
+                1
+            ]
+        },
+        "lines": [
+            {
+                "who": "npc",
+                "emote": "GENERIC",
+                "text": "Have you found them? All three grails? No? Then why are you talking to me? Lancelot, Gawain, Kay. Off you go."
+            }
+        ]
     },
     {
         "id": "arthur_three_grails",
         "entry": {
-            "on": { "talk": "arthur" },
-            "acts": [1],
-            "when": [{ "flag": "got_lancelot" }, { "flag": "got_gawain" }, { "flag": "got_kay" }]
+            "on": {
+                "talk": "arthur"
+            },
+            "acts": [
+                1
+            ],
+            "when": [
+                {
+                    "flag": "got_lancelot"
+                },
+                {
+                    "flag": "got_gawain"
+                },
+                {
+                    "flag": "got_kay"
+                }
+            ]
         },
         "lines": [
-            { "who": "text", "text": "You show King Arthur a helmet, a bowl of soup and a jug." },
-            { "who": "npc", "emote": "SAD", "text": "Truly, the Lord moves in mysterious ways. So, apparently, does Kay." },
-            { "who": "npc", "emote": "GENERIC", "text": "Take them to Merlin. He'll be somewhere in the castle, being mysterious. He'll know which is real." }
+            {
+                "who": "text",
+                "text": "You show King Arthur a helmet, a bowl of soup and a jug."
+            },
+            {
+                "who": "npc",
+                "emote": "SAD",
+                "text": "Truly, the Lord moves in mysterious ways. So, apparently, does Kay."
+            },
+            {
+                "who": "npc",
+                "emote": "GENERIC",
+                "text": "Take them to Merlin. He'll be somewhere in the castle, being mysterious. He'll know which is real."
+            }
         ],
-        "effects": [{ "act": 2 }],
+        "effects": [
+            {
+                "act": 2
+            }
+        ],
         "journal": "I showed King Arthur all three grails. He sent me to Merlin."
     }
 ]

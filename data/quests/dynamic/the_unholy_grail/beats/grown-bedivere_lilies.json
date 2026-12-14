@@ -9,21 +9,18 @@
     "lines": [
         {
             "who": "npc",
-            "emote": "HAPPY",
             "text": "Aren't they? Nobody ever says so. The other knights walk straight past them to hit each other."
         },
         {
             "who": "npc",
-            "emote": "GENERIC",
             "text": "They do best with a cupful every morning. Only this cup, mind. I tried a jug once and they sulked for a week."
         },
         {
             "who": "text",
-            "text": "Sir Bedivere tips the old cup over the nearest lily. The whole chapel smells, very faintly, of something holy."
+            "text": "Sir Bedivere tips the old cup over the nearest flower."
         },
         {
             "who": "npc",
-            "emote": "WONDERING",
             "text": "I don't know why it works so well. I suppose it's just a good cup."
         }
     ],

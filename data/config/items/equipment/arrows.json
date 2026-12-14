@@ -44,8 +44,23 @@
         },
         "metadata": {
             "wikiId": "Bronze_arrow",
-            "projectile": { "launch": 19, "travel": 10 }
-        }
+            "projectile": {
+                "launch": 19,
+                "travel": 10
+            }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 883,
+                "examine": "Venomous looking arrows.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:iron_arrow": {
         "game_id": 884,
@@ -82,8 +97,23 @@
         },
         "metadata": {
             "wikiId": "Iron_arrow",
-            "projectile": { "launch": 18, "travel": 9 }
-        }
+            "projectile": {
+                "launch": 18,
+                "travel": 9
+            }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 885,
+                "examine": "Venomous looking arrows.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:steel_arrow": {
         "game_id": 886,
@@ -120,8 +150,23 @@
         },
         "metadata": {
             "wikiId": "Steel_arrow",
-            "projectile": { "launch": 20, "travel": 11 }
-        }
+            "projectile": {
+                "launch": 20,
+                "travel": 11
+            }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 887,
+                "examine": "Venomous looking arrows.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:mithril_arrow": {
         "game_id": 888,
@@ -158,8 +203,23 @@
         },
         "metadata": {
             "wikiId": "Mithril_arrow",
-            "projectile": { "launch": 21, "travel": 12 }
-        }
+            "projectile": {
+                "launch": 21,
+                "travel": 12
+            }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 889,
+                "examine": "Venomous looking arrows.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:adamant_arrow": {
         "game_id": 890,
@@ -196,8 +256,23 @@
         },
         "metadata": {
             "wikiId": "Adamant_arrow",
-            "projectile": { "launch": 22, "travel": 13 }
-        }
+            "projectile": {
+                "launch": 22,
+                "travel": 13
+            }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 891,
+                "examine": "Venomous looking arrows.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:rune_arrow": {
         "game_id": 892,
@@ -234,8 +309,23 @@
         },
         "metadata": {
             "wikiId": "Rune_arrow",
-            "projectile": { "launch": 24, "travel": 15 }
-        }
+            "projectile": {
+                "launch": 24,
+                "travel": 15
+            }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 893,
+                "examine": "Venomous looking arrows.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:ogre_arrow": {
         "game_id": 2866,

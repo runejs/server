@@ -234,6 +234,15 @@ export const Act = z.strictObject({
     goal: z.string(),
     /** The journal's summary of this act while it is the current one. */
     journal: z.string().max(300),
+    /**
+     * A milestone every player passes: the act ends only by beating this boss. Every beat that moves the quest on
+     * from it (or completes it, from the last act) must follow the defeat of a cast member who sent the player into
+     * this boss's fight; the routes there may be many, the fight is the same for everyone.
+     */
+    boss: z
+        .string()
+        .regex(/^boss:[a-z0-9_]+$/, 'a boss id such as boss:sir_mordred')
+        .optional(),
 });
 export type Act = z.infer<typeof Act>;
 

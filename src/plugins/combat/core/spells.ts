@@ -10,6 +10,8 @@ import { wieldedWeapon } from './weapons';
 export interface CombatSpell {
     key: string;
     name: string;
+    // The spellbook it is in: the standard one when unset, or the Ancient Magicks
+    book?: 'standard' | 'ancient';
     // The child of the spellbook that casts it
     button: number;
     level: number;
@@ -37,25 +39,33 @@ export interface CombatSpell {
     staff?: { items: string[]; message: string };
     // Only the undead can be struck by it (Crumble Undead)
     undeadOnly?: boolean;
-    // Whether a staff may be set to cast it; the curses and bindings cannot
-    autocast?: boolean;
+    // An Ancient burst or barrage: in a multi-way area it strikes everything within a tile of the target too
+    area?: boolean;
+    // The poison severity a hit leaves (Smoke spells)
+    poison?: number;
+    // The share of the damage dealt that heals the caster (Blood spells)
+    healOfDamage?: number;
+    // How many ticks a hit holds the target (Ice spells); unlike a binding, a held target is struck all the same
+    freezeOnHit?: number;
     // The sound of the cast, the one at the impact for spells that have one, and the splash
     sounds?: { cast: number; hit?: number; fail: number };
 }
 
-const config = table as unknown as { widget: number; animation: number; splash: number; spells: CombatSpell[] };
+const config = table as unknown as { widget: number; ancientWidget: number; animation: number; splash: number; spells: CombatSpell[] };
 
 export const SPELLBOOK_WIDGET = config.widget;
+export const ANCIENT_SPELLBOOK_WIDGET = config.ancientWidget;
 export const CAST_ANIMATION = config.animation;
 export const SPLASH_GRAPHIC = config.splash;
 export const combatSpells: readonly CombatSpell[] = config.spells;
 
 /**
- * The spells a staff may autocast, in the order the autocast list shows them.
+ * The spell a button of a spellbook casts: the two books number their buttons each on their own.
  */
-export const autocastSpells: readonly CombatSpell[] = combatSpells.filter(spell => spell.autocast !== false);
-
-export const spellByButton = (button: number): CombatSpell | undefined => combatSpells.find(spell => spell.button === button);
+export const spellByButton = (button: number, widget: number = SPELLBOOK_WIDGET): CombatSpell | undefined => {
+    const book = widget === ANCIENT_SPELLBOOK_WIDGET ? 'ancient' : 'standard';
+    return combatSpells.find(spell => spell.button === button && (spell.book ?? 'standard') === book);
+};
 export const spellByKey = (key: string): CombatSpell | undefined => combatSpells.find(spell => spell.key === key);
 
 /**

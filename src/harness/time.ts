@@ -36,18 +36,45 @@ export interface ClientLink {
  * player; the others' latest are kept for a scene that wants both sides of an exchange.
  */
 export class Lockstep implements Clock {
-    private readonly links: ClientLink[];
+    /**
+     * The world, its driver and the clients, until the scene is destroyed. A test file keeps its clocks alive in
+     * its hooks' closures until the file ends, so a destroyed scene's clock must let go of its world.
+     */
+    private wiring: { world: World; tickDriver: ManualTickDriver; links: ClientLink[] } | null;
     /**
      * The observations of every client from the last step, in client order.
      */
     public lastObservations: Observation[][] = [];
 
-    public constructor(
-        private readonly world: World,
-        private readonly tickDriver: ManualTickDriver,
-        clients: ClientLink | ClientLink[],
-    ) {
-        this.links = Array.isArray(clients) ? clients : [clients];
+    public constructor(world: World, tickDriver: ManualTickDriver, clients: ClientLink | ClientLink[]) {
+        this.wiring = { world, tickDriver, links: Array.isArray(clients) ? clients : [clients] };
+    }
+
+    /**
+     * Lets go of the world and the clients; the scene calls it on destroy. The clock cannot be used after.
+     */
+    public release(): void {
+        this.wiring = null;
+        this.lastObservations = [];
+    }
+
+    private get live(): { world: World; tickDriver: ManualTickDriver; links: ClientLink[] } {
+        if (!this.wiring) {
+            throw new Error('This scene has been destroyed; its clock cannot be used.');
+        }
+        return this.wiring;
+    }
+
+    private get world(): World {
+        return this.live.world;
+    }
+
+    private get tickDriver(): ManualTickDriver {
+        return this.live.tickDriver;
+    }
+
+    private get links(): ClientLink[] {
+        return this.live.links;
     }
 
     public get tick(): number {
@@ -93,6 +120,12 @@ export class Lockstep implements Clock {
     }
 
     private async step(): Promise<Observation[]> {
+        // A command between steps (a click, a walk, a line said) sends its bytes on the socket's own time; the tick
+        // must not start before the server has read them, or a loaded machine lands the input a tick late
+        for (const link of this.links) {
+            const { bytesSent } = await link.client.call<{ bytesSent: number }>('status', {});
+            await this.awaitServerReceived(link, bytesSent);
+        }
         await this.tickDriver.advance(1);
         this.lastObservations = [];
         for (let index = 0; index < this.links.length; index++) {

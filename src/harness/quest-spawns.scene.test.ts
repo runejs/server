@@ -219,3 +219,42 @@ describe('a wandering goblin far from home', () => {
         expect(scene.truth().tick).toBe(before + 10);
     });
 });
+
+/**
+ * A quest fight follows the player: a knight turned on a player who steps back out of its spawn's leash keeps
+ * after them, as a quest duel must, rather than letting go and walking home.
+ */
+describe('a turned knight whose player steps back', () => {
+    const SIR_LANCELOT = 239;
+    let scene: Scene;
+    let lancelot: Npc;
+    let struckAfterStepping: boolean;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 97 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { attack: 60, strength: 60, defence: 1, hitpoints: 99 },
+            settings: { autoRetaliateEnabled: false },
+        });
+        lancelot = await scene.spawnNpc(SIR_LANCELOT, { x: PLAYER.x + 1, y: PLAYER.y });
+        const { player, time } = await scene.begin();
+        turnOn(lancelot, activeWorld.findPlayer('harness')!, { as: 'rs:black_knight' });
+        await time.until({ observation: 'self.hit', maxTicks: 15 });
+        // Six tiles back along the row, well past a spawn radius of nothing and two more
+        await player.walkTo(PLAYER.x - 6, PLAYER.y);
+        await time.advance(8);
+        struckAfterStepping = (await time.until({ observation: 'self.hit', maxTicks: 20 })).observations.some(
+            observation => observation.type === 'self.hit',
+        );
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('follows and keeps fighting', () => {
+        expect(scene.truth().npcs.find(npc => npc.index === lancelot.worldIndex)?.target).toBe('harness');
+        expect(struckAfterStepping).toBe(true);
+    });
+});

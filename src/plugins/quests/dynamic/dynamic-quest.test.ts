@@ -232,6 +232,37 @@ describe('dynamic quest validation', () => {
         expect(errors.map(finding => finding.where)).toEqual(['beat waiting_again']);
     });
 
+    test('an act with a boss ends only through the defeat of a cast member who sent the player into it', () => {
+        const milestone: Saga = { ...saga, acts: [{ ...saga.acts[0], boss: 'boss:test_lord' }, saga.acts[1]] };
+        const challenge = beat({
+            id: 'challenge',
+            entry: { on: { talk: 'thief' }, acts: [1] },
+            effects: [{ fight: true, boss: 'boss:test_lord' }],
+        });
+        const won = beat({
+            id: 'won',
+            entry: { on: { defeat: 'thief' }, acts: [1] },
+            lines: [{ who: 'npc', text: 'Fine, have it.' }],
+            effects: [{ give: 'shard' }, { act: 2 }],
+        });
+        const errorsOf = (list: Beat[], sagaOf = milestone) =>
+            validateQuest(new DynamicQuest(sagaOf, list), catalog)
+                .filter(finding => finding.severity === 'error')
+                .map(finding => `${finding.where}: ${finding.message}`);
+        const robbedless = beats.filter(candidate => candidate.id !== 'robbed');
+
+        expect(errorsOf([...robbedless, challenge, won])).toEqual([]);
+        expect(errorsOf([...beats, challenge, won])).toEqual([
+            'beat robbed: moves on from act 1, which ends only by beating boss:test_lord: only the defeat beat of a cast member who sent the player into that fight may',
+        ]);
+        expect(errorsOf(robbedless)).toEqual([
+            "acts[0]: act 1 ends at boss:test_lord, but no cast member's beat in it sends the player into that fight",
+        ]);
+        expect(
+            errorsOf([...robbedless, challenge, won], { ...milestone, acts: [{ ...saga.acts[0], boss: 'boss:nobody' }, saga.acts[1]] }),
+        ).toContain('acts[0]: boss:nobody is not a configured boss');
+    });
+
     test('a quest that can never start is an error', () => {
         const noStart = beats.filter(candidate => candidate.id !== 'accepted' && candidate.id !== 'robbed');
         const errors = validateQuest(new DynamicQuest(saga, noStart), catalog).filter(finding => finding.severity === 'error');

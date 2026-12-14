@@ -102,7 +102,7 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'dq_observations',
         {
             description:
-                'Keeper: what players did in the quest\'s areas, recorded and never answered on the spot. Returns `world` (the areas), `signals` (things repeated in enough separate play sessions since you last looked, which is why the director woke you) and `recorded` (the busiest of everything else, most sessions first). Each entry has a `key`, `kind` (npc, object, use, pickup, drop, kill, pass, visit), what it was done to, `sessions`, `players`, the quest `acts` they were in, and `inside`: false means just outside an area. Most signals deserve nothing: settle them as "ignored". Act only when the story would plainly gain: a knight players keep trying to talk to could become a minor cast member (a saga change, which goes to the user), and players repeatedly just outside an area mean the area should grow (dq_area). Settle every signal with dq_settle, or it will be raised again.',
+                'Keeper: what players did in the quest\'s areas, recorded and never answered on the spot. Returns `world` (the areas), `signals` (the interactions you have not seen yet, and players standing just outside an area in several sessions: why the director woke you) and `recorded` (the busiest of everything else, most sessions first). Each entry has a `key`, `kind` (npc, object, use, pickup, drop, kill, pass, visit), what it was done to, `sessions`, `players`, the quest `acts` they were in, and `inside`: false means just outside an area. An NPC outside the cast signals on every interaction, so weigh each: if it points somewhere the story could go, propose it (a cast change goes to the user). Every object interaction signals too: decide which objects matter, and mark the ordinary ones "uninteresting" with dq_settle so they stay quiet. Players repeatedly just outside an area mean the area should grow (dq_area). Settle every signal with dq_settle, or it will be raised again.',
             inputSchema: { quest: z.string(), limit: z.number().int().positive().optional() },
         },
         ({ quest, limit }) => call('dq_observations', { quest, ...(limit ? { limit } : {}) }),
@@ -112,8 +112,8 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'dq_settle',
         {
             description:
-                'Keeper: marks a signal from dq_observations as looked at: "ignored" (the default for almost everything) or "acted", with a one-line note of why. It stays quiet until as many new sessions repeat it again.',
-            inputSchema: { quest: z.string(), key: z.string(), verdict: z.enum(['ignored', 'acted']), note: z.string() },
+                'Keeper: marks a signal from dq_observations as looked at, with a one-line note of why: "ignored" or "acted" (quiet until the next interaction), or, for an object or item only, "uninteresting" (that object, in that area, never signals again, whatever is done to it). NPCs cannot be marked uninteresting: they always signal.',
+            inputSchema: { quest: z.string(), key: z.string(), verdict: z.enum(['ignored', 'acted', 'uninteresting']), note: z.string() },
         },
         ({ quest, key, verdict, note }) => call('dq_settle', { quest, key, verdict, note }),
     );

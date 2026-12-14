@@ -1,5 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
-import { type ItemDetails, equipmentIndex } from '@engine/config/item-config';
+import { type ItemDetails, equipmentIndex, getEquipmentSlot } from '@engine/config/item-config';
 import { random } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
@@ -74,6 +74,10 @@ export const spendAmmunition = (player: Player, ammunition: ItemDetails): number
     const left = held.amount - 1;
     player.equipment.set(slot, left > 0 ? { itemId: held.itemId, amount: left } : null);
     player.equipmentChanged();
+    if (left === 0) {
+        // The last one gone: content hears the slot emptied, as the combat tab does to show unarmed
+        player.equipmentEvent(held.itemId, 'unequip', getEquipmentSlot(slot));
+    }
     return left;
 };
 

@@ -9,29 +9,25 @@
     "lines": [
         {
             "who": "npc",
-            "emote": "SKEPTICAL",
             "text": "Nothing happened with the crystal. That is precisely what happened with the crystal."
         },
         {
             "who": "npc",
-            "emote": "EVIL_STARE",
             "text": "I asked it where the Holy Grail was. Eleven years of questing, and one look would have settled it."
         },
         {
             "who": "npc",
-            "emote": "SAD",
-            "text": "It showed me a flower. Just a flower. I told the King, and the King asked me which flower, as if I were a gardener."
+            "text": "It showed me Camelot. On a Tuesday. Nothing happening at all. I told the King, and the King asked me which Tuesday."
         },
         {
             "who": "npc",
-            "emote": "ANGRY",
             "text": "The knights laughed and went off and found three grails in a week. The crystal and I are not on speaking terms."
         }
     ],
     "options": [
         {
             "id": "which_flower",
-            "text": "Which flower was it?"
+            "text": "What did it show, exactly?"
         },
         {
             "id": "king",

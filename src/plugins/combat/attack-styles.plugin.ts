@@ -9,7 +9,7 @@ import { SidebarTab } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
 import { serverConfig } from '@server/game/game-server';
 import { attackStyleTables, selectStyle, selectedStyle } from './core/attack-styles';
-import { AUTOCAST_CHOICE_WIDGET, AUTOCAST_VARBIT, STAFF_SPELL_TEXT, autocastSpellOf, clearAutocast } from './core/autocast';
+import { AUTOCAST_VARBIT, STAFF_SPELL_TEXT, autocastListFor, autocastSpellOf, clearAutocast } from './core/autocast';
 import { showSpecialBar, toggleSpecial } from './core/specials';
 
 /**
@@ -80,7 +80,7 @@ const onTabButton: buttonActionHandler = ({ player, widgetId, buttonId }) => {
     }
     if (table.styles[index].stance === 'autocast') {
         // The Spell style is chosen on the spell list, which takes the tab's place until a spell is picked
-        player.setSidebarWidget(SidebarTab.COMBAT, AUTOCAST_CHOICE_WIDGET);
+        player.setSidebarWidget(SidebarTab.COMBAT, autocastListFor(player).widget);
         return;
     }
     selectStyle(player, weaponStyle, index);

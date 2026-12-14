@@ -200,6 +200,10 @@ describe('throwing darts at a goblin', () => {
         expect(scene.world.findPlayer(scene.username)?.getEquippedItem('main_hand')).toBeNull();
         expect(scene.truth().player.combat.target).toBeNull();
     });
+
+    it('turns the combat tab back to fists once the hand is empty', async () => {
+        expect((await player.interfaces()).interfaces.tabs[0]).toBe(92);
+    });
 });
 
 /**

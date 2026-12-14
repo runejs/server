@@ -5,15 +5,17 @@ import { startCombat } from './core/combat-loop';
 import { npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc } from './core/npc-rules';
 import { canAttackPlayer, pvpStrategy } from './core/pvp';
-import { SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
+import { spellbookOf } from './core/spellbook';
+import { ANCIENT_SPELLBOOK_WIDGET, SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
 import { magic } from './core/strategies/magic';
 
 /**
  * A combat spell cast on an NPC from the spellbook: the same single-way rules as a swing, then one cast.
  */
-const cast: magiconnpcActionHandler = ({ player, npc, buttonId }) => {
-    const spell = spellByButton(buttonId);
-    if (!spell) {
+const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
+    const spell = spellByButton(buttonId, widgetId);
+    // Only from the book the player has: the client shows no other, but a packet can name any
+    if (!spell || (spell.book ?? 'standard') !== spellbookOf(player)) {
         return;
     }
     if (!mayAttackNpc(player, npc) || !canCast(player, spell)) {
@@ -29,9 +31,9 @@ const cast: magiconnpcActionHandler = ({ player, npc, buttonId }) => {
 /**
  * A combat spell cast on another player: the Wilderness rules, then one cast under them.
  */
-const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, buttonId }) => {
-    const spell = spellByButton(buttonId);
-    if (!spell || !canCast(player, spell) || !canAttackPlayer(player, otherPlayer)) {
+const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetId, buttonId }) => {
+    const spell = spellByButton(buttonId, widgetId);
+    if (!spell || (spell.book ?? 'standard') !== spellbookOf(player) || !canCast(player, spell) || !canAttackPlayer(player, otherPlayer)) {
         return;
     }
     startCombat(player, otherPlayer, pvpStrategy(player, otherPlayer, magic(spell)));
@@ -40,8 +42,8 @@ const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, buttonI
 const plugin: ContentPlugin = {
     pluginId: 'rs:combat_magic',
     hooks: [
-        { type: 'magic_on_npc', widgetIds: [SPELLBOOK_WIDGET], handler: cast },
-        { type: 'magic_on_player', widgetIds: [SPELLBOOK_WIDGET], handler: castOnPlayer },
+        { type: 'magic_on_npc', widgetIds: [SPELLBOOK_WIDGET, ANCIENT_SPELLBOOK_WIDGET], handler: cast },
+        { type: 'magic_on_player', widgetIds: [SPELLBOOK_WIDGET, ANCIENT_SPELLBOOK_WIDGET], handler: castOnPlayer },
     ],
 };
 

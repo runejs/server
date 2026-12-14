@@ -11,7 +11,17 @@ export interface TurnOnOptions {
      * one hostile makes him a knight that can (`rs:black_knight`, `rs:renegade_knight`, `rs:sir_mordred`).
      */
     as?: string;
+    /**
+     * How many tiles from where the fight starts the NPC follows the player; a quest fight's own leash, in place of
+     * its spawn's (a cast member who wanders nowhere would otherwise let go two tiles away). 16 when unset.
+     */
+    leash?: number;
 }
+
+/**
+ * How far a fight content started follows its player, unless the caller says otherwise.
+ */
+export const TURN_LEASH = 16;
 
 /**
  * Makes an NPC attack a player on content's word, as a quest script does when a conversation ends in a fight
@@ -30,6 +40,7 @@ export const turnOn = (npc: Npc, player: Player, options: TurnOnOptions = {}): b
         return false;
     }
     npc.haltRandomMovement();
+    combatStateOf(npc).leash = { x: npc.position.x, y: npc.position.y, range: options.leash ?? TURN_LEASH };
     startCombat(npc, player, npcStrategy(npc));
     return true;
 };
@@ -47,6 +58,7 @@ export const standDown = (npc: Npc, player: Player, options: { as?: string } = {
         }
     }
     const state = combatStateOf(npc);
+    delete state.leash;
     if (options.as) {
         npc.changeType(options.as);
     }

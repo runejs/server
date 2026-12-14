@@ -32,22 +32,30 @@ describe('playing The Unholy Grail', () => {
     const state = () => self().getQuest(QUEST).metadata.dynamic as { act: number; flags: string[]; ending?: string } | undefined;
     const carries = (key: string) => self().inventory.has(findItem(key)!.gameId);
 
-    /** Goes to the cast member with this cache name, wherever it has wandered, and talks to it. */
-    const talkTo = async (name: string, at: { x: number; y: number; level: number }): Promise<void> => {
-        self().teleport(new Position(at.x, at.y, at.level));
+    /**
+     * Goes to the cast member with this cache name and talks to it: wherever it stands, since the keeper may have
+     * given it a home of its own (Bedivere among the chapel lilies) and it wanders.
+     */
+    const talkTo = async (name: string): Promise<void> => {
+        const standing = scene.world.npcList.find(npc => npc?.name === name && npc.instance === scene.world.globalInstance);
+        if (!standing) {
+            throw new Error(`${name} is not in the world`);
+        }
+        const { level } = standing.position;
+        self().teleport(new Position(standing.position.x, standing.position.y, level));
         await time.advance(3);
         const npc = (await player.look(12)).entities.find(entity => entity.type === 'npc' && entity.name === name);
         if (!npc) {
-            throw new Error(`${name} is not near ${JSON.stringify(at)}`);
+            throw new Error(`${name} is not where the server has it, ${standing.position.x},${standing.position.y},${level}`);
         }
-        self().teleport(new Position(npc.at.x, npc.at.y - 1, at.level));
+        self().teleport(new Position(npc.at.x, npc.at.y - 1, level));
         await time.advance(2);
         await player.click(npc.ref, 'Talk-to');
     };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 31 });
-        scene.placePlayer({ at: { x: 2763, y: 3512 } });
+        scene.placePlayer({ at: { x: 2763, y: 3512 }, skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 } });
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
@@ -59,50 +67,92 @@ describe('playing The Unholy Grail', () => {
     });
 
     it('King Arthur asks for the three grails', async () => {
-        await talkTo('King Arthur', { x: 2763, y: 3513, level: 0 });
+        await talkTo('King Arthur');
         const seen = await chat.through(['I could help you work out which one is real.']);
         expect(seen.join(' ')).toContain('this week they found it.');
         expect(state()?.act).toBe(1);
     });
 
     it('Sir Lancelot gives up his grail to flattery', async () => {
-        await talkTo('Sir Lancelot', { x: 2759, y: 3513, level: 1 });
+        await talkTo('Sir Lancelot');
         const seen = await chat.through(["It's the most beautiful grail I have ever seen."]);
         expect(seen.join(' ')).toContain('Mention the dragon.');
         expect(carries('rs:steel_med_helm')).toBe(true);
     });
 
     it("Sir Gawain hands over the hermit's soup bowl", async () => {
-        await talkTo('Sir Gawain', { x: 2763, y: 3504, level: 0 });
+        await talkTo('Sir Gawain');
         const seen = await chat.through(['May I take it to the King?']);
         expect(seen.join(' ')).toContain("'Tis but a scratch.");
         expect(carries('rs:bowl')).toBe(true);
     });
 
     it('Sir Kay trades his jug for a promise', async () => {
-        await talkTo('Sir Kay', { x: 2761, y: 3499, level: 0 });
+        await talkTo('Sir Kay');
         await chat.through(["I'll tell the King yours is the real one."]);
         expect(carries('rs:jug')).toBe(true);
         expect(state()?.flags).toEqual(expect.arrayContaining(['got_lancelot', 'got_gawain', 'got_kay', 'promised_kay']));
     });
 
     it('King Arthur sends the player to Merlin', async () => {
-        await talkTo('King Arthur', { x: 2763, y: 3513, level: 0 });
+        await talkTo('King Arthur');
         const seen = await chat.through([]);
         expect(seen.join(' ')).toContain('So, apparently, does Kay.');
         expect(state()?.act).toBe(2);
     });
 
-    it('Merlin keeps the three grails and speaks of lilies', async () => {
-        await talkTo('Merlin', { x: 2760, y: 3512, level: 0 });
-        const seen = await chat.through([]);
+    /** Fights whoever the boss fight puts in front of the player, until its arena closes. */
+    const winBossFight = async (foes: string[]): Promise<void> => {
+        await time.advance(12);
+        expect(self().arena?.open).toBe(true);
+        for (let round = 0; round < 60 && self().arena?.open; round++) {
+            const here = (await player.look(10)).entities.filter(entity => entity.type === 'npc' && foes.includes(entity.name ?? ''));
+            if (here[0]) {
+                await player.click(here[0].ref, 'Attack').catch(() => undefined);
+            }
+            await time.advance(10);
+        }
+        expect(self().arena).toBeFalsy();
+    };
+
+    it('Merlin starts his judgement, and a knight in white armour seizes the grails', async () => {
+        await talkTo('Merlin');
+        const seen = await chat.through(['Put those down.']);
         expect(seen.join(' ')).toContain('Helmet. Soup. Jug.');
         expect(carries('rs:steel_med_helm') || carries('rs:bowl') || carries('rs:jug')).toBe(false);
+        expect(state()?.act).toBe(2);
+    });
+
+    it('beating the False Knight unmasks a hired lad, and Merlin names the south road', async () => {
+        await winBossFight(['White Knight', 'Black Knight']);
+        await chat.until('a sunburnt lad with straw in his hair.', 60);
+        const seen = await chat.through([]);
+        expect(seen.join(' ')).toContain("fetch the cup that's never put away");
+        expect(seen.join(' ')).toContain('I hate being right.');
         expect(state()?.act).toBe(3);
+        expect(state()?.flags).toContain('false_knight_beaten');
+    });
+
+    it('Sir Gawain points the way to Keep Le Faye', async () => {
+        await talkTo('Sir Gawain');
+        const seen = await chat.through([]);
+        expect(seen.join(' ')).toContain('South, past the hills.');
+        expect(state()?.act).toBe(4);
+    });
+
+    it('Morgan Le Faye sends her son, and beaten, Mordred jeers about gold', async () => {
+        await talkTo('Morgan Le Faye');
+        await chat.through(['Why do you want it?']);
+        await winBossFight(['Sir Mordred', 'Renegade Knight']);
+        await chat.until('laughs at you through his teeth.', 60);
+        const seen = await chat.through([]);
+        expect(seen.join(' ')).toContain('look at what Camelot actually uses.');
+        expect(state()?.act).toBe(5);
+        expect(state()?.flags).toContain('mordred_beaten');
     });
 
     it('Sir Bedivere has had the Holy Grail all along', async () => {
-        await talkTo('Sir Bedivere', { x: 2766, y: 3509, level: 1 });
+        await talkTo('Sir Bedivere');
         const seen = await chat.through(['That cup. Where did you get it?']);
         expect(seen.join(' ')).toContain("I've had it eleven years.");
         expect(carries('rs:holy_grail')).toBe(true);
@@ -110,7 +160,7 @@ describe('playing The Unholy Grail', () => {
 
     it('telling the King the truth completes the quest', async () => {
         const prayer = self().skills.prayer.exp;
-        await talkTo('King Arthur', { x: 2763, y: 3513, level: 0 });
+        await talkTo('King Arthur');
         await chat.through(['The truth: Bedivere had it all along.']);
         expect(self().getQuest(QUEST).progress).toBe('complete');
         expect(state()?.ending).toBe('truth');
@@ -122,7 +172,7 @@ describe('playing The Unholy Grail', () => {
         const scroll = (await player.interfaces()).widgets.screen ?? [];
         const scrollText = scroll.map(widget => widget.text ?? '');
         expect(scrollText).toContain('You have completed The Unholy Grail!');
-        expect(scrollText.filter(text => text === '2 Quest Points')).toHaveLength(1);
+        expect(scrollText.filter(text => text === '3 Quest Points')).toHaveLength(1);
         // The close button is drawn only while hovered; clicking it is what reveals it.
         await player.click(`widget:${(QUEST_REWARD << 16) | QUEST_REWARD_CLOSE}`, 'Close');
         await time.advance(2);
@@ -130,7 +180,7 @@ describe('playing The Unholy Grail', () => {
     });
 
     it('Sir Kay remembers the broken promise', async () => {
-        await talkTo('Sir Kay', { x: 2761, y: 3499, level: 0 });
+        await talkTo('Sir Kay');
         const seen = await chat.through([]);
         expect(seen.join(' ')).toContain("You promised. I'm counting the pies twice");
     });

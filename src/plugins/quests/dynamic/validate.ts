@@ -233,6 +233,13 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
         }
     }
 
+    checkMilestones(quest, error);
+    quest.saga.acts.forEach((act, index) => {
+        if (act.boss && catalog.bossExists && !catalog.bossExists(act.boss)) {
+            error(`acts[${index}]`, `${act.boss} is not a configured boss`);
+        }
+    });
+
     const starts = quest.list.some(beat => (beat.effects ?? []).some(effect => 'act' in effect && effect.act === 1));
     if (!starts) {
         error('quest', 'no beat moves to act 1, so the quest can never start');
@@ -271,16 +278,68 @@ function checkOptions(
 
 /** The trigger a beat's conversation started from: its own, or that of the beat it follows. */
 const rootTrigger = (quest: DynamicQuest, beat: Beat): Trigger | null => {
+    const root = rootBeat(quest, beat);
+    return root && 'on' in root.entry ? root.entry.on : null;
+};
+
+/** The beat a conversation started with: the trigger beat this one follows from, through any options. */
+const rootBeat = (quest: DynamicQuest, beat: Beat): Beat | null => {
     const seen = new Set<string>();
     let current: Beat | undefined = beat;
     while (current && !seen.has(current.id)) {
         seen.add(current.id);
         if ('on' in current.entry) {
-            return current.entry.on;
+            return current;
         }
         current = quest.beat(current.entry.after.beat);
     }
     return null;
+};
+
+/** Whether a trigger beat can play in the act: it names the act, or names none. */
+const playsIn = (beat: Beat, act: number): boolean => !('on' in beat.entry) || !beat.entry.acts || beat.entry.acts.includes(act);
+
+/**
+ * Boss milestones: an act with a boss ends only by beating it. Every beat that moves on from such an act, or completes
+ * the quest from it, must follow the defeat of a cast member who sends the player into that boss's fight in the act.
+ */
+const checkMilestones = (quest: DynamicQuest, error: (where: string, message: string) => void): void => {
+    const last = Math.max(...quest.saga.acts.map(act => act.n));
+    for (const act of quest.saga.acts) {
+        if (!act.boss) {
+            continue;
+        }
+        const fighters = new Set<string>();
+        for (const beat of quest.list) {
+            const sendsIn = (beat.effects ?? []).some(effect => 'fight' in effect && effect.boss === act.boss);
+            const root = sendsIn ? rootBeat(quest, beat) : null;
+            if (root && 'on' in root.entry && 'talk' in root.entry.on && playsIn(root, act.n)) {
+                fighters.add(root.entry.on.talk);
+            }
+        }
+        if (fighters.size === 0) {
+            error(
+                `acts[${act.n - 1}]`,
+                `act ${act.n} ends at ${act.boss}, but no cast member's beat in it sends the player into that fight`,
+            );
+        }
+        for (const beat of quest.list) {
+            const movesOn = (beat.effects ?? []).some(
+                effect => ('act' in effect && effect.act === act.n + 1) || ('complete' in effect && act.n === last),
+            );
+            if (!movesOn) {
+                continue;
+            }
+            const root = rootBeat(quest, beat);
+            const defeated = root && 'on' in root.entry && 'defeat' in root.entry.on ? root.entry.on.defeat : null;
+            if (!defeated || !fighters.has(defeated) || !playsIn(root!, act.n)) {
+                error(
+                    `beat ${beat.id}`,
+                    `moves on from act ${act.n}, which ends only by beating ${act.boss}: only the defeat beat of a cast member who sent the player into that fight may`,
+                );
+            }
+        }
+    }
 };
 
 const conditionsKey = (conditions: Condition[] | undefined): string =>

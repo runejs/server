@@ -12,22 +12,19 @@
     "lines": [
         {
             "who": "text",
-            "text": "Sir Bedivere is kneeling among the chapel lilies, humming to them."
+            "text": "Sir Bedivere is kneeling among the chapel flowers, humming."
         },
         {
             "who": "npc",
-            "emote": "HAPPY",
-            "text": "Oh, hello. Mind the lilies. They don't like shouting, and there's been a great deal of shouting this week."
+            "text": "Oh, hello. Mind the flowers. They don't like shouting, and there's been a great deal of shouting this week."
         },
         {
             "who": "player",
-            "emote": "GENERIC",
             "text": "The other knights are fighting over grails."
         },
         {
             "who": "npc",
-            "emote": "WONDERING",
-            "text": "Are they? How exciting for them. I'm sure one of them is right. I've never been much good at questing; I get distracted by things that need watering."
+            "text": "Are they? How exciting for them. I'm sure one of them is right. I've never been much good at questing; I get distracted."
         }
     ],
     "options": [
@@ -37,7 +34,7 @@
         },
         {
             "id": "bye",
-            "text": "I'll leave you to your lilies.",
+            "text": "I'll leave you to it.",
             "end": true
         }
     ]

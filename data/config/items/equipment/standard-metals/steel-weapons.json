@@ -101,7 +101,19 @@
         },
         "metadata": {
             "wikiId": "Steel_dagger"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1223,
+                "examine": "The blade has been poisoned.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:steel_sword": {
         "game_id": 1281,

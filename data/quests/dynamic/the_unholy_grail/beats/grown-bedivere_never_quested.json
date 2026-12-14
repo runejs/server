@@ -9,22 +9,18 @@
     "lines": [
         {
             "who": "npc",
-            "emote": "WONDERING",
-            "text": "Once. I set out on a Tuesday with a sword and a sandwich. I got as far as the chapel door, and the lilies were drooping."
+            "text": "Once. I set out on a Tuesday with a sword and a sandwich. I got as far as the chapel door, and stopped to tidy up."
         },
         {
             "who": "npc",
-            "emote": "HAPPY",
-            "text": "So I stayed. That was eleven years ago. They're doing ever so well now."
+            "text": "So I stayed. That was eleven years ago. It's very tidy now."
         },
         {
             "who": "player",
-            "emote": "WONDERING",
             "text": "Would you know the Grail if you saw it?"
         },
         {
             "who": "npc",
-            "emote": "GENERIC",
             "text": "Oh, I should think so. It's a cup, isn't it? Very holy. Glowing, probably. I'm sure I'd notice."
         }
     ],
@@ -36,7 +32,7 @@
         },
         {
             "id": "bye",
-            "text": "Good luck with the lilies.",
+            "text": "Good luck with the tidying.",
             "end": true
         }
     ]

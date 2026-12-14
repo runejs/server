@@ -54,7 +54,19 @@
                 "launch": 206,
                 "travel": 200
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 831,
+                "examine": "A bronze tipped javelin.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:iron_javelin": {
         "game_id": 826,
@@ -110,7 +122,19 @@
                 "launch": 207,
                 "travel": 201
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 832,
+                "examine": "An iron tipped javelin.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:steel_javelin": {
         "game_id": 827,
@@ -166,7 +190,19 @@
                 "launch": 208,
                 "travel": 202
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 833,
+                "examine": "A steel tipped javelin.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:mithril_javelin": {
         "game_id": 828,
@@ -222,7 +258,19 @@
                 "launch": 209,
                 "travel": 203
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 834,
+                "examine": "A mithril tipped javelin.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:adamant_javelin": {
         "game_id": 829,
@@ -278,7 +326,19 @@
                 "launch": 210,
                 "travel": 204
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 835,
+                "examine": "An adamantite tipped javelin.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:rune_javelin": {
         "game_id": 830,
@@ -334,6 +394,18 @@
                 "launch": 211,
                 "travel": 205
             }
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 836,
+                "examine": "A rune tipped javelin.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     }
 }

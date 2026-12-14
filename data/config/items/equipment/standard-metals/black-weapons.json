@@ -57,7 +57,19 @@
         },
         "metadata": {
             "wikiId": "Black_dagger"
-        }
+        },
+        "variations": [
+            {
+                "suffix": "p",
+                "game_id": 1233,
+                "examine": "This dagger is poisoned.",
+                "metadata": {
+                    "poison": {
+                        "damage": 4
+                    }
+                }
+            }
+        ]
     },
     "rs:black_sword": {
         "game_id": 1283,
