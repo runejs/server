@@ -1,0 +1,43 @@
+{
+    "id": "gawain_why_soup",
+    "entry": {
+        "after": {
+            "beat": "gawain_lancelot_dent",
+            "option": "soup"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "It came with soup. A hermit was eating out of it when I found it. Leek, I think. Possibly barley."
+        },
+        {
+            "who": "npc",
+            "emote": "WONDERING",
+            "text": "I haven't liked to tip it out. If the grail is holy, the soup's been in it all week. That might make it holy too."
+        },
+        {
+            "who": "player",
+            "emote": "SKEPTICAL",
+            "text": "It's been in there all week?"
+        },
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "It's held up very well. Better than my forehead, at any rate."
+        }
+    ],
+    "options": [
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "Get well soon, Sir Gawain.",
+            "end": true
+        }
+    ]
+}

@@ -13,6 +13,11 @@ jest.mock('@engine/world/map/object-footprint', () => {
     };
 });
 
+// Every object is open to approach from all sides
+jest.mock('@server/game/game-server', () => ({
+    filestore: { configStore: { objectStore: { getObject: () => ({ rendering: { face: 0 } }) } } },
+}));
+
 /**
  * An actor over a real tick queue and delay manager that can be walked by hand, with the interaction ticked
  * after movement, as `Actor.tick()` does.
@@ -33,13 +38,35 @@ function createInteractionHarness() {
             steps.push(new Position(from.x, y, from.level));
         }
     });
+    /**
+     * Routes to the nearest tile the reach test accepts, looking along the actor's row and column.
+     */
+    const walkToReach = jest.fn((isReached: (x: number, y: number) => boolean) => {
+        steps.length = 0;
+        const from = actor.position;
+        for (let distance = 1; distance <= 16; distance++) {
+            for (const [dx, dy] of [
+                [0, distance],
+                [0, -distance],
+                [distance, 0],
+                [-distance, 0],
+            ]) {
+                if (isReached(from.x + dx, from.y + dy)) {
+                    steps.push(new Position(from.x + dx, from.y + dy, from.level));
+                    return true;
+                }
+            }
+        }
+        return false;
+    });
+    const tileFlags = jest.fn((_x: number, _y: number, _level: number) => 0);
     const face = jest.fn();
     const clearFaceActor = jest.fn();
     const sendMessage = jest.fn();
 
     const actor = Object.assign(harness.actor, {
         position: new Position(3200, 3200, 0),
-        pathfinding: { walkTo, canMoveTo },
+        pathfinding: { walkTo, walkToReach, tileFlags, canMoveTo },
         face,
         clearFaceActor,
         sendMessage,
@@ -87,7 +114,7 @@ function createInteractionHarness() {
         return run;
     };
 
-    return { ...harness, actor, interaction, advance, start, walkTo, canMoveTo, face, clearFaceActor, sendMessage, steps };
+    return { ...harness, actor, interaction, advance, start, walkTo, walkToReach, canMoveTo, face, clearFaceActor, sendMessage, steps };
 }
 
 describe('an interaction', () => {
@@ -332,24 +359,36 @@ describe('an interaction', () => {
         });
     });
 
-    describe('with a wide object whose anchor cannot be routed to', () => {
+    describe('with a wide object', () => {
+        // Five tiles wide and two deep, as the mocked footprint has every object
         const station = { objectId: 12163, x: 3200, y: 3204, level: 0, type: 10, orientation: 0 } as LandscapeObject;
 
-        beforeEach(() => {
-            harness.walkTo.mockImplementation((destination: Position) => {
-                harness.steps.length = 0;
-                if (destination.y === 3204) {
-                    return;
-                }
-                harness.steps.push(new Position(destination.x, destination.y, destination.level));
-            });
-        });
-
-        it('should route to a tile beside the footprint instead', () => {
+        it('should route to a tile beside the footprint, not its anchor', () => {
             harness.start({ target: { kind: 'object', object: station, position: new Position(3200, 3204, 0) } });
 
-            expect(harness.walkTo).toHaveBeenLastCalledWith(new Position(3200, 3203, 0), expect.anything());
-            expect(harness.steps).toHaveLength(1);
+            expect(harness.walkTo).not.toHaveBeenCalled();
+            expect(harness.walkToReach).toHaveBeenCalled();
+            expect(harness.steps).toEqual([new Position(3200, 3203, 0)]);
+        });
+
+        it('should not count a corner of it as reached', () => {
+            Object.assign(harness.actor, { position: new Position(3199, 3203, 0) });
+            const run = harness.start({ target: { kind: 'object', object: station, position: new Position(3200, 3204, 0) } });
+
+            expect(run).not.toHaveBeenCalled();
+            expect(harness.walkToReach).toHaveBeenCalled();
+        });
+    });
+
+    describe('with a door', () => {
+        // Closing the north edge of its tile
+        const door = { objectId: 1533, x: 3200, y: 3204, level: 0, type: 0, orientation: 1 } as LandscapeObject;
+
+        it('should route onto its tile rather than stop a tile short', () => {
+            const run = harness.start({ target: { kind: 'object', object: door, position: new Position(3200, 3204, 0) } });
+
+            expect(run).not.toHaveBeenCalled();
+            expect(harness.steps).toEqual([new Position(3200, 3204, 0)]);
         });
     });
 

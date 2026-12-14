@@ -1,0 +1,48 @@
+{
+    "id": "arthur_coconut_source",
+    "entry": {
+        "after": {
+            "beat": "arthur_coconuts",
+            "option": "source"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "A swallow brought them. Or two swallows, with a length of string between them. The knights are still arguing about which."
+        },
+        {
+            "who": "npc",
+            "emote": "SAD",
+            "text": "It took Sir Bors a whole winter's debate to settle the weight a swallow can carry. We never settled the sort of swallow."
+        },
+        {
+            "who": "player",
+            "emote": "SKEPTICAL",
+            "text": "That doesn't seem likely."
+        },
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "Nothing in Camelot seems likely this week. I have three Holy Grails and no lunch. Now, about those grails."
+        }
+    ],
+    "options": [
+        {
+            "id": "three",
+            "text": "Tell me about the grails.",
+            "goto": "arthur_three"
+        },
+        {
+            "id": "help",
+            "text": "I could help you work out which one is real.",
+            "goto": "arthur_accept"
+        },
+        {
+            "id": "bye",
+            "text": "I'll leave you to your lunch.",
+            "end": true
+        }
+    ]
+}

@@ -21,6 +21,9 @@ describe('furniture', () => {
         "It's full of books, but none of them look very interesting.",
     ];
 
+    // An open tile in the first-floor hall, clear on every side
+    const OPEN_SACKS = { x: 2754, y: 3515, level: 1 };
+
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -60,6 +63,8 @@ describe('furniture', () => {
         };
         actionHookMap.object_interaction!.push(pinned);
 
+        // Camelot's own sacks are walled in, so a sack is set down in the open on the same floor to search
+        scene.spawnObject({ id: 365, at: OPEN_SACKS, orientation: 0 });
         scene.placePlayer({ at: { x: 2759, y: 3516, level: 1 } });
         ({ player, time } = await scene.begin());
 
@@ -67,7 +72,9 @@ describe('furniture', () => {
         await standAt(2763, 3516, 1);
         results.pinnedBookcase = await use(380, PINNED_BOOKCASE.x, PINNED_BOOKCASE.y, 'Search');
         await standAt(2767, 3497, 1);
-        results.sacks = await use(365, 2768, 3496, 'Search');
+        results.walledInSacks = await use(365, 2768, 3496, 'Search');
+        await standAt(OPEN_SACKS.x, OPEN_SACKS.y - 2, 1);
+        results.sacks = await use(365, OPEN_SACKS.x, OPEN_SACKS.y, 'Search');
 
         await standAt(2765, 3497, 1);
         results.wardrobeOpen = await use(388, 2765, 3496, 'Open');
@@ -107,6 +114,11 @@ describe('furniture', () => {
 
     it('finds nothing in the sacks', () => {
         expect(results.sacks).toEqual(["There's nothing interesting in these sacks."]);
+    });
+
+    it("cannot reach Camelot's sacks, walled in on three sides and a broom on the fourth", () => {
+        // Only a corner touches them, and an object is not used across a corner
+        expect(results.walledInSacks).toEqual(["I can't reach that!"]);
     });
 
     it('finds nothing in a crate, vegetables included', () => {

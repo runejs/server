@@ -1,10 +1,29 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { WNES, directionData } from '@engine/world/direction';
+import type { WorldInstance } from '@engine/world/instances';
+import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
+interface DoorConfig {
+    closed: number;
+    open: number;
+    hinge: 'LEFT' | 'RIGHT';
+    /**
+     * A gate creaks rather than a door's knock when it swings.
+     */
+    gate?: boolean;
+}
+
+/**
+ * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
+ * scripts give `loc_del` and `loc_add`, five minutes.
+ */
+export const DOOR_RESET_TICKS = 500;
+
 // @TODO move to yaml config
-const doors = [
+const doors: DoorConfig[] = [
     {
         closed: 1530,
         open: 1531,
@@ -51,7 +70,52 @@ const doors = [
         open: 13002,
         hinge: 'RIGHT',
     },
+    {
+        // The wrought-iron double gates, Camelot's main gate among them: two leaves, each turning about its own
+        // hinge like a double door's (2004Scape's loc_1557 and fencegate_l)
+        closed: 1557,
+        open: 1560,
+        hinge: 'LEFT',
+        gate: true,
+    },
+    {
+        closed: 1558,
+        open: 1561,
+        hinge: 'RIGHT',
+        gate: true,
+    },
 ];
+
+/**
+ * The latest swing of each door that is not as the map has it, by the tile the map has it on, so that only the
+ * latest swing's timer swings it back.
+ */
+const swings = new Map<string, number>();
+let lastSwing = 0;
+
+const swingKey = (instance: WorldInstance, door: LandscapeObject): string => `${instance.instanceId}:${door.x},${door.y},${door.level}`;
+
+/**
+ * Swings a door back the way the map has it once it has stood moved for {@link DOOR_RESET_TICKS}, unless it was
+ * moved again meanwhile.
+ */
+const swingBackLater = async (instance: WorldInstance, original: LandscapeObject, moved: LandscapeObject): Promise<void> => {
+    const key = swingKey(instance, original);
+    const swing = ++lastSwing;
+    swings.set(key, swing);
+    await schedule(DOOR_RESET_TICKS);
+    if (swings.get(key) !== swing) {
+        return;
+    }
+    swings.delete(key);
+    const { mods } = instance.getTileModifications(new Position(moved.x, moved.y, moved.level));
+    const stillMoved = mods.spawnedObjects.some(
+        object => object.objectId === moved.objectId && object.x === moved.x && object.y === moved.y && object.level === moved.level,
+    );
+    if (stillMoved) {
+        instance.toggleGameObjects(original, moved, true);
+    }
+};
 
 const leftHingeDir: { [key: string]: string } = {
     NORTH: 'WEST',
@@ -98,9 +162,21 @@ export const action: objectInteractionActionHandler = ({ player, object: door, p
         orientation: directionData[endDir].rotation,
     };
 
-    player.instance.toggleGameObjects(replacementDoor, door, !cacheOriginal);
-    // 70 = close gate, 71 = open gate, 62 = open door, 60 = close door
-    player.playSound(opening ? soundIds.openDoor : soundIds.closeDoor, 7);
+    const instance = player.instance;
+    instance.toggleGameObjects(replacementDoor, door, !cacheOriginal);
+    if (cacheOriginal) {
+        // Swung away from the way the map has it: it swings back by itself
+        swingBackLater(instance, door, replacementDoor);
+    } else {
+        // Swung back the way the map has it: any swing back still pending is moot
+        swings.delete(swingKey(instance, replacementDoor));
+    }
+
+    if (doorConfig.gate) {
+        player.playSound(opening ? soundIds.openGate : soundIds.closeGate, 7);
+    } else {
+        player.playSound(opening ? soundIds.openDoor : soundIds.closeDoor, 7);
+    }
 };
 
 export default {

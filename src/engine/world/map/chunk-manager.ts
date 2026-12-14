@@ -27,6 +27,11 @@ export class Tile {
     }
 }
 
+/**
+ * How many chunks either way of a player's own their client is kept in step with.
+ */
+export const SURROUNDING_CHUNK_RADIUS = 2;
+
 export interface MapRegion {
     objects: LandscapeObject[];
     mapFile: MapFile;
@@ -147,8 +152,8 @@ export class ChunkManager {
         const mainY = chunk.position.y;
         const level = chunk.position.level;
 
-        for (let x = mainX - 2; x <= mainX + 2; x++) {
-            for (let y = mainY - 2; y <= mainY + 2; y++) {
+        for (let x = mainX - SURROUNDING_CHUNK_RADIUS; x <= mainX + SURROUNDING_CHUNK_RADIUS; x++) {
+            for (let y = mainY - SURROUNDING_CHUNK_RADIUS; y <= mainY + SURROUNDING_CHUNK_RADIUS; y++) {
                 chunks.push(this.getChunk({ x, y, level }));
             }
         }

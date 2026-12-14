@@ -371,9 +371,7 @@ export class CollisionMap {
         x -= this._insetX;
         y -= this._insetY;
 
-        if (this._adjacency[x][y] === null) {
-            this._adjacency[x][y] = 0;
-        }
+        this.ensureTile(x, y);
 
         if (mark) {
             // @ts-ignore
@@ -412,9 +410,7 @@ export class CollisionMap {
         }
 
         if (!outOfBounds) {
-            if (this._adjacency[x][y] === null) {
-                this._adjacency[x][y] = 0;
-            }
+            this.ensureTile(x, y);
 
             // @ts-ignore
             this._adjacency[x][y] |= flag;
@@ -441,13 +437,26 @@ export class CollisionMap {
         }
 
         if (!outOfBounds) {
-            if (this._adjacency[x][y] === null) {
-                this._adjacency[x][y] = 0;
-            }
+            this.ensureTile(x, y);
 
             // @ts-ignore
             this._adjacency[x][y] &= 0xffffff - flag;
         }
+    }
+
+    /**
+     * Readies a tile to be changed. An instance's map holds only the tiles the instance has changed, each standing
+     * in for the world map's tile, so a tile it changes for the first time starts from the world map's flags:
+     * opening a door must not take away the other walls and objects on the tiles it touches.
+     */
+    private ensureTile(x: number, y: number): void {
+        if (this._adjacency[x][y] !== null) {
+            return;
+        }
+        const worldMap = this.instance
+            ? activeWorld.chunkManager.getChunk({ x: this.x, y: this.y, level: this.heightLevel }).collisionMap
+            : null;
+        this._adjacency[x][y] = worldMap?._adjacency[x][y] ?? 0;
     }
 
     public getSiblingCollisionMap(offsetX: number, offsetY: number): CollisionMap | null {

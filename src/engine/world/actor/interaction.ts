@@ -3,7 +3,7 @@ import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
-import { objectFootprint, tilesAround } from '@engine/world/map/object-footprint';
+import { reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -291,6 +291,9 @@ export class Interaction {
             return reach(this.actor, target);
         }
         if (target.kind === 'object') {
+            if (distance === 1) {
+                return this.reachesObject(target.object);
+            }
             return this.actor.position.withinInteractionDistance(target.object, distance);
         }
 
@@ -397,19 +400,27 @@ export class Interaction {
         }
 
         this.actor.walkingQueue.clear();
-        this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius });
-        if (target.kind !== 'object' || this.actor.walkingQueue.moving()) {
+        if (target.kind === 'object' && current.distance === 1) {
+            // To the nearest tile the object is used from, as the game routes a click on it
+            const { object } = target;
+            this.actor.pathfinding.walkToReach(
+                (x, y) => reachesObject((fromX, fromY) => this.actor.pathfinding.tileFlags(fromX, fromY, object.level), { x, y }, object),
+                searchRadius,
+            );
             return;
         }
+        this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius });
+    }
 
-        // No route ends at the anchor of an object whose footprint boxes it in; route to a tile beside it instead
-        const beside = tilesAround(objectFootprint(target.object), this.actor.position).map(tile => {
-            const position = destination.copy();
-            position.x = tile.x;
-            position.y = tile.y;
-            return position;
-        });
-        this.walkToOneOf(beside, searchRadius);
+    /**
+     * Whether the actor stands where the object is used from.
+     */
+    private reachesObject(object: LandscapeObject): boolean {
+        const { position, pathfinding } = this.actor;
+        if (position.level !== object.level) {
+            return false;
+        }
+        return reachesObject((x, y) => pathfinding.tileFlags(x, y, object.level), position, object);
     }
 
     /**

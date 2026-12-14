@@ -92,13 +92,13 @@ describe('Camelot and Keep Le Faye doors', () => {
 
     it("keeps Merlin's workshop shut", () => {
         expect(results.merlinsDoor).toEqual(["The door won't open."]);
-        expect(results.stillAt).toEqual({ x: 2763, y: 3503, level: 1 });
+        // Tried from the doorway: the door closes the east edge of its tile, and the workshop is across it
+        expect(results.stillAt).toEqual({ x: 2764, y: 3503, level: 1 });
     });
 
     it("lets a quest's player through Merlin's workshop door", () => {
         expect(results.pinnedChat).toEqual([]);
-        expect(results.throughTo).not.toEqual({ x: 2763, y: 3503, level: 1 });
-        expect((results.throughTo as { level: number }).level).toBe(1);
+        expect(results.throughTo).toEqual({ x: 2765, y: 3503, level: 1 });
     });
 
     it('has a door locked tight', () => {
@@ -120,7 +120,8 @@ describe('Camelot and Keep Le Faye doors', () => {
         expect((results.keepFromOutside as string[]).join(' ')).toContain(
             'The door is securely locked. You will have to find another way in.',
         );
-        expect(results.keepOutsideStays).toEqual({ x: 2762, y: 3402, level: 0 });
+        // Tried from the door's own tile, the outer one: the keep is across the edge it closes
+        expect(results.keepOutsideStays).toEqual({ x: 2763, y: 3402, level: 0 });
     });
 
     it('lets people out of Keep Le Faye', () => {

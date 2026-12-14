@@ -1,0 +1,47 @@
+{
+    "id": "gawain_lancelot_dent",
+    "entry": {
+        "after": {
+            "beat": "gawain_before",
+            "option": "who"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "HAPPY",
+            "text": "He did! With his grail. Very well aimed. You have to admire the man's follow-through."
+        },
+        {
+            "who": "player",
+            "emote": "WORRIED",
+            "text": "He hit you with the Holy Grail?"
+        },
+        {
+            "who": "npc",
+            "emote": "GENERIC",
+            "text": "With his grail. Mine is the Holy Grail. I told him so, and he disagreed with my forehead."
+        },
+        {
+            "who": "npc",
+            "emote": "LAUGH",
+            "text": "No hard feelings. I got him back with mine. There was soup in it at the time, which rather took the edge off."
+        }
+    ],
+    "options": [
+        {
+            "id": "soup",
+            "text": "Why was there soup in your grail?"
+        },
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "Get well soon, Sir Gawain.",
+            "end": true
+        }
+    ]
+}
