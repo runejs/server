@@ -35,7 +35,8 @@
         "quests": "node dist/tools/dynamic-quests/cli.js 3>&1 1>&2",
         "quests:mcp": "node dist/tools/dynamic-quests/mcp.js 3>&1 1>&2",
         "typecheck": "tsc -p ./ --noEmit",
-        "cache:build": "node dist/tools/cache-build.js"
+        "cache:build": "node dist/tools/cache-build.js",
+        "saves:migrate": "node dist/tools/save-migrate.js 3>&1 1>&2"
     },
     "repository": {
         "type": "git",

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
+import { itemIdentity } from '@engine/config/config-handler';
 import type { PlayerQuest } from '@engine/config/quest-config';
 import { hasValueNotNull } from '@engine/util/data';
 import type { SkillValue } from '@engine/world/actor/skills';
@@ -8,6 +9,7 @@ import { MusicPlayerLoopMode, MusicPlayerMode } from '@engine/world/sound/music'
 import { logger } from '@runejs/common';
 import { serverConfig } from '@server/game/game-server';
 import type { Player } from './player';
+import { type SavedItem, writeSaveItems } from './saved-items';
 
 /**
  * Where player saves live: the configured path, or the repository default when no config has been loaded.
@@ -67,9 +69,10 @@ export interface PlayerSave {
         address: string;
     };
     appearance: Appearance;
-    inventory: (Item | null)[];
-    bank: (Item | null)[];
-    equipment: (Item | null)[];
+    /** Each item with its key beside its id: the key decides on load. Older saves have ids only. */
+    inventory: (SavedItem | null)[];
+    bank: (SavedItem | null)[];
+    equipment: (SavedItem | null)[];
     skills: SkillValue[];
     settings: PlayerSettings;
     savedMetadata: { [key: string]: any };
@@ -153,7 +156,7 @@ export function savePlayerData(player: Player): boolean {
     };
 
     try {
-        writeFileSync(filePath, JSON.stringify(playerSave, null, 4));
+        writeFileSync(filePath, JSON.stringify(writeSaveItems(playerSave, itemIdentity), null, 4));
         return true;
     } catch (error) {
         logger.error(`Error saving player data for ${player.username}.`);

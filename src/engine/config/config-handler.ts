@@ -28,6 +28,12 @@ import _ from 'lodash';
 export let itemMap: { [key: string]: ItemDetails };
 export let itemGroupMap: Record<string, Record<string, boolean>>;
 export let itemIdMap: { [key: number]: string };
+
+/** Which key an item id is, and which id a key is, for saves; see `saved-items.ts`. */
+export const itemIdentity = {
+    idOf: (key: string): number | undefined => itemMap[key]?.gameId,
+    keyOf: (id: number): string | undefined => itemIdMap[id],
+};
 export let itemRegistry: ItemRegistry;
 
 const itemRegistryPath = (): string => dataPath('config', 'item-registry.json');

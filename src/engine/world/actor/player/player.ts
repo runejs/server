@@ -9,6 +9,7 @@ import {
     findNpc,
     findQuest,
     findSongIdByRegionId,
+    itemIdentity,
     itemMap,
     musicRegions,
     newPlayerKit,
@@ -33,6 +34,7 @@ import { activeWorld } from '@engine/world';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { questPointsFor } from '@engine/world/actor/player/quest';
+import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -1487,23 +1489,27 @@ export class Player extends Actor {
         this.firstTimePlayer = firstTimePlayer;
 
         if (!firstTimePlayer) {
-            if (playerSave.savedMetadata) {
-                this.savedMetadata = playerSave.savedMetadata;
+            const items = readSaveItems(playerSave, itemIdentity);
+            for (const lost of items.unmapped) {
+                logger.warn(
+                    `${this.username}: ${lost.from} slot ${lost.slot} holds ${JSON.stringify(lost.saved)}: ${lost.reason}; kept in ${UNMAPPED}.`,
+                );
             }
+            this.savedMetadata = items.savedMetadata;
             if (typeof playerSave.runEnergy === 'number') {
                 this._runEnergy = Math.max(0, Math.min(FULL_RUN_ENERGY, playerSave.runEnergy));
             }
 
             // Existing player logging in
             this.position = new Position(playerSave.position.x, playerSave.position.y, playerSave.position.level);
-            if (playerSave.inventory && playerSave.inventory.length !== 0) {
-                this.inventory.setAll(playerSave.inventory);
+            if (items.inventory.length !== 0) {
+                this.inventory.setAll(items.inventory);
             }
-            if (playerSave.bank && playerSave.bank.length !== 0) {
-                this.bank.setAll(playerSave.bank);
+            if (items.bank.length !== 0) {
+                this.bank.setAll(items.bank);
             }
-            if (playerSave.equipment && playerSave.equipment.length !== 0) {
-                this.equipment.setAll(playerSave.equipment);
+            if (items.equipment.length !== 0) {
+                this.equipment.setAll(items.equipment);
             }
             if (playerSave.skills && playerSave.skills.length !== 0) {
                 this.skills.values = playerSave.skills;
