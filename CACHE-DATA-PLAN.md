@@ -539,6 +539,13 @@ requirements refuse a player below them.
 
 ### Phase 8: per-item data
 
+**As built (`0897b54b`), where it differs from the text below:** `ItemData` holds `durability` only, the one field
+content uses; charges, finder and inscription are added with the first thing that needs them, rather than shipped
+unused. A per-stack name for a quest is a quest item cloned from another quest item (`"clone": "dq:<quest>/cup"`,
+its own name): its own key and id, sent by the definition packet; nothing else was needed. No "Check" option (2006
+showed a piece's stage, not its points).
+
+
 **Model.** `Item` gains `data?: ItemData`, absent for every existing item:
 `{ durability?: number; charges?: number; finder?: string; inscription?: string }`, closed (unknown fields are
 refused). The client still sees only ids, so **whatever must look different gets its own id**: the server never
