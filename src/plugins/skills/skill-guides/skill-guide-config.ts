@@ -1,4 +1,4 @@
-import { itemMap } from '@engine/config/config-handler';
+import { findItem } from '@engine/config/config-handler';
 import type { ItemDetails } from '@engine/config/item-config';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 
@@ -51,7 +51,8 @@ export async function loadSkillGuideConfigurations(path: string): Promise<SkillG
             const subGuideLines: SkillSubGuide['lines'] = [];
             subGuide.lines.forEach(line => {
                 subGuideLines.push({
-                    item: itemMap[line.item],
+                    // findItem falls back to the first variation, so a base such as rs:meat_pie resolves to rs:meat_pie:0.
+                    item: findItem(line.item) ?? undefined,
                     text: line.text,
                     level: line.level,
                 });
