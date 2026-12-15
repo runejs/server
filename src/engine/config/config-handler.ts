@@ -39,7 +39,10 @@ export let dynamicItems: DynamicItems | null = null;
 /** Opens the ledger at `path` and makes declared items part of the item maps. Again with the same path, a no-op. */
 export const useDynamicItems = (path: string): DynamicItems => {
     if (!dynamicItems || dynamicItemLedgerPath !== path) {
-        dynamicItems = new DynamicItems(DynamicItemLedger.load(path), new ProvisionalItemIds(), itemMap, itemIdMap);
+        dynamicItems = new DynamicItems(DynamicItemLedger.load(path), new ProvisionalItemIds(), () => ({
+            items: itemMap,
+            itemIds: itemIdMap,
+        }));
         dynamicItemLedgerPath = path;
     }
     return dynamicItems;

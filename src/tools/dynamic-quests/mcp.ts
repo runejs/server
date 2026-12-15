@@ -159,6 +159,32 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
     );
 
     server.registerTool(
+        'dq_item',
+        {
+            description:
+                'Keeper: adds one of the quest\'s own items to the saga, or changes one (by `id`): a copy of an existing item, with its own name, examine, colours and options, so only the quest hands it out and only it counts (any steel helm is not Lancelot\'s grail). { "id", "clone": an item key such as rs:steel_med_helm, "name"?, "examine"?, "colours"?: [[from, to]] 16-bit HSL pairs replacing the clone\'s, "options"?: five inventory options with null for none, "value"?, "stackable"?, "weight"?, "wearable"?: false for a wearable clone only to be carried, "as": what it is in the story }. No new models: pick a clone that looks right and recolour it. It exists at once for everyone, with a permanent id; an item\'s clone cannot change once it exists (declare a new one). Beats give it by its id. Written to saga.json and ids.json at once; commit both like a merged beat.',
+            inputSchema: {
+                quest: z.string(),
+                item: z.object({
+                    id: z.string(),
+                    clone: z.string(),
+                    name: z.string().optional(),
+                    examine: z.string().optional(),
+                    colours: z.array(z.tuple([z.number().int(), z.number().int()])).optional(),
+                    textures: z.array(z.tuple([z.number().int(), z.number().int()])).optional(),
+                    options: z.array(z.string().nullable()).optional(),
+                    value: z.number().int().optional(),
+                    stackable: z.boolean().optional(),
+                    weight: z.number().optional(),
+                    wearable: z.boolean().optional(),
+                    as: z.string(),
+                }),
+            },
+        },
+        ({ quest, item }) => call('dq_item', { quest, item }),
+    );
+
+    server.registerTool(
         'dq_reload',
         {
             description:

@@ -5,7 +5,7 @@ import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { TileCoords, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem, findNpc } from '@engine/config/config-handler';
+import { findItem, findNpc, useDynamicItems } from '@engine/config/config-handler';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { questMap } from '@engine/plugins/loader';
 import { activeWorld } from '@engine/world';
@@ -16,6 +16,7 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { type AdminRequest, registerAdminOp } from '@server/admin/admin-server';
+import { logger } from '@runejs/common';
 import { filestore } from '@server/game/game-server';
 import { fightOf } from '../../bosses/boss-fight';
 import { loadBosses, reloadBosses } from '../../bosses/boss-registry';
@@ -28,10 +29,10 @@ import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe
 import { type FrontierSink, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests } from './registry';
 import { conditionHolds } from './rules';
-import type { Trigger } from './schema';
+import { type Beat, type Trigger, isOwnItem } from './schema';
 import { type FrontierRecord, QuestService, questFolder } from './service';
 import { currentAct, questState } from './state';
-import type { DynamicQuest } from './store';
+import { type DynamicQuest, dynamicQuestRoot } from './store';
 import { turnedCastMember } from './turned';
 
 /**
@@ -52,6 +53,12 @@ const findOnline = (username: string): Player | null => activeWorld?.findPlayer(
 const castMemberNear = (player: Player, npcKey: string): Npc | null =>
     activeWorld.npcList.find(npc => npc && npc.key === npcKey && npc.position.withinInteractionDistance(player.position, HAIL_DISTANCE)) ??
     null;
+
+/**
+ * The quests' own items. Their permanent ids are in `ids.json` beside the quest folders: the canon volume on the host,
+ * committed here with the quests that declare them.
+ */
+const questItems = useDynamicItems(join(dynamicQuestRoot(), 'ids.json'));
 
 const service = new QuestService(loadDynamicQuests(), stagingRoot(), configCatalog, {
     conditionsFor: (username, quest) => {
@@ -460,8 +467,12 @@ registerAdminOp('dq_staged', () => service.staged());
 registerAdminOp('dq_merge', request => ({ errors: service.merge(text(request, 'quest'), text(request, 'player'), text(request, 'beat')) }));
 registerAdminOp('dq_reject', request => {
     service.reject(text(request, 'quest'), text(request, 'player'), text(request, 'beat'), text(request, 'reason'));
+    // Items only the rejected beat brought in stop existing.
+    refreshHooks();
     return { rejected: request.beat };
 });
+/** The keeper adds or changes one of a quest's own items in its saga. */
+registerAdminOp('dq_item', request => ({ errors: service.setItem(text(request, 'quest'), request.item) }));
 registerAdminOp('dq_plant', request => service.plant(text(request, 'quest'), text(request, 'player'), request.beat));
 registerAdminOp('dq_supersede', request => ({ errors: service.supersede(text(request, 'quest'), request.beat) }));
 /** For the director: how many observations of each quest wait on the keeper. */
@@ -501,10 +512,53 @@ registerAdminOp('dq_home', request => ({
 }));
 /** Reads the quest folders and the boss files again: hand edits, or commits pulled from elsewhere, with no restart. */
 registerAdminOp('dq_reload', () => {
+    // A canon pull or push may have rewritten the ledger: what it holds now is merged in, never forgotten.
+    questItems.ledger.reload();
     reloadBosses();
     bossSummaries = null;
     return { reloaded: service.reload(loadDynamicQuests()) };
 });
+
+/**
+ * Makes the server's items match the quests: every own item in canon (the saga's and merged beats') with its
+ * permanent id, every one a staged beat brings in with a provisional id until it is merged, and none that no saga or
+ * staged beat declares any more (a rejected draft's).
+ */
+const syncQuestItems = (quests: DynamicQuest[], staged: { quest: DynamicQuest; beat: Beat }[]): void => {
+    const wanted = new Map<string, { quest: DynamicQuest; declaration: ReturnType<DynamicQuest['itemDeclaration']>; canon: boolean }>();
+    for (const quest of quests) {
+        for (const item of quest.items().filter(isOwnItem)) {
+            wanted.set(quest.ownItemKey(item.id), { quest, declaration: quest.itemDeclaration(item), canon: true });
+        }
+    }
+    for (const { quest, beat } of staged) {
+        for (const item of beat.items ?? []) {
+            const key = quest.ownItemKey(item.id);
+            if (!wanted.has(key)) {
+                wanted.set(key, { quest, declaration: quest.itemDeclaration(item), canon: false });
+            }
+        }
+    }
+    // A quest item may be a copy of another of the quest's items, declared in any order: declare what can be until
+    // nothing more can.
+    let pending = [...wanted.values()];
+    while (pending.length > 0) {
+        const left = pending.filter(({ declaration, canon }) => questItems.declare(declaration, canon).problems.length > 0);
+        if (left.length === pending.length) {
+            for (const { quest, declaration, canon } of left) {
+                const problems = questItems.declare(declaration, canon).problems;
+                logger.warn(`[dynamic quests] ${quest.id}: ${declaration.key} does not exist: ${problems.join('; ')}`);
+            }
+            break;
+        }
+        pending = left;
+    }
+    for (const key of questItems.keys()) {
+        if (!wanted.has(key)) {
+            questItems.withdraw(key);
+        }
+    }
+};
 
 /** Refills what the hooks listen for from canon and staged beats, and registers sagas that arrived since boot. */
 const refreshHooks = (): void => {
@@ -522,6 +576,10 @@ const refreshHooks = (): void => {
     ];
 
     refill(castKeys, new Set(quests.flatMap(quest => quest.saga.cast.map(member => member.npc))));
+    syncQuestItems(
+        quests,
+        service.staged().flatMap(file => (byId.get(file.quest) ? [{ quest: byId.get(file.quest)!, beat: file.beat }] : [])),
+    );
 
     const items = new Set<number>();
     const objects = new Set<number>();

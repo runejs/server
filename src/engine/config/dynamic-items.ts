@@ -259,12 +259,27 @@ export class DynamicItems {
     private readonly declared = new Map<string, DynamicItemDeclaration>();
     private readonly listeners: ((item: ItemDetails, previousId?: number) => void)[] = [];
 
+    /**
+     * @param maps The server's item maps, read at every use: the config handler replaces them when configs reload.
+     */
     public constructor(
         public readonly ledger: DynamicItemLedger,
         private readonly provisional: ProvisionalItemIds,
-        private readonly items: Record<string, ItemDetails>,
-        private readonly itemIds: Record<number, string>,
+        private readonly maps: () => { items: Record<string, ItemDetails>; itemIds: Record<number, string> },
     ) {}
+
+    private get items(): Record<string, ItemDetails> {
+        return this.maps().items;
+    }
+
+    private get itemIds(): Record<number, string> {
+        return this.maps().itemIds;
+    }
+
+    /** The keys declared so far. */
+    public keys(): string[] {
+        return [...this.declared.keys()];
+    }
 
     public onChange(listener: (item: ItemDetails, previousId?: number) => void): void {
         this.listeners.push(listener);
@@ -309,7 +324,11 @@ export class DynamicItems {
         const id = canon
             ? this.ledger.allocate(declaration.key)
             : (this.ledger.idOf(declaration.key) ?? this.provisional.allocate(declaration.key));
-        const previousId = this.items[declaration.key]?.gameId;
+        const current = this.items[declaration.key];
+        if (current?.gameId === id && JSON.stringify(this.declared.get(declaration.key)) === JSON.stringify(declaration)) {
+            return { item: current, problems: [] };
+        }
+        const previousId = current?.gameId;
         if (previousId !== undefined && previousId !== id) {
             delete this.itemIds[previousId];
         }

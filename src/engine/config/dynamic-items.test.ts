@@ -11,6 +11,7 @@ import {
     encodeDynamicItem,
     resolveDynamicItem,
 } from './dynamic-items';
+import { readSaveItems, writeSaveItems } from '@engine/world/actor/player/saved-items';
 import { type ItemDetails, loadItemConfigurations } from './item-config';
 import { ItemRegistry } from './item-registry';
 
@@ -122,7 +123,10 @@ describe('items added while the server runs', () => {
             const copyItems = { ...items };
             const copyIds = { ...itemIds };
             return {
-                dynamic: new DynamicItems(DynamicItemLedger.load(join(dir, 'ids.json')), new ProvisionalItemIds(), copyItems, copyIds),
+                dynamic: new DynamicItems(DynamicItemLedger.load(join(dir, 'ids.json')), new ProvisionalItemIds(), () => ({
+                    items: copyItems,
+                    itemIds: copyIds,
+                })),
                 copyItems,
                 copyIds,
             };
@@ -153,6 +157,15 @@ describe('items added while the server runs', () => {
             ]);
         });
 
+        it('declared again unchanged, change nothing and tell nobody', () => {
+            const { dynamic } = fresh();
+            let told = 0;
+            dynamic.onChange(() => told++);
+            const first = dynamic.declare(GRAIL, true).item;
+            expect(dynamic.declare({ ...GRAIL }, true).item).toBe(first);
+            expect(told).toBe(1);
+        });
+
         it('that never became canon can be withdrawn; canon ones cannot', () => {
             const { dynamic, copyItems } = fresh();
             dynamic.declare({ ...GRAIL, key: 'dq:test/draft' }, false);
@@ -168,6 +181,34 @@ describe('items added while the server runs', () => {
             dynamic.declare(GRAIL, true);
             expect(dynamic.declare({ ...GRAIL, name: 'A polished helmet' }, true).item!.name).toBe('A polished helmet');
             expect(dynamic.declare({ ...GRAIL, clone: 'rs:bowl' }, true).problems.join()).toMatch(/cannot change/);
+        });
+
+        it('held under a provisional id when a player logs out, come back under the permanent id after the merge', () => {
+            const { dynamic, copyItems, copyIds } = fresh();
+            const identity = { idOf: (key: string) => copyItems[key]?.gameId, keyOf: (id: number) => copyIds[id] };
+            const staged = dynamic.declare(GRAIL, false).item!;
+            const saved = writeSaveItems(
+                { inventory: [{ itemId: staged.gameId, amount: 1 }], bank: [], equipment: [], savedMetadata: {} },
+                identity,
+            );
+            expect(saved.inventory[0]).toEqual({ itemId: PROVISIONAL_ITEM_IDS.first, amount: 1, key: GRAIL.key });
+
+            dynamic.declare(GRAIL, true);
+            expect(readSaveItems(saved, identity).inventory).toEqual([{ itemId: DYNAMIC_ITEM_IDS.first, amount: 1 }]);
+        });
+
+        it('withdrawn before the merge, are kept in the save as unmapped, not lost', () => {
+            const { dynamic, copyItems, copyIds } = fresh();
+            const identity = { idOf: (key: string) => copyItems[key]?.gameId, keyOf: (id: number) => copyIds[id] };
+            const staged = dynamic.declare(GRAIL, false).item!;
+            const saved = writeSaveItems(
+                { inventory: [{ itemId: staged.gameId, amount: 1 }], bank: [], equipment: [], savedMetadata: {} },
+                identity,
+            );
+            dynamic.withdraw(GRAIL.key);
+            const read = readSaveItems(saved, identity);
+            expect(read.inventory).toEqual([null]);
+            expect(read.unmapped.map(item => item.saved.key)).toEqual([GRAIL.key]);
         });
 
         it('are refused with reasons before any id is spent', () => {

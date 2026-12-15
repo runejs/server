@@ -4,7 +4,7 @@ import { join } from 'path';
 import { z } from 'zod';
 import type { Frontier } from './play';
 import type { LoadedQuest } from './registry';
-import { Area, Beat, type Condition, Home, type World } from './schema';
+import { Area, Beat, type Condition, Home, OwnSagaItem, type World } from './schema';
 import type { DynamicQuestState } from './state';
 import { DynamicQuest } from './store';
 import { type Finding, type QuestCatalog, validateQuest, validateWorld } from './validate';
@@ -443,6 +443,45 @@ export class QuestService {
             homes.push(parsed.data);
         }
         return this.writeWorld(loaded, { ...loaded.world, homes });
+    }
+
+    /**
+     * The keeper adds one of the quest's own items to the saga, or changes one (`id` names it): a copy of an existing
+     * item with its own name, examine, colours and options. Written to `saga.json` at once; the item exists, with a
+     * permanent id, as soon as this returns without errors.
+     */
+    public setItem(questId: string, input: unknown): Finding[] {
+        const loaded = this.requireQuest(questId);
+        const parsed = OwnSagaItem.safeParse(input);
+        if (!parsed.success) {
+            return parsed.error.issues.map(issue => ({
+                severity: 'error' as const,
+                where: `item.${issue.path.join('.') || '(root)'}`,
+                message: issue.message,
+            }));
+        }
+        const item = parsed.data;
+        const inBeat = loaded.quest.list.some(beat => beat.items?.some(candidate => candidate.id === item.id));
+        if (inBeat) {
+            return [
+                { severity: 'error', where: `item.id`, message: `${item.id} was brought in by a beat; change it there (dq_supersede)` },
+            ];
+        }
+        const items = loaded.quest.saga.items.some(candidate => candidate.id === item.id)
+            ? loaded.quest.saga.items.map(candidate => (candidate.id === item.id ? item : candidate))
+            : [...loaded.quest.saga.items, item];
+        const saga = { ...loaded.quest.saga, items };
+        const quest = new DynamicQuest(saga, [...loaded.quest.list]);
+        const errors = validateQuest(quest, this.catalog).filter(finding => finding.severity === 'error');
+        if (errors.length > 0) {
+            return errors;
+        }
+
+        writeFileSync(join(loaded.directory, 'saga.json'), `${JSON.stringify(saga, null, 4)}\n`);
+        this.canon.set(questId, { ...loaded, quest });
+        this.forget(questId);
+        this.hooks.canonChanged?.();
+        return [];
     }
 
     public reload(quests: LoadedQuest[]): string[] {

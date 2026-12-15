@@ -722,3 +722,104 @@ describe('quest worlds', () => {
         expect(loaded.problems[0]).toContain('world.json: areas.0.description');
     });
 });
+
+describe("the quest's own items", () => {
+    const own = { id: 'cup', clone: 'rs:bucket', name: "Bedwyr's cup", examine: 'Plain, and very old.', as: 'the lost cup' };
+    const withCup: Saga = { ...saga, items: [...saga.items, own] };
+    const giveCup = beat({
+        id: 'cup_found',
+        entry: { on: { talk: 'thief' }, acts: [1] },
+        effects: [{ give: 'cup' }],
+    });
+
+    test('are named by the quest: a local id stands for <quest id>/<id>, a plain item for its own key', () => {
+        const quest = new DynamicQuest(withCup, [...beats, giveCup]);
+        expect(quest.itemKey('cup')).toBe('dq:test_grail/cup');
+        expect(quest.itemKey('shard')).toBe('rs:test_shard');
+        expect(quest.itemDeclaration(own)).toEqual({
+            key: 'dq:test_grail/cup',
+            clone: 'rs:bucket',
+            name: "Bedwyr's cup",
+            examine: 'Plain, and very old.',
+        });
+        expect(validateQuest(quest, catalog).filter(finding => finding.severity === 'error')).toEqual([]);
+    });
+
+    test('are counted only as themselves: the clone does not stand in for them', () => {
+        const quest = new DynamicQuest(withCup, [...beats, giveCup]);
+        const actor = fakeActor({ 'rs:bucket': 1 });
+        expect(conditionHolds(quest, freshState(), actor, { hasItem: 'cup' })).toBe(false);
+        applyEffects(quest, freshState(), actor, [{ give: 'cup' }]);
+        expect(conditionHolds(quest, freshState(), actor, { hasItem: 'cup' })).toBe(true);
+        expect(actor.itemAmount('rs:bucket')).toBe(1);
+    });
+
+    test('must be copies of something that exists, with one id each; a plain item is flagged', () => {
+        const broken: Saga = { ...saga, items: [...saga.items, { ...own, clone: 'rs:nothing' }] };
+        const errors = validateQuest(new DynamicQuest(broken, beats), catalog).filter(finding => finding.severity === 'error');
+        expect(errors.map(finding => finding.message)).toContain('rs:nothing is not an item to clone');
+
+        const twice = new DynamicQuest(withCup, [...beats, { ...giveCup, items: [{ ...own }] }]);
+        expect(validateQuest(twice, catalog).map(finding => finding.message)).toContain(
+            "cup is declared twice; a saga item's id names one item",
+        );
+
+        const warnings = validateQuest(new DynamicQuest(saga, beats), catalog).filter(finding => finding.severity === 'warning');
+        expect(warnings.map(finding => finding.where)).toContain('items.shard');
+    });
+
+    test('a staged beat brings its items in for its own player, and for everyone when merged', () => {
+        const root = mkdtempSync(join(tmpdir(), 'dq-items-'));
+        const questDirectory = join(root, 'quest');
+        mkdirSync(join(questDirectory, 'beats'), { recursive: true });
+        const service = new QuestService(
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory, world: emptyWorld() }],
+            join(root, 'staging'),
+            catalog,
+        );
+        const record = service.reached(
+            'alice',
+            { quest: saga.id, kind: 'option', beat: 'offer', option: 'horse' },
+            { act: 1, flags: [], journal: [], played: ['offer', 'accepted'] },
+            'waiting',
+        );
+        const answer: Beat = {
+            id: 'horse_answer',
+            entry: { after: { beat: 'offer', option: 'horse' } },
+            lines: [{ who: 'npc', text: 'Take this coconut shell. It is the closest thing to a horse in Camelot.' }],
+            effects: [{ give: 'coconut' }],
+            items: [{ id: 'coconut', clone: 'rs:bucket', name: 'Coconut shell', as: 'half of the sound of a horse' }],
+        };
+        expect(service.stage(record.id, answer).errors).toEqual([]);
+        expect(service.questFor('alice', saga.id).itemKey('coconut')).toBe('dq:test_grail/coconut');
+        expect(service.questFor('bob', saga.id).sagaItem('coconut')).toBeUndefined();
+
+        expect(service.merge(saga.id, 'alice', 'horse_answer')).toEqual([]);
+        expect(service.questFor('bob', saga.id).sagaItem('coconut')).toBeDefined();
+    });
+
+    test('the keeper adds one to the saga, written to saga.json, and cannot take over one a beat brought in', () => {
+        const root = mkdtempSync(join(tmpdir(), 'dq-items-'));
+        const questDirectory = join(root, 'quest');
+        mkdirSync(join(questDirectory, 'beats'), { recursive: true });
+        const fromBeat = beat({
+            id: 'gift',
+            entry: { on: { talk: 'thief' }, acts: [2] },
+            items: [{ id: 'ring', clone: 'rs:bucket', as: 'a ring' }],
+        });
+        const service = new QuestService(
+            [{ quest: new DynamicQuest(saga, [...beats, fromBeat]), directory: questDirectory, world: emptyWorld() }],
+            join(root, 'staging'),
+            catalog,
+        );
+        expect(service.setItem(saga.id, own)).toEqual([]);
+        const written = JSON.parse(readFileSync(join(questDirectory, 'saga.json'), 'utf8')) as Saga;
+        expect(written.items.map(item => item.id)).toEqual(['shard', 'cup']);
+        expect(service.questFor('bob', saga.id).itemKey('cup')).toBe('dq:test_grail/cup');
+
+        expect(service.setItem(saga.id, { ...own, name: 'A very old cup' })).toEqual([]);
+        expect((JSON.parse(readFileSync(join(questDirectory, 'saga.json'), 'utf8')) as Saga).items).toHaveLength(2);
+        expect(service.setItem(saga.id, { id: 'ring', clone: 'rs:bucket', as: 'mine now' })[0].message).toContain('brought in by a beat');
+        expect(service.setItem(saga.id, { id: 'bad', clone: 'rs:nothing', as: 'x' })[0].message).toContain('not an item to clone');
+    });
+});

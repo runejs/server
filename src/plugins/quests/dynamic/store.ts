@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
-import { Beat, type CastMember, type Condition, Saga, type SagaItem, type Trigger, World } from './schema';
+import type { DynamicItemDeclaration } from '@engine/config/dynamic-items';
+import { Beat, type CastMember, type Condition, type OwnSagaItem, Saga, type SagaItem, type Trigger, World, isOwnItem } from './schema';
 
 /**
  * One dynamic quest as loaded from `data/quests/dynamic/<name>/`: the saga, and its beats indexed by where they are
@@ -106,13 +107,33 @@ export class DynamicQuest {
         return this.saga.cast.find(member => member.npc === npcKey);
     }
 
+    /** The quest's items: the saga's, then those its beats bring in, in beat order. */
+    public items(): SagaItem[] {
+        return [...this.saga.items, ...this.list.flatMap(beat => beat.items ?? [])];
+    }
+
     public sagaItem(id: string): SagaItem | undefined {
-        return this.saga.items.find(item => item.id === id);
+        return this.items().find(item => item.id === id);
+    }
+
+    /** The key of one of the quest's own items: the quest's id, a slash, the item's local id. */
+    public ownItemKey(id: string): string {
+        return `${this.saga.id}/${id}`;
     }
 
     /** The config key an item reference stands for: a saga item's key, or the reference itself. */
     public itemKey(ref: string): string {
-        return this.sagaItem(ref)?.item ?? ref;
+        const item = this.sagaItem(ref);
+        if (!item) {
+            return ref;
+        }
+        return isOwnItem(item) ? this.ownItemKey(item.id) : item.item;
+    }
+
+    /** One of the quest's own items as the server declares it. */
+    public itemDeclaration(item: OwnSagaItem): DynamicItemDeclaration {
+        const { id, as: _as, ...looks } = item;
+        return { key: this.ownItemKey(id), ...looks };
     }
 
     /**
