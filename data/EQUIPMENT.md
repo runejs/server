@@ -64,7 +64,7 @@ items that share the base's server-side fields, used for things like poisoned we
 
 | Field | Type | Read by | Notes |
 |---|---|---|---|
-| `cache` | object | the client, via the built cache | Required on every item. `name`, `value`, `stackable`, `members`, `inventory_options`, `ground_options` (five slots, `null` for empty, never "Hidden"), `model`, `wear`, `colours`, `textures`, `rendering`, `team`, `noted`, `stack_variants`. See `src/engine/config/item-cache-config.ts` for each field's opcode |
+| `cache` | object | the client, via the built cache | Required on every item. `name`, `value`, `stackable`, `members`, `inventory_options`, `ground_options` (five slots, `null` for empty, never "Hidden"), `model`, `wear`, `colours` (the only swap: a 435 item has no texture opcode), `rendering`, `team`, `noted`, `stack_variants`. See `src/engine/config/item-cache-config.ts` for each field's opcode |
 | `extends` | string or list | loader | Preset keys to merge under this item |
 | `examine` | string | Examine option | The wiki's examine text |
 | `weight` | number | run energy | Kilograms, from the wiki; running costs more the heavier the load, to 64 kg |

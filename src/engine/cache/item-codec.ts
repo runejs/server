@@ -32,7 +32,6 @@ export class ItemConfig {
     tradable?: boolean;
     teamId?: number;
     replacedColors?: [number, number][]; // [ originalColor, newColor ][]
-    replacedTextures?: [number, number][];
     bankNoteId?: number;
     bankNoteTemplate?: number;
     stackableAmounts?: number[];
@@ -84,7 +83,7 @@ export class ItemConfig {
  * The order `encodeItemFile` writes opcodes in when none is given. The 435 cache itself uses no fixed order.
  */
 export const ITEM_OPCODE_ORDER: number[] = [
-    1, 2, 4, 5, 6, 7, 8, 11, 12, 16, 23, 24, 25, 26, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 65, 78, 79, 90, 91, 92, 93, 95, 97, 98,
+    1, 2, 4, 5, 6, 7, 8, 11, 12, 16, 23, 24, 25, 26, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 65, 78, 79, 90, 91, 92, 93, 95, 97, 98,
     100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115,
 ];
 
@@ -178,8 +177,6 @@ export const encodeItemFile = (item: ItemConfig, opcodeOrder: number[] = ITEM_OP
             writeOption(opcode, item.widgetOptions, opcode - 35);
         } else if (opcode === 40) {
             writePairs(40, item.replacedColors);
-        } else if (opcode === 41) {
-            writePairs(41, item.replacedTextures);
         } else if (opcode === 65) {
             writeFlag(65, item.tradable);
         } else if (opcode === 78) {
@@ -305,12 +302,6 @@ export const decodeItemFile = (gameId: number, file: Buffer): ItemConfig => {
             itemConfig.replacedColors = [];
             for (let colorIndex = 0; colorIndex < colorCount; colorIndex++) {
                 itemConfig.replacedColors.push([buffer.get('SHORT', 'UNSIGNED'), buffer.get('SHORT', 'UNSIGNED')]);
-            }
-        } else if (opcode === 41) {
-            const textureCount = buffer.get('BYTE', 'UNSIGNED');
-            itemConfig.replacedTextures = [];
-            for (let textureIndex = 0; textureIndex < textureCount; textureIndex++) {
-                itemConfig.replacedTextures.push([buffer.get('SHORT', 'UNSIGNED'), buffer.get('SHORT', 'UNSIGNED')]);
             }
         } else if (opcode === 65) {
             itemConfig.tradable = true;

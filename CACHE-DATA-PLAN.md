@@ -225,9 +225,9 @@ Saga items gain a second form. The existing form stays valid for items the story
 ```
 
 - `clone` names any registered item (`rs:` or another `dq:`). The new item starts as a copy of its whole
-  definition: the `cache` block (models, zoom, rotation, colours, textures, worn models) and the server config
+  definition: the `cache` block (models, zoom, rotation, colours, worn models) and the server config
   (weight, equipment data, presets resolved).
-- Overrides allowed now, only what quests need: `name`, `examine`, `colours` and `textures` (recolouring existing
+- Overrides allowed now, only what quests need: `name`, `examine` and `colours` (recolouring existing; a 435 item has no texture swap, the client reads no opcode 41,
   models), `options` (five slots, `null` for none), `value`, `stackable`, `weight`, `wearable: false` (drops
   equipment data and the Wield/Wear option). Models cannot be overridden: a new model needs a cache build and a
   client restart, which is the static path.

@@ -23,19 +23,19 @@ export interface ItemEdit {
         inventory_options?: (string | null)[];
         ground_options?: (string | null)[];
         colours?: [number, number][];
-        textures?: [number, number][];
         model?: Record<string, number>;
         wear?: Record<string, unknown>;
     };
 }
 
 const EDITABLE = ['examine', 'weight', 'tradable', 'equipment_data', 'cache'];
-const EDITABLE_CACHE = ['name', 'value', 'members', 'inventory_options', 'ground_options', 'colours', 'textures', 'model', 'wear'];
+const EDITABLE_CACHE = ['name', 'value', 'members', 'inventory_options', 'ground_options', 'colours', 'model', 'wear'];
 /** What would change other items' ids or how stacks merge: not live, a restart with the files changed. */
 const NOT_LIVE_CACHE: Record<string, string> = {
     noted: 'noting makes or removes a note item, with its own id',
     stack_variants: 'stack sizes are items with ids of their own',
     stackable: 'whether it stacks changes how every container holding it merges',
+    textures: 'a 435 item has no texture swap (the client reads no opcode 41); recolour with colours',
 };
 
 /** An edit laid over a config: objects merge field by field, everything else (arrays included) is replaced. */

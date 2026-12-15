@@ -31,7 +31,6 @@ export interface DynamicItemDeclaration {
     examine?: string;
     /** `[from, to]` 16-bit HSL colour pairs, replacing the clone's. */
     colours?: [number, number][];
-    textures?: [number, number][];
     /** The five inventory options, `null` for none. */
     options?: (string | null)[];
     value?: number;
@@ -245,7 +244,7 @@ export const declarationProblems = (declaration: DynamicItemDeclaration, base: I
     if (declaration.name !== undefined && (declaration.name.length === 0 || declaration.name.length > MAX_NAME_LENGTH)) {
         problems.push(`the name must be 1 to ${MAX_NAME_LENGTH} characters`);
     }
-    for (const [from, to] of [...(declaration.colours ?? []), ...(declaration.textures ?? [])]) {
+    for (const [from, to] of declaration.colours ?? []) {
         if (![from, to].every(value => Number.isInteger(value) && value >= 0 && value <= 0xffff)) {
             problems.push(`colour and texture pairs are two numbers from 0 to 65535, not [${from}, ${to}]`);
         }
@@ -278,9 +277,6 @@ export const resolveDynamicItem = (declaration: DynamicItemDeclaration, base: It
     }
     if (declaration.colours !== undefined) {
         definition.replacedColors = declaration.colours.map(([from, to]) => [from, to]);
-    }
-    if (declaration.textures !== undefined) {
-        definition.replacedTextures = declaration.textures.map(([from, to]) => [from, to]);
     }
     if (declaration.value !== undefined) {
         definition.value = declaration.value;

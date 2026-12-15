@@ -766,6 +766,9 @@ describe("the quest's own items", () => {
         expect(OwnSagaItem.safeParse(sword).success).toBe(true);
         expect(OwnSagaItem.safeParse({ ...sword, equipment: { offensive: { luck: 3 } } }).success).toBe(false);
         expect(OwnSagaItem.safeParse({ ...sword, equipment: { slot: 'head' } }).success).toBe(false);
+        const textured = OwnSagaItem.safeParse({ ...sword, textures: [[1, 2]] });
+        expect(textured.success).toBe(false);
+        expect(textured.error?.issues[0].message).toContain('no texture swap');
         expect(new DynamicQuest(saga, []).itemDeclaration(sword).equipment).toEqual(sword.equipment);
     });
 

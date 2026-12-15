@@ -54,7 +54,6 @@ export interface ItemCacheConfiguration {
     /** Opcode 40: `[from, to]` colour pairs. */
     colours?: [number, number][];
     /** Opcode 41: `[from, to]` texture pairs. */
-    textures?: [number, number][];
     rendering?: {
         /** Opcodes 110 to 112. */
         resize_x?: number;
@@ -148,9 +147,6 @@ export const cacheBlockFromDefinition = (definition: ItemConfig, keyOf: (id: num
     if (definition.replacedColors) {
         block.colours = definition.replacedColors.map(pair => [...pair] as [number, number]);
     }
-    if (definition.replacedTextures) {
-        block.textures = definition.replacedTextures.map(pair => [...pair] as [number, number]);
-    }
 
     block.rendering = dropUndefined({
         resize_x: rendering.resizeX,
@@ -236,9 +232,6 @@ export const definitionFromCacheBlock = (gameId: number, block: ItemCacheConfigu
 
     if (block.colours) {
         definition.replacedColors = block.colours.map(pair => [...pair] as [number, number]);
-    }
-    if (block.textures) {
-        definition.replacedTextures = block.textures.map(pair => [...pair] as [number, number]);
     }
 
     const rendering = block.rendering ?? {};

@@ -174,7 +174,8 @@ export const OwnSagaItem = z.strictObject({
     examine: z.string().min(1).max(200).optional(),
     /** `[from, to]` HSL colour pairs, replacing the clone's. */
     colours: z.array(ColourPair).max(20).optional(),
-    textures: z.array(ColourPair).max(20).optional(),
+    /** Refused: a 435 item has no texture swap (the client reads no opcode 41). */
+    textures: z.never({ error: 'a 435 item has no texture swap (the client reads no opcode 41); recolour it with "colours"' }).optional(),
     /** The five inventory options, `null` for none. */
     options: z.array(z.string().min(1).max(20).nullable()).max(5).optional(),
     value: z.int().min(0).optional(),

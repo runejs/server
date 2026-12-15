@@ -171,7 +171,6 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
                     name: z.string().optional(),
                     examine: z.string().optional(),
                     colours: z.array(z.tuple([z.number().int(), z.number().int()])).optional(),
-                    textures: z.array(z.tuple([z.number().int(), z.number().int()])).optional(),
                     options: z.array(z.string().nullable()).optional(),
                     value: z.number().int().optional(),
                     stackable: z.boolean().optional(),
@@ -203,7 +202,7 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'item_edit',
         {
             description:
-                'Keeper or operator: changes a static (rs:) item on the running server, for everyone, at once. { key, edit }: edit is a part of the item config, laid over it, fields given replacing what an earlier edit said: examine, weight, tradable, equipment_data (stats; the slot stays), cache { name, value, members, inventory_options (five, null for none), ground_options, colours ([[from, to]] HSL pairs), textures, model (inventory model id and camera), wear (worn model ids) }. Models must already exist; noting, stack sizes and stackable cannot change live, nor can a new item be made (a quest item is what dq_item is for). Clients see the new look at once; stats apply to anyone wearing it. Kept in item-edits.json beside the quests: commit it like a merged beat (canon.sh pull); a developer folds it into the item files with items fold-edits.',
+                'Keeper or operator: changes a static (rs:) item on the running server, for everyone, at once. { key, edit }: edit is a part of the item config, laid over it, fields given replacing what an earlier edit said: examine, weight, tradable, equipment_data (stats; the slot stays), cache { name, value, members, inventory_options (five, null for none), ground_options, colours ([[from, to]] HSL pairs), model (inventory model id and camera), wear (worn model ids) }. Models must already exist; noting, stack sizes and stackable cannot change live, nor can a new item be made (a quest item is what dq_item is for). Clients see the new look at once; stats apply to anyone wearing it. Kept in item-edits.json beside the quests: commit it like a merged beat (canon.sh pull); a developer folds it into the item files with items fold-edits.',
             inputSchema: { key: z.string(), edit: z.record(z.string(), z.unknown()) },
         },
         ({ key, edit }) => call('item_edit', { key, edit }),

@@ -47,6 +47,7 @@ describe('live edits to static items', () => {
         expect(problems('rs:no_such_thing', {})).toMatch(/not an item/);
         expect(problems('rs:bronze_dagger', { cache: { noted: false } } as never)).toMatch(/noting/);
         expect(problems('rs:bronze_dagger', { cache: { stackable: true } } as never)).toMatch(/stacks/);
+        expect(problems('rs:bronze_dagger', { cache: { textures: [[1, 2]] } } as never)).toMatch(/no texture swap/);
         expect(problems('rs:bronze_dagger', { cache: { name: '' } })).toMatch(/1 to 40/);
         expect(problems('rs:bronze_dagger', { cache: { model: { inventory: 99999 } } })).toMatch(/model 99999/);
         expect(problems('rs:bronze_dagger', { equipment_data: { equipment_slot: 'head' } })).toMatch(/slot cannot change/);
