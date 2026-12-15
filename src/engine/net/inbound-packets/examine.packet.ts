@@ -4,7 +4,8 @@ import type { Player } from '@engine/world/actor/player/player';
 
 const examinePacket = (player: Player, packet: PacketData) => {
     const { packetId, buffer } = packet;
-    const id = buffer.get('short', 's', 'le');
+    // Unsigned: item ids run to 65535 (quest items start at 30000), and no item, object or npc id is negative
+    const id = buffer.get('short', 'u', 'le');
 
     let message;
 
