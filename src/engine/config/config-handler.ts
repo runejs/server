@@ -6,6 +6,7 @@ import { dataPath } from '@engine/config/data-dir';
 import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
 import type { Item } from '@engine/world/items/item';
 import { ItemFamilies, loadItemFamilies } from '@engine/world/items/item-families';
+import { ItemEdits } from '@engine/config/item-edits';
 import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
 import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
@@ -89,6 +90,60 @@ export const itemIdentity = {
 
 /** Items whose look follows their data (Barrows pieces and their stages): `data/config/item-families.json`. */
 export let itemFamilies = new ItemFamilies();
+
+/** Live edits to static items, once something has opened their file with `useItemEdits`. */
+export let itemEdits: ItemEdits | null = null;
+const itemChangeListeners: ((item: ItemDetails) => void)[] = [];
+
+/** Hears of every static item that changed while the game runs (a live edit, or the files read again). */
+export const onItemChanged = (listener: (item: ItemDetails) => void): void => {
+    itemChangeListeners.push(listener);
+};
+
+/** Opens the live edits kept at `path` and lays them over the items. */
+export const useItemEdits = async (path: string): Promise<string[]> => {
+    itemEdits = ItemEdits.load(path);
+    return reloadItems();
+};
+
+/**
+ * Reads the item configs again, with the live edits laid over them, and puts every item that came out different in
+ * place of the one held, telling the listeners. Ids do not move: a key the registry does not know (a new item) is
+ * refused, as it needs an id and a cache build.
+ */
+export const reloadItems = async (): Promise<string[]> => {
+    const registry = new ItemRegistry(itemRegistry.toJSON(), { readonly: true });
+    let items: Record<string, ItemDetails>;
+    try {
+        ({ items } = await loadItemConfigurations(dataPath('config', 'items'), registry, itemEdits?.all() ?? {}));
+    } catch (error) {
+        throw new Error(`The items could not be read again: ${(error as Error).message}`);
+    }
+    const families = loadItemFamilies(dataPath('config', 'item-families.json'), items);
+    const changed = Object.keys(items).filter(key => itemMap[key] && JSON.stringify(itemMap[key]) !== JSON.stringify(items[key]));
+    for (const key of changed) {
+        itemMap[key] = items[key];
+    }
+    if (changed.length) {
+        itemFamilies = families;
+        for (const key of changed) {
+            for (const listener of itemChangeListeners) {
+                listener(itemMap[key]);
+            }
+        }
+    }
+    return changed;
+};
+
+let modelCount: number | null = null;
+
+/** How many models the cache has: ids below it exist. */
+export const cacheModelCount = (): number => {
+    modelCount ??= Js5Store.open(serverConfig?.cacheDir || 'cache').referenceTable(MODEL_INDEX).groups.size;
+    return modelCount;
+};
+/** The cache's model index. */
+const MODEL_INDEX = 7;
 export let itemRegistry: ItemRegistry;
 
 const itemRegistryPath = (): string => dataPath('config', 'item-registry.json');

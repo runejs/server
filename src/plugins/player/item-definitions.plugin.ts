@@ -1,4 +1,4 @@
-import { dynamicItems, onDynamicItem, widgets } from '@engine/config/config-handler';
+import { dynamicItems, findItem, itemEdits, onDynamicItem, onItemChanged, widgets } from '@engine/config/config-handler';
 import type { ItemDetails } from '@engine/config/item-config';
 import { encodeDynamicItem } from '@engine/config/dynamic-items';
 import { activeWorld } from '@engine/world';
@@ -42,12 +42,26 @@ onClientReport(player => {
     if (!hasClientFeature(player, CLIENT_FEATURE_DEFINITIONS)) {
         return;
     }
-    const items = dynamicItems?.all() ?? [];
+    // Quest items, and static items edited live since the cache was built.
+    const edited = (itemEdits?.keys() ?? []).map(key => findItem(key)).filter((item): item is ItemDetails => !!item);
+    const items = [...(dynamicItems?.all() ?? []), ...edited];
     for (const item of items) {
         send(player, item);
     }
     if (items.length > 0) {
         redraw(player);
+    }
+});
+
+// A static item edited live: whoever can take it is sent the definition the edit gives.
+onItemChanged(item => {
+    for (const player of activeWorld?.playerList ?? []) {
+        if (player && hasClientFeature(player, CLIENT_FEATURE_DEFINITIONS)) {
+            send(player, item);
+            if (player.inventory.has(item.gameId) || player.equipment.has(item.gameId)) {
+                redraw(player);
+            }
+        }
     }
 });
 

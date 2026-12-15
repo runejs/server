@@ -9,7 +9,9 @@ import {
     itemMap,
     itemRegistry,
     loadCoreConfigurations,
+    itemEdits,
     loadGameConfigurations,
+    reloadItems,
     saveItemRegistryIfDirty,
     xteaRegions,
 } from '@engine/config/config-handler';
@@ -69,5 +71,11 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
     });
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);
     saveItemRegistryIfDirty();
+    // Live edits are laid over the items after the build, which encodes only committed config: clients are sent the
+    // edits, and their cache still matches the build. (On a first start the item-edits plugin opens them.)
+    if (itemEdits) {
+        itemEdits.reload();
+        await reloadItems();
+    }
     return true;
 }

@@ -200,6 +200,40 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
     );
 
     server.registerTool(
+        'item_edit',
+        {
+            description:
+                'Keeper or operator: changes a static (rs:) item on the running server, for everyone, at once. { key, edit }: edit is a part of the item config, laid over it, fields given replacing what an earlier edit said: examine, weight, tradable, equipment_data (stats; the slot stays), cache { name, value, members, inventory_options (five, null for none), ground_options, colours ([[from, to]] HSL pairs), textures, model (inventory model id and camera), wear (worn model ids) }. Models must already exist; noting, stack sizes and stackable cannot change live, nor can a new item be made (a quest item is what dq_item is for). Clients see the new look at once; stats apply to anyone wearing it. Kept in item-edits.json beside the quests: commit it like a merged beat (canon.sh pull); a developer folds it into the item files with items fold-edits.',
+            inputSchema: { key: z.string(), edit: z.record(z.string(), z.unknown()) },
+        },
+        ({ key, edit }) => call('item_edit', { key, edit }),
+    );
+
+    server.registerTool(
+        'item_edit_remove',
+        {
+            description:
+                'Keeper or operator: takes back a live edit of a static item; it is its committed self again, for everyone, at once.',
+            inputSchema: { key: z.string() },
+        },
+        ({ key }) => call('item_edit_remove', { key }),
+    );
+
+    server.registerTool('item_edits', { description: 'Every live edit of a static item, by key.', inputSchema: {} }, () =>
+        call('item_edits'),
+    );
+
+    server.registerTool(
+        'items_reload',
+        {
+            description:
+                'Reads the item config files and the live edits again: after files changed under the server (a developer machine), or a canon pull or push. Items that came out different change for everyone at once; a new item is refused (it needs an id and a cache build, a restart).',
+            inputSchema: {},
+        },
+        () => call('items_reload'),
+    );
+
+    server.registerTool(
         'dq_reload',
         {
             description:

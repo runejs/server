@@ -1,3 +1,4 @@
+import { type FoldResult, foldEdits } from './fold-edits';
 import { existsSync, readFileSync } from 'fs';
 import { ItemRegistry } from '@engine/config/item-registry';
 import { join } from 'path';
@@ -140,6 +141,10 @@ export class ItemConfigTool {
 
     public write(request: WriteRequest): WriteResult {
         return writeItem(this.folder, this.folder.scan(), request);
+    }
+
+    public foldEdits(editsPath: string): FoldResult {
+        return foldEdits(this.folder, editsPath);
     }
 
     public rename(request: RenameRequest): RenameResult {

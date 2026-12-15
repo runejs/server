@@ -17,6 +17,26 @@ case "${1:-}" in
         git -C "$repo" status --short -- data/quests/dynamic
         ;;
     push)
+        # The ids the host has handed out (ids.json) and its live item edits (item-edits.json) must already be here:
+        # pushing an older copy and then restarting would forget them, and saves may hold those ids.
+        for file in ids.json item-edits.json; do
+            remote="$(ssh "$RUNEJS_HOST" "docker exec '$id' cat '/usr/src/app/data/quests/dynamic/$file' 2>/dev/null" || true)"
+            local_file="$repo/data/quests/dynamic/$file"
+            [ -n "$remote" ] || continue
+            if ! REMOTE="$remote" LOCAL_FILE="$local_file" FILE="$file" node -e '
+                const fs = require("fs");
+                const remote = JSON.parse(process.env.REMOTE);
+                const local = fs.existsSync(process.env.LOCAL_FILE) ? JSON.parse(fs.readFileSync(process.env.LOCAL_FILE, "utf8")) : {};
+                if (process.env.FILE === "ids.json") {
+                    const missing = Object.keys(remote.items || {}).filter(key => (local.items || {})[key] !== remote.items[key]);
+                    if (missing.length) { console.error("the host has ids this copy lacks: " + missing.join(", ")); process.exit(1); }
+                } else if (JSON.stringify(remote) !== JSON.stringify(local)) {
+                    console.error("the host has live item edits this copy does not"); process.exit(1);
+                }'; then
+                echo "Refusing to push $file: run canon.sh pull first." >&2
+                exit 1
+            fi
+        done
         tar -C "$repo/data/quests/dynamic" -c . | ssh "$RUNEJS_HOST" "docker cp - '$id:/usr/src/app/data/quests/dynamic/'"
         # docker cp keeps this Mac's owner on the files; the server runs as node and must be able to write merges.
         ssh "$RUNEJS_HOST" "docker exec -u 0 '$id' chown -R node:node /usr/src/app/data/quests/dynamic"

@@ -12,6 +12,7 @@ import { ItemConfigTool } from './tool';
  *   items draft <id> [--key rs:x] [--extends rs:preset]
  *   items write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace]
  *   items rename <rs:old> <rs:new> [--file <path.json>]  new key, same id; derived keys and references follow
+ *   items fold-edits <item-edits.json>  writes live edits (pulled from the host) into the item configs
  *   items validate
  *   items import-cache                             one-time: move the 435 cache's items into config and seed the registry
  *   items presets
@@ -25,6 +26,7 @@ const USAGE = `usage: items <search|wiki|inspect|draft|write|validate|presets|fi
   draft <id> [--key rs:x] [--extends rs:preset[,rs:other]]
   write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace]
   rename <rs:old> <rs:new> [--file <path.json>]
+  fold-edits <item-edits.json>
   validate
   import-cache
   presets
@@ -131,6 +133,11 @@ export const run = async (argv: string[]): Promise<unknown> => {
                 throw new Error('rename needs the old and the new key.');
             }
             return tool.rename({ from: positional[0], to: positional[1], file: text(flags, 'file') });
+        case 'fold-edits':
+            if (!positional[0]) {
+                throw new Error('fold-edits needs the edits file (data/quests/dynamic/item-edits.json).');
+            }
+            return tool.foldEdits(positional[0]);
         case 'validate':
             return tool.validate();
         case 'import-cache':

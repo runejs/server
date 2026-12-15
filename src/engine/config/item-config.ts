@@ -1,6 +1,7 @@
 import type { ItemCacheConfiguration } from '@engine/config/item-cache-config';
 import { NOTED_SUFFIX, NOTE_TEMPLATE_KEY, definitionFromCacheBlock, noteDefinition } from '@engine/config/item-cache-config';
 import type { ItemRegistry } from '@engine/config/item-registry';
+import { type ItemEdit, overlayConfig } from '@engine/config/item-edits';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
@@ -327,7 +328,15 @@ const withPresets = (item: any, presets: ItemPresetConfiguration): any => {
  * variation's over its base's; the `cache` block does not merge, a variation's replaces its base's. An item
  * whose block says `noted` also yields `<key>:noted`, the note the bank hands out for it.
  */
-export async function loadItemConfigurations(path: string, registry: ItemRegistry): Promise<LoadedItems> {
+/**
+ * @param overlay Live edits by key (see item-edits.ts), laid over the configs as they are read: what the server holds
+ * is then what a build from the files gives once the edits are folded into them.
+ */
+export async function loadItemConfigurations(
+    path: string,
+    registry: ItemRegistry,
+    overlay: Record<string, ItemEdit> = {},
+): Promise<LoadedItems> {
     const itemIds: { [key: number]: string } = {};
     const items: { [key: string]: ItemDetails } = {};
     const itemGroups: Record<string, Record<string, boolean>> = {}; // Record where key is group id, and value is an array of all itemstags in group
@@ -346,6 +355,13 @@ export async function loadItemConfigurations(path: string, registry: ItemRegistr
             }
         });
     });
+
+    for (const [key, edit] of Object.entries(overlay)) {
+        if (!itemConfigurations[key]) {
+            throw new Error(`An edit names ${key}, which is not an item's own entry in the configs.`);
+        }
+        itemConfigurations[key] = overlayConfig(itemConfigurations[key], edit);
+    }
 
     const entries: ResolvedEntry[] = [];
     const push = (key: string, details: any, cache: ItemCacheConfiguration | undefined): void => {
