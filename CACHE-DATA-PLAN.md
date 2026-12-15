@@ -1,6 +1,6 @@
 # Cache data plan for RuneJS
 
-Revision 3, 2026-12-15 (revision 2 plus phases 6 to 9: quest item stats, per-item data, live changes to normal items), written against `feat/dynamic-quest-system` at `66e1bfe6`, `feat/item-store` at `67d7fb97`
+Revision 4, 2026-12-15 (revision 3 plus phase 9b: new static items on a running server; revision 3 added phases 6 to 9: quest item stats, per-item data, live changes to normal items), written against `feat/dynamic-quest-system` at `66e1bfe6`, `feat/item-store` at `67d7fb97`
 (7 ahead, 178 behind main), and `refactored-client-435` master at `c7dd2b37`. Branch `feat/cache-data`, worktree
 `RuneJS/cache-data/server`. Approved; phases are built in order.
 
@@ -28,7 +28,8 @@ shield exist; the Grand Exchange and bank placeholders do not. 2004scape is a be
 | 6. Fixes: high ids, quest examine | done | `303fcc3e` (main has the unsigned reads as `f35a19b0`) |
 | 7. Quest item stats | done | `4675f4e2` |
 | 8. Per-item data, Barrows | done | `0897b54b`, plan notes `67f98ec4` |
-| 9. Live edits to static items | done | `f85d631e` |
+| 9. Live edits to static items | done | `f85d631e`; fixes `6b2b10d6` textures, `9ec30f1e` examine, `e7ed55a2` bird's eggs |
+| 9b. New static items live | planned, waiting for go | |
 
 Verification on feat/cache-data: the full scene suite file by file at `48e23f2c` with client 97461 (and the
 feature client for definition-push): 87 of 89 files green, 950 tests; camelot failed as on clean main (fixed by main's
@@ -189,7 +190,8 @@ Restated from the operator's doc, adapted:
 
 | Range | Who assigns | Where recorded | Reaches the client by |
 |---|---|---|---|
-| items 0 - 29999 | `items` tool / build, on the Mac | `data/config/item-registry.json`, git | JS5 cache, client restart |
+| items 0 - 19999 | `items` tool / build, on the Mac | `data/config/item-registry.json`, git | JS5 cache, client restart |
+| items 20000 - 29999 (phase 9b) | game server, at `item_add` | `data/quests/dynamic/item-additions.json`, canon volume; the registry once folded | definition packet, live; the JS5 cache after the fold |
 | items 30000 - 59999 | game server, at merge or `dq_item` | `data/quests/dynamic/ids.json`, canon volume | definition packet, live |
 | NPCs: static 0 - 6999 (435 has 5046), dynamic 7000 - 8191 (the 13-bit wire limit) | same | same files | same |
 | items 60000 - 65534 | game server, at staging | memory and staging volume only, never the ledger | definition packet, live, provisional |
@@ -645,6 +647,89 @@ Editing a static (`rs:`) item reaches online clients without a restart, as quest
 Exit: unit tests (apply, validate, refuse what may not change, the fold and the byte equality); a scene: an item's
 name, options and colours change in a logged-in client, its stats change in the stats screen, the same client is not
 told to restart at its next login, and a server restart keeps the edit.
+
+### Phase 9b: new static items on a running server
+
+The operator's ask: "we need support for those changes on the fly". Adding an `rs:` item takes a commit, a local build
+for its registry id, a deploy and a restart of every client (rs:hennings_whip, `e280b872`, group version 132). A live
+edit was the wrong tool for it: it changes every abyssal whip.
+
+**What was checked before planning:**
+
+- A live edit already reaches weapon_info and worn models: `equipment_data` (style, animations, special_attack, speed)
+  and `cache.wear` are editable, and the probe of an edit giving rs:abyssal_whip a longsword's style, animations and
+  special came out of the loader with all three. Combat reads them through `findItem` at every use. What is missing is
+  checking them (a special key with no handler, an animation the cache lacks) and telling wearers: the combat tab is
+  only redrawn on `equipment_change`, so a wearer keeps the old styles and special bar until re-wielding.
+- The client needs no change. A pushed definition works for any id (`ItemDefinition.forId` reads `overrides` first),
+  and `override()` already drops the definition, models, icons and the player model cache, so a new worn model shows.
+  `ItemDefinition.count` is only used by the chatbox item search.
+- Notes are cheap. The loader makes `<key>:noted` from `cache.noted` with an id of its own; a live item needs a
+  second id for it and the client builds the note from opcodes 97 and 98, which it already does for pushed items.
+- The build writes every id from 0 up, absent ones as empty files; ids up to 29999 instead of 9932 grow the item
+  group by 50 bytes compressed (measured).
+- Saves store the key: one holding the item loads by key, so it loads the same before and after the fold as long as
+  the id stays. A key nothing defines is set aside as unmapped with its slot, not lost (phase 1).
+
+**Design:**
+
+- **Ids.** 20000 - 29999 is for static items born live. The registry's own counter stops at 20000 (`assign` refuses
+  past it; it is at 9933), so a developer's new item and a live one can never take the same id, whichever reaches git
+  first. `seed` accepts the live range without moving the counter. The build writes up to the highest id.
+- **The ledger.** `data/quests/dynamic/item-additions.json`, beside item-edits.json in the canon volume:
+  `{ next, ids: { key: id }, items: { key: { file, config } } }`. `ids` is append-only, as ids.json is: a note gets
+  its own entry. `config` is a full raw item config, as in data/config/items; a clone is copied in full at creation,
+  so a later change to the source never changes the new item. `file` is where the fold puts it (default: the
+  source's file, as whips.json for the whip). The quest loader and validator ignore it (they read saga folders only);
+  `canon.sh` carries it, and its push guard refuses a copy missing an id or an unfolded item the host has.
+- **Loading.** The config loader takes the ledger's items as entries beside the files', and the registry (a read-only
+  copy on the host) is seeded with the ledger's ids before them, so an added item is loaded like a file item:
+  presets, equipment data, notes, `findItem`, `gameId`, saves, containers, banks. Live edits lay over them as over any
+  item. Loaded in setupConfig before the world opens, so no save loads before them. An entry whose key the files
+  already define at the same id has been folded and is skipped; at another id it stops the boot, as a ledger
+  disagreement does.
+- **`item_add`** (admin op and runejs-quests MCP tool; keeper or operator): `{ key, clone?, config?, edit?, file? }`,
+  exactly one of `clone` and `config`. Refused when:
+  - the key is not a new `rs:` key: one the registry has ever had, a ledger key, or a `dq:` key;
+  - the clone is not an item's own entry (a note, a stack size, a variation);
+  - the config fails the items tool's checks (schema, presets, existing models);
+  - an override breaks the edit rules (no slot change, no textures, no stack sizes);
+  - the stats are outside the game's range for the slot. Phase 7's rules apply, with warnings above the best item in
+    the slot for the keeper to judge.
+  `noted` is allowed (two ids), and `stack_variants` refused. On success the items are reloaded, the definitions go to
+  feature clients now and at every login, and a client without the feature is turned away, as for quest items.
+- **No delete.** An added item stays until folded; to retire it, fold it and remove it in git like any static item.
+  Its name, options, stats and models change with `item_edit`.
+- **More live fields (item 2).** For edits and additions alike, check what is now unchecked:
+  - `weapon_info.style` names a style table;
+  - animations are below the cache's sequence count;
+  - `special_attack.key` names a registered special (swing or instant), with energy 1 to 100;
+  - speed and attack range lie in the game's range.
+  When a main-hand item changes, its wearers' combat tab is redrawn (`showAttackStyleTab`), and an armed special is
+  disarmed if the weapon no longer has one. Worn models need nothing new beyond a scene check.
+- **The fold.** `items fold-edits` also takes the additions file. It writes each item's config into its file, seeds
+  the registry with its id and its note's, and removes the config from the pulled copy, keeping the ids. Then the
+  edits are folded as now. The next build encodes the item at the same id.
+- **The stale-cache notice.** An addition never changes the build, so no client is told to restart for it. After the
+  fold's deploy the group's version moves and clients started before it are told, as for any deploy.
+
+**Exit.**
+
+- Unit tests:
+  - ids: the counter stops at 20000; `seed` in the live range; the build writes up to the highest id;
+  - the ledger: append-only; merge and disagreement;
+  - `item_add` validation;
+  - the definition sent for an added item (and its note) equals its file in a build made after folding;
+  - a save holding the item, written before the fold, loads the same item, id and data after it;
+  - the weapon_info checks.
+- Scene, on client 86490 with a temporary canon copy:
+  - `item_add` clones rs:abyssal_whip with a new name, colours, stats and a different special;
+  - a logged-in client shows the name at once; the item is given, wielded (bonuses, the new special bar) and banked,
+    then withdrawn as a note and back;
+  - relog, then a server restart: all intact, and the client is never told its cache is stale;
+  - a legacy client is turned away;
+  - an `item_edit` changes the item's special and a wearer's combat tab follows.
+- The full scene suite before merge-ready.
 
 ### Phase 10: NPCs. Phase 11: objects and varbits.
 
