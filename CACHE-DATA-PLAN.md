@@ -1,8 +1,8 @@
 # Cache data plan for RuneJS
 
-Revision 1, 2026-12-15, written against `feat/dynamic-quest-system` at `66e1bfe6`, `feat/item-store` at `67d7fb97`
+Revision 2, 2026-12-15 (revision 1 plus the coordinator's decisions, section 4), written against `feat/dynamic-quest-system` at `66e1bfe6`, `feat/item-store` at `67d7fb97`
 (7 ahead, 178 behind main), and `refactored-client-435` master at `c7dd2b37`. Branch `feat/cache-data`, worktree
-`RuneJS/cache-data/server`. Plan only: nothing here is built yet.
+`RuneJS/cache-data/server`. Approved; phases are built in order.
 
 Inputs this plan replaces or extends, so nobody needs to open them again:
 
@@ -161,8 +161,9 @@ Restated from the operator's doc, adapted:
 | Range | Who assigns | Where recorded | Reaches the client by |
 |---|---|---|---|
 | items 0 - 29999 | `items` tool / build, on the Mac | `data/config/item-registry.json`, git | JS5 cache, client restart |
-| items 30000 - 65534 | game server, at declaration | `data/quests/dynamic/ids.json`, canon volume | definition packet, live |
+| items 30000 - 59999 | game server, at merge or `dq_item` | `data/quests/dynamic/ids.json`, canon volume | definition packet, live |
 | NPCs: static 0 - 6999 (435 has 5046), dynamic 7000 - 8191 (the 13-bit wire limit) | same | same files | same |
+| items 60000 - 65534 | game server, at staging | memory and staging volume only, never the ledger | definition packet, live, provisional |
 | objects: static 0 - 39999 (435 has 19122), dynamic 40000 - 65534 | same | same files | same |
 
 The split means a static item added in git and deployed can never collide with a dynamic item allocated on the host
@@ -206,16 +207,24 @@ Saga items gain a second form. The existing form stays valid for items the story
   most five, and the resolved definition encodes. The existing `give`/`take`/`hasItem` rules are unchanged: a local
   id now resolves to the saga item's own key.
 
-**Who declares.** The keeper, with a new keeper tool `dq_item` (add or change one saga item, like `dq_home`), and
-the game masters, through a `items` list on a staged beat: items the beat introduces. A staged item exists at once
-for the player the beat was written for (it has to, the beat gives it), and becomes canon with the merge. A rejected
-beat's item keeps its id (ids are never reused) and leaves play. The runejs-quests MCP descriptions and the context
-pack gain the item rules.
+**Who declares** (coordinator, 2026-12-15: same as beats and cutscenes). Game masters declare items in an `items`
+list on a staged beat; the keeper merges them with the beat, or adds and changes canon items with a keeper tool
+`dq_item` (like `dq_home`). **Permanent ids are allocated only at merge**, never for staged content, so rejected
+drafts do not burn ids in the append-only ledger.
+
+A staged beat still plays at once for the player it was written for, and may give its new item. That player gets
+the item under a **provisional id** from a scratch range (60000 - 65534) held in memory and in the staging volume,
+never in the ledger. The save stores the item's key (section 2.7), so:
+- at merge the key gets its permanent id; online holders get the definition under the new id and a container
+  resend, offline holders resolve the key to the new id at their next login;
+- at rejection the key stops resolving; the item goes to `unmappedItems` like any vanished item (the beat is gone
+  for everyone else, and the player keeps it in their history, as with beats today).
+The runejs-quests MCP descriptions and the context pack gain the item rules.
 
 **The ledger.** `data/quests/dynamic/ids.json`: `{ "next": { "item": 30004 }, "items": { "dq:...": 30000 } }`,
 append-only, in the canon volume so `canon.sh pull` brings it to git with the saga that uses it. Rules:
 
-- An id is allocated when a key is first declared (staged or keeper) and written before anything uses it.
+- An id is allocated when a key becomes canon (a merge or `dq_item`) and written before anything uses it.
 - Never reused, never reassigned. A key whose declaration is gone keeps its entry.
 - On load and on `dq_reload`, the server unions the file with what it holds in memory; an entry that maps a key to
   a different id, or an id to a different key, is a refusal to load, not a warning. That protects against
@@ -269,11 +278,12 @@ Unchanged from the item store, plus two fixes for the host:
 
 - `deploy.sh` runs the cache build on the Mac and the image carries `.cache/build`; the game and update servers
   read it; the game server refuses a build whose stamp does not match the registry.
-- **Stale clients are told to restart.** The login server compares the client's archive-2 `crc8` with the built
-  cache's and answers response 6 ("updated, please reload") on a mismatch. Without this a client started before a
-  deploy keeps the old item group silently. `@runejs/login-server` is an npm package; the check is a small change
-  that moves into the repo with the update server, or is done in the game server's login path if the login server
-  hands the CRCs on. Decide in phase 2 by reading where the cheaper seam is.
+- **Stale clients are told to restart, only when the static cache really changed.** The login path compares the
+  client's archive-2 `crc8` with the built cache's and, on a mismatch, answers with an update notice worded like the
+  version check's (`client-version.ts`), then logs the player out. Since quest items travel by packet, this happens
+  only on deploys that change static items. `@runejs/login-server` discards the CRCs today; the check moves into the
+  repo with the update server, or into the game server's login path if the CRCs can be handed on. Decide in phase 2
+  by reading where the cheaper seam is.
 
 ### 2.6 Variations and per-stack data
 
@@ -416,21 +426,19 @@ Each gets its own short plan section before it starts, following phases 0, 3 and
 trip over every id of the group, the shuffle test, and a scene: a boss shows its own name; a quest prop shows its
 own options and changes state for one player only.
 
-## 4. Open questions for the coordinator
+## 4. Decisions (coordinator, 2026-12-15)
 
-1. **Vendoring.** Encoders and update server into the server repo (my recommendation, it is what makes the host
-   build work), or keep separate repos and change the Docker build context?
-2. **The Unholy Grail's items.** Convert now (phase 5) or only new sagas? If now: players mid-quest hold plain
-   items the quest gave. Proposed rule: for a player whose quest state says an item was given and not taken, swap
-   one matching plain item for the clone at login, once, recorded in quest state. How many host players are mid-
-   quest decides how careful this must be.
-3. **Who declares items**: keeper (`dq_item`) and game masters (staged beat `items`), as proposed, or keeper only?
-   Game masters declaring is what makes "a beat needs a new item" work without waiting for the keeper.
-4. **Client version 4** and `minimumClientVersion` 4 when phase 4 lands: your step; tell me if the client change
-   should go on another branch name than `feat/definition-push`.
-5. **Host saves**: may I take read-only copies of the host's saves (from the volume via `docker cp`, or the 02:50
-   backup) for the migrator dry runs, or should the docker-host-management seat hand them over?
-6. **Stale-client check** (2.5): wanted? It makes every deploy that changes items force players to restart their
-   client, which is correct but noticeable.
-7. **`feat/item-store`** is retired once phase 0 lands on `feat/cache-data`; its worktrees in `RuneJS/item-store/`
-   can then be removed. Agreed?
+1. Encoders and update server move into the server repo: a working host build is non-negotiable.
+2. Convert The Unholy Grail's four items. Every account was reset and nobody has progressed; still, on login swap
+   an old plain item for the quest copy only when the player's quest state says the quest gave it (for example
+   `got_lancelot` plus a steel med helm). Never swap an item owned for other reasons; when unsure, leave it.
+3. Game masters declare items in staged beats, the keeper merges; ids only at merge (section 2.3).
+4. The client is the coordinator's to version. The change goes on a branch off client master; it gets the next
+   version, and `minimumClientVersion` rises to match when the server starts sending the packet.
+5. Read-only copies of host saves into the scratchpad (`ssh henning@192.168.2.95`,
+   `docker exec runejs-runejs-1 cat data/saves/<name>.json`). Never write to the host.
+6. Stale-cache restart notice, only when the static cache changed, worded like the version check (section 2.5).
+7. Retire `feat/item-store` once its work is on `feat/cache-data` and verified: remove the `RuneJS/item-store`
+   worktrees, keep the branch as tag `archive/item-store`.
+
+Reports go to the coordinator at each phase's exit check, with commit ids from git output.
