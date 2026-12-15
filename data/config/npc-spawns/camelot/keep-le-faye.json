@@ -5,5 +5,12 @@
         "spawn_y": 3402,
         "movement_radius": 1,
         "face": "EAST"
+    },
+    {
+        "npc": "rs:sir_mordred",
+        "spawn_x": 2762,
+        "spawn_y": 3403,
+        "movement_radius": 1,
+        "face": "WEST"
     }
 ]

@@ -122,6 +122,9 @@
             "when": [
                 {
                     "hasItem": "holy_grail"
+                },
+                {
+                    "flag": "got_grail"
                 }
             ]
         },
