@@ -3,10 +3,36 @@ import { gameId } from '@engine/config/item-keys';
 import type { ParentWidget, StaticItemWidget, WidgetBase } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 
+/**
+ * What one stack carries beyond its id and amount; absent for nearly every item. Whatever changes how the item looks
+ * changes its id as well (see item-families.ts): the client is only ever told ids. Only what content uses is here:
+ * a field is added with the first thing that needs it (a quest item with its own name is its own item, cloned).
+ */
+export interface ItemData {
+    /** A degrading item's points left (Barrows: 1000 when fresh, 0 broken). Absent: never used. */
+    durability?: number;
+}
+
+export const ITEM_DATA_FIELDS: readonly (keyof ItemData)[] = ['durability'];
+
 export interface Item {
     itemId: number;
     amount: number;
+    data?: ItemData;
 }
+
+/** Whether two stacks carry the same data: no data and an empty one are the same. Stacks merge only if so. */
+export const sameData = (a: ItemData | undefined, b: ItemData | undefined): boolean =>
+    ITEM_DATA_FIELDS.every(field => (a?.[field] ?? undefined) === (b?.[field] ?? undefined));
+
+/** The data with its empty fields gone; undefined when nothing is left, so plain items stay `{ itemId, amount }`. */
+export const cleanData = (data: ItemData | undefined): ItemData | undefined => {
+    if (!data) {
+        return undefined;
+    }
+    const kept = Object.fromEntries(ITEM_DATA_FIELDS.filter(field => data[field] !== undefined).map(field => [field, data[field]]));
+    return Object.keys(kept).length ? (kept as ItemData) : undefined;
+};
 
 function itemInventoryOptions(itemId: number): string[] {
     return findItem(itemId)?.inventoryOptions ?? [];

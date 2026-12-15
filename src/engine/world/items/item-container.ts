@@ -1,6 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { hasValueNotNull } from '@engine/util/data';
-import { fromNote, parseItemId } from '@engine/world/items/item';
+import { fromNote, parseItemId, sameData } from '@engine/world/items/item';
 import { logger } from '@runejs/common';
 import { Subject } from 'rxjs';
 import type { Item } from './item';
@@ -137,7 +137,7 @@ export class ItemContainer {
                 continue;
             }
 
-            if (inventoryItem.itemId === item.itemId && inventoryItem.amount >= item.amount) {
+            if (inventoryItem.itemId === item.itemId && sameData(inventoryItem.data, item.data) && inventoryItem.amount >= item.amount) {
                 return i;
             }
         }
@@ -158,7 +158,8 @@ export class ItemContainer {
             item = { itemId: itemDetails.gameId, amount: 1 };
         }
 
-        const existingItemIndex = this.findItemIndex({ itemId: item.itemId, amount: 1 });
+        // Stacks merge only when their data is the same (a durability, an inscription), as well as their id.
+        const existingItemIndex = this.findItemIndex({ itemId: item.itemId, amount: 1, data: item.data });
         const cacheItem = findItem(item.itemId);
 
         if (!cacheItem) {
@@ -167,11 +168,9 @@ export class ItemContainer {
         }
 
         if (existingItemIndex !== -1 && (cacheItem.stackable || cacheItem.bankNoteId != null)) {
-            const newItem = {
-                itemId: item.itemId,
-                // using ! here because we know the item exists in the inventory
-                amount: (this._items[existingItemIndex]!.amount += item.amount),
-            } as Item;
+            // The stack kept is the one in the container, data and all, with the amounts added.
+            const existing = this._items[existingItemIndex]!;
+            const newItem: Item = { ...existing, amount: existing.amount + item.amount };
 
             this.set(existingItemIndex, newItem, false);
 
@@ -204,14 +203,12 @@ export class ItemContainer {
             item = { itemId: item, amount: 1 } as Item;
         }
 
-        const existingItemIndex = this.findItemIndex({ itemId: item.itemId, amount: 1 });
+        const existingItemIndex = this.findItemIndex({ itemId: item.itemId, amount: 1, data: item.data });
 
         if (existingItemIndex !== -1) {
-            const newItem = {
-                itemId: item.itemId,
-                // using ! here because we know the item exists in the inventory
-                amount: (this._items[existingItemIndex]!.amount += item.amount),
-            } as Item;
+            // The stack kept is the one in the container, data and all, with the amounts added.
+            const existing = this._items[existingItemIndex]!;
+            const newItem: Item = { ...existing, amount: existing.amount + item.amount };
 
             this.set(existingItemIndex, newItem, false);
 

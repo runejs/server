@@ -9,6 +9,7 @@ import {
     findNpc,
     findQuest,
     findSongIdByRegionId,
+    itemFamilies,
     itemIdentity,
     itemMap,
     musicRegions,
@@ -1196,6 +1197,10 @@ export class Player extends Actor {
             if (!item) {
                 return { equipable: true };
             }
+        }
+        if (itemFamilies.isBroken(item.gameId)) {
+            // A broken Barrows piece cannot be worn until it is repaired.
+            return { equipable: false, missingRequirements: ['This item is broken; it needs repairing before it can be worn.'] };
         }
         const missingRequirements: string[] = [];
         const requirements = item.equipmentData?.requirements;

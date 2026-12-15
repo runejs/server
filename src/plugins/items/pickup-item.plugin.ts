@@ -10,7 +10,7 @@ export const handler: spawnedItemInteractionHandler = ({ player, worldItem, item
     let slot = -1;
 
     if (itemDetails.stackable) {
-        const existingItemIndex = inventory.findIndex(worldItem.itemId);
+        const existingItemIndex = inventory.findItemIndex({ itemId: worldItem.itemId, amount: 0, data: worldItem.data });
         if (existingItemIndex !== -1) {
             const existingItem = inventory.items[existingItemIndex];
             if (existingItem && existingItem.amount + worldItem.amount >= 2147483647) {
@@ -41,6 +41,7 @@ export const handler: spawnedItemInteractionHandler = ({ player, worldItem, item
     const item: Item = {
         itemId: worldItem.itemId,
         amount,
+        ...(worldItem.data ? { data: worldItem.data } : {}),
     };
 
     const addedItem = inventory.add(item);

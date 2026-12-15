@@ -4,6 +4,7 @@ import { join, resolve } from 'path';
 import { loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
 import { type ItemIdentity, type UnmappedItem, readSaveItems, writeSaveItems } from '@engine/world/actor/player/saved-items';
+import { type ItemData, sameData } from '@engine/world/items/item';
 import { outputStream } from './item-config/output';
 
 /**
@@ -11,7 +12,7 @@ import { outputStream } from './item-config/output';
  *
  * Reads every player save with the server's loader and writes it back with each item's key beside its id, as the
  * server does at a player's next save. Without --out it only checks; with --out it writes the migrated saves there
- * (never over the input). It fails when any slot would change (id or amount) or any item cannot be placed, and says
+ * (never over the input). It fails when any slot would change (id, amount or data) or any item cannot be placed, and says
  * which. Run it on copies of the live saves before a deploy that changes how items are saved.
  */
 
@@ -22,7 +23,7 @@ export interface SaveReport {
     changed: string[];
 }
 
-type Slots = ({ itemId: number; amount: number } | null)[] | undefined;
+type Slots = ({ itemId: number; amount: number; data?: ItemData } | null)[] | undefined;
 
 const differences = (where: string, before: Slots, after: Slots): string[] =>
     (before ?? []).flatMap((item, slot) => {
@@ -30,7 +31,7 @@ const differences = (where: string, before: Slots, after: Slots): string[] =>
         if (item === null && other === null) {
             return [];
         }
-        if (!item || !other || item.itemId !== other.itemId || item.amount !== other.amount) {
+        if (!item || !other || item.itemId !== other.itemId || item.amount !== other.amount || !sameData(item.data, other.data)) {
             return [`${where} slot ${slot}: ${JSON.stringify(item)} became ${JSON.stringify(other)}`];
         }
         return [];

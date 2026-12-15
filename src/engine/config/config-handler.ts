@@ -4,6 +4,8 @@ import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
 import { dataPath } from '@engine/config/data-dir';
 import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
+import type { Item } from '@engine/world/items/item';
+import { ItemFamilies, loadItemFamilies } from '@engine/world/items/item-families';
 import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
 import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
@@ -82,7 +84,11 @@ export const onDynamicItem = (listener: (item: ItemDetails, previousId?: number)
 export const itemIdentity = {
     idOf: (key: string): number | undefined => itemMap[key]?.gameId,
     keyOf: (id: number): string | undefined => itemIdMap[id],
+    settle: (item: Item): Item => itemFamilies.settle(item),
 };
+
+/** Items whose look follows their data (Barrows pieces and their stages): `data/config/item-families.json`. */
+export let itemFamilies = new ItemFamilies();
 export let itemRegistry: ItemRegistry;
 
 const itemRegistryPath = (): string => dataPath('config', 'item-registry.json');
@@ -132,6 +138,7 @@ export async function loadGameConfigurations(): Promise<void> {
     itemGroupMap = itemGroups;
     itemIdMap = itemIds;
     itemPresetMap = itemPresets;
+    itemFamilies = loadItemFamilies(dataPath('config', 'item-families.json'), itemMap);
 
     newPlayerKit = loadNewPlayerKit(dataPath('config', 'new-player.json'), {
         keyToId: key => (itemMap[key] ?? itemMap[`${key}:0`])?.gameId ?? null,

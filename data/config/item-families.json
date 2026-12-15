@@ -1,0 +1,36 @@
+{
+    "___": "Items whose look follows what a stack carries. A degrading item has its points, the item shown at each quarter once it has been used (100, 75, 50, 25), the one shown broken (0), and the coins a missing point costs to repair. A stack is always shown as the item its points give; a fresh one (never used) as the family's own item.",
+    "___barrows": "Late 2006: 1000 points, one on entering combat and one per 90 ticks in combat; 100 on first use; broken at 0, no bonuses, cannot be worn; dropped, a used piece breaks. Repair: 100 coins a point for a weapon, 90 a body, 80 legs, 60 a helm. See CACHE-DATA-PLAN.md phase 8.",
+    "rs:dharoks_helm": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:dharoks_helm_100", "rs:dharoks_helm_75", "rs:dharoks_helm_50", "rs:dharoks_helm_25"],
+            "broken": "rs:dharoks_helm_0",
+            "repair": 60
+        }
+    },
+    "rs:dharoks_platebody": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:dharoks_body_100", "rs:dharoks_body_75", "rs:dharoks_body_50", "rs:dharoks_body_25"],
+            "broken": "rs:dharoks_body_0",
+            "repair": 90
+        }
+    },
+    "rs:dharoks_platelegs": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:dharoks_legs_100", "rs:dharoks_legs_75", "rs:dharoks_legs_50", "rs:dharoks_legs_25"],
+            "broken": "rs:dharoks_legs_0",
+            "repair": 80
+        }
+    },
+    "rs:dharoks_axe:0": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:dharoks_axe:1", "rs:dharoks_axe:2", "rs:dharoks_axe:3", "rs:dharoks_axe:4"],
+            "broken": "rs:dharoks_axe:5",
+            "repair": 100
+        }
+    }
+}

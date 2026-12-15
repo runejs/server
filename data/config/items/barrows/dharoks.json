@@ -274,5 +274,274 @@
                 }
             }
         ]
+    },
+    "rs:dharoks_helm": {
+        "examine": "Dharok the Wretched's helm.",
+        "tradable": true,
+        "weight": 1.814,
+        "cache": {
+            "name": "Dharoks helm",
+            "value": 103000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6580,
+                "zoom": 660,
+                "rotation_x": 96,
+                "rotation_y": 128,
+                "offset_x": 5,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    6651,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    6686,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    6569,
+                    -1
+                ],
+                "female_head": [
+                    6574,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    10394,
+                    10388
+                ],
+                [
+                    10388,
+                    10508
+                ]
+            ],
+            "noted": true
+        },
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 45,
+                "slash": 48,
+                "crush": 44,
+                "magic": -1,
+                "ranged": 51
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "helmet"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_helm"
+        }
+    },
+    "rs:dharoks_platebody": {
+        "examine": "Dharok the Wretched's platebody armour.",
+        "tradable": true,
+        "weight": 9.979,
+        "cache": {
+            "name": "Dharoks platebody",
+            "value": 280000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6582,
+                "zoom": 1260,
+                "rotation_x": 464,
+                "offset_x": 1,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    6670,
+                    6639,
+                    -1
+                ],
+                "female": [
+                    6698,
+                    6681,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    10394,
+                    10388
+                ],
+                [
+                    10291,
+                    10508
+                ]
+            ],
+            "noted": true
+        },
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "platebody"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platebody"
+        }
+    },
+    "rs:dharoks_platelegs": {
+        "examine": "Dharok the Wretched's plate leg armour.",
+        "tradable": true,
+        "weight": 9.071,
+        "cache": {
+            "name": "Dharoks platelegs",
+            "value": 275000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6581,
+                "zoom": 1660,
+                "rotation_x": 456,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    6660,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    6692,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    10394,
+                    10512
+                ],
+                [
+                    10388,
+                    10760
+                ]
+            ],
+            "noted": true
+        },
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "platelegs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platelegs"
+        }
     }
 }

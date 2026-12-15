@@ -1,5 +1,5 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
-import { widgets } from '@engine/config/config-handler';
+import { itemFamilies, widgets } from '@engine/config/config-handler';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import { Rights } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
@@ -46,7 +46,8 @@ export const handler: itemInteractionActionHandler = ({ player, itemId, itemSlot
     inventory.remove(itemSlot);
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, itemSlot, null);
     player.playSound(soundIds.dropItem, 5);
-    player.instance.spawnWorldItem(item, player.position, { owner: player, expires: 300 });
+    // A used degrading piece (Barrows) breaks as it leaves the player's hands.
+    player.instance.spawnWorldItem(itemFamilies.dropped(item), player.position, { owner: player, expires: 300 });
 };
 
 export default {

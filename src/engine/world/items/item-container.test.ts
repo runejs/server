@@ -1,0 +1,38 @@
+jest.mock('@engine/config/config-handler', () => ({
+    findItem: (id: number) => ({ gameId: id, stackable: id === 995, bankNoteId: undefined }),
+}));
+
+import { ItemContainer } from './item-container';
+
+describe('stacking in a container', () => {
+    it('merges stacks of the same id with the same data, or none', () => {
+        const pack = new ItemContainer(28);
+        pack.add({ itemId: 995, amount: 10 });
+        pack.add({ itemId: 995, amount: 5 });
+        expect(pack.items.filter(Boolean)).toEqual([{ itemId: 995, amount: 15 }]);
+    });
+
+    it('keeps stacks with different data apart, even of a stackable item', () => {
+        const pack = new ItemContainer(28);
+        pack.add({ itemId: 995, amount: 10, data: { durability: 7 } });
+        pack.add({ itemId: 995, amount: 5, data: { durability: 3 } });
+        pack.add({ itemId: 995, amount: 1 });
+        pack.add({ itemId: 995, amount: 2, data: { durability: 7 } });
+        expect(pack.items.filter(Boolean)).toEqual([
+            { itemId: 995, amount: 12, data: { durability: 7 } },
+            { itemId: 995, amount: 5, data: { durability: 3 } },
+            { itemId: 995, amount: 1 },
+        ]);
+    });
+
+    it('keeps the data of the stack it merges into, in the bank as well', () => {
+        const bank = new ItemContainer(352);
+        bank.addStacking({ itemId: 4716, amount: 1, data: { durability: 580 } });
+        bank.addStacking({ itemId: 4716, amount: 1, data: { durability: 580 } });
+        bank.addStacking({ itemId: 4716, amount: 1, data: { durability: 999 } });
+        expect(bank.items.filter(Boolean)).toEqual([
+            { itemId: 4716, amount: 2, data: { durability: 580 } },
+            { itemId: 4716, amount: 1, data: { durability: 999 } },
+        ]);
+    });
+});

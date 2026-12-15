@@ -30,7 +30,7 @@ const moveHeld = (player: Player, from: number, to: number): boolean => {
     for (const container of [player.inventory, player.equipment, player.bank]) {
         container.items.forEach((stack, slot) => {
             if (stack?.itemId === from) {
-                container.set(slot, { itemId: to, amount: stack.amount }, false);
+                container.set(slot, { ...stack, itemId: to }, false);
                 moved = true;
             }
         });

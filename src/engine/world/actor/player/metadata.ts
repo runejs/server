@@ -19,6 +19,8 @@ export type PlayerMetadata = {
      * The version a release client reported after logging in; absent for a development client.
      */
     clientRelease: number;
+    /** The tick worn degrading items (Barrows) last lost a point; see degrading.plugin.ts. */
+    lastDegradeTick: number;
     /** The feature bits the client reported after logging in; see client-features.ts. */
     clientFeatures: number;
     /** Set once the client has had its chance to report what it can take (see item-definitions.plugin.ts). */

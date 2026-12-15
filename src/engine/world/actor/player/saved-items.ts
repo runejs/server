@@ -1,4 +1,4 @@
-import type { Item } from '@engine/world/items/item';
+import { type Item, type ItemData, cleanData } from '@engine/world/items/item';
 
 /**
  * How an item is written to a player's save: its id and amount, as always, and its key, so an id can never come back
@@ -9,6 +9,8 @@ export interface SavedItem {
     itemId: number;
     amount: number;
     key?: string;
+    /** What the stack carries (a durability, an inscription); absent for nearly every item, and in older saves. */
+    data?: ItemData;
 }
 
 /** An item a save holds that this server could not place, kept so nothing is ever silently lost. */
@@ -25,11 +27,17 @@ export interface ItemIdentity {
     idOf(key: string): number | undefined;
     /** The key an id belongs to, or undefined when no item has the id. */
     keyOf(id: number): string | undefined;
+    /**
+     * An item as this server holds it: for an item whose look follows its data (a Barrows piece's stage), the id its
+     * data shows, and for an older save's stage id with no data, the data that id stands for. Without it, as saved.
+     */
+    settle?(item: Item): Item;
 }
 
 export const toSavedItem = (item: Item, identity: ItemIdentity): SavedItem => {
     const key = identity.keyOf(item.itemId);
-    return key ? { itemId: item.itemId, amount: item.amount, key } : { itemId: item.itemId, amount: item.amount };
+    const data = cleanData(item.data);
+    return { itemId: item.itemId, amount: item.amount, ...(key ? { key } : {}), ...(data ? { data } : {}) };
 };
 
 export const toSavedItems = (items: (Item | null)[], identity: ItemIdentity): (SavedItem | null)[] =>
@@ -49,19 +57,24 @@ export const fromSavedItems = (
         if (!entry) {
             return null;
         }
+        const data = cleanData(entry.data);
+        const placed = (itemId: number): Item => {
+            const item: Item = data ? { itemId, amount: entry.amount, data } : { itemId, amount: entry.amount };
+            return identity.settle ? identity.settle(item) : item;
+        };
         if (entry.key !== undefined) {
             const id = identity.idOf(entry.key);
             if (id === undefined) {
                 unmapped.push({ from, slot, saved: entry, reason: `no item has the key ${entry.key}` });
                 return null;
             }
-            return { itemId: id, amount: entry.amount };
+            return placed(id);
         }
         if (identity.keyOf(entry.itemId) === undefined) {
             unmapped.push({ from, slot, saved: entry, reason: `no item has the id ${entry.itemId}` });
             return null;
         }
-        return { itemId: entry.itemId, amount: entry.amount };
+        return placed(entry.itemId);
     });
 
 /** The parts of a save that hold items. */

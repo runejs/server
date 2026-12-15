@@ -16,7 +16,7 @@ const heldOf = (player: Player): Held => {
 
 export const holdItems = (player: Player, keeper: string, items: Item[]): void => {
     const held = heldOf(player);
-    held[keeper] = [...(held[keeper] ?? []), ...items.map(item => ({ itemId: item.itemId, amount: item.amount }))];
+    held[keeper] = [...(held[keeper] ?? []), ...items.map(item => ({ ...item }))];
 };
 
 export const itemsHeldBy = (player: Player, keeper: string): Item[] => [...(heldOf(player)[keeper] ?? [])];

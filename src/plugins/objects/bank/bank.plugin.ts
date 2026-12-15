@@ -7,7 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { objectIds } from '@engine/world/config/object-ids';
 import { widgetScripts } from '@engine/world/config/widget';
 import type { Item } from '@engine/world/items/item';
-import { fromNote, toNote } from '@engine/world/items/item';
+import { cleanData, fromNote, sameData, toNote } from '@engine/world/items/item';
 import type { ItemContainer } from '@engine/world/items/item-container';
 import { logger } from '@runejs/common';
 
@@ -82,6 +82,16 @@ export const depositItem: itemInteractionActionHandler = details => {
 
     const playerInventory = details.player.inventory;
     const playerBank = details.player.bank;
+
+    // A stack that carries data (a Barrows piece's durability) is deposited as itself, with the stacks that carry
+    // the same data; never mixed with others of its id, never noted.
+    const clicked = playerInventory.items[details.itemSlot];
+    if (clicked?.itemId === details.itemId && cleanData(clicked.data)) {
+        moveSameStacks(playerInventory, playerBank, clicked, countToRemove, details.player);
+        updateBankingInterface(details.player);
+        return;
+    }
+
     const slotsWithItem = playerInventory.findAll(details.itemId);
 
     let itemAmount = 0;
@@ -128,7 +138,9 @@ export const withdrawItem: itemInteractionActionHandler = details => {
 
     let itemIdToAdd: number = details.itemId;
     let stackable: boolean = details.itemDetails.stackable;
-    if (details.player.settings.bankWithdrawNoteMode) {
+    const clickedStack = details.player.bank.items[details.itemSlot];
+    const clickedHasData = clickedStack?.itemId === details.itemId && cleanData(clickedStack.data) !== undefined;
+    if (details.player.settings.bankWithdrawNoteMode && !clickedHasData) {
         const toNoteId: number = toNote(details.itemId);
         if (toNoteId > -1) {
             itemIdToAdd = toNoteId;
@@ -163,6 +175,17 @@ export const withdrawItem: itemInteractionActionHandler = details => {
 
     const playerBank = details.player.bank;
     const playerInventory = details.player.inventory;
+
+    const clicked = playerBank.items[details.itemSlot];
+    if (clicked?.itemId === details.itemId && cleanData(clicked.data)) {
+        if (details.player.settings.bankWithdrawNoteMode) {
+            details.player.sendMessage('This item can not be withdrawn as a note.');
+        }
+        moveSameStacks(playerBank, playerInventory, clicked, countToRemove, details.player);
+        updateBankingInterface(details.player);
+        return;
+    }
+
     const slotWithItem = playerBank.findIndex(details.itemId);
     const itemInBank = playerBank.items[slotWithItem];
 
@@ -201,6 +224,34 @@ export const withdrawItem: itemInteractionActionHandler = details => {
     }
 
     updateBankingInterface(details.player);
+};
+
+/**
+ * Moves up to `count` (-1: all) of a stack that carries data, and of the stacks carrying the same, from one container
+ * to the other. Into the bank they stack; into the pack each takes a slot, as items with data never stack there.
+ */
+const moveSameStacks = (from: ItemContainer, to: ItemContainer, like: Item, count: number, player: Player): void => {
+    let left = count === -1 ? Number.MAX_SAFE_INTEGER : count;
+    const toBank = to === player.bank;
+    for (let slot = 0; slot < from.size && left > 0; slot++) {
+        const stack = from.items[slot];
+        if (!stack || stack.itemId !== like.itemId || !sameData(stack.data, like.data)) {
+            continue;
+        }
+        while (stack.amount > 0 && left > 0) {
+            const taken = toBank ? Math.min(stack.amount, left) : 1;
+            const moved = toBank ? to.addStacking({ ...stack, amount: taken }) : to.add({ ...stack, amount: taken });
+            if (!moved) {
+                player.sendMessage(toBank ? 'Your bank is full.' : 'Your inventory is full.');
+                return;
+            }
+            stack.amount -= taken;
+            left -= taken;
+        }
+        if (stack.amount === 0) {
+            from.remove(slot);
+        }
+    }
 };
 
 export const updateBankingInterface = (player: Player) => {

@@ -119,6 +119,7 @@ export class WorldInstance {
         const worldItem: WorldItem = {
             itemId: item.itemId,
             amount: item.amount,
+            ...(item.data ? { data: item.data } : {}),
             position,
             owner,
             expires,
@@ -181,7 +182,8 @@ export class WorldInstance {
         }
 
         if (chunkMod.worldItems && chunkMod.worldItems.length !== 0) {
-            const idx = chunkMod.worldItems.findIndex(i => i.itemId === worldItem.itemId && i.amount === worldItem.amount);
+            // This very item: two stacks of the same id and amount may lie on one tile with different data.
+            const idx = chunkMod.worldItems.indexOf(worldItem);
             if (idx !== -1) {
                 chunkMod.worldItems.splice(idx, 1);
             }
@@ -215,6 +217,7 @@ export class WorldInstance {
             {
                 itemId: worldItem.itemId,
                 amount: worldItem.amount,
+                ...(worldItem.data ? { data: worldItem.data } : {}),
             },
             worldItem.position,
             {

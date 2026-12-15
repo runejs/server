@@ -2,7 +2,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import { ambientOf } from '@engine/world/actor/ambient/runner';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
-import { combatStateOf, isDying } from './combat-state';
+import { combatStateOf, isDying, markInCombat } from './combat-state';
 import type { AttackStrategy } from './strategy';
 
 /**
@@ -61,7 +61,7 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
                 return;
             }
             state.nextAttackTick = now + strategy.speed(attacker);
-            state.lastCombatTick = now;
+            markInCombat(attacker);
             // The target counts as attacked from the swing, hit or miss, which is what the single-way rules read
             combatStateOf(target).attackers.set(attacker, target.tickQueue.currentTick);
             const outcome = strategy.perform(attacker, target);

@@ -55,6 +55,22 @@ export const isDying = (actor: Actor): boolean => actor.metadata.combat?.dying =
 
 export const inCombat = (actor: Actor): boolean => actor.tickQueue.currentTick - combatStateOf(actor).lastCombatTick < IN_COMBAT_TICKS;
 
+const combatListeners: ((actor: Actor, entering: boolean) => void)[] = [];
+
+/** Hears every swing an actor makes and every hit on them, and whether it brought them into combat. */
+export const onCombatTick = (listener: (actor: Actor, entering: boolean) => void): void => {
+    combatListeners.push(listener);
+};
+
+/** An actor swung or was hit: they are in combat from this tick. */
+export const markInCombat = (actor: Actor): void => {
+    const entering = !inCombat(actor);
+    combatStateOf(actor).lastCombatTick = actor.tickQueue.currentTick;
+    for (const listener of combatListeners) {
+        listener(actor, entering);
+    }
+};
+
 /**
  * Everyone who has hit the actor within the combat window.
  */

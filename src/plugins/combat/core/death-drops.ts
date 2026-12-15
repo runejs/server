@@ -1,6 +1,6 @@
-import { findItem } from '@engine/config/config-handler';
+import { findItem, itemFamilies } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
-import type { Item } from '@engine/world/items/item';
+import type { Item, ItemData } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
 import { isPraying } from '../prayer/prayers';
 
@@ -20,6 +20,7 @@ interface Stack {
     itemId: number;
     amount: number;
     value: number;
+    data?: ItemData;
 }
 
 const priceOf = (itemId: number): number => findItem(itemId)?.value ?? 0;
@@ -31,7 +32,12 @@ const carried = (player: Player): Stack[] => {
     const stacks: Stack[] = [];
     for (const item of [...player.inventory.items, ...player.equipment.items]) {
         if (item && item.amount > 0) {
-            stacks.push({ itemId: item.itemId, amount: item.amount, value: priceOf(item.itemId) });
+            stacks.push({
+                itemId: item.itemId,
+                amount: item.amount,
+                value: priceOf(item.itemId),
+                ...(item.data ? { data: item.data } : {}),
+            });
         }
     }
     return stacks;
@@ -49,11 +55,12 @@ export const divideOnDeath = (stacks: Stack[], keep: number): { kept: Item[]; lo
     for (const stack of byValue) {
         const keeping = Math.min(stack.amount, left);
         left -= keeping;
+        const data = stack.data ? { data: stack.data } : {};
         if (keeping > 0) {
-            kept.push({ itemId: stack.itemId, amount: keeping });
+            kept.push({ itemId: stack.itemId, amount: keeping, ...data });
         }
         if (stack.amount > keeping) {
-            lost.push({ itemId: stack.itemId, amount: stack.amount - keeping });
+            lost.push({ itemId: stack.itemId, amount: stack.amount - keeping, ...data });
         }
     }
     return { kept, lost };
@@ -93,6 +100,9 @@ export const dropOnDeath = (
     if (onLost) {
         onLost(divided.lost);
     } else {
+        // What falls to the floor leaves the player's hands: a used degrading piece breaks, and broken can be traded
+        // and dropped (a keeper who holds what was lost, above, holds it as it was).
+        divided.lost = divided.lost.map(item => itemFamilies.dropped(item));
         // What cannot be traded is not dropped but gone, as 2004scape's inv_dropall deletes it
         for (const item of divided.lost.filter(lost => findItem(lost.itemId)?.tradable !== false)) {
             player.instance.spawnWorldItem(item, where, { expires: DEATH_DROP_TICKS, owner });
