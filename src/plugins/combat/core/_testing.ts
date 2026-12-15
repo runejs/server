@@ -1,5 +1,6 @@
 import type { Actor, ActorType } from '@engine/world/actor/actor';
 import type { InteractionRequest } from '@engine/world/actor/interaction';
+import { PlayerLock } from '@engine/world/actor/player/lock';
 import { Skills } from '@engine/world/actor/skills';
 import { UpdateFlags } from '@engine/world/actor/update-flags';
 import { createActorHarness, flushPromises } from '@engine/world/actor/utils/_testing';
@@ -36,6 +37,7 @@ export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin')
         initiateRandomMovement: jest.fn(),
         movementRadius: 0,
         exists: true,
+        lock: new PlayerLock(),
         settings: { autoRetaliateEnabled: true, attackStyle: 0 },
         savedMetadata: {},
         outgoingPackets: { updateSkill: jest.fn(), updateClientConfig: jest.fn() },

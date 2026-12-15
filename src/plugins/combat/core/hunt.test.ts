@@ -53,6 +53,14 @@ describe('a scorpion hunting', () => {
         expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(0);
     });
 
+    it('should not find a player watching a cutscene', () => {
+        const watching = player(3201, 3200).actor as unknown as Player;
+        watching.lock.hold('cutscene');
+        nearby.push(watching);
+
+        expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(0);
+    });
+
     it('should not find a player someone else is fighting', () => {
         const victim = player(3201, 3200);
         combatStateOf(victim.actor).attackers.set(createCombatActor('npc').actor, victim.tickQueue.currentTick);

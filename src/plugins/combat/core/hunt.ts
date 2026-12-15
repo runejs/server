@@ -15,7 +15,7 @@ import { npcStrategy } from './strategies/npc';
 export const huntTargets = (npc: Npc, radius: number): Player[] => {
     const box = radius * 2 + 1;
     return activeWorld.findNearbyPlayers(npc.position, box, npc.instance.instanceId).filter(player => {
-        if (player.position.level !== npc.position.level || isDying(player)) {
+        if (player.position.level !== npc.position.level || isDying(player) || player.lock.untouchable) {
             return false;
         }
         const dx = Math.abs(player.position.x - npc.position.x);

@@ -1,9 +1,14 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { ambientOf } from '@engine/world/actor/ambient/runner';
-import { isNpc } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
 import { combatStateOf, isDying } from './combat-state';
 import type { AttackStrategy } from './strategy';
+
+/**
+ * Whether the target may not be fought: a player watching a cutscene.
+ */
+const untouchable = (target: Actor): boolean => isPlayer(target) && target.lock.untouchable;
 
 /**
  * Makes the target the attacker's interaction and keeps swinging at it: every tick the attacker is within the
@@ -12,7 +17,7 @@ import type { AttackStrategy } from './strategy';
  */
 export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStrategy): void => {
     const state = combatStateOf(attacker);
-    if (state.dying || isDying(target)) {
+    if (state.dying || isDying(target) || untouchable(target)) {
         return;
     }
 
@@ -40,7 +45,7 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
         approach: actor => strategy.approach?.(actor, target) ?? [],
         pursuit: strategy.pursuit ?? 'route',
         run: () => {
-            if (state.target !== target || isDying(target)) {
+            if (state.target !== target || isDying(target) || untouchable(target)) {
                 end();
                 return false;
             }

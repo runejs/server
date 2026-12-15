@@ -1,4 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
+import type { Player } from '@engine/world/actor/player/player';
 import { createCombatActor } from './_testing';
 import { startCombat } from './combat-loop';
 import { combatStateOf } from './combat-state';
@@ -20,6 +21,33 @@ describe('the combat loop', () => {
             perform: jest.fn(),
             ended: jest.fn(),
         };
+    });
+
+    describe('against a player watching a cutscene', () => {
+        let watcher: ReturnType<typeof createCombatActor>;
+
+        beforeEach(() => {
+            watcher = createCombatActor('player');
+        });
+
+        it('should not start', () => {
+            (watcher.actor as unknown as Player).lock.hold('cutscene');
+
+            startCombat(attacker.actor, watcher.actor, strategy);
+
+            expect(attacker.actor.interact).not.toHaveBeenCalled();
+        });
+
+        it('should end when the cutscene starts mid-fight', async () => {
+            startCombat(attacker.actor, watcher.actor, strategy);
+            await attacker.advance(1);
+            (watcher.actor as unknown as Player).lock.hold('cutscene');
+
+            await attacker.advance(1);
+
+            expect(attacker.interaction.active).toBe(false);
+            expect(strategy.ended).toHaveBeenCalledWith(attacker.actor);
+        });
     });
 
     describe('once started', () => {

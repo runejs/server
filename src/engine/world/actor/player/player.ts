@@ -54,6 +54,7 @@ import { dialogue } from '../dialogue';
 import type { Npc } from '../npc';
 import type { SkillName } from '../skills';
 import type { Cutscene } from './cutscenes';
+import { PlayerLock } from './lock';
 import type { PlayerMetadata } from './metadata';
 import type { SendMessageOptions } from './model';
 import { NpcSyncTask } from './sync/npc-sync-task';
@@ -133,6 +134,8 @@ export class Player extends Actor {
     public readonly dialogueInteractionEvent: Subject<number>;
     public readonly personalInstance = new WorldInstance(v4());
     public readonly interfaceState = new InterfaceState(this);
+    /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */
+    public readonly lock = new PlayerLock();
     public isLowDetail: boolean;
     public trackedPlayers: Player[];
     public trackedNpcs: Npc[];

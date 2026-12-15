@@ -1,5 +1,8 @@
+import { widgets } from '@engine/config/config-handler';
 import { BUILD_DIR } from '@engine/config/directories';
-import type { Player } from '@engine/world/actor/player/player';
+import type { InboundRequest } from '@engine/world/actor/player/lock';
+import { LOGOUT_BUTTON } from '@engine/world/actor/player/lock';
+import { type Player, Rights } from '@engine/world/actor/player/player';
 import type { ByteBuffer } from '@runejs/common';
 import { logger } from '@runejs/common';
 import { getFiles } from '../util/files';
@@ -44,6 +47,12 @@ export function handlePacket(player: Player, packetId: number, packetSize: numbe
         return false;
     }
 
+    // A known packet the player's holds refuse is read and dropped, so the stream stays in step
+    if (player.lock.locked && !player.lock.accepts(inboundRequest(player, packetId, buffer))) {
+        refused(player, packetId, buffer);
+        return true;
+    }
+
     new Promise<void>(resolve => {
         try {
             incomingPacket.handler(player, { packetId, packetSize, buffer });
@@ -55,3 +64,40 @@ export function handlePacket(player: Player, packetId: number, packetSize: numbe
     });
     return true;
 }
+
+const WIDGET_INTERACTION = 132;
+const BUTTON_CLICK = 64;
+
+/**
+ * Reads two big-endian shorts at an offset without moving the buffer's reader.
+ */
+const peekShort = (buffer: ByteBuffer, offset: number): number | undefined => {
+    if (buffer.length < offset + 2) {
+        return undefined;
+    }
+    return (buffer[offset] << 8) | buffer[offset + 1];
+};
+
+const inboundRequest = (player: Player, opcode: number, buffer: ByteBuffer): InboundRequest => ({
+    opcode,
+    // Widget interaction: child id, then widget id
+    widgetId: opcode === WIDGET_INTERACTION ? peekShort(buffer, 2) : undefined,
+    admin: player.rights === Rights.ADMIN,
+    chatboxWidgetId: player.interfaceState.chatboxWidget?.widgetId ?? null,
+});
+
+/**
+ * Tells the player why a click did nothing, where the game would: the logout button says why it is refused.
+ */
+const refused = (player: Player, opcode: number, buffer: ByteBuffer): void => {
+    if (opcode !== BUTTON_CLICK) {
+        return;
+    }
+    // Button click: widget id, then button id
+    if (peekShort(buffer, 0) === widgets.logoutTab && peekShort(buffer, 2) === LOGOUT_BUTTON) {
+        const reason = player.lock.logoutRefusal();
+        if (reason) {
+            player.sendMessage(reason);
+        }
+    }
+};

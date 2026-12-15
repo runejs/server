@@ -1,0 +1,180 @@
+import { type Area, areaContains } from '@engine/world/map/area';
+import type { Position } from '@engine/world/position';
+
+/**
+ * What a hold keeps the player from doing.
+ *
+ * - `cutscene`: everything the player would do on their own initiative. Walking, clicking the world, items, spells,
+ *   buttons and logging out are refused; the chatbox dialogue the cutscene shows can still be clicked through. The
+ *   cutscene moves the player itself, so this is not a delay: a delay would stop scripted movement as well.
+ * - `encounter`: leaving. The player fights, eats and uses interfaces as usual, but cannot step out of the
+ *   encounter's bounds, be teleported out of them, or log out, until whatever holds them lets go.
+ */
+export type HoldKind = 'cutscene' | 'encounter';
+
+export interface HoldOptions {
+    /** The tiles an encounter keeps the player on. Without bounds an encounter only refuses logging out. */
+    bounds?: Area;
+    /** What the player is told when they try to leave or log out. */
+    message?: string;
+}
+
+export interface Hold {
+    readonly kind: HoldKind;
+    readonly bounds: Area | null;
+    readonly message: string;
+    readonly held: boolean;
+    /** Lets go. Releasing a hold twice is harmless. */
+    release(): void;
+}
+
+const DEFAULT_MESSAGES: Record<HoldKind, string> = {
+    cutscene: "You can't do that right now.",
+    encounter: 'A magical force keeps you here.',
+};
+
+/**
+ * What a cutscene lets through from the client. Anything not listed is dropped while a cutscene holds the player:
+ * a whitelist, so a packet added later is locked out until someone decides otherwise.
+ */
+const CUTSCENE_ALLOWED: ReadonlySet<number> = new Set([
+    // Keepalives, focus and mouse reports, camera turns: the junk the client sends on its own
+    234, 160, 216, 13, 58, 121, 178,
+    // The client release check
+    200,
+    // Private messages, friends and ignore lists, chat settings
+    207, 114, 251, 255, 28, 32,
+    // Examine an item, NPC or object: it only prints a line
+    148, 151, 247,
+    // A flashing tab's icon clicked
+    44,
+    // The client closing its interfaces (a close button): the dialogue it shows is over
+    176,
+]);
+
+/** The logout tab's "Click here to logout" button. */
+export const LOGOUT_BUTTON = 6;
+
+const WIDGET_INTERACTION = 132;
+const COMMAND = [246, 248];
+
+/**
+ * What the player's client asked for, as far as a hold needs to know.
+ */
+export interface InboundRequest {
+    opcode: number;
+    /** For a widget interaction (opcode 132): the widget clicked. */
+    widgetId?: number;
+    /** Whether the player may use admin commands. */
+    admin: boolean;
+    /** The widget open in the chatbox, if any. */
+    chatboxWidgetId: number | null;
+}
+
+/**
+ * The holds on one player. Several can be up at once (a cutscene that opens a boss encounter); each is released by
+ * whoever put it up, and the player is free once none is left.
+ */
+export class PlayerLock {
+    private readonly holds = new Set<Hold>();
+
+    public hold(kind: HoldKind, options: HoldOptions = {}): Hold {
+        const holds = this.holds;
+        let held = true;
+        const hold: Hold = {
+            kind,
+            bounds: options.bounds ?? null,
+            message: options.message ?? DEFAULT_MESSAGES[kind],
+            get held() {
+                return held;
+            },
+            release: () => {
+                held = false;
+                holds.delete(hold);
+            },
+        };
+        holds.add(hold);
+        return hold;
+    }
+
+    public has(kind: HoldKind): boolean {
+        for (const hold of this.holds) {
+            if (hold.kind === kind) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public get locked(): boolean {
+        return this.holds.size !== 0;
+    }
+
+    /**
+     * Whether a packet from the client is played or dropped. Only a cutscene drops input; an encounter's limits are
+     * checked where the player would leave.
+     */
+    public accepts(request: InboundRequest): boolean {
+        if (!this.has('cutscene')) {
+            return true;
+        }
+        if (CUTSCENE_ALLOWED.has(request.opcode)) {
+            return true;
+        }
+        if (request.opcode === WIDGET_INTERACTION) {
+            // Continue and the options of the dialogue the cutscene shows, nothing else
+            return request.widgetId !== undefined && request.widgetId === request.chatboxWidgetId;
+        }
+        if (COMMAND.includes(request.opcode)) {
+            return request.admin;
+        }
+        return false;
+    }
+
+    /**
+     * Why the player may not log out right now, or null when they may.
+     */
+    public logoutRefusal(): string | null {
+        const cutscene = this.first('cutscene');
+        if (cutscene) {
+            return "You can't log out during a cutscene.";
+        }
+        const encounter = this.first('encounter');
+        return encounter ? encounter.message : null;
+    }
+
+    /**
+     * Whether the player may stand on a tile: false when an encounter's bounds leave it out.
+     */
+    public mayStandOn(position: Position): boolean {
+        for (const hold of this.holds) {
+            if (hold.kind === 'encounter' && hold.bounds && !areaContains(hold.bounds, position)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The message for a refused step or teleport out of an encounter.
+     */
+    public get leaveRefusal(): string {
+        return this.first('encounter')?.message ?? DEFAULT_MESSAGES.encounter;
+    }
+
+    /**
+     * Whether attacks on the player are refused: nothing fights a player who is watching a cutscene.
+     */
+    public get untouchable(): boolean {
+        return this.has('cutscene');
+    }
+
+    private first(kind: HoldKind): Hold | null {
+        for (const hold of this.holds) {
+            if (hold.kind === kind) {
+                return hold;
+            }
+        }
+        return null;
+    }
+}
