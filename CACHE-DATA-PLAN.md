@@ -15,6 +15,12 @@ Inputs this plan replaces or extends, so nobody needs to open them again:
 The revision is 435, **31 October 2006**: the cache decides what exists. Barrows degrade stages, the crystal bow and
 shield exist; the Grand Exchange and bank placeholders do not. 2004scape is a behaviour reference only.
 
+## Progress
+
+| Phase | State | Commits (feat/cache-data) |
+|---|---|---|
+| 0. Item store on the main line | built, exit check running | `d14494b1` hygiene, `45107edd` JS5 writer and codec, `92be9059` update server, `72e06f7c` cache block, registry, import, `529ec9eb` build, `571ecd5d` key sweep, `d375f5d6` 435 equality test, `6b3f685c` static id ceiling and host |
+
 ## Summary
 
 Items, and after them NPCs and objects, become data files that are the only source of truth for what the client
@@ -82,10 +88,11 @@ What changes:
   different key, under live saves. The game server boots with the registry read-only (the "CI mode" the item store
   plan describes) and refuses to start if a static key has no id. Ids for static items are assigned on the Mac and
   committed. Dynamic items get ids from their own ledger (section 2.3).
-- **The cache is built before the image, not at boot.** In the container the update server is a separate process
+- **The cache is built before the update server starts.** In the container the update server is a separate process
   started in parallel with the game server (`deploy/host/start.sh`), refuses to start without a built cache, and
-  `.cache` is not writable by the `node` user. `deploy.sh` runs the build on the Mac and the image carries
-  `.cache/build`; the game server checks the stamp (registry hash) and refuses a stale build.
+  `.cache` was not writable by the `node` user. As built: `start.sh` runs `cache-build` first, `.cache` belongs to
+  `node`, and with the registry read-only the build may write `.cache/build` but fails when the committed registry
+  does not record the group it encodes (so a host can never hand out a version or an id).
 - **Bringing it onto main.** `git merge-tree` of the two branches: 33 conflicted files, 29 of them item JSON, the
   rest `package.json`, `package-lock.json`, `config-handler.ts`, `player.ts`, `harness/live.ts`, the crates plugin
   and two skill guides. Only 3 `itemIds.` references would survive the merge (outbound-packet-handler, emotes, a
@@ -276,8 +283,9 @@ the version gate is simpler and the team updates clients anyway.
 
 Unchanged from the item store, plus two fixes for the host:
 
-- `deploy.sh` runs the cache build on the Mac and the image carries `.cache/build`; the game and update servers
-  read it; the game server refuses a build whose stamp does not match the registry.
+- The container builds `.cache/build` when it starts, before the update server, with the registry read-only
+  (`RUNEJS_REGISTRY_READONLY=1` in the image): the build fails when the committed registry does not record the
+  group it encodes.
 - **Stale clients are told to restart, only when the static cache really changed.** The login path compares the
   client's archive-2 `crc8` with the built cache's and, on a mismatch, answers with an update notice worded like the
   version check's (`client-version.ts`), then logs the player out. Since quest items travel by packet, this happens
