@@ -1,6 +1,6 @@
 {
     "rs:rune_essence": {
-        "examine": "An unimbued rune.",
+        "examine": "An uncharged Rune Stone.",
         "tradable": true,
         "weight": 0.002,
         "equippable": false,

@@ -7,7 +7,7 @@
     },
     "rs:plank": {
         "extends": "rs:plank_base",
-        "examine": "A plank of wood.",
+        "examine": "A plank of wood!",
         "cache": {
             "name": "Plank",
             "model": {
@@ -24,7 +24,7 @@
     },
     "rs:oak_plank": {
         "extends": "rs:plank_base",
-        "examine": "A plank of oak.",
+        "examine": "A plank of sturdy oak.",
         "cache": {
             "name": "Oak plank",
             "value": 250,
@@ -53,7 +53,7 @@
     },
     "rs:teak_plank": {
         "extends": "rs:plank_base",
-        "examine": "A plank of teak.",
+        "examine": "A plank of fine teak.",
         "cache": {
             "name": "Teak plank",
             "value": 500,
@@ -82,7 +82,7 @@
     },
     "rs:mahogany_plank": {
         "extends": "rs:plank_base",
-        "examine": "A plank of mahogany.",
+        "examine": "A plank of expensive mahogany.",
         "cache": {
             "name": "Mahogany plank",
             "value": 1500,

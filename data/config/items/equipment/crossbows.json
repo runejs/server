@@ -1,6 +1,6 @@
 {
     "rs:crossbow": {
-        "examine": "A crossbow.",
+        "examine": "This fires crossbow bolts.",
         "tradable": true,
         "weight": 6,
         "equippable": true,

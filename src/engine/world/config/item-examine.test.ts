@@ -1,13 +1,17 @@
 const items: Record<number, { key: string; examine?: string }> = {
     1205: { key: 'rs:bronze_dagger', examine: 'Config text for the dagger.' },
     1: { key: 'rs:toolkit', examine: 'Config text the yaml lacks.' },
+    2: { key: 'rs:cannonball' },
     30000: { key: 'dq:test/cup', examine: "The quest's own text." },
 };
-const yaml: Record<number, string> = { 1205: 'Short but pointy.', 30000: 'Text for the bowl it was cloned from.' };
+const yaml: Record<number, string> = {
+    1205: 'Short but pointy.',
+    2: 'Only the yaml knows this one.',
+    30000: 'Text for the bowl it was cloned from.',
+};
 
 jest.mock('@engine/config/config-handler', () => ({
     findItem: (id: number) => items[id] ?? null,
-    dynamicItems: { isDeclared: (key: string) => key.startsWith('dq:') },
 }));
 jest.mock('@engine/world', () => ({ activeWorld: { examine: { getItem: (id: number) => yaml[id] ?? null } } }));
 
@@ -18,8 +22,12 @@ describe('examining an item', () => {
         expect(examineItem(30000)).toBe("The quest's own text.");
     });
 
-    it('gives the yaml text for a static item that has one, as before', () => {
-        expect(examineItem(1205)).toBe('Short but pointy.');
+    it("gives a static item's config text over the yaml's", () => {
+        expect(examineItem(1205)).toBe('Config text for the dagger.');
+    });
+
+    it('gives the yaml text for an item whose config has none', () => {
+        expect(examineItem(2)).toBe('Only the yaml knows this one.');
     });
 
     it("gives the config's text for an item the yaml lacks", () => {

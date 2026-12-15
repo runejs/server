@@ -200,7 +200,7 @@
     },
     "rs:apple_tree_seed": {
         "extends": "rs:tree_seed",
-        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "examine": "Plant in a plantpot of soil to grow a sapling.",
         "cache": {
             "name": "Apple tree seed",
             "value": 13,
@@ -235,7 +235,7 @@
     },
     "rs:banana_tree_seed": {
         "extends": "rs:tree_seed",
-        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "examine": "Plant in a plantpot of soil to grow a sapling.",
         "cache": {
             "name": "Banana tree seed",
             "value": 20,
@@ -270,7 +270,7 @@
     },
     "rs:orange_tree_seed": {
         "extends": "rs:tree_seed",
-        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "examine": "Plant in a plantpot of soil to grow a sapling.",
         "cache": {
             "name": "Orange tree seed",
             "value": 31,
@@ -306,7 +306,7 @@
     },
     "rs:curry_tree_seed": {
         "extends": "rs:tree_seed",
-        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "examine": "Plant in a plantpot of soil to grow a sapling.",
         "cache": {
             "name": "Curry tree seed",
             "value": 39,
@@ -342,7 +342,7 @@
     },
     "rs:pineapple_seed": {
         "extends": "rs:tree_seed",
-        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "examine": "Plant in a plantpot of soil to grow a sapling.",
         "cache": {
             "name": "Pineapple seed",
             "value": 74,
@@ -384,7 +384,7 @@
     },
     "rs:papaya_tree_seed": {
         "extends": "rs:tree_seed",
-        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "examine": "Plant in a plantpot of soil to grow a sapling.",
         "cache": {
             "name": "Papaya tree seed",
             "value": 115,
@@ -419,7 +419,7 @@
     },
     "rs:palm_tree_seed": {
         "extends": "rs:tree_seed",
-        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "examine": "Plant in a plantpot of soil to grow a sapling.",
         "cache": {
             "name": "Palm tree seed",
             "value": 254,
@@ -453,7 +453,7 @@
     },
     "rs:calquat_tree_seed": {
         "extends": "rs:tree_seed",
-        "examine": "Plant this in a plantpot of soil to grow a sapling.",
+        "examine": "Plant in a plantpot of soil to grow a sapling.",
         "cache": {
             "name": "Calquat tree seed",
             "value": 340,

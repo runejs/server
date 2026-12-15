@@ -175,7 +175,7 @@
         }
     },
     "rs:opal_bolt": {
-        "examine": "Great if you have a crossbow!",
+        "examine": "Opal tipped Bronze crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
