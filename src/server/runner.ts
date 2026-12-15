@@ -6,6 +6,7 @@ import { logger } from '@runejs/common';
 import { launchLoginServer } from '@runejs/login-server';
 import { launchUpdateServer } from '@runejs/update-server';
 import { launchGameServer } from '@server/game/launch';
+import { redactLoginPasswords } from '@server/login-log';
 
 const shutdownEvents = [
     'SIGHUP',
@@ -65,6 +66,7 @@ process.on('uncaughtException', error => {
 if (type === 'game') {
     launchGameServer();
 } else if (type === 'login') {
+    redactLoginPasswords(logger);
     launchLoginServer();
 } else if (type === 'update') {
     launchUpdateServer();
