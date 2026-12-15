@@ -3,7 +3,7 @@
         "npc": "rs:sir_mordred",
         "name": "Sir Mordred",
         "spawn": {
-            "dx": 3,
+            "dx": -3,
             "dy": 0
         },
         "arena": {

@@ -54,6 +54,9 @@
         ],
         "effects": [
             {
+                "cutscene": "mordred_steps_out"
+            },
+            {
                 "fight": true,
                 "boss": "boss:sir_mordred"
             }
@@ -76,6 +79,9 @@
         ],
         "effects": [
             {
+                "cutscene": "mordred_steps_out"
+            },
+            {
                 "fight": true,
                 "boss": "boss:sir_mordred"
             }
@@ -96,6 +102,9 @@
             }
         ],
         "effects": [
+            {
+                "cutscene": "mordred_steps_out"
+            },
             {
                 "fight": true,
                 "boss": "boss:sir_mordred"

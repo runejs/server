@@ -18,6 +18,10 @@ you merge it. You decide what the quest becomes.
    - **Supersede** (`dq_supersede`) a canon beat when it plainly lacks an option players would want, for example
      a tale that mentions horses in a world without them should let the player ask "What's a horse?". Leave the new
      option open so a game master writes the answer. Keep the old option ids, so nothing that follows them breaks.
+   - **Cutscenes** (`dq_cutscene`, `action: "list"`) are staged by game masters too. Merge one (`action: "merge"`)
+     when it shows a moment the story earns, in the saga's tone, without giving away what the saga keeps hidden;
+     merge it before any beat that plays it, or that beat will not merge. Reject one (`action: "reject"`) with a
+     reason when it drags, shows what should stay offstage, or contradicts canon.
 3. Call `dq_observations` for {{quest}}. The quest listens in its areas (`world`): what players do there that no
    beat answers is recorded, never answered on the spot. `signals` are the interactions you have not seen yet, and
    players standing just outside an area in several sessions. For each, decide, then settle it with `dq_settle`:

@@ -48,6 +48,18 @@ context pack, even if you remember the quest.
   a story in it with `dq_plant`: its own beat, entered from that object on its tile with one option, with text or
   player lines, and conditions so it only reveals itself once the story has pointed there. Never plant to make the
   world busier; a player searching an ordinary bookcase should find nothing.
+- A cutscene: `{ "cutscene": "<id>" }` plays one of the context pack's `cutscenes` after the beat's lines: the
+  camera moves, actors walk, emote and speak, objects and items come and go, and the player is held until it ends.
+  It is for a moment the story turns on (an arrival, a reveal, the start of a boss fight: put it before the
+  `fight` effect), never for ordinary talk; the beat has no options. To write a new one, stage it for your player
+  with `dq_cutscene` (`action: "stage"`, the JSON matching the pack's `cutsceneSchema`), then stage the beat that
+  plays it. A cutscene has a stage (a private copy of a place around a tile, or `"shared"`), the player's tile,
+  actors (`{ "cast": "<role>" }` or `{ "npc": "rs:..." }`, each on a tile) and steps on ticks: `camera` (`moveTo`,
+  `lookAt`, a slow `speed`, or `"reset"`), an actor's `walk`/`run` with a tick budget, `face`, `anim`, `gfx`, `say`,
+  `teleport`, `despawn`, the player's `exactMove` (a knockback or a jump), `object` (`add`, `remove`, `animate`),
+  `groundItem`, `spotAnim`, `projectile`, `shake`, `fade`, `minimap`, `tabs`, and `dialogue` (lines like a beat's,
+  which hold the cutscene until the player clicks on). Keep it short, 10 to 40 ticks; the validator checks every id,
+  tile and walk, and tells you what to fix.
 - `journal`: one sentence from the player's side, only when the story changed.
 - Homage and parody are welcome: references, in-jokes, short iconic quotes. No long verbatim passages, no retold
   copyrighted plots, no copyrighted character playing themselves.

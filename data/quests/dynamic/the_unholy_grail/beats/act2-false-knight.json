@@ -95,6 +95,9 @@
         ],
         "effects": [
             {
+                "cutscene": "false_knight_arrives"
+            },
+            {
                 "fight": true,
                 "boss": "boss:false_knight"
             }
@@ -186,6 +189,9 @@
             }
         ],
         "effects": [
+            {
+                "cutscene": "false_knight_arrives"
+            },
             {
                 "fight": true,
                 "boss": "boss:false_knight"

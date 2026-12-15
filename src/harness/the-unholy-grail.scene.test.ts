@@ -101,6 +101,18 @@ describe('playing The Unholy Grail', () => {
         expect(state()?.act).toBe(2);
     });
 
+    /** Waits out a cutscene the last beat started; whether one held the player. */
+    const sitThroughCutscene = async (): Promise<boolean> => {
+        for (let tick = 0; tick < 10 && !self().lock.has('cutscene'); tick++) {
+            await time.advance(1);
+        }
+        const held = self().lock.has('cutscene');
+        for (let tick = 0; tick < 80 && self().lock.has('cutscene'); tick++) {
+            await time.advance(1);
+        }
+        return held && !self().lock.has('cutscene');
+    };
+
     /** Fights whoever the boss fight puts in front of the player, until its arena closes. */
     const winBossFight = async (foes: string[]): Promise<void> => {
         await time.advance(12);
@@ -143,6 +155,8 @@ describe('playing The Unholy Grail', () => {
     it('Morgan Le Faye sends her son, and beaten, Mordred jeers about gold', async () => {
         await talkTo('Morgan Le Faye');
         await chat.through(['Why do you want it?']);
+        // Mordred steps out of the keep in a cutscene before the fight
+        expect(await sitThroughCutscene()).toBe(true);
         await winBossFight(['Sir Mordred', 'Renegade Knight']);
         await chat.until('laughs at you through his teeth.', 60);
         const seen = await chat.through([]);

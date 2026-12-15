@@ -294,3 +294,45 @@ Each step is a commit with its scene.
    should game masters stage them like beats?
 3. Should a dropped connection during an encounter count as `left` (the fight is lost and the act is unchanged, as
    today), or should the encounter wait for a relog?
+
+## 9. Decisions and progress (2026-12-15)
+
+The coordinator's answers:
+
+1. **Camera evidence.** Server asserts plus frame review for now. rune-js-gpu-render adds a cutscene block to the client
+   harness status; camera asserts follow once a new shared jar is built.
+2. **Canon.** As with beats: game masters stage cutscenes for their player, and the keeper merges or rejects them
+   (`dq_cutscene stage | merge | reject | list`). Everything is gated by the validator.
+3. **Disconnect in an encounter.** RuneScape's way: the character stays in the world and the fight plays out. They are
+   released when it resolves, or after 100 ticks (`LINK_DEAD_TICKS`), counted as `left`.
+   - A **reconnecting** client (login type 18) takes the same character back. The gateway answers 15, and the client
+     resumes with the state it kept.
+   - A **fresh** login (type 16) in that window is refused as "already logged in", as the game did. A fresh client has
+     no state, so resuming one would need a full replay of the login packets. That is not built.
+
+What turned out differently from the plan:
+
+- **Pacing.** The runner paces itself on the world's ticks (`activeWorld.ticks`, as `fade.ts` and boss fights do), not
+  on SOFT tick-queue tasks. A soft task closes every interface when it starts and when it resolves, which would
+  close the cutscene's own dialogue. Hold breaks (logout, death) and the stage arena's `onClose` stop it instead.
+- **Fades** are stepped by the runner (`setDarkness` levels). That way an aborted cutscene cannot leave a fade running
+  into a black screen afterwards.
+- **Player moves** go through `Player.jumpTo`, which reloads the map region only when the client's loaded region does
+  not hold the tile. A reload drops the client's cutscene camera, its spawned objects and its spot animations.
+- **Engine bugs found and fixed on the way:**
+  - A teleport that needed no region cancelled one that an earlier move in the same tick had asked for, which left
+    the client a chunk off.
+  - The region packet is now built where the player stands at update time, so it sets the base the server reads
+    tiles against.
+- **The client echoes the local player's own overhead text into their chatbox.** That is authentic 435 behaviour,
+  and the harness asserts the player's lines through it.
+- **Mordred's boss fight spawned him 3 tiles east of the player, inside Keep Le Faye**, behind its locked doors, which
+  are walls on the east edge of x 2763. `data/config/bosses/keep-le-faye.json` now spawns him 3 tiles west.
+  `grail-cutscenes.scene.test.ts` checks that he appears outside the keep and reaches the player.
+
+| Step | Commit | Scenes |
+|---|---|---|
+| Player locks, cutscene hold | 2d541cba | cutscene-lock |
+| Runner core, camera director, overhead text, exits | 47ac41f0 | cutscene-steps, cutscene-exits |
+| Exact move, object animation, projectile; encounter holds, link-dead | cff5c1d7 | cutscene-steps, encounter-lock |
+| Cutscenes as quest data, `dq_cutscene` | 3a4c38b8 | grail-cutscenes, the-unholy-grail |
