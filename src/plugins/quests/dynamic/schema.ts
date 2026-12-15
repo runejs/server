@@ -175,6 +175,19 @@ export const OwnSagaItem = z.strictObject({
     weight: z.number().min(0).optional(),
     /** False for a clone of something wearable that is only to be carried. */
     wearable: z.boolean().optional(),
+    /**
+     * For an item that an earlier version of the quest handed out as an ordinary one: a player who was given that
+     * one and should still hold it has it swapped for this, once, at their first login after the change. Owed means
+     * in one of `acts`, every `when` holding, the quest not complete, and not already holding this item; anything
+     * less, and nothing is swapped, ever (an ordinary item a player owns for other reasons is never touched).
+     */
+    replaces: z
+        .strictObject({
+            item: ConfigKey,
+            acts: z.array(z.int().min(1)).min(1),
+            when: z.array(Condition).optional(),
+        })
+        .optional(),
     /** What the item is in this story. */
     as: z.string(),
 });

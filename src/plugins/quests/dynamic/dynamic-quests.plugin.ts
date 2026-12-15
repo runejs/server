@@ -28,6 +28,7 @@ import { observationOf } from './listen';
 import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe';
 import { type FrontierSink, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests } from './registry';
+import { owedSwaps } from './replaced-items';
 import { conditionHolds } from './rules';
 import { type Beat, type Trigger, isOwnItem } from './schema';
 import { type FrontierRecord, QuestService, questFolder } from './service';
@@ -442,8 +443,38 @@ const startSampling = (): void => {
 
 let housed = false;
 
+const CONSIDERED_SWAPS = 'questItemSwaps';
+
+/**
+ * Hands a player the quest's own item in place of the ordinary one an earlier version of the quest gave them, where
+ * the saga says it replaced one (`replaces`); see `owedSwaps`. Only in the pack, one item per own item.
+ */
+const swapReplacedItems = (player: Player): void => {
+    for (const quest of service.quests()) {
+        const state = questState(player, quest.id);
+        const actor = playerActor(player, quest.id);
+        const { swaps, considered } = owedSwaps(quest, {
+            state,
+            complete: player.quests.some(entry => entry.questId === quest.id && entry.complete),
+            holds: key => actor.itemAmount(key),
+            holdsCondition: condition => conditionHolds(quest, state, actor, condition),
+            considered: (player.savedMetadata[CONSIDERED_SWAPS] as string[] | undefined) ?? [],
+        });
+        player.savedMetadata[CONSIDERED_SWAPS] = considered;
+        for (const { own, ordinary } of swaps) {
+            const slot = player.inventory.findIndex(findItem(ordinary)!.gameId);
+            const ownId = findItem(own)?.gameId;
+            if (slot !== -1 && ownId !== undefined) {
+                player.inventory.set(slot, { itemId: ownId, amount: 1 });
+                logger.info(`[dynamic quests] ${player.username}: ${ordinary} in slot ${slot} became ${own}, which the quest now gives.`);
+            }
+        }
+    }
+};
+
 const loggedIn = ({ player }: { player: Player }): void => {
     sessionOf(player);
+    swapReplacedItems(player);
     startSampling();
     // The world's NPCs exist by the first login; homes after that follow canon changes.
     if (!housed) {

@@ -132,7 +132,7 @@ export class DynamicQuest {
 
     /** One of the quest's own items as the server declares it. */
     public itemDeclaration(item: OwnSagaItem): DynamicItemDeclaration {
-        const { id, as: _as, ...looks } = item;
+        const { id, as: _as, replaces: _replaces, ...looks } = item;
         return { key: this.ownItemKey(id), ...looks };
     }
 
