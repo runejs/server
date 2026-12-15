@@ -62,6 +62,8 @@ export class UpdateFlags {
     private _animation: Animation | null;
     private _damage: Damage | null;
     private _secondaryDamage: Damage | null;
+    /** Words over a player's head that are not chat: a cutscene line, a shout. NPCs say theirs as chat messages. */
+    private _overheadText: string | null;
 
     public constructor() {
         this._chatMessages = [];
@@ -77,6 +79,7 @@ export class UpdateFlags {
         this._animation = null;
         this._damage = null;
         this._secondaryDamage = null;
+        this._overheadText = null;
 
         if (this._chatMessages.length !== 0) {
             this._chatMessages.shift();
@@ -130,7 +133,8 @@ export class UpdateFlags {
             this._animation !== null ||
             this._faceActor !== null ||
             this._damage !== null ||
-            this._secondaryDamage !== null
+            this._secondaryDamage !== null ||
+            this._overheadText !== null
         );
     }
 
@@ -188,6 +192,14 @@ export class UpdateFlags {
 
     public set animation(value: Animation | null) {
         this._animation = value;
+    }
+
+    public get overheadText(): string | null {
+        return this._overheadText;
+    }
+
+    public set overheadText(value: string | null) {
+        this._overheadText = value;
     }
 
     public get damage(): Damage | null {

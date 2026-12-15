@@ -1,64 +1,31 @@
 import type { commandActionHandler } from '@engine/action/pipe/player-command.action';
-import { Position } from '@engine/world/position';
 
 const moveCameraAction: commandActionHandler = ({ player, args }) => {
     const { x, y, height, speed, acceleration } = args;
-    player.outgoingPackets.snapCameraTo(
-        new Position(x as number, y as number, player.position.level),
-        height as number,
-        speed as number,
-        acceleration as number,
+    player.camera.moveTo(
+        { x: x as number, y: y as number, height: height as number },
+        { base: speed as number, scale: acceleration as number },
     );
 };
 
 const turnCameraAction: commandActionHandler = ({ player, args }) => {
     const { x, y, height, speed, acceleration } = args;
-    player.outgoingPackets.turnCameraTowards(
-        new Position(x as number, y as number, player.position.level),
-        height as number,
-        speed as number,
-        acceleration as number,
+    player.camera.lookAt(
+        { x: x as number, y: y as number, height: height as number },
+        { base: speed as number, scale: acceleration as number },
     );
 };
 
 const lookCameraAction: commandActionHandler = ({ player, args }) => {
     const { cameraX, cameraY, cameraHeight, lookX, lookY, lookHeight, speed, acceleration } = args;
-    player.outgoingPackets.snapCameraTo(
-        new Position(cameraX as number, cameraY as number, player.position.level),
-        cameraHeight as number,
-        speed as number,
-        acceleration as number,
-    );
-    player.outgoingPackets.turnCameraTowards(
-        new Position(lookX as number, lookY as number, player.position.level),
-        lookHeight as number,
-        speed as number,
-        acceleration as number,
-    );
-};
-
-const lookTestAction: commandActionHandler = ({ player }) => {
-    const cameraX = 3219;
-    const cameraY = 3238;
-    const cameraHeight = 500;
-    const lookX = 3219;
-    const lookY = 3250;
-    const lookHeight = 500;
-    const speed = 3;
-    const acceleration = 50;
-
-    player.outgoingPackets.snapCameraTo(new Position(cameraX, cameraY), cameraHeight, speed, acceleration);
-    player.outgoingPackets.turnCameraTowards(new Position(lookX, lookY), lookHeight, speed, acceleration);
+    const pace = { base: speed as number, scale: acceleration as number };
+    player.camera.moveTo({ x: cameraX as number, y: cameraY as number, height: cameraHeight as number }, pace);
+    player.camera.lookAt({ x: lookX as number, y: lookY as number, height: lookHeight as number }, pace);
 };
 
 export default {
     pluginId: 'rs:camera_commands',
     hooks: [
-        {
-            type: 'player_command',
-            commands: ['looktest', 'lt'],
-            handler: lookTestAction,
-        },
         {
             type: 'player_command',
             commands: ['cameralook'],

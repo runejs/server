@@ -6,7 +6,7 @@ export default {
         {
             type: 'player_command',
             commands: ['reset_camera', 'resetcamera'],
-            handler: ({ player }: PlayerCommandAction): void => player.outgoingPackets.resetCamera(),
+            handler: ({ player }: PlayerCommandAction): void => player.camera.reset(),
         },
     ],
 };

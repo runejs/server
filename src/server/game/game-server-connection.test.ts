@@ -1,6 +1,7 @@
 import type { Socket } from 'net';
 import { ZERO_TERMINATED } from '@engine/net/client-packet-sizes';
 import { incomingPackets } from '@engine/net/inbound-packet-handler';
+import { PlayerLock } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
 import { ByteBuffer } from '@runejs/common';
 import { GameServerConnection } from './game-server-connection';
@@ -14,7 +15,11 @@ describe('the game connection reading packets', () => {
     const received: { opcode: number; bytes: number[] }[] = [];
     const record = (opcode: number) => (_: Player, packet: { buffer: ByteBuffer }) => received.push({ opcode, bytes: [...packet.buffer] });
 
-    const connect = () => new GameServerConnection({} as Socket, { username: 'tester', inCipher: { rand: () => 0 } } as unknown as Player);
+    const connect = () =>
+        new GameServerConnection(
+            {} as Socket,
+            { username: 'tester', inCipher: { rand: () => 0 }, lock: new PlayerLock() } as unknown as Player,
+        );
     const bytes = (...parts: (number | string)[]): ByteBuffer =>
         new ByteBuffer(Buffer.from(parts.flatMap(part => (typeof part === 'string' ? [...Buffer.from(part)] : [part]))));
 

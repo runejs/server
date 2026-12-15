@@ -1,0 +1,215 @@
+import { Emote } from '@engine/world/actor/dialogue';
+import { z } from 'zod';
+
+/**
+ * A cutscene as data: who is on stage, where the camera is, and what happens on which tick. The runner
+ * (`runner.ts`) plays it for one player; quest content writes it as JSON. See RuneJS/cutscenes/server/CUTSCENES-PLAN.md.
+ *
+ * Ticks count from the start of the cutscene's own clock, which stands still while a dialogue waits for the player.
+ */
+
+/** The longest a cutscene may run, in ticks of its clock: two minutes. */
+export const MAX_CUTSCENE_TICKS = 200;
+
+const Name = z.string().regex(/^[a-z0-9_]+$/, 'lower case letters, digits and underscores');
+const ConfigKey = z.string().regex(/^rs:[A-Za-z0-9_:]+$/, 'a config key such as rs:bucket');
+const Tick = z.int().min(0).max(MAX_CUTSCENE_TICKS);
+const Byte = z.int().min(0).max(255);
+
+export const Tile = z.strictObject({
+    x: z.int().min(0),
+    y: z.int().min(0),
+    /** The floor; the stage's floor when absent. */
+    level: z.int().min(0).max(3).optional(),
+});
+export type Tile = z.infer<typeof Tile>;
+
+export const Direction = z.enum(['NORTH', 'SOUTH', 'EAST', 'WEST', 'NORTHEAST', 'NORTHWEST', 'SOUTHEAST', 'SOUTHWEST']);
+
+/** A declared actor's name, or the player watching. */
+export const ActorRef = Name;
+export const PLAYER = 'player';
+
+export const CameraTarget = z.strictObject({
+    x: z.int().min(0),
+    y: z.int().min(0),
+    /** World units above the ground at the tile, 128 to a tile. */
+    height: z.int().min(0).max(4000),
+});
+
+/**
+ * The client moves the camera `base` units plus `scale` thousandths of the distance left, every 20 ms. Absent, the
+ * camera is there at once. A scale of 100 or more is also at once, so a moving camera keeps it under 100.
+ */
+export const CameraSpeed = z.strictObject({
+    base: Byte,
+    scale: z.int().min(0).max(99),
+});
+
+export const CameraStep = z.union([
+    z.literal('reset'),
+    z
+        .strictObject({
+            moveTo: CameraTarget.optional(),
+            lookAt: CameraTarget.optional(),
+            speed: CameraSpeed.optional(),
+        })
+        .refine(camera => camera.moveTo !== undefined || camera.lookAt !== undefined, {
+            message: 'a camera step moves the camera, aims it, or both',
+        }),
+]);
+
+export const Shake = z.strictObject({
+    axis: z.enum(['x', 'height', 'y', 'yaw', 'pitch']),
+    jitter: Byte,
+    amplitude: Byte,
+    frequency: Byte,
+});
+
+/** What an actor does on a tick. Several at once are allowed: a knight can draw his sword, shout and turn. */
+export const ActorStep = z
+    .strictObject({
+        at: Tick,
+        actor: ActorRef,
+        /** Walk (or run) through these tiles in turn, in straight lines between them. */
+        walk: z.array(Tile).min(1).max(16).optional(),
+        run: z.array(Tile).min(1).max(16).optional(),
+        /** How many ticks the walk may take; the actor is put on the last tile when they run out. */
+        ticks: z.int().min(1).max(MAX_CUTSCENE_TICKS).optional(),
+        /** Turn to a tile or to another actor (or the player). */
+        face: z.union([Tile, ActorRef]).optional(),
+        /** An animation (sequence) id; null stops the one playing. */
+        anim: z.int().min(0).max(65534).nullable().optional(),
+        /** A spot animation on the actor. */
+        gfx: z
+            .strictObject({
+                id: z.int().min(0).max(65534),
+                height: z.int().min(0).max(65535).optional(),
+                delay: z.int().min(0).max(65535).optional(),
+            })
+            .optional(),
+        /** Words over the actor's head. */
+        say: z.string().min(1).max(80).optional(),
+        /** An NPC actor becomes another NPC (by config key) where it stands. */
+        transform: ConfigKey.optional(),
+        /** Put the actor on a tile at once. */
+        teleport: Tile.optional(),
+        /** Take the actor off the stage. */
+        despawn: z.literal(true).optional(),
+    })
+    .refine(
+        step =>
+            [step.walk, step.run, step.face, step.anim, step.gfx, step.say, step.transform, step.teleport, step.despawn].some(
+                part => part !== undefined,
+            ),
+        { message: 'an actor step does something' },
+    )
+    .refine(step => !(step.walk && step.run), { message: 'an actor walks or runs, not both', path: ['run'] })
+    .refine(step => step.ticks === undefined || step.walk !== undefined || step.run !== undefined, {
+        message: 'ticks is the budget of a walk or run',
+        path: ['ticks'],
+    });
+
+export const DialogueLine = z
+    .strictObject({
+        /** `npc` lines are spoken by `actor`; `text` is narration. */
+        who: z.enum(['npc', 'player', 'text']),
+        actor: ActorRef.optional(),
+        emote: z.enum(Emote).optional(),
+        text: z.string().min(1).max(400),
+    })
+    .refine(line => (line.who === 'npc') === (line.actor !== undefined), {
+        message: 'an npc line names the actor who speaks it, and only npc lines do',
+        path: ['actor'],
+    });
+
+export const ObjectChange = z.union([
+    z.strictObject({
+        add: z.strictObject({
+            id: z.int().min(0),
+            at: Tile,
+            /** The object's shape: 10 a free-standing object, 0 a straight wall, 22 a floor decoration. */
+            type: z.int().min(0).max(22).optional(),
+            rotation: z.int().min(0).max(3).optional(),
+        }),
+    }),
+    z.strictObject({
+        remove: z.strictObject({
+            id: z.int().min(0),
+            at: Tile,
+        }),
+    }),
+]);
+
+export const GroundItemChange = z.union([
+    z.strictObject({ add: z.strictObject({ item: ConfigKey, at: Tile, amount: z.int().min(1).optional() }) }),
+    z.strictObject({ remove: z.strictObject({ item: ConfigKey, at: Tile }) }),
+]);
+
+export const WorldStep = z.union([
+    z.strictObject({ at: Tick, camera: CameraStep }),
+    z.strictObject({ at: Tick, shake: Shake }),
+    z.strictObject({ at: Tick, fade: z.enum(['in', 'out']) }),
+    z.strictObject({ at: Tick, darkness: z.int().min(0).max(4) }),
+    z.strictObject({ at: Tick, dialogue: z.array(DialogueLine).min(1).max(12) }),
+    z.strictObject({ at: Tick, object: ObjectChange }),
+    z.strictObject({ at: Tick, groundItem: GroundItemChange }),
+    z.strictObject({
+        at: Tick,
+        spotAnim: z.strictObject({
+            id: z.int().min(0).max(65534),
+            at: Tile,
+            height: Byte.optional(),
+            delay: z.int().min(0).max(65535).optional(),
+        }),
+    }),
+    z.strictObject({
+        at: Tick,
+        sound: z.strictObject({ id: z.int().min(0).max(65535), volume: z.int().min(1).max(10).optional() }),
+    }),
+    z.strictObject({ at: Tick, jingle: z.int().min(0).max(65535) }),
+    z.strictObject({ at: Tick, message: z.string().min(1).max(80) }),
+    z.strictObject({ at: Tick, minimap: z.enum(['normal', 'locked', 'black']) }),
+    z.strictObject({ at: Tick, tabs: z.enum(['shown', 'hidden']) }),
+]);
+
+export const Step = z.union([ActorStep, WorldStep]);
+export type Step = z.infer<typeof Step>;
+export type ActorStep = z.infer<typeof ActorStep>;
+export type WorldStep = z.infer<typeof WorldStep>;
+
+export const ActorDeclaration = z.strictObject({
+    npc: ConfigKey,
+    at: Tile,
+    face: Direction.optional(),
+    /** The tick the actor steps onto the stage; on the stage from the start when absent. */
+    enters: Tick.optional(),
+});
+
+export const Stage = z.union([
+    /** In place, in the shared world. Actors and objects are the player's alone; everyone else is still about. */
+    z.literal('shared'),
+    /**
+     * A private copy of the place for the player alone, around a tile: nobody else is in it and nobody else sees it.
+     * `radiusChunks` is how many 8-tile chunks it reaches past the middle one, each way.
+     */
+    z.strictObject({ around: Tile, radiusChunks: z.int().min(0).max(3).optional() }),
+]);
+
+export const Cutscene = z.strictObject({
+    id: Name,
+    stage: Stage,
+    /** Where the player stands when the cutscene starts, and which way they face. */
+    player: z.strictObject({ at: Tile.optional(), face: Direction.optional() }).optional(),
+    actors: z.record(Name, ActorDeclaration).optional(),
+    /** Fade to black on the way in and out. On when absent; a cutscene that moves the player hides the move. */
+    fade: z.boolean().optional(),
+    steps: z.array(Step).min(1).max(400),
+    /** How many ticks the cutscene runs; one past its last step when absent. */
+    length: z.int().min(1).max(MAX_CUTSCENE_TICKS).optional(),
+    /** Where the player is afterwards: back where they started, where the cutscene left them, or a tile. */
+    end: z.union([z.literal('return'), z.literal('stay'), z.strictObject({ at: Tile })]).optional(),
+});
+export type Cutscene = z.infer<typeof Cutscene>;
+export type ActorDeclaration = z.infer<typeof ActorDeclaration>;
+export type DialogueLine = z.infer<typeof DialogueLine>;

@@ -19,6 +19,9 @@ export interface HoldOptions {
     message?: string;
 }
 
+/** Why a hold was broken rather than released by whoever put it up. */
+export type HoldBreak = 'logout' | 'death';
+
 export interface Hold {
     readonly kind: HoldKind;
     readonly bounds: Area | null;
@@ -26,6 +29,8 @@ export interface Hold {
     readonly held: boolean;
     /** Lets go. Releasing a hold twice is harmless. */
     release(): void;
+    /** Calls the listener once if the hold is broken (the player logged out or died) before it is released. */
+    onBroken(listener: (reason: HoldBreak) => void): void;
 }
 
 const DEFAULT_MESSAGES: Record<HoldKind, string> = {
@@ -71,17 +76,22 @@ export interface InboundRequest {
     chatboxWidgetId: number | null;
 }
 
+interface BreakableHold extends Hold {
+    break(reason: HoldBreak): void;
+}
+
 /**
  * The holds on one player. Several can be up at once (a cutscene that opens a boss encounter); each is released by
  * whoever put it up, and the player is free once none is left.
  */
 export class PlayerLock {
-    private readonly holds = new Set<Hold>();
+    private readonly holds = new Set<BreakableHold>();
 
     public hold(kind: HoldKind, options: HoldOptions = {}): Hold {
         const holds = this.holds;
         let held = true;
-        const hold: Hold = {
+        const listeners: Array<(reason: HoldBreak) => void> = [];
+        const hold: BreakableHold = {
             kind,
             bounds: options.bounds ?? null,
             message: options.message ?? DEFAULT_MESSAGES[kind],
@@ -92,9 +102,30 @@ export class PlayerLock {
                 held = false;
                 holds.delete(hold);
             },
+            onBroken: listener => {
+                listeners.push(listener);
+            },
+            break: reason => {
+                if (!held) {
+                    return;
+                }
+                hold.release();
+                for (const listener of listeners.splice(0)) {
+                    listener(reason);
+                }
+            },
         };
         holds.add(hold);
         return hold;
+    }
+
+    /**
+     * Breaks every hold: the player has logged out or died, and whatever held them must stop and clean up.
+     */
+    public breakAll(reason: HoldBreak): void {
+        for (const hold of [...this.holds]) {
+            hold.break(reason);
+        }
     }
 
     public has(kind: HoldKind): boolean {

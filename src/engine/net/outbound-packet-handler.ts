@@ -46,6 +46,19 @@ export class OutboundPacketHandler {
         this.queue(new Packet(7));
     }
 
+    /**
+     * Shakes the camera along one axis (0 east-west, 1 height, 2 north-south, 3 yaw, 4 pitch) until the camera is
+     * reset. Any other axis crashes the client into a logout.
+     */
+    public shakeCamera(axis: 0 | 1 | 2 | 3 | 4, jitter: number, amplitude: number, frequency: number): void {
+        const packet = new Packet(255);
+        packet.put(axis);
+        packet.put(jitter);
+        packet.put(amplitude);
+        packet.put(frequency);
+        this.queue(packet);
+    }
+
     public setMinimapState(state: MinimapState): void {
         const packet = new Packet(235);
         packet.put(state);

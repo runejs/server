@@ -1,6 +1,6 @@
 import type { NpcDeathAction } from '@engine/action/pipe/npc-death.action';
-import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action';
 import type { PlayerDeathRulesAction } from '@engine/action/pipe/player-death-rules.action';
+import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -52,6 +52,10 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
     }
     state.dying = true;
     state.target = null;
+    // A cutscene or encounter holding a dying player lets go, so that the respawn can take them away
+    if (isPlayer(actor)) {
+        actor.lock.breakAll('death');
+    }
 
     actor.interaction.cancel();
     actor.walkingQueue.clear();

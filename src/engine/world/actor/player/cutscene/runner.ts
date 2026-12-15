@@ -1,0 +1,541 @@
+import { findItem } from '@engine/config/config-handler';
+import { setDarkness } from '@engine/interface/fade';
+import { type TabType, tabIndex } from '@engine/interface/interface-state';
+import { MinimapState } from '@engine/net/outbound-packet-handler';
+import { activeWorld } from '@engine/world';
+import type { Actor } from '@engine/world/actor/actor';
+import { Emote, dialogue } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Hold, HoldBreak } from '@engine/world/actor/player/lock';
+import type { Player } from '@engine/world/actor/player/player';
+import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
+import { type Direction, directionData } from '@engine/world/direction';
+import type { WorldInstance } from '@engine/world/instances';
+import type { WorldItem } from '@engine/world/items/world-item';
+import { Position } from '@engine/world/position';
+import type { LandscapeObject } from '@runejs/filestore';
+import { cutsceneLength, isActorStep } from './problems';
+import { type ActorStep, type Cutscene, type DialogueLine, PLAYER, type Step, type Tile, type WorldStep } from './schema';
+
+/**
+ * How a cutscene ended: played to the end, or cut short because the player died, logged out or was taken off its
+ * stage. Either way the player has their camera, interface and freedom back.
+ */
+export type CutsceneOutcome = 'finished' | 'aborted';
+
+export interface CutsceneOptions {
+    /** Hears each tick of the cutscene's clock as it plays, with the steps that started on it. */
+    onTick?: (tick: number, steps: Step[]) => void;
+}
+
+// The fade's darkness levels, lightest to black, one a tick
+const DARKNESS_STEPS = 4;
+// How long a walk may run over its distance when it has no budget of its own
+const WALK_GRACE_TICKS = 2;
+
+type Abort = HoldBreak | ArenaCloseReason;
+
+/**
+ * Plays a cutscene for one player. The player is held for its length (see `PlayerLock`): their clicks do nothing,
+ * they cannot log out and nothing attacks them. The cutscene paces itself on the world's ticks, as a fade does: a
+ * player's tick queue would close the cutscene's own dialogue with its soft tasks. Whatever happens, the player
+ * comes out with their own camera, minimap and tabs, with the cutscene's actors and objects gone.
+ *
+ * The cutscene is expected to have been checked (`cutsceneProblems` and the content's own validator); the runner
+ * plays what it is given.
+ */
+export const playCutscene = async (player: Player, cutscene: Cutscene, options: CutsceneOptions = {}): Promise<CutsceneOutcome> => {
+    if (player.lock.has('cutscene')) {
+        throw new Error(`${player.username} is already watching a cutscene.`);
+    }
+    const run = new CutsceneRun(player, cutscene, options);
+    return run.play();
+};
+
+class CutsceneRun {
+    private readonly hold: Hold;
+    private readonly start: Position;
+    private readonly level: number;
+    private readonly fades: boolean;
+    private readonly actors = new Map<string, Npc>();
+    private readonly spawnedObjects: LandscapeObject[] = [];
+    private readonly hiddenObjects: LandscapeObject[] = [];
+    private readonly items: WorldItem[] = [];
+    // Walks to settle when their budget runs out: the actor is put on the last tile if it has not arrived
+    private readonly settles: Array<{ tick: number; actor: Actor; tile: Tile }> = [];
+    private arena: Arena | null = null;
+    private closingStage = false;
+    private abortedBy: Abort | null = null;
+    private readonly aborted: Promise<void>;
+    private signalAbort!: () => void;
+    private darkness = 0;
+    private fading: 'in' | 'out' | null = null;
+    private minimapChanged = false;
+    private tabsHidden = false;
+
+    public constructor(
+        private readonly player: Player,
+        private readonly cutscene: Cutscene,
+        private readonly options: CutsceneOptions,
+    ) {
+        this.start = player.position.copy();
+        this.level = cutscene.stage === 'shared' ? player.position.level : (cutscene.stage.around.level ?? 0);
+        this.fades = cutscene.fade ?? true;
+        this.aborted = new Promise(resolve => (this.signalAbort = resolve));
+        this.hold = player.lock.hold('cutscene');
+        this.hold.onBroken(reason => this.broken(reason));
+    }
+
+    public async play(): Promise<CutsceneOutcome> {
+        try {
+            this.stopPlayer();
+            if (this.fades) {
+                await this.fadeFully('out');
+            }
+            if (!this.abortedBy) {
+                await this.setStage();
+            }
+            if (this.fades) {
+                this.fading = 'in';
+            }
+            if (!this.abortedBy) {
+                await this.playSteps();
+            }
+            if (!this.abortedBy && this.fades) {
+                await this.fadeFully('out');
+            }
+            return this.abortedBy ? 'aborted' : 'finished';
+        } finally {
+            await this.cleanUp();
+        }
+    }
+
+    private get stageInstance(): WorldInstance {
+        return this.arena?.instance ?? this.player.personalInstance;
+    }
+
+    /** The player logged out or died: stop at the next chance, and on logout leave them saved where they started. */
+    private broken(reason: HoldBreak): void {
+        if (reason === 'logout' && !this.arena && this.cutscene.end !== 'stay') {
+            // The save follows at once; an arena puts its player back by itself
+            this.player.position = this.start.copy();
+        }
+        this.abort(reason);
+    }
+
+    private abort(reason: Abort): void {
+        if (this.abortedBy) {
+            return;
+        }
+        this.abortedBy = reason;
+        this.signalAbort();
+    }
+
+    /** One tick of the world, or less when the cutscene is cut short meanwhile. */
+    private async tick(): Promise<void> {
+        await Promise.race([activeWorld.ticks(1), this.aborted]);
+    }
+
+    private stopPlayer(): void {
+        const player = this.player;
+        player.interaction.cancel();
+        player.walkingQueue.clear();
+        player.interfaceState.closeAllSlots();
+    }
+
+    private async fadeFully(direction: 'in' | 'out'): Promise<void> {
+        this.fading = direction;
+        for (let step = 0; step < DARKNESS_STEPS && !this.abortedBy; step++) {
+            this.stepFade();
+            await this.tick();
+        }
+        this.fading = null;
+    }
+
+    private stepFade(): void {
+        if (this.fading === 'out' && this.darkness < DARKNESS_STEPS) {
+            this.darkness++;
+        } else if (this.fading === 'in' && this.darkness > 0) {
+            this.darkness--;
+        } else {
+            this.fading = null;
+            return;
+        }
+        setDarkness(this.player, this.darkness as 0 | 1 | 2 | 3 | 4);
+    }
+
+    private async setStage(): Promise<void> {
+        const { cutscene, player } = this;
+        if (cutscene.stage !== 'shared') {
+            const around = this.position(cutscene.stage.around);
+            const arena = openArena(player, { around, radiusChunks: cutscene.stage.radiusChunks ?? 1, sealed: true });
+            this.arena = arena;
+            arena.onClose(reason => {
+                if (!this.closingStage) {
+                    this.abort(reason);
+                }
+            });
+        }
+        if (cutscene.player?.at) {
+            this.place(player, cutscene.player.at);
+        }
+        if (cutscene.player?.face) {
+            this.faceDirection(player, cutscene.player.face);
+        }
+        for (const [name, actor] of Object.entries(cutscene.actors ?? {})) {
+            if ((actor.enters ?? 0) === 0) {
+                await this.spawn(name);
+            }
+        }
+    }
+
+    private async spawn(name: string): Promise<void> {
+        const declared = this.cutscene.actors?.[name];
+        if (!declared || this.actors.has(name)) {
+            return;
+        }
+        const npc = await activeWorld.spawnNpc(declared.npc, this.position(declared.at), declared.face ?? 'SOUTH', 0, this.stageInstance, {
+            respawn: false,
+        });
+        this.actors.set(name, npc);
+    }
+
+    private async playSteps(): Promise<void> {
+        const length = cutsceneLength(this.cutscene);
+        const steps = this.cutscene.steps;
+        let next = 0;
+        for (let clock = 0; clock < length && !this.abortedBy; clock++) {
+            for (const [name, actor] of Object.entries(this.cutscene.actors ?? {})) {
+                if (actor.enters === clock && clock > 0) {
+                    await this.spawn(name);
+                }
+            }
+            const now: Step[] = [];
+            while (next < steps.length && steps[next].at === clock) {
+                now.push(steps[next++]);
+            }
+            this.options.onTick?.(clock, now);
+            for (const step of now) {
+                if (this.abortedBy) {
+                    return;
+                }
+                await this.playStep(step);
+            }
+            this.settleWalks(clock);
+            if (this.fading) {
+                this.stepFade();
+            }
+            await this.tick();
+        }
+    }
+
+    private async playStep(step: Step): Promise<void> {
+        if (isActorStep(step)) {
+            this.playActorStep(step);
+            return;
+        }
+        await this.playWorldStep(step);
+    }
+
+    private actor(ref: string): Actor | null {
+        return ref === PLAYER ? this.player : (this.actors.get(ref) ?? null);
+    }
+
+    private playActorStep(step: ActorStep): void {
+        const actor = this.actor(step.actor);
+        if (!actor) {
+            return;
+        }
+        if (step.teleport) {
+            this.place(actor, step.teleport);
+        }
+        const path = step.walk ?? step.run;
+        if (path) {
+            this.walk(actor, path, step.run !== undefined, step.at, step.ticks);
+        }
+        if (step.face !== undefined) {
+            const target = typeof step.face === 'string' ? this.actor(step.face) : this.position(step.face);
+            if (target) {
+                actor.face(target, false, false, false);
+            }
+        }
+        if (step.anim !== undefined) {
+            if (step.anim === null) {
+                actor.stopAnimation();
+            } else {
+                actor.playAnimation(step.anim);
+            }
+        }
+        if (step.gfx) {
+            actor.playGraphics({ id: step.gfx.id, height: step.gfx.height ?? 0, delay: step.gfx.delay ?? 0 });
+        }
+        if (step.say) {
+            actor.overhead(step.say);
+        }
+        if (step.transform) {
+            (actor as Npc).transformInto(step.transform);
+        }
+        if (step.despawn) {
+            (actor as Npc).despawn();
+            this.actors.delete(step.actor);
+        }
+    }
+
+    private walk(actor: Actor, path: Tile[], running: boolean, at: number, budget: number | undefined): void {
+        const queue = actor.walkingQueue;
+        queue.clear();
+        queue.valid = true;
+        queue.speed = running ? 'run' : 'walk';
+        let tiles = 0;
+        let from: Tile = actor.position;
+        for (const tile of path) {
+            tiles += Math.max(Math.abs(tile.x - from.x), Math.abs(tile.y - from.y));
+            queue.add(tile.x, tile.y);
+            from = tile;
+        }
+        const needs = Math.ceil(tiles / (running ? 2 : 1));
+        this.settles.push({ tick: at + (budget ?? needs + WALK_GRACE_TICKS), actor, tile: path[path.length - 1] });
+    }
+
+    private settleWalks(clock: number): void {
+        for (let i = this.settles.length - 1; i >= 0; i--) {
+            const { tick, actor, tile } = this.settles[i];
+            if (tick > clock) {
+                continue;
+            }
+            this.settles.splice(i, 1);
+            actor.walkingQueue.speed = null;
+            if (actor.position.x !== tile.x || actor.position.y !== tile.y) {
+                actor.walkingQueue.clear();
+                this.place(actor, tile);
+            }
+        }
+    }
+
+    private async playWorldStep(step: WorldStep): Promise<void> {
+        const { player } = this;
+        if ('camera' in step) {
+            if (step.camera === 'reset') {
+                player.camera.reset();
+                return;
+            }
+            const { moveTo, lookAt, speed } = step.camera;
+            if (moveTo) {
+                player.camera.moveTo(moveTo, speed);
+            }
+            if (lookAt) {
+                player.camera.lookAt(lookAt, speed);
+            }
+        } else if ('shake' in step) {
+            const { axis, jitter, amplitude, frequency } = step.shake;
+            player.camera.shake(axis, jitter, amplitude, frequency);
+        } else if ('fade' in step) {
+            this.fading = step.fade;
+        } else if ('darkness' in step) {
+            this.fading = null;
+            this.darkness = step.darkness;
+            setDarkness(player, step.darkness as 0 | 1 | 2 | 3 | 4);
+        } else if ('dialogue' in step) {
+            await this.speak(step.dialogue);
+        } else if ('object' in step) {
+            this.changeObject(step.object);
+        } else if ('groundItem' in step) {
+            this.changeGroundItem(step.groundItem);
+        } else if ('spotAnim' in step) {
+            const { id, at, height, delay } = step.spotAnim;
+            this.stageInstance.playGraphic(this.position(at), id, height ?? 0, delay ?? 0);
+        } else if ('sound' in step) {
+            player.playSound(step.sound.id, step.sound.volume ?? 10);
+        } else if ('jingle' in step) {
+            player.outgoingPackets.playQuickSong(step.jingle, player.savedMetadata['currentSongIdPlaying'] ?? 0);
+        } else if ('message' in step) {
+            player.sendMessage(step.message);
+        } else if ('minimap' in step) {
+            const state = { normal: MinimapState.NORMAL, locked: MinimapState.UNCLICKABLE, black: MinimapState.BLACK }[step.minimap];
+            player.outgoingPackets.setMinimapState(state);
+            this.minimapChanged = state !== MinimapState.NORMAL;
+        } else if ('tabs' in step) {
+            this.showTabs(step.tabs === 'shown');
+        }
+    }
+
+    /**
+     * Shows each line in the chatbox and waits for the player to click on. The cutscene's clock stands still until
+     * they have; closing the chatbox skips the rest of the lines.
+     */
+    private async speak(lines: DialogueLine[]): Promise<void> {
+        for (const line of lines) {
+            const speaker = line.actor ? this.actors.get(line.actor) : undefined;
+            const participants = speaker ? [this.player, { npc: speaker, key: 'npc' }] : [this.player];
+            let shown: boolean;
+            try {
+                shown = await Promise.race([dialogue(participants, [dialogueLine(line)]), this.aborted.then(() => false)]);
+            } catch {
+                shown = false;
+            }
+            if (!shown || this.abortedBy) {
+                return;
+            }
+        }
+    }
+
+    private changeObject(change: Extract<WorldStep, { object: unknown }>['object']): void {
+        const instance = this.stageInstance;
+        if ('add' in change) {
+            const { id, at, type, rotation } = change.add;
+            const position = this.position(at);
+            const object: LandscapeObject = {
+                objectId: id,
+                x: position.x,
+                y: position.y,
+                level: position.level,
+                type: type ?? 10,
+                orientation: rotation ?? 0,
+            };
+            instance.spawnGameObject(object);
+            this.spawnedObjects.push(object);
+            return;
+        }
+        const position = this.position(change.remove.at);
+        const spawned = this.spawnedObjects.findIndex(
+            object => object.objectId === change.remove.id && object.x === position.x && object.y === position.y,
+        );
+        if (spawned !== -1) {
+            instance.despawnGameObject(this.spawnedObjects[spawned]);
+            this.spawnedObjects.splice(spawned, 1);
+            return;
+        }
+        const { object, cacheOriginal } = activeWorld.findObjectAtLocation(this.player, change.remove.id, position);
+        if (object && cacheOriginal) {
+            instance.hideGameObject(object);
+            this.hiddenObjects.push(object);
+        }
+    }
+
+    private changeGroundItem(change: Extract<WorldStep, { groundItem: unknown }>['groundItem']): void {
+        if ('add' in change) {
+            const item = findItem(change.add.item);
+            if (item) {
+                this.items.push(
+                    this.stageInstance.spawnWorldItem(
+                        { itemId: item.gameId, amount: change.add.amount ?? 1 },
+                        this.position(change.add.at),
+                    ),
+                );
+            }
+            return;
+        }
+        const position = this.position(change.remove.at);
+        const gameId = findItem(change.remove.item)?.gameId;
+        const index = this.items.findIndex(item => item.itemId === gameId && item.position.equals(position));
+        if (index !== -1) {
+            this.stageInstance.despawnWorldItem(this.items[index]);
+            this.items.splice(index, 1);
+        }
+    }
+
+    private showTabs(shown: boolean): void {
+        for (const [type, index] of Object.entries(tabIndex)) {
+            const widget = shown ? (this.player.interfaceState.getTab(type as TabType)?.widgetId ?? null) : null;
+            this.player.outgoingPackets.sendTabWidget(index, widget);
+        }
+        this.tabsHidden = !shown;
+    }
+
+    private position(tile: Tile): Position {
+        return new Position(tile.x, tile.y, tile.level ?? this.level);
+    }
+
+    private place(actor: Actor, tile: Tile): void {
+        const to = this.position(tile);
+        if (actor === this.player) {
+            // Within the stage's copy: a move the arena does not count as leaving
+            this.player.teleport(to, true, this.arena !== null);
+        } else {
+            actor.teleport(to);
+        }
+    }
+
+    private faceDirection(actor: Actor, direction: Direction): void {
+        const { deltaX, deltaY } = directionData[direction];
+        actor.face(new Position(actor.position.x + deltaX, actor.position.y + deltaY, actor.position.level), false, false, false);
+    }
+
+    private async cleanUp(): Promise<void> {
+        const { player } = this;
+        const reason = this.abortedBy;
+        const last = player.position.copy();
+
+        player.camera.reset();
+        if (this.minimapChanged) {
+            player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
+        }
+        if (this.tabsHidden) {
+            this.showTabs(true);
+        }
+        player.walkingQueue.speed = null;
+        player.walkingQueue.clear();
+        player.stopAnimation();
+        player.clearFaceActor();
+        if (player.interfaceState.chatboxWidget) {
+            player.interfaceState.closeWidget('chatbox');
+        }
+
+        for (const npc of this.actors.values()) {
+            npc.despawn();
+        }
+        this.actors.clear();
+        for (const object of this.spawnedObjects.splice(0)) {
+            this.stageInstance.despawnGameObject(object);
+        }
+        for (const object of this.hiddenObjects.splice(0)) {
+            this.stageInstance.showGameObject(object);
+        }
+        for (const item of this.items.splice(0)) {
+            this.stageInstance.despawnWorldItem(item);
+        }
+
+        // A death or a logout has already taken the player where they are going; anything else is put where the
+        // cutscene says
+        const putBack = reason === null || reason === 'closed';
+        // A dying player's respawn closes the stage as a death; anything else closes it here
+        if (this.arena?.open && reason !== 'death') {
+            this.closingStage = true;
+            this.arena.close();
+        }
+        if (putBack) {
+            const end = this.cutscene.end ?? 'return';
+            if (end === 'stay') {
+                if (!player.position.equals(last)) {
+                    player.teleport(last);
+                }
+            } else if (end === 'return') {
+                if (!this.arena) {
+                    player.teleport(this.start);
+                }
+            } else {
+                player.teleport(this.position(end.at));
+            }
+        }
+
+        if (reason === null && this.fades) {
+            await this.fadeFully('in');
+        } else if (this.darkness !== 0) {
+            setDarkness(player, 0);
+        }
+        this.hold.release();
+    }
+}
+
+/** The dialogue engine names a line's speaker by the parameter name of the function that returns it. */
+const dialogueLine = (line: DialogueLine) => {
+    const emote = line.emote ? Emote[line.emote] : Emote.GENERIC;
+    switch (line.who) {
+        case 'npc':
+            return (npc: unknown) => [emote, line.text];
+        case 'player':
+            return (player: unknown) => [emote, line.text];
+        case 'text':
+            return (text: unknown) => line.text;
+    }
+};

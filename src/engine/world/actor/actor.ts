@@ -105,6 +105,11 @@ export abstract class Actor {
     public abstract equals(actor: Actor): boolean;
 
     /**
+     * Shows words over the actor's head for a few seconds, as a shout or a cutscene line rather than chat.
+     */
+    public abstract overhead(text: string): void;
+
+    /**
      * Records something the actor did on their own initiative that interrupts their weak scripts.
      */
     public interrupt(reason: Interruption): void {

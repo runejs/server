@@ -3,7 +3,6 @@ import type { QuestStageHandler } from '@engine/config/quest-config';
 import { tabIndex } from '@engine/interface/interface-state';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
-import { Cutscene } from '@engine/world/actor/player/cutscenes';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { schedule } from '@engine/world/task';
 import {
@@ -196,9 +195,8 @@ export const goblinDiplomacyStageHandler: QuestStageHandler = {
         const speed = 0;
         const acceleration = 64;
 
-        player.cutscene = new Cutscene(player);
-        player.cutscene.snapCameraTo(cameraX, cameraY, cameraHeight, speed, acceleration);
-        player.cutscene.lookAt(lookX, lookY, lookHeight, speed, acceleration);
+        player.camera.moveTo({ x: cameraX, y: cameraY, height: cameraHeight }, { base: speed, scale: acceleration });
+        player.camera.lookAt({ x: lookX, y: lookY, height: lookHeight }, { base: speed, scale: acceleration });
 
         await schedule(3);
 

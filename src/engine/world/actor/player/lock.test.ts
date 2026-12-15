@@ -86,4 +86,21 @@ describe('PlayerLock', () => {
         second.release();
         expect(lock.has('cutscene')).toBe(false);
     });
+
+    it('tells each hold once when it is broken, and not after it was released', () => {
+        const lock = new PlayerLock();
+        const broken: string[] = [];
+        const cutscene = lock.hold('cutscene');
+        cutscene.onBroken(reason => broken.push(`cutscene:${reason}`));
+        const released = lock.hold('encounter');
+        released.onBroken(reason => broken.push(`encounter:${reason}`));
+        released.release();
+
+        lock.breakAll('death');
+        lock.breakAll('logout');
+
+        expect(broken).toEqual(['cutscene:death']);
+        expect(cutscene.held).toBe(false);
+        expect(lock.locked).toBe(false);
+    });
 });

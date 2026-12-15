@@ -53,7 +53,7 @@ import { Actor } from '../actor';
 import { dialogue } from '../dialogue';
 import type { Npc } from '../npc';
 import type { SkillName } from '../skills';
-import type { Cutscene } from './cutscenes';
+import { CameraDirector } from './camera';
 import { PlayerLock } from './lock';
 import type { PlayerMetadata } from './metadata';
 import type { SendMessageOptions } from './model';
@@ -156,7 +156,8 @@ export class Player extends Actor {
     public achievements: string[] = [];
     public friendsList: string[] = [];
     public ignoreList: string[] = [];
-    public cutscene: Cutscene | null = null;
+    /** The cutscene camera: where it stands and what it looks at while it is away from the player. */
+    public readonly camera = new CameraDirector(this);
     public playerEvents: EventEmitter = new EventEmitter();
 
     /**
@@ -351,6 +352,10 @@ export class Player extends Actor {
         logger.info(`${this.username}:${this.worldIndex} has logged in.`);
     }
 
+    public overhead(text: string): void {
+        this.updateFlags.overheadText = text;
+    }
+
     public logout(): void {
         if (!this.active) {
             return;
@@ -366,6 +371,9 @@ export class Player extends Actor {
             // TODO (Jameskmonger) remove this log if it isn't a problem state
             logger.warn(`Player ${this.username} has no quadtree key on logout.`);
         }
+
+        // Whatever held the player (a cutscene, an encounter) stops and cleans up while they are still in the world
+        this.lock.breakAll('logout');
 
         // A player who logs out in an arena is saved where they were before it opened
         const arena = this._arena;
@@ -578,7 +586,8 @@ export class Player extends Actor {
      * but the client would never be sent the region, and `reset()` would then drop the flag.
      */
     public async update(): Promise<void> {
-        if (this.updateFlags.mapRegionUpdateRequired) {
+        const regionSent = this.updateFlags.mapRegionUpdateRequired;
+        if (regionSent) {
             if (this.position.x >= 6400) {
                 // Custom map drawing area is anywhere x >= 6400 on the map
                 if (this.metadata.customMap) {
@@ -590,6 +599,8 @@ export class Player extends Actor {
                 this.outgoingPackets.updateCurrentMapChunk();
             }
         }
+        // Camera targets are tiles of the region the client has loaded, so they go after it
+        this.camera.flush(regionSent);
 
         await Promise.all([this.playerUpdateTask.execute(), this.npcUpdateTask.execute()]);
     }

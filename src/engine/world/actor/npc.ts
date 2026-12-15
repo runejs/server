@@ -239,6 +239,10 @@ export class Npc extends Actor {
         this.updateFlags.addChatMessage({ message });
     }
 
+    public overhead(text: string): void {
+        this.say(text);
+    }
+
     /**
      * Whether or not the Npc can currently move.
      */

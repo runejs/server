@@ -22,6 +22,11 @@ export class WalkingQueue {
      * added until the queue is cleared for another.
      */
     private blocked = false;
+    /**
+     * A pace that a script sets, overriding the actor's own: a cutscene runs an NPC or walks a player who has run
+     * switched on. Null leaves it to the actor (players run when their run setting is on, NPCs walk).
+     */
+    public speed: 'walk' | 'run' | null = null;
 
     public constructor(private readonly actor: Actor) {
         this.queue = [];
@@ -173,7 +178,8 @@ export class WalkingQueue {
             let runDir = -1;
 
             // Process running if enabled and more steps exist
-            if (isPlayer(this.actor) && this.actor.settings.runEnabled && this.queue.length !== 0) {
+            const running = this.speed !== null ? this.speed === 'run' : isPlayer(this.actor) && this.actor.settings.runEnabled;
+            if (running && this.queue.length !== 0) {
                 const runPosition = this.queue.shift();
                 if (runPosition && this.actor.pathfinding.canMoveTo(walkPosition, runPosition)) {
                     const runDiffX = runPosition.x - walkPosition.x;
@@ -183,7 +189,9 @@ export class WalkingQueue {
                     if (runDir !== -1) {
                         this.actor.lastMovementPosition = this.actor.position;
                         this.actor.position = runPosition;
-                        this.actor.stepped(walkPosition, runPosition, false);
+                        if (isPlayer(this.actor)) {
+                            this.actor.stepped(walkPosition, runPosition, false);
+                        }
                     }
                 }
             }

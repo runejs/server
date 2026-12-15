@@ -138,6 +138,9 @@ export class PlayerSyncTask extends SyncTask<void> {
         if (updateFlags.animation !== undefined && updateFlags.animation !== null) {
             mask |= 0x1;
         }
+        if (updateFlags.overheadText !== null) {
+            mask |= 0x80;
+        }
 
         if (mask >= 0x100) {
             mask |= 0x2;
@@ -341,6 +344,11 @@ export class PlayerSyncTask extends SyncTask<void> {
             const delay = updateFlags.graphics.delay || 0;
             updateMaskData.put(updateFlags.graphics.id, 'SHORT', 'LITTLE_ENDIAN');
             updateMaskData.put((updateFlags.graphics.height << 16) | (delay & 0xffff), 'INT');
+        }
+
+        // The client reads the overhead text last, as a string ended by a zero byte
+        if (updateFlags.overheadText !== null) {
+            updateMaskData.putString(updateFlags.overheadText);
         }
     }
 
