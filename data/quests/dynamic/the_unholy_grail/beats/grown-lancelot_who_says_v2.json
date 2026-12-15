@@ -1,0 +1,48 @@
+{
+    "id": "lancelot_who_says_v2",
+    "entry": {
+        "after": {
+            "beat": "lancelot_before",
+            "option": "others"
+        }
+    },
+    "lines": [
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "Sir Gawain, who claims a hermit's soup bowl. And Sir Kay, who claims a jug he found behind a cauldron. Behind a cauldron."
+        },
+        {
+            "who": "npc",
+            "emote": "ANGRY",
+            "text": "I took mine from a dragon's lair. They took theirs from lunch."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "Gawain disputed it this morning. My Grail made its case. Rather well, I thought."
+        },
+        {
+            "who": "player",
+            "emote": "SHOCKED",
+            "text": "You hit him with it?"
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "It was a theological discussion. He says it's a scratch. He says that about everything."
+        }
+    ],
+    "options": [
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "bye",
+            "text": "I'll leave you to your light.",
+            "end": true
+        }
+    ]
+}
