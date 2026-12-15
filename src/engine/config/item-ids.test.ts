@@ -34,7 +34,6 @@ const NAMED_OTHERWISE: Array<[keys: string[], reason: string]> = [
         'grimy herbs: the cache calls every one "Herb"',
     ],
     [['rs:vial:water'], 'the vial of water is the vial item water variation'],
-    [['rs:herb_guam'], 'clean herbs are keyed herb_<name> in herbs.json'],
     [
         [
             'rs:bones_burnt',

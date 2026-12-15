@@ -345,7 +345,6 @@
     },
     "rs:meat_pie": {
         "extends": "rs:food",
-        "game_id": 2327,
         "metadata": {
             "consume_effects": {
                 "skills": {
@@ -440,7 +439,6 @@
     },
     "rs:fish_pie": {
         "extends": "rs:food",
-        "game_id": 7188,
         "metadata": {
             "consume_effects": {
                 "skills": {

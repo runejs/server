@@ -82,11 +82,6 @@
                     "level": 52
                 },
                 {
-                    "item": "rs:herblore_hunting_potion",
-                    "text": "Hunting potion - Avantoe & ground\\nsabre-toothed kebbit teeth",
-                    "level": 53
-                },
-                {
                     "item": "rs:limpwurt_root",
                     "text": "Super strength potion\\nKwuarm & limpwurt root",
                     "level": 55
@@ -157,7 +152,7 @@
             "name": "Herbs",
             "lines": [
                 {
-                    "item": "rs:herb_guam",
+                    "item": "rs:guam_leaf",
                     "text": "Guam leaf",
                     "level": 3
                 },

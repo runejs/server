@@ -66,59 +66,59 @@
         "extends": "rs:grimy_herb_base",
         "game_id": 2485
     },
-    "rs:herb_guam": {
+    "rs:guam_leaf": {
         "extends": "rs:clean_herb_base",
         "game_id": 249
     },
-    "rs:herb_marrentill": {
+    "rs:marrentill": {
         "extends": "rs:clean_herb_base",
         "game_id": 251
     },
-    "rs:herb_tarromin": {
+    "rs:tarromin": {
         "extends": "rs:clean_herb_base",
         "game_id": 253
     },
-    "rs:herb_harralander": {
+    "rs:harralander": {
         "extends": "rs:clean_herb_base",
         "game_id": 255
     },
-    "rs:herb_ranarr": {
+    "rs:ranarr_weed": {
         "extends": "rs:clean_herb_base",
         "game_id": 257
     },
-    "rs:herb_irit": {
+    "rs:irit_leaf": {
         "extends": "rs:clean_herb_base",
         "game_id": 259
     },
-    "rs:herb_avantoe": {
+    "rs:avantoe": {
         "extends": "rs:clean_herb_base",
         "game_id": 261
     },
-    "rs:herb_kwuarm": {
+    "rs:kwuarm": {
         "extends": "rs:clean_herb_base",
         "game_id": 263
     },
-    "rs:herb_cadantine": {
+    "rs:cadantine": {
         "extends": "rs:clean_herb_base",
         "game_id": 265
     },
-    "rs:herb_dwarf_weed": {
+    "rs:dwarf_weed": {
         "extends": "rs:clean_herb_base",
         "game_id": 267
     },
-    "rs:herb_torstol": {
+    "rs:torstol": {
         "extends": "rs:clean_herb_base",
         "game_id": 269
     },
-    "rs:herb_toadflax": {
+    "rs:toadflax": {
         "extends": "rs:clean_herb_base",
         "game_id": 2998
     },
-    "rs:herb_snapdragon": {
+    "rs:snapdragon": {
         "extends": "rs:clean_herb_base",
         "game_id": 3000
     },
-    "rs:herb_lantadyme": {
+    "rs:lantadyme": {
         "extends": "rs:clean_herb_base",
         "game_id": 2481
     }

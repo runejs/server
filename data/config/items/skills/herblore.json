@@ -1,50 +1,8 @@
 {
-    "rs:herblore_hunting_potion": {
-        "game_id": 10109
-    },
     "rs:rogues_purse": {
         "game_id": 1534
     },
     "rs:snake_weed": {
         "game_id": 1526
-    },
-    "rs:marrentill": {
-        "game_id": 251
-    },
-    "rs:tarromin": {
-        "game_id": 253
-    },
-    "rs:harralander": {
-        "game_id": 255
-    },
-    "rs:ranarr_weed": {
-        "game_id": 257
-    },
-    "rs:toadflax": {
-        "game_id": 2998
-    },
-    "rs:irit_leaf": {
-        "game_id": 259
-    },
-    "rs:avantoe": {
-        "game_id": 261
-    },
-    "rs:kwuarm": {
-        "game_id": 263
-    },
-    "rs:snapdragon": {
-        "game_id": 3000
-    },
-    "rs:cadantine": {
-        "game_id": 265
-    },
-    "rs:lantadyme": {
-        "game_id": 2481
-    },
-    "rs:dwarf_weed": {
-        "game_id": 267
-    },
-    "rs:torstol": {
-        "game_id": 269
     }
 }
