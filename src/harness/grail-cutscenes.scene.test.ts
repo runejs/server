@@ -44,13 +44,24 @@ describe('the Unholy Grail cutscenes', () => {
         let clock = -1;
         const result: { outcome?: CutsceneOutcome } = {};
         playCutscene(owner(), cutscene, { onTick: tick => (clock = tick) }).then(outcome => (result.outcome = outcome));
-        let shows = 'fading to black where the player stands';
+        const last = (cutscene.length ?? 1) - 1;
+        let shows = '';
+        let previous = -1;
         for (let tick = 0; tick < 60 && result.outcome === undefined; tick++) {
             await time.advance(1);
-            shows =
-                notes[clock] ??
-                (clock >= 0 && clock < (cutscene.length ?? 0) ? shows : "fading out, then back in with the player's own camera");
-            await recorder.capture(player, clock, shows);
+            // When the step returns the runner has already begun the next tick of its clock: the frame shows the one
+            // before, whose steps the client has just drawn
+            const drawn = clock - 1;
+            if (drawn < 0) {
+                shows = 'fading to black where the player stands, before the cutscene';
+            } else if (clock === last && previous === last) {
+                // The timeline is over: the closing fade, the stage closing, the fade back in
+                shows = "the cutscene is over: fading to black, then back in on the player's own camera";
+            } else {
+                shows = notes[drawn] ?? shows;
+            }
+            previous = clock;
+            await recorder.capture(player, drawn, shows);
             if (cameraAt.includes(clock) && !(String(clock) in cameras)) {
                 cameras[clock] = await player.cutsceneCamera();
             }
