@@ -1,4 +1,5 @@
-import type { Beat, Condition, Effect, Trigger, World } from './schema';
+import { cutsceneProblems, isActorStep } from '@engine/world/actor/player/cutscene/problems';
+import type { Beat, Condition, Effect, QuestCutscene, Trigger, World } from './schema';
 import type { DynamicQuest } from './store';
 
 /**
@@ -14,6 +15,13 @@ export interface QuestCatalog {
     objectAt?(objectId: number, at: { x: number; y: number; level: number }, option: string): boolean;
     /** Whether a boss with this id is defined. Without it, boss ids are not checked. */
     bossExists?(id: string): boolean;
+    /** Whether the cache has an object (loc) with this id. Without it, cutscene objects are not checked. */
+    objectExists?(objectId: number): boolean;
+    /** Whether this object stands on this tile, whatever its options. Without it, a cutscene's removals are trusted. */
+    objectOn?(objectId: number, at: { x: number; y: number; level: number }): boolean;
+    /** Whether the cache has an animation (sequence) or a spot animation with this id. Unchecked when absent. */
+    animationExists?(id: number): boolean;
+    graphicExists?(id: number): boolean;
 }
 
 export interface Finding {
@@ -126,6 +134,10 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
                 error(where, `act ${effect.act} does not exist`);
             } else if ('complete' in effect && !endings.has(effect.complete)) {
                 error(where, `${effect.complete} is not one of the saga's endings`);
+            } else if ('cutscene' in effect) {
+                if (!quest.cutscenes.some(cutscene => cutscene.id === effect.cutscene)) {
+                    error(where, `${effect.cutscene} is not one of the quest's cutscenes`);
+                }
             } else if ('fight' in effect) {
                 if (effect.as && !catalog.npcExists(effect.as)) {
                     error(where, `${effect.as} is not a configured NPC`);
@@ -227,12 +239,25 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
             }
         }
 
+        const effects = beat.effects ?? [];
+        const cutsceneAt = effects.findIndex(effect => 'cutscene' in effect);
+        if (cutsceneAt !== -1) {
+            if (beat.options?.length) {
+                error(where, 'a beat that plays a cutscene cannot offer options: the cutscene takes over the screen');
+            }
+            const fightAt = effects.findIndex(effect => 'fight' in effect);
+            if (fightAt !== -1 && fightAt < cutsceneAt) {
+                error(where, 'a cutscene after a fight would play over it; put the cutscene first');
+            }
+        }
+
         const answersKill = 'on' in entry && 'kill' in entry.on;
         if (answersKill && beat.lines.some(line => line.who === 'npc')) {
             error(where, 'answers a kill with an NPC line, but the NPC is dead: use text or player lines');
         }
     }
 
+    validateCutscenes(quest, catalog, error, warning, checkRole, checkItem);
     checkMilestones(quest, error);
     quest.saga.acts.forEach((act, index) => {
         if (act.boss && catalog.bossExists && !catalog.bossExists(act.boss)) {
@@ -395,4 +420,133 @@ export const validateWorld = (world: World, quest: DynamicQuest, catalog: QuestC
         }
     });
     return findings;
+};
+
+/**
+ * The quest's cutscenes: their actors are cast members or configured NPCs, everything they name exists in the game
+ * (NPCs, items, objects, animations, spot animations), the tiles they stand on are floor, and the timeline holds
+ * together (`cutsceneProblems`: actors on stage when used, ticks in order, walks within their budgets, the stage's
+ * bounds). A cutscene no beat plays is a warning.
+ */
+const validateCutscenes = (
+    quest: DynamicQuest,
+    catalog: QuestCatalog,
+    error: (where: string, message: string) => void,
+    warning: (where: string, message: string) => void,
+    checkRole: (where: string, role: string) => void,
+    checkItem: (where: string, ref: string) => void,
+): void => {
+    const seen = new Set<string>();
+    const played = new Set(
+        quest.list.flatMap(beat => (beat.effects ?? []).flatMap(effect => ('cutscene' in effect ? [effect.cutscene] : []))),
+    );
+
+    for (const written of quest.cutscenes) {
+        const base = `cutscenes.${written.id}`;
+        if (seen.has(written.id)) {
+            error(base, `two cutscenes are called ${written.id}`);
+            continue;
+        }
+        seen.add(written.id);
+        if (!played.has(written.id)) {
+            warning(base, 'no beat plays this cutscene');
+        }
+
+        for (const [name, actor] of Object.entries(written.actors ?? {})) {
+            if (actor.cast !== undefined) {
+                checkRole(`${base}.actors.${name}`, actor.cast);
+            } else if (actor.npc !== undefined && !catalog.npcExists(actor.npc)) {
+                error(`${base}.actors.${name}`, `${actor.npc} is not a configured NPC`);
+            }
+        }
+
+        const resolved = quest.cutscene(written.id);
+        if (!resolved) {
+            continue;
+        }
+        for (const problem of cutsceneProblems(resolved)) {
+            const split = problem.indexOf(': ');
+            error(`${base}.${problem.slice(0, split)}`, problem.slice(split + 2));
+        }
+        checkCutsceneIds(written, base, catalog, error, checkItem);
+    }
+};
+
+const checkCutsceneIds = (
+    cutscene: QuestCutscene,
+    base: string,
+    catalog: QuestCatalog,
+    error: (where: string, message: string) => void,
+    checkItem: (where: string, ref: string) => void,
+): void => {
+    const level = cutscene.stage === 'shared' ? 0 : (cutscene.stage.around.level ?? 0);
+    const floor = (where: string, tile: { x: number; y: number; level?: number } | undefined) => {
+        if (tile && catalog.standable && !catalog.standable({ x: tile.x, y: tile.y, level: tile.level ?? level })) {
+            error(where, `${tile.x},${tile.y} is not open floor`);
+        }
+    };
+    const animation = (where: string, id: number | null | undefined) => {
+        if (id !== null && id !== undefined && catalog.animationExists && !catalog.animationExists(id)) {
+            error(where, `animation ${id} is not in the cache`);
+        }
+    };
+    const graphic = (where: string, id: number | undefined) => {
+        if (id !== undefined && catalog.graphicExists && !catalog.graphicExists(id)) {
+            error(where, `spot animation ${id} is not in the cache`);
+        }
+    };
+
+    floor(`${base}.player.at`, cutscene.player?.at);
+    for (const [name, actor] of Object.entries(cutscene.actors ?? {})) {
+        floor(`${base}.actors.${name}.at`, actor.at);
+    }
+    if (typeof cutscene.end === 'object') {
+        floor(`${base}.end.at`, cutscene.end.at);
+    }
+
+    // Objects the cutscene puts down itself may be taken away or animated without standing on the map
+    const added = new Set<string>();
+    const key = (id: number, at: { x: number; y: number }) => `${id}@${at.x},${at.y}`;
+    cutscene.steps.forEach((step, index) => {
+        const where = `${base}.steps.${index}`;
+        if (isActorStep(step)) {
+            const path = step.walk ?? step.run;
+            floor(`${where}.${step.walk ? 'walk' : 'run'}`, path?.[path.length - 1]);
+            floor(`${where}.teleport`, step.teleport);
+            floor(`${where}.exactMove`, step.exactMove?.to);
+            animation(`${where}.anim`, step.anim);
+            graphic(`${where}.gfx`, step.gfx?.id);
+            if (step.transform && !catalog.npcExists(step.transform)) {
+                error(`${where}.transform`, `${step.transform} is not a configured NPC`);
+            }
+            return;
+        }
+        if ('object' in step) {
+            const change = step.object;
+            if ('add' in change) {
+                if (catalog.objectExists && !catalog.objectExists(change.add.id)) {
+                    error(`${where}.object`, `object ${change.add.id} is not in the cache`);
+                }
+                added.add(key(change.add.id, change.add.at));
+                return;
+            }
+            const target = 'remove' in change ? change.remove : change.animate;
+            if ('animate' in change) {
+                animation(`${where}.object.animate`, change.animate.anim);
+            }
+            const at = { x: target.at.x, y: target.at.y, level: target.at.level ?? level };
+            if (!added.has(key(target.id, at)) && catalog.objectOn && !catalog.objectOn(target.id, at)) {
+                error(`${where}.object`, `no object ${target.id} at ${at.x},${at.y},${at.level}`);
+            }
+            if ('remove' in change) {
+                added.delete(key(target.id, at));
+            }
+        } else if ('groundItem' in step) {
+            checkItem(`${where}.groundItem`, 'add' in step.groundItem ? step.groundItem.add.item : step.groundItem.remove.item);
+        } else if ('spotAnim' in step) {
+            graphic(`${where}.spotAnim`, step.spotAnim.id);
+        } else if ('projectile' in step) {
+            graphic(`${where}.projectile`, step.projectile.gfx);
+        }
+    });
 };

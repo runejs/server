@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
-import { join } from 'path';
-import { Beat, type CastMember, type Condition, Saga, type SagaItem, type Trigger, World } from './schema';
+import { basename, join } from 'path';
+import type { Cutscene } from '@engine/world/actor/player/cutscene/schema';
+import { Beat, type CastMember, type Condition, QuestCutscene, Saga, type SagaItem, type Trigger, World } from './schema';
 
 /**
  * One dynamic quest as loaded from `data/quests/dynamic/<name>/`: the saga, and its beats indexed by where they are
@@ -16,17 +17,22 @@ export class DynamicQuest {
 
     /** Every beat as read, duplicates included, so validation can see them. */
     public readonly list: readonly Beat[];
+    /** The quest's cutscenes as written, cast members by role. */
+    public readonly cutscenes: readonly QuestCutscene[];
 
     /**
      * @param archived Beats that no longer play but that a player's journal or history may still name: a staged beat
      * the keeper rejected. `beat(id)` finds them; no lookup returns them.
+     * @param cutscenes The quest's cutscenes, `cutscenes/*.json`.
      */
     public constructor(
         public readonly saga: Saga,
         beats: Beat[],
         archived: Beat[] = [],
+        cutscenes: readonly QuestCutscene[] = [],
     ) {
         this.list = beats;
+        this.cutscenes = cutscenes;
         for (const beat of archived) {
             this.beats.set(beat.id, beat);
         }
@@ -65,6 +71,27 @@ export class DynamicQuest {
 
     public beat(id: string): Beat | undefined {
         return this.beats.get(id);
+    }
+
+    /**
+     * A cutscene as the runner plays it: each cast member stands in as their NPC. Undefined when there is no such
+     * cutscene, or it names a role the saga does not cast (the validator reports both).
+     */
+    public cutscene(id: string): Cutscene | undefined {
+        const written = this.cutscenes.find(cutscene => cutscene.id === id);
+        if (!written) {
+            return undefined;
+        }
+        const actors: NonNullable<Cutscene['actors']> = {};
+        for (const [name, actor] of Object.entries(written.actors ?? {})) {
+            const npc = actor.cast !== undefined ? this.cast(actor.cast)?.npc : actor.npc;
+            if (!npc) {
+                return undefined;
+            }
+            const { cast: _role, ...rest } = actor;
+            actors[name] = { ...rest, npc };
+        }
+        return { ...written, actors };
     }
 
     /** The newest version of a beat: the beat itself, or the last that replaced it. */
@@ -209,8 +236,8 @@ export interface LoadedQuestFiles {
 export const emptyWorld = (): World => ({ areas: [] });
 
 /**
- * Reads one quest directory: `saga.json`, `beats/*.json` (each file one beat or a list of beats) and, when the
- * quest listens anywhere, `world.json`. A file that does not parse or does not match the schema is a problem and
+ * Reads one quest directory: `saga.json`, `beats/*.json` (each file one beat or a list of beats), `cutscenes/*.json`
+ * (one cutscene each, named after its id) and, when the quest listens anywhere, `world.json`. A file that does not parse or does not match the schema is a problem and
  * the quest is not loaded; the problems name the file and the field.
  */
 export const readQuestDirectory = (directory: string): LoadedQuestFiles => {
@@ -235,11 +262,27 @@ export const readQuestDirectory = (directory: string): LoadedQuestFiles => {
     const worldFile = join(directory, 'world.json');
     const world = existsSync(worldFile) ? parseFile(worldFile, World, problems) : emptyWorld();
 
+    const cutscenes: QuestCutscene[] = [];
+    const cutsceneDirectory = join(directory, 'cutscenes');
+    if (existsSync(cutsceneDirectory)) {
+        for (const file of readdirSync(cutsceneDirectory)
+            .filter(name => name.endsWith('.json'))
+            .sort()) {
+            const path = join(cutsceneDirectory, file);
+            const parsed = parseFile(path, QuestCutscene, problems);
+            if (parsed && parsed.id !== basename(file, '.json')) {
+                problems.push(`${path}: id: ${parsed.id} is not the file's name; a cutscene's file is named <id>.json`);
+            } else if (parsed) {
+                cutscenes.push(parsed);
+            }
+        }
+    }
+
     if (!saga || !world || problems.length > 0) {
         return { directory, quest: null, world: world ?? emptyWorld(), problems };
     }
 
-    return { directory, quest: new DynamicQuest(saga, beats), world, problems };
+    return { directory, quest: new DynamicQuest(saga, beats, [], cutscenes), world, problems };
 };
 
 /** Every quest directory under the root. */

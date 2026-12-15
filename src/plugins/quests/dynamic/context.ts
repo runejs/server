@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Frontier } from './play';
-import { Beat, type Trigger } from './schema';
+import { Beat, QuestCutscene, type Trigger } from './schema';
 import type { FrontierRecord } from './service';
 import type { DynamicQuest } from './store';
 
@@ -43,7 +43,11 @@ export interface ContextPack {
      * choice for the story to make, rarely; nothing here asks to be used.
      */
     nearby: NearbyObject[];
+    /** The cutscenes a beat for this player may play: canon's and those staged for them. */
+    cutscenes: string[];
     schema: unknown;
+    /** What a cutscene file looks like, for dq_cutscene. */
+    cutsceneSchema: unknown;
 }
 
 const RULES = [
@@ -51,6 +55,7 @@ const RULES = [
     'Speakers: "npc" is the cast member of this role, "player" the player, "text" a narration box, "item" a narration box with a picture of its "item" (a saga item, or any item by rs: key) beside the text. Use "item" sparingly: when an item changes hands, is found, or is looked at closely. Keep each line under about 150 characters; 2 to 6 lines is usual.',
     'Options (2 to 5) are what the player can say next. An option with "goto" leads to an existing beat: prefer that when the story converges. An option with neither "goto" nor "end" becomes a new frontier that a game master writes when a player picks it.',
     'Effects: only the saga\'s own items can be given. "act" may only move the quest one act forward, and "complete" only end it from the last act. "fight" makes the cast member attack the player (as "as", an NPC that can fight, when it cannot): the beat must have no options, since the fight ends the conversation, and the player beating it is the "defeat" trigger, where it yields. A fight happens in a private arena the player fades into, against a copy nobody else sees; "arena": false fights in the shared world instead, where every nearby player sees it. "boss" (one of `bosses`) sends the player against that boss, with its phases, in an arena; winning plays this cast member\'s defeat beat.',
+    'Cutscenes: {"cutscene": "<id>"} plays one of `cutscenes` (or one you stage with dq_cutscene) after the lines: the camera, actors walking, emoting and speaking, objects and items, the player held until it ends. Use one for a moment that matters to the story, an arrival, a reveal, the start of a boss fight (put it before the "fight" effect), not for ordinary talk. The beat must have no options. Keep cutscenes short: 10 to 40 ticks.',
     'Objects: `nearby` lists the objects around the cast member. Leave them ordinary unless the beat you write points at one; then plant its own beat in it with dq_plant (text or player lines, conditions so it only shows once the story points there). Never plant to make the world busier.',
     'A trigger beat\'s "when" lists what the beat depends on. Anything that changes what the beat says or does must be a condition there or in an earlier beat\'s flags, never something only this player happened to do. Wording may be coloured by the path; logic may not.',
     "Keep to the saga's premise, tone and rules. Never contradict a beat in the path.",
@@ -113,7 +118,9 @@ export const contextFor = (
         index: quest.list.map(beat => ({ id: beat.id, entry: beat.entry, first: beat.lines[0]?.text ?? '' })),
         bosses,
         nearby,
+        cutscenes: quest.cutscenes.map(cutscene => cutscene.id),
         schema: z.toJSONSchema(Beat),
+        cutsceneSchema: z.toJSONSchema(QuestCutscene),
     };
 };
 

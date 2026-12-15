@@ -60,7 +60,7 @@ const service = new QuestService(loadDynamicQuests(), stagingRoot(), configCatal
             return null;
         }
         const state = questState(player, quest.id);
-        const actor = playerActor(player, quest.id);
+        const actor = playerActor(player, quest);
         return condition => conditionHolds(quest, state, actor, condition);
     },
     answered: record => hail(record),
@@ -461,6 +461,30 @@ registerAdminOp('dq_merge', request => ({ errors: service.merge(text(request, 'q
 registerAdminOp('dq_reject', request => {
     service.reject(text(request, 'quest'), text(request, 'player'), text(request, 'beat'), text(request, 'reason'));
     return { rejected: request.beat };
+});
+/**
+ * Cutscenes, as beats are run: a game master stages one for their player (it plays for them when a beat staged for
+ * them names it), the keeper merges it into canon or rejects it. `list` shows canon's and what is staged.
+ */
+registerAdminOp('dq_cutscene', request => {
+    const action = text(request, 'action');
+    const quest = text(request, 'quest');
+    switch (action) {
+        case 'stage':
+            return service.stageCutscene(quest, text(request, 'player'), request.cutscene);
+        case 'merge':
+            return { errors: service.mergeCutscene(quest, text(request, 'player'), text(request, 'id')) };
+        case 'reject':
+            service.rejectCutscene(quest, text(request, 'player'), text(request, 'id'), text(request, 'reason'));
+            return { rejected: request.id };
+        case 'list':
+            return {
+                canon: service.quests().find(candidate => candidate.id === quest)?.cutscenes ?? [],
+                staged: service.stagedCutsceneList().filter(file => file.quest === quest),
+            };
+        default:
+            throw new Error('action is "stage", "merge", "reject" or "list"');
+    }
 });
 registerAdminOp('dq_plant', request => service.plant(text(request, 'quest'), text(request, 'player'), request.beat));
 registerAdminOp('dq_supersede', request => ({ errors: service.supersede(text(request, 'quest'), request.beat) }));

@@ -1,4 +1,5 @@
 import { Emote } from '@engine/world/actor/dialogue';
+import { ActorDeclaration, Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import { z } from 'zod';
 
 /**
@@ -79,6 +80,12 @@ export const Effect = z.union([
             .regex(/^boss:[a-z0-9_]+$/, 'a boss id such as boss:sir_mordred')
             .optional(),
     }),
+    /**
+     * Plays one of the quest's cutscenes (`cutscenes/<id>.json`) for the player: camera, actors, objects and lines on
+     * a timeline, the player held until it ends. The beat's other effects apply first, so a cutscene cut short loses
+     * nothing; a cutscene and a fight play in the order they are written, the fight after the cutscene.
+     */
+    z.strictObject({ cutscene: LocalId }),
 ]);
 export type Effect = z.infer<typeof Effect>;
 
@@ -183,6 +190,27 @@ export const Place = z.strictObject({
 });
 
 const Corner = z.strictObject({ x: z.int(), y: z.int() });
+
+/**
+ * An actor in a quest's cutscene: a cast member by role (a copy of their NPC, on the cutscene's stage alone), or any
+ * NPC by its config key.
+ */
+export const CutsceneActor = ActorDeclaration.extend({
+    npc: ConfigKey.optional(),
+    cast: LocalId.optional(),
+}).refine(actor => (actor.npc === undefined) !== (actor.cast === undefined), {
+    message: 'an actor is a cast member (cast) or an NPC (npc), one of the two',
+});
+export type CutsceneActor = z.infer<typeof CutsceneActor>;
+
+/**
+ * `cutscenes/<id>.json` beside the saga: a cutscene as the runner plays it (engine/world/actor/player/cutscene),
+ * whose actors may be cast members. The file is named after its id.
+ */
+export const QuestCutscene = Cutscene.extend({
+    actors: z.record(LocalId, CutsceneActor).optional(),
+});
+export type QuestCutscene = z.infer<typeof QuestCutscene>;
 
 /**
  * A stretch of the world the quest listens to: what players do there is recorded for the keeper, never answered on

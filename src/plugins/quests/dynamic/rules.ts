@@ -23,6 +23,8 @@ export interface QuestActor {
      * to; or, with `boss`, the player fights that boss in an arena on the cast member's behalf.
      */
     fight(options: { as?: string; arena: boolean; boss?: string }): void;
+    /** Plays one of the quest's cutscenes for the player; settles when it has ended, however it ended. */
+    cutscene(id: string): Promise<void>;
     message(text: string): void;
 }
 
@@ -90,9 +92,14 @@ export const effectsBlocked = (quest: DynamicQuest, actor: QuestActor, effects: 
     return null;
 };
 
-/** Applies a beat's effects in order. Call `effectsBlocked` first. */
+/**
+ * Applies a beat's effects. Call `effectsBlocked` first. What the quest remembers (flags, items, the act, the ending)
+ * changes at once; what plays out (cutscenes, fights) then plays in the order written, each after the last has ended,
+ * so a cutscene before a fight introduces it, and a cutscene cut short loses no progress.
+ */
 export const applyEffects = (quest: DynamicQuest, state: DynamicQuestState, actor: QuestActor, effects: Effect[] | undefined): void => {
     const ordered = [...(effects ?? [])].sort((a, b) => Number('give' in a) - Number('give' in b));
+    const scenes = ordered.filter(effect => 'cutscene' in effect || 'fight' in effect);
     for (const effect of ordered) {
         if ('setFlag' in effect) {
             setFlag(state, effect.setFlag);
@@ -105,12 +112,23 @@ export const applyEffects = (quest: DynamicQuest, state: DynamicQuestState, acto
         } else if ('act' in effect) {
             state.act = effect.act;
             actor.setProgress(effect.act);
-        } else if ('fight' in effect) {
-            actor.fight({ as: effect.as, arena: effect.arena ?? true, boss: effect.boss });
         } else if ('complete' in effect) {
             // The quest's own completion gives the rewards (the scroll, the xp), as for hand-written quests.
             state.ending = effect.complete;
             actor.setProgress('complete');
+        }
+    }
+    if (scenes.length > 0) {
+        void playScenes(actor, scenes);
+    }
+};
+
+const playScenes = async (actor: QuestActor, scenes: Effect[]): Promise<void> => {
+    for (const effect of scenes) {
+        if ('cutscene' in effect) {
+            await actor.cutscene(effect.cutscene);
+        } else if ('fight' in effect) {
+            actor.fight({ as: effect.as, arena: effect.arena ?? true, boss: effect.boss });
         }
     }
 };

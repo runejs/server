@@ -8,8 +8,42 @@ import type { World } from './schema';
 import { type DynamicQuest, dynamicQuestRoot, readQuestDirectories } from './store';
 import { type QuestCatalog, validateQuest, validateWorld } from './validate';
 
+/** How many entries a config archive of the cache holds, read once. */
+const archiveSizes = new Map<'animations' | 'graphics', number>();
+const archiveHolds = (archive: 'animations' | 'graphics', id: number): boolean => {
+    if (!filestore) {
+        return true;
+    }
+    let size = archiveSizes.get(archive);
+    if (size === undefined) {
+        size = filestore.configStore.getArchive(archive).files.size;
+        archiveSizes.set(archive, size);
+    }
+    return id >= 0 && id < size;
+};
+
 /** The game's configs as the validator sees them. */
 export const configCatalog: QuestCatalog = {
+    objectExists: objectId => {
+        if (!filestore) {
+            return true;
+        }
+        try {
+            return !!filestore.configStore.objectStore.getObject(objectId);
+        } catch {
+            return false;
+        }
+    },
+    // Only checkable with a world loaded, as planted objects are
+    objectOn: (objectId, at) => {
+        if (!activeWorld) {
+            return true;
+        }
+        const position = new Position(at.x, at.y, at.level);
+        return !!activeWorld.chunkManager.getChunkForWorldPosition(position).getFilestoreLandscapeObject(objectId, position);
+    },
+    animationExists: id => archiveHolds('animations', id),
+    graphicExists: id => archiveHolds('graphics', id),
     bossExists: id => !!findBoss(id),
     // Only checkable with a world loaded; the offline validate command has none and takes planted objects on trust.
     objectAt: (objectId, at, option) => {

@@ -1,6 +1,7 @@
 import { findItem, widgets } from '@engine/config/config-handler';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
+import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
@@ -54,7 +55,7 @@ export const runTrigger = async (
     const state = questState(player, quest.id);
     const role = triggerRole(trigger);
     const member = castFor(quest, trigger);
-    const actor = playerActor(player, quest.id, npc && member && role ? { npc, role, castKey: member.npc } : undefined);
+    const actor = playerActor(player, quest, npc && member && role ? { npc, role, castKey: member.npc } : undefined);
     const beat = quest.triggerBeat(state.act, trigger, condition => conditionHolds(quest, state, actor, condition));
 
     if (!beat && 'object' in trigger) {
@@ -192,7 +193,7 @@ export interface Counterpart {
 }
 
 /** The player as the rules see them, in one quest, dealing with `counterpart` when there is one. */
-export const playerActor = (player: Player, questId: string, counterpart?: Counterpart): QuestActor => {
+export const playerActor = (player: Player, quest: DynamicQuest, counterpart?: Counterpart): QuestActor => {
     const gameId = (itemKey: string): number | null => findItem(itemKey)?.gameId ?? null;
     return {
         itemAmount: itemKey => {
@@ -239,13 +240,25 @@ export const playerActor = (player: Player, questId: string, counterpart?: Count
                 player.removeFirstItem(id);
             }
         },
-        setProgress: progress => player.setQuestProgress(questId, progress),
+        setProgress: progress => player.setQuestProgress(quest.id, progress),
         fight: options => {
             if (!counterpart) {
-                logger.warn(`[dynamic quests] a fight effect in ${questId} with no cast member present`);
+                logger.warn(`[dynamic quests] a fight effect in ${quest.id} with no cast member present`);
                 return;
             }
-            void startFight(player, { ...counterpart, quest: questId }, options);
+            void startFight(player, { ...counterpart, quest: quest.id }, options);
+        },
+        cutscene: async id => {
+            const cutscene = quest.cutscene(id);
+            if (!cutscene) {
+                logger.warn(`[dynamic quests] ${quest.id} has no cutscene ${id}`);
+                return;
+            }
+            try {
+                await playCutscene(player, cutscene);
+            } catch (error) {
+                logger.error(`[dynamic quests] cutscene ${id} in ${quest.id} could not play: ${(error as Error).message}`);
+            }
         },
         message: text => player.outgoingPackets.chatboxMessage(text),
     };

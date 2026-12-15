@@ -4,7 +4,7 @@ import { join } from 'path';
 import { z } from 'zod';
 import type { Frontier } from './play';
 import type { LoadedQuest } from './registry';
-import { Area, Beat, type Condition, Home, type World } from './schema';
+import { Area, Beat, type Condition, Home, QuestCutscene, type World } from './schema';
 import type { DynamicQuestState } from './state';
 import { DynamicQuest } from './store';
 import { type Finding, type QuestCatalog, validateQuest, validateWorld } from './validate';
@@ -49,6 +49,21 @@ export interface StagedFile {
     stagedAt: number;
     status: 'staged' | 'rejected';
     reason?: string;
+}
+
+/** A cutscene a game master staged for one player, as kept in the staging folder. */
+export interface StagedCutsceneFile {
+    cutscene: QuestCutscene;
+    player: string;
+    stagedAt: number;
+    status: 'staged' | 'rejected';
+    reason?: string;
+}
+
+export interface CutsceneResult {
+    done: boolean;
+    cutscene?: string;
+    errors: Finding[];
 }
 
 export interface StageResult {
@@ -107,6 +122,7 @@ export class QuestService {
             loaded.quest.saga,
             [...loaded.quest.list, ...files.filter(file => file.status === 'staged').map(file => file.beat)],
             files.filter(file => file.status === 'rejected').map(file => file.beat),
+            [...loaded.quest.cutscenes, ...this.stagedCutscenes(questId, player)],
         );
         this.perPlayer.set(key, quest);
         return quest;
@@ -223,7 +239,7 @@ export class QuestService {
             return failure('beat.id', `${beat.id} is already used in this quest; choose another`);
         }
 
-        const withBeat = new DynamicQuest(quest.saga, [...quest.list, beat]);
+        const withBeat = new DynamicQuest(quest.saga, [...quest.list, beat], [], quest.cutscenes);
         const errors = validateQuest(withBeat, this.catalog).filter(finding => finding.severity === 'error');
         if (errors.length > 0) {
             return { staged: false, errors };
@@ -283,7 +299,7 @@ export class QuestService {
     public merge(questId: string, player: string, beatId: string): Finding[] {
         const loaded = this.requireQuest(questId);
         const file = this.requireStaged(questId, player, beatId);
-        const merged = new DynamicQuest(loaded.quest.saga, [...loaded.quest.list, file.beat]);
+        const merged = new DynamicQuest(loaded.quest.saga, [...loaded.quest.list, file.beat], [], loaded.quest.cutscenes);
         const errors = validateQuest(merged, this.catalog).filter(finding => finding.severity === 'error');
         if (errors.length > 0) {
             return errors;
@@ -324,7 +340,7 @@ export class QuestService {
             return [{ severity: 'error', where: 'beat.id', message: `${beat.id} is already used in this quest; choose another` }];
         }
 
-        const updated = new DynamicQuest(loaded.quest.saga, [...loaded.quest.list, beat]);
+        const updated = new DynamicQuest(loaded.quest.saga, [...loaded.quest.list, beat], [], loaded.quest.cutscenes);
         const errors = validateQuest(updated, this.catalog).filter(finding => finding.severity === 'error');
         if (errors.length > 0) {
             return errors;
@@ -369,7 +385,7 @@ export class QuestService {
             return failure('beat.id', `${beat.id} is already used in this quest; choose another`);
         }
         const quest = this.questFor(player, questId);
-        const errors = validateQuest(new DynamicQuest(quest.saga, [...quest.list, beat]), this.catalog).filter(
+        const errors = validateQuest(new DynamicQuest(quest.saga, [...quest.list, beat], [], quest.cutscenes), this.catalog).filter(
             finding => finding.severity === 'error',
         );
         if (errors.length > 0) {
@@ -454,6 +470,114 @@ export class QuestService {
         }
         this.hooks.canonChanged?.();
         return reloaded;
+    }
+
+    /**
+     * A game master stages a cutscene for the player they write for: it plays for that player (when a beat staged for
+     * them names it) until the keeper merges or rejects it. Staging a cutscene with the id of one already staged for
+     * the same player replaces it; a canon cutscene's id is taken. The quest with it must still validate.
+     */
+    public stageCutscene(questId: string, player: string, input: unknown): CutsceneResult {
+        const parsed = QuestCutscene.safeParse(input);
+        if (!parsed.success) {
+            return { done: false, errors: schemaFindings('cutscene', parsed.error.issues) };
+        }
+        const cutscene = parsed.data;
+        const loaded = this.requireQuest(questId);
+        if (loaded.quest.cutscenes.some(candidate => candidate.id === cutscene.id)) {
+            return { done: false, errors: [error('cutscene.id', `${cutscene.id} is a canon cutscene; choose another id`)] };
+        }
+        const staged = this.stagedCutscenes(questId, player).filter(candidate => candidate.id !== cutscene.id);
+        const quest = this.questFor(player, questId);
+        const withCutscene = new DynamicQuest(quest.saga, [...quest.list], [], [...loaded.quest.cutscenes, ...staged, cutscene]);
+        const errors = validateQuest(withCutscene, this.catalog).filter(finding => finding.severity === 'error');
+        if (errors.length > 0) {
+            return { done: false, errors };
+        }
+
+        const file: StagedCutsceneFile = { cutscene, player, stagedAt: this.now(), status: 'staged' };
+        const directory = this.cutsceneStagingDirectory(questId, player);
+        mkdirSync(directory, { recursive: true });
+        writeFileSync(join(directory, `${cutscene.id}.json`), `${JSON.stringify(file, null, 4)}\n`);
+        this.perPlayer.delete(`${player}|${questId}`);
+        return { done: true, cutscene: cutscene.id, errors: [] };
+    }
+
+    /** Every cutscene staged for some player and not yet ruled on, oldest first. */
+    public stagedCutsceneList(): (StagedCutsceneFile & { quest: string })[] {
+        return [...this.canon.keys()]
+            .flatMap(questId =>
+                this.stagingPlayers(questId).flatMap(player =>
+                    this.cutsceneFiles(questId, player)
+                        .filter(file => file.status === 'staged')
+                        .map(file => ({ ...file, quest: questId })),
+                ),
+            )
+            .sort((a, b) => a.stagedAt - b.stagedAt);
+    }
+
+    /**
+     * The keeper makes a staged cutscene canon: written to `cutscenes/<id>.json` in the quest's folder. A beat that
+     * names it can only be merged once it is.
+     */
+    public mergeCutscene(questId: string, player: string, cutsceneId: string): Finding[] {
+        const loaded = this.requireQuest(questId);
+        const file = this.cutsceneFiles(questId, player).find(
+            candidate => candidate.cutscene.id === cutsceneId && candidate.status === 'staged',
+        );
+        if (!file) {
+            throw new Error(`no staged cutscene ${cutsceneId} for ${player} in ${questId}`);
+        }
+        const merged = new DynamicQuest(loaded.quest.saga, [...loaded.quest.list], [], [...loaded.quest.cutscenes, file.cutscene]);
+        const errors = validateQuest(merged, this.catalog).filter(finding => finding.severity === 'error');
+        if (errors.length > 0) {
+            return errors;
+        }
+
+        const directory = join(loaded.directory, 'cutscenes');
+        mkdirSync(directory, { recursive: true });
+        writeFileSync(join(directory, `${cutsceneId}.json`), `${JSON.stringify(file.cutscene, null, 4)}\n`);
+        rmSync(join(this.cutsceneStagingDirectory(questId, player), `${cutsceneId}.json`));
+        this.canon.set(questId, { ...loaded, quest: merged });
+        this.forget(questId);
+        this.hooks.canonChanged?.();
+        return [];
+    }
+
+    /** The keeper takes a staged cutscene out of play, with the reason; the game master sees it in `dq_cutscene list`. */
+    public rejectCutscene(questId: string, player: string, cutsceneId: string, reason: string): void {
+        const file = this.cutsceneFiles(questId, player).find(
+            candidate => candidate.cutscene.id === cutsceneId && candidate.status === 'staged',
+        );
+        if (!file) {
+            throw new Error(`no staged cutscene ${cutsceneId} for ${player} in ${questId}`);
+        }
+        file.status = 'rejected';
+        file.reason = reason;
+        writeFileSync(join(this.cutsceneStagingDirectory(questId, player), `${cutsceneId}.json`), `${JSON.stringify(file, null, 4)}\n`);
+        this.perPlayer.delete(`${player}|${questId}`);
+    }
+
+    /** The cutscenes staged for one player and still in play. */
+    private stagedCutscenes(questId: string, player: string): QuestCutscene[] {
+        return this.cutsceneFiles(questId, player)
+            .filter(file => file.status === 'staged')
+            .map(file => file.cutscene);
+    }
+
+    private cutsceneFiles(questId: string, player: string): StagedCutsceneFile[] {
+        const directory = this.cutsceneStagingDirectory(questId, player);
+        if (!existsSync(directory)) {
+            return [];
+        }
+        return readdirSync(directory)
+            .filter(name => name.endsWith('.json'))
+            .sort()
+            .map(name => StagedCutsceneSchema.parse(JSON.parse(readFileSync(join(directory, name), 'utf8'))) as StagedCutsceneFile);
+    }
+
+    private cutsceneStagingDirectory(questId: string, player: string): string {
+        return join(this.stagingDirectory(questId, player), 'cutscenes');
     }
 
     /** Every staged beat a player may already be playing: the plugin's hooks must listen for what they need. */
@@ -645,6 +769,19 @@ const StagedFileSchema = z.object({
     status: z.enum(['staged', 'rejected']),
     reason: z.string().optional(),
 });
+
+const StagedCutsceneSchema = z.object({
+    cutscene: QuestCutscene,
+    player: z.string(),
+    stagedAt: z.number(),
+    status: z.enum(['staged', 'rejected']),
+    reason: z.string().optional(),
+});
+
+const error = (where: string, message: string): Finding => ({ severity: 'error', where, message });
+
+const schemaFindings = (prefix: string, issues: { path: PropertyKey[]; message: string }[]): Finding[] =>
+    issues.map(issue => error(`${prefix}.${issue.path.join('.') || '(root)'}`, issue.message));
 
 export const questFolder = (questId: string): string => questId.replace(/[^a-z0-9_]/g, '_');
 

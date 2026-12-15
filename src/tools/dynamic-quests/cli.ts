@@ -1,7 +1,7 @@
 import { setupConfig } from '@server/game/game-server';
 import { configCatalog } from '../../plugins/quests/dynamic/registry';
 import { dynamicQuestRoot, readQuestDirectories } from '../../plugins/quests/dynamic/store';
-import { type Finding, validateQuest } from '../../plugins/quests/dynamic/validate';
+import { type Finding, validateQuest, validateWorld } from '../../plugins/quests/dynamic/validate';
 import { outputStream } from '../item-config/output';
 
 /**
@@ -26,11 +26,15 @@ const main = async (): Promise<number> => {
     }
 
     const report = readQuestDirectories(root).map(loaded => {
-        const findings: Finding[] = loaded.quest ? validateQuest(loaded.quest, configCatalog) : [];
+        // The same checks the server makes at load: the quest with its cutscenes, and its world
+        const findings: Finding[] = loaded.quest
+            ? [...validateQuest(loaded.quest, configCatalog), ...validateWorld(loaded.world, loaded.quest, configCatalog)]
+            : [];
         return {
             directory: loaded.directory,
             quest: loaded.quest?.id ?? null,
             beats: loaded.quest?.list.length ?? 0,
+            cutscenes: loaded.quest?.cutscenes.length ?? 0,
             loads: loaded.quest !== null && !findings.some(finding => finding.severity === 'error'),
             problems: loaded.problems,
             findings,

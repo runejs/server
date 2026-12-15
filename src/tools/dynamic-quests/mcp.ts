@@ -189,6 +189,23 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
     );
 
     server.registerTool(
+        'dq_cutscene',
+        {
+            description:
+                'Cutscenes, `cutscenes/<id>.json` beside the saga: a timeline of camera moves, actors walking, emoting and speaking, objects and items, played for one player who is held until it ends. A beat plays one with the effect {"cutscene": "<id>"} (no options on that beat; put it before a fight to introduce the fight). Game master: action "stage" with your player and the cutscene JSON; it is validated against the game (NPCs, objects, animations, open floor, walks that fit their tick budgets) and plays for your player at once. Keeper: "merge" makes a staged cutscene canon (merge it before any beat that names it), "reject" takes it out of play with a reason. "list" shows canon\'s cutscenes and what is staged. The schema is the cutscene part of dq_context\'s schema; see CUTSCENES-PLAN.md for the step kinds.',
+            inputSchema: {
+                action: z.enum(['stage', 'merge', 'reject', 'list']),
+                quest: z.string(),
+                player: z.string().optional(),
+                cutscene: z.record(z.string(), z.unknown()).optional(),
+                id: z.string().optional(),
+                reason: z.string().optional(),
+            },
+        },
+        args => call('dq_cutscene', args),
+    );
+
+    server.registerTool(
         'dq_reject',
         {
             description:

@@ -4,7 +4,7 @@ import { join } from 'path';
 import { contextFor } from './context';
 import { renderJournal } from './journal';
 import { type QuestActor, applyEffects, conditionHolds, effectsBlocked } from './rules';
-import { type Beat, type Condition, Line, type Saga } from './schema';
+import { type Beat, type Condition, Line, QuestCutscene, type Saga } from './schema';
 import { QuestService } from './service';
 import type { DynamicQuestState } from './state';
 import { DynamicQuest, emptyWorld, readQuestDirectory } from './store';
@@ -75,10 +75,16 @@ const catalog: QuestCatalog = {
     itemExists: key => ['rs:test_shard', 'rs:bucket'].includes(key),
 };
 
-const fakeActor = (inventory: Record<string, number> = {}, slots = 28): QuestActor & { progress: (number | 'complete')[] } => {
+const fakeActor = (
+    inventory: Record<string, number> = {},
+    slots = 28,
+): QuestActor & { progress: (number | 'complete')[]; played: string[] } => {
     const progress: (number | 'complete')[] = [];
+    // What played out, in order: cutscenes by id, fights as "fight"
+    const played: string[] = [];
     return {
         progress,
+        played,
         itemAmount: key => inventory[key] ?? 0,
         inventoryAmount: key => inventory[key] ?? 0,
         skillLevel: () => 1,
@@ -88,7 +94,12 @@ const fakeActor = (inventory: Record<string, number> = {}, slots = 28): QuestAct
         take: (key, count) => (inventory[key] = (inventory[key] ?? 0) - count),
         setProgress: value => progress.push(value),
         message: () => undefined,
-        fight: () => undefined,
+        fight: () => {
+            played.push('fight');
+        },
+        cutscene: async id => {
+            played.push(id);
+        },
     };
 };
 
@@ -720,5 +731,175 @@ describe('quest worlds', () => {
         const loaded = readQuestDirectory(directory);
         expect(loaded.quest).toBeNull();
         expect(loaded.problems[0]).toContain('world.json: areas.0.description');
+    });
+});
+
+describe('quest cutscenes', () => {
+    const arrival = QuestCutscene.parse({
+        id: 'arrival',
+        stage: { around: { x: 2758, y: 3500 } },
+        player: { at: { x: 2758, y: 3497 } },
+        actors: {
+            bedwyr: { cast: 'seneschal', at: { x: 2758, y: 3505 } },
+            guard: { npc: 'rs:test_knight', at: { x: 2760, y: 3505 } },
+        },
+        steps: [
+            { at: 0, camera: { moveTo: { x: 2754, y: 3494, height: 600 }, lookAt: { x: 2758, y: 3502, height: 100 } } },
+            { at: 1, actor: 'bedwyr', walk: [{ x: 2758, y: 3500 }], ticks: 5 },
+            { at: 6, actor: 'bedwyr', say: 'You came.', anim: 855 },
+            { at: 7, dialogue: [{ who: 'npc', actor: 'bedwyr', text: 'The shard. Did you find it?' }] },
+        ],
+    });
+    const variant = (changes: object) => QuestCutscene.parse({ ...arrival, ...changes });
+    const plays = beat({
+        id: 'shown',
+        entry: { on: { talk: 'seneschal' }, acts: [2] },
+        effects: [{ setFlag: 'seen' }, { cutscene: 'arrival' }],
+    });
+    const errorsOf = (quest: DynamicQuest, against: QuestCatalog = catalog) =>
+        validateQuest(quest, against)
+            .filter(finding => finding.severity === 'error')
+            .map(finding => `${finding.where}: ${finding.message}`);
+
+    test('load from cutscenes/<id>.json, and a file named otherwise is a problem', () => {
+        const root = mkdtempSync(join(tmpdir(), 'dq-cutscene-'));
+        mkdirSync(join(root, 'beats'));
+        mkdirSync(join(root, 'cutscenes'));
+        writeFileSync(join(root, 'saga.json'), JSON.stringify(saga));
+        writeFileSync(join(root, 'beats', 'all.json'), JSON.stringify([...beats, plays]));
+        writeFileSync(join(root, 'cutscenes', 'arrival.json'), JSON.stringify(arrival));
+
+        const loaded = readQuestDirectory(root);
+        expect(loaded.problems).toEqual([]);
+        expect(loaded.quest?.cutscenes.map(cutscene => cutscene.id)).toEqual(['arrival']);
+        // A cast member stands in as their NPC
+        expect(loaded.quest?.cutscene('arrival')?.actors?.bedwyr.npc).toBe('rs:test_knight');
+
+        writeFileSync(join(root, 'cutscenes', 'misnamed.json'), JSON.stringify({ ...arrival, id: 'other' }));
+        expect(readQuestDirectory(root).problems.some(problem => problem.includes("misnamed.json: id: other is not the file's name"))).toBe(
+            true,
+        );
+    });
+
+    test('validate what they name, how they hang together, and how beats play them', () => {
+        expect(errorsOf(new DynamicQuest(saga, [...beats, plays], [], [arrival]))).toEqual([]);
+
+        const broken = variant({
+            actors: {
+                ...arrival.actors,
+                nobody: { cast: 'jester', at: { x: 2756, y: 3505 } },
+                stranger: { npc: 'rs:nobody', at: { x: 2757, y: 3505 } },
+            },
+        });
+        expect(errorsOf(new DynamicQuest(saga, [...beats, plays], [], [broken]))).toEqual([
+            'cutscenes.arrival.actors.nobody: jester is not a cast role',
+            'cutscenes.arrival.actors.stranger: rs:nobody is not a configured NPC',
+        ]);
+        expect(
+            errorsOf(
+                new DynamicQuest(
+                    saga,
+                    [...beats, plays],
+                    [],
+                    [variant({ steps: [...arrival.steps, { at: 8, actor: 'ghost', say: 'Boo.' }] })],
+                ),
+            ),
+        ).toEqual(['cutscenes.arrival.steps.4: ghost is not an actor on stage']);
+
+        const missing = beat({ id: 'missing', entry: { on: { talk: 'thief' }, acts: [2] }, effects: [{ cutscene: 'nowhere' }] });
+        const withOptions = {
+            ...plays,
+            options: [
+                { id: 'a', text: 'A.' },
+                { id: 'b', text: 'B.', end: true as const },
+            ],
+        };
+        const fightFirst = beat({
+            id: 'fight_first',
+            entry: { on: { talk: 'thief' }, acts: [1] },
+            effects: [{ fight: true }, { cutscene: 'arrival' }],
+        });
+        expect(errorsOf(new DynamicQuest(saga, [...beats, missing, withOptions, fightFirst], [], [arrival]))).toEqual(
+            expect.arrayContaining([
+                "beat missing: nowhere is not one of the quest's cutscenes",
+                'beat shown: a beat that plays a cutscene cannot offer options: the cutscene takes over the screen',
+                'beat fight_first: a cutscene after a fight would play over it; put the cutscene first',
+            ]),
+        );
+    });
+
+    test('check ids and floor against the game when the catalog can', () => {
+        const strict: QuestCatalog = {
+            ...catalog,
+            animationExists: id => id < 1000,
+            graphicExists: id => id < 100,
+            objectExists: id => id === 595,
+            objectOn: () => false,
+            standable: at => at.x !== 2758 || at.y !== 3500,
+        };
+        const odd = variant({
+            steps: [
+                ...arrival.steps,
+                { at: 8, actor: 'guard', anim: 5000, gfx: { id: 300 } },
+                { at: 9, object: { add: { id: 595, at: { x: 2756, y: 3499 } } } },
+                { at: 10, object: { remove: { id: 595, at: { x: 2756, y: 3499 } } } },
+                { at: 11, object: { remove: { id: 1519, at: { x: 2758, y: 3503 } } } },
+                { at: 12, object: { add: { id: 7, at: { x: 2756, y: 3499 } } } },
+            ],
+        });
+        expect(errorsOf(new DynamicQuest(saga, [...beats, plays], [], [odd]), strict)).toEqual([
+            'cutscenes.arrival.steps.1.walk: 2758,3500 is not open floor',
+            'cutscenes.arrival.steps.4.anim: animation 5000 is not in the cache',
+            'cutscenes.arrival.steps.4.gfx: spot animation 300 is not in the cache',
+            'cutscenes.arrival.steps.7.object: no object 1519 at 2758,3503,0',
+            'cutscenes.arrival.steps.8.object: object 7 is not in the cache',
+        ]);
+    });
+
+    test('a cutscene no beat plays is a warning', () => {
+        const warnings = validateQuest(new DynamicQuest(saga, beats, [], [arrival]), catalog).filter(
+            finding => finding.severity === 'warning',
+        );
+        expect(warnings.map(finding => `${finding.where}: ${finding.message}`)).toContain('cutscenes.arrival: no beat plays this cutscene');
+    });
+
+    test('play after what the beat remembers, and before the fight they introduce', async () => {
+        const quest = new DynamicQuest(saga, [...beats, plays], [], [arrival]);
+        const actor = fakeActor();
+        const state = freshState();
+        applyEffects(quest, state, actor, [{ cutscene: 'arrival' }, { fight: true }, { setFlag: 'seen' }]);
+        expect(state.flags).toContain('seen');
+        await Promise.resolve();
+        expect(actor.played).toEqual(['arrival', 'fight']);
+    });
+
+    test('are staged for one player by a game master and merged by the keeper', () => {
+        const root = mkdtempSync(join(tmpdir(), 'dq-cutscene-service-'));
+        const questDirectory = join(root, 'quest');
+        mkdirSync(join(questDirectory, 'beats'), { recursive: true });
+        const service = new QuestService(
+            [{ quest: new DynamicQuest(saga, beats), directory: questDirectory, world: emptyWorld() }],
+            join(root, 'staging'),
+            catalog,
+        );
+
+        expect(service.stageCutscene(saga.id, 'alice', { ...arrival, actors: { x: { cast: 'jester', at: { x: 1, y: 1 } } } }).done).toBe(
+            false,
+        );
+        expect(service.stageCutscene(saga.id, 'alice', arrival)).toEqual({ done: true, cutscene: 'arrival', errors: [] });
+        expect(service.questFor('alice', saga.id).cutscene('arrival')).toBeDefined();
+        expect(service.questFor('bob', saga.id).cutscene('arrival')).toBeUndefined();
+        expect(service.stagedCutsceneList().map(file => `${file.player}:${file.cutscene.id}`)).toEqual(['alice:arrival']);
+
+        expect(service.mergeCutscene(saga.id, 'alice', 'arrival')).toEqual([]);
+        expect(JSON.parse(readFileSync(join(questDirectory, 'cutscenes', 'arrival.json'), 'utf8')).id).toBe('arrival');
+        expect(service.questFor('bob', saga.id).cutscene('arrival')).toBeDefined();
+        expect(service.stagedCutsceneList()).toEqual([]);
+        // A canon id is taken
+        expect(service.stageCutscene(saga.id, 'bob', arrival).done).toBe(false);
+
+        service.stageCutscene(saga.id, 'bob', { ...arrival, id: 'second' });
+        service.rejectCutscene(saga.id, 'bob', 'second', 'too long');
+        expect(service.questFor('bob', saga.id).cutscene('second')).toBeUndefined();
     });
 });
