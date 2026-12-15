@@ -19,12 +19,18 @@ shield exist; the Grand Exchange and bank placeholders do not. 2004scape is a be
 
 | Phase | State | Commits |
 |---|---|---|
-| 0. Item store on the main line | built; unit tests pass; full scene suite run | `d14494b1` hygiene, `45107edd` JS5 writer and codec, `92be9059` update server, `72e06f7c` cache block, registry, import, `529ec9eb` build, `571ecd5d` key sweep, `d375f5d6` 435 equality test, `6b3f685c` static id ceiling and host |
-| 1. Save safety | built; host save copies migrate clean | `f8a9b4d8` |
-| 2. Static path | built; login CRCs proven equal to the built cache's with a real client | `361c970b` stale-client check and id shuffle; `client-cache` scene on feat/cache-data-defs |
-| 3. Quest items on the server | built | `d08c63e9` engine, `78c6952e` quests |
-| 4. Definition packet | built; scenes pass with the feature client | client `de537e15` (feat/definition-push); server `923dca7e` (feat/cache-data-defs) |
-| 5. The Unholy Grail | code built; conversion is the keeper's after deploy | `b3755764` (feat/cache-data-defs) |
+| 0. Item store on the main line | done | `d14494b1` hygiene, `45107edd` JS5 writer and codec, `92be9059` update server, `72e06f7c` cache block, registry, import, `529ec9eb` build, `571ecd5d` key sweep, `d375f5d6` 435 equality test, `6b3f685c` static id ceiling and host |
+| 1. Save safety | done; host save copies migrate clean | `f8a9b4d8` |
+| 2. Static path | done; login CRCs proven equal to the built cache's with a real client | `361c970b` stale-client check and id shuffle, `923dca7e` client-cache scene |
+| 3. Quest items on the server | done | `d08c63e9` engine, `78c6952e` quests |
+| 4. Definition packet | done; gated on feature bit 1, not a version | client `de537e15` (feat/definition-push); server `923dca7e`, `18e88697` legacy clients turned away, `48e23f2c` version check reads the release bits only |
+| 5. The Unholy Grail | code done; conversion is the keeper's after deploy | `b3755764` |
+
+Verification on feat/cache-data: the full scene suite file by file at `48e23f2c` with client 97461 (and the
+feature client for definition-push): 87 of 89 files green, 950 tests; camelot failed as on clean main (fixed by main's
+`15eb1210`), woodcutting failed 3 under load and passes 238 of 238 alone, twice. After merging main (`dd41111c`):
+camelot, the-unholy-grail and definition-push 12 of 12 each, unit tests 815. `feat/item-store` is tag
+`archive/item-store` in server (`67d7fb97`), filestore (`c4e37b8`) and update-server (`8db1352`).
 
 Notes found while building:
 - The `72e06f7c` message says nothing reads `inventoryOptions`; `getItemOptions` does. It read the npm store's
