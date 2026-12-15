@@ -17,9 +17,21 @@ shield exist; the Grand Exchange and bank placeholders do not. 2004scape is a be
 
 ## Progress
 
-| Phase | State | Commits (feat/cache-data) |
+| Phase | State | Commits |
 |---|---|---|
-| 0. Item store on the main line | built, exit check running | `d14494b1` hygiene, `45107edd` JS5 writer and codec, `92be9059` update server, `72e06f7c` cache block, registry, import, `529ec9eb` build, `571ecd5d` key sweep, `d375f5d6` 435 equality test, `6b3f685c` static id ceiling and host |
+| 0. Item store on the main line | built; unit tests pass; full scene suite run | `d14494b1` hygiene, `45107edd` JS5 writer and codec, `92be9059` update server, `72e06f7c` cache block, registry, import, `529ec9eb` build, `571ecd5d` key sweep, `d375f5d6` 435 equality test, `6b3f685c` static id ceiling and host |
+| 1. Save safety | built; host save copies migrate clean | `f8a9b4d8` |
+| 2. Static path | built; login CRCs proven equal to the built cache's with a real client | `361c970b` stale-client check and id shuffle; `client-cache` scene on feat/cache-data-defs |
+| 3. Quest items on the server | built | `d08c63e9` engine, `78c6952e` quests |
+| 4. Definition packet | built; scenes pass with the feature client | client `de537e15` (feat/definition-push); server `923dca7e` (feat/cache-data-defs) |
+| 5. The Unholy Grail | code built; conversion is the keeper's after deploy | `b3755764` (feat/cache-data-defs) |
+
+Notes found while building:
+- The `72e06f7c` message says nothing reads `inventoryOptions`; `getItemOptions` does. It read the npm store's
+  `widgetOptions` before and reads the same options from the cache block now; no 435 item has a "Hidden" inventory
+  option, the one case where the two differ, so behaviour is unchanged.
+- The clean herbs keep the cache's names (`rs:guam_leaf`, `rs:ranarr_weed`, ...); `rs:herb_*` is gone.
+- `rs:shears` is the real pair (1735); main's was the Recruitment Drive pair (5603), sold in Lumbridge.
 
 ## Summary
 
@@ -268,12 +280,13 @@ The client:
 Later the same packet shape carries NPC and object definitions with a type byte; phase 4 builds only items but
 reserves the byte.
 
-**Old clients.** An unknown opcode logs the client out, so the server sends the packet only to clients that
-reported a release that knows it. The report arrives after login, which is why login pushes definitions after the
-report and then resends the containers; until then a dynamic item would draw as "null" for at most the five ticks
-`client-version.plugin.ts` already waits. Dev builds (the harness client) do not send the report today; the client
-change makes them send their build's release number too. When this ships, `releaseVersion` and the server's
-`minimumClientVersion` go to 4 together (the coordinator's step), so in practice every client supports it.
+**Old clients.** An unknown opcode logs the client out, so the server sends the packet only to clients that said
+they can take it. As built: the release report (opcode 200) carries the release in its low 16 bits (0 from a
+development build) and feature bits in its high 16 (1 = definitions); every build sends it now, dev builds included.
+No new inbound opcode, so a new client is safe on an old server (which reads a large version, never outdated), and the
+feature does not depend on release numbering. The report arrives after login, so login sends the definitions after it
+and then resends inventory and equipment. When the client change ships, `minimumClientVersion` rises to that release
+(the coordinator's step) so every player's client can show quest items.
 
 Rejected alternative, from the operator's doc: resolve a dynamic item to its clone base's id for clients that
 cannot take the packet. Inbound packets carry the id back, so every item action would need translating both ways;
@@ -422,11 +435,53 @@ Exit, as harness scenes with my client build:
 
 ### Phase 5: convert The Unholy Grail
 
-Replace the four plain saga items with clones (Holy Grail included: `dq:the_unholy_grail/holy_grail` cloned from
-`rs:holy_grail`, so Holy Grail quest items stay separate), with the in-progress migration from open question 2.
+The canon is the host's volume, and `canon.sh pull` overwrites this checkout's copy, so the conversion is not a
+commit here: after the deploy, the keeper sends these four with `dq_item` (quest `dq:the_unholy_grail`), then
+`canon.sh pull` brings `saga.json` and `ids.json` here to commit.
 
-Exit: the quest's dynamic-quest tests and its scenes pass; a copy of every host save with the quest in progress
-migrates with the agreed rule and zero unmapped items.
+```json
+[
+    {
+        "id": "lancelot_grail",
+        "clone": "rs:steel_med_helm",
+        "name": "Lancelot's grail",
+        "examine": "A grail, Sir Lancelot insists. It has a visor.",
+        "wearable": false,
+        "replaces": { "item": "rs:steel_med_helm", "acts": [1, 2], "when": [{ "flag": "got_lancelot" }] },
+        "as": "Sir Lancelot's grail, which looks a great deal like a polished helmet"
+    },
+    {
+        "id": "gawain_grail",
+        "clone": "rs:bowl",
+        "name": "Gawain's grail",
+        "examine": "A grail, Sir Gawain insists. It smells of soup.",
+        "replaces": { "item": "rs:bowl", "acts": [1, 2], "when": [{ "flag": "got_gawain" }] },
+        "as": "Sir Gawain's grail, a hermit's wooden soup bowl"
+    },
+    {
+        "id": "kay_grail",
+        "clone": "rs:jug",
+        "name": "Kay's grail",
+        "examine": "A grail, Sir Kay insists. There is gravy at the bottom.",
+        "replaces": { "item": "rs:jug", "acts": [1, 2], "when": [{ "flag": "got_kay" }] },
+        "as": "Sir Kay's grail, a jug from behind the third cauldron"
+    },
+    {
+        "id": "holy_grail",
+        "clone": "rs:holy_grail",
+        "examine": "It is very plain.",
+        "replaces": { "item": "rs:holy_grail", "acts": [5], "when": [{ "flag": "got_grail" }] },
+        "as": "The Holy Grail. It is very plain."
+    }
+]
+```
+
+`replaces` (built in `b3755764`): at a player's first login after the change, an own item with it is considered
+once; if the player is in one of its acts, its conditions hold, the quest is not complete and they hold the ordinary
+item but not the quest's, one ordinary item in the pack becomes the quest's. Otherwise nothing is swapped, ever.
+
+Exit, met on a copy: the quest's scene plays through 12 of 12 against the converted copy (ledger 30000 to 30003), and
+the host saves hold no player mid-quest (every account was reset), so no swap is owed.
 
 ### Phase 6: NPCs. Phase 7: objects and varbits.
 
