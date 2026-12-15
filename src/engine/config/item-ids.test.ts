@@ -301,6 +301,35 @@ describe('items found by game id', () => {
         expect(misnamed).toEqual([]);
     });
 
+    it('draw the colour their key names, where the key names a hue and the item is recoloured', () => {
+        // RuneScape HSL keeps the hue in the top six bits (0 to 63); the hues each colour word may draw.
+        const HUES: Record<string, [number, number][]> = {
+            red: [
+                [0, 3],
+                [58, 63],
+            ],
+            orange: [[3, 8]],
+            yellow: [[6, 14]],
+            green: [[15, 30]],
+            blue: [[31, 46]],
+            purple: [[47, 57]],
+        };
+        const contradicted = curatedIds.flatMap(id => {
+            const key = itemIds[id];
+            const colour = key
+                .replace(/^rs:/, '')
+                .split(/[_:]/)
+                .find(word => HUES[word]);
+            const recolour = items[key]?.definition?.replacedColors?.[0];
+            if (!colour || !recolour) {
+                return [];
+            }
+            const hue = recolour[1] >> 10;
+            return HUES[colour].some(([low, high]) => hue >= low && hue <= high) ? [] : [`${key} (${id}) draws hue ${hue}, not ${colour}`];
+        });
+        expect(contradicted).toEqual([]);
+    });
+
     it('can be eaten when the game lets a player eat them', () => {
         const allowed = new Set(NOT_EATEN_YET.flatMap(([ids]) => ids));
         const uneatable: string[] = [];

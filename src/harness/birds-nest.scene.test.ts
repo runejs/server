@@ -42,7 +42,8 @@ describe("bird's nests", () => {
         });
 
         it('name the three eggs', () => {
-            expect(['rs:birds_egg_red', 'rs:birds_egg_green', 'rs:birds_egg_blue'].map(gameId)).toEqual([5076, 5077, 5078]);
+            // Each key names the colour its id draws: 5077's recolour is blue, 5078's green.
+            expect(['rs:birds_egg_red', 'rs:birds_egg_green', 'rs:birds_egg_blue'].map(gameId)).toEqual([5076, 5078, 5077]);
         });
 
         it('name every seed a nest can hold, as a real cache item', () => {

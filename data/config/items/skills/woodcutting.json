@@ -163,48 +163,6 @@
             ]
         }
     },
-    "rs:birds_egg_green": {
-        "examine": "A blue bird's egg.",
-        "tradable": true,
-        "weight": 0.05,
-        "cache": {
-            "name": "Bird's egg",
-            "members": true,
-            "model": {
-                "inventory": 7171,
-                "zoom": 650,
-                "rotation_x": 76,
-                "rotation_y": 16
-            },
-            "colours": [
-                [
-                    476,
-                    43484
-                ]
-            ]
-        }
-    },
-    "rs:birds_egg_blue": {
-        "examine": "A green bird's egg.",
-        "tradable": true,
-        "weight": 0.05,
-        "cache": {
-            "name": "Bird's egg",
-            "members": true,
-            "model": {
-                "inventory": 7171,
-                "zoom": 650,
-                "rotation_x": 76,
-                "rotation_y": 16
-            },
-            "colours": [
-                [
-                    476,
-                    20948
-                ]
-            ]
-        }
-    },
     "rs:machete": {
         "examine": "A jungle specific slashing device.",
         "tradable": true,
@@ -294,6 +252,48 @@
                 ]
             ],
             "noted": true
+        }
+    },
+    "rs:birds_egg_green": {
+        "examine": "A green bird's egg.",
+        "tradable": true,
+        "weight": 0.05,
+        "cache": {
+            "name": "Bird's egg",
+            "members": true,
+            "model": {
+                "inventory": 7171,
+                "zoom": 650,
+                "rotation_x": 76,
+                "rotation_y": 16
+            },
+            "colours": [
+                [
+                    476,
+                    20948
+                ]
+            ]
+        }
+    },
+    "rs:birds_egg_blue": {
+        "examine": "A blue bird's egg.",
+        "tradable": true,
+        "weight": 0.05,
+        "cache": {
+            "name": "Bird's egg",
+            "members": true,
+            "model": {
+                "inventory": 7171,
+                "zoom": 650,
+                "rotation_x": 76,
+                "rotation_y": 16
+            },
+            "colours": [
+                [
+                    476,
+                    43484
+                ]
+            ]
         }
     }
 }
