@@ -62,6 +62,12 @@
             "npc": "rs:morgan_le_faye",
             "voice": "Arthur's half-sister. Silky, petty and theatrical; adores her son Mordred and treats him like a guard dog.",
             "idle": "The keep is closed to visitors. And to Arthur."
+        },
+        {
+            "role": "mordred",
+            "npc": "rs:sir_mordred",
+            "voice": "Morgan's son and her guard dog. Big, bored and sneering; laughs at everyone, Arthur's knights most of all. Sighs before he obeys his mother.",
+            "idle": "Mother says no visitors. I say no visitors either."
         }
     ],
     "places": [

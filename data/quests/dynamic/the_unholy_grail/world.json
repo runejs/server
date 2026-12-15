@@ -35,6 +35,16 @@
             },
             "radius": 2,
             "reason": "The saga makes Bedivere the knight who waters the chapel lilies, and his canon beats (bedivere_early \"kneeling among the chapel lilies\", bedivere_first \"Mind the lilies\", bedivere_cup \"on the chapel altar\") all place him there; he was standing among bookcases and a wardrobe on the first floor instead. Open floor beside the saga's chapel place."
+        },
+        {
+            "role": "mordred",
+            "at": {
+                "x": 2762,
+                "y": 3403,
+                "level": 0
+            },
+            "radius": 1,
+            "reason": "The saga's premise and act-4 journal have Sir Mordred standing guard at Keep Le Faye's door ('her son Mordred guards the door'), and morgan_meets / morgan_step_early have Morgan call him out from the step. He is now in the cast but stands nowhere in the shared world, so players cannot talk to him outside the boss fight. Open floor beside the keep's door (keep_gate), next to his mother, where players already tried to talk to him."
         }
     ]
 }

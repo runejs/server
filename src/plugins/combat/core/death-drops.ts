@@ -76,7 +76,8 @@ export interface DeathDropOptions {
 
 /**
  * The death's drop: everything but the kept units falls where the player died, with a set of bones, for the
- * owner first if there is one and then for anyone; the kept units come back in the inventory, worn or not.
+ * owner first if there is one and then for anyone; what cannot be traded is not dropped but lost (unless it is among
+ * the kept units, which come back in the inventory, worn or not).
  */
 export const dropOnDeath = (
     player: Player,
@@ -92,7 +93,8 @@ export const dropOnDeath = (
     if (onLost) {
         onLost(divided.lost);
     } else {
-        for (const item of divided.lost) {
+        // What cannot be traded is not dropped but gone, as 2004scape's inv_dropall deletes it
+        for (const item of divided.lost.filter(lost => findItem(lost.itemId)?.tradable !== false)) {
             player.instance.spawnWorldItem(item, where, { expires: DEATH_DROP_TICKS, owner });
         }
         const bones = findItem(BONES);
