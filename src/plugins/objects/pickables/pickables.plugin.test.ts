@@ -4,7 +4,10 @@ import { action } from './pickables.plugin';
 import { gameId } from '@engine/config/item-keys';
 
 jest.mock('@engine/config/config-handler', () => ({
-    findItem: (itemId: number) => ({ gameId: itemId, name: itemId === 1947 ? 'Grain' : 'Flax' }),
+    findItem: (itemId: number) => ({
+        gameId: itemId,
+        name: itemId === jest.requireActual('@engine/config/item-keys').gameId('rs:grain') ? 'Grain' : 'Flax',
+    }),
 }));
 
 jest.mock('@engine/util/rng', () => ({ random: () => mockRoll }));

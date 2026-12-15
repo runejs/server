@@ -5,9 +5,7 @@
             "on": {
                 "talk": "knight"
             },
-            "acts": [
-                0
-            ]
+            "acts": [0]
         },
         "lines": [
             {
@@ -59,9 +57,7 @@
             "on": {
                 "defeat": "knight"
             },
-            "acts": [
-                1
-            ]
+            "acts": [1]
         },
         "lines": [
             {

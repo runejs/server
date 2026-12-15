@@ -21,6 +21,8 @@ export class GatewayServer extends SocketServer {
     private gameServerConnection: GameServerConnection;
     private loginServerSocket: Socket;
     private updateServerSocket: Socket;
+    /** The reference-table CRC of every archive in the client's cache, from its login block. */
+    private clientCacheCrcs: number[] | null = null;
     private serverKey: bigint;
 
     public constructor(private readonly clientSocket: Socket) {
@@ -84,6 +86,7 @@ export class GatewayServer extends SocketServer {
 
     public decodeMessage(buffer: ByteBuffer): void | Promise<void> {
         if (this.serverType === 'login_server') {
+            this.clientCacheCrcs ??= readLoginCacheCrcs(buffer);
             this.loginServerSocket.write(buffer);
         } else if (this.serverType === 'update_server') {
             this.updateServerSocket.write(buffer);
@@ -168,6 +171,9 @@ export class GatewayServer extends SocketServer {
         const outCipher = new Isaac(sessionKey);
 
         const player = new Player(this.clientSocket, inCipher, outCipher, gameClientId, username, passwordHash, detail === 'low');
+        if (this.clientCacheCrcs) {
+            player.metadata.clientCacheCrcs = this.clientCacheCrcs;
+        }
 
         this.gameServerConnection = new GameServerConnection(this.clientSocket, player);
 
@@ -185,3 +191,21 @@ export class GatewayServer extends SocketServer {
         await player.init();
     }
 }
+
+/** Login types the 435 client sends: 16 a new login, 18 a reconnect. */
+const LOGIN_TYPES = [16, 18];
+const ARCHIVE_COUNT = 13;
+
+/**
+ * The 13 archive CRCs a 435 login block carries before its RSA part: login type, block size, revision (int), low
+ * detail (byte), then one int per archive, the CRC of the reference table the client holds. Null when the buffer is
+ * not the start of a login block.
+ */
+export const readLoginCacheCrcs = (buffer: ByteBuffer): number[] | null => {
+    const start = 1 + 1 + 4 + 1;
+    if (buffer.length < start + ARCHIVE_COUNT * 4 || !LOGIN_TYPES.includes(buffer[0])) {
+        return null;
+    }
+    const view = Buffer.from(buffer);
+    return Array.from({ length: ARCHIVE_COUNT }, (_, archive) => view.readInt32BE(start + archive * 4));
+};

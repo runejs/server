@@ -30,7 +30,43 @@ export const STATIC_ITEM_ID_LIMIT = 30000;
 export interface ItemRegistryOptions {
     /** Refuse to assign ids; an unregistered key throws. */
     readonly?: boolean;
+    /**
+     * The id shuffle test: every id from 1 to below `next_id` is given to another key by a permutation seeded with
+     * this number. Nothing may depend on which id an item has, so the server, the build and the tests must behave the
+     * same. The registry is then read-only and never saved; the build may still write a cache from it. Id 0 stays put:
+     * code still treats a 0 item id as "no item" (findItem among it).
+     */
+    shuffleSeed?: number;
 }
+
+/**
+ * The registry options the environment asks for: read-only in CI and on the deployed server
+ * (RUNEJS_REGISTRY_READONLY=1), shuffled for the id shuffle test (RUNEJS_ITEM_ID_SHUFFLE=<seed>).
+ */
+export const registryOptionsFromEnv = (): ItemRegistryOptions => ({
+    readonly: process.env.RUNEJS_REGISTRY_READONLY === '1' || Boolean(process.env.CI),
+    shuffleSeed: process.env.RUNEJS_ITEM_ID_SHUFFLE ? Number(process.env.RUNEJS_ITEM_ID_SHUFFLE) : undefined,
+});
+
+/** A small seeded generator (mulberry32), so a shuffle can be repeated from its seed. */
+const seededRandom = (seed: number) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+/** Gives every id from 1 to below `nextId` another, by a seeded Fisher-Yates permutation. */
+export const shuffleIds = (data: ItemRegistryData, seed: number): ItemRegistryData => {
+    const random = seededRandom(seed);
+    const order = Array.from({ length: Math.max(0, data.next_id - 1) }, (_, i) => i + 1);
+    for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+    }
+    const moved = (id: number) => (id >= 1 && id < data.next_id ? order[id - 1] : id);
+    return { ...data, hash: {}, ids: Object.fromEntries(Object.entries(data.ids).map(([key, id]) => [key, moved(id)])) };
+};
 
 export class ItemRegistry {
     private readonly byKey = new Map<string, number>();
@@ -42,6 +78,9 @@ export class ItemRegistry {
         data: ItemRegistryData = { next_id: 0, versions: { items: 0 }, hash: {}, ids: {} },
         private readonly options: ItemRegistryOptions = {},
     ) {
+        if (options.shuffleSeed !== undefined) {
+            data = shuffleIds(data, options.shuffleSeed);
+        }
         this.nextId = data.next_id;
         this.versions = { ...data.versions };
         this.hash = { ...data.hash };
@@ -70,7 +109,12 @@ export class ItemRegistry {
     }
 
     public get readonly(): boolean {
-        return Boolean(this.options.readonly);
+        return Boolean(this.options.readonly) || this.shuffled;
+    }
+
+    /** True for the id shuffle test's registry, which is never saved and may build a cache of its own. */
+    public get shuffled(): boolean {
+        return this.options.shuffleSeed !== undefined;
     }
 
     /** True once a key has been assigned or a version or hash updated since loading. */
@@ -161,7 +205,7 @@ export class ItemRegistry {
     }
 
     public save(path: string): void {
-        if (this.options.readonly) {
+        if (this.readonly) {
             throw new Error('The item registry is read-only here.');
         }
         writeFileSync(path, `${JSON.stringify(this.toJSON(), null, 4)}\n`);

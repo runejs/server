@@ -3,10 +3,7 @@
         "id": "challenge",
         "entry": { "on": { "talk": "knight" }, "acts": [0] },
         "lines": [{ "who": "npc", "emote": "ANGRY", "text": "You there! Draw your weapon, and let us see who is the better knight." }],
-        "options": [
-            { "id": "fight", "text": "Have at you!" },
-            { "id": "no", "text": "No thanks.", "end": true }
-        ]
+        "options": [{ "id": "fight", "text": "Have at you!" }, { "id": "no", "text": "No thanks.", "end": true }]
     },
     {
         "id": "duel_starts",

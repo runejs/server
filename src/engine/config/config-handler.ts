@@ -3,7 +3,7 @@ import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
 import { dataPath } from '@engine/config/data-dir';
 import { useItemRegistry } from '@engine/config/item-keys';
-import { ItemRegistry } from '@engine/config/item-registry';
+import { ItemRegistry, registryOptionsFromEnv } from '@engine/config/item-registry';
 
 export { gameId } from '@engine/config/item-keys';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
@@ -60,7 +60,8 @@ export async function loadCoreConfigurations(): Promise<void> {
  * Writes the registry when the loader assigned an id or the build recorded a version, and says so.
  */
 export function saveItemRegistryIfDirty(): void {
-    if (itemRegistry?.dirty) {
+    // The id shuffle test's registry is a permutation of the real one and is never written.
+    if (itemRegistry?.dirty && !itemRegistry.shuffled) {
         itemRegistry.save(itemRegistryPath());
         logger.info(`Saved ${itemRegistryPath()}.`);
     }
@@ -70,9 +71,7 @@ export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
     // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
-    itemRegistry = ItemRegistry.load(itemRegistryPath(), {
-        readonly: process.env.RUNEJS_REGISTRY_READONLY === '1' || Boolean(process.env.CI),
-    });
+    itemRegistry = ItemRegistry.load(itemRegistryPath(), registryOptionsFromEnv());
     useItemRegistry(itemRegistry);
     const registered = itemRegistry.size;
     const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations(dataPath('config', 'items'), itemRegistry);

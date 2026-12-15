@@ -2,16 +2,15 @@
     {
         "id": "dragon_boast",
         "entry": { "on": { "talk": "lancelot" }, "acts": [0] },
-        "lines": [{ "who": "npc", "emote": "POMPOUS", "text": "I walked into a dragon's lair, you know. Walked. Nobody in Camelot owns a horse." }],
+        "lines": [
+            { "who": "npc", "emote": "POMPOUS", "text": "I walked into a dragon's lair, you know. Walked. Nobody in Camelot owns a horse." }
+        ],
         "effects": [{ "act": 1 }, { "setFlag": "heard_dragon" }]
     },
     {
         "id": "lancelot_again",
         "entry": { "on": { "talk": "lancelot" }, "acts": [1] },
         "lines": [{ "who": "npc", "emote": "POMPOUS", "text": "Still here? The dragon was very large." }],
-        "options": [
-            { "id": "large", "text": "How large?", "end": true },
-            { "id": "bye", "text": "Goodbye.", "end": true }
-        ]
+        "options": [{ "id": "large", "text": "How large?", "end": true }, { "id": "bye", "text": "Goodbye.", "end": true }]
     }
 ]

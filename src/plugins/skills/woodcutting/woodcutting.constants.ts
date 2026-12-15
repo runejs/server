@@ -59,19 +59,18 @@ export const WOODCUTTING_SOUNDS = {
 const AXE_SPEED = { BRONZE: 4, IRON: 6, STEEL: 8, BLACK: 9, MITHRIL: 10, ADAMANT: 12, RUNE: 14, DRAGON: 15 } as const;
 
 /**
- * The axe cache ids by name, for tests and callers that need one without scanning `AXES`. Matches the
- * `rs:*_axe` tags in `data/config/items/equipment/hatchets.json`.
+ * The axe item ids by name, for tests and callers that need one without scanning `AXES`.
  */
 export const AXE_ITEM = {
-    bronze: 1351,
-    iron: 1349,
-    steel: 1353,
-    black: 1361,
-    mithril: 1355,
-    adamant: 1357,
-    rune: 1359,
-    dragon: 6739,
-} as const;
+    bronze: gameId('rs:bronze_axe'),
+    iron: gameId('rs:iron_axe'),
+    steel: gameId('rs:steel_axe'),
+    black: gameId('rs:black_axe'),
+    mithril: gameId('rs:mithril_axe'),
+    adamant: gameId('rs:adamant_axe'),
+    rune: gameId('rs:rune_axe'),
+    dragon: gameId('rs:dragon_axe'),
+};
 
 /**
  * Best first: the first one the player has and can use is the one they swing.

@@ -5,7 +5,7 @@ import type { ItemDetails } from '@engine/config/item-config';
 import type { ItemRegistry } from '@engine/config/item-registry';
 import { logger } from '@runejs/common';
 import { ItemConfig, encodeItemFile } from './item-codec';
-import { Js5Store, encodeGroupFiles } from './js5';
+import { Js5Store, containerCrc, encodeGroupFiles } from './js5';
 
 /**
  * Builds the game cache the client downloads from the items in config. The source cache supplies every index the
@@ -87,7 +87,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     }
 
     const version = registry.hash.items === hash ? registry.versions.items : registry.versions.items + 1;
-    if (registry.hash.items !== hash && registry.readonly) {
+    if (registry.hash.items !== hash && registry.readonly && !registry.shuffled) {
         throw new Error(
             'The item group built from config is not the one the item registry records, and the registry is read-only here. ' +
                 "Run 'npm run cache:build' where the registry is writable and commit data/config/item-registry.json.",
@@ -115,4 +115,21 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     }
     logger.info(`Built the item cache: ${itemCount} ids, group version ${version}, into ${builtCacheDir}.`);
     return { changed: true, version, hash, crc, itemCount };
+};
+
+/**
+ * The CRC of every index's reference table in a cache, by index: what the update server's CRC table lists and what
+ * a client sends at login for the cache it holds (its `crc8` per archive).
+ */
+export const referenceTableCrcs = (cacheDir: string): number[] => {
+    const store = Js5Store.open(cacheDir);
+    const crcs: number[] = [];
+    for (let index = 0; index < 255; index++) {
+        const stored = store.read(255, index);
+        if (!stored) {
+            break;
+        }
+        crcs.push(containerCrc(stored, false) | 0);
+    }
+    return crcs;
 };

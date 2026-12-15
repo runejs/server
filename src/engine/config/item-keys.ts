@@ -1,5 +1,5 @@
 import { dataPath } from '@engine/config/data-dir';
-import { ItemRegistry } from '@engine/config/item-registry';
+import { ItemRegistry, registryOptionsFromEnv } from '@engine/config/item-registry';
 
 /**
  * Item keys to ids, from the registry. Kept apart from the config handler so that a plugin's constants can name
@@ -18,7 +18,9 @@ export const useItemRegistry = (registry: ItemRegistry): void => {
 };
 
 export const gameId = (key: string): number => {
-    const registry = loaded ?? (fallback ??= ItemRegistry.load(dataPath('config', 'item-registry.json'), { readonly: true }));
+    const registry =
+        loaded ??
+        (fallback ??= ItemRegistry.load(dataPath('config', 'item-registry.json'), { ...registryOptionsFromEnv(), readonly: true }));
     const id = registry.idOf(key);
     if (id === undefined) {
         throw new Error(`Item ${key} has no id in the registry. Is it configured, and has the server booted since it was added?`);

@@ -19,6 +19,8 @@ export type PlayerMetadata = {
      * The version a release client reported after logging in; absent for a development client.
      */
     clientRelease: number;
+    /** The reference-table CRC of every archive in the client's cache, as its login block said; see client-cache.ts. */
+    clientCacheCrcs: number[];
 
     /**
      * The player's client configuration options (varps).

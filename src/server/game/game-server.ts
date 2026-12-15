@@ -4,7 +4,7 @@ import { logger } from '@runejs/common';
 import { SocketServer, parseServerConfig } from '@runejs/common/net';
 import { Filestore } from '@runejs/filestore';
 
-import { buildCache } from '@engine/cache/build-cache';
+import { buildCache, referenceTableCrcs } from '@engine/cache/build-cache';
 import {
     itemMap,
     itemRegistry,
@@ -28,6 +28,12 @@ export let serverConfig: GameServerConfig;
 export let filestore: Filestore;
 
 export const DEFAULT_BUILT_CACHE_DIR = '.cache/build';
+
+/**
+ * The reference-table CRC of every index of the cache the update server serves, as a client that holds that cache
+ * sends them at login. Empty until the configuration has loaded.
+ */
+export let builtCacheCrcs: number[] = [];
 
 export const openGatewayServer = (host: string, port: number): Server => {
     return SocketServer.launch<GatewayServer>('Game Gateway Server', host, port, socket => new GatewayServer(socket));
@@ -54,12 +60,14 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
     filestore = new Filestore(sourceCacheDir, { xteas: xteaRegions });
 
     await loadGameConfigurations();
+    const builtCacheDir = serverConfig.builtCacheDir || DEFAULT_BUILT_CACHE_DIR;
     buildCache({
         sourceCacheDir,
-        builtCacheDir: serverConfig.builtCacheDir || DEFAULT_BUILT_CACHE_DIR,
+        builtCacheDir,
         items: itemMap,
         registry: itemRegistry,
     });
+    builtCacheCrcs = referenceTableCrcs(builtCacheDir);
     saveItemRegistryIfDirty();
     return true;
 }
