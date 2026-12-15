@@ -31,7 +31,7 @@ export interface ItemEdit {
 const EDITABLE = ['examine', 'weight', 'tradable', 'equipment_data', 'cache'];
 const EDITABLE_CACHE = ['name', 'value', 'members', 'inventory_options', 'ground_options', 'colours', 'model', 'wear'];
 /** What would change other items' ids or how stacks merge: not live, a restart with the files changed. */
-const NOT_LIVE_CACHE: Record<string, string> = {
+export const NOT_LIVE_CACHE: Record<string, string> = {
     noted: 'noting makes or removes a note item, with its own id',
     stack_variants: 'stack sizes are items with ids of their own',
     stackable: 'whether it stacks changes how every container holding it merges',
@@ -60,6 +60,22 @@ export const overlayConfig = <T>(base: T, patch: unknown): T => {
     return out as T;
 };
 
+/** The models a cache block names that the cache does not have: a live item uses existing models only. */
+export const modelProblems = (cache: { model?: object; wear?: object } | undefined, modelCount: number): string[] => {
+    const models = [
+        ...Object.entries(cache?.model ?? {})
+            .filter(([field]) => field === 'inventory')
+            .map(([, id]) => id),
+        ...Object.entries(cache?.wear ?? {})
+            .filter(([field]) => !field.endsWith('_offset'))
+            .flatMap(([, ids]) => ids)
+            .filter((id): id is number => typeof id === 'number' && id >= 0),
+    ];
+    return models
+        .filter(model => !Number.isInteger(model) || model < 0 || model >= modelCount)
+        .map(model => `model ${model} is not one the game has; live items use existing models only`);
+};
+
 /** What is wrong with an edit, before anything is applied. */
 export const editProblems = (key: string, edit: ItemEdit, items: Record<string, ItemDetails>, modelCount: number): string[] => {
     const problems: string[] = [];
@@ -86,19 +102,7 @@ export const editProblems = (key: string, edit: ItemEdit, items: Record<string, 
             problems.push(`cache.${field} is at most five options, null for none`);
         }
     }
-    const models = [
-        ...Object.entries(edit.cache?.model ?? {})
-            .filter(([field]) => field === 'inventory')
-            .map(([, id]) => id),
-        ...Object.values(edit.cache?.wear ?? {})
-            .flat()
-            .filter((id): id is number => typeof id === 'number' && id >= 0),
-    ];
-    for (const model of models) {
-        if (!Number.isInteger(model) || model < 0 || model >= modelCount) {
-            problems.push(`model ${model} is not one the game has; live edits use existing models only`);
-        }
-    }
+    problems.push(...modelProblems(edit.cache, modelCount));
     const slot = (edit.equipment_data as { equipment_slot?: string } | undefined)?.equipment_slot;
     if (slot !== undefined && slot !== items[key]?.equipmentData?.equipmentSlot) {
         problems.push("the equipment slot cannot change: the item's worn models belong to it");

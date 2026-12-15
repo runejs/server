@@ -12,6 +12,7 @@ import { ItemConfigTool } from './tool';
  *   items draft <id> [--key rs:x] [--extends rs:preset]
  *   items write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace]
  *   items rename <rs:old> <rs:new> [--file <path.json>]  new key, same id; derived keys and references follow
+ *   items fold-additions <item-additions.json>  makes items added live (pulled from the host) committed item data
  *   items fold-edits <item-edits.json>  writes live edits (pulled from the host) into the item configs
  *   items validate
  *   items import-cache                             one-time: move the 435 cache's items into config and seed the registry
@@ -26,6 +27,7 @@ const USAGE = `usage: items <search|wiki|inspect|draft|write|validate|presets|fi
   draft <id> [--key rs:x] [--extends rs:preset[,rs:other]]
   write --file <path.json> --key rs:x (--config '<json>' | --stdin) [--preset] [--replace]
   rename <rs:old> <rs:new> [--file <path.json>]
+  fold-additions <item-additions.json>
   fold-edits <item-edits.json>
   validate
   import-cache
@@ -133,6 +135,11 @@ export const run = async (argv: string[]): Promise<unknown> => {
                 throw new Error('rename needs the old and the new key.');
             }
             return tool.rename({ from: positional[0], to: positional[1], file: text(flags, 'file') });
+        case 'fold-additions':
+            if (!positional[0]) {
+                throw new Error('fold-additions needs the additions file (data/quests/dynamic/item-additions.json).');
+            }
+            return tool.foldAdditions(positional[0]);
         case 'fold-edits':
             if (!positional[0]) {
                 throw new Error('fold-edits needs the edits file (data/quests/dynamic/item-edits.json).');

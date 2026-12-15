@@ -224,6 +224,22 @@ export class Scene {
         };
     }
 
+    /**
+     * Logs the first player out, as the server does any logout (its save is written), and back in with the same
+     * client: what a player who relogs sees, without the server restarting.
+     */
+    public async relog(time: Lockstep): Promise<void> {
+        const player = this.serverPlayer();
+        if (!player) {
+            throw new Error(`The harness player ${HARNESS_USERNAME} is not in the world.`);
+        }
+        player.logout();
+        await this.stepClientUntil(time, 0, status => status.gameStatus === LOGIN_SCREEN, 'returned to the login screen');
+        await this.clientAt(0).call('login');
+        await this.reachGame(time, 0);
+        await time.advance(SETTLE_TICKS);
+    }
+
     private async launchClient(folder: string, username: string, cacheDir: string): Promise<ClientProcess> {
         const clientDir = join(this.harness.workDir, folder);
         mkdirSync(clientDir, { recursive: true });

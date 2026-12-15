@@ -40,6 +40,11 @@ export interface PlayerPlacement {
      * character-design screen. Every other field is ignored.
      */
     newPlayer?: boolean;
+    /**
+     * Log in with exactly this save, one the server wrote (a player's save read back before a restart). Every other
+     * field is ignored.
+     */
+    save?: PlayerSave;
 }
 
 const DEFAULT_SPAWN = { x: 3231, y: 3239, level: 0 };
@@ -53,6 +58,11 @@ const asItem = (item: number | Item): Item => (typeof item === 'number' ? { item
  * placed, and never sees the character-design screen. Everything not placed is what a brand-new player gets.
  */
 export const writePlacedSave = (saveDir: string, username: string, placement: PlayerPlacement): string => {
+    if (placement.save) {
+        const path = join(saveDir, `${username.toLowerCase()}.json`);
+        writeFileSync(path, JSON.stringify({ ...placement.save, username }, null, 4));
+        return path;
+    }
     const { at, skills: skillLevels, inventory, equipment, rights, quests, settings: settingOverrides, runEnergy } = placement;
 
     const skills = new Skills(null as never);

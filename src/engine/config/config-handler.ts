@@ -1,12 +1,13 @@
 import { readFileSync } from 'fs';
 import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
-import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
+import { type ItemDetails, type LoadedItems, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
 import { dataPath } from '@engine/config/data-dir';
 import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
 import type { Item } from '@engine/world/items/item';
 import { ItemFamilies, loadItemFamilies } from '@engine/world/items/item-families';
-import { ItemEdits } from '@engine/config/item-edits';
+import { type ItemEdit, ItemEdits, overlayConfig } from '@engine/config/item-edits';
+import { type ItemAddition, ItemAdditions } from '@engine/config/item-additions';
 import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
 import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
@@ -58,17 +59,22 @@ export const useDynamicItems = (path: string): DynamicItems => {
 };
 let dynamicItemLedgerPath: string | null = null;
 let limitsFor: { items: object; limits: EquipmentLimits } | null = null;
+/** The items as the files give them, without anything added or edited live: what the game's own items allow. */
+let committedItems: ItemDetails[] = [];
 
-/** What the game's own items allow, for judging a quest item's stats; computed once per load of the item configs. */
-const equipmentLimits = (): EquipmentLimits => {
-    if (limitsFor?.items !== itemMap) {
-        const staticItems = Object.values(itemMap).filter(item => !dynamicItems?.isDeclared(item.key));
+/**
+ * What the game's own items allow, for judging the stats of a quest item, or of a static item changed or added live;
+ * computed once per load of the item configs, from the committed items only, so a live item never widens the range.
+ */
+export const equipmentLimits = (): EquipmentLimits => {
+    if (limitsFor?.items !== committedItems) {
+        const staticItems = committedItems;
         const styleTables = JSON.parse(readFileSync(dataPath('config', 'combat-styles.json'), 'utf8'));
         const sequences =
             Js5Store.open(serverConfig?.cacheDir || 'cache')
                 .referenceTable(2)
                 .groups.get(SEQUENCE_GROUP)?.children.length ?? 0;
-        limitsFor = { items: itemMap, limits: computeEquipmentLimits(staticItems, styleTables, sequences) };
+        limitsFor = { items: committedItems, limits: computeEquipmentLimits(staticItems, styleTables, sequences) };
     }
     return limitsFor.limits;
 };
@@ -91,38 +97,97 @@ export const itemIdentity = {
 /** Items whose look follows their data (Barrows pieces and their stages): `data/config/item-families.json`. */
 export let itemFamilies = new ItemFamilies();
 
-/** Live edits to static items, once something has opened their file with `useItemEdits`. */
+/** Live edits to static items, once something has opened their file with `useLiveItems`. */
 export let itemEdits: ItemEdits | null = null;
+/** Static items added live, once something has opened their file with `useLiveItems`. */
+export let itemAdditions: ItemAdditions | null = null;
 const itemChangeListeners: ((item: ItemDetails) => void)[] = [];
 
-/** Hears of every static item that changed while the game runs (a live edit, or the files read again). */
+/** Hears of every static item that changed or appeared while the game runs (a live edit or addition, or the files read again). */
 export const onItemChanged = (listener: (item: ItemDetails) => void): void => {
     itemChangeListeners.push(listener);
 };
 
-/** Opens the live edits kept at `path` and lays them over the items. */
-export const useItemEdits = async (path: string): Promise<string[]> => {
-    itemEdits = ItemEdits.load(path);
+/** Opens the live edits and additions kept at these paths and lays them over the items. */
+export const useLiveItems = async (editsPath: string, additionsPath: string): Promise<string[]> => {
+    itemEdits = ItemEdits.load(editsPath);
+    itemAdditions = ItemAdditions.load(additionsPath);
     return reloadItems();
 };
 
+/** Static items added live and not in the built cache (not folded), notes included: no client's cache has them. */
+export const liveAddedKeys = (): string[] => Object.keys(itemAdditions?.ids() ?? {}).filter(key => !itemRegistry?.has(key));
+
+/** Every static item the built cache does not describe as the server holds it: edited or added live, notes included. */
+export const liveItemKeys = (): string[] => [...new Set([...(itemEdits?.keys() ?? []), ...liveAddedKeys()])];
+
+let liveQueue: Promise<unknown> = Promise.resolve();
+
+/** Runs live item changes one at a time: each reads what the one before it wrote. */
+export const liveItemChange = <T>(work: () => Promise<T>): Promise<T> => {
+    const run = liveQueue.then(work, work);
+    liveQueue = run.catch(() => undefined);
+    return run;
+};
+
+/** A change to judge before it is kept: an item to add, with the ids it would get, or an edit to lay on. */
+export interface LiveItemChange {
+    add?: { key: string; addition: ItemAddition; ids: Record<string, number> };
+    edit?: { key: string; edit: ItemEdit };
+}
+
 /**
- * Reads the item configs again, with the live edits laid over them, and puts every item that came out different in
- * place of the one held, telling the listeners. Ids do not move: a key the registry does not know (a new item) is
- * refused, as it needs an id and a cache build.
+ * The items as the files, the live additions and the live edits give them, with `change` too, without putting them
+ * in place: what `applyItems` then uses. The registry read is a copy (never written) seeded with the additions' ids;
+ * an addition whose key the registry has at the same id has been folded into the files, at another id it is an error.
  */
-export const reloadItems = async (): Promise<string[]> => {
+export const loadLiveItems = async (change: LiveItemChange = {}): Promise<LoadedItems> => {
     const registry = new ItemRegistry(itemRegistry.toJSON(), { readonly: true });
-    let items: Record<string, ItemDetails>;
+    const ids = { ...(itemAdditions?.ids() ?? {}), ...(change.add?.ids ?? {}) };
+    for (const [key, id] of Object.entries(ids)) {
+        const committed = registry.idOf(key);
+        if (committed !== undefined && committed !== id) {
+            throw new Error(`${key} was added live as ${id}, but the registry has it as ${committed}.`);
+        }
+        if (committed === undefined) {
+            registry.seed(key, id);
+        }
+    }
+    const additions: Record<string, ItemAddition> = { ...(itemAdditions?.all() ?? {}) };
+    if (change.add) {
+        additions[change.add.key] = change.add.addition;
+    }
+    const edits: Record<string, ItemEdit> = { ...(itemEdits?.all() ?? {}) };
+    if (change.edit) {
+        edits[change.edit.key] = overlayConfig(edits[change.edit.key] ?? {}, change.edit.edit);
+    }
+    const configs = Object.fromEntries(Object.entries(additions).map(([key, addition]) => [key, addition.config]));
     try {
-        ({ items } = await loadItemConfigurations(dataPath('config', 'items'), registry, itemEdits?.all() ?? {}));
+        return await loadItemConfigurations(dataPath('config', 'items'), registry, edits, configs);
     } catch (error) {
         throw new Error(`The items could not be read again: ${(error as Error).message}`);
     }
-    const families = loadItemFamilies(dataPath('config', 'item-families.json'), items);
-    const changed = Object.keys(items).filter(key => itemMap[key] && JSON.stringify(itemMap[key]) !== JSON.stringify(items[key]));
+};
+
+/**
+ * Puts every item of `loaded` that is new or came out different in place, and tells the listeners. Ids do not move;
+ * a quest item, which the configs do not hold, is left alone.
+ */
+export const applyItems = (loaded: LoadedItems): string[] => {
+    const families = loadItemFamilies(dataPath('config', 'item-families.json'), loaded.items);
+    const changed = Object.keys(loaded.items).filter(
+        key => !itemMap[key] || JSON.stringify(itemMap[key]) !== JSON.stringify(loaded.items[key]),
+    );
     for (const key of changed) {
-        itemMap[key] = items[key];
+        const item = loaded.items[key];
+        itemMap[key] = item;
+        itemIdMap[item.gameId] = key;
+        for (const members of Object.values(itemGroupMap)) {
+            delete members[key];
+        }
+        for (const group of item.groups ?? []) {
+            (itemGroupMap[group] ??= {})[key] = true;
+        }
     }
     if (changed.length) {
         itemFamilies = families;
@@ -134,6 +199,9 @@ export const reloadItems = async (): Promise<string[]> => {
     }
     return changed;
 };
+
+/** Reads the item configs again, with the live additions and edits, and puts what came out new or different in place. */
+export const reloadItems = async (): Promise<string[]> => applyItems(await loadLiveItems());
 
 let modelCount: number | null = null;
 
@@ -190,6 +258,7 @@ export async function loadGameConfigurations(): Promise<void> {
     }
     saveItemRegistryIfDirty();
     itemMap = items;
+    committedItems = Object.values(items);
     itemGroupMap = itemGroups;
     itemIdMap = itemIds;
     itemPresetMap = itemPresets;

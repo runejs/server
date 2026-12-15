@@ -1,4 +1,4 @@
-import { dynamicItems, findItem, itemEdits, onDynamicItem, onItemChanged, widgets } from '@engine/config/config-handler';
+import { dynamicItems, findItem, liveAddedKeys, liveItemKeys, onDynamicItem, onItemChanged, widgets } from '@engine/config/config-handler';
 import type { ItemDetails } from '@engine/config/item-config';
 import { encodeDynamicItem } from '@engine/config/dynamic-items';
 import { activeWorld } from '@engine/world';
@@ -8,7 +8,8 @@ import { schedule } from '@engine/world/task';
 import { serverConfig } from '@server/game/game-server';
 
 /**
- * Items a running server adds (a quest's own items) are not in any client's cache, so each client is sent their
+ * Items a running server adds (a quest's own items, static items added live) are not in any client's cache, and
+ * static items edited live are not as the cache has them, so each client is sent their
  * definitions: all of them once it has said, after logging in, that it can take them, and each one again whenever
  * one appears or changes. A client that cannot take them is sent nothing (it would be logged out by the packet).
  */
@@ -42,8 +43,10 @@ onClientReport(player => {
     if (!hasClientFeature(player, CLIENT_FEATURE_DEFINITIONS)) {
         return;
     }
-    // Quest items, and static items edited live since the cache was built.
-    const edited = (itemEdits?.keys() ?? []).map(key => findItem(key)).filter((item): item is ItemDetails => !!item);
+    // Quest items, and static items added or edited live since the cache was built.
+    const edited = liveItemKeys()
+        .map(key => findItem(key))
+        .filter((item): item is ItemDetails => !!item);
     const items = [...(dynamicItems?.all() ?? []), ...edited];
     for (const item of items) {
         send(player, item);
@@ -53,9 +56,14 @@ onClientReport(player => {
     }
 });
 
-// A static item edited live: whoever can take it is sent the definition the edit gives.
+// A static item edited or added live: whoever can take it is sent its definition; who cannot, once an item exists
+// that no cache has, is turned away as for quest items.
 onItemChanged(item => {
+    const added = liveAddedKeys().includes(item.key);
     for (const player of activeWorld?.playerList ?? []) {
+        if (added && player?.metadata.clientReportChecked && !canShow(player)) {
+            void turnAway(player);
+        }
         if (player && hasClientFeature(player, CLIENT_FEATURE_DEFINITIONS)) {
             send(player, item);
             if (player.inventory.has(item.gameId) || player.equipment.has(item.gameId)) {
@@ -124,7 +132,8 @@ onDynamicItem(() => {
 const loggedIn = async ({ player }: { player: Player }): Promise<void> => {
     await schedule(REPORT_TICKS);
     player.metadata.clientReportChecked = true;
-    if (activeWorld.playerOnline(player) && (dynamicItems?.all().length ?? 0) > 0 && !canShow(player)) {
+    const itemsNoCacheHas = (dynamicItems?.all().length ?? 0) + liveAddedKeys().length;
+    if (activeWorld.playerOnline(player) && itemsNoCacheHas > 0 && !canShow(player)) {
         await turnAway(player);
     }
 };

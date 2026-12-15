@@ -1,7 +1,8 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment-change.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
-import { findItem } from '@engine/config/config-handler';
+import { findItem, onItemChanged } from '@engine/config/config-handler';
+import { activeWorld } from '@engine/world';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { setVarbit } from '@engine/util/varbits';
 import type { Player } from '@engine/world/actor/player/player';
@@ -37,6 +38,19 @@ export const showAttackStyleTab = (player: Player): void => {
         clearAutocast(player);
     }
 };
+
+// A weapon changed live (its style, animations or special): whoever wields it gets the combat tab it now has, with
+// the special bar shown or hidden to match (and put away, as on wielding).
+onItemChanged(item => {
+    for (const player of activeWorld?.playerList ?? []) {
+        if (player?.getEquippedItem('main_hand')?.itemId !== item.gameId) {
+            continue;
+        }
+        if (!serverConfig.tutorialEnabled || player.savedMetadata.tutorialComplete) {
+            showAttackStyleTab(player);
+        }
+    }
+});
 
 const sendAutoRetaliate = (player: Player): void => {
     player.outgoingPackets.updateClientConfig(widgetScripts.autoRetaliate, player.settings.autoRetaliateEnabled ? 0 : 1);

@@ -49,6 +49,9 @@ export const registerInstantSpecial = (key: string, handler: InstantSpecialHandl
     instantHandlers.set(key, handler);
 };
 
+/** True for a key a weapon's special_attack may name: a special some plugin performs, with a swing or without. */
+export const isSpecialAttackKey = (key: string): boolean => handlers.has(key) || instantHandlers.has(key);
+
 export const specialOf = (weapon: ItemDetails | null): SpecialAttack | undefined => weapon?.equipmentData?.weaponInfo?.special_attack;
 
 export const specialEnergyOf = (player: Player): number => {

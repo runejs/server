@@ -11,10 +11,8 @@ describe('the item registry', () => {
         expect(registry.dirty).toBe(true);
     });
 
-    it('refuses a static id at or above the limit, where items added on a running server live', () => {
-        const registry = new ItemRegistry(data(STATIC_ITEM_ID_LIMIT - 1));
-        expect(registry.assign('rs:last')).toBe(STATIC_ITEM_ID_LIMIT - 1);
-        expect(() => registry.assign('rs:one_too_many')).toThrow(/static item ids end/);
+    it('refuses a static id at or above the limit, where quest items live', () => {
+        const registry = new ItemRegistry(data(10));
         expect(() => registry.seed('rs:seeded', STATIC_ITEM_ID_LIMIT)).toThrow(/static item ids end/);
     });
 

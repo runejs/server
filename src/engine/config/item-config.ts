@@ -331,11 +331,14 @@ const withPresets = (item: any, presets: ItemPresetConfiguration): any => {
 /**
  * @param overlay Live edits by key (see item-edits.ts), laid over the configs as they are read: what the server holds
  * is then what a build from the files gives once the edits are folded into them.
+ * @param additions Items added live (see item-additions.ts), read as entries beside the files' (the registry must
+ * already know their ids). A key the files define too has been folded into them, and the files' entry is used.
  */
 export async function loadItemConfigurations(
     path: string,
     registry: ItemRegistry,
     overlay: Record<string, ItemEdit> = {},
+    additions: Record<string, ItemConfiguration> = {},
 ): Promise<LoadedItems> {
     const itemIds: { [key: number]: string } = {};
     const items: { [key: string]: ItemDetails } = {};
@@ -355,6 +358,10 @@ export async function loadItemConfigurations(
             }
         });
     });
+
+    for (const [key, config] of Object.entries(additions)) {
+        itemConfigurations[key] ??= config;
+    }
 
     for (const [key, edit] of Object.entries(overlay)) {
         if (!itemConfigurations[key]) {

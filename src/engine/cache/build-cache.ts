@@ -46,14 +46,17 @@ export const BUILD_STAMP_FILE = 'built.json';
 const MAX_GROUP_VERSION = 0xffff;
 const CACHE_FILE = /^main_file_cache\.(dat2|idx\d+)$/;
 
-/** One file per id up to the highest the registry has handed out; an id no item holds is an empty definition. */
+/**
+ * One file per id up to the highest the registry has handed out (an item added live and folded sits in the live range,
+ * above the counter); an id no item holds is an empty definition, one byte.
+ */
 export const encodeItemGroup = (items: { [key: string]: ItemDetails }, registry: ItemRegistry): { files: Buffer[]; hash: string } => {
     const byId = new Map<number, ItemDetails>();
     for (const item of Object.values(items)) {
         byId.set(item.gameId, item);
     }
     const files: Buffer[] = [];
-    for (let id = 0; id < registry.nextFreeId; id++) {
+    for (let id = 0; id < registry.idEnd; id++) {
         files.push(encodeItemFile(byId.get(id)?.definition ?? new ItemConfig()));
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };

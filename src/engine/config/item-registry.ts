@@ -27,6 +27,13 @@ export interface ItemRegistryData {
  */
 export const STATIC_ITEM_ID_LIMIT = 30000;
 
+/**
+ * Static items born on a running server (`item_add`, item-additions.json): their ids, and the same ids once someone
+ * folds them into the files. The registry's own counter stops below this, so an item a developer adds in git and one
+ * added live can never take the same id, whichever reaches git first.
+ */
+export const LIVE_STATIC_ITEM_IDS = { first: 20000, end: STATIC_ITEM_ID_LIMIT };
+
 export interface ItemRegistryOptions {
     /** Refuse to assign ids; an unregistered key throws. */
     readonly?: boolean;
@@ -131,6 +138,15 @@ export class ItemRegistry {
         return this.nextId;
     }
 
+    /** One past the highest id any key has: the counter's, or a live-born item's above it once folded. */
+    public get idEnd(): number {
+        let end = this.nextId;
+        for (const id of this.byId.keys()) {
+            end = Math.max(end, id + 1);
+        }
+        return end;
+    }
+
     public idOf(key: string): number | undefined {
         return this.byKey.get(key);
     }
@@ -160,8 +176,10 @@ export class ItemRegistry {
                 `Item ${key} has no id in the registry, and the registry is read-only here. Boot the server locally and commit the registry.`,
             );
         }
-        if (this.nextId >= STATIC_ITEM_ID_LIMIT) {
-            throw new Error(`Item ${key} would get id ${this.nextId}; static item ids end below ${STATIC_ITEM_ID_LIMIT}.`);
+        if (this.nextId >= LIVE_STATIC_ITEM_IDS.first) {
+            throw new Error(
+                `Item ${key} would get id ${this.nextId}; ids from ${LIVE_STATIC_ITEM_IDS.first} are for items added on a running server.`,
+            );
         }
         const id = this.nextId++;
         this.byKey.set(key, id);
@@ -171,7 +189,8 @@ export class ItemRegistry {
     }
 
     /**
-     * Gives a key a particular id, as the import does when seeding from the cache. The id must be free.
+     * Gives a key a particular id, as the import does when seeding from the cache and the fold does for an item added
+     * live (whose id is in the live range, and leaves the counter where it is). The id must be free.
      */
     public seed(key: string, id: number): void {
         if (id >= STATIC_ITEM_ID_LIMIT) {
@@ -187,7 +206,7 @@ export class ItemRegistry {
         }
         this.byKey.set(key, id);
         this.byId.set(id, key);
-        if (id >= this.nextId) {
+        if (id >= this.nextId && id < LIVE_STATIC_ITEM_IDS.first) {
             this.nextId = id + 1;
         }
         this.changed = true;

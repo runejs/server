@@ -29,7 +29,7 @@ shield exist; the Grand Exchange and bank placeholders do not. 2004scape is a be
 | 7. Quest item stats | done | `4675f4e2` |
 | 8. Per-item data, Barrows | done | `0897b54b`, plan notes `67f98ec4` |
 | 9. Live edits to static items | done | `f85d631e`; fixes `6b2b10d6` textures, `9ec30f1e` examine, `e7ed55a2` bird's eggs |
-| 9b. New static items live | planned, waiting for go | |
+| 9b. New static items live | built; exit scene 11/11 | see the phase |
 
 Verification on feat/cache-data: the full scene suite file by file at `48e23f2c` with client 97461 (and the
 feature client for definition-push): 87 of 89 files green, 950 tests; camelot failed as on clean main (fixed by main's
@@ -649,6 +649,22 @@ name, options and colours change in a logged-in client, its stats change in the 
 told to restart at its next login, and a server restart keeps the edit.
 
 ### Phase 9b: new static items on a running server
+
+**As built:** as below, with the coordinator's decisions (2026-12-15): an added item is live-only, in
+item-additions.json and nowhere else, until someone runs `items fold-additions` on a pulled copy (nothing folds by
+itself, a deploy never does); the 20000 split; phase 7's stat limits for operator items too, warnings above the best.
+What came out of building it:
+
+- Every live change, an edit too, is judged on the item the loader makes of it before anything is written
+  (`loadLiveItems`, then `applyItems`), one at a time (`liveItemChange`). Phase 9's `item_edit` wrote the edit and
+  took the whole key's edit back on a failure, losing an earlier one; that is gone with it.
+- The checks (`live-item-checks.ts`) report only what the change brought, so an item's own old quirks never block an
+  unrelated edit, and a clone starts from its source's. Limits come from the committed items only: a live item never
+  widens the range for the next.
+- `items fold-additions` refuses a key the files already define, and is run before `fold-edits`.
+- The harness gained `Scene.relog` (a server-side logout, the same client logs in again) and a placement that logs in
+  with a save the server wrote, for the restart. The harness cannot click inside the bank's containers, so the scene
+  sends the bank the item actions the client's clicks would, and reads what the client draws.
 
 The operator's ask: "we need support for those changes on the fly". Adding an `rs:` item takes a commit, a local build
 for its registry id, a deploy and a restart of every client (rs:hennings_whip, `e280b872`, group version 132). A live
