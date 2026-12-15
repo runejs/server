@@ -14,6 +14,8 @@ describe('Camelot', () => {
     const GATE_OPEN = 1560;
     const COURTYARD = { x: 2758, y: 3495 };
     const THRONE_ROOM = { x: 2763, y: 3513 };
+    // Camelot castle and its grounds, every floor, measured from the throne room
+    const CASTLE_REACH = 32;
 
     const objectAt = (look: Look, x: number, y: number) => look.entities.filter(e => e.type === 'object' && e.at.x === x && e.at.y === y);
 
@@ -74,7 +76,12 @@ describe('Camelot', () => {
             const arthur = (await player.look(8)).entities.find(e => e.type === 'npc' && e.id === 251);
             arthurInClient = arthur && { name: arthur.name, options: arthur.options };
             arthurKey = scene.world.npcList.find(npc => npc && npc.worldIndex === arthur?.index)?.key;
-            knightKeys = scene.world.npcList.filter(npc => npc && npc.key.startsWith('rs:sir_')).map(npc => npc.key);
+            // Camelot's own knights: Sir Mordred, a cast member too, stands guard at Keep Le Faye, far to the south
+            const inCastle = (at: Position) =>
+                Math.abs(at.x - THRONE_ROOM.x) <= CASTLE_REACH && Math.abs(at.y - THRONE_ROOM.y) <= CASTLE_REACH;
+            knightKeys = scene.world.npcList
+                .filter(npc => npc && npc.key.startsWith('rs:sir_') && inCastle(npc.position))
+                .map(npc => npc.key);
         });
 
         it('has King Arthur in his throne room', () => {
