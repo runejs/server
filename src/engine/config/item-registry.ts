@@ -20,6 +20,13 @@ export interface ItemRegistryData {
     ids: Record<string, number>;
 }
 
+/**
+ * Ids below this are the static items in data/config/items, assigned here and committed. Ids from it up belong to
+ * items a running server adds (quest items, from their own ledger), so a static item added later can never take an
+ * id a live server has already handed out.
+ */
+export const STATIC_ITEM_ID_LIMIT = 30000;
+
 export interface ItemRegistryOptions {
     /** Refuse to assign ids; an unregistered key throws. */
     readonly?: boolean;
@@ -109,6 +116,9 @@ export class ItemRegistry {
                 `Item ${key} has no id in the registry, and the registry is read-only here. Boot the server locally and commit the registry.`,
             );
         }
+        if (this.nextId >= STATIC_ITEM_ID_LIMIT) {
+            throw new Error(`Item ${key} would get id ${this.nextId}; static item ids end below ${STATIC_ITEM_ID_LIMIT}.`);
+        }
         const id = this.nextId++;
         this.byKey.set(key, id);
         this.byId.set(id, key);
@@ -120,6 +130,9 @@ export class ItemRegistry {
      * Gives a key a particular id, as the import does when seeding from the cache. The id must be free.
      */
     public seed(key: string, id: number): void {
+        if (id >= STATIC_ITEM_ID_LIMIT) {
+            throw new Error(`Item ${key} cannot be seeded with id ${id}; static item ids end below ${STATIC_ITEM_ID_LIMIT}.`);
+        }
         const owner = this.byId.get(id);
         if (owner !== undefined && owner !== key) {
             throw new Error(`Item id ${id} already belongs to ${owner}; it cannot also be ${key}.`);

@@ -3,7 +3,8 @@
 # are installed, in a build stage: one of them is native, canvas (which @runejs/filestore loads), and it fetches a
 # prebuilt binary where one exists or compiles against cairo and pango (generic x86-64, no AVX2 needed). The
 # runtime stage carries only the libraries canvas links, and runs as the unprivileged node user (uid 1000).
-# Saves, quest canon and quest staging are volumes (see compose.yaml).
+# Saves, quest canon and quest staging are volumes (see compose.yaml). The cache the update server serves is built
+# into .cache/build when the container starts (start.sh), from the item config in the image.
 FROM node:24.24 AS dependencies
 WORKDIR /usr/src/app
 RUN apt-get update \
@@ -24,7 +25,10 @@ COPY data ./data
 COPY cache ./cache
 COPY deploy/host/start.sh ./start.sh
 # The volumes mounted here are seeded from the image on first use, so they start out owned by node too.
-RUN mkdir -p data/saves data/quests/dynamic .dq-staging && chown -R node:node data .dq-staging
+RUN mkdir -p data/saves data/quests/dynamic .dq-staging .cache && chown -R node:node data .dq-staging .cache
+# Item ids are assigned where the registry is committed, never here: a write here would be lost on the next deploy
+# while saves already hold the ids it handed out.
+ENV RUNEJS_REGISTRY_READONLY=1
 USER node
 
 EXPOSE 43594 43590
