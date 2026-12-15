@@ -1,7 +1,6 @@
 {
     "___animations": "Animations for halberd are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:iron_halberd": {
-        "game_id": 3192,
         "examine": "An iron halberd.",
         "tradable": true,
         "weight": 3.175,
@@ -56,10 +55,48 @@
         },
         "metadata": {
             "wikiId": "Iron_halberd"
+        },
+        "cache": {
+            "name": "Iron halberd",
+            "value": 280,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2791,
+                "zoom": 2130,
+                "rotation_x": 604,
+                "rotation_y": 48
+            },
+            "wear": {
+                "male": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:steel_halberd": {
-        "game_id": 3194,
         "examine": "A steel halberd.",
         "tradable": true,
         "weight": 3.175,
@@ -114,10 +151,42 @@
         },
         "metadata": {
             "wikiId": "Steel_halberd"
+        },
+        "cache": {
+            "name": "Steel halberd",
+            "value": 1000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2791,
+                "zoom": 2130,
+                "rotation_x": 604,
+                "rotation_y": 48
+            },
+            "wear": {
+                "male": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:black_halberd": {
-        "game_id": 3196,
         "examine": "A black halberd.",
         "tradable": true,
         "weight": 3.175,
@@ -173,10 +242,48 @@
         },
         "metadata": {
             "wikiId": "Black_halberd"
+        },
+        "cache": {
+            "name": "Black halberd",
+            "value": 1920,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2791,
+                "zoom": 2130,
+                "rotation_x": 604,
+                "rotation_y": 48
+            },
+            "wear": {
+                "male": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    0
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:white_halberd": {
-        "game_id": 6599,
         "examine": "A white halberd.",
         "tradable": true,
         "weight": 3.175,
@@ -232,10 +339,52 @@
         },
         "metadata": {
             "wikiId": "White_halberd"
+        },
+        "cache": {
+            "name": "White halberd",
+            "value": 1920,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2791,
+                "zoom": 2130,
+                "rotation_x": 604,
+                "rotation_y": 48
+            },
+            "wear": {
+                "male": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    99
+                ],
+                [
+                    33,
+                    74
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_halberd": {
-        "game_id": 3198,
         "examine": "A mithril halberd.",
         "tradable": true,
         "weight": 2.721,
@@ -291,10 +440,48 @@
         },
         "metadata": {
             "wikiId": "Mithril_halberd"
+        },
+        "cache": {
+            "name": "Mithril halberd",
+            "value": 2600,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2791,
+                "zoom": 2130,
+                "rotation_x": 604,
+                "rotation_y": 48
+            },
+            "wear": {
+                "male": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_halberd": {
-        "game_id": 3200,
         "examine": "An adamant halberd.",
         "tradable": true,
         "weight": 3.628,
@@ -350,10 +537,48 @@
         },
         "metadata": {
             "wikiId": "Adamant_halberd"
+        },
+        "cache": {
+            "name": "Adamant halberd",
+            "value": 6400,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2791,
+                "zoom": 2130,
+                "rotation_x": 604,
+                "rotation_y": 48
+            },
+            "wear": {
+                "male": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:rune_halberd": {
-        "game_id": 3202,
         "examine": "A rune halberd.",
         "tradable": true,
         "weight": 3.175,
@@ -409,10 +634,48 @@
         },
         "metadata": {
             "wikiId": "Rune_halberd"
+        },
+        "cache": {
+            "name": "Rune halberd",
+            "value": 64000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2791,
+                "zoom": 2130,
+                "rotation_x": 604,
+                "rotation_y": 48
+            },
+            "wear": {
+                "male": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    555,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:dragon_halberd": {
-        "game_id": 3204,
         "examine": "A dragon halberd.",
         "tradable": true,
         "weight": 3.175,
@@ -472,6 +735,41 @@
         },
         "metadata": {
             "wikiId": "Dragon_halberd"
+        },
+        "cache": {
+            "name": "Dragon halberd",
+            "value": 250000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3886,
+                "zoom": 2160,
+                "rotation_x": 584,
+                "rotation_y": 12,
+                "offset_x": -1,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    3885,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3885,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

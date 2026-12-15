@@ -3,14 +3,17 @@
         "rs:amulet_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["equipment", "neck", "amulet"],
+            "groups": [
+                "equipment",
+                "neck",
+                "amulet"
+            ],
             "equipment_data": {
                 "equipment_slot": "neck"
             }
         }
     },
     "rs:amulet_of_glory": {
-        "game_id": 1704,
         "examine": "A very powerful dragonstone amulet.",
         "tradable": true,
         "weight": 0.01,
@@ -40,33 +43,275 @@
         },
         "variations": [
             {
-                "game_id": 1706,
                 "examine": "A dragonstone amulet with 1 magic charge.",
-                "suffix": "charged_1"
+                "suffix": "charged_1",
+                "cache": {
+                    "name": "Amulet of glory(1)",
+                    "value": 17625,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        "Rub",
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2796,
+                        "zoom": 620,
+                        "rotation_x": 424,
+                        "rotation_y": 68,
+                        "offset_x": 1,
+                        "offset_y": 16
+                    },
+                    "wear": {
+                        "male": [
+                            290,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            454,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "colours": [
+                        [
+                            127,
+                            51111
+                        ],
+                        [
+                            5916,
+                            127
+                        ],
+                        [
+                            4882,
+                            127
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
-                "game_id": 1708,
                 "examine": "A dragonstone amulet with 2 magic charges.",
-                "suffix": "charged_2"
+                "suffix": "charged_2",
+                "cache": {
+                    "name": "Amulet of glory(2)",
+                    "value": 17625,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        "Rub",
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2796,
+                        "zoom": 620,
+                        "rotation_x": 424,
+                        "rotation_y": 68,
+                        "offset_x": 1,
+                        "offset_y": 16
+                    },
+                    "wear": {
+                        "male": [
+                            290,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            454,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "colours": [
+                        [
+                            127,
+                            51111
+                        ],
+                        [
+                            5916,
+                            127
+                        ],
+                        [
+                            4882,
+                            127
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
-                "game_id": 1710,
                 "examine": "A dragonstone amulet with 3 magic charges.",
-                "suffix": "charged_3"
+                "suffix": "charged_3",
+                "cache": {
+                    "name": "Amulet of glory(3)",
+                    "value": 17625,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        "Rub",
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2796,
+                        "zoom": 620,
+                        "rotation_x": 424,
+                        "rotation_y": 68,
+                        "offset_x": 1,
+                        "offset_y": 16
+                    },
+                    "wear": {
+                        "male": [
+                            290,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            454,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "colours": [
+                        [
+                            127,
+                            51111
+                        ],
+                        [
+                            5916,
+                            127
+                        ],
+                        [
+                            4882,
+                            127
+                        ]
+                    ],
+                    "noted": true
+                }
             },
             {
-                "game_id": 1712,
                 "examine": "A dragonstone amulet with 4 magic charges.",
-                "suffix": "charged_4"
+                "suffix": "charged_4",
+                "cache": {
+                    "name": "Amulet of glory(4)",
+                    "value": 17625,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wear",
+                        null,
+                        "Rub",
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2796,
+                        "zoom": 620,
+                        "rotation_x": 424,
+                        "rotation_y": 68,
+                        "offset_x": 1,
+                        "offset_y": 16
+                    },
+                    "wear": {
+                        "male": [
+                            290,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            454,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 0
+                    },
+                    "colours": [
+                        [
+                            127,
+                            51111
+                        ],
+                        [
+                            5916,
+                            127
+                        ],
+                        [
+                            4882,
+                            127
+                        ]
+                    ],
+                    "noted": true
+                }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Amulet of glory",
+            "value": 17625,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                "Rub",
+                null
+            ],
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "wear": {
+                "male": [
+                    290,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    454,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    127,
+                    51111
+                ],
+                [
+                    5916,
+                    127
+                ],
+                [
+                    4882,
+                    127
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:amulet_of_magic": {
-        "game_id": 1727,
         "extends": "rs:amulet_base",
         "examine": "An enchanted sapphire amulet of magic.",
         "weight": 0.01,
-        "groups": ["magic"],
+        "groups": [
+            "magic"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -91,14 +336,63 @@
         },
         "metadata": {
             "wikiId": "Amulet_of_magic"
+        },
+        "cache": {
+            "name": "Amulet of magic",
+            "value": 900,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "wear": {
+                "male": [
+                    290,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    454,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    127,
+                    43951
+                ],
+                [
+                    5916,
+                    127
+                ],
+                [
+                    4882,
+                    127
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:amulet_of_defence": {
-        "game_id": 1729,
         "extends": "rs:amulet_base",
         "examine": "An enchanted emerald amulet of protection.",
         "weight": 0.01,
-        "groups": ["defence"],
+        "groups": [
+            "defence"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -123,14 +417,63 @@
         },
         "metadata": {
             "wikiId": "Amulet_of_defence"
+        },
+        "cache": {
+            "name": "Amulet of defence",
+            "value": 1275,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "wear": {
+                "male": [
+                    290,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    454,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    127,
+                    22443
+                ],
+                [
+                    5916,
+                    127
+                ],
+                [
+                    4882,
+                    127
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:amulet_of_strength": {
-        "game_id": 1725,
         "extends": "rs:amulet_base",
         "examine": "An enchanted ruby amulet.",
         "weight": 0.01,
-        "groups": ["strength"],
+        "groups": [
+            "strength"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 0,
@@ -155,14 +498,63 @@
         },
         "metadata": {
             "wikiId": "Amulet_of_strength"
+        },
+        "cache": {
+            "name": "Amulet of strength",
+            "value": 2025,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "wear": {
+                "male": [
+                    290,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    454,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    127,
+                    960
+                ],
+                [
+                    5916,
+                    127
+                ],
+                [
+                    4882,
+                    127
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:amulet_of_power": {
-        "game_id": 1731,
         "extends": "rs:amulet_base",
         "examine": "An enchanted diamond amulet of power.",
         "weight": 0.01,
-        "groups": ["power"],
+        "groups": [
+            "power"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 6,
@@ -187,15 +579,60 @@
         },
         "metadata": {
             "wikiId": "Amulet_of_power"
+        },
+        "cache": {
+            "name": "Amulet of power",
+            "value": 3525,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "wear": {
+                "male": [
+                    290,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    454,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    5916,
+                    127
+                ],
+                [
+                    4882,
+                    127
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:amulet_of_accuracy": {
-        "game_id": 1478,
         "extends": "rs:amulet_base",
         "tradable": false,
         "examine": "It increases my aim.",
         "weight": 0.01,
-        "groups": ["accuracy"],
+        "groups": [
+            "accuracy"
+        ],
         "equipment_data": {
             "offensive_bonuses": {
                 "stab": 4,
@@ -220,15 +657,62 @@
         },
         "metadata": {
             "wikiId": "Amulet_of_accuracy"
+        },
+        "cache": {
+            "name": "Amulet of accuracy",
+            "value": 100,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "wear": {
+                "male": [
+                    290,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    454,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    5916,
+                    61
+                ],
+                [
+                    11200,
+                    4044
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:holy_symbol": {
-        "game_id": 1718,
         "examine": "A blessed holy symbol of Saradomin.",
         "tradable": true,
         "weight": 0.007,
         "equippable": true,
-        "groups": ["equipment", "neck", "symbol"],
+        "groups": [
+            "equipment",
+            "neck",
+            "symbol"
+        ],
         "equipment_data": {
             "equipment_slot": "neck",
             "offensive_bonuses": {
@@ -254,6 +738,54 @@
         },
         "metadata": {
             "wikiId": "Holy_symbol"
+        },
+        "cache": {
+            "name": "Holy symbol",
+            "value": 300,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2462,
+                "zoom": 990,
+                "rotation_x": 260,
+                "rotation_y": 96,
+                "offset_x": -3,
+                "offset_y": -235
+            },
+            "wear": {
+                "male": [
+                    280,
+                    284,
+                    -1
+                ],
+                "female": [
+                    444,
+                    448,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    10171,
+                    94
+                ],
+                [
+                    5916,
+                    127
+                ],
+                [
+                    4882,
+                    127
+                ]
+            ],
+            "noted": true
         }
     }
 }

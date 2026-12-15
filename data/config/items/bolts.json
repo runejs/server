@@ -1,11 +1,15 @@
 {
     "rs:bronze_bolt": {
-        "game_id": 877,
         "examine": "Bronze crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts", "bolt"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts",
+            "bolt"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -44,23 +48,142 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 878,
                 "examine": "Vicious poisoned bolts.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Bronze bolts(p)",
+                    "value": 3,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 16862,
+                        "zoom": 720,
+                        "rotation_x": 477,
+                        "rotation_y": 117,
+                        "offset_x": 3,
+                        "offset_y": 5
+                    },
+                    "colours": [
+                        [
+                            5537,
+                            5532
+                        ],
+                        [
+                            5532,
+                            5656
+                        ],
+                        [
+                            5656,
+                            5652
+                        ],
+                        [
+                            5652,
+                            5904
+                        ]
+                    ],
+                    "stack_variants": [
+                        {
+                            "item": "rs:bronze_bolt:p:stack_2",
+                            "amount": 2
+                        },
+                        {
+                            "item": "rs:bronze_bolt:p:stack_3",
+                            "amount": 3
+                        },
+                        {
+                            "item": "rs:bronze_bolt:p:stack_4",
+                            "amount": 4
+                        },
+                        {
+                            "item": "rs:bronze_bolt:p:stack_5",
+                            "amount": 5
+                        }
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Bronze bolts",
+            "value": 3,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16862,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    5532
+                ],
+                [
+                    5537,
+                    5532
+                ],
+                [
+                    5532,
+                    5656
+                ],
+                [
+                    5656,
+                    5652
+                ],
+                [
+                    5652,
+                    5904
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:bronze_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:bronze_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:bronze_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:bronze_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:opal_bolt": {
-        "game_id": 879,
         "examine": "Great if you have a crossbow!",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -95,15 +218,79 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Opal bolts",
+            "value": 60,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16856,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    5532
+                ],
+                [
+                    5537,
+                    5532
+                ],
+                [
+                    5532,
+                    5656
+                ],
+                [
+                    5656,
+                    5652
+                ],
+                [
+                    5652,
+                    5904
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:opal_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:opal_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:opal_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:opal_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:blurite_bolt": {
-        "game_id": 9139,
         "examine": "Blurite crossbow bolts.",
         "tradable": false,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -138,15 +325,79 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Blurite bolts",
+            "value": 6,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16862,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    43233
+                ],
+                [
+                    5537,
+                    43233
+                ],
+                [
+                    5532,
+                    43486
+                ],
+                [
+                    5656,
+                    43482
+                ],
+                [
+                    5652,
+                    43862
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:blurite_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:blurite_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:blurite_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:blurite_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:jade_bolt": {
-        "game_id": 9237,
         "examine": "Enchanted Jade tipped Blurite Crossbow Bolts.",
         "tradable": false,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -181,15 +432,83 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Jade bolts (e)",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16856,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    43241
+                ],
+                [
+                    5537,
+                    43241
+                ],
+                [
+                    5532,
+                    43239
+                ],
+                [
+                    5656,
+                    43237
+                ],
+                [
+                    5652,
+                    43235
+                ],
+                [
+                    10465,
+                    18132
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:jade_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:jade_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:jade_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:jade_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:iron_bolt": {
-        "game_id": 9140,
         "examine": "Iron crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "iron_metal", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "iron_metal",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -224,15 +543,79 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Iron bolts",
+            "value": 12,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16862,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    45
+                ],
+                [
+                    5537,
+                    41
+                ],
+                [
+                    5532,
+                    37
+                ],
+                [
+                    5656,
+                    33
+                ],
+                [
+                    5652,
+                    28
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:iron_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:iron_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:iron_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:iron_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:silver_bolt": {
-        "game_id": 9145,
         "examine": "Silver crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -267,15 +650,80 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Silver bolts",
+            "value": 30,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16862,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    43100
+                ],
+                [
+                    5537,
+                    43100
+                ],
+                [
+                    5532,
+                    43096
+                ],
+                [
+                    5656,
+                    43092
+                ],
+                [
+                    5652,
+                    43088
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:silver_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:silver_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:silver_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:silver_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:steel_bolt": {
-        "game_id": 9141,
         "examine": "Steel crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "steel_metal", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "steel_metal",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -310,15 +758,80 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Steel bolts",
+            "value": 24,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16862,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    78
+                ],
+                [
+                    5537,
+                    74
+                ],
+                [
+                    5532,
+                    70
+                ],
+                [
+                    5656,
+                    66
+                ],
+                [
+                    5652,
+                    61
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:steel_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:steel_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:steel_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:steel_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:mithril_bolt": {
-        "game_id": 9142,
         "examine": "Mithril crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "mithril_metal", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "mithril_metal",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -353,15 +866,79 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Mithril bolts",
+            "value": 48,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16862,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    43185
+                ],
+                [
+                    5537,
+                    43181
+                ],
+                [
+                    5532,
+                    43177
+                ],
+                [
+                    5656,
+                    43173
+                ],
+                [
+                    5652,
+                    43297
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:mithril_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:mithril_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:mithril_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:mithril_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:sapphire_bolt": {
-        "game_id": 9337,
         "examine": "Sapphire tipped Mithril crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -396,15 +973,82 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Sapphire bolts",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16856,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    43185
+                ],
+                [
+                    5537,
+                    43181
+                ],
+                [
+                    5532,
+                    43177
+                ],
+                [
+                    5656,
+                    43173
+                ],
+                [
+                    5652,
+                    43297
+                ],
+                [
+                    10465,
+                    42964
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:sapphire_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:sapphire_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:sapphire_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:sapphire_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:emerald_bolt": {
-        "game_id": 9338,
         "examine": "Emerald tipped Mithril crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -439,15 +1083,83 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Emerald bolts",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16856,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    43185
+                ],
+                [
+                    5537,
+                    43181
+                ],
+                [
+                    5532,
+                    43177
+                ],
+                [
+                    5656,
+                    43173
+                ],
+                [
+                    5652,
+                    43297
+                ],
+                [
+                    10465,
+                    21460
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:emerald_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:emerald_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:emerald_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:emerald_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:adamant_bolt": {
-        "game_id": 9143,
         "examine": "Adamantite crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "adamant_metal", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "adamant_metal",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -482,15 +1194,79 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Adamant bolts",
+            "value": 48,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16862,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    21671
+                ],
+                [
+                    5537,
+                    21671
+                ],
+                [
+                    5532,
+                    21667
+                ],
+                [
+                    5656,
+                    21662
+                ],
+                [
+                    5652,
+                    21658
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:adamant_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:adamant_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:adamant_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:adamant_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:runite_bolt": {
-        "game_id": 9144,
         "examine": "Runite crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -525,15 +1301,79 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Runite bolts",
+            "value": 104,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16862,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    36141
+                ],
+                [
+                    5537,
+                    36141
+                ],
+                [
+                    5532,
+                    36137
+                ],
+                [
+                    5656,
+                    36133
+                ],
+                [
+                    5652,
+                    36257
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:runite_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:runite_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:runite_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:runite_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     },
     "rs:onyx_bolt": {
-        "game_id": 9342,
         "examine": "Onyx tipped Runite crossbow bolts.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "bolts"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -568,6 +1408,70 @@
                 "launch": 28,
                 "travel": 27
             }
+        },
+        "cache": {
+            "name": "Onyx bolts",
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 16856,
+                "zoom": 720,
+                "rotation_x": 477,
+                "rotation_y": 117,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    17971,
+                    36141
+                ],
+                [
+                    5537,
+                    36141
+                ],
+                [
+                    5532,
+                    36137
+                ],
+                [
+                    5656,
+                    36133
+                ],
+                [
+                    5652,
+                    36257
+                ],
+                [
+                    10465,
+                    12
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:onyx_bolt:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:onyx_bolt:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:onyx_bolt:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:onyx_bolt:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     }
 }

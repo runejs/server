@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'fs';
+import { existsSync, mkdtempSync } from 'fs';
 import { type Socket, createConnection } from 'net';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
@@ -6,7 +6,7 @@ import { createInterface } from 'readline';
 
 import type { SkillName } from '@engine/world/actor/skills';
 import type { Item } from '@engine/world/items/item';
-import { ensureClientCache } from './client/client-cache';
+import { ensureClientCache, serverCacheDir } from './client/client-cache';
 import { writeClientConfig } from './client/client-config';
 import { ClientProcess } from './client/client-process';
 import { type Advance, type Clock, type Observation, type Until, type UntilOptions, advanceUntil } from './clock';
@@ -225,7 +225,13 @@ export class LiveSession {
             throw error;
         }
 
-        const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));
+        // The running server serves the cache it built; the client starts from that when it exists, and from the
+        // source otherwise, in which case the update server brings it up to date.
+        const built = resolve('.cache', 'build');
+        const cacheDir = ensureClientCache(
+            existsSync(join(built, 'main_file_cache.dat2')) ? built : serverCacheDir(),
+            resolve('.harness', 'client-cache'),
+        );
         const configDir = mkdtempSync(join(tmpdir(), 'runejs-live-'));
         const configPath = writeClientConfig(configDir, { serverAddress: host, gamePort: options.gamePort, cacheDir, username, password });
 

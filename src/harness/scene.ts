@@ -7,7 +7,7 @@ import type { Direction } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 
-import { ensureClientCache } from './client/client-cache';
+import { ensureClientCache, serverCacheDir } from './client/client-cache';
 import { writeClientConfig } from './client/client-config';
 import { ClientProcess } from './client/client-process';
 import { PlayerChannel } from './player';
@@ -26,6 +26,21 @@ export interface SceneOptions {
      * Receives every line of output from the servers and the client. Defaults to being discarded.
      */
     log?: (line: string) => void;
+    /**
+     * A data directory to boot from instead of the checkout's, for a scene that changes items. See
+     * `HarnessWorldOptions.dataDir`.
+     */
+    dataDir?: string;
+    /**
+     * Where this scene's cache is built. Defaults to the shared `.harness/build`.
+     */
+    builtCacheDir?: string;
+    /**
+     * Which cache the client starts with. `built` (the default) copies the cache the server built, so the client
+     * downloads nothing. `source` gives it the unbuilt source cache, so it has to notice the rebuilt item group
+     * through the update server and download it, the way a player's client would after a change.
+     */
+    clientCache?: 'built' | 'source';
 }
 
 export type { PlayerPlacement } from './save';
@@ -87,7 +102,12 @@ export class Scene {
     ) {}
 
     public static async create(options: SceneOptions): Promise<Scene> {
-        const harness = await bootHarnessWorld({ seed: options.seed, log: options.log });
+        const harness = await bootHarnessWorld({
+            seed: options.seed,
+            log: options.log,
+            dataDir: options.dataDir,
+            builtCacheDir: options.builtCacheDir,
+        });
         if (options.hour !== undefined) {
             worldClock.setHour(options.hour);
         }
@@ -177,7 +197,10 @@ export class Scene {
         if (this.secondPlacement && !this.secondPlacement.newPlayer) {
             writePlacedSave(this.harness.saveDir, SECOND_USERNAME, this.secondPlacement);
         }
-        const cacheDir = ensureClientCache(resolve('cache'), resolve('.harness', 'client-cache'));
+        const cacheDir = ensureClientCache(
+            this.options.clientCache === 'source' ? serverCacheDir() : this.harness.builtCacheDir,
+            resolve('.harness', 'client-cache'),
+        );
 
         this.client = await this.launchClient('client', HARNESS_USERNAME, cacheDir);
         const links: ClientLink[] = [{ client: this.client, socket: () => this.serverPlayer(HARNESS_USERNAME)?.socket ?? null }];

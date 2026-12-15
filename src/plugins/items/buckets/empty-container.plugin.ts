@@ -1,6 +1,6 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/item-keys';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 
@@ -18,11 +18,11 @@ export const handler: itemInteractionActionHandler = details => {
     inventory.remove(itemSlot);
     player.playSound(soundIds.emptyBucket, 5);
     switch (itemId) {
-        case itemIds.jugOfWater:
-            player.giveItem(itemIds.jug);
+        case gameId('rs:jug_of_water'):
+            player.giveItem(gameId('rs:jug'));
             break;
         default:
-            player.giveItem(itemIds.bucket);
+            player.giveItem(gameId('rs:bucket'));
             break;
     }
 
@@ -37,7 +37,7 @@ export default {
             type: 'item_interaction',
             widgets: widgets.inventory,
             options: 'empty',
-            itemIds: [itemIds.bucketOfMilk, itemIds.bucketOfWater, itemIds.jugOfWater],
+            itemIds: [gameId('rs:bucket_of_milk'), gameId('rs:bucket_of_water'), gameId('rs:jug_of_water')],
             handler,
             cancelOtherActions: false,
         },

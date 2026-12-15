@@ -1,38 +1,206 @@
 {
-    "rs:shears": {
-        "game_id": 5603,
-        "examine": "For shearing sheep.",
-        "tradable": true,
-        "weight": 0.113
-    },
     "rs:chisel": {
-        "game_id": 1755,
         "examine": "Good for detailed Crafting.",
         "tradable": true,
-        "weight": 0.453
+        "weight": 0.453,
+        "cache": {
+            "name": "Chisel",
+            "model": {
+                "inventory": 2489,
+                "zoom": 860,
+                "rotation_x": 404,
+                "rotation_y": 1928,
+                "offset_x": -2,
+                "offset_y": 8
+            },
+            "noted": true
+        }
     },
     "rs:spade": {
-        "game_id": 952,
         "examine": "A slightly muddy spade.",
         "tradable": true,
-        "weight": 1.814
+        "weight": 1.814,
+        "cache": {
+            "name": "Spade",
+            "value": 3,
+            "inventory_options": [
+                "Dig",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7304,
+                "zoom": 1860,
+                "rotation_x": 396,
+                "rotation_y": 1532
+            },
+            "wear": {
+                "male": [
+                    496,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    496,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    5181
+                ],
+                [
+                    57,
+                    5177
+                ],
+                [
+                    70,
+                    5190
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:hammer": {
-        "game_id": 2347,
         "examine": "Good for hitting things!",
         "tradable": true,
-        "weight": 0.907
+        "weight": 0.907,
+        "cache": {
+            "name": "Hammer",
+            "model": {
+                "inventory": 2376,
+                "zoom": 900,
+                "rotation_x": 356,
+                "rotation_y": 2012,
+                "offset_x": -3,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    491,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    491,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:needle": {
-        "game_id": 1733,
         "examine": "Used with a thread to make clothes.",
         "tradable": true,
-        "weight": 0
+        "weight": 0,
+        "cache": {
+            "name": "Needle",
+            "stackable": true,
+            "model": {
+                "inventory": 2770,
+                "zoom": 850,
+                "rotation_x": 368,
+                "rotation_y": 868,
+                "offset_x": 2,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    4047,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    4047,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
     },
     "rs:thread": {
-        "game_id": 1734,
         "examine": "Used with a needle to make clothes.",
         "tradable": true,
-        "weight": 0
+        "weight": 0,
+        "cache": {
+            "name": "Thread",
+            "stackable": true,
+            "model": {
+                "inventory": 2831,
+                "zoom": 590,
+                "rotation_x": 248,
+                "rotation_y": 1644,
+                "offset_x": 1,
+                "offset_y": -2
+            }
+        }
+    },
+    "rs:shears:5603": {
+        "examine": "For shearing sheep.",
+        "tradable": true,
+        "weight": 0.113,
+        "cache": {
+            "name": "Shears",
+            "members": true,
+            "model": {
+                "inventory": 2620,
+                "zoom": 710,
+                "rotation_x": 300,
+                "rotation_y": 136,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    525,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    525,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
+        }
+    },
+    "rs:shears": {
+        "cache": {
+            "name": "Shears",
+            "model": {
+                "inventory": 2620,
+                "zoom": 710,
+                "rotation_x": 300,
+                "rotation_y": 136,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    525,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    525,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     }
 }

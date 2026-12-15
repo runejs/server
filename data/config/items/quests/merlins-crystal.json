@@ -1,20 +1,61 @@
 {
     "rs:black_candle": {
-        "game_id": 38,
         "examine": "A spooky candle.",
         "tradable": false,
         "weight": 0.028,
         "metadata": {
             "wikiId": "Black_candle"
+        },
+        "cache": {
+            "name": "Black candle",
+            "value": 3,
+            "members": true,
+            "model": {
+                "inventory": 2467,
+                "zoom": 570,
+                "rotation_x": 168,
+                "rotation_y": 1864,
+                "offset_y": -2
+            },
+            "colours": [
+                [
+                    127,
+                    8
+                ]
+            ]
         }
     },
     "rs:lit_black_candle": {
-        "game_id": 32,
         "examine": "A lit spooky candle.",
         "tradable": false,
         "weight": 0.028,
         "metadata": {
             "wikiId": "Black_candle"
+        },
+        "cache": {
+            "name": "Lit black candle",
+            "value": 3,
+            "members": true,
+            "inventory_options": [
+                "Extinguish",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2575,
+                "zoom": 570,
+                "rotation_x": 168,
+                "rotation_y": 1864,
+                "offset_y": -2
+            },
+            "colours": [
+                [
+                    127,
+                    8
+                ]
+            ]
         }
     }
 }

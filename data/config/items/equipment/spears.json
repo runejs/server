@@ -1,12 +1,16 @@
 {
     "___animations": "Animations for spear are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:guthans_warspear": {
-        "game_id": 4726,
         "examine": "Guthan the Infested's warspear.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "warspear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "warspear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -51,15 +55,77 @@
         },
         "metadata": {
             "wikiId": "Guthan's_warspear"
+        },
+        "cache": {
+            "name": "Guthans warspear",
+            "value": 100000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 6598,
+                "zoom": 1470,
+                "rotation_x": 176,
+                "rotation_y": 116,
+                "offset_x": -2,
+                "offset_y": -16
+            },
+            "wear": {
+                "male": [
+                    6709,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    6709,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    14511,
+                    10512
+                ],
+                [
+                    14503,
+                    10508
+                ],
+                [
+                    14494,
+                    10760
+                ],
+                [
+                    21555,
+                    21543
+                ],
+                [
+                    21563,
+                    21551
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:dragon_spear": {
-        "game_id": 1249,
         "examine": "A dragon tipped spear.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "spear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dragon_metal",
+            "spear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -112,22 +178,110 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1263,
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Dragon spear(p)",
+                    "value": 62400,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2482,
+                        "zoom": 1490,
+                        "rotation_x": 1960,
+                        "rotation_y": 112,
+                        "rotation_z": 144,
+                        "offset_x": 7,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            505,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            505,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            22457,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Dragon spear",
+            "value": 62400,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2482,
+                "zoom": 1490,
+                "rotation_x": 1960,
+                "rotation_y": 112,
+                "rotation_z": 144,
+                "offset_x": 7,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    505,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    505,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    22457,
+                    924
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:bronze_spear": {
-        "game_id": 1237,
         "examine": "A bronze tipped spear.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "spear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bronze_metal",
+            "spear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -176,23 +330,119 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1251,
                 "examine": "A bronze tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Bronze spear(p)",
+                    "value": 26,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2719,
+                        "zoom": 1490,
+                        "rotation_x": 1960,
+                        "rotation_y": 112,
+                        "rotation_z": 144,
+                        "offset_x": 7,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            33,
+                            13221
+                        ],
+                        [
+                            28,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Bronze spear",
+            "value": 26,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2719,
+                "zoom": 1490,
+                "rotation_x": 1960,
+                "rotation_y": 112,
+                "rotation_z": 144,
+                "offset_x": 7,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    33,
+                    5652
+                ],
+                [
+                    28,
+                    5652
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:iron_spear": {
-        "game_id": 1239,
         "examine": "An iron tipped spear.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "spear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "iron_metal",
+            "spear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -241,23 +491,115 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1253,
                 "examine": "An iron tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Iron spear(p)",
+                    "value": 91,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2719,
+                        "zoom": 1490,
+                        "rotation_x": 1960,
+                        "rotation_y": 112,
+                        "rotation_z": 144,
+                        "offset_x": 7,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            33,
+                            13221
+                        ],
+                        [
+                            28,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Iron spear",
+            "value": 91,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2719,
+                "zoom": 1490,
+                "rotation_x": 1960,
+                "rotation_y": 112,
+                "rotation_z": 144,
+                "offset_x": 7,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    28,
+                    33
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:steel_spear": {
-        "game_id": 1241,
         "examine": "A steel tipped spear.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "spear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "steel_metal",
+            "spear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -306,23 +648,119 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1255,
                 "examine": "A steel tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Steel spear(p)",
+                    "value": 325,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2719,
+                        "zoom": 1490,
+                        "rotation_x": 1960,
+                        "rotation_y": 112,
+                        "rotation_z": 144,
+                        "offset_x": 7,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            33,
+                            13221
+                        ],
+                        [
+                            28,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Steel spear",
+            "value": 325,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2719,
+                "zoom": 1490,
+                "rotation_x": 1960,
+                "rotation_y": 112,
+                "rotation_z": 144,
+                "offset_x": 7,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    33,
+                    61
+                ],
+                [
+                    28,
+                    61
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:mithril_spear": {
-        "game_id": 1243,
         "examine": "A mithril tipped spear.",
         "tradable": true,
         "weight": 1.814,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "spear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mithril_metal",
+            "spear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -371,23 +809,119 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1257,
                 "examine": "A mithril tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Mithril spear(p)",
+                    "value": 845,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2719,
+                        "zoom": 1490,
+                        "rotation_x": 1960,
+                        "rotation_y": 112,
+                        "rotation_z": 144,
+                        "offset_x": 7,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            33,
+                            13221
+                        ],
+                        [
+                            28,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Mithril spear",
+            "value": 845,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2719,
+                "zoom": 1490,
+                "rotation_x": 1960,
+                "rotation_y": 112,
+                "rotation_z": 144,
+                "offset_x": 7,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    33,
+                    43297
+                ],
+                [
+                    28,
+                    43297
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:adamant_spear": {
-        "game_id": 1245,
         "examine": "An adamantite tipped spear.",
         "tradable": true,
         "weight": 2.721,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "spear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal",
+            "spear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -436,23 +970,119 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1259,
                 "examine": "An adamantite tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Adamant spear(p)",
+                    "value": 2080,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2719,
+                        "zoom": 1490,
+                        "rotation_x": 1960,
+                        "rotation_y": 112,
+                        "rotation_z": 144,
+                        "offset_x": 7,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            33,
+                            13221
+                        ],
+                        [
+                            28,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Adamant spear",
+            "value": 2080,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2719,
+                "zoom": 1490,
+                "rotation_x": 1960,
+                "rotation_y": 112,
+                "rotation_z": 144,
+                "offset_x": 7,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    33,
+                    21662
+                ],
+                [
+                    28,
+                    21662
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:rune_spear": {
-        "game_id": 1247,
         "examine": "A rune tipped spear.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "spear"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "rune_metal",
+            "spear"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -501,14 +1131,105 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1261,
                 "examine": "A rune tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Rune spear(p)",
+                    "value": 20800,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2719,
+                        "zoom": 1490,
+                        "rotation_x": 1960,
+                        "rotation_y": 112,
+                        "rotation_z": 144,
+                        "offset_x": 7,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            540,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            33,
+                            13221
+                        ],
+                        [
+                            28,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Rune spear",
+            "value": 20800,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2719,
+                "zoom": 1490,
+                "rotation_x": 1960,
+                "rotation_y": 112,
+                "rotation_z": 144,
+                "offset_x": 7,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    540,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    33,
+                    36133
+                ],
+                [
+                    28,
+                    36133
+                ]
+            ],
+            "noted": true
+        }
     }
 }

@@ -3,7 +3,10 @@
         "rs:adamant_armour_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["adamant_metal", "equipment"],
+            "groups": [
+                "adamant_metal",
+                "equipment"
+            ],
             "equipment_data": {
                 "requirements": {
                     "skills": {
@@ -14,11 +17,13 @@
         }
     },
     "rs:adamant_platelegs": {
-        "game_id": 1073,
         "extends": "rs:adamant_armour_base",
         "examine": "These look pretty heavy.",
         "weight": 10.432,
-        "groups": ["legs", "platelegs"],
+        "groups": [
+            "legs",
+            "platelegs"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -44,14 +49,62 @@
         },
         "metadata": {
             "wikiId": "Adamant_platelegs"
+        },
+        "cache": {
+            "name": "Adamant platelegs",
+            "value": 6400,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ],
+                [
+                    41,
+                    21776
+                ],
+                [
+                    57,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_plateskirt": {
-        "game_id": 1091,
         "extends": "rs:adamant_armour_base",
         "examine": "Designer leg protection.",
         "weight": 9.071,
-        "groups": ["legs", "plateskirt"],
+        "groups": [
+            "legs",
+            "plateskirt"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -77,14 +130,59 @@
         },
         "metadata": {
             "wikiId": "Adamant_plateskirt"
+        },
+        "cache": {
+            "name": "Adamant plateskirt",
+            "value": 6400,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2542,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    266,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    430,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ],
+                [
+                    25238,
+                    21776
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_med_helm": {
-        "game_id": 1145,
         "extends": "rs:adamant_armour_base",
         "examine": "A medium sized helmet.",
         "weight": 2.267,
-        "groups": ["head", "med_helm"],
+        "groups": [
+            "head",
+            "med_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -111,14 +209,64 @@
         },
         "metadata": {
             "wikiId": "Adamant_med_helm"
+        },
+        "cache": {
+            "name": "Adamant med helm",
+            "value": 1920,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2833,
+                "zoom": 640,
+                "rotation_x": 108,
+                "rotation_y": 156,
+                "offset_x": 1,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    219,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    395,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    57,
+                    -1
+                ],
+                "female_head": [
+                    117,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_full_helm": {
-        "game_id": 1161,
         "extends": "rs:adamant_armour_base",
         "examine": "A full face helmet.",
         "weight": 3.175,
-        "groups": ["head", "full_helm"],
+        "groups": [
+            "head",
+            "full_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -145,14 +293,68 @@
         },
         "metadata": {
             "wikiId": "Adamant_full_helm"
+        },
+        "cache": {
+            "name": "Adamant full helm",
+            "value": 3520,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ],
+                [
+                    926,
+                    48030
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_chainbody": {
-        "game_id": 1111,
         "extends": "rs:adamant_armour_base",
         "examine": "A series of connected metal rings.",
         "weight": 7.711,
-        "groups": ["torso", "chainbody"],
+        "groups": [
+            "torso",
+            "chainbody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "torso",
@@ -179,14 +381,62 @@
         },
         "metadata": {
             "wikiId": "Adamant_chainbody"
+        },
+        "cache": {
+            "name": "Adamant chainbody",
+            "value": 4800,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2558,
+                "zoom": 1100,
+                "rotation_x": 568,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    301,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    464,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    33,
+                    21662
+                ],
+                [
+                    41,
+                    21675
+                ],
+                [
+                    49,
+                    21795
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_platebody": {
-        "game_id": 1123,
         "extends": "rs:adamant_armour_base",
         "examine": "Provides excellent protection.",
         "weight": 11.339,
-        "groups": ["torso", "platebody"],
+        "groups": [
+            "torso",
+            "platebody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "full_top",
@@ -213,14 +463,62 @@
         },
         "metadata": {
             "wikiId": "Adamant_platebody"
+        },
+        "cache": {
+            "name": "Adamant platebody",
+            "value": 12800,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2605,
+                "zoom": 1250,
+                "rotation_x": 488,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    306,
+                    164,
+                    -1
+                ],
+                "female": [
+                    468,
+                    344,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    24,
+                    61
+                ],
+                [
+                    61,
+                    21662
+                ],
+                [
+                    41,
+                    21776
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_sq_shield": {
-        "game_id": 1183,
         "extends": "rs:adamant_armour_base",
         "examine": "A medium square shield.",
         "weight": 4.082,
-        "groups": ["off_hand", "sq_shield"],
+        "groups": [
+            "off_hand",
+            "sq_shield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -246,14 +544,56 @@
         },
         "metadata": {
             "wikiId": "Adamant_sq_shield"
+        },
+        "cache": {
+            "name": "Adamant sq shield",
+            "value": 3840,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2720,
+                "zoom": 1410,
+                "rotation_x": 268,
+                "rotation_y": 60,
+                "offset_x": 2,
+                "offset_y": 174
+            },
+            "wear": {
+                "male": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    57,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_kiteshield": {
-        "game_id": 1199,
         "extends": "rs:adamant_armour_base",
         "examine": "A large metal shield.",
         "weight": 5.896,
-        "groups": ["off_hand", "kiteshield"],
+        "groups": [
+            "off_hand",
+            "kiteshield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -279,6 +619,50 @@
         },
         "metadata": {
             "wikiId": "Adamant_kiteshield"
+        },
+        "cache": {
+            "name": "Adamant kiteshield",
+            "value": 5440,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2339,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ],
+                [
+                    57,
+                    7054
+                ]
+            ],
+            "noted": true
         }
     }
 }

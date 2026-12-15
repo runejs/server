@@ -1,6 +1,7 @@
 import type { ItemConfiguration } from '@engine/config/item-config';
-import { type ConfigFolder, gameIdOwners } from './sources';
+import type { ConfigFolder } from './sources';
 import type { ScanResult } from './types';
+import { KEY_PATTERN } from './validate';
 
 /**
  * Puts one item or preset into a config file. A new item is spliced in before the file's closing brace so the
@@ -14,8 +15,6 @@ export interface WriteRequest {
     config: ItemConfiguration;
     preset?: boolean;
     replace?: boolean;
-    /** Write even though another key already has this game id. */
-    allowDuplicateId?: boolean;
 }
 
 export interface WriteResult {
@@ -28,12 +27,11 @@ export interface WriteResult {
 }
 
 const INDENT = 4;
-const KEY_PATTERN = /^rs:[a-z0-9_]+$/;
 
 export const writeItem = (folder: ConfigFolder, scan: ScanResult, request: WriteRequest): WriteResult => {
     const { file, key, config } = request;
     if (!KEY_PATTERN.test(key)) {
-        throw new Error(`Key ${key} must be rs: followed by lower-case snake case.`);
+        throw new Error(`Key ${key} must be rs: followed by lower-case snake case, with :suffix segments.`);
     }
     if (typeof config !== 'object' || config === null || Array.isArray(config)) {
         throw new Error('The config must be an object.');
@@ -49,12 +47,11 @@ export const writeItem = (folder: ConfigFolder, scan: ScanResult, request: Write
     if (owner && owner.preset !== Boolean(request.preset)) {
         throw new Error(`${key} is ${owner.preset ? 'a preset' : 'an item'}; the request says otherwise.`);
     }
-    if (!request.preset && config.game_id !== undefined && !request.allowDuplicateId) {
-        const others = (gameIdOwners(scan).get(config.game_id) ?? []).filter(entry => entry.key !== key);
-        if (others.length) {
-            const names = others.map(entry => `${entry.key} (${entry.file})`).join(', ');
-            throw new Error(`Game id ${config.game_id} already belongs to ${names}. Pass allowDuplicateId if that is intended.`);
-        }
+    if (request.preset && config.cache) {
+        throw new Error('A preset cannot carry a cache block; blocks are atomic and belong on the item.');
+    }
+    if (!request.preset && !config.cache && !config.variations?.length) {
+        throw new Error(`${key} has no cache block; the client could not see it. Start from 'items inspect' or 'items draft'.`);
     }
 
     const exists = folder.exists(file);

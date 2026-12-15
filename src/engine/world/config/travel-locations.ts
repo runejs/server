@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { Position } from '@engine/world/position';
 import { JSON_SCHEMA, load } from 'js-yaml';
+import { dataPath } from '@engine/config/data-dir';
 
 interface RawTravelLocation {
     name: string;
@@ -15,7 +16,7 @@ export interface TravelLocation {
 }
 
 const readLocations = (): TravelLocation[] => {
-    const locationData = load(readFileSync('data/config/travel-locations-data.yaml', 'utf8'), {
+    const locationData = load(readFileSync(dataPath('config', 'travel-locations-data.yaml'), 'utf8'), {
         schema: JSON_SCHEMA,
     }) as RawTravelLocation[];
     return locationData.map(location => {

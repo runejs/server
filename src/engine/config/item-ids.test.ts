@@ -1,12 +1,16 @@
 import { isThrownWeapon } from '@plugins/combat/core/weapons';
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
 import { Filestore } from '@runejs/filestore';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from './item-config';
+import { ItemRegistry } from './item-registry';
 
 /**
- * Items found by game id must be the items the game means by it. `findItem(id)` takes the last key loaded with that
- * id and merges the cache's definition over it (`resolveItem`), so a second key for the id (an icon, a skill guide's
- * picture) or a key on the wrong id gives the real item another's name, weight, examine and equipment, as the
- * leather boots were left unwearable.
+ * Items found by game id must be the items the game means by it. The registry gives every id one key, and the key's
+ * config (its `cache` block imported from the 435 cache) is all the server knows of the item, so a key on the wrong
+ * id gives the real item another's name, weight, examine and equipment, as the leather boots were left unwearable.
+ * The name and equipment checks cover the curated item files; the entries under imported/ are the import's
+ * uncurated output, keyed from the cache's names.
  */
 
 /**
@@ -34,7 +38,7 @@ const NAMED_OTHERWISE: Array<[keys: string[], reason: string]> = [
         'grimy herbs: the cache calls every one "Herb"',
     ],
     [['rs:vial:water'], 'the vial of water is the vial item water variation'],
-    [['rs:herb_guam'], 'clean herbs are keyed herb_<name> in herbs.json'],
+    [['rs:shears:5603'], 'the Recruitment Drive pair; rs:shears is the shears the general store sells (1735)'],
     [
         [
             'rs:bones_burnt',
@@ -251,12 +255,21 @@ describe('items found by game id', () => {
     let filestore: Filestore;
     let resolve: (item: number | string) => ItemDetails | null;
     let configuredIds: number[];
+    let curatedIds: number[];
 
     beforeAll(async () => {
-        ({ items, itemIds } = await loadItemConfigurations('data/config/items/'));
+        const registry = ItemRegistry.load('data/config/item-registry.json', { readonly: true });
+        ({ items, itemIds } = await loadItemConfigurations('data/config/items/', registry));
         filestore = new Filestore('cache', { xteas: {} });
-        resolve = item => resolveItem(item, { items, itemIds, fromCache: id => filestore.configStore.itemStore.getItem(id) });
+        resolve = item => resolveItem(item, { items, itemIds });
         configuredIds = Object.keys(itemIds).map(Number);
+        const importedDir = 'data/config/items/imported';
+        const imported = new Set(
+            readdirSync(importedDir).flatMap(file => Object.keys(JSON.parse(readFileSync(join(importedDir, file), 'utf8')))),
+        );
+        // A note shares its item's file; a stack size id is only what the client draws for an amount, never held.
+        const curated = (key: string) => !imported.has(key.replace(/:noted$/, '')) && !/:stack_\d+$/.test(key);
+        curatedIds = configuredIds.filter(id => curated(itemIds[id]));
     });
 
     const cacheItem = (id: number) => filestore.configStore.itemStore.getItem(id);
@@ -273,7 +286,7 @@ describe('items found by game id', () => {
     });
 
     it('resolve to a key with equipment data when the game lets a player wear or wield them', () => {
-        const wearable = configuredIds.filter(id =>
+        const wearable = curatedIds.filter(id =>
             (cacheItem(id)?.widgetOptions ?? []).some(option => /^(wear|wield|equip)$/i.test(option ?? '')),
         );
         expect(unwearable(wearable)).toEqual([]);
@@ -281,7 +294,7 @@ describe('items found by game id', () => {
 
     it("resolve to a key named for the cache's item", () => {
         const allowed = new Set(NAMED_OTHERWISE.flatMap(([keys]) => keys));
-        const misnamed = configuredIds
+        const misnamed = curatedIds
             .filter(id => cacheItem(id)?.name && !allowed.has(itemIds[id]))
             .filter(id => keyWords(itemIds[id]) !== words(cacheItem(id)!.name!))
             .map(id => `${id} "${cacheItem(id)!.name}" resolves to ${itemIds[id]}`);

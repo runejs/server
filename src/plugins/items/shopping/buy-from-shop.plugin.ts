@@ -1,6 +1,6 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, findShop, widgets } from '@engine/config/config-handler';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/item-keys';
 import type { Item } from '@engine/world/items/item';
 import type { ItemContainer } from '@engine/world/items/item-container';
 import { getItemFromContainer } from '@engine/world/items/item-container';
@@ -15,7 +15,7 @@ function removeCoins(inventory: ItemContainer, coinsIndex: number, cost: number)
     }
 
     const amountAfterPurchase = coins.amount - cost;
-    inventory.set(coinsIndex, { itemId: itemIds.coins, amount: amountAfterPurchase });
+    inventory.set(coinsIndex, { itemId: gameId('rs:coins'), amount: amountAfterPurchase });
 }
 
 export const handler: itemInteractionActionHandler = details => {

@@ -3,7 +3,10 @@
         "rs:black_armour_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["black_metal", "equipment"],
+            "groups": [
+                "black_metal",
+                "equipment"
+            ],
             "equipment_data": {
                 "requirements": {
                     "skills": {
@@ -14,11 +17,13 @@
         }
     },
     "rs:black_platelegs": {
-        "game_id": 1077,
         "extends": "rs:black_armour_base",
         "examine": "Big, black and heavy looking.",
         "weight": 9.071,
-        "groups": ["legs", "platelegs"],
+        "groups": [
+            "legs",
+            "platelegs"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -44,14 +49,62 @@
         },
         "metadata": {
             "wikiId": "Black_platelegs"
+        },
+        "cache": {
+            "name": "Black platelegs",
+            "value": 1920,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    8
+                ],
+                [
+                    41,
+                    0
+                ],
+                [
+                    57,
+                    8
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_plateskirt": {
-        "game_id": 1089,
         "extends": "rs:black_armour_base",
         "examine": "Big, black and heavy looking.",
         "weight": 8.164,
-        "groups": ["legs", "plateskirt"],
+        "groups": [
+            "legs",
+            "plateskirt"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -77,14 +130,59 @@
         },
         "metadata": {
             "wikiId": "Black_plateskirt"
+        },
+        "cache": {
+            "name": "Black plateskirt",
+            "value": 1920,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2542,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    266,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    430,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    8
+                ],
+                [
+                    25238,
+                    0
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_med_helm": {
-        "game_id": 1151,
         "extends": "rs:black_armour_base",
         "examine": "A medium sized helmet.",
         "weight": 1.814,
-        "groups": ["head", "med_helm"],
+        "groups": [
+            "head",
+            "med_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -111,14 +209,64 @@
         },
         "metadata": {
             "wikiId": "Black_med_helm"
+        },
+        "cache": {
+            "name": "Black med helm",
+            "value": 576,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2833,
+                "zoom": 640,
+                "rotation_x": 108,
+                "rotation_y": 156,
+                "offset_x": 1,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    219,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    395,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    57,
+                    -1
+                ],
+                "female_head": [
+                    117,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    8
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_full_helm": {
-        "game_id": 1165,
         "extends": "rs:black_armour_base",
         "examine": "A full face helmet.",
         "weight": 2.721,
-        "groups": ["head", "full_helm"],
+        "groups": [
+            "head",
+            "full_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -145,14 +293,68 @@
         },
         "metadata": {
             "wikiId": "Black_full_helm"
+        },
+        "cache": {
+            "name": "Black full helm",
+            "value": 1056,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    8
+                ],
+                [
+                    926,
+                    48030
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_chainbody": {
-        "game_id": 1107,
         "extends": "rs:black_armour_base",
         "examine": "A series of connected metal rings.",
         "weight": 6.803,
-        "groups": ["torso", "chainbody"],
+        "groups": [
+            "torso",
+            "chainbody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "torso",
@@ -179,14 +381,61 @@
         },
         "metadata": {
             "wikiId": "Black_chainbody"
+        },
+        "cache": {
+            "name": "Black chainbody",
+            "value": 1440,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2558,
+                "zoom": 1100,
+                "rotation_x": 576
+            },
+            "wear": {
+                "male": [
+                    301,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    464,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    33,
+                    0
+                ],
+                [
+                    41,
+                    16
+                ],
+                [
+                    49,
+                    24
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_platebody": {
-        "game_id": 1125,
         "extends": "rs:black_armour_base",
         "examine": "Provides excellent protection.",
         "weight": 9.979,
-        "groups": ["torso", "platebody"],
+        "groups": [
+            "torso",
+            "platebody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "full_top",
@@ -213,14 +462,62 @@
         },
         "metadata": {
             "wikiId": "Black_platebody"
+        },
+        "cache": {
+            "name": "Black platebody",
+            "value": 3840,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2605,
+                "zoom": 1250,
+                "rotation_x": 488,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    306,
+                    164,
+                    -1
+                ],
+                "female": [
+                    468,
+                    344,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    24,
+                    61
+                ],
+                [
+                    61,
+                    8
+                ],
+                [
+                    41,
+                    0
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_sq_shield": {
-        "game_id": 1179,
         "extends": "rs:black_armour_base",
         "examine": "A medium square shield.",
         "weight": 3.628,
-        "groups": ["off_hand", "sq_shield"],
+        "groups": [
+            "off_hand",
+            "sq_shield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -246,14 +543,56 @@
         },
         "metadata": {
             "wikiId": "Black_sq_shield"
+        },
+        "cache": {
+            "name": "Black sq shield",
+            "value": 1152,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2720,
+                "zoom": 1410,
+                "rotation_x": 268,
+                "rotation_y": 60,
+                "offset_x": 2,
+                "offset_y": 174
+            },
+            "wear": {
+                "male": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    57,
+                    12
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:black_kiteshield": {
-        "game_id": 1195,
         "extends": "rs:black_armour_base",
         "examine": "A large metal shield.",
         "weight": 5.443,
-        "groups": ["off_hand", "kiteshield"],
+        "groups": [
+            "off_hand",
+            "kiteshield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -279,6 +618,50 @@
         },
         "metadata": {
             "wikiId": "Black_kiteshield"
+        },
+        "cache": {
+            "name": "Black kiteshield",
+            "value": 1632,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2339,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    12
+                ],
+                [
+                    57,
+                    7054
+                ]
+            ],
+            "noted": true
         }
     }
 }

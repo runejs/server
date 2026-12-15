@@ -4,7 +4,7 @@ import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { Emote, dialogue, execute, goto } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/item-keys';
 
 const journalHandler: QuestJournalHandler = {
     0: `I can start this quest by speaking to the <col=800000>Cook</col> in the
@@ -20,7 +20,7 @@ const journalHandler: QuestJournalHandler = {
 
         if (quest.metadata.givenMilk) {
             questLog += `@str@I have given the cook a bucket of milk.@end@\n`;
-        } else if (player.hasItemInInventory(itemIds.bucketOfMilk)) {
+        } else if (player.hasItemInInventory(gameId('rs:bucket_of_milk'))) {
             questLog += `I have found a <col=800000>bucket of milk</col> to give to the cook.\n`;
         } else {
             questLog +=
@@ -30,7 +30,7 @@ const journalHandler: QuestJournalHandler = {
 
         if (quest.metadata.givenFlour) {
             questLog += `@str@I have given the cook a pot of flour.@end@\n`;
-        } else if (player.hasItemInInventory(itemIds.potOfFlour)) {
+        } else if (player.hasItemInInventory(gameId('rs:pot_of_flour'))) {
             questLog += `I have found a <col=800000>pot of flour</col> to give to the cook.\n`;
         } else {
             questLog +=
@@ -40,7 +40,7 @@ const journalHandler: QuestJournalHandler = {
 
         if (quest.metadata.givenEgg) {
             questLog += `@str@I have given the cook an egg.@end@`;
-        } else if (player.hasItemInInventory(itemIds.egg)) {
+        } else if (player.hasItemInInventory(gameId('rs:egg'))) {
             questLog += `I have found an <col=800000>egg</col> to give to the cook.\n`;
         } else {
             questLog +=
@@ -213,9 +213,9 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
     const quest = player.getQuest('rs:cooks_assistant');
 
     const ingredients = [
-        { itemId: itemIds.bucketOfMilk, text: `Here's a bucket of milk.`, attr: 'givenMilk' },
-        { itemId: itemIds.potOfFlour, text: `Here's a pot of flour.`, attr: 'givenFlour' },
-        { itemId: itemIds.egg, text: `Here's a fresh egg.`, attr: 'givenEgg' },
+        { itemId: gameId('rs:bucket_of_milk'), text: `Here's a bucket of milk.`, attr: 'givenMilk' },
+        { itemId: gameId('rs:pot_of_flour'), text: `Here's a pot of flour.`, attr: 'givenFlour' },
+        { itemId: gameId('rs:egg'), text: `Here's a fresh egg.`, attr: 'givenEgg' },
     ];
 
     for (const ingredient of ingredients) {
@@ -302,7 +302,7 @@ export default {
             onComplete: {
                 questCompleteWidget: {
                     rewardText: ['300 Cooking XP'],
-                    itemId: 1891,
+                    itemId: gameId('rs:cake:0'),
                     modelZoom: 240,
                     modelRotationX: 180,
                     modelRotationY: 180,

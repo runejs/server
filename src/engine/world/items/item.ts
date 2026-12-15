@@ -1,4 +1,5 @@
 import { findItem, itemMap, widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { ParentWidget, StaticItemWidget, WidgetBase } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 
@@ -8,12 +9,7 @@ export interface Item {
 }
 
 function itemInventoryOptions(itemId: number): string[] {
-    const itemDefinition = filestore.configStore.itemStore.getItem(itemId);
-    if (!itemDefinition) {
-        return [];
-    }
-
-    return itemDefinition.widgetOptions || [];
+    return findItem(itemId)?.inventoryOptions ?? [];
 }
 // TODO: Move to the filestore
 function IsParentWidget(widget: WidgetBase): widget is ParentWidget {
@@ -68,26 +64,27 @@ export const getItemOption = (itemId: number, optionNumber: number, widget: { wi
     return option;
 };
 
-export function parseItemId(item: number | Item): number {
+/**
+ * The id of an item given as an id, a key, or an Item.
+ */
+export function parseItemId(item: number | string | Item): number {
+    if (typeof item === 'string') {
+        return gameId(item);
+    }
     return typeof item !== 'number' ? item.itemId : item;
 }
 
+/**
+ * The id of the note for an item, or -1 when it cannot be noted. A note is `<key>:noted`, derived by the loader
+ * from `noted` in the item's cache block.
+ */
 export function toNote(item: number | Item): number {
-    item = parseItemId(item);
-    let notedItem = Object.values(itemMap).find(i => i.bankNoteId === item);
-
-    if (!notedItem) {
-        const fallbackNote = findItem(item + 1);
-        if (fallbackNote?.bankNoteId === item) {
-            notedItem = fallbackNote;
-        }
-    }
-
-    return !notedItem ? -1 : notedItem.gameId;
+    const base = findItem(parseItemId(item));
+    const note = base ? itemMap[`${base.key}:noted`] : undefined;
+    return note ? note.gameId : -1;
 }
 
 export function fromNote(item: number | Item): number {
-    item = parseItemId(item);
-    const notedItem = findItem(item);
-    return !notedItem ? -1 : notedItem.bankNoteId;
+    const notedItem = findItem(parseItemId(item));
+    return notedItem?.bankNoteId ?? -1;
 }

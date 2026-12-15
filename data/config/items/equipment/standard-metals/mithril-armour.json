@@ -3,7 +3,10 @@
         "rs:mithril_armour_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["mithril_metal", "equipment"],
+            "groups": [
+                "mithril_metal",
+                "equipment"
+            ],
             "equipment_data": {
                 "requirements": {
                     "skills": {
@@ -14,11 +17,13 @@
         }
     },
     "rs:mithril_platelegs": {
-        "game_id": 1071,
         "extends": "rs:mithril_armour_base",
         "examine": "These look pretty heavy.",
         "weight": 7.711,
-        "groups": ["legs", "platelegs"],
+        "groups": [
+            "legs",
+            "platelegs"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -44,14 +49,62 @@
         },
         "metadata": {
             "wikiId": "Mithril_platelegs"
+        },
+        "cache": {
+            "name": "Mithril platelegs",
+            "value": 2600,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ],
+                [
+                    41,
+                    43282
+                ],
+                [
+                    57,
+                    43297
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_plateskirt": {
-        "game_id": 1085,
         "extends": "rs:mithril_armour_base",
         "examine": "Designer leg protection.",
         "weight": 7.257,
-        "groups": ["legs", "plateskirt"],
+        "groups": [
+            "legs",
+            "plateskirt"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -77,14 +130,59 @@
         },
         "metadata": {
             "wikiId": "Mithril_plateskirt"
+        },
+        "cache": {
+            "name": "Mithril plateskirt",
+            "value": 2600,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2542,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    266,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    430,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ],
+                [
+                    25238,
+                    43282
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_med_helm": {
-        "game_id": 1143,
         "extends": "rs:mithril_armour_base",
         "examine": "A medium sized helmet.",
         "weight": 1.36,
-        "groups": ["head", "med_helm"],
+        "groups": [
+            "head",
+            "med_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -111,14 +209,64 @@
         },
         "metadata": {
             "wikiId": "Mithril_med_helm"
+        },
+        "cache": {
+            "name": "Mithril med helm",
+            "value": 780,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2833,
+                "zoom": 640,
+                "rotation_x": 108,
+                "rotation_y": 156,
+                "offset_x": 1,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    219,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    395,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    57,
+                    -1
+                ],
+                "female_head": [
+                    117,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_full_helm": {
-        "game_id": 1159,
         "extends": "rs:mithril_armour_base",
         "examine": "A full face helmet.",
         "weight": 2.267,
-        "groups": ["head", "full_helm"],
+        "groups": [
+            "head",
+            "full_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -145,14 +293,68 @@
         },
         "metadata": {
             "wikiId": "Mithril_full_helm"
+        },
+        "cache": {
+            "name": "Mithril full helm",
+            "value": 1430,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ],
+                [
+                    926,
+                    48030
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_chainbody": {
-        "game_id": 1109,
         "extends": "rs:mithril_armour_base",
         "examine": "A series of connected metal rings.",
         "weight": 5.896,
-        "groups": ["torso", "chainbody"],
+        "groups": [
+            "torso",
+            "chainbody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "torso",
@@ -179,14 +381,62 @@
         },
         "metadata": {
             "wikiId": "Mithril_chainbody"
+        },
+        "cache": {
+            "name": "Mithril chainbody",
+            "value": 1950,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2558,
+                "zoom": 1100,
+                "rotation_x": 568,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    301,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    464,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    33,
+                    43297
+                ],
+                [
+                    41,
+                    43177
+                ],
+                [
+                    49,
+                    43185
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_platebody": {
-        "game_id": 1121,
         "extends": "rs:mithril_armour_base",
         "examine": "Provides excellent protection.",
         "weight": 8.618,
-        "groups": ["torso", "platebody"],
+        "groups": [
+            "torso",
+            "platebody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "full_top",
@@ -213,14 +463,62 @@
         },
         "metadata": {
             "wikiId": "Mithril_platebody"
+        },
+        "cache": {
+            "name": "Mithril platebody",
+            "value": 5200,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2605,
+                "zoom": 1250,
+                "rotation_x": 488,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    306,
+                    164,
+                    -1
+                ],
+                "female": [
+                    468,
+                    344,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    24,
+                    61
+                ],
+                [
+                    61,
+                    43297
+                ],
+                [
+                    41,
+                    43282
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_sq_shield": {
-        "game_id": 1181,
         "extends": "rs:mithril_armour_base",
         "examine": "A medium square shield.",
         "weight": 3.175,
-        "groups": ["off_hand", "sq_shield"],
+        "groups": [
+            "off_hand",
+            "sq_shield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -246,14 +544,56 @@
         },
         "metadata": {
             "wikiId": "Mithril_sq_shield"
+        },
+        "cache": {
+            "name": "Mithril sq shield",
+            "value": 1560,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2720,
+                "zoom": 1410,
+                "rotation_x": 268,
+                "rotation_y": 60,
+                "offset_x": 2,
+                "offset_y": 174
+            },
+            "wear": {
+                "male": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    57,
+                    43297
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:mithril_kiteshield": {
-        "game_id": 1197,
         "extends": "rs:mithril_armour_base",
         "examine": "A large metal shield.",
         "weight": 4.535,
-        "groups": ["off_hand", "kiteshield"],
+        "groups": [
+            "off_hand",
+            "kiteshield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -279,6 +619,50 @@
         },
         "metadata": {
             "wikiId": "Mithril_kiteshield"
+        },
+        "cache": {
+            "name": "Mithril kiteshield",
+            "value": 2210,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2339,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ],
+                [
+                    57,
+                    7054
+                ]
+            ],
+            "noted": true
         }
     }
 }

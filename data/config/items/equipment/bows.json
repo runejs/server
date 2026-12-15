@@ -4,7 +4,12 @@
             "___animations": "shoot 426 and block 424 are the starting points in data/EQUIPMENT.md, not yet watched on a player",
             "tradable": true,
             "equippable": true,
-            "groups": ["equipment", "weapon", "main_hand", "bow"],
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "bow"
+            ],
             "equipment_data": {
                 "equipment_slot": "main_hand",
                 "equipment_type": "two_handed",
@@ -22,11 +27,12 @@
         }
     },
     "rs:shortbow": {
-        "game_id": 841,
         "extends": "rs:bow_base",
         "examine": "Short but effective.",
         "weight": 1.36,
-        "groups": ["shortbow"],
+        "groups": [
+            "shortbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -60,14 +66,55 @@
         },
         "metadata": {
             "wikiId": "Shortbow"
+        },
+        "cache": {
+            "name": "Shortbow",
+            "value": 50,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2562,
+                "zoom": 1200,
+                "rotation_x": 508,
+                "rotation_y": 124,
+                "offset_x": 7,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    6049
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:longbow": {
-        "game_id": 839,
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow.",
         "weight": 1.814,
-        "groups": ["longbow"],
+        "groups": [
+            "longbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -102,14 +149,55 @@
         },
         "metadata": {
             "wikiId": "Longbow"
+        },
+        "cache": {
+            "name": "Longbow",
+            "value": 80,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2832,
+                "zoom": 1820,
+                "rotation_x": 460,
+                "rotation_y": 1004,
+                "offset_x": 2,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    6049
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:oak_shortbow": {
-        "game_id": 843,
         "extends": "rs:bow_base",
         "examine": "A shortbow made out of oak, still effective.",
         "weight": 1.814,
-        "groups": ["shortbow"],
+        "groups": [
+            "shortbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -143,14 +231,55 @@
         },
         "metadata": {
             "wikiId": "Oak_shortbow"
+        },
+        "cache": {
+            "name": "Oak shortbow",
+            "value": 100,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2562,
+                "zoom": 1200,
+                "rotation_x": 508,
+                "rotation_y": 124,
+                "offset_x": 7,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    8111
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:oak_longbow": {
-        "game_id": 845,
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow made out of oak.",
         "weight": 2.267,
-        "groups": ["longbow"],
+        "groups": [
+            "longbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -185,14 +314,55 @@
         },
         "metadata": {
             "wikiId": "Oak_longbow"
+        },
+        "cache": {
+            "name": "Oak longbow",
+            "value": 160,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2832,
+                "zoom": 1820,
+                "rotation_x": 460,
+                "rotation_y": 1004,
+                "offset_x": 2,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    8111
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:willow_shortbow": {
-        "game_id": 849,
         "extends": "rs:bow_base",
         "examine": "A shortbow made out of willow, still effective.",
         "weight": 1.36,
-        "groups": ["shortbow"],
+        "groups": [
+            "shortbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -226,14 +396,55 @@
         },
         "metadata": {
             "wikiId": "Willow_shortbow"
+        },
+        "cache": {
+            "name": "Willow shortbow",
+            "value": 200,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2562,
+                "zoom": 1200,
+                "rotation_x": 508,
+                "rotation_y": 124,
+                "offset_x": 7,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    9903
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:willow_longbow": {
-        "game_id": 847,
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow made out of willow.",
         "weight": 1.814,
-        "groups": ["longbow"],
+        "groups": [
+            "longbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -268,14 +479,55 @@
         },
         "metadata": {
             "wikiId": "Willow_longbow"
+        },
+        "cache": {
+            "name": "Willow longbow",
+            "value": 320,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2832,
+                "zoom": 1820,
+                "rotation_x": 460,
+                "rotation_y": 1004,
+                "offset_x": 2,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    9903
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:maple_shortbow": {
-        "game_id": 853,
         "extends": "rs:bow_base",
         "examine": "A shortbow made out of Maple, still effective.",
         "weight": 1.36,
-        "groups": ["shortbow"],
+        "groups": [
+            "shortbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -309,14 +561,55 @@
         },
         "metadata": {
             "wikiId": "Maple_shortbow"
+        },
+        "cache": {
+            "name": "Maple shortbow",
+            "value": 400,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2562,
+                "zoom": 1200,
+                "rotation_x": 508,
+                "rotation_y": 124,
+                "offset_x": 7,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    2250
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:maple_longbow": {
-        "game_id": 851,
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow made out of Maple.",
         "weight": 1.814,
-        "groups": ["longbow"],
+        "groups": [
+            "longbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -351,14 +644,55 @@
         },
         "metadata": {
             "wikiId": "Maple_longbow"
+        },
+        "cache": {
+            "name": "Maple longbow",
+            "value": 640,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2832,
+                "zoom": 1820,
+                "rotation_x": 460,
+                "rotation_y": 1004,
+                "offset_x": 2,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    2250
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:yew_shortbow": {
-        "game_id": 857,
         "extends": "rs:bow_base",
         "examine": "A shortbow made out of yew, still effective.",
         "weight": 1.36,
-        "groups": ["shortbow"],
+        "groups": [
+            "shortbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -392,14 +726,56 @@
         },
         "metadata": {
             "wikiId": "Yew_shortbow"
+        },
+        "cache": {
+            "name": "Yew shortbow",
+            "value": 800,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2562,
+                "zoom": 1200,
+                "rotation_x": 508,
+                "rotation_y": 124,
+                "offset_x": 7,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    9135
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:yew_longbow": {
-        "game_id": 855,
         "extends": "rs:bow_base",
         "examine": "A nice sturdy bow made out of yew.",
         "weight": 1.814,
-        "groups": ["longbow"],
+        "groups": [
+            "longbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -434,14 +810,56 @@
         },
         "metadata": {
             "wikiId": "Yew_longbow"
+        },
+        "cache": {
+            "name": "Yew longbow",
+            "value": 1280,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2832,
+                "zoom": 1820,
+                "rotation_x": 460,
+                "rotation_y": 1004,
+                "offset_x": 2,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    9135
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:magic_shortbow": {
-        "game_id": 861,
         "extends": "rs:bow_base",
         "examine": "Short and magical, but still effective.",
         "weight": 1.36,
-        "groups": ["shortbow"],
+        "groups": [
+            "shortbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -479,14 +897,56 @@
         },
         "metadata": {
             "wikiId": "Magic_shortbow"
+        },
+        "cache": {
+            "name": "Magic shortbow",
+            "value": 1600,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2562,
+                "zoom": 1200,
+                "rotation_x": 508,
+                "rotation_y": 124,
+                "offset_x": 7,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    512,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    31516
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:magic_longbow": {
-        "game_id": 859,
         "extends": "rs:bow_base",
         "examine": "A nice sturdy magical bow.",
         "weight": 1.814,
-        "groups": ["longbow"],
+        "groups": [
+            "longbow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -525,15 +985,60 @@
         },
         "metadata": {
             "wikiId": "Magic_longbow"
+        },
+        "cache": {
+            "name": "Magic longbow",
+            "value": 2560,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2832,
+                "zoom": 1820,
+                "rotation_x": 460,
+                "rotation_y": 1004,
+                "offset_x": 2,
+                "offset_y": 15
+            },
+            "wear": {
+                "male": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    563,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    31516
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:ogre_bow": {
-        "game_id": 2883,
         "examine": "More powerful than a normal bow, useful against large game birds.",
         "tradable": false,
         "weight": 1.814,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "bow"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bow"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -577,15 +1082,51 @@
         },
         "metadata": {
             "wikiId": "Ogre_bow"
+        },
+        "cache": {
+            "name": "Ogre bow",
+            "value": 500,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                "Check kills",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3439,
+                "zoom": 2060,
+                "rotation_x": 280,
+                "rotation_y": 544
+            },
+            "wear": {
+                "male": [
+                    3443,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3443,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
         }
     },
     "rs:seercull": {
-        "game_id": 6724,
         "examine": "An ancient Fremennik bow that was once used to battle the Moon Clan.",
         "tradable": true,
         "weight": 1.36,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "seercull"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "seercull"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "two_handed",
@@ -633,6 +1174,47 @@
         },
         "metadata": {
             "wikiId": "Seercull"
+        },
+        "cache": {
+            "name": "Seercull",
+            "value": 8000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 9928,
+                "zoom": 1650,
+                "rotation_x": 384,
+                "rotation_y": 20,
+                "offset_x": -5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    9955,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    9955,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    6674,
+                    6049
+                ]
+            ],
+            "noted": true
         }
     }
 }

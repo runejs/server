@@ -1,10 +1,13 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
-import { itemIds } from '@engine/world/config/item-ids';
 import { action } from './pickables.plugin';
+import { gameId } from '@engine/config/item-keys';
 
 jest.mock('@engine/config/config-handler', () => ({
-    findItem: (itemId: number) => ({ gameId: itemId, name: itemId === 1947 ? 'Grain' : 'Flax' }),
+    findItem: (itemId: number) => ({
+        gameId: itemId,
+        name: itemId === jest.requireActual('@engine/config/item-keys').gameId('rs:grain') ? 'Grain' : 'Flax',
+    }),
 }));
 
 jest.mock('@engine/util/rng', () => ({ random: () => mockRoll }));
@@ -55,7 +58,7 @@ describe('picking a crop', () => {
         });
 
         it('gives grain', () => {
-            expect(harness.carried()).toEqual([itemIds.grain]);
+            expect(harness.carried()).toEqual([gameId('rs:grain')]);
         });
 
         it('says what was picked', () => {
@@ -79,7 +82,7 @@ describe('picking a crop', () => {
         });
 
         it('still picks, since the delay ignores the input', () => {
-            expect(harness.carried()).toEqual([itemIds.grain]);
+            expect(harness.carried()).toEqual([gameId('rs:grain')]);
         });
     });
 

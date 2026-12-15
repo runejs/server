@@ -1,6 +1,5 @@
 import type { commandActionHandler } from '@engine/action/pipe/player-command.action';
 import { findItem } from '@engine/config/config-handler';
-import { itemIds } from '@engine/world/config/item-ids';
 
 const action: commandActionHandler = details => {
     const { player, args } = details;
@@ -18,12 +17,8 @@ const action: commandActionHandler = details => {
     if (itemSearch.match(/^[0-9]+$/)) {
         itemId = parseInt(itemSearch, 10);
     } else {
-        if (itemSearch.indexOf(':') !== -1) {
-            itemId = findItem(itemSearch)?.gameId || null;
-        } else {
-            // @TODO nested item ids
-            itemId = itemIds[itemSearch];
-        }
+        // A key, or a key without its rs: prefix.
+        itemId = findItem(itemSearch.includes(':') ? itemSearch : `rs:${itemSearch}`)?.gameId || null;
     }
 
     if (!itemId || isNaN(itemId)) {

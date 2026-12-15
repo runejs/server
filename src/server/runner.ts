@@ -4,7 +4,7 @@ import { initErrorHandling } from '@engine/util/error-handling';
 import { activeWorld } from '@engine/world';
 import { logger } from '@runejs/common';
 import { launchLoginServer } from '@runejs/login-server';
-import { launchUpdateServer } from '@runejs/update-server';
+import { launchUpdateServer } from '@server/update/update-server';
 import { launchGameServer } from '@server/game/launch';
 import { redactLoginPasswords } from '@server/login-log';
 
@@ -69,5 +69,7 @@ if (type === 'game') {
     redactLoginPasswords(logger);
     launchLoginServer();
 } else if (type === 'update') {
-    launchUpdateServer();
+    const { updateServer } = launchUpdateServer();
+    // After `npm run cache:build`, a SIGHUP makes it serve the new build without a restart.
+    process.on('SIGHUP', () => updateServer.reload());
 }

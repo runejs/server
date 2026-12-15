@@ -2,8 +2,8 @@ import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
 import type { Npc } from '@engine/world/actor/npc';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
 import { createActorHarness } from '@engine/world/actor/utils/_testing';
-import { itemIds } from '@engine/world/config/item-ids';
 import { bleat, shearAction } from './sheep-plugin.plugin';
+import { gameId } from '@engine/config/item-keys';
 
 jest.mock('@engine/util/rng', () => ({ random: () => mockRoll, randomBetween: () => 10 }));
 let mockRoll = 0.9;
@@ -31,7 +31,11 @@ describe('shearing a sheep', () => {
     let sheep: ReturnType<typeof createSheep>;
 
     const shear = () =>
-        shearAction({ player: player.player, npc: sheep.npc, item: { itemId: itemIds.shears, amount: 1 } } as unknown as ItemOnNpcAction);
+        shearAction({
+            player: player.player,
+            npc: sheep.npc,
+            item: { itemId: gameId('rs:shears'), amount: 1 },
+        } as unknown as ItemOnNpcAction);
 
     beforeEach(() => {
         player = createPlayerHarness();
@@ -46,7 +50,7 @@ describe('shearing a sheep', () => {
         });
 
         it('gives wool a tick later', () => {
-            expect(player.carried()).toEqual([itemIds.wool]);
+            expect(player.carried()).toEqual([gameId('rs:wool')]);
         });
 
         it('leaves the sheep naked', () => {

@@ -1,12 +1,17 @@
 {
     "___animations": "Animations for dagger are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:white_dagger": {
-        "game_id": 6591,
         "examine": "A vicious white dagger.",
         "tradable": true,
         "weight": 0.453,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "white_metal", "dagger"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "white_metal",
+            "dagger"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -49,15 +54,76 @@
         },
         "metadata": {
             "wikiId": "White_dagger"
+        },
+        "cache": {
+            "name": "White dagger",
+            "value": 240,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2672,
+                "zoom": 760,
+                "rotation_x": 472,
+                "rotation_y": 1276,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    533,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    533,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    11200,
+                    7110
+                ],
+                [
+                    6036,
+                    6550
+                ],
+                [
+                    37,
+                    74
+                ],
+                [
+                    74,
+                    99
+                ],
+                [
+                    103,
+                    115
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:dragon_dagger": {
-        "game_id": 1215,
         "examine": "A powerful dagger.",
         "tradable": true,
         "weight": 0.453,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "dagger"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dragon_metal",
+            "dagger"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -108,31 +174,170 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1231,
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Dragon dagger(p)",
+                    "value": 24000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2718,
+                        "zoom": 760,
+                        "rotation_x": 472,
+                        "rotation_y": 1276,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            539,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            539,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "noted": true
                 }
             },
             {
                 "suffix": "p+",
-                "game_id": 5680,
                 "metadata": {
                     "poison": {
                         "damage": 5
                     }
+                },
+                "cache": {
+                    "name": "Dragon dagger(p+)",
+                    "value": 24000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2718,
+                        "zoom": 760,
+                        "rotation_x": 472,
+                        "rotation_y": 1276,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            539,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            539,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "noted": true
                 }
             },
             {
                 "suffix": "p++",
-                "game_id": 5698,
                 "metadata": {
                     "poison": {
                         "damage": 6
                     }
+                },
+                "cache": {
+                    "name": "Drag dagger(p++)",
+                    "value": 24000,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2718,
+                        "zoom": 760,
+                        "rotation_x": 472,
+                        "rotation_y": 1276,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            539,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            539,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Dragon dagger",
+            "value": 30000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2718,
+                "zoom": 760,
+                "rotation_x": 472,
+                "rotation_y": 1276,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    539,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    539,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    22459,
+                    924
+                ]
+            ],
+            "noted": true
+        }
     }
 }

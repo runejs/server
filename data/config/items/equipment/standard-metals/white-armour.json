@@ -1,11 +1,15 @@
 {
     "rs:white_full_helm": {
-        "game_id": 6623,
         "examine": "A full face helmet.",
         "tradable": true,
         "weight": 2.721,
         "equippable": true,
-        "groups": ["equipment", "head", "white_metal", "helm"],
+        "groups": [
+            "equipment",
+            "head",
+            "white_metal",
+            "helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -37,6 +41,55 @@
         },
         "metadata": {
             "wikiId": "White_full_helm"
+        },
+        "cache": {
+            "name": "White full helm",
+            "value": 1056,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    99
+                ]
+            ],
+            "noted": true
         }
     }
 }

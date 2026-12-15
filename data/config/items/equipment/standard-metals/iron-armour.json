@@ -3,7 +3,10 @@
         "rs:iron_armour_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["iron_metal", "equipment"],
+            "groups": [
+                "iron_metal",
+                "equipment"
+            ],
             "equipment_data": {
                 "requirements": {
                     "skills": {
@@ -14,11 +17,13 @@
         }
     },
     "rs:iron_platelegs": {
-        "game_id": 1067,
         "extends": "rs:iron_armour_base",
         "examine": "These look pretty heavy.",
         "weight": 9.071,
-        "groups": ["legs", "platelegs"],
+        "groups": [
+            "legs",
+            "platelegs"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -44,14 +49,62 @@
         },
         "metadata": {
             "wikiId": "Iron_platelegs"
+        },
+        "cache": {
+            "name": "Iron platelegs",
+            "value": 280,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ],
+                [
+                    41,
+                    24
+                ],
+                [
+                    57,
+                    33
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_plateskirt": {
-        "game_id": 1081,
         "extends": "rs:iron_armour_base",
         "examine": "Designer leg protection.",
         "weight": 8.164,
-        "groups": ["legs", "plateskirt"],
+        "groups": [
+            "legs",
+            "plateskirt"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "offensive_bonuses": {
@@ -77,14 +130,59 @@
         },
         "metadata": {
             "wikiId": "Iron_plateskirt"
+        },
+        "cache": {
+            "name": "Iron plateskirt",
+            "value": 280,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2542,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    266,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    430,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ],
+                [
+                    25238,
+                    24
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_med_helm": {
-        "game_id": 1137,
         "extends": "rs:iron_armour_base",
         "examine": "A medium sized helmet.",
         "weight": 1.814,
-        "groups": ["head", "med_helm"],
+        "groups": [
+            "head",
+            "med_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -111,14 +209,64 @@
         },
         "metadata": {
             "wikiId": "Iron_med_helm"
+        },
+        "cache": {
+            "name": "Iron med helm",
+            "value": 84,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2833,
+                "zoom": 640,
+                "rotation_x": 108,
+                "rotation_y": 156,
+                "offset_x": 1,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    219,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    395,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    57,
+                    -1
+                ],
+                "female_head": [
+                    117,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_full_helm": {
-        "game_id": 1153,
         "extends": "rs:iron_armour_base",
         "examine": "A full face helmet.",
         "weight": 2.721,
-        "groups": ["head", "full_helm"],
+        "groups": [
+            "head",
+            "full_helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -145,14 +293,68 @@
         },
         "metadata": {
             "wikiId": "Iron_full_helm"
+        },
+        "cache": {
+            "name": "Iron full helm",
+            "value": 154,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ],
+                [
+                    926,
+                    48030
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_chainbody": {
-        "game_id": 1101,
         "extends": "rs:iron_armour_base",
         "examine": "A series of connected metal rings.",
         "weight": 6.803,
-        "groups": ["torso", "chainbody"],
+        "groups": [
+            "torso",
+            "chainbody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "torso",
@@ -179,14 +381,48 @@
         },
         "metadata": {
             "wikiId": "Iron_chainbody"
+        },
+        "cache": {
+            "name": "Iron chainbody",
+            "value": 210,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2439,
+                "zoom": 1100,
+                "rotation_x": 568,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    294,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    458,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:iron_platebody": {
-        "game_id": 1115,
         "extends": "rs:iron_armour_base",
         "examine": "Provides excellent protection.",
         "weight": 9.979,
-        "groups": ["torso", "platebody"],
+        "groups": [
+            "torso",
+            "platebody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "full_top",
@@ -213,14 +449,62 @@
         },
         "metadata": {
             "wikiId": "Iron_platebody"
+        },
+        "cache": {
+            "name": "Iron platebody",
+            "value": 560,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2605,
+                "zoom": 1250,
+                "rotation_x": 488,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    306,
+                    164,
+                    -1
+                ],
+                "female": [
+                    468,
+                    344,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    24,
+                    61
+                ],
+                [
+                    61,
+                    33
+                ],
+                [
+                    41,
+                    24
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_sq_shield": {
-        "game_id": 1175,
         "extends": "rs:iron_armour_base",
         "examine": "A medium square shield.",
         "weight": 3.628,
-        "groups": ["off_hand", "sq_shield"],
+        "groups": [
+            "off_hand",
+            "sq_shield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -246,14 +530,56 @@
         },
         "metadata": {
             "wikiId": "Iron_sq_shield"
+        },
+        "cache": {
+            "name": "Iron sq shield",
+            "value": 168,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2720,
+                "zoom": 1410,
+                "rotation_x": 268,
+                "rotation_y": 60,
+                "offset_x": 2,
+                "offset_y": 174
+            },
+            "wear": {
+                "male": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    541,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    57,
+                    33
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:iron_kiteshield": {
-        "game_id": 1191,
         "extends": "rs:iron_armour_base",
         "examine": "A large metal shield.",
         "weight": 5.443,
-        "groups": ["off_hand", "kiteshield"],
+        "groups": [
+            "off_hand",
+            "kiteshield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -279,6 +605,50 @@
         },
         "metadata": {
             "wikiId": "Iron_kiteshield"
+        },
+        "cache": {
+            "name": "Iron kiteshield",
+            "value": 238,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2339,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ],
+                [
+                    57,
+                    7054
+                ]
+            ],
+            "noted": true
         }
     }
 }

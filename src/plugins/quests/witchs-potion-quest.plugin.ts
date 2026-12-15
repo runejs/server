@@ -4,8 +4,8 @@ import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { Emote, dialogue, execute, goto } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
-import { itemIds } from '@engine/world/config/item-ids';
 import { Position } from '@engine/world/position';
+import { gameId } from '@engine/config/item-keys';
 
 const journalHandler: QuestJournalHandler = {
     0: `<col=000080>I can start this quest by speaking to <col=800000>Hetty<col=000080> in her house in
@@ -19,23 +19,23 @@ const journalHandler: QuestJournalHandler = {
 
         const questLogIngredientData = [
             {
-                itemId: itemIds.witchesPotion.ratsTail,
+                itemId: gameId('rs:rats_tail'),
                 haveText: `<str><col=000000>I have a rat's tail with me,</str>`,
                 dontHaveText: `<col=800000>A rat's tail<col=000080>, I could get one from a small rat.`,
             },
             {
-                itemId: itemIds.witchesPotion.burntMeat,
+                itemId: gameId('rs:burnt_meat'),
                 haveText: `<str><col=000000>I have a piece of burnt meat with me,</str>`,
                 dontHaveText: `<col=800000>A piece of burnt meat<col=000080>, I could thoroughly cook a piece of
         <col=000080>raw beef.`,
             },
             {
-                itemId: itemIds.witchesPotion.onion,
+                itemId: gameId('rs:onion'),
                 haveText: `<str><col=000000>I have an onion with me,</str>`,
                 dontHaveText: `<col=800000>An onion<col=000080>, I could probably find one at a farm.`,
             },
             {
-                itemId: itemIds.witchesPotion.eyeOfNewt,
+                itemId: gameId('rs:eye_of_newt'),
                 haveText: `<str><col=000000>I have an eye of newt with me,</str>`,
                 dontHaveText: `<col=800000>An eye of newt<col=000080>, maybe the <col=800000>Magic shop<col=000080> in <col=800000>Port Sarim<col=000080> would
         <col=000080>sell me this?`,
@@ -109,29 +109,29 @@ const attemptToDrinkBeforeAllowed: objectInteractionActionHandler = async detail
 const dialogueIngredientQuestions: npcInteractionActionHandler = details => {
     const { player, npc } = details;
 
-    const hasRatsTail = player.hasItemInInventory(itemIds.witchesPotion.ratsTail);
-    const hasBurntMeat = player.hasItemInInventory(itemIds.witchesPotion.burntMeat);
-    const hasOnion = player.hasItemInInventory(itemIds.witchesPotion.onion);
-    const hasEyeOfNewt = player.hasItemInInventory(itemIds.witchesPotion.eyeOfNewt);
+    const hasRatsTail = player.hasItemInInventory(gameId('rs:rats_tail'));
+    const hasBurntMeat = player.hasItemInInventory(gameId('rs:burnt_meat'));
+    const hasOnion = player.hasItemInInventory(gameId('rs:onion'));
+    const hasEyeOfNewt = player.hasItemInInventory(gameId('rs:eye_of_newt'));
 
     const ingredients = [
         {
-            itemId: itemIds.witchesPotion.ratsTail,
+            itemId: gameId('rs:rats_tail'),
             haveText: `I have the rat's tail (ewww), `,
             dontHaveText: `I don't have a rat's tail, `,
         },
         {
-            itemId: itemIds.witchesPotion.burntMeat,
+            itemId: gameId('rs:burnt_meat'),
             haveText: `I have the burnt meat, `,
             dontHaveText: `I don't have any burnt meat, `,
         },
         {
-            itemId: itemIds.witchesPotion.onion,
+            itemId: gameId('rs:onion'),
             haveText: `I have an onion, and `,
             dontHaveText: `I don't have an onion, and `,
         },
         {
-            itemId: itemIds.witchesPotion.eyeOfNewt,
+            itemId: gameId('rs:eye_of_newt'),
             haveText: `I have the eye of newt, yum!`,
             dontHaveText: `I don't have an eye of newt.`,
         },
@@ -167,10 +167,10 @@ const dialogueIngredientQuestions: npcInteractionActionHandler = details => {
                     `You pass the ingredients to Hetty and she puts them all into her cauldron. Hetty closes her eyes and begins to chant. The cauldron bubbles mysteriously.`,
                 player => [Emote.GENERIC, `Well, is it ready?`],
                 execute(() => {
-                    player.removeFirstItem(itemIds.witchesPotion.ratsTail);
-                    player.removeFirstItem(itemIds.witchesPotion.onion);
-                    player.removeFirstItem(itemIds.witchesPotion.burntMeat);
-                    player.removeFirstItem(itemIds.witchesPotion.eyeOfNewt);
+                    player.removeFirstItem(gameId('rs:rats_tail'));
+                    player.removeFirstItem(gameId('rs:onion'));
+                    player.removeFirstItem(gameId('rs:burnt_meat'));
+                    player.removeFirstItem(gameId('rs:eye_of_newt'));
                     player.setQuestProgress(`rs:witchs_potion`, 75);
                 }),
                 hetty => [Emote.HAPPY, `Ok, now drink from the cauldron.`],
@@ -302,7 +302,7 @@ export default {
             onComplete: {
                 questCompleteWidget: {
                     rewardText: ['325 Magic XP'],
-                    itemId: 221,
+                    itemId: gameId('rs:eye_of_newt'),
                     modelZoom: 240,
                     modelRotationX: 180,
                     modelRotationY: 180,

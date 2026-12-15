@@ -1,27 +1,27 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem, findNpc } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { DialogueEmote, dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import type { Player } from '@engine/world/actor/player/player';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { itemIds } from '@engine/world/config/item-ids';
 import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { ObjectConfig } from '@runejs/filestore';
 
 function milkCow(details: { objectConfig: ObjectConfig; player: Player }): void {
     const { player, objectConfig } = details;
-    const emptyBucketItem = findItem(itemIds.bucket);
+    const emptyBucketItem = findItem(gameId('rs:bucket'));
     // TODO: `findItem` should probably throw this error internally.
     if (emptyBucketItem === null) {
         throw new Error('Failed to milk cow as no item matching bucket was found.');
     }
 
-    if (player.hasItemInInventory(itemIds.bucket)) {
+    if (player.hasItemInInventory(gameId('rs:bucket'))) {
         player.playAnimation(animationIds.milkCow);
         player.playSound(soundIds.milkCow, 7);
-        player.removeFirstItem(itemIds.bucket);
-        player.giveItem(itemIds.bucketOfMilk);
+        player.removeFirstItem(gameId('rs:bucket'));
+        player.giveItem(gameId('rs:bucket_of_milk'));
         player.sendMessage(`You milk the ${objectConfig.name} and receive some milk.`);
     } else {
         const gilleGroats = findNpc('rs:gillie_groats');
@@ -67,7 +67,7 @@ export default {
         {
             type: 'item_on_object',
             objectIds: objectIds.milkableCow,
-            itemIds: itemIds.bucket,
+            itemIds: gameId('rs:bucket'),
             walkTo: true,
             handler: actionItem,
         },

@@ -23,7 +23,7 @@ export const createItemConfigServer = (tool: ItemConfigTool): McpServer => {
         'item_search',
         {
             description:
-                'Find items in the 435 game cache by name (substring or regular expression) or id. Each hit says which config keys already use the id.',
+                'Find configured items by name or key (substring or regular expression) or by id. Each hit names the key, the id the registry gives it, and its file.',
             inputSchema: { query: z.string(), limit: z.number().int().min(1).max(200).optional() },
         },
         async ({ query, limit }) => json(tool.search(query, limit)),
@@ -32,7 +32,7 @@ export const createItemConfigServer = (tool: ItemConfigTool): McpServer => {
     server.registerTool(
         'item_wiki_search',
         {
-            description: 'Find items in the OSRS wiki database by name, marking which ids the 435 cache also has.',
+            description: 'Find items in the OSRS wiki database by name, marking which ids are configured items here.',
             inputSchema: { query: z.string(), limit: z.number().int().min(1).max(200).optional() },
         },
         async ({ query, limit }) => json(await tool.searchWiki(query, limit)),
@@ -42,7 +42,7 @@ export const createItemConfigServer = (tool: ItemConfigTool): McpServer => {
         'item_inspect',
         {
             description:
-                'Everything known about one item: the cache record, the config entry and its file, what the loader resolves it to after presets and variations, and optionally the wiki record.',
+                'Everything known about one item: its id and client-facing facts from its cache block, the config entry and its file, what the loader resolves it to after presets and variations, and optionally the wiki record.',
             inputSchema: { item: z.union([z.number().int(), z.string()]), wiki: z.boolean().optional() },
         },
         async ({ item, wiki }) => json(await tool.inspect(item, { wiki })),
@@ -52,7 +52,7 @@ export const createItemConfigServer = (tool: ItemConfigTool): McpServer => {
         'item_draft',
         {
             description:
-                'Draft the config for a game id from the wiki database, following data/config/items/EQUIPMENT.md, with notes on what a person still has to decide. Review the notes before writing.',
+                'Draft the config for an id from the wiki database, starting from the entry that already has the id (keeping its cache block) and following data/config/items/EQUIPMENT.md, with notes on what a person still has to decide. Review the notes before writing.',
             inputSchema: {
                 id: z.number().int(),
                 key: z.string().optional(),
@@ -66,25 +66,34 @@ export const createItemConfigServer = (tool: ItemConfigTool): McpServer => {
         'item_write',
         {
             description:
-                'Write one item or preset into a file under data/config/items (path relative to that folder). Refuses a key or game id already in use unless told otherwise.',
+                'Write one item or preset into a file under data/config/items (path relative to that folder). An item needs a cache block. Refuses a key already in use unless told to replace it.',
             inputSchema: {
                 file: z.string(),
                 key: z.string(),
                 config: z.record(z.string(), z.unknown()),
                 preset: z.boolean().optional(),
                 replace: z.boolean().optional(),
-                allowDuplicateId: z.boolean().optional(),
             },
         },
-        async ({ file, key, config, preset, replace, allowDuplicateId }) =>
-            json(tool.write({ file, key, config: config as ItemConfiguration, preset, replace, allowDuplicateId })),
+        async ({ file, key, config, preset, replace }) =>
+            json(tool.write({ file, key, config: config as ItemConfiguration, preset, replace })),
+    );
+
+    server.registerTool(
+        'item_rename',
+        {
+            description:
+                'Give an item a new key, keeping its id: the registry, its derived keys (notes, stack sizes, variations) and stack_variants references follow, and the entry can move to another file. Code, shops and other configs that name the old key are not changed.',
+            inputSchema: { from: z.string(), to: z.string(), file: z.string().optional() },
+        },
+        async ({ from, to, file }) => json(tool.rename({ from, to, file })),
     );
 
     server.registerTool(
         'item_validate',
         {
             description:
-                'Check every item config file: duplicate keys and game ids, ids missing from the cache, unknown presets, slots, types, skills, weapon styles and animation keys.',
+                'Check every item config file: duplicate keys, items without a cache block, cache blocks that name unconfigured items, keys not yet in the registry, unknown presets, slots, types, skills, weapon styles and animation keys.',
             inputSchema: {},
         },
         async () => json(tool.validate()),

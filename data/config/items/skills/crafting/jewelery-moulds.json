@@ -5,36 +5,101 @@
             "tradable": true
         }
     },
-
     "rs:ring_mould": {
         "extends": "rs:mould_base",
-        "game_id": 1592,
-        "examine": "Used to make gold rings."
+        "examine": "Used to make gold rings.",
+        "cache": {
+            "name": "Ring mould",
+            "value": 5,
+            "model": {
+                "inventory": 2666,
+                "zoom": 630,
+                "rotation_x": 308,
+                "rotation_y": 92,
+                "offset_y": 5
+            },
+            "noted": true
+        }
     },
     "rs:necklace_mould": {
         "extends": "rs:mould_base",
-        "game_id": 1597,
-        "examine": "Used to make gold necklaces."
+        "examine": "Used to make gold necklaces.",
+        "cache": {
+            "name": "Necklace mould",
+            "value": 5,
+            "model": {
+                "inventory": 2729,
+                "zoom": 640,
+                "rotation_x": 316,
+                "rotation_y": 84,
+                "offset_x": 4
+            },
+            "noted": true
+        }
     },
     "rs:amulet_mould": {
         "extends": "rs:mould_base",
-        "game_id": 1595,
-        "examine": "Used to make gold amulets."
+        "examine": "Used to make gold amulets.",
+        "cache": {
+            "name": "Amulet mould",
+            "value": 5,
+            "model": {
+                "inventory": 2368,
+                "zoom": 620,
+                "rotation_x": 340,
+                "rotation_y": 96,
+                "offset_x": 4,
+                "offset_y": 3
+            },
+            "noted": true
+        }
     },
     "rs:holy_mould": {
         "extends": "rs:mould_base",
-        "game_id": 1599,
-        "examine": "Used to make holy symbols of Saradomin."
+        "examine": "Used to make holy symbols of Saradomin.",
+        "cache": {
+            "name": "Holy mould",
+            "value": 5,
+            "model": {
+                "inventory": 2448,
+                "zoom": 800,
+                "rotation_x": 320,
+                "rotation_y": 96,
+                "offset_y": 3
+            },
+            "noted": true
+        }
     },
     "rs:sickle_mould": {
         "extends": "rs:mould_base",
-        "game_id": 2976,
-        "examine": "Used to make sickles."
+        "examine": "Used to make sickles.",
+        "cache": {
+            "name": "Sickle mould",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 3562,
+                "zoom": 1330,
+                "rotation_x": 284,
+                "rotation_y": 1100
+            },
+            "noted": true
+        }
     },
     "rs:tiara_mould": {
-        "game_id": 5523,
         "examine": "A mould for tiaras.",
         "weight": 1,
-        "tradable": true
+        "tradable": true,
+        "cache": {
+            "name": "Tiara mould",
+            "value": 100,
+            "model": {
+                "inventory": 7533,
+                "zoom": 700,
+                "rotation_x": 400,
+                "rotation_y": 1024
+            },
+            "noted": true
+        }
     }
 }

@@ -12,10 +12,7 @@
     {
         "id": "agreed",
         "entry": { "after": { "beat": "ask", "option": "help" } },
-        "lines": [
-            { "who": "player", "text": "I'll find you one." },
-            { "who": "npc", "emote": "HAPPY", "text": "Good. Bring it here." }
-        ],
+        "lines": [{ "who": "player", "text": "I'll find you one." }, { "who": "npc", "emote": "HAPPY", "text": "Good. Bring it here." }],
         "effects": [{ "act": 1 }, { "setFlag": "agreed" }],
         "journal": "Gudrun asked me for a bucket."
     },

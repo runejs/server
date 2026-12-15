@@ -3,7 +3,12 @@
         "rs:adamant_weapon_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["adamant_metal", "equipment", "weapon", "main_hand"],
+            "groups": [
+                "adamant_metal",
+                "equipment",
+                "weapon",
+                "main_hand"
+            ],
             "equipment_data": {
                 "equipment_slot": "main_hand",
                 "requirements": {
@@ -16,11 +21,12 @@
     },
     "___animations": "Watched on a player: dagger (400/451, block 397). In the cache with plausible lengths, not watched: battleaxe (395/401, block 397). Starting points from data/EQUIPMENT.md, not watched: sword, scimitar and longsword 412/451 block 404; mace 412/401 block 403; warhammer 401 block 403; 2h sword 407/406 block 410.",
     "rs:adamant_dagger": {
-        "game_id": 1211,
         "extends": "rs:adamant_weapon_base",
         "examine": "Short and deadly.",
         "weight": 0.51,
-        "groups": ["dagger"],
+        "groups": [
+            "dagger"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -61,22 +67,129 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1227,
                 "examine": "A very dangerous poisoned dagger.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Adamant dagger(p)",
+                    "value": 800,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2478,
+                        "zoom": 760,
+                        "rotation_x": 472,
+                        "rotation_y": 1276,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            504,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            504,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            61,
+                            21662
+                        ],
+                        [
+                            37,
+                            21778
+                        ],
+                        [
+                            74,
+                            21662
+                        ],
+                        [
+                            103,
+                            21675
+                        ],
+                        [
+                            22459,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Adamant dagger",
+            "value": 800,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2672,
+                "zoom": 760,
+                "rotation_x": 472,
+                "rotation_y": 1276,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    533,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    533,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ],
+                [
+                    37,
+                    21778
+                ],
+                [
+                    74,
+                    21662
+                ],
+                [
+                    103,
+                    21675
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:adamant_sword": {
-        "game_id": 1287,
         "extends": "rs:adamant_weapon_base",
         "examine": "A razor sharp sword.",
         "weight": 2.041,
-        "groups": ["sword"],
+        "groups": [
+            "sword"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -113,14 +226,54 @@
         },
         "metadata": {
             "wikiId": "Adamant_sword"
+        },
+        "cache": {
+            "name": "Adamant sword",
+            "value": 2080,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2604,
+                "zoom": 1040,
+                "rotation_x": 352,
+                "rotation_y": 1156,
+                "offset_y": -3
+            },
+            "wear": {
+                "male": [
+                    519,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    519,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_scimitar": {
-        "game_id": 1331,
         "extends": "rs:adamant_weapon_base",
         "examine": "A vicious, curved sword.",
         "weight": 2.041,
-        "groups": ["scimitar"],
+        "groups": [
+            "scimitar"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -157,14 +310,55 @@
         },
         "metadata": {
             "wikiId": "Adamant_scimitar"
+        },
+        "cache": {
+            "name": "Adamant scimitar",
+            "value": 2560,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2373,
+                "zoom": 1180,
+                "rotation_x": 300,
+                "rotation_y": 1120,
+                "offset_x": -6,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    490,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    490,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_longsword": {
-        "game_id": 1301,
         "extends": "rs:adamant_weapon_base",
         "examine": "A razor sharp longsword.",
         "weight": 2.041,
-        "groups": ["longsword"],
+        "groups": [
+            "longsword"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -201,14 +395,56 @@
         },
         "metadata": {
             "wikiId": "Adamant_longsword"
+        },
+        "cache": {
+            "name": "Adamant longsword",
+            "value": 3200,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2602,
+                "zoom": 860,
+                "rotation_x": 100,
+                "rotation_y": 1348,
+                "rotation_z": 96,
+                "offset_x": -13,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    518,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    518,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_mace": {
-        "game_id": 1430,
         "extends": "rs:adamant_weapon_base",
         "examine": "A spiky mace.",
         "weight": 2.041,
-        "groups": ["mace"],
+        "groups": [
+            "mace"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -245,14 +481,54 @@
         },
         "metadata": {
             "wikiId": "Adamant_mace"
+        },
+        "cache": {
+            "name": "Adamant mace",
+            "value": 1440,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2464,
+                "zoom": 1030,
+                "rotation_x": 392,
+                "rotation_y": 1188,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    502,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    502,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_battleaxe": {
-        "game_id": 1371,
         "extends": "rs:adamant_weapon_base",
         "examine": "A vicious looking axe.",
         "weight": 3.175,
-        "groups": ["battleaxe"],
+        "groups": [
+            "battleaxe"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -289,14 +565,55 @@
         },
         "metadata": {
             "wikiId": "Adamant_battleaxe"
+        },
+        "cache": {
+            "name": "Adamant battleaxe",
+            "value": 4160,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2778,
+                "zoom": 1180,
+                "rotation_x": 420,
+                "rotation_y": 1128,
+                "offset_x": -7,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    550,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    550,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_warhammer": {
-        "game_id": 1345,
         "extends": "rs:adamant_weapon_base",
         "examine": "I don't think it's intended for joinery.",
         "weight": 2.041,
-        "groups": ["warhammer"],
+        "groups": [
+            "warhammer"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -332,14 +649,55 @@
         },
         "metadata": {
             "wikiId": "Adamant_warhammer"
+        },
+        "cache": {
+            "name": "Addy warhammer",
+            "value": 4120,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2731,
+                "zoom": 1050,
+                "rotation_x": 344,
+                "rotation_y": 456,
+                "offset_x": 3,
+                "offset_y": 3
+            },
+            "wear": {
+                "male": [
+                    542,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    542,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:adamant_2h_sword": {
-        "game_id": 1317,
         "extends": "rs:adamant_weapon_base",
         "examine": "A two handed sword.",
         "weight": 4.082,
-        "groups": ["2h_sword"],
+        "groups": [
+            "2h_sword"
+        ],
         "equipment_data": {
             "equipment_type": "two_handed",
             "offensive_bonuses": {
@@ -376,6 +734,46 @@
         },
         "metadata": {
             "wikiId": "Adamant_2h_sword"
+        },
+        "cache": {
+            "name": "Adamant 2h sword",
+            "value": 6400,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2754,
+                "zoom": 1380,
+                "rotation_x": 204,
+                "rotation_y": 1396,
+                "offset_x": 3,
+                "offset_y": -9
+            },
+            "wear": {
+                "male": [
+                    546,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    546,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ]
+            ],
+            "noted": true
         }
     }
 }

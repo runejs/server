@@ -36,9 +36,7 @@
         "notStarted": "I can start this quest by talking to Sir Romeo."
     },
     "rewards": {
-        "text": [
-            "50 Attack XP"
-        ],
+        "text": ["50 Attack XP"],
         "xp": {
             "attack": 50
         }

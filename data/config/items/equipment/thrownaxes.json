@@ -1,11 +1,16 @@
 {
     "rs:bronze_thrownaxe": {
-        "game_id": 800,
         "examine": "A finely balanced throwing axe.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "bronze_metal", "thrownaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bronze_metal",
+            "thrownaxe"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -53,15 +58,65 @@
                 "launch": 43,
                 "travel": 36
             }
+        },
+        "cache": {
+            "name": "Bronze thrownaxe",
+            "value": 3,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2752,
+                "zoom": 750,
+                "rotation_x": 388,
+                "rotation_y": 208,
+                "offset_x": 1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    5652
+                ],
+                [
+                    57,
+                    5652
+                ]
+            ]
         }
     },
     "rs:iron_thrownaxe": {
-        "game_id": 801,
         "examine": "A finely balanced throwing axe.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "iron_metal", "thrownaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "iron_metal",
+            "thrownaxe"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -109,15 +164,65 @@
                 "launch": 42,
                 "travel": 35
             }
+        },
+        "cache": {
+            "name": "Iron thrownaxe",
+            "value": 7,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2752,
+                "zoom": 750,
+                "rotation_x": 388,
+                "rotation_y": 208,
+                "offset_x": 1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    24
+                ],
+                [
+                    57,
+                    24
+                ]
+            ]
         }
     },
     "rs:steel_thrownaxe": {
-        "game_id": 802,
         "examine": "A finely balanced throwing axe.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "steel_metal", "thrownaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "steel_metal",
+            "thrownaxe"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -165,15 +270,61 @@
                 "launch": 44,
                 "travel": 37
             }
+        },
+        "cache": {
+            "name": "Steel thrownaxe",
+            "value": 26,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2752,
+                "zoom": 750,
+                "rotation_x": 388,
+                "rotation_y": 208,
+                "offset_x": 1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    57,
+                    61
+                ]
+            ]
         }
     },
     "rs:mithril_thrownaxe": {
-        "game_id": 803,
         "examine": "A finely balanced throwing axe.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "mithril_metal", "thrownaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mithril_metal",
+            "thrownaxe"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -221,15 +372,65 @@
                 "launch": 45,
                 "travel": 38
             }
+        },
+        "cache": {
+            "name": "Mithril thrownaxe",
+            "value": 70,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2752,
+                "zoom": 750,
+                "rotation_x": 388,
+                "rotation_y": 208,
+                "offset_x": 1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ],
+                [
+                    57,
+                    43297
+                ]
+            ]
         }
     },
     "rs:adamant_thrownaxe": {
-        "game_id": 804,
         "examine": "A finely balanced throwing axe.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "adamant_metal", "thrownaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal",
+            "thrownaxe"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -277,15 +478,65 @@
                 "launch": 46,
                 "travel": 39
             }
+        },
+        "cache": {
+            "name": "Adamnt thrownaxe",
+            "value": 176,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2752,
+                "zoom": 750,
+                "rotation_x": 388,
+                "rotation_y": 208,
+                "offset_x": 1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ],
+                [
+                    57,
+                    21662
+                ]
+            ]
         }
     },
     "rs:rune_thrownaxe": {
-        "game_id": 805,
         "examine": "A finely balanced throwing axe.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "rune_metal", "thrownaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "rune_metal",
+            "thrownaxe"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -337,6 +588,51 @@
                 "launch": 48,
                 "travel": 41
             }
+        },
+        "cache": {
+            "name": "Rune thrownaxe",
+            "value": 440,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2752,
+                "zoom": 750,
+                "rotation_x": 388,
+                "rotation_y": 208,
+                "offset_x": 1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    545,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    57,
+                    36133
+                ]
+            ]
         }
     }
 }

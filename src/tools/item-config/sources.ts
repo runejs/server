@@ -1,78 +1,86 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'fs';
 import { dirname, join, relative, sep } from 'path';
-import type { ItemConfiguration, ItemPresetConfiguration } from '@engine/config/item-config';
-import { Filestore, type ItemConfig, type ItemStore } from '@runejs/filestore';
+import { type ItemConfiguration, type ItemDetails, type ItemPresetConfiguration, loadItemConfigurations } from '@engine/config/item-config';
+import { ItemRegistry } from '@engine/config/item-registry';
 import type { CacheItem, CacheLookup, ConfiguredEntry, ScanResult, WikiItem, WikiSearchEntry } from './types';
 
 /**
- * The three places an item's facts come from: the game cache, the server's config folder, and the OSRS wiki
- * database. Each is read here and nowhere else, so the commands only compose them.
+ * The places an item's facts come from: the config folder (which, since the import, is also what the client
+ * sees), the registry that gives each key its id, and the OSRS wiki database. Each is read here and nowhere
+ * else, so the commands only compose them.
  */
 
 /**
- * The cache record without its model, colour and rendering tables, which an author never needs to see.
+ * The client-facing facts of a configured item, as the loader resolves them.
  */
-const facts = (item: ItemConfig): CacheItem => ({
+const facts = (item: ItemDetails): CacheItem => ({
     gameId: item.gameId,
-    name: item.name,
+    key: item.key,
+    name: item.definition.name,
     stackable: item.stackable,
-    value: item.value,
+    value: item.definition.value,
     members: item.members,
     tradable: item.tradable,
-    widgetOptions: item.widgetOptions,
-    worldOptions: item.worldOptions,
+    widgetOptions: item.definition.widgetOptions,
+    worldOptions: item.definition.worldOptions,
     bankNoteId: item.bankNoteId,
     bankNoteTemplate: item.bankNoteTemplate,
 });
 
-export class CacheItems implements CacheLookup {
-    private readonly store: ItemStore;
-    private all: CacheItem[] | null = null;
+/**
+ * Every configured item as the server's loader sees it, keyed by id and by key. The registry is read from
+ * disk and never written here: a key the registry has not seen gets a provisional id for this look, and the
+ * server assigns the real one when it boots.
+ */
+export class ConfiguredItems implements CacheLookup {
+    private constructor(
+        public readonly items: { [key: string]: ItemDetails },
+        private readonly byId: Map<number, ItemDetails>,
+        public readonly registry: ItemRegistry,
+    ) {}
 
-    public constructor(cacheDir: string) {
-        // The item archive needs no map keys. An empty table stops the filestore from reading cache/map-keys.json,
-        // which this checkout does not have; the game server passes the xtea regions instead.
-        this.store = new Filestore(cacheDir, { xteas: {} }).configStore.itemStore;
+    public static async load(itemsDir: string, registryPath: string): Promise<ConfiguredItems> {
+        const registry = existsSync(registryPath) ? ItemRegistry.load(registryPath) : new ItemRegistry();
+        const { items } = await loadItemConfigurations(itemsDir, registry);
+        const byId = new Map<number, ItemDetails>();
+        for (const item of Object.values(items)) {
+            byId.set(item.gameId, item);
+        }
+        return new ConfiguredItems(items, byId, registry);
     }
 
     public get(id: number): CacheItem | null {
-        try {
-            const item = this.store.getItem(id);
-            return item && item.name !== null && item.name !== 'null' ? facts(item) : null;
-        } catch {
-            return null;
-        }
+        const item = this.byId.get(id);
+        return item ? facts(item) : null;
+    }
+
+    public byKey(key: string): ItemDetails | null {
+        return this.items[key] ?? this.items[`${key}:0`] ?? null;
     }
 
     public list(): CacheItem[] {
-        if (!this.all) {
-            this.all = this.store
-                .decodeItemStore()
-                .filter(item => item.name !== null && item.name !== 'null')
-                .map(facts);
-        }
-        return this.all;
+        return [...this.byId.values()].sort((a, b) => a.gameId - b.gameId).map(facts);
     }
 
     /**
-     * Case-insensitive substring or regular expression match on the cache name; a numeric query is an id.
+     * Case-insensitive substring or regular expression match on the name or key; a numeric query is an id.
      */
     public search(query: string, limit: number): CacheItem[] {
         if (/^\d+$/.test(query)) {
             const item = this.get(Number(query));
             return item ? [item] : [];
         }
-        let matcher: (name: string) => boolean;
+        let matcher: (text: string) => boolean;
         try {
             const pattern = new RegExp(query, 'i');
-            matcher = name => pattern.test(name);
+            matcher = text => pattern.test(text);
         } catch {
             const needle = query.toLowerCase();
-            matcher = name => name.toLowerCase().includes(needle);
+            matcher = text => text.toLowerCase().includes(needle);
         }
         const hits: CacheItem[] = [];
         for (const item of this.list()) {
-            if (item.name && matcher(item.name)) {
+            if ((item.name && matcher(item.name)) || matcher(item.key)) {
                 hits.push(item);
                 if (hits.length >= limit) {
                     break;
@@ -85,7 +93,7 @@ export class CacheItems implements CacheLookup {
 
 /**
  * JSON has no comments, so a key starting with three underscores is one: `"___animations": "not yet watched"`.
- * The loader skips such a key at the top level (no game_id) and ignores it inside an item, and so does the scan.
+ * The loader skips such a key at the top level and ignores it inside an item, and so does the scan.
  */
 export const isComment = (key: string): boolean => key.startsWith('___');
 
@@ -165,25 +173,18 @@ export class ConfigFolder {
 }
 
 /**
- * Every game id a scan configures, with the keys that claim it. Variations count under `key:suffix`.
+ * Every key a scan defines as an item, variations included as `key:suffix`, with the file it lives in.
  */
-export const gameIdOwners = (scan: ScanResult): Map<number, { key: string; file: string }[]> => {
-    const owners = new Map<number, { key: string; file: string }[]>();
-    const claim = (gameId: number | undefined, key: string, file: string) => {
-        if (gameId === undefined) {
-            return;
-        }
-        const list = owners.get(gameId) ?? [];
-        list.push({ key, file });
-        owners.set(gameId, list);
-    };
-    for (const { key, file, config } of scan.items) {
-        claim(config.game_id, key, file);
-        for (const variation of config.variations ?? []) {
-            claim(variation.game_id, variation.suffix ? `${key}:${variation.suffix}` : key, file);
+export const configuredKeys = (scan: ScanResult): Map<string, ConfiguredEntry> => {
+    const keys = new Map<string, ConfiguredEntry>();
+    for (const entry of scan.items) {
+        keys.set(entry.key, entry);
+        for (const variation of entry.config.variations ?? []) {
+            const key = variation.suffix ? `${entry.key}:${variation.suffix}` : entry.key;
+            keys.set(key, { key, file: entry.file, config: variation, preset: false });
         }
     }
-    return owners;
+    return keys;
 };
 
 const walk = (dir: string): string[] => {
@@ -208,7 +209,7 @@ const INDEX_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 /**
  * The osrsreboxed-db item records, fetched once and kept on disk: an item never changes, the search index is
  * refreshed daily. OSRS shares ids with the 2006-era cache only for items that existed then; the draft checks
- * each id against the cache before trusting it.
+ * each id against the configured items before trusting it.
  */
 export class WikiSource {
     public constructor(

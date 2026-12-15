@@ -9,12 +9,14 @@ import {
     findNpc,
     findQuest,
     findSongIdByRegionId,
+    itemIdentity,
     itemMap,
     musicRegions,
     newPlayerKit,
     npcIdMap,
     widgets,
 } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
 import { equipmentIndex, getEquipmentSlot } from '@engine/config/item-config';
 import type { NpcDetails } from '@engine/config/npc-config';
@@ -32,8 +34,8 @@ import { activeWorld } from '@engine/world';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { questPointsFor } from '@engine/world/actor/player/quest';
+import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
-import { itemIds } from '@engine/world/config/item-ids';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
 import type { TileModifications } from '@engine/world/instances';
@@ -770,10 +772,10 @@ export class Player extends Actor {
             }
 
             if (questData.onComplete.questCompleteWidget.itemId) {
-                const cacheItemData = filestore.configStore.itemStore.getItem(questData.onComplete.questCompleteWidget.itemId);
+                const rewardItem = findItem(questData.onComplete.questCompleteWidget.itemId);
 
-                if (cacheItemData && cacheItemData.model2d.widgetModel) {
-                    this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, cacheItemData.model2d.widgetModel);
+                if (rewardItem?.definition.model2d.widgetModel) {
+                    this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, rewardItem.definition.model2d.widgetModel);
                 }
             } else if (questData.onComplete.questCompleteWidget.modelId) {
                 this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, questData.onComplete.questCompleteWidget.modelId);
@@ -1012,7 +1014,7 @@ export class Player extends Actor {
         }
     }
 
-    public removeFirstItem(item: number | Item): number {
+    public removeFirstItem(item: number | string | Item): number {
         const slot = this.inventory.removeFirst(item);
 
         if (slot === -1) {
@@ -1024,7 +1026,7 @@ export class Player extends Actor {
     }
 
     public hasCoins(amount: number): number {
-        return this.inventory.items.findIndex(item => item !== null && item.itemId === itemIds.coins && item.amount >= amount);
+        return this.inventory.items.findIndex(item => item !== null && item.itemId === gameId('rs:coins') && item.amount >= amount);
     }
 
     public removeItem(slot: number): void {
@@ -1042,7 +1044,7 @@ export class Player extends Actor {
         return true;
     }
 
-    public hasItemOnPerson(item: number | Item): boolean {
+    public hasItemOnPerson(item: number | string | Item): boolean {
         return this.hasItemInInventory(item) || this.isItemEquipped(item);
     }
 
@@ -1600,23 +1602,27 @@ export class Player extends Actor {
         this.firstTimePlayer = firstTimePlayer;
 
         if (!firstTimePlayer) {
-            if (playerSave.savedMetadata) {
-                this.savedMetadata = playerSave.savedMetadata;
+            const items = readSaveItems(playerSave, itemIdentity);
+            for (const lost of items.unmapped) {
+                logger.warn(
+                    `${this.username}: ${lost.from} slot ${lost.slot} holds ${JSON.stringify(lost.saved)}: ${lost.reason}; kept in ${UNMAPPED}.`,
+                );
             }
+            this.savedMetadata = items.savedMetadata;
             if (typeof playerSave.runEnergy === 'number') {
                 this._runEnergy = Math.max(0, Math.min(FULL_RUN_ENERGY, playerSave.runEnergy));
             }
 
             // Existing player logging in
             this.position = new Position(playerSave.position.x, playerSave.position.y, playerSave.position.level);
-            if (playerSave.inventory && playerSave.inventory.length !== 0) {
-                this.inventory.setAll(playerSave.inventory);
+            if (items.inventory.length !== 0) {
+                this.inventory.setAll(items.inventory);
             }
-            if (playerSave.bank && playerSave.bank.length !== 0) {
-                this.bank.setAll(playerSave.bank);
+            if (items.bank.length !== 0) {
+                this.bank.setAll(items.bank);
             }
-            if (playerSave.equipment && playerSave.equipment.length !== 0) {
-                this.equipment.setAll(playerSave.equipment);
+            if (items.equipment.length !== 0) {
+                this.equipment.setAll(items.equipment);
             }
             if (playerSave.skills && playerSave.skills.length !== 0) {
                 this.skills.values = playerSave.skills;

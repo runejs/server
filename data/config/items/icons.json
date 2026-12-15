@@ -1,23 +1,128 @@
 {
     "rs:agility_jump_green": {
-        "game_id": 6518
+        "cache": {
+            "name": "Agility jump",
+            "members": true,
+            "model": {
+                "inventory": 9245,
+                "zoom": 3310,
+                "offset_x": 4,
+                "offset_y": -6
+            },
+            "colours": [
+                [
+                    37824,
+                    17061
+                ]
+            ]
+        }
     },
     "rs:agility_contortion_green": {
-        "game_id": 6520
+        "cache": {
+            "name": "Agility contortion",
+            "members": true,
+            "model": {
+                "inventory": 9244,
+                "zoom": 3100,
+                "offset_x": 28,
+                "offset_y": 38
+            },
+            "colours": [
+                [
+                    37824,
+                    17061
+                ]
+            ]
+        }
     },
     "rs:agility_balance_green": {
-        "game_id": 6519
+        "cache": {
+            "name": "Agility balance",
+            "members": true,
+            "model": {
+                "inventory": 9242,
+                "zoom": 2890,
+                "rotation_x": 80,
+                "rotation_y": 184,
+                "offset_y": -13
+            },
+            "colours": [
+                [
+                    37824,
+                    17061
+                ]
+            ]
+        }
     },
     "rs:agility_climb": {
-        "game_id": 6517
+        "cache": {
+            "name": "Agility climb",
+            "members": true,
+            "model": {
+                "inventory": 9243,
+                "zoom": 3200
+            },
+            "colours": [
+                [
+                    37824,
+                    7104
+                ]
+            ]
+        }
     },
     "rs:agility_jump_yellow": {
-        "game_id": 6514
+        "cache": {
+            "name": "Agility jump",
+            "members": true,
+            "model": {
+                "inventory": 9245,
+                "zoom": 3310,
+                "offset_x": 4,
+                "offset_y": -6
+            },
+            "colours": [
+                [
+                    37824,
+                    7104
+                ]
+            ]
+        }
     },
     "rs:agility_contortion_yellow": {
-        "game_id": 6516
+        "cache": {
+            "name": "Agility contortion",
+            "members": true,
+            "model": {
+                "inventory": 9244,
+                "zoom": 3100,
+                "offset_x": 28,
+                "offset_y": 38
+            },
+            "colours": [
+                [
+                    37824,
+                    7104
+                ]
+            ]
+        }
     },
     "rs:agility_balance_yellow": {
-        "game_id": 6515
+        "cache": {
+            "name": "Agility balance",
+            "members": true,
+            "model": {
+                "inventory": 9242,
+                "zoom": 2890,
+                "rotation_x": 80,
+                "rotation_y": 184,
+                "offset_y": -13
+            },
+            "colours": [
+                [
+                    37824,
+                    7104
+                ]
+            ]
+        }
     }
 }

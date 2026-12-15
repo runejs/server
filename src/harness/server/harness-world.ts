@@ -11,7 +11,9 @@ import { IntervalTickDriver, ManualTickDriver, type TickDriver } from '@engine/w
 import { World } from '@engine/world/world';
 import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
+import { launchUpdateServer } from '@server/update/update-server';
 import { freePort } from '../util/ports';
+import { serverCacheDir } from '../client/client-cache';
 
 export interface HarnessWorldOptions {
     /**
@@ -31,6 +33,16 @@ export interface HarnessWorldOptions {
      * Where the login and update servers' output goes. Defaults to being discarded.
      */
     log?: (line: string) => void;
+    /**
+     * The server's data directory. Defaults to the checkout's `data/`; a test that changes items points this at a
+     * copy, so the checked-in files and registry are never written.
+     */
+    dataDir?: string;
+    /**
+     * Where the cache built from config goes. Defaults to `.harness/build`, shared by every scene, since an
+     * unchanged config rebuilds nothing.
+     */
+    builtCacheDir?: string;
 }
 
 export interface HarnessWorld {
@@ -46,6 +58,8 @@ export interface HarnessWorld {
     readonly adminPort: number | null;
     readonly workDir: string;
     readonly saveDir: string;
+    /** The cache the update server serves and the client is given. */
+    readonly builtCacheDir: string;
     close(): Promise<void>;
 }
 
@@ -56,11 +70,9 @@ const CHILD_START_TIMEOUT_MS = 20000;
  * Starts a child process running one of the packaged servers against the harness config directory, and resolves
  * once it reports that it is listening.
  */
-const launchPackagedServer = (name: 'login' | 'update', configDir: string, log: (line: string) => void): Promise<ChildProcess> =>
+const launchPackagedServer = (name: 'login', configDir: string, log: (line: string) => void): Promise<ChildProcess> =>
     new Promise((resolvePromise, reject) => {
-        const packageName = name === 'login' ? '@runejs/login-server' : '@runejs/update-server';
-        const fn = name === 'login' ? 'launchLoginServer' : 'launchUpdateServer';
-        const child = spawn(process.execPath, ['-e', `require('${packageName}').${fn}(${JSON.stringify(configDir)})`], {
+        const child = spawn(process.execPath, ['-e', `require('@runejs/login-server').launchLoginServer(${JSON.stringify(configDir)})`], {
             cwd: SERVER_ROOT,
             stdio: ['ignore', 'pipe', 'pipe'],
         });
@@ -132,10 +144,13 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
     const [gamePort, loginPort, updatePort] = await Promise.all([freePort(), freePort(), freePort()]);
 
     const baseConfig = JSON.parse(readFileSync(join(SERVER_ROOT, 'config', 'server-config.example.json'), 'utf8'));
+    const builtCacheDir = resolve(options.builtCacheDir ?? join(SERVER_ROOT, '.harness', 'build'));
     const config = {
         ...baseConfig,
         configDir,
-        cacheDir: join(SERVER_ROOT, 'cache'),
+        cacheDir: serverCacheDir(),
+        builtCacheDir,
+        dataDir: resolve(options.dataDir ?? join(SERVER_ROOT, 'data')),
         host: '127.0.0.1',
         port: gamePort,
         loginServerHost: '127.0.0.1',
@@ -150,16 +165,18 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
     writeFileSync(join(configDir, 'server-config.json'), JSON.stringify(config, null, 4));
     copyFileSync(join(SERVER_ROOT, 'config', 'file-names.properties'), join(configDir, 'file-names.properties'));
 
-    const [loginServer, updateServer] = await Promise.all([
-        launchPackagedServer('login', configDir, log),
-        launchPackagedServer('update', configDir, log),
-    ]);
+    // Loading the configuration builds the cache; the update server serves it, so it starts afterwards.
+    if (!(await setupConfig(configDir))) {
+        throw new Error('The harness server configuration could not be loaded.');
+    }
+
+    const loginServer = await launchPackagedServer('login', configDir, log);
+    // The update server is the server's own module, so it runs in this process against the cache just built.
+    const { server: updateServer } = launchUpdateServer(configDir);
+    const stopUpdateServer = () => new Promise<void>(resolvePromise => updateServer.close(() => resolvePromise()));
 
     let gateway: Server | null = null;
     try {
-        if (!(await setupConfig(configDir))) {
-            throw new Error('The harness server configuration could not be loaded.');
-        }
         await loadPackets();
         seedRandom(options.seed);
 
@@ -178,6 +195,7 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
             adminPort,
             workDir,
             saveDir,
+            builtCacheDir,
             close: async () => {
                 world.shutdown();
                 unseedRandom();
@@ -185,13 +203,13 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
                     new Promise<void>(resolvePromise => gateway!.close(() => resolvePromise())),
                     admin ? new Promise<void>(resolvePromise => admin.close(() => resolvePromise())) : Promise.resolve(),
                     stopChild(loginServer),
-                    stopChild(updateServer),
+                    stopUpdateServer(),
                 ]);
             },
         };
     } catch (error) {
         gateway?.close();
-        await Promise.all([stopChild(loginServer), stopChild(updateServer)]);
+        await Promise.all([stopChild(loginServer), stopUpdateServer()]);
         throw error;
     }
 };

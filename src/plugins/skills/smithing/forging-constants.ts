@@ -1,5 +1,5 @@
-import { itemIds } from '@engine/world/config/item-ids';
 import type { Smithable } from '@plugins/skills/smithing/forging-types';
+import { gameId } from '@engine/config/item-keys';
 
 export const anvilIds: number[] = [2782, 2783, 4306, 6150];
 
@@ -7,12 +7,12 @@ export const anvilIds: number[] = [2782, 2783, 4306, 6150];
  * Map bars and levels.
  */
 export const bars: Map<number, number> = new Map<number, number>([
-    [itemIds.bars.bronze, 1],
-    [itemIds.bars.iron, 15],
-    [itemIds.bars.steel, 30],
-    [itemIds.bars.mithril, 50],
-    [itemIds.bars.adamantite, 70],
-    [itemIds.bars.runite, 85],
+    [gameId('rs:bronze_bar'), 1],
+    [gameId('rs:iron_bar'), 15],
+    [gameId('rs:steel_bar'), 30],
+    [gameId('rs:mithril_bar'), 50],
+    [gameId('rs:adamantite_bar'), 70],
+    [gameId('rs:runite_bar'), 85],
 ]);
 
 export const smithables: Map<string, Map<string, Smithable>> = new Map<string, Map<string, Smithable>>([
@@ -24,8 +24,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 1,
                     experience: 12.5,
-                    item: { itemId: itemIds.daggers.bronze, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.bronze, amount: 1 },
+                    item: { itemId: gameId('rs:bronze_dagger'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:bronze_bar'), amount: 1 },
                 },
             ],
             [
@@ -33,8 +33,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 15,
                     experience: 25,
-                    item: { itemId: itemIds.daggers.iron, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.iron, amount: 1 },
+                    item: { itemId: gameId('rs:iron_dagger'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:iron_bar'), amount: 1 },
                 },
             ],
             [
@@ -42,8 +42,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 30,
                     experience: 37.5,
-                    item: { itemId: itemIds.daggers.steel, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.steel, amount: 1 },
+                    item: { itemId: gameId('rs:steel_dagger'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:steel_bar'), amount: 1 },
                 },
             ],
             [
@@ -51,8 +51,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 50,
                     experience: 50,
-                    item: { itemId: itemIds.daggers.mithril, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.mithril, amount: 1 },
+                    item: { itemId: gameId('rs:mithril_dagger'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:mithril_bar'), amount: 1 },
                 },
             ],
             [
@@ -60,8 +60,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 70,
                     experience: 62.5,
-                    item: { itemId: itemIds.daggers.adamant, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.adamantite, amount: 1 },
+                    item: { itemId: gameId('rs:adamant_dagger'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:adamantite_bar'), amount: 1 },
                 },
             ],
             [
@@ -69,8 +69,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 85,
                     experience: 75,
-                    item: { itemId: itemIds.daggers.rune, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.runite, amount: 1 },
+                    item: { itemId: gameId('rs:rune_dagger'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:runite_bar'), amount: 1 },
                 },
             ],
         ]),
@@ -83,8 +83,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 1,
                     experience: 12.5,
-                    item: { itemId: itemIds.axes.bronze, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.bronze, amount: 1 },
+                    item: { itemId: gameId('rs:bronze_axe'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:bronze_bar'), amount: 1 },
                 },
             ],
             [
@@ -92,8 +92,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 16,
                     experience: 25,
-                    item: { itemId: itemIds.axes.iron, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.iron, amount: 1 },
+                    item: { itemId: gameId('rs:iron_battleaxe'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:iron_bar'), amount: 1 },
                 },
             ],
             [
@@ -101,8 +101,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 31,
                     experience: 37.5,
-                    item: { itemId: itemIds.axes.steel, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.steel, amount: 1 },
+                    item: { itemId: gameId('rs:steel_battleaxe'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:steel_bar'), amount: 1 },
                 },
             ],
             [
@@ -110,8 +110,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 51,
                     experience: 50,
-                    item: { itemId: itemIds.axes.mithril, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.mithril, amount: 1 },
+                    item: { itemId: gameId('rs:mithril_axe'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:mithril_bar'), amount: 1 },
                 },
             ],
             [
@@ -119,8 +119,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 71,
                     experience: 62.5,
-                    item: { itemId: itemIds.axes.adamantite, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.adamantite, amount: 1 },
+                    item: { itemId: gameId('rs:adamant_axe'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:adamantite_bar'), amount: 1 },
                 },
             ],
             [
@@ -128,8 +128,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 86,
                     experience: 75,
-                    item: { itemId: itemIds.axes.runite, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.runite, amount: 1 },
+                    item: { itemId: gameId('rs:rune_axe'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:runite_bar'), amount: 1 },
                 },
             ],
         ]),
@@ -142,8 +142,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 2,
                     experience: 12.5,
-                    item: { itemId: itemIds.maces.bronze, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.bronze, amount: 1 },
+                    item: { itemId: gameId('rs:bronze_mace'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:bronze_bar'), amount: 1 },
                 },
             ],
             [
@@ -151,8 +151,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 17,
                     experience: 25,
-                    item: { itemId: itemIds.maces.iron, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.iron, amount: 1 },
+                    item: { itemId: gameId('rs:iron_mace'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:iron_bar'), amount: 1 },
                 },
             ],
             [
@@ -160,8 +160,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 32,
                     experience: 37.5,
-                    item: { itemId: itemIds.maces.steel, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.steel, amount: 1 },
+                    item: { itemId: gameId('rs:steel_mace'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:steel_bar'), amount: 1 },
                 },
             ],
             [
@@ -169,8 +169,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 52,
                     experience: 50,
-                    item: { itemId: itemIds.maces.mithril, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.mithril, amount: 1 },
+                    item: { itemId: gameId('rs:mithril_mace'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:mithril_bar'), amount: 1 },
                 },
             ],
             [
@@ -178,8 +178,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 72,
                     experience: 62.5,
-                    item: { itemId: itemIds.maces.adamantite, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.adamantite, amount: 1 },
+                    item: { itemId: gameId('rs:adamant_mace'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:adamantite_bar'), amount: 1 },
                 },
             ],
             [
@@ -187,8 +187,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 87,
                     experience: 75,
-                    item: { itemId: itemIds.maces.runite, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.runite, amount: 1 },
+                    item: { itemId: gameId('rs:rune_mace'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:runite_bar'), amount: 1 },
                 },
             ],
         ]),
@@ -201,8 +201,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 3,
                     experience: 12.5,
-                    item: { itemId: itemIds.mediumHelmets.bronze, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.bronze, amount: 1 },
+                    item: { itemId: gameId('rs:bronze_med_helm'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:bronze_bar'), amount: 1 },
                 },
             ],
             [
@@ -210,8 +210,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 18,
                     experience: 25,
-                    item: { itemId: itemIds.mediumHelmets.iron, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.iron, amount: 1 },
+                    item: { itemId: gameId('rs:iron_med_helm'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:iron_bar'), amount: 1 },
                 },
             ],
             [
@@ -219,8 +219,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 33,
                     experience: 37.5,
-                    item: { itemId: itemIds.mediumHelmets.steel, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.steel, amount: 1 },
+                    item: { itemId: gameId('rs:steel_med_helm'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:steel_bar'), amount: 1 },
                 },
             ],
             [
@@ -228,8 +228,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 53,
                     experience: 50,
-                    item: { itemId: itemIds.mediumHelmets.mithril, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.mithril, amount: 1 },
+                    item: { itemId: gameId('rs:mithril_med_helm'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:mithril_bar'), amount: 1 },
                 },
             ],
             [
@@ -237,8 +237,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 73,
                     experience: 62.5,
-                    item: { itemId: itemIds.mediumHelmets.adamantite, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.adamantite, amount: 1 },
+                    item: { itemId: gameId('rs:adamant_med_helm'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:adamantite_bar'), amount: 1 },
                 },
             ],
             [
@@ -246,8 +246,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 88,
                     experience: 75,
-                    item: { itemId: itemIds.mediumHelmets.runite, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.runite, amount: 1 },
+                    item: { itemId: gameId('rs:rune_med_helm'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:runite_bar'), amount: 1 },
                 },
             ],
         ]),
@@ -260,8 +260,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 3,
                     experience: 12.5,
-                    item: { itemId: itemIds.bolts.bronze, amount: 15 },
-                    ingredient: { itemId: itemIds.bars.bronze, amount: 1 },
+                    item: { itemId: gameId('rs:bronze_bolt'), amount: 15 },
+                    ingredient: { itemId: gameId('rs:bronze_bar'), amount: 1 },
                 },
             ],
             [
@@ -269,8 +269,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 18,
                     experience: 25,
-                    item: { itemId: itemIds.bolts.iron, amount: 15 },
-                    ingredient: { itemId: itemIds.bars.iron, amount: 1 },
+                    item: { itemId: gameId('rs:iron_bolt'), amount: 15 },
+                    ingredient: { itemId: gameId('rs:iron_bar'), amount: 1 },
                 },
             ],
             [
@@ -278,8 +278,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 33,
                     experience: 37.5,
-                    item: { itemId: itemIds.bolts.steel, amount: 15 },
-                    ingredient: { itemId: itemIds.bars.steel, amount: 1 },
+                    item: { itemId: gameId('rs:steel_bolt'), amount: 15 },
+                    ingredient: { itemId: gameId('rs:steel_bar'), amount: 1 },
                 },
             ],
             [
@@ -287,8 +287,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 53,
                     experience: 50,
-                    item: { itemId: itemIds.bolts.mithril, amount: 15 },
-                    ingredient: { itemId: itemIds.bars.mithril, amount: 1 },
+                    item: { itemId: gameId('rs:mithril_bolt'), amount: 15 },
+                    ingredient: { itemId: gameId('rs:mithril_bar'), amount: 1 },
                 },
             ],
             [
@@ -296,8 +296,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 73,
                     experience: 62.5,
-                    item: { itemId: itemIds.bolts.adamantite, amount: 15 },
-                    ingredient: { itemId: itemIds.bars.adamantite, amount: 1 },
+                    item: { itemId: gameId('rs:adamant_bolt'), amount: 15 },
+                    ingredient: { itemId: gameId('rs:adamantite_bar'), amount: 1 },
                 },
             ],
             [
@@ -305,8 +305,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 88,
                     experience: 75,
-                    item: { itemId: itemIds.bolts.runite, amount: 15 },
-                    ingredient: { itemId: itemIds.bars.runite, amount: 1 },
+                    item: { itemId: gameId('rs:runite_bolt'), amount: 15 },
+                    ingredient: { itemId: gameId('rs:runite_bar'), amount: 1 },
                 },
             ],
         ]),
@@ -319,8 +319,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 4,
                     experience: 12.5,
-                    item: { itemId: itemIds.swords.bronze, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.bronze, amount: 1 },
+                    item: { itemId: gameId('rs:bronze_sword'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:bronze_bar'), amount: 1 },
                 },
             ],
             [
@@ -328,8 +328,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 19,
                     experience: 25,
-                    item: { itemId: itemIds.swords.iron, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.iron, amount: 1 },
+                    item: { itemId: gameId('rs:iron_sword'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:iron_bar'), amount: 1 },
                 },
             ],
             [
@@ -337,8 +337,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 34,
                     experience: 37.5,
-                    item: { itemId: itemIds.swords.steel, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.steel, amount: 1 },
+                    item: { itemId: gameId('rs:steel_sword'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:steel_bar'), amount: 1 },
                 },
             ],
             [
@@ -346,8 +346,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 54,
                     experience: 50,
-                    item: { itemId: itemIds.swords.mithril, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.mithril, amount: 1 },
+                    item: { itemId: gameId('rs:mithril_sword'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:mithril_bar'), amount: 1 },
                 },
             ],
             [
@@ -355,8 +355,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 74,
                     experience: 62.5,
-                    item: { itemId: itemIds.swords.adamantite, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.adamantite, amount: 1 },
+                    item: { itemId: gameId('rs:adamant_sword'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:adamantite_bar'), amount: 1 },
                 },
             ],
             [
@@ -364,8 +364,8 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                 {
                     level: 89,
                     experience: 75,
-                    item: { itemId: itemIds.swords.runite, amount: 1 },
-                    ingredient: { itemId: itemIds.bars.runite, amount: 1 },
+                    item: { itemId: gameId('rs:rune_sword'), amount: 1 },
+                    ingredient: { itemId: gameId('rs:runite_bar'), amount: 1 },
                 },
             ],
         ]),
@@ -379,11 +379,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 4,
                     experience: 12.5,
                     item: {
-                        itemId: itemIds.dartTips.bronze,
+                        itemId: gameId('rs:bronze_dart_tip'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 1,
                     },
                 },
@@ -394,11 +394,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 19,
                     experience: 25,
                     item: {
-                        itemId: itemIds.dartTips.iron,
+                        itemId: gameId('rs:iron_dart_tip'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 1,
                     },
                 },
@@ -409,11 +409,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 34,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.dartTips.steel,
+                        itemId: gameId('rs:steel_dart_tip'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 1,
                     },
                 },
@@ -424,11 +424,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 54,
                     experience: 50,
                     item: {
-                        itemId: itemIds.dartTips.mithril,
+                        itemId: gameId('rs:mithril_dart_tip'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 1,
                     },
                 },
@@ -439,11 +439,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 74,
                     experience: 62.5,
                     item: {
-                        itemId: itemIds.dartTips.adamantite,
+                        itemId: gameId('rs:adamant_dart_tip'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 1,
                     },
                 },
@@ -454,11 +454,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 89,
                     experience: 75,
                     item: {
-                        itemId: itemIds.dartTips.runite,
+                        itemId: gameId('rs:rune_dart_tip'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 1,
                     },
                 },
@@ -474,11 +474,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 4,
                     experience: 12.5,
                     item: {
-                        itemId: itemIds.nails.bronze,
+                        itemId: gameId('rs:bronze_nails'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 1,
                     },
                 },
@@ -489,11 +489,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 19,
                     experience: 25,
                     item: {
-                        itemId: itemIds.nails.iron,
+                        itemId: gameId('rs:iron_nails'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 1,
                     },
                 },
@@ -504,11 +504,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 34,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.nails.steel,
+                        itemId: gameId('rs:steel_nails'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 1,
                     },
                 },
@@ -519,11 +519,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 54,
                     experience: 50,
                     item: {
-                        itemId: itemIds.nails.mithril,
+                        itemId: gameId('rs:mithril_nails'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 1,
                     },
                 },
@@ -534,11 +534,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 74,
                     experience: 62.5,
                     item: {
-                        itemId: itemIds.nails.adamantite,
+                        itemId: gameId('rs:adamantite_nails'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 1,
                     },
                 },
@@ -549,11 +549,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 89,
                     experience: 75,
                     item: {
-                        itemId: itemIds.nails.runite,
+                        itemId: gameId('rs:rune_nails'),
                         amount: 10,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 1,
                     },
                 },
@@ -569,11 +569,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 5,
                     experience: 25,
                     item: {
-                        itemId: itemIds.scimitars.bronze,
+                        itemId: gameId('rs:bronze_scimitar'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 2,
                     },
                 },
@@ -584,11 +584,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 20,
                     experience: 50,
                     item: {
-                        itemId: itemIds.scimitars.iron,
+                        itemId: gameId('rs:iron_scimitar'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 2,
                     },
                 },
@@ -599,11 +599,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 35,
                     experience: 75,
                     item: {
-                        itemId: itemIds.scimitars.steel,
+                        itemId: gameId('rs:steel_scimitar'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 2,
                     },
                 },
@@ -614,11 +614,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 55,
                     experience: 100,
                     item: {
-                        itemId: itemIds.scimitars.mithril,
+                        itemId: gameId('rs:mithril_scimitar'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 2,
                     },
                 },
@@ -629,11 +629,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 75,
                     experience: 125,
                     item: {
-                        itemId: itemIds.scimitars.adamantite,
+                        itemId: gameId('rs:adamant_scimitar'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 2,
                     },
                 },
@@ -644,11 +644,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 90,
                     experience: 150,
                     item: {
-                        itemId: itemIds.scimitars.runite,
+                        itemId: gameId('rs:rune_scimitar'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 2,
                     },
                 },
@@ -664,11 +664,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 5,
                     experience: 25,
                     item: {
-                        itemId: itemIds.spears.bronze,
+                        itemId: gameId('rs:bronze_spear'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 1,
                     },
                 },
@@ -679,11 +679,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 20,
                     experience: 25,
                     item: {
-                        itemId: itemIds.spears.iron,
+                        itemId: gameId('rs:iron_spear'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 1,
                     },
                 },
@@ -694,11 +694,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 35,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.spears.steel,
+                        itemId: gameId('rs:steel_spear'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 1,
                     },
                 },
@@ -709,11 +709,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 55,
                     experience: 50,
                     item: {
-                        itemId: itemIds.spears.mithril,
+                        itemId: gameId('rs:mithril_spear'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 1,
                     },
                 },
@@ -724,11 +724,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 75,
                     experience: 62.5,
                     item: {
-                        itemId: itemIds.spears.adamantite,
+                        itemId: gameId('rs:adamant_spear'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 1,
                     },
                 },
@@ -739,11 +739,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 90,
                     experience: 75,
                     item: {
-                        itemId: itemIds.spears.runite,
+                        itemId: gameId('rs:rune_spear'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 1,
                     },
                 },
@@ -759,11 +759,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 5,
                     experience: 12.5,
                     item: {
-                        itemId: itemIds.arrowTips.bronze,
+                        itemId: gameId('rs:bronze_arrowtips'),
                         amount: 15,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 1,
                     },
                 },
@@ -774,11 +774,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 20,
                     experience: 25,
                     item: {
-                        itemId: itemIds.arrowTips.iron,
+                        itemId: gameId('rs:iron_arrowtips'),
                         amount: 15,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 1,
                     },
                 },
@@ -789,11 +789,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 35,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.arrowTips.steel,
+                        itemId: gameId('rs:steel_arrowtips'),
                         amount: 15,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 1,
                     },
                 },
@@ -804,11 +804,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 55,
                     experience: 50,
                     item: {
-                        itemId: itemIds.arrowTips.mithril,
+                        itemId: gameId('rs:mithril_arrowtips'),
                         amount: 15,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 1,
                     },
                 },
@@ -819,11 +819,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 75,
                     experience: 62.5,
                     item: {
-                        itemId: itemIds.arrowTips.adamantite,
+                        itemId: gameId('rs:adamant_arrowtips'),
                         amount: 15,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 1,
                     },
                 },
@@ -834,11 +834,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 90,
                     experience: 75,
                     item: {
-                        itemId: itemIds.arrowTips.runite,
+                        itemId: gameId('rs:rune_arrowtips'),
                         amount: 15,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 1,
                     },
                 },
@@ -854,11 +854,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 6,
                     experience: 12.5,
                     item: {
-                        itemId: itemIds.limbs.bronze,
+                        itemId: gameId('rs:bronze_limbs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 1,
                     },
                 },
@@ -869,11 +869,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 23,
                     experience: 25,
                     item: {
-                        itemId: itemIds.limbs.iron,
+                        itemId: gameId('rs:iron_limbs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 1,
                     },
                 },
@@ -884,11 +884,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 36,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.limbs.steel,
+                        itemId: gameId('rs:steel_limbs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 1,
                     },
                 },
@@ -899,11 +899,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 56,
                     experience: 50,
                     item: {
-                        itemId: itemIds.limbs.mithril,
+                        itemId: gameId('rs:mithril_limbs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 1,
                     },
                 },
@@ -914,11 +914,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 76,
                     experience: 62.5,
                     item: {
-                        itemId: itemIds.limbs.adamantite,
+                        itemId: gameId('rs:adamantite_limbs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 1,
                     },
                 },
@@ -929,11 +929,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 91,
                     experience: 75,
                     item: {
-                        itemId: itemIds.limbs.runite,
+                        itemId: gameId('rs:runite_limbs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 1,
                     },
                 },
@@ -949,11 +949,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 6,
                     experience: 25,
                     item: {
-                        itemId: itemIds.longswords.bronze,
+                        itemId: gameId('rs:bronze_longsword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 2,
                     },
                 },
@@ -964,11 +964,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 21,
                     experience: 50,
                     item: {
-                        itemId: itemIds.longswords.iron,
+                        itemId: gameId('rs:iron_longsword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 2,
                     },
                 },
@@ -979,11 +979,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 36,
                     experience: 75,
                     item: {
-                        itemId: itemIds.longswords.steel,
+                        itemId: gameId('rs:steel_longsword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 2,
                     },
                 },
@@ -994,11 +994,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 56,
                     experience: 100,
                     item: {
-                        itemId: itemIds.longswords.mithril,
+                        itemId: gameId('rs:mithril_longsword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 2,
                     },
                 },
@@ -1009,11 +1009,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 76,
                     experience: 125,
                     item: {
-                        itemId: itemIds.longswords.adamantite,
+                        itemId: gameId('rs:adamant_longsword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 2,
                     },
                 },
@@ -1024,11 +1024,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 91,
                     experience: 150,
                     item: {
-                        itemId: itemIds.longswords.runite,
+                        itemId: gameId('rs:rune_longsword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 2,
                     },
                 },
@@ -1044,11 +1044,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 7,
                     experience: 25,
                     item: {
-                        itemId: itemIds.fullHelmets.bronze,
+                        itemId: gameId('rs:bronze_full_helm'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 2,
                     },
                 },
@@ -1059,11 +1059,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 22,
                     experience: 50,
                     item: {
-                        itemId: itemIds.fullHelmets.iron,
+                        itemId: gameId('rs:iron_full_helm'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 2,
                     },
                 },
@@ -1074,11 +1074,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 37,
                     experience: 75,
                     item: {
-                        itemId: itemIds.fullHelmets.steel,
+                        itemId: gameId('rs:steel_full_helm'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 2,
                     },
                 },
@@ -1089,11 +1089,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 57,
                     experience: 100,
                     item: {
-                        itemId: itemIds.fullHelmets.mithril,
+                        itemId: gameId('rs:mithril_full_helm'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 2,
                     },
                 },
@@ -1104,11 +1104,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 77,
                     experience: 125,
                     item: {
-                        itemId: itemIds.fullHelmets.adamantite,
+                        itemId: gameId('rs:adamant_full_helm'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 2,
                     },
                 },
@@ -1119,11 +1119,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 92,
                     experience: 150,
                     item: {
-                        itemId: itemIds.fullHelmets.runite,
+                        itemId: gameId('rs:rune_full_helm'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 2,
                     },
                 },
@@ -1139,11 +1139,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 37,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.throwingKnives.steel,
+                        itemId: gameId('rs:steel_knife'),
                         amount: 5,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 1,
                     },
                 },
@@ -1154,11 +1154,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 57,
                     experience: 50,
                     item: {
-                        itemId: itemIds.throwingKnives.mithril,
+                        itemId: gameId('rs:mithril_knife'),
                         amount: 5,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 1,
                     },
                 },
@@ -1169,11 +1169,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 77,
                     experience: 62.5,
                     item: {
-                        itemId: itemIds.throwingKnives.adamantite,
+                        itemId: gameId('rs:adamant_knife'),
                         amount: 5,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 1,
                     },
                 },
@@ -1184,11 +1184,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 92,
                     experience: 75,
                     item: {
-                        itemId: itemIds.throwingKnives.runite,
+                        itemId: gameId('rs:rune_knife'),
                         amount: 5,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 1,
                     },
                 },
@@ -1204,11 +1204,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 8,
                     experience: 25,
                     item: {
-                        itemId: itemIds.squareShields.bronze,
+                        itemId: gameId('rs:bronze_sq_shield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 2,
                     },
                 },
@@ -1219,11 +1219,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 23,
                     experience: 50,
                     item: {
-                        itemId: itemIds.squareShields.iron,
+                        itemId: gameId('rs:iron_sq_shield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 2,
                     },
                 },
@@ -1234,11 +1234,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 38,
                     experience: 75,
                     item: {
-                        itemId: itemIds.squareShields.steel,
+                        itemId: gameId('rs:steel_sq_shield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 2,
                     },
                 },
@@ -1249,11 +1249,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 58,
                     experience: 100,
                     item: {
-                        itemId: itemIds.squareShields.mithril,
+                        itemId: gameId('rs:mithril_sq_shield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 2,
                     },
                 },
@@ -1264,11 +1264,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 78,
                     experience: 125,
                     item: {
-                        itemId: itemIds.squareShields.adamantite,
+                        itemId: gameId('rs:adamant_sq_shield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 2,
                     },
                 },
@@ -1279,11 +1279,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 93,
                     experience: 150,
                     item: {
-                        itemId: itemIds.squareShields.runite,
+                        itemId: gameId('rs:rune_sq_shield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 2,
                     },
                 },
@@ -1299,11 +1299,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 9,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.warhammers.bronze,
+                        itemId: gameId('rs:bronze_warhammer'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 3,
                     },
                 },
@@ -1314,11 +1314,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 24,
                     experience: 75,
                     item: {
-                        itemId: itemIds.warhammers.iron,
+                        itemId: gameId('rs:iron_warhammer'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 3,
                     },
                 },
@@ -1329,11 +1329,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 39,
                     experience: 112.5,
                     item: {
-                        itemId: itemIds.warhammers.steel,
+                        itemId: gameId('rs:steel_warhammer'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 3,
                     },
                 },
@@ -1344,11 +1344,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 59,
                     experience: 150,
                     item: {
-                        itemId: itemIds.warhammers.mithril,
+                        itemId: gameId('rs:mithril_warhammer'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 3,
                     },
                 },
@@ -1359,11 +1359,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 79,
                     experience: 187.5,
                     item: {
-                        itemId: itemIds.warhammers.adamantite,
+                        itemId: gameId('rs:adamant_warhammer'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 3,
                     },
                 },
@@ -1374,11 +1374,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 94,
                     experience: 225,
                     item: {
-                        itemId: itemIds.warhammers.runite,
+                        itemId: gameId('rs:rune_warhammer'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 3,
                     },
                 },
@@ -1394,11 +1394,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 9,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.battleAxes.bronze,
+                        itemId: gameId('rs:bronze_battleaxe'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 3,
                     },
                 },
@@ -1409,11 +1409,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 24,
                     experience: 75,
                     item: {
-                        itemId: itemIds.battleAxes.iron,
+                        itemId: gameId('rs:iron_battleaxe'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 3,
                     },
                 },
@@ -1424,11 +1424,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 39,
                     experience: 112.5,
                     item: {
-                        itemId: itemIds.battleAxes.steel,
+                        itemId: gameId('rs:steel_battleaxe'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 3,
                     },
                 },
@@ -1439,11 +1439,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 59,
                     experience: 150,
                     item: {
-                        itemId: itemIds.battleAxes.mithril,
+                        itemId: gameId('rs:mithril_battleaxe'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 3,
                     },
                 },
@@ -1454,11 +1454,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 79,
                     experience: 187.5,
                     item: {
-                        itemId: itemIds.battleAxes.adamantite,
+                        itemId: gameId('rs:adamant_battleaxe'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 3,
                     },
                 },
@@ -1469,11 +1469,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 94,
                     experience: 225,
                     item: {
-                        itemId: itemIds.battleAxes.runite,
+                        itemId: gameId('rs:rune_battleaxe'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 3,
                     },
                 },
@@ -1489,11 +1489,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 11,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.chainbodies.bronze,
+                        itemId: gameId('rs:bronze_chainbody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 3,
                     },
                 },
@@ -1504,11 +1504,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 26,
                     experience: 75,
                     item: {
-                        itemId: itemIds.chainbodies.iron,
+                        itemId: gameId('rs:iron_chainbody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 3,
                     },
                 },
@@ -1519,11 +1519,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 41,
                     experience: 112.5,
                     item: {
-                        itemId: itemIds.chainbodies.steel,
+                        itemId: gameId('rs:steel_chainbody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 3,
                     },
                 },
@@ -1534,11 +1534,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 61,
                     experience: 150,
                     item: {
-                        itemId: itemIds.chainbodies.mithril,
+                        itemId: gameId('rs:mithril_chainbody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 3,
                     },
                 },
@@ -1549,11 +1549,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 81,
                     experience: 187.5,
                     item: {
-                        itemId: itemIds.chainbodies.adamantite,
+                        itemId: gameId('rs:adamant_chainbody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 3,
                     },
                 },
@@ -1564,11 +1564,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 96,
                     experience: 225,
                     item: {
-                        itemId: itemIds.chainbodies.runite,
+                        itemId: gameId('rs:rune_chainbody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 3,
                     },
                 },
@@ -1584,11 +1584,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 12,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.kiteshields.bronze,
+                        itemId: gameId('rs:bronze_kiteshield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 3,
                     },
                 },
@@ -1599,11 +1599,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 27,
                     experience: 75,
                     item: {
-                        itemId: itemIds.kiteshields.iron,
+                        itemId: gameId('rs:iron_kiteshield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 3,
                     },
                 },
@@ -1614,11 +1614,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 42,
                     experience: 112.5,
                     item: {
-                        itemId: itemIds.kiteshields.steel,
+                        itemId: gameId('rs:steel_kiteshield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 3,
                     },
                 },
@@ -1629,11 +1629,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 62,
                     experience: 150,
                     item: {
-                        itemId: itemIds.kiteshields.mithril,
+                        itemId: gameId('rs:mithril_kiteshield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 3,
                     },
                 },
@@ -1644,11 +1644,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 82,
                     experience: 187.5,
                     item: {
-                        itemId: itemIds.kiteshields.adamantite,
+                        itemId: gameId('rs:adamant_kiteshield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 3,
                     },
                 },
@@ -1659,11 +1659,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 97,
                     experience: 225,
                     item: {
-                        itemId: itemIds.kiteshields.runite,
+                        itemId: gameId('rs:rune_kiteshield'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 3,
                     },
                 },
@@ -1679,11 +1679,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 13,
                     experience: 25,
                     item: {
-                        itemId: itemIds.claws.bronze,
+                        itemId: gameId('rs:bronze_claws'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 2,
                     },
                 },
@@ -1694,11 +1694,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 28,
                     experience: 50,
                     item: {
-                        itemId: itemIds.claws.iron,
+                        itemId: gameId('rs:iron_claws'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 2,
                     },
                 },
@@ -1709,11 +1709,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 43,
                     experience: 75,
                     item: {
-                        itemId: itemIds.claws.steel,
+                        itemId: gameId('rs:steel_claws'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 2,
                     },
                 },
@@ -1724,11 +1724,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 63,
                     experience: 100,
                     item: {
-                        itemId: itemIds.claws.mithril,
+                        itemId: gameId('rs:mithril_claws'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 2,
                     },
                 },
@@ -1739,11 +1739,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 83,
                     experience: 125,
                     item: {
-                        itemId: itemIds.claws.adamantite,
+                        itemId: gameId('rs:adamant_claws'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 2,
                     },
                 },
@@ -1754,11 +1754,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 98,
                     experience: 150,
                     item: {
-                        itemId: itemIds.claws.runite,
+                        itemId: gameId('rs:rune_claws'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 2,
                     },
                 },
@@ -1774,11 +1774,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 14,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.twoHandSwords.bronze,
+                        itemId: gameId('rs:bronze_2h_sword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 3,
                     },
                 },
@@ -1789,11 +1789,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 29,
                     experience: 75,
                     item: {
-                        itemId: itemIds.twoHandSwords.iron,
+                        itemId: gameId('rs:iron_2h_sword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 3,
                     },
                 },
@@ -1804,11 +1804,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 44,
                     experience: 112.5,
                     item: {
-                        itemId: itemIds.twoHandSwords.steel,
+                        itemId: gameId('rs:steel_2h_sword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 3,
                     },
                 },
@@ -1819,11 +1819,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 64,
                     experience: 150,
                     item: {
-                        itemId: itemIds.twoHandSwords.mithril,
+                        itemId: gameId('rs:mithril_2h_sword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 3,
                     },
                 },
@@ -1834,11 +1834,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 84,
                     experience: 187.5,
                     item: {
-                        itemId: itemIds.twoHandSwords.adamantite,
+                        itemId: gameId('rs:adamant_2h_sword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 3,
                     },
                 },
@@ -1849,11 +1849,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 99,
                     experience: 225,
                     item: {
-                        itemId: itemIds.twoHandSwords.runite,
+                        itemId: gameId('rs:rune_2h_sword'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 3,
                     },
                 },
@@ -1869,11 +1869,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 16,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.platelegs.bronze,
+                        itemId: gameId('rs:bronze_platelegs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 3,
                     },
                 },
@@ -1884,11 +1884,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 31,
                     experience: 75,
                     item: {
-                        itemId: itemIds.platelegs.iron,
+                        itemId: gameId('rs:iron_platelegs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 3,
                     },
                 },
@@ -1899,11 +1899,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 46,
                     experience: 112.5,
                     item: {
-                        itemId: itemIds.platelegs.steel,
+                        itemId: gameId('rs:steel_platelegs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 3,
                     },
                 },
@@ -1914,11 +1914,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 66,
                     experience: 150,
                     item: {
-                        itemId: itemIds.platelegs.mithril,
+                        itemId: gameId('rs:mithril_platelegs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 3,
                     },
                 },
@@ -1929,11 +1929,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 86,
                     experience: 187.5,
                     item: {
-                        itemId: itemIds.platelegs.adamantite,
+                        itemId: gameId('rs:adamant_platelegs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 3,
                     },
                 },
@@ -1944,11 +1944,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 99,
                     experience: 225,
                     item: {
-                        itemId: itemIds.platelegs.runite,
+                        itemId: gameId('rs:rune_platelegs'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 3,
                     },
                 },
@@ -1964,11 +1964,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 16,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.plateskirts.bronze,
+                        itemId: gameId('rs:bronze_plateskirt'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 3,
                     },
                 },
@@ -1979,11 +1979,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 31,
                     experience: 75,
                     item: {
-                        itemId: itemIds.plateskirts.iron,
+                        itemId: gameId('rs:iron_plateskirt'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 3,
                     },
                 },
@@ -1994,11 +1994,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 46,
                     experience: 112.5,
                     item: {
-                        itemId: itemIds.plateskirts.steel,
+                        itemId: gameId('rs:steel_plateskirt'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 3,
                     },
                 },
@@ -2009,11 +2009,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 66,
                     experience: 150,
                     item: {
-                        itemId: itemIds.plateskirts.mithril,
+                        itemId: gameId('rs:mithril_plateskirt'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 3,
                     },
                 },
@@ -2024,11 +2024,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 86,
                     experience: 187.5,
                     item: {
-                        itemId: itemIds.plateskirts.adamantite,
+                        itemId: gameId('rs:adamant_plateskirt'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 3,
                     },
                 },
@@ -2039,11 +2039,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 99,
                     experience: 225,
                     item: {
-                        itemId: itemIds.plateskirts.runite,
+                        itemId: gameId('rs:rune_plateskirt'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 3,
                     },
                 },
@@ -2059,11 +2059,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 16,
                     experience: 37.5,
                     item: {
-                        itemId: itemIds.platebodys.bronze,
+                        itemId: gameId('rs:bronze_platebody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 5,
                     },
                 },
@@ -2074,11 +2074,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 31,
                     experience: 75,
                     item: {
-                        itemId: itemIds.platebodys.iron,
+                        itemId: gameId('rs:iron_platebody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.iron,
+                        itemId: gameId('rs:iron_bar'),
                         amount: 5,
                     },
                 },
@@ -2089,11 +2089,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 46,
                     experience: 112.5,
                     item: {
-                        itemId: itemIds.platebodys.steel,
+                        itemId: gameId('rs:steel_platebody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.steel,
+                        itemId: gameId('rs:steel_bar'),
                         amount: 5,
                     },
                 },
@@ -2104,11 +2104,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 66,
                     experience: 150,
                     item: {
-                        itemId: itemIds.platebodys.mithril,
+                        itemId: gameId('rs:mithril_platebody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.mithril,
+                        itemId: gameId('rs:mithril_bar'),
                         amount: 5,
                     },
                 },
@@ -2119,11 +2119,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 86,
                     experience: 187.5,
                     item: {
-                        itemId: itemIds.platebodys.adamantite,
+                        itemId: gameId('rs:adamant_platebody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.adamantite,
+                        itemId: gameId('rs:adamantite_bar'),
                         amount: 5,
                     },
                 },
@@ -2134,11 +2134,11 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                     level: 99,
                     experience: 225,
                     item: {
-                        itemId: itemIds.platebodys.runite,
+                        itemId: gameId('rs:rune_platebody'),
                         amount: 1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.runite,
+                        itemId: gameId('rs:runite_bar'),
                         amount: 5,
                     },
                 },
@@ -2158,7 +2158,7 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
                         amount: -1,
                     },
                     ingredient: {
-                        itemId: itemIds.bars.bronze,
+                        itemId: gameId('rs:bronze_bar'),
                         amount: 1,
                     },
                 },
@@ -2172,7 +2172,7 @@ export const smithables: Map<string, Map<string, Smithable>> = new Map<string, M
  */
 export const widgetItems: Map<number, Map<number, Smithable[]>> = new Map<number, Map<number, Smithable[]>>([
     [
-        itemIds.bars.bronze,
+        gameId('rs:bronze_bar'),
         new Map<number, Smithable[]>([
             [
                 146,
@@ -2241,7 +2241,7 @@ export const widgetItems: Map<number, Map<number, Smithable[]>> = new Map<number
         ]),
     ],
     [
-        itemIds.bars.iron,
+        gameId('rs:iron_bar'),
         new Map<number, Smithable[]>([
             [
                 146,
@@ -2310,7 +2310,7 @@ export const widgetItems: Map<number, Map<number, Smithable[]>> = new Map<number
         ]),
     ],
     [
-        itemIds.bars.steel,
+        gameId('rs:steel_bar'),
         new Map<number, Smithable[]>([
             [
                 146,
@@ -2379,7 +2379,7 @@ export const widgetItems: Map<number, Map<number, Smithable[]>> = new Map<number
         ]),
     ],
     [
-        itemIds.bars.mithril,
+        gameId('rs:mithril_bar'),
         new Map<number, Smithable[]>([
             [
                 146,
@@ -2448,7 +2448,7 @@ export const widgetItems: Map<number, Map<number, Smithable[]>> = new Map<number
         ]),
     ],
     [
-        itemIds.bars.adamantite,
+        gameId('rs:adamantite_bar'),
         new Map<number, Smithable[]>([
             [
                 146,
@@ -2517,7 +2517,7 @@ export const widgetItems: Map<number, Map<number, Smithable[]>> = new Map<number
         ]),
     ],
     [
-        itemIds.bars.runite,
+        gameId('rs:runite_bar'),
         new Map<number, Smithable[]>([
             [
                 146,

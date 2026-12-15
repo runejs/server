@@ -1,26 +1,217 @@
 {
     "rs:small_fishing_net": {
-        "game_id": 303
+        "cache": {
+            "name": "Small fishing net",
+            "value": 5,
+            "model": {
+                "inventory": 2403,
+                "zoom": 840,
+                "rotation_x": 380,
+                "rotation_y": 132,
+                "offset_x": 3,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    551,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    551,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:big_fishing_net": {
-        "game_id": 305
+        "cache": {
+            "name": "Big fishing net",
+            "value": 20,
+            "members": true,
+            "model": {
+                "inventory": 2626,
+                "zoom": 1700,
+                "rotation_x": 340,
+                "rotation_y": 140,
+                "offset_x": 6,
+                "offset_y": 19
+            },
+            "wear": {
+                "male": [
+                    489,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    489,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:fishing_rod": {
-        "game_id": 307
+        "cache": {
+            "name": "Fishing rod",
+            "value": 5,
+            "model": {
+                "inventory": 2828,
+                "zoom": 1080,
+                "rotation_x": 328,
+                "rotation_y": 136,
+                "offset_x": -3,
+                "offset_y": 8
+            },
+            "wear": {
+                "male": [
+                    562,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    562,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:fly_fishing_rod": {
-        "game_id": 309
+        "cache": {
+            "name": "Fly fishing rod",
+            "value": 5,
+            "model": {
+                "inventory": 2695,
+                "zoom": 1030,
+                "rotation_x": 320,
+                "rotation_y": 160,
+                "offset_x": -5,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    562,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    562,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:harpoon": {
-        "game_id": 311
+        "cache": {
+            "name": "Harpoon",
+            "value": 5,
+            "model": {
+                "inventory": 2469,
+                "zoom": 1030,
+                "rotation_x": 244,
+                "rotation_y": 416,
+                "offset_x": 2,
+                "offset_y": -85
+            },
+            "wear": {
+                "male": [
+                    503,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    503,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:lobster_pot": {
-        "game_id": 301
+        "cache": {
+            "name": "Lobster pot",
+            "value": 20,
+            "model": {
+                "inventory": 2663,
+                "zoom": 1180,
+                "rotation_x": 192,
+                "rotation_y": 1668
+            },
+            "wear": {
+                "male": [
+                    531,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    531,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:oily_fishing_rod": {
-        "game_id": 1585
+        "cache": {
+            "name": "Oily fishing rod",
+            "value": 15,
+            "members": true,
+            "model": {
+                "inventory": 2828,
+                "zoom": 1080,
+                "rotation_x": 328,
+                "rotation_y": 136,
+                "offset_x": -3,
+                "offset_y": 8
+            }
+        }
     },
     "rs:karambwan_vessel": {
-        "game_id": 3157
+        "cache": {
+            "name": "Karambwan vessel",
+            "value": 5,
+            "members": true,
+            "model": {
+                "inventory": 3861,
+                "zoom": 940,
+                "rotation_x": 72
+            },
+            "wear": {
+                "male": [
+                    3878,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3878,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     }
 }

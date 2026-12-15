@@ -1,5 +1,6 @@
+import type { DynamicItemDeclaration } from '@engine/config/dynamic-items';
 import { cutsceneProblems, isActorStep } from '@engine/world/actor/player/cutscene/problems';
-import type { Beat, Condition, Effect, QuestCutscene, Trigger, World } from './schema';
+import { type Beat, type Condition, type Effect, type QuestCutscene, type Trigger, type World, isOwnItem } from './schema';
 import type { DynamicQuest } from './store';
 
 /**
@@ -11,6 +12,8 @@ export interface QuestCatalog {
     standable?(at: { x: number; y: number; level: number }): boolean;
     npcExists(key: string): boolean;
     itemExists(key: string): boolean;
+    /** What is wrong with one of a quest's own items. Without it, only its clone's existence is checked. */
+    itemProblems?(declaration: DynamicItemDeclaration): string[];
     /** Whether this object stands on this tile with this option. Without it, planted objects are not checked. */
     objectAt?(objectId: number, at: { x: number; y: number; level: number }, option: string): boolean;
     /** Whether a boss with this id is defined. Without it, boss ids are not checked. */
@@ -57,9 +60,38 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
         npcs.add(member.npc);
     }
 
-    for (const item of saga.items) {
-        if (!catalog.itemExists(item.item)) {
-            error(`items.${item.id}`, `${item.item} is not a configured item`);
+    const itemIds = new Set<string>();
+    const ownKeys = new Set(
+        quest
+            .items()
+            .filter(isOwnItem)
+            .map(item => quest.ownItemKey(item.id)),
+    );
+    for (const item of quest.items()) {
+        const where = `items.${item.id}`;
+        if (itemIds.has(item.id)) {
+            error(where, `${item.id} is declared twice; a saga item's id names one item`);
+        }
+        itemIds.add(item.id);
+        if (!isOwnItem(item)) {
+            if (!catalog.itemExists(item.item)) {
+                error(where, `${item.item} is not a configured item`);
+            } else {
+                warning(where, `${item.item} is an ordinary item: any copy counts as this one. Make it the quest's own with "clone".`);
+            }
+            continue;
+        }
+        const declaration = quest.itemDeclaration(item);
+        if (ownKeys.has(declaration.clone)) {
+            continue;
+        }
+        const problems = catalog.itemProblems
+            ? catalog.itemProblems(declaration)
+            : catalog.itemExists(declaration.clone)
+              ? []
+              : [`${declaration.clone} is not an item to clone`];
+        for (const problem of problems) {
+            error(where, problem);
         }
     }
 

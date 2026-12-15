@@ -1,8 +1,21 @@
 {
     "rs:pestle_and_mortar": {
-        "game_id": 233,
         "examine": "I can grind things for potions in this.",
         "tradable": true,
-        "weight": 0.056
+        "weight": 0.056,
+        "cache": {
+            "name": "Pestle and mortar",
+            "value": 4,
+            "members": true,
+            "model": {
+                "inventory": 2682,
+                "zoom": 680,
+                "rotation_x": 180,
+                "rotation_y": 316,
+                "offset_x": -3,
+                "offset_y": -8
+            },
+            "noted": true
+        }
     }
 }

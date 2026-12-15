@@ -1,7 +1,7 @@
-import { itemIds } from '@engine/world/config/item-ids';
 import { LiveSession } from './live';
 import { writePlacedSave } from './save';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
+import { gameId } from '@engine/config/item-keys';
 
 /**
  * Live mode: a server ticking on its own timer, an admin channel into it, and a client that free-runs at 20 ms.
@@ -38,7 +38,7 @@ describe('a live client on a real-time server with an admin channel', () => {
         seen = await session.player.look(2);
         truth = await session.admin!.truth(USERNAME);
 
-        await session.admin!.giveItem(USERNAME, itemIds.logs.normal);
+        await session.admin!.giveItem(USERNAME, gameId('rs:logs'));
         gained = await session.time.until({ observation: 'inventory.gained', where: { name: 'Logs' }, maxTicks: 5 });
 
         second = await LiveSession.connect({ gamePort: harness.gamePort, adminPort: harness.adminPort! });

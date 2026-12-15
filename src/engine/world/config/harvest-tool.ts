@@ -1,5 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { gameId } from '@engine/config/item-keys';
 
 export interface HarvestTool {
     itemId: number;
@@ -36,13 +37,13 @@ const Pickaxes: HarvestTool[] = [
 ];
 
 const Axes: HarvestTool[] = [
-    { itemId: 1351, level: 1, animation: 879 },
-    { itemId: 1349, level: 1, animation: 877 },
-    { itemId: 1353, level: 6, animation: 875 },
-    { itemId: 1355, level: 21, animation: 871 },
-    { itemId: 1357, level: 31, animation: 869 },
-    { itemId: 1359, level: 41, animation: 867 },
-    { itemId: 6739, level: 61, animation: 2846 },
+    { itemId: gameId('rs:bronze_axe'), level: 1, animation: 879 },
+    { itemId: gameId('rs:iron_axe'), level: 1, animation: 877 },
+    { itemId: gameId('rs:steel_axe'), level: 6, animation: 875 },
+    { itemId: gameId('rs:mithril_axe'), level: 21, animation: 871 },
+    { itemId: gameId('rs:adamant_axe'), level: 31, animation: 869 },
+    { itemId: gameId('rs:rune_axe'), level: 41, animation: 867 },
+    { itemId: gameId('rs:dragon_axe'), level: 61, animation: 2846 },
 ];
 
 /**

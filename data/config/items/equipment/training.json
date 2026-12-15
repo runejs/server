@@ -1,13 +1,17 @@
 {
     "___animations": "Animations for dagger are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:training_sword": {
-        "game_id": 9703,
         "examine": "Basic training sword.",
         "tradable": false,
         "weight": 1.814,
         "equippable": true,
         "destroy": "You can get another Training sword by talking to the Melee Combat skill tutor north of Lumbridge Castle.",
-        "groups": ["equipment", "weapon", "main_hand", "sword"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sword"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -45,16 +49,60 @@
         },
         "metadata": {
             "wikiId": "Training_sword"
+        },
+        "cache": {
+            "name": "Training sword",
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 2604,
+                "zoom": 1040,
+                "rotation_x": 352,
+                "rotation_y": 1156,
+                "offset_y": -3
+            },
+            "wear": {
+                "male": [
+                    519,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    519,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    127
+                ],
+                [
+                    11200,
+                    41282
+                ]
+            ]
         }
     },
     "rs:training_shield": {
-        "game_id": 9704,
         "examine": "Made of flimsy painted wood.",
         "tradable": false,
         "weight": 5.443,
         "equippable": true,
         "destroy": "You can get another Training shield by talking to the Melee Combat skill tutor north of Lumbridge Castle.",
-        "groups": ["equipment", "off_hand", "shield"],
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "offensive_bonuses": {
@@ -80,6 +128,53 @@
         },
         "metadata": {
             "wikiId": "Training_shield"
+        },
+        "cache": {
+            "name": "Training shield",
+            "value": 1,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 18873,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    18877,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    18877,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    127
+                ],
+                [
+                    57,
+                    41310
+                ],
+                [
+                    7054,
+                    41282
+                ]
+            ]
         }
     }
 }

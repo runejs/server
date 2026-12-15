@@ -1,8 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import { hasValueNotNull } from '@engine/util/data';
-import { fromNote } from '@engine/world/items/item';
+import { fromNote, parseItemId } from '@engine/world/items/item';
 import { logger } from '@runejs/common';
-import { filestore } from '@server/game/game-server';
 import { Subject } from 'rxjs';
 import type { Item } from './item';
 
@@ -55,12 +54,12 @@ export class ItemContainer {
         }
     }
 
-    public has(item: number | Item): boolean {
+    public has(item: number | string | Item): boolean {
         return this.findIndex(item) !== -1;
     }
 
-    public amount(item: number | Item): number {
-        const itemId = typeof item === 'number' ? item : item.itemId;
+    public amount(item: number | string | Item): number {
+        const itemId = parseItemId(item);
         return this._items
             .map(item => (item && item.itemId === itemId ? item.amount || 0 : 0))
             .reduce((accumulator, currentValue) => accumulator + currentValue);
@@ -108,8 +107,8 @@ export class ItemContainer {
         }
     }
 
-    public findIndex(item: number | Item): number {
-        const itemId = typeof item === 'number' ? item : item.itemId;
+    public findIndex(item: number | string | Item): number {
+        const itemId = parseItemId(item);
         return this._items.findIndex(i => i?.itemId === itemId);
     }
 
@@ -244,7 +243,7 @@ export class ItemContainer {
         return this._items[slot]?.amount || 0;
     }
 
-    public removeFirst(item: number | Item, fireEvent: boolean = true): number {
+    public removeFirst(item: number | string | Item, fireEvent: boolean = true): number {
         const slot = this.findIndex(item);
         if (slot === -1) {
             return -1;
@@ -333,7 +332,7 @@ export class ItemContainer {
     }
 
     public canFit(item: Item, everythingStacks: boolean = false): boolean {
-        const itemDefinition = filestore.configStore.itemStore.getItem(item.itemId);
+        const itemDefinition = findItem(item.itemId);
         if (!itemDefinition) {
             throw new Error(`Item ID ${item.itemId} not found!`);
         }

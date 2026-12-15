@@ -1,31 +1,125 @@
 {
     "rs:tinderbox": {
-        "game_id": 590,
         "tradable": true,
-        "weight": 0.035
+        "weight": 0.035,
+        "cache": {
+            "name": "Tinderbox",
+            "model": {
+                "inventory": 2348,
+                "zoom": 660,
+                "rotation_x": 196,
+                "rotation_y": 1968,
+                "offset_x": 1,
+                "offset_y": -10
+            },
+            "wear": {
+                "male": [
+                    488,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    488,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    127,
+                    82
+                ]
+            ],
+            "noted": true
+        }
     },
     "rs:candle": {
-        "game_id": 36
+        "cache": {
+            "name": "Candle",
+            "value": 3,
+            "members": true,
+            "model": {
+                "inventory": 2467,
+                "zoom": 570,
+                "rotation_x": 168,
+                "rotation_y": 1864,
+                "offset_y": -2
+            },
+            "noted": true
+        }
     },
     "rs:candle_lanterns": {
-        "game_id": 4527
+        "cache": {
+            "name": "Candle lantern",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 5744,
+                "zoom": 1250,
+                "rotation_x": 140,
+                "rotation_y": 1904,
+                "offset_y": -8
+            },
+            "noted": true
+        }
     },
     "rs:oil_lamps": {
-        "game_id": 4522
+        "cache": {
+            "name": "Oil lamp",
+            "value": 28,
+            "members": true,
+            "model": {
+                "inventory": 5754,
+                "zoom": 1070,
+                "rotation_x": 176,
+                "rotation_y": 1900,
+                "offset_y": -1
+            },
+            "noted": true
+        }
     },
     "rs:iron_spits": {
-        "game_id": 7225
+        "cache": {
+            "name": "Iron spit",
+            "value": 64,
+            "members": true,
+            "model": {
+                "inventory": 11306,
+                "zoom": 1488,
+                "rotation_x": 168,
+                "rotation_y": 1856,
+                "offset_y": -16
+            },
+            "noted": true
+        }
     },
     "rs:empty_oil_lantern": {
-        "game_id": 4535
+        "cache": {
+            "name": "Oil lantern",
+            "value": 120,
+            "members": true,
+            "model": {
+                "inventory": 5750,
+                "zoom": 1210,
+                "rotation_x": 88,
+                "rotation_y": 96,
+                "offset_y": -1
+            },
+            "noted": true
+        }
     },
     "rs:harpie_bug_lanterns": {
-        "game_id": 7051,
         "examine": "A lantern to aid attacking Harpie bugs.",
         "tradable": true,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "off_hand", "lantern"],
+        "groups": [
+            "equipment",
+            "off_hand",
+            "lantern"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "requirements": {
@@ -56,12 +150,72 @@
         },
         "metadata": {
             "wikiId": "Bug_lantern"
+        },
+        "cache": {
+            "name": "Unlit bug lantern",
+            "value": 130,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 11073,
+                "zoom": 1000,
+                "rotation_x": 140,
+                "rotation_y": 1796
+            },
+            "wear": {
+                "male": [
+                    11076,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    11076,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:bullseye_lanterns": {
-        "game_id": 4544
+        "cache": {
+            "name": "Bullseye lantern",
+            "value": 300,
+            "members": true,
+            "model": {
+                "inventory": 5739,
+                "zoom": 1190,
+                "rotation_x": 28,
+                "rotation_y": 120
+            },
+            "noted": true
+        }
     },
     "rs:sapphire_lanterns": {
-        "game_id": 4700
+        "cache": {
+            "name": "Sapphire lantern",
+            "value": 600,
+            "members": true,
+            "model": {
+                "inventory": 5742,
+                "zoom": 1190,
+                "rotation_x": 28,
+                "rotation_y": 120
+            },
+            "colours": [
+                [
+                    41193,
+                    43951
+                ]
+            ]
+        }
     }
 }

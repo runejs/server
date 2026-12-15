@@ -1,11 +1,11 @@
 import type { ItemOnItemActionHook, itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
 import type { ItemOnWorldItemActionHook } from '@engine/action/pipe/item-on-world-item.action';
 import { activeWorld } from '@engine/world';
-import { itemIds } from '@engine/world/config/item-ids';
 import { canChain } from './chance';
 import { FIREMAKING_LOGS } from './data';
 import { attemptToLight } from './light-attempt';
 import { canLightFireAtCurrentPosition, lightFire } from './light-fire';
+import { gameId } from '@engine/config/item-keys';
 
 /**
  * Action hook for lighting a log with a tinderbox in the player's inventory.
@@ -20,8 +20,8 @@ const tinderboxOnLogHandler: itemOnItemActionHandler = details => {
         return;
     }
 
-    const log = usedItem.itemId !== itemIds.tinderbox ? usedItem : usedWithItem;
-    const removeFromSlot = usedItem.itemId !== itemIds.tinderbox ? usedSlot : usedWithSlot;
+    const log = usedItem.itemId !== gameId('rs:tinderbox') ? usedItem : usedWithItem;
+    const removeFromSlot = usedItem.itemId !== gameId('rs:tinderbox') ? usedSlot : usedWithSlot;
     const skillInfo = FIREMAKING_LOGS.find(l => l.logItem.gameId === log.itemId);
 
     if (!skillInfo) {
@@ -63,12 +63,12 @@ export default {
     hooks: [
         {
             type: 'item_on_item',
-            items: FIREMAKING_LOGS.map(log => ({ item1: itemIds.tinderbox, item2: log.logItem.gameId })),
+            items: FIREMAKING_LOGS.map(log => ({ item1: gameId('rs:tinderbox'), item2: log.logItem.gameId })),
             handler: tinderboxOnLogHandler,
         } as ItemOnItemActionHook,
         {
             type: 'item_on_world_item',
-            items: FIREMAKING_LOGS.map(log => ({ item: itemIds.tinderbox, worldItem: log.logItem.gameId })),
+            items: FIREMAKING_LOGS.map(log => ({ item: gameId('rs:tinderbox'), worldItem: log.logItem.gameId })),
             handler: ({ player, usedWithItem }) => {
                 attemptToLight(player, usedWithItem);
             },

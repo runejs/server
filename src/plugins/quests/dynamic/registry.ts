@@ -1,4 +1,5 @@
-import { findItem, npcMap } from '@engine/config/config-handler';
+import { dynamicItems, findItem, npcMap } from '@engine/config/config-handler';
+import { declarationProblems } from '@engine/config/dynamic-items';
 import { activeWorld } from '@engine/world';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
@@ -75,6 +76,8 @@ export const configCatalog: QuestCatalog = {
             return false;
         }
     },
+    // The running server knows which items are already declared; the offline validator checks only the declaration.
+    itemProblems: declaration => dynamicItems?.problems(declaration) ?? declarationProblems(declaration, findItem(declaration.clone)),
 };
 
 export interface LoadedQuest {

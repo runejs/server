@@ -1,11 +1,16 @@
 {
     "rs:dragon_battleaxe": {
-        "game_id": 1377,
         "examine": "A vicious looking axe.",
         "tradable": true,
         "weight": 2.721,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "battleaxe"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dragon_metal",
+            "battleaxe"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -52,6 +57,41 @@
         },
         "metadata": {
             "wikiId": "Dragon_battleaxe"
+        },
+        "cache": {
+            "name": "Dragon battleaxe",
+            "value": 200000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2801,
+                "zoom": 1360,
+                "rotation_x": 420,
+                "rotation_y": 2020,
+                "offset_x": 1,
+                "offset_y": -3
+            },
+            "wear": {
+                "male": [
+                    559,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    559,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

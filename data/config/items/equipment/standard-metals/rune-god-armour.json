@@ -16,11 +16,14 @@
         }
     },
     "rs:guthix_full_helm": {
-        "game_id": 2673,
         "extends": "rs:rune_god_armour_base",
         "examine": "A rune full face helmet in the colours of Guthix.",
         "weight": 2.721,
-        "groups": ["equipment", "head", "helm"],
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -52,14 +55,69 @@
         },
         "metadata": {
             "wikiId": "Guthix_full_helm"
+        },
+        "cache": {
+            "name": "Guthix full helm",
+            "value": 35200,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    926,
+                    21939
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:guthix_kiteshield": {
-        "game_id": 2675,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune kiteshield in the colours of Guthix.",
         "weight": 5.443,
-        "groups": ["equipment", "off_hand", "kiteshield"],
+        "groups": [
+            "equipment",
+            "off_hand",
+            "kiteshield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "requirements": {
@@ -90,14 +148,65 @@
         },
         "metadata": {
             "wikiId": "Guthix_kiteshield"
+        },
+        "cache": {
+            "name": "Guthix kiteshield",
+            "value": 54400,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2339,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    7054,
+                    22437
+                ],
+                [
+                    57,
+                    21939
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:guthix_platelegs": {
-        "game_id": 2671,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune plate legs in the colours of Guthix.",
         "weight": 9.071,
-        "groups": ["equipment", "legs", "platelegs"],
+        "groups": [
+            "equipment",
+            "legs",
+            "platelegs"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -128,14 +237,63 @@
         },
         "metadata": {
             "wikiId": "Guthix_platelegs"
+        },
+        "cache": {
+            "name": "Guthix platelegs",
+            "value": 64000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    57,
+                    21939
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:guthix_plateskirt": {
-        "game_id": 3480,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune plateskirt in the colours of Guthix.",
         "weight": 9.071,
-        "groups": ["equipment", "legs", "plateskirt"],
+        "groups": [
+            "equipment",
+            "legs",
+            "plateskirt"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -166,14 +324,68 @@
         },
         "metadata": {
             "wikiId": "Guthix_plateskirt"
+        },
+        "cache": {
+            "name": "Guthix plateskirt",
+            "value": 64000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 4208,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    4206,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    4207,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    57,
+                    21939
+                ],
+                [
+                    25238,
+                    35220
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:guthix_platebody": {
-        "game_id": 2669,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune platebody in the colours of Guthix.",
         "weight": 9.979,
-        "groups": ["equipment", "torso", "platebody"],
+        "groups": [
+            "equipment",
+            "torso",
+            "platebody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "full_top",
@@ -208,14 +420,64 @@
         },
         "metadata": {
             "wikiId": "Guthix_platebody"
+        },
+        "cache": {
+            "name": "Guthix platebody",
+            "value": 65000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3376,
+                "zoom": 1180,
+                "rotation_x": 452,
+                "offset_x": -1,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    3379,
+                    164,
+                    3380
+                ],
+                "female": [
+                    3383,
+                    344,
+                    3380
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    24,
+                    21939
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:zamorak_full_helm": {
-        "game_id": 2657,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune full helmet in the colours of Zamorak.",
         "weight": 2.721,
-        "groups": ["equipment", "head", "helm"],
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -247,14 +509,69 @@
         },
         "metadata": {
             "wikiId": "Zamorak_full_helm"
+        },
+        "cache": {
+            "name": "Zamorak full helm",
+            "value": 35200,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    926,
+                    937
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:zamorak_kiteshield": {
-        "game_id": 2659,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune kiteshield in the colours of Zamorak.",
         "weight": 5.443,
-        "groups": ["equipment", "off_hand", "kiteshield"],
+        "groups": [
+            "equipment",
+            "off_hand",
+            "kiteshield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "requirements": {
@@ -285,14 +602,65 @@
         },
         "metadata": {
             "wikiId": "Zamorak_kiteshield"
+        },
+        "cache": {
+            "name": "Zamorak kiteshield",
+            "value": 54400,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2339,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    7054,
+                    937
+                ],
+                [
+                    57,
+                    937
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:zamorak_platelegs": {
-        "game_id": 2655,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune platelegs in the colours of Zamorak.",
         "weight": 9.071,
-        "groups": ["equipment", "legs", "platelegs"],
+        "groups": [
+            "equipment",
+            "legs",
+            "platelegs"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -323,14 +691,63 @@
         },
         "metadata": {
             "wikiId": "Zamorak_platelegs"
+        },
+        "cache": {
+            "name": "Zamorak platelegs",
+            "value": 64000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    57,
+                    937
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:zamorak_plateskirt": {
-        "game_id": 3478,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune plateskirt in the colours of Zamorak.",
         "weight": 9.071,
-        "groups": ["equipment", "legs", "plateskirt"],
+        "groups": [
+            "equipment",
+            "legs",
+            "plateskirt"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -361,14 +778,68 @@
         },
         "metadata": {
             "wikiId": "Zamorak_plateskirt"
+        },
+        "cache": {
+            "name": "Zamorak plateskirt",
+            "value": 64000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 4208,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    4206,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    4207,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    57,
+                    937
+                ],
+                [
+                    25238,
+                    35220
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:zamorak_platebody": {
-        "game_id": 2653,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune platebody in the colours of Zamorak.",
         "weight": 9.979,
-        "groups": ["equipment", "torso", "platebody"],
+        "groups": [
+            "equipment",
+            "torso",
+            "platebody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "full_top",
@@ -403,14 +874,64 @@
         },
         "metadata": {
             "wikiId": "Zamorak_platebody"
+        },
+        "cache": {
+            "name": "Zamorak platebody",
+            "value": 65000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3375,
+                "zoom": 1180,
+                "rotation_x": 452,
+                "offset_x": -1,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    3379,
+                    164,
+                    3381
+                ],
+                "female": [
+                    3383,
+                    344,
+                    3381
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    24,
+                    937
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:saradomin_full_helm": {
-        "game_id": 2665,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune full helmet in the colours of Saradomin.",
         "weight": 2.721,
-        "groups": ["equipment", "head", "helm"],
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "helmet",
@@ -442,14 +963,69 @@
         },
         "metadata": {
             "wikiId": "Saradomin_full_helm"
+        },
+        "cache": {
+            "name": "Saradomin full",
+            "value": 35200,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2813,
+                "zoom": 800,
+                "rotation_x": 160,
+                "rotation_y": 152,
+                "offset_x": -1,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    218,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    394,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    56,
+                    -1
+                ],
+                "female_head": [
+                    116,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    926,
+                    10467
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:saradomin_kiteshield": {
-        "game_id": 2667,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune kiteshield in the colours of Saradomin.",
         "weight": 5.443,
-        "groups": ["equipment", "off_hand", "kiteshield"],
+        "groups": [
+            "equipment",
+            "off_hand",
+            "kiteshield"
+        ],
         "equipment_data": {
             "equipment_slot": "off_hand",
             "requirements": {
@@ -480,14 +1056,65 @@
         },
         "metadata": {
             "wikiId": "Saradomin_kiteshield"
+        },
+        "cache": {
+            "name": "Saradomin kite",
+            "value": 54400,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2339,
+                "zoom": 1560,
+                "rotation_x": 344,
+                "rotation_y": 1104,
+                "offset_x": -6,
+                "offset_y": -14
+            },
+            "wear": {
+                "male": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    486,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    7054,
+                    10467
+                ],
+                [
+                    57,
+                    10467
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:saradomin_platelegs": {
-        "game_id": 2663,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune platelegs in the colours of Saradomin.",
         "weight": 9.071,
-        "groups": ["equipment", "legs", "platelegs"],
+        "groups": [
+            "equipment",
+            "legs",
+            "platelegs"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -518,14 +1145,63 @@
         },
         "metadata": {
             "wikiId": "Saradomin_platelegs"
+        },
+        "cache": {
+            "name": "Saradomin legs",
+            "value": 64000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2582,
+                "zoom": 1740,
+                "rotation_x": 444,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    268,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    432,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    57,
+                    10467
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:saradomin_plateskirt": {
-        "game_id": 3479,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune plateskirt in the colours of Saradomin.",
         "weight": 9.071,
-        "groups": ["equipment", "legs", "plateskirt"],
+        "groups": [
+            "equipment",
+            "legs",
+            "plateskirt"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -556,14 +1232,68 @@
         },
         "metadata": {
             "wikiId": "Saradomin_plateskirt"
+        },
+        "cache": {
+            "name": "Saradomin skirt",
+            "value": 64000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 4208,
+                "zoom": 1100,
+                "rotation_x": 620,
+                "offset_x": 5,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    4206,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    4207,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    57,
+                    10467
+                ],
+                [
+                    25238,
+                    35220
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:saradomin_platebody": {
-        "game_id": 2661,
         "extends": "rs:rune_god_armour_base",
         "examine": "Rune platebody in the colours of Saradomin.",
         "weight": 9.979,
-        "groups": ["equipment", "torso", "platebody"],
+        "groups": [
+            "equipment",
+            "torso",
+            "platebody"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "full_top",
@@ -598,6 +1328,57 @@
         },
         "metadata": {
             "wikiId": "Saradomin_platebody"
+        },
+        "cache": {
+            "name": "Saradomin plate",
+            "value": 65000,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3020,
+                "zoom": 1180,
+                "rotation_x": 452,
+                "offset_x": -1,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    3379,
+                    164,
+                    3330
+                ],
+                "female": [
+                    3383,
+                    344,
+                    3330
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    41,
+                    37270
+                ],
+                [
+                    24,
+                    10467
+                ],
+                [
+                    11187,
+                    10467
+                ]
+            ],
+            "noted": true
         }
     }
 }

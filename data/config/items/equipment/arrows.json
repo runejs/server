@@ -3,18 +3,23 @@
         "rs:arrow_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["equipment", "quiver", "arrows"],
+            "groups": [
+                "equipment",
+                "quiver",
+                "arrows"
+            ],
             "equipment_data": {
                 "equipment_slot": "quiver"
             }
         }
     },
     "rs:bronze_arrow": {
-        "game_id": 882,
         "extends": "rs:arrow_base",
         "examine": "Arrows with bronze heads.",
         "weight": 0,
-        "groups": ["arrow"],
+        "groups": [
+            "arrow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -52,22 +57,119 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 883,
                 "examine": "Venomous looking arrows.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Bronze arrow(p)",
+                    "value": 1,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2711,
+                        "zoom": 1220,
+                        "rotation_x": 216,
+                        "rotation_y": 100,
+                        "offset_x": 6,
+                        "offset_y": -29
+                    },
+                    "colours": [
+                        [
+                            61,
+                            5652
+                        ],
+                        [
+                            57,
+                            13221
+                        ]
+                    ],
+                    "stack_variants": [
+                        {
+                            "item": "rs:bronze_arrow:p:stack_2",
+                            "amount": 2
+                        },
+                        {
+                            "item": "rs:bronze_arrow:p:stack_3",
+                            "amount": 3
+                        },
+                        {
+                            "item": "rs:bronze_arrow:p:stack_4",
+                            "amount": 4
+                        },
+                        {
+                            "item": "rs:bronze_arrow:p:stack_5",
+                            "amount": 5
+                        }
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Bronze arrow",
+            "value": 1,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2711,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    5652
+                ],
+                [
+                    57,
+                    5652
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:bronze_arrow:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:bronze_arrow:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:bronze_arrow:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:bronze_arrow:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:iron_arrow": {
-        "game_id": 884,
         "extends": "rs:arrow_base",
         "examine": "Arrows with iron heads.",
         "weight": 0,
-        "groups": ["arrow"],
+        "groups": [
+            "arrow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -105,22 +207,119 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 885,
                 "examine": "Venomous looking arrows.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Iron arrow(p)",
+                    "value": 3,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2711,
+                        "zoom": 1220,
+                        "rotation_x": 216,
+                        "rotation_y": 100,
+                        "offset_x": 6,
+                        "offset_y": -29
+                    },
+                    "colours": [
+                        [
+                            61,
+                            33
+                        ],
+                        [
+                            57,
+                            13221
+                        ]
+                    ],
+                    "stack_variants": [
+                        {
+                            "item": "rs:iron_arrow:p:stack_2",
+                            "amount": 2
+                        },
+                        {
+                            "item": "rs:iron_arrow:p:stack_3",
+                            "amount": 3
+                        },
+                        {
+                            "item": "rs:iron_arrow:p:stack_4",
+                            "amount": 4
+                        },
+                        {
+                            "item": "rs:iron_arrow:p:stack_5",
+                            "amount": 5
+                        }
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Iron arrow",
+            "value": 3,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2711,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ],
+                [
+                    57,
+                    33
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:iron_arrow:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:iron_arrow:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:iron_arrow:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:iron_arrow:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:steel_arrow": {
-        "game_id": 886,
         "extends": "rs:arrow_base",
         "examine": "Arrows with steel heads.",
         "weight": 0,
-        "groups": ["arrow"],
+        "groups": [
+            "arrow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -158,22 +357,105 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 887,
                 "examine": "Venomous looking arrows.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Steel arrow(p)",
+                    "value": 12,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2711,
+                        "zoom": 1220,
+                        "rotation_x": 216,
+                        "rotation_y": 100,
+                        "offset_x": 6,
+                        "offset_y": -29
+                    },
+                    "colours": [
+                        [
+                            57,
+                            13221
+                        ]
+                    ],
+                    "stack_variants": [
+                        {
+                            "item": "rs:steel_arrow:p:stack_2",
+                            "amount": 2
+                        },
+                        {
+                            "item": "rs:steel_arrow:p:stack_3",
+                            "amount": 3
+                        },
+                        {
+                            "item": "rs:steel_arrow:p:stack_4",
+                            "amount": 4
+                        },
+                        {
+                            "item": "rs:steel_arrow:p:stack_5",
+                            "amount": 5
+                        }
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Steel arrow",
+            "value": 12,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2711,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:steel_arrow:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:steel_arrow:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:steel_arrow:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:steel_arrow:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:mithril_arrow": {
-        "game_id": 888,
         "extends": "rs:arrow_base",
         "examine": "Arrows with mithril heads.",
         "weight": 0,
-        "groups": ["arrow"],
+        "groups": [
+            "arrow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -211,22 +493,119 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 889,
                 "examine": "Venomous looking arrows.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Mithril arrow(p)",
+                    "value": 32,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2711,
+                        "zoom": 1220,
+                        "rotation_x": 216,
+                        "rotation_y": 100,
+                        "offset_x": 6,
+                        "offset_y": -29
+                    },
+                    "colours": [
+                        [
+                            61,
+                            43297
+                        ],
+                        [
+                            57,
+                            13221
+                        ]
+                    ],
+                    "stack_variants": [
+                        {
+                            "item": "rs:mithril_arrow:p:stack_2",
+                            "amount": 2
+                        },
+                        {
+                            "item": "rs:mithril_arrow:p:stack_3",
+                            "amount": 3
+                        },
+                        {
+                            "item": "rs:mithril_arrow:p:stack_4",
+                            "amount": 4
+                        },
+                        {
+                            "item": "rs:mithril_arrow:p:stack_5",
+                            "amount": 5
+                        }
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Mithril arrow",
+            "value": 32,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2711,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ],
+                [
+                    57,
+                    43297
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:mithril_arrow:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:mithril_arrow:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:mithril_arrow:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:mithril_arrow:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:adamant_arrow": {
-        "game_id": 890,
         "extends": "rs:arrow_base",
         "examine": "Arrows with adamant heads.",
         "weight": 0,
-        "groups": ["arrow"],
+        "groups": [
+            "arrow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -264,22 +643,119 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 891,
                 "examine": "Venomous looking arrows.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Adamant arrow(p)",
+                    "value": 80,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2711,
+                        "zoom": 1220,
+                        "rotation_x": 216,
+                        "rotation_y": 100,
+                        "offset_x": 6,
+                        "offset_y": -29
+                    },
+                    "colours": [
+                        [
+                            61,
+                            21662
+                        ],
+                        [
+                            57,
+                            13221
+                        ]
+                    ],
+                    "stack_variants": [
+                        {
+                            "item": "rs:adamant_arrow:p:stack_2",
+                            "amount": 2
+                        },
+                        {
+                            "item": "rs:adamant_arrow:p:stack_3",
+                            "amount": 3
+                        },
+                        {
+                            "item": "rs:adamant_arrow:p:stack_4",
+                            "amount": 4
+                        },
+                        {
+                            "item": "rs:adamant_arrow:p:stack_5",
+                            "amount": 5
+                        }
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Adamant arrow",
+            "value": 80,
+            "stackable": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2711,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ],
+                [
+                    57,
+                    21662
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:adamant_arrow:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:adamant_arrow:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:adamant_arrow:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:adamant_arrow:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:rune_arrow": {
-        "game_id": 892,
         "extends": "rs:arrow_base",
         "examine": "Arrows with rune heads.",
         "weight": 0,
-        "groups": ["arrow"],
+        "groups": [
+            "arrow"
+        ],
         "equipment_data": {
             "requirements": {
                 "skills": {
@@ -317,23 +793,124 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 893,
                 "examine": "Venomous looking arrows.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Rune arrow(p)",
+                    "value": 400,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2711,
+                        "zoom": 1220,
+                        "rotation_x": 216,
+                        "rotation_y": 100,
+                        "offset_x": 6,
+                        "offset_y": -29
+                    },
+                    "colours": [
+                        [
+                            61,
+                            36133
+                        ],
+                        [
+                            57,
+                            13221
+                        ]
+                    ],
+                    "stack_variants": [
+                        {
+                            "item": "rs:rune_arrow:p:stack_2",
+                            "amount": 2
+                        },
+                        {
+                            "item": "rs:rune_arrow:p:stack_3",
+                            "amount": 3
+                        },
+                        {
+                            "item": "rs:rune_arrow:p:stack_4",
+                            "amount": 4
+                        },
+                        {
+                            "item": "rs:rune_arrow:p:stack_5",
+                            "amount": 5
+                        }
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Rune arrow",
+            "value": 400,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2711,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    57,
+                    36133
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:rune_arrow:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:rune_arrow:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:rune_arrow:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:rune_arrow:stack_5",
+                    "amount": 5
+                }
+            ]
+        }
     },
     "rs:ogre_arrow": {
-        "game_id": 2866,
         "examine": "A large ogre arrow with a bone tip.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "quiver", "arrow", "ogre_arrows"],
+        "groups": [
+            "equipment",
+            "quiver",
+            "arrow",
+            "ogre_arrows"
+        ],
         "equipment_data": {
             "equipment_slot": "quiver",
             "requirements": {
@@ -368,6 +945,67 @@
                 "launch": 243,
                 "travel": 242
             }
+        },
+        "cache": {
+            "name": "Ogre arrow",
+            "value": 25,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2711,
+                "zoom": 1220,
+                "rotation_x": 216,
+                "rotation_y": 100,
+                "offset_x": 6,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    5012,
+                    7582
+                ],
+                [
+                    926,
+                    127
+                ],
+                [
+                    61,
+                    10326
+                ],
+                [
+                    57,
+                    13790
+                ],
+                [
+                    74,
+                    9329
+                ]
+            ],
+            "stack_variants": [
+                {
+                    "item": "rs:ogre_arrow:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:ogre_arrow:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:ogre_arrow:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:ogre_arrow:stack_5",
+                    "amount": 5
+                }
+            ]
         }
     }
 }

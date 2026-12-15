@@ -3,7 +3,12 @@
         "rs:steel_weapon_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["steel_metal", "equipment", "weapon", "main_hand"],
+            "groups": [
+                "steel_metal",
+                "equipment",
+                "weapon",
+                "main_hand"
+            ],
             "equipment_data": {
                 "equipment_slot": "main_hand",
                 "requirements": {
@@ -16,11 +21,12 @@
     },
     "___animations": "Watched on a player: dagger (400/451, block 397). In the cache with plausible lengths, not watched: battleaxe (395/401, block 397). Starting points from data/EQUIPMENT.md, not watched: sword, scimitar and longsword 412/451 block 404; mace 412/401 block 403; warhammer 401 block 403; 2h sword 407/406 block 410.",
     "rs:steel_battleaxe": {
-        "game_id": 1365,
         "extends": "rs:steel_weapon_base",
         "examine": "A vicious looking axe.",
         "weight": 2.721,
-        "groups": ["battleaxe"],
+        "groups": [
+            "battleaxe"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -57,14 +63,49 @@
         },
         "metadata": {
             "wikiId": "Steel_battleaxe"
+        },
+        "cache": {
+            "name": "Steel battleaxe",
+            "value": 650,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2778,
+                "zoom": 1180,
+                "rotation_x": 420,
+                "rotation_y": 1128,
+                "offset_x": -7,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    550,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    550,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:steel_dagger": {
-        "game_id": 1207,
         "extends": "rs:steel_weapon_base",
         "examine": "Short but pointy.",
         "weight": 0.453,
-        "groups": ["dagger"],
+        "groups": [
+            "dagger"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -105,22 +146,95 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 1223,
                 "examine": "The blade has been poisoned.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Steel dagger(p)",
+                    "value": 125,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2478,
+                        "zoom": 760,
+                        "rotation_x": 472,
+                        "rotation_y": 1276,
+                        "offset_y": -4
+                    },
+                    "wear": {
+                        "male": [
+                            504,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            504,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            22459,
+                            13221
+                        ]
+                    ],
+                    "noted": true
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Steel dagger",
+            "value": 125,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2672,
+                "zoom": 760,
+                "rotation_x": 472,
+                "rotation_y": 1276,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    533,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    533,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
     },
     "rs:steel_sword": {
-        "game_id": 1281,
         "extends": "rs:steel_weapon_base",
         "examine": "A razor sharp sword.",
         "weight": 1.814,
-        "groups": ["sword"],
+        "groups": [
+            "sword"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -157,14 +271,48 @@
         },
         "metadata": {
             "wikiId": "Steel_sword"
+        },
+        "cache": {
+            "name": "Steel sword",
+            "value": 325,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2604,
+                "zoom": 1040,
+                "rotation_x": 352,
+                "rotation_y": 1156,
+                "offset_y": -3
+            },
+            "wear": {
+                "male": [
+                    519,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    519,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:steel_scimitar": {
-        "game_id": 1325,
         "extends": "rs:steel_weapon_base",
         "examine": "A vicious, curved sword.",
         "weight": 1.814,
-        "groups": ["scimitar"],
+        "groups": [
+            "scimitar"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -201,14 +349,49 @@
         },
         "metadata": {
             "wikiId": "Steel_scimitar"
+        },
+        "cache": {
+            "name": "Steel scimitar",
+            "value": 400,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2373,
+                "zoom": 1180,
+                "rotation_x": 300,
+                "rotation_y": 1120,
+                "offset_x": -6,
+                "offset_y": 4
+            },
+            "wear": {
+                "male": [
+                    490,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    490,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:steel_longsword": {
-        "game_id": 1295,
         "extends": "rs:steel_weapon_base",
         "examine": "A razor sharp longsword.",
         "weight": 1.814,
-        "groups": ["longsword"],
+        "groups": [
+            "longsword"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -245,14 +428,50 @@
         },
         "metadata": {
             "wikiId": "Steel_longsword"
+        },
+        "cache": {
+            "name": "Steel longsword",
+            "value": 500,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2602,
+                "zoom": 860,
+                "rotation_x": 100,
+                "rotation_y": 1348,
+                "rotation_z": 96,
+                "offset_x": -13,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    518,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    518,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:steel_mace": {
-        "game_id": 1424,
         "extends": "rs:steel_weapon_base",
         "examine": "A spiky mace.",
         "weight": 1.814,
-        "groups": ["mace"],
+        "groups": [
+            "mace"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -289,14 +508,48 @@
         },
         "metadata": {
             "wikiId": "Steel_mace"
+        },
+        "cache": {
+            "name": "Steel mace",
+            "value": 225,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2464,
+                "zoom": 1030,
+                "rotation_x": 392,
+                "rotation_y": 1188,
+                "offset_y": -1
+            },
+            "wear": {
+                "male": [
+                    502,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    502,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:steel_warhammer": {
-        "game_id": 1339,
         "extends": "rs:steel_weapon_base",
         "examine": "I don't think it's intended for joinery.",
         "weight": 1.814,
-        "groups": ["warhammer"],
+        "groups": [
+            "warhammer"
+        ],
         "equipment_data": {
             "equipment_type": "one_handed",
             "offensive_bonuses": {
@@ -332,14 +585,49 @@
         },
         "metadata": {
             "wikiId": "Steel_warhammer"
+        },
+        "cache": {
+            "name": "Steel warhammer",
+            "value": 640,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2731,
+                "zoom": 1050,
+                "rotation_x": 344,
+                "rotation_y": 456,
+                "offset_x": 3,
+                "offset_y": 3
+            },
+            "wear": {
+                "male": [
+                    542,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    542,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:steel_2h_sword": {
-        "game_id": 1311,
         "extends": "rs:steel_weapon_base",
         "examine": "A two handed sword.",
         "weight": 3.628,
-        "groups": ["2h_sword"],
+        "groups": [
+            "2h_sword"
+        ],
         "equipment_data": {
             "equipment_type": "two_handed",
             "offensive_bonuses": {
@@ -376,6 +664,40 @@
         },
         "metadata": {
             "wikiId": "Steel_2h_sword"
+        },
+        "cache": {
+            "name": "Steel 2h sword",
+            "value": 1000,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2754,
+                "zoom": 1380,
+                "rotation_x": 204,
+                "rotation_y": 1396,
+                "offset_x": 3,
+                "offset_y": -9
+            },
+            "wear": {
+                "male": [
+                    546,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    546,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     }
 }

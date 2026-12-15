@@ -1,12 +1,17 @@
 {
     "___animations": "Animations for darts are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:bronze_javelin": {
-        "game_id": 825,
         "examine": "A bronze tipped javelin.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "bronze_metal", "javelin", "weapon", "main_hand"],
+        "groups": [
+            "equipment",
+            "bronze_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -58,23 +63,113 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 831,
                 "examine": "A bronze tipped javelin.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Bronze javelin(p)",
+                    "value": 4,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2763,
+                        "zoom": 1470,
+                        "rotation_x": 268,
+                        "rotation_y": 1964,
+                        "offset_x": -2,
+                        "offset_y": 63
+                    },
+                    "wear": {
+                        "male": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            61,
+                            5652
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Bronze javelin",
+            "value": 4,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2763,
+                "zoom": 1470,
+                "rotation_x": 268,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": 63
+            },
+            "wear": {
+                "male": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    5652
+                ],
+                [
+                    22451,
+                    5652
+                ]
+            ]
+        }
     },
     "rs:iron_javelin": {
-        "game_id": 826,
         "examine": "An iron tipped javelin.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "iron_metal", "javelin", "weapon", "main_hand"],
+        "groups": [
+            "equipment",
+            "iron_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -126,23 +221,113 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 832,
                 "examine": "An iron tipped javelin.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Iron javelin(p)",
+                    "value": 6,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2763,
+                        "zoom": 1470,
+                        "rotation_x": 268,
+                        "rotation_y": 1964,
+                        "offset_x": -2,
+                        "offset_y": 63
+                    },
+                    "wear": {
+                        "male": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            61,
+                            33
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Iron javelin",
+            "value": 6,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2763,
+                "zoom": 1470,
+                "rotation_x": 268,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": 63
+            },
+            "wear": {
+                "male": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ],
+                [
+                    22451,
+                    33
+                ]
+            ]
+        }
     },
     "rs:steel_javelin": {
-        "game_id": 827,
         "examine": "A steel tipped javelin.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "steel_metal", "javelin", "weapon", "main_hand"],
+        "groups": [
+            "equipment",
+            "steel_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -194,23 +379,103 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 833,
                 "examine": "A steel tipped javelin.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Steel javelin(p)",
+                    "value": 24,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2763,
+                        "zoom": 1470,
+                        "rotation_x": 268,
+                        "rotation_y": 1964,
+                        "offset_x": -2,
+                        "offset_y": 63
+                    },
+                    "wear": {
+                        "male": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    }
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Steel javelin",
+            "value": 24,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2763,
+                "zoom": 1470,
+                "rotation_x": 268,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": 63
+            },
+            "wear": {
+                "male": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    22451,
+                    61
+                ]
+            ]
+        }
     },
     "rs:mithril_javelin": {
-        "game_id": 828,
         "examine": "A mithril tipped javelin.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "mithril_metal", "javelin", "weapon", "main_hand"],
+        "groups": [
+            "equipment",
+            "mithril_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -262,23 +527,113 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 834,
                 "examine": "A mithril tipped javelin.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Mithril javelin(p)",
+                    "value": 64,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2763,
+                        "zoom": 1470,
+                        "rotation_x": 268,
+                        "rotation_y": 1964,
+                        "offset_x": -2,
+                        "offset_y": 63
+                    },
+                    "wear": {
+                        "male": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            61,
+                            43297
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Mithril javelin",
+            "value": 64,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2763,
+                "zoom": 1470,
+                "rotation_x": 268,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": 63
+            },
+            "wear": {
+                "male": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    43297
+                ],
+                [
+                    22451,
+                    43297
+                ]
+            ]
+        }
     },
     "rs:adamant_javelin": {
-        "game_id": 829,
         "examine": "An adamant tipped javelin.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "adamant_metal", "javelin", "weapon", "main_hand"],
+        "groups": [
+            "equipment",
+            "adamant_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -330,23 +685,113 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 835,
                 "examine": "An adamantite tipped javelin.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Adamant javelin(p)",
+                    "value": 160,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2763,
+                        "zoom": 1470,
+                        "rotation_x": 268,
+                        "rotation_y": 1964,
+                        "offset_x": -2,
+                        "offset_y": 63
+                    },
+                    "wear": {
+                        "male": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            61,
+                            21662
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Adamant javelin",
+            "value": 160,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2763,
+                "zoom": 1470,
+                "rotation_x": 268,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": 63
+            },
+            "wear": {
+                "male": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    21662
+                ],
+                [
+                    22451,
+                    21662
+                ]
+            ]
+        }
     },
     "rs:rune_javelin": {
-        "game_id": 830,
         "examine": "A rune tipped javelin.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
-        "groups": ["equipment", "rune_metal", "javelin", "weapon", "main_hand"],
+        "groups": [
+            "equipment",
+            "rune_metal",
+            "javelin",
+            "weapon",
+            "main_hand"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -398,14 +843,99 @@
         "variations": [
             {
                 "suffix": "p",
-                "game_id": 836,
                 "examine": "A rune tipped javelin.",
                 "metadata": {
                     "poison": {
                         "damage": 4
                     }
+                },
+                "cache": {
+                    "name": "Rune javelin(p)",
+                    "value": 400,
+                    "stackable": true,
+                    "members": true,
+                    "inventory_options": [
+                        null,
+                        "Wield",
+                        null,
+                        null,
+                        null
+                    ],
+                    "model": {
+                        "inventory": 2763,
+                        "zoom": 1470,
+                        "rotation_x": 268,
+                        "rotation_y": 1964,
+                        "offset_x": -2,
+                        "offset_y": 63
+                    },
+                    "wear": {
+                        "male": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "female": [
+                            547,
+                            -1,
+                            -1
+                        ],
+                        "male_offset": 0,
+                        "female_offset": 6
+                    },
+                    "colours": [
+                        [
+                            61,
+                            36133
+                        ]
+                    ]
                 }
             }
-        ]
+        ],
+        "cache": {
+            "name": "Rune javelin",
+            "value": 400,
+            "stackable": true,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2763,
+                "zoom": 1470,
+                "rotation_x": 268,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": 63
+            },
+            "wear": {
+                "male": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    547,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    36133
+                ],
+                [
+                    22451,
+                    36133
+                ]
+            ]
+        }
     }
 }

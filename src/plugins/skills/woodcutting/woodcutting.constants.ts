@@ -1,4 +1,5 @@
 import { soundIds } from '@engine/world/config/sound-ids';
+import { gameId } from '@engine/config/item-keys';
 
 /**
  * Woodcutting as it stood in late 2006 (revision 435): the axes, the trees and the numbers that tie them together.
@@ -58,32 +59,31 @@ export const WOODCUTTING_SOUNDS = {
 const AXE_SPEED = { BRONZE: 4, IRON: 6, STEEL: 8, BLACK: 9, MITHRIL: 10, ADAMANT: 12, RUNE: 14, DRAGON: 15 } as const;
 
 /**
- * The axe cache ids by name, for tests and callers that need one without scanning `AXES`. Matches the
- * `rs:*_axe` tags in `data/config/items/equipment/hatchets.json`.
+ * The axe item ids by name, for tests and callers that need one without scanning `AXES`.
  */
 export const AXE_ITEM = {
-    bronze: 1351,
-    iron: 1349,
-    steel: 1353,
-    black: 1361,
-    mithril: 1355,
-    adamant: 1357,
-    rune: 1359,
-    dragon: 6739,
-} as const;
+    bronze: gameId('rs:bronze_axe'),
+    iron: gameId('rs:iron_axe'),
+    steel: gameId('rs:steel_axe'),
+    black: gameId('rs:black_axe'),
+    mithril: gameId('rs:mithril_axe'),
+    adamant: gameId('rs:adamant_axe'),
+    rune: gameId('rs:rune_axe'),
+    dragon: gameId('rs:dragon_axe'),
+};
 
 /**
  * Best first: the first one the player has and can use is the one they swing.
  */
 export const AXES: readonly Axe[] = [
-    { itemId: 6739, level: 61, animationId: 2846, speed: AXE_SPEED.DRAGON },
-    { itemId: 1359, level: 41, animationId: 867, speed: AXE_SPEED.RUNE },
-    { itemId: 1357, level: 31, animationId: 869, speed: AXE_SPEED.ADAMANT },
-    { itemId: 1355, level: 21, animationId: 871, speed: AXE_SPEED.MITHRIL },
-    { itemId: 1361, level: 11, animationId: 873, speed: AXE_SPEED.BLACK },
-    { itemId: 1353, level: 6, animationId: 875, speed: AXE_SPEED.STEEL },
-    { itemId: 1349, level: 1, animationId: 877, speed: AXE_SPEED.IRON },
-    { itemId: 1351, level: 1, animationId: 879, speed: AXE_SPEED.BRONZE },
+    { itemId: gameId('rs:dragon_axe'), level: 61, animationId: 2846, speed: AXE_SPEED.DRAGON },
+    { itemId: gameId('rs:rune_axe'), level: 41, animationId: 867, speed: AXE_SPEED.RUNE },
+    { itemId: gameId('rs:adamant_axe'), level: 31, animationId: 869, speed: AXE_SPEED.ADAMANT },
+    { itemId: gameId('rs:mithril_axe'), level: 21, animationId: 871, speed: AXE_SPEED.MITHRIL },
+    { itemId: gameId('rs:black_axe'), level: 11, animationId: 873, speed: AXE_SPEED.BLACK },
+    { itemId: gameId('rs:steel_axe'), level: 6, animationId: 875, speed: AXE_SPEED.STEEL },
+    { itemId: gameId('rs:iron_axe'), level: 1, animationId: 877, speed: AXE_SPEED.IRON },
+    { itemId: gameId('rs:bronze_axe'), level: 1, animationId: 879, speed: AXE_SPEED.BRONZE },
 ];
 
 const ALWAYS = { low: 256, high: 256 };

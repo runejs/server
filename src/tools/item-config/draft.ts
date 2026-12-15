@@ -10,10 +10,10 @@ import type { CacheItem, WikiEquipmentSlot, WikiItem, WikiWeaponType } from './t
 
 export interface DraftInput {
     wiki: WikiItem;
-    /** The cache record for the wiki id, or null when the 435 cache has no such item. */
+    /** The configured item with the wiki's id, or null when no item has that id, which after the import means the 435 cache had none. */
     cache: CacheItem | null;
-    /** Keys already configured with this game id. */
-    existing: { key: string; file: string }[];
+    /** The entry configured with this id, which the draft starts from and is meant to replace. */
+    existing: { key: string; file: string; config?: ItemConfiguration }[];
     /** Attack and block animations another configured weapon of the same style already uses. */
     styleAnimations?: (style: WeaponStyle) => { source: string; animations: WeaponAnimations } | null;
     key?: string;
@@ -69,6 +69,7 @@ const METALS = ['bronze', 'iron', 'steel', 'black', 'white', 'mithril', 'adamant
 export const itemKey = (name: string): string => {
     const words = name
         .toLowerCase()
+        .replace(/\+/g, ' plus ')
         .replace(/[^a-z0-9]+/g, '_')
         .replace(/^_+|_+$/g, '');
     return `rs:${words}`;
@@ -82,15 +83,15 @@ export const wikiId = (wikiUrl: string): string | undefined => {
 export const draftItem = (input: DraftInput): Draft => {
     const { wiki, cache, existing } = input;
     const notes: string[] = [];
-    const key = input.key ?? itemKey(wiki.name);
+    const key = input.key ?? existing[0]?.key ?? itemKey(wiki.name);
 
     if (!cache) {
-        notes.push(`Game id ${wiki.id} is not in the 435 cache: this item did not exist in this revision. Do not write it.`);
+        notes.push(`No item has id ${wiki.id}: it was not in the 435 cache, so this item did not exist in this revision. Do not write it.`);
     } else if (cache.name && cache.name.toLowerCase() !== wiki.name.toLowerCase()) {
-        notes.push(`The cache names id ${wiki.id} "${cache.name}" but the wiki calls it "${wiki.name}". Check the id.`);
+        notes.push(`Id ${wiki.id} is named "${cache.name}" here but the wiki calls it "${wiki.name}". Check the id.`);
     }
     for (const owner of existing) {
-        notes.push(`Game id ${wiki.id} is already configured as ${owner.key} in ${owner.file}.`);
+        notes.push(`Id ${wiki.id} is ${owner.key} in ${owner.file}; the draft keeps its cache block and is meant to replace it there.`);
     }
     if (wiki.incomplete) {
         notes.push('The wiki marks this record incomplete; check every number against the wiki page.');
@@ -99,11 +100,13 @@ export const draftItem = (input: DraftInput): Draft => {
         notes.push('The wiki marks this record a duplicate of another id; make sure this is the id the server uses.');
     }
 
+    const base = existing[0]?.config;
     const config: ItemConfiguration = {
-        game_id: wiki.id,
+        ...(base?.extends ? { extends: base.extends } : {}),
         examine: wiki.examine,
         tradable: wiki.tradeable,
         weight: wiki.weight,
+        ...(base?.cache ? { cache: base.cache } : {}),
     };
     if (input.extends) {
         config.extends = input.extends;

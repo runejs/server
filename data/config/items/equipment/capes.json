@@ -1,11 +1,14 @@
 {
     "rs:cape_of_legends": {
-        "game_id": 1052,
         "examine": "The cape worn by members of the Legends Guild.",
         "tradable": false,
         "weight": 1.814,
         "equippable": true,
-        "groups": ["equipment", "back", "legends"],
+        "groups": [
+            "equipment",
+            "back",
+            "legends"
+        ],
         "equipment_data": {
             "equipment_slot": "back",
             "offensive_bonuses": {
@@ -31,6 +34,38 @@
         },
         "metadata": {
             "wikiId": "Cape_of_legends"
+        },
+        "cache": {
+            "name": "Cape of legends",
+            "value": 450,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 3196,
+                "zoom": 1370,
+                "rotation_x": 204,
+                "rotation_y": 804
+            },
+            "wear": {
+                "male": [
+                    3189,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3194,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
         }
     }
 }

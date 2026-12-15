@@ -1,6 +1,12 @@
 import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
+import { dataPath } from '@engine/config/data-dir';
+import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
+import { useItemRegistry } from '@engine/config/item-keys';
+import { ItemRegistry, registryOptionsFromEnv } from '@engine/config/item-registry';
+
+export { gameId } from '@engine/config/item-keys';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
 import { loadItemSpawnConfigurations } from '@engine/config/item-spawn-config';
 import type { MusicTrack } from '@engine/config/music-regions-config';
@@ -23,6 +29,41 @@ import _ from 'lodash';
 export let itemMap: { [key: string]: ItemDetails };
 export let itemGroupMap: Record<string, Record<string, boolean>>;
 export let itemIdMap: { [key: number]: string };
+
+/**
+ * Items content adds while the server runs (quest items), once something has opened their ledger with
+ * `useDynamicItems`. They live in `itemMap` and `itemIdMap` like every other item.
+ */
+export let dynamicItems: DynamicItems | null = null;
+
+/** Opens the ledger at `path` and makes declared items part of the item maps. Again with the same path, a no-op. */
+export const useDynamicItems = (path: string): DynamicItems => {
+    if (!dynamicItems || dynamicItemLedgerPath !== path) {
+        dynamicItems = new DynamicItems(DynamicItemLedger.load(path), new ProvisionalItemIds(), () => ({
+            items: itemMap,
+            itemIds: itemIdMap,
+        }));
+        dynamicItems.onChange((item, previousId) => dynamicItemListeners.forEach(listener => listener(item, previousId)));
+        dynamicItemLedgerPath = path;
+    }
+    return dynamicItems;
+};
+let dynamicItemLedgerPath: string | null = null;
+const dynamicItemListeners: ((item: ItemDetails, previousId?: number) => void)[] = [];
+
+/** Hears of every item content declares or changes, with the id it had before if it moved. */
+export const onDynamicItem = (listener: (item: ItemDetails, previousId?: number) => void): void => {
+    dynamicItemListeners.push(listener);
+};
+
+/** Which key an item id is, and which id a key is, for saves; see `saved-items.ts`. */
+export const itemIdentity = {
+    idOf: (key: string): number | undefined => itemMap[key]?.gameId,
+    keyOf: (id: number): string | undefined => itemIdMap[id],
+};
+export let itemRegistry: ItemRegistry;
+
+const itemRegistryPath = (): string => dataPath('config', 'item-registry.json');
 export let objectMap: { [key: number]: ObjectConfig };
 export let itemPresetMap: ItemPresetConfiguration;
 export let npcMap: { [key: string]: NpcDetails };
@@ -39,39 +80,58 @@ export const musicRegionMap = new Map<number, number>();
 export const widgets: { [key: string]: any } = require('../../../data/config/widgets.json');
 
 export async function loadCoreConfigurations(): Promise<void> {
-    xteaRegions = await loadXteaRegionFiles('data/config/xteas');
+    xteaRegions = await loadXteaRegionFiles(dataPath('config', 'xteas'));
+}
+
+/**
+ * Writes the registry when the loader assigned an id or the build recorded a version, and says so.
+ */
+export function saveItemRegistryIfDirty(): void {
+    // The id shuffle test's registry is a permutation of the real one and is never written.
+    if (itemRegistry?.dirty && !itemRegistry.shuffled) {
+        itemRegistry.save(itemRegistryPath());
+        logger.info(`Saved ${itemRegistryPath()}.`);
+    }
 }
 
 export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
-    const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations('data/config/items/');
+    // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
+    itemRegistry = ItemRegistry.load(itemRegistryPath(), registryOptionsFromEnv());
+    useItemRegistry(itemRegistry);
+    const registered = itemRegistry.size;
+    const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations(dataPath('config', 'items'), itemRegistry);
+    if (itemRegistry.size !== registered) {
+        logger.info(`Assigned ids to ${itemRegistry.size - registered} new items.`);
+    }
+    saveItemRegistryIfDirty();
     itemMap = items;
     itemGroupMap = itemGroups;
     itemIdMap = itemIds;
     itemPresetMap = itemPresets;
 
-    newPlayerKit = loadNewPlayerKit('data/config/new-player.json', {
+    newPlayerKit = loadNewPlayerKit(dataPath('config', 'new-player.json'), {
         keyToId: key => (itemMap[key] ?? itemMap[`${key}:0`])?.gameId ?? null,
-        idExists: id => !!filestore.configStore.itemStore.getItem(id),
-        stackable: id => !!filestore.configStore.itemStore.getItem(id)?.stackable,
+        idExists: id => itemIdMap[id] !== undefined,
+        stackable: id => !!findItem(id)?.stackable,
         requirements: id => {
             const key = itemIdMap[id];
             return (key && findItem(key)?.equipmentData?.requirements?.skills) || {};
         },
     });
 
-    const { npcs, npcIds, npcPresets } = await loadNpcConfigurations('data/config/npcs/');
+    const { npcs, npcIds, npcPresets } = await loadNpcConfigurations(dataPath('config', 'npcs'));
     npcMap = npcs;
     npcIdMap = npcIds;
     npcPresetMap = npcPresets;
 
-    npcSpawns = await loadNpcSpawnConfigurations('data/config/npc-spawns/');
+    npcSpawns = await loadNpcSpawnConfigurations(dataPath('config', 'npc-spawns'));
     musicRegions = await loadMusicRegionConfigurations();
     musicRegions.forEach(song => song.regionIds.forEach(region => musicRegionMap.set(region, song.songId)));
-    itemSpawns = await loadItemSpawnConfigurations('data/config/item-spawns/');
+    itemSpawns = await loadItemSpawnConfigurations(dataPath('config', 'item-spawns'));
 
-    shopMap = await loadShopConfigurations('data/config/shops/');
+    shopMap = await loadShopConfigurations(dataPath('config', 'shops'));
 
     objectMap = {};
 
@@ -128,12 +188,9 @@ export const findItem = (itemKey: number | string): ItemDetails | null => {
     }
     if (typeof itemKey === 'number' && !itemIdMap[itemKey]) {
         logger.warn(`Item ${itemKey} is not yet registered on the server.`);
+        return null;
     }
-    return resolveItem(itemKey, {
-        items: itemMap,
-        itemIds: itemIdMap,
-        fromCache: gameId => filestore.configStore.itemStore.getItem(gameId),
-    });
+    return resolveItem(itemKey, { items: itemMap, itemIds: itemIdMap });
 };
 
 export const findNpc = (inputKey: number | string): NpcDetails => {

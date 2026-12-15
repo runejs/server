@@ -15,6 +15,9 @@ import { ByteBuffer, logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { serverConfig } from '@server/game/game-server';
 
+/** The definition packet's type byte. */
+const DEFINITION_TYPES = { item: 0 } as const;
+
 /**
  * How the client draws the minimap: as usual, drawn but not clickable, or blacked out as during a cutscene.
  */
@@ -415,6 +418,18 @@ export class OutboundPacketHandler {
         packet.put(itemId, 'SHORT', 'LITTLE_ENDIAN');
         packet.put(widgetId, 'SHORT', 'LITTLE_ENDIAN');
 
+        this.queue(packet);
+    }
+
+    /**
+     * A RuneJS addition: a definition the client does not have from its cache (an item added on a running server),
+     * as the opcode stream a cache file holds. Only for a client that reported the definitions feature.
+     */
+    public sendDefinition(type: 'item', id: number, data: Buffer): void {
+        const packet = new Packet(86, PacketType.DYNAMIC_LARGE);
+        packet.put(DEFINITION_TYPES[type], 'BYTE');
+        packet.put(id, 'SHORT');
+        packet.putBytes(ByteBuffer.fromNodeBuffer(data));
         this.queue(packet);
     }
 

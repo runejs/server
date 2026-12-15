@@ -4,6 +4,7 @@ import { join } from 'path';
 import { findItem } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
+import { loadDynamicQuests } from '../plugins/quests/dynamic/registry';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
@@ -30,7 +31,11 @@ describe('playing The Unholy Grail', () => {
 
     const self = () => scene.world.findPlayer(scene.username)!;
     const state = () => self().getQuest(QUEST).metadata.dynamic as { act: number; flags: string[]; ending?: string } | undefined;
-    const carries = (key: string) => self().inventory.has(findItem(key)!.gameId);
+    /** Whether the player carries one of the saga's items, by its id in the saga: its own item, or an ordinary one. */
+    const carries = (sagaItem: string) => {
+        const quest = loadDynamicQuests().find(loaded => loaded.quest.id === QUEST)!.quest;
+        return self().inventory.has(findItem(quest.itemKey(sagaItem))!.gameId);
+    };
 
     /**
      * Goes to the cast member with this cache name and talks to it: wherever it stands, since the keeper may have
@@ -77,20 +82,20 @@ describe('playing The Unholy Grail', () => {
         await talkTo('Sir Lancelot');
         const seen = await chat.through(["It's the most beautiful grail I have ever seen."]);
         expect(seen.join(' ')).toContain('Mention the dragon.');
-        expect(carries('rs:steel_med_helm')).toBe(true);
+        expect(carries('lancelot_grail')).toBe(true);
     });
 
     it("Sir Gawain hands over the hermit's soup bowl", async () => {
         await talkTo('Sir Gawain');
         const seen = await chat.through(['May I take it to the King?']);
         expect(seen.join(' ')).toContain("'Tis but a scratch.");
-        expect(carries('rs:bowl')).toBe(true);
+        expect(carries('gawain_grail')).toBe(true);
     });
 
     it('Sir Kay trades his jug for a promise', async () => {
         await talkTo('Sir Kay');
         await chat.through(["I'll tell the King yours is the real one."]);
-        expect(carries('rs:jug')).toBe(true);
+        expect(carries('kay_grail')).toBe(true);
         expect(state()?.flags).toEqual(expect.arrayContaining(['got_lancelot', 'got_gawain', 'got_kay', 'promised_kay']));
     });
 
@@ -131,7 +136,7 @@ describe('playing The Unholy Grail', () => {
         await talkTo('Merlin');
         const seen = await chat.through(['Put those down.']);
         expect(seen.join(' ')).toContain('Helmet. Soup. Jug.');
-        expect(carries('rs:steel_med_helm') || carries('rs:bowl') || carries('rs:jug')).toBe(false);
+        expect(carries('lancelot_grail') || carries('gawain_grail') || carries('kay_grail')).toBe(false);
         expect(state()?.act).toBe(2);
     });
 
@@ -169,7 +174,7 @@ describe('playing The Unholy Grail', () => {
         await talkTo('Sir Bedivere');
         const seen = await chat.through(['That cup. Where did you get it?']);
         expect(seen.join(' ')).toContain("I've had it eleven years.");
-        expect(carries('rs:holy_grail')).toBe(true);
+        expect(carries('holy_grail')).toBe(true);
     });
 
     it('telling the King the truth completes the quest', async () => {
@@ -178,7 +183,7 @@ describe('playing The Unholy Grail', () => {
         await chat.through(['The truth: Bedivere had it all along.']);
         expect(self().getQuest(QUEST).progress).toBe('complete');
         expect(state()?.ending).toBe('truth');
-        expect(carries('rs:holy_grail')).toBe(false);
+        expect(carries('holy_grail')).toBe(false);
         expect(self().skills.prayer.exp).toBeGreaterThan(prayer);
 
         // The completion scroll covers the game until the player closes it.

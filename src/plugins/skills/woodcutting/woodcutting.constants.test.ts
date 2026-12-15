@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import {
     ALL_TREES,
     AXES,
@@ -30,8 +31,9 @@ describe('the axes', () => {
     });
 
     it('are the real axes, not the battleaxes', () => {
-        expect(AXE_ITEM.iron).toBe(1349);
-        expect(AXE_ITEM.steel).toBe(1353);
+        expect(AXE_ITEM.iron).toBe(gameId('rs:iron_axe'));
+        expect(AXE_ITEM.iron).not.toBe(gameId('rs:iron_battleaxe'));
+        expect(AXE_ITEM.steel).toBe(gameId('rs:steel_axe'));
     });
 
     it('each swing their own animation', () => {
@@ -45,7 +47,7 @@ describe('the axes', () => {
 
     it('find an axe by item', () => {
         expect(axeFor(AXE_ITEM.black)?.level).toBe(11);
-        expect(axeFor(1363)).toBeUndefined();
+        expect(axeFor(gameId('rs:iron_battleaxe'))).toBeUndefined();
     });
 });
 

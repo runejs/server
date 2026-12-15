@@ -1,0 +1,6313 @@
+{
+    "rs:uncooked_stew": {
+        "cache": {
+            "name": "Uncooked stew",
+            "value": 10,
+            "model": {
+                "inventory": 2367,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    8755
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:burnt_stew": {
+        "cache": {
+            "name": "Burnt stew",
+            "value": 1,
+            "inventory_options": [
+                "Empty Bowl",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2367,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    16
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:spice": {
+        "cache": {
+            "name": "Spice",
+            "value": 230,
+            "members": true,
+            "model": {
+                "inventory": 2431,
+                "zoom": 710,
+                "rotation_x": 136,
+                "rotation_y": 160,
+                "offset_y": -1
+            },
+            "noted": true
+        }
+    },
+    "rs:uncooked_curry": {
+        "cache": {
+            "name": "Uncooked curry",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2367,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    6080
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:burnt_curry": {
+        "cache": {
+            "name": "Burnt curry",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Empty Bowl",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2367,
+                "zoom": 910,
+                "rotation_x": 204,
+                "rotation_y": 1856
+            },
+            "colours": [
+                [
+                    44263,
+                    16
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:vodka": {
+        "cache": {
+            "name": "Vodka",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2830,
+                "zoom": 970,
+                "rotation_x": 104,
+                "rotation_y": 1888,
+                "offset_y": -1
+            },
+            "noted": true
+        }
+    },
+    "rs:whisky": {
+        "cache": {
+            "name": "Whisky",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2660,
+                "zoom": 970,
+                "rotation_x": 104,
+                "rotation_y": 1888,
+                "offset_y": -1
+            },
+            "noted": true
+        }
+    },
+    "rs:gin": {
+        "cache": {
+            "name": "Gin",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2660,
+                "zoom": 970,
+                "rotation_x": 104,
+                "rotation_y": 1888,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    1942,
+                    22422
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:brandy": {
+        "cache": {
+            "name": "Brandy",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2836,
+                "zoom": 1030,
+                "rotation_x": 76,
+                "rotation_y": 1808
+            },
+            "noted": true
+        }
+    },
+    "rs:cocktail_guide": {
+        "cache": {
+            "name": "Cocktail guide",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2794,
+                "zoom": 840,
+                "rotation_x": 256,
+                "rotation_y": 152
+            },
+            "colours": [
+                [
+                    5018,
+                    12694
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:cocktail_shaker": {
+        "cache": {
+            "name": "Cocktail shaker",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Mix-cocktail",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2771,
+                "zoom": 1000,
+                "rotation_x": 92,
+                "rotation_y": 116,
+                "offset_y": -1
+            },
+            "noted": true
+        }
+    },
+    "rs:cocktail_glass": {
+        "cache": {
+            "name": "Cocktail glass",
+            "value": 1,
+            "members": true,
+            "model": {
+                "inventory": 17116,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "noted": true
+        }
+    },
+    "rs:premade_burb_sp": {
+        "cache": {
+            "name": "Premade burb' sp.",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    10716,
+                    6104
+                ],
+                [
+                    11214,
+                    4044
+                ],
+                [
+                    11200,
+                    7104
+                ],
+                [
+                    947,
+                    40871
+                ],
+                [
+                    22464,
+                    22439
+                ],
+                [
+                    43129,
+                    3181
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_choc_s_dy": {
+        "cache": {
+            "name": "Premade choc s'dy",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    37811,
+                    7075
+                ],
+                [
+                    10357,
+                    7983
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_dr_dragon": {
+        "cache": {
+            "name": "Premade dr' dragon",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    532,
+                    43943
+                ],
+                [
+                    786,
+                    43827
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_fr_blast": {
+        "cache": {
+            "name": "Premade fr' blast",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    10716
+                ],
+                [
+                    11200,
+                    8128
+                ],
+                [
+                    22464,
+                    10176
+                ],
+                [
+                    43129,
+                    4928
+                ],
+                [
+                    21615,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_p_punch": {
+        "cache": {
+            "name": "Premade p' punch",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    10716,
+                    9166
+                ],
+                [
+                    11214,
+                    7104
+                ],
+                [
+                    11200,
+                    10184
+                ],
+                [
+                    22464,
+                    6080
+                ],
+                [
+                    43129,
+                    8305
+                ],
+                [
+                    21733,
+                    9443
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_sgg": {
+        "cache": {
+            "name": "Premade sgg",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    14292
+                ],
+                [
+                    10716,
+                    22331
+                ],
+                [
+                    11200,
+                    18384
+                ],
+                [
+                    947,
+                    11200
+                ],
+                [
+                    43131,
+                    15595
+                ],
+                [
+                    43129,
+                    20298
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_wiz_blz_d": {
+        "cache": {
+            "name": "Premade wiz blz'd",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    11491
+                ],
+                [
+                    10716,
+                    11497
+                ],
+                [
+                    11200,
+                    15589
+                ],
+                [
+                    22464,
+                    9152
+                ],
+                [
+                    21733,
+                    10718
+                ],
+                [
+                    43129,
+                    14561
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    10184
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2044": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2470,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    10184
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2046": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2470,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    10184
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:pineapple_punch": {
+        "cache": {
+            "name": "Pineapple punch",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    10716,
+                    9166
+                ],
+                [
+                    11214,
+                    7104
+                ],
+                [
+                    11200,
+                    10184
+                ],
+                [
+                    22464,
+                    6080
+                ],
+                [
+                    43129,
+                    8305
+                ],
+                [
+                    21733,
+                    9443
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2050": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    15589
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2052": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2470,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    15589
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:wizard_blizzard": {
+        "cache": {
+            "name": "Wizard blizzard",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    11491
+                ],
+                [
+                    10716,
+                    11497
+                ],
+                [
+                    11200,
+                    15589
+                ],
+                [
+                    22464,
+                    9152
+                ],
+                [
+                    21733,
+                    10718
+                ],
+                [
+                    43129,
+                    14561
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2056": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    7104
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2058": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2470,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    7104
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2060": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2470,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    7104
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2062": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2738,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    7104
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:blurberry_special": {
+        "cache": {
+            "name": "Blurberry special",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    10716,
+                    6104
+                ],
+                [
+                    11214,
+                    4044
+                ],
+                [
+                    11200,
+                    7104
+                ],
+                [
+                    947,
+                    40871
+                ],
+                [
+                    22464,
+                    22439
+                ],
+                [
+                    43129,
+                    3181
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2066": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    4560
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2068": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    7075
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2070": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    7075
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2072": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2661,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    7075
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:choc_saturday": {
+        "cache": {
+            "name": "Choc saturday",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    37811,
+                    7075
+                ],
+                [
+                    10357,
+                    7983
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2076": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    18384
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2078": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    18384
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:short_green_guy": {
+        "cache": {
+            "name": "Short green guy",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    14292
+                ],
+                [
+                    10716,
+                    22331
+                ],
+                [
+                    11200,
+                    18384
+                ],
+                [
+                    947,
+                    11200
+                ],
+                [
+                    43131,
+                    15595
+                ],
+                [
+                    43129,
+                    20298
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2082": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    8128
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:fruit_blast": {
+        "cache": {
+            "name": "Fruit blast",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17117,
+                "zoom": 700,
+                "rotation_x": 166,
+                "rotation_y": 2047,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    11214,
+                    10716
+                ],
+                [
+                    11200,
+                    8128
+                ],
+                [
+                    22464,
+                    10176
+                ],
+                [
+                    43129,
+                    4928
+                ],
+                [
+                    21615,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2086": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2088": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2470,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    37811
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_cocktail:2090": {
+        "cache": {
+            "name": "Unfinished cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2661,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:drunk_dragon": {
+        "cache": {
+            "name": "Drunk dragon",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17115,
+                "zoom": 789,
+                "rotation_x": 180,
+                "rotation_y": 1964,
+                "offset_x": -1,
+                "offset_y": -7
+            },
+            "colours": [
+                [
+                    532,
+                    43943
+                ],
+                [
+                    786,
+                    43827
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:odd_cocktail": {
+        "cache": {
+            "name": "Odd cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Empty",
+                null,
+                "Drink",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2532,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    66
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:odd_cocktail:2096": {
+        "cache": {
+            "name": "Odd cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Empty",
+                null,
+                "Drink",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2470,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    66
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:odd_cocktail:2098": {
+        "cache": {
+            "name": "Odd cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Empty",
+                null,
+                "Drink",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2661,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    37811,
+                    66
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:odd_cocktail:2100": {
+        "cache": {
+            "name": "Odd cocktail",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Empty",
+                null,
+                "Drink",
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2738,
+                "zoom": 700,
+                "rotation_x": 104,
+                "rotation_y": 1988,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    11200,
+                    66
+                ],
+                [
+                    21733,
+                    74
+                ],
+                [
+                    22464,
+                    61
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:pineapple": {
+        "cache": {
+            "name": "Pineapple",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7277,
+                "zoom": 1290,
+                "rotation_x": 172,
+                "rotation_y": 100,
+                "offset_y": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:raw_bear_meat": {
+        "cache": {
+            "name": "Raw bear meat",
+            "value": 1,
+            "model": {
+                "inventory": 2760,
+                "zoom": 560,
+                "rotation_x": 308,
+                "rotation_y": 176,
+                "offset_x": 1,
+                "offset_y": 3
+            },
+            "noted": true
+        }
+    },
+    "rs:burnt_chicken": {
+        "cache": {
+            "name": "Burnt chicken",
+            "value": 1,
+            "model": {
+                "inventory": 2498,
+                "zoom": 870,
+                "rotation_x": 88,
+                "rotation_y": 1748,
+                "offset_x": -3
+            },
+            "colours": [
+                [
+                    4773,
+                    20
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:equa_toad_s_legs": {
+        "cache": {
+            "name": "Equa toad's legs",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2668,
+                "zoom": 440,
+                "rotation_x": 340,
+                "rotation_y": 1960,
+                "offset_x": -10,
+                "offset_y": 14
+            },
+            "noted": true
+        }
+    },
+    "rs:spicy_toad_s_legs": {
+        "cache": {
+            "name": "Spicy toad's legs",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2668,
+                "zoom": 440,
+                "rotation_x": 340,
+                "rotation_y": 1960,
+                "offset_x": -10,
+                "offset_y": 14
+            },
+            "noted": true
+        }
+    },
+    "rs:seasoned_legs": {
+        "cache": {
+            "name": "Seasoned legs",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2668,
+                "zoom": 440,
+                "rotation_x": 340,
+                "rotation_y": 1960,
+                "offset_x": -10,
+                "offset_y": 14
+            },
+            "noted": true
+        }
+    },
+    "rs:spicy_worm": {
+        "cache": {
+            "name": "Spicy worm",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2519,
+                "zoom": 1110,
+                "rotation_x": 404,
+                "rotation_y": 1748,
+                "offset_x": -3,
+                "offset_y": 14
+            },
+            "noted": true
+        }
+    },
+    "rs:king_worm": {
+        "cache": {
+            "name": "King worm",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2519,
+                "zoom": 1110,
+                "rotation_x": 404,
+                "rotation_y": 1748,
+                "offset_x": -3,
+                "offset_y": 14
+            },
+            "noted": true
+        }
+    },
+    "rs:batta_tin": {
+        "cache": {
+            "name": "Batta tin",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 17108,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "noted": true
+        }
+    },
+    "rs:crunchy_tray": {
+        "cache": {
+            "name": "Crunchy tray",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2612,
+                "zoom": 1520,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "noted": true
+        }
+    },
+    "rs:gnomebowl_mould": {
+        "cache": {
+            "name": "Gnomebowl mould",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2814,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:gianne_s_cook_book": {
+        "cache": {
+            "name": "Gianne's cook book",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2794,
+                "zoom": 840,
+                "rotation_x": 256,
+                "rotation_y": 152
+            },
+            "noted": true
+        }
+    },
+    "rs:gnome_spice": {
+        "cache": {
+            "name": "Gnome spice",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2431,
+                "zoom": 710,
+                "rotation_x": 136,
+                "rotation_y": 160,
+                "offset_y": -1
+            },
+            "noted": true
+        }
+    },
+    "rs:gianne_dough": {
+        "cache": {
+            "name": "Gianne dough",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2756,
+                "zoom": 440,
+                "rotation_x": 264,
+                "rotation_y": 92,
+                "offset_x": 1,
+                "offset_y": 129
+            },
+            "colours": [
+                [
+                    10440,
+                    8642
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:odd_gnomebowl": {
+        "cache": {
+            "name": "Odd gnomebowl",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2728,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    7081,
+                    9116
+                ],
+                [
+                    7075,
+                    9121
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:burnt_gnomebowl": {
+        "cache": {
+            "name": "Burnt gnomebowl",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Empty Bowl",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2797,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    7075,
+                    20
+                ],
+                [
+                    7081,
+                    24
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:half_baked_bowl": {
+        "cache": {
+            "name": "Half baked bowl",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Prepare",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2797,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            }
+        }
+    },
+    "rs:raw_gnomebowl": {
+        "cache": {
+            "name": "Raw gnomebowl",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2797,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    7081,
+                    8637
+                ],
+                [
+                    7075,
+                    8778
+                ]
+            ]
+        }
+    },
+    "rs:unfinished_bowl": {
+        "cache": {
+            "name": "Unfinished bowl",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2647,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    3980,
+                    3738
+                ],
+                [
+                    10357,
+                    3738
+                ],
+                [
+                    3974,
+                    3738
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_bowl:2181": {
+        "cache": {
+            "name": "Unfinished bowl",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2647,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    3980,
+                    3738
+                ],
+                [
+                    3974,
+                    10357
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_bowl:2183": {
+        "cache": {
+            "name": "Unfinished bowl",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2647,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    3980,
+                    3738
+                ],
+                [
+                    3974,
+                    10357
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:chocolate_bomb": {
+        "cache": {
+            "name": "Chocolate bomb",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2647,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    3980,
+                    3738
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:tangled_toad_s_legs": {
+        "cache": {
+            "name": "Tangled toad's legs",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2579,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:unfinished_bowl:2189": {
+        "cache": {
+            "name": "Unfinished bowl",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2609,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:worm_hole": {
+        "cache": {
+            "name": "Worm hole",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2609,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:unfinished_bowl:2193": {
+        "cache": {
+            "name": "Unfinished bowl",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2823,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    19369,
+                    5322
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:veg_ball": {
+        "cache": {
+            "name": "Veg ball",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17114,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    10357,
+                    12868
+                ],
+                [
+                    10355,
+                    12868
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:odd_crunchies": {
+        "cache": {
+            "name": "Odd crunchies",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2352,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    8642,
+                    9112
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:burnt_crunchies": {
+        "cache": {
+            "name": "Burnt crunchies",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Empty Tray",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2723,
+                "zoom": 1520,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "colours": [
+                [
+                    8642,
+                    20
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:half_baked_crunchy": {
+        "cache": {
+            "name": "Half baked crunchy",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Prepare",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2723,
+                "zoom": 1520,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:raw_crunchies": {
+        "cache": {
+            "name": "Raw crunchies",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 2723,
+                "zoom": 1520,
+                "rotation_x": 252,
+                "rotation_y": 1664,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "noted": true
+        }
+    },
+    "rs:unfinished_crunchy": {
+        "cache": {
+            "name": "Unfinished crunchy",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2753,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    3974,
+                    5345
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:worm_crunchies": {
+        "cache": {
+            "name": "Worm crunchies",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17120,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    3974,
+                    5345
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_crunchy:2207": {
+        "cache": {
+            "name": "Unfinished crunchy",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2753,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "noted": true
+        }
+    },
+    "rs:chocchip_crunchies": {
+        "cache": {
+            "name": "Chocchip crunchies",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17118,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    5056,
+                    3974
+                ],
+                [
+                    926,
+                    6932
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_crunchy:2211": {
+        "cache": {
+            "name": "Unfinished crunchy",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2753,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    3974,
+                    5056
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:spicy_crunchies": {
+        "cache": {
+            "name": "Spicy crunchies",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17118,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "noted": true
+        }
+    },
+    "rs:unfinished_crunchy:2215": {
+        "cache": {
+            "name": "Unfinished crunchy",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2753,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    3974,
+                    22433
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:toad_crunchies": {
+        "cache": {
+            "name": "Toad crunchies",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17119,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "noted": true
+        }
+    },
+    "rs:premade_w_m_batta": {
+        "cache": {
+            "name": "Premade w'm batta",
+            "value": 120,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    5698
+                ],
+                [
+                    15283,
+                    3550
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_t_d_batta": {
+        "cache": {
+            "name": "Premade t'd batta",
+            "value": 120,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    22414
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_c_plus_t_batta": {
+        "cache": {
+            "name": "Premade c+t batta",
+            "value": 120,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    15283,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_fr_t_batta": {
+        "cache": {
+            "name": "Premade fr't batta",
+            "value": 120,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    6080
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_veg_batta": {
+        "cache": {
+            "name": "Premade veg batta",
+            "value": 120,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    947
+                ],
+                [
+                    15283,
+                    12762
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_choc_bomb": {
+        "cache": {
+            "name": "Premade choc bomb",
+            "value": 160,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2647,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "colours": [
+                [
+                    3980,
+                    3738
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_ttl": {
+        "cache": {
+            "name": "Premade ttl",
+            "value": 160,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2579,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:premade_worm_hole": {
+        "cache": {
+            "name": "Premade worm hole",
+            "value": 150,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2609,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:premade_veg_ball": {
+        "cache": {
+            "name": "Premade veg ball",
+            "value": 150,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2823,
+                "zoom": 850,
+                "rotation_x": 192,
+                "rotation_y": 1888,
+                "offset_x": 1
+            },
+            "noted": true
+        }
+    },
+    "rs:premade_w_m_crun": {
+        "cache": {
+            "name": "Premade w'm crun'",
+            "value": 85,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2753,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    3974,
+                    5345
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_ch_crunch": {
+        "cache": {
+            "name": "Premade ch' crunch",
+            "value": 85,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2753,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "noted": true
+        }
+    },
+    "rs:premade_s_y_crunch": {
+        "cache": {
+            "name": "Premade s'y crunch",
+            "value": 85,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2753,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    3974,
+                    5056
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:premade_t_d_crunch": {
+        "cache": {
+            "name": "Premade t'd crunch",
+            "value": 85,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2753,
+                "zoom": 650,
+                "rotation_x": 220,
+                "offset_x": -2
+            },
+            "colours": [
+                [
+                    3974,
+                    22433
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:odd_batta": {
+        "cache": {
+            "name": "Odd batta",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    8094
+                ],
+                [
+                    15283,
+                    11169
+                ],
+                [
+                    7070,
+                    9118
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:burnt_batta": {
+        "cache": {
+            "name": "Burnt batta",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Empty Tin",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17109,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    8642,
+                    24
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:half_baked_batta": {
+        "cache": {
+            "name": "Half baked batta",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Prepare",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17109,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    8642,
+                    6829
+                ]
+            ]
+        }
+    },
+    "rs:raw_batta": {
+        "cache": {
+            "name": "Raw batta",
+            "value": 2,
+            "members": true,
+            "model": {
+                "inventory": 17109,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            }
+        }
+    },
+    "rs:unfinished_batta": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    5698
+                ],
+                [
+                    15283,
+                    3550
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:worm_batta": {
+        "cache": {
+            "name": "Worm batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17113,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "noted": true
+        }
+    },
+    "rs:toad_batta": {
+        "cache": {
+            "name": "Toad batta",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17111,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    22414
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2257": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    15283,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:cheese_plus_tom_batta": {
+        "cache": {
+            "name": "Cheese+tom batta",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17110,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    15283,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2261": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    22430
+                ],
+                [
+                    15283,
+                    22422
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2263": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    22453
+                ],
+                [
+                    15283,
+                    22422
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2265": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    6080
+                ],
+                [
+                    15283,
+                    22422
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2267": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    8128
+                ],
+                [
+                    15283,
+                    22422
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2269": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    22453
+                ],
+                [
+                    15283,
+                    6080
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2271": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    22453
+                ],
+                [
+                    15283,
+                    8128
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2273": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    6080
+                ],
+                [
+                    15283,
+                    8128
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2275": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    6080
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:fruit_batta": {
+        "cache": {
+            "name": "Fruit batta",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17112,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    6080
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:unfinished_batta:2279": {
+        "cache": {
+            "name": "Unfinished batta",
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2803,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    947
+                ],
+                [
+                    15283,
+                    12762
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:vegetable_batta": {
+        "cache": {
+            "name": "Vegetable batta",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Eat",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 17112,
+                "zoom": 780,
+                "rotation_x": 236,
+                "rotation_y": 136,
+                "offset_x": 1,
+                "offset_y": 32
+            },
+            "colours": [
+                [
+                    926,
+                    947
+                ],
+                [
+                    15283,
+                    12762
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:pizza_base": {
+        "cache": {
+            "name": "Pizza base",
+            "value": 4,
+            "model": {
+                "inventory": 2455,
+                "zoom": 990,
+                "rotation_x": 260,
+                "rotation_y": 176,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    10665,
+                    6371
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:incomplete_pizza": {
+        "cache": {
+            "name": "Incomplete pizza",
+            "value": 10,
+            "model": {
+                "inventory": 2457,
+                "zoom": 990,
+                "rotation_x": 260,
+                "rotation_y": 176,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    10665,
+                    6371
+                ],
+                [
+                    926,
+                    937
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:uncooked_pizza": {
+        "cache": {
+            "name": "Uncooked pizza",
+            "value": 25,
+            "model": {
+                "inventory": 2564,
+                "zoom": 990,
+                "rotation_x": 260,
+                "rotation_y": 176,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    10665,
+                    6371
+                ],
+                [
+                    926,
+                    937
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:burnt_pizza": {
+        "cache": {
+            "name": "Burnt pizza",
+            "value": 1,
+            "model": {
+                "inventory": 2564,
+                "zoom": 990,
+                "rotation_x": 260,
+                "rotation_y": 176,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    10665,
+                    28
+                ],
+                [
+                    926,
+                    912
+                ],
+                [
+                    11200,
+                    12
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:bread_dough": {
+        "cache": {
+            "name": "Bread dough",
+            "value": 4,
+            "model": {
+                "inventory": 2756,
+                "zoom": 440,
+                "rotation_x": 264,
+                "rotation_y": 92,
+                "offset_x": 1,
+                "offset_y": 129
+            },
+            "noted": true
+        }
+    },
+    "rs:burnt_bread": {
+        "cache": {
+            "name": "Burnt bread",
+            "value": 1,
+            "model": {
+                "inventory": 2409,
+                "zoom": 830,
+                "rotation_x": 392,
+                "rotation_y": 268,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    8107,
+                    12
+                ],
+                [
+                    7876,
+                    20
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:pie_shell": {
+        "cache": {
+            "name": "Pie shell",
+            "value": 4,
+            "model": {
+                "inventory": 2567,
+                "zoom": 950,
+                "rotation_x": 192,
+                "rotation_y": 104,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    28,
+                    5720
+                ],
+                [
+                    41,
+                    5720
+                ],
+                [
+                    61,
+                    4416
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:uncooked_apple_pie": {
+        "cache": {
+            "name": "Uncooked apple pie",
+            "value": 16,
+            "model": {
+                "inventory": 2767,
+                "zoom": 950,
+                "rotation_x": 192,
+                "rotation_y": 104,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    8670,
+                    5720
+                ],
+                [
+                    5006,
+                    4407
+                ],
+                [
+                    61,
+                    4416
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:uncooked_berry_pie": {
+        "cache": {
+            "name": "Uncooked berry pie",
+            "value": 6,
+            "model": {
+                "inventory": 2767,
+                "zoom": 950,
+                "rotation_x": 192,
+                "rotation_y": 104,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    8670,
+                    5720
+                ],
+                [
+                    5006,
+                    4407
+                ],
+                [
+                    61,
+                    4416
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:burnt_pie": {
+        "cache": {
+            "name": "Burnt pie",
+            "value": 1,
+            "inventory_options": [
+                "Empty Dish",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2767,
+                "zoom": 950,
+                "rotation_x": 192,
+                "rotation_y": 104,
+                "offset_y": -9
+            },
+            "colours": [
+                [
+                    8670,
+                    24
+                ],
+                [
+                    5006,
+                    12
+                ],
+                [
+                    61,
+                    4416
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:raw_oomlie": {
+        "cache": {
+            "name": "Raw oomlie",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2498,
+                "zoom": 870,
+                "rotation_x": 88,
+                "rotation_y": 1748,
+                "offset_x": -3
+            },
+            "colours": [
+                [
+                    4773,
+                    208
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:palm_leaf": {
+        "cache": {
+            "name": "Palm leaf",
+            "value": 5,
+            "members": true,
+            "model": {
+                "inventory": 2651,
+                "zoom": 1290,
+                "rotation_x": 292,
+                "rotation_y": 156,
+                "offset_x": 2,
+                "offset_y": 11
+            },
+            "noted": true
+        }
+    },
+    "rs:wrapped_oomlie": {
+        "cache": {
+            "name": "Wrapped oomlie",
+            "value": 16,
+            "members": true,
+            "model": {
+                "inventory": 2687,
+                "zoom": 1110,
+                "rotation_x": 236,
+                "rotation_y": 176,
+                "offset_x": 2,
+                "offset_y": -103
+            },
+            "noted": true
+        }
+    },
+    "rs:burnt_oomlie_wrap": {
+        "cache": {
+            "name": "Burnt oomlie wrap",
+            "value": 1,
+            "members": true,
+            "model": {
+                "inventory": 2687,
+                "zoom": 1110,
+                "rotation_x": 236,
+                "rotation_y": 176,
+                "offset_x": 2,
+                "offset_y": -103
+            },
+            "colours": [
+                [
+                    63390,
+                    12
+                ],
+                [
+                    2524,
+                    20
+                ],
+                [
+                    18851,
+                    37
+                ],
+                [
+                    13731,
+                    33
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:bronze_bar": {
+        "cache": {
+            "name": "Bronze bar",
+            "value": 8,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    5652
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:iron_bar": {
+        "cache": {
+            "name": "Iron bar",
+            "value": 28,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    33
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:steel_bar": {
+        "cache": {
+            "name": "Steel bar",
+            "value": 100,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    61
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:silver_bar": {
+        "cache": {
+            "name": "Silver bar",
+            "value": 150,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    43096
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:gold_bar": {
+        "cache": {
+            "name": "Gold bar",
+            "value": 300,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    8128
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:mithril_bar": {
+        "cache": {
+            "name": "Mithril bar",
+            "value": 300,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    43297
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:adamantite_bar": {
+        "cache": {
+            "name": "Adamantite bar",
+            "value": 640,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    21662
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:runite_bar": {
+        "cache": {
+            "name": "Runite bar",
+            "value": 5000,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    36133
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:perfect_gold_bar": {
+        "cache": {
+            "name": "'perfect' gold bar",
+            "value": 300,
+            "members": true,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    8128
+                ]
+            ]
+        }
+    },
+    "rs:shield_left_half": {
+        "cache": {
+            "name": "Shield left half",
+            "value": 110000,
+            "members": true,
+            "model": {
+                "inventory": 2359,
+                "zoom": 1740,
+                "rotation_x": 340,
+                "rotation_y": 204,
+                "offset_x": -5,
+                "offset_y": -12
+            },
+            "noted": true
+        }
+    },
+    "rs:shield_right_half": {
+        "cache": {
+            "name": "Shield right half",
+            "value": 500000,
+            "members": true,
+            "model": {
+                "inventory": 2360,
+                "zoom": 1800,
+                "rotation_x": 392,
+                "rotation_y": 140,
+                "offset_x": -13
+            },
+            "noted": true
+        }
+    },
+    "rs:steel_studs": {
+        "cache": {
+            "name": "Steel studs",
+            "value": 150,
+            "members": true,
+            "model": {
+                "inventory": 2598,
+                "zoom": 430,
+                "rotation_x": 288,
+                "rotation_y": 24,
+                "offset_y": 15
+            },
+            "noted": true
+        }
+    },
+    "rs:ogre_relic": {
+        "cache": {
+            "name": "Ogre relic",
+            "members": true,
+            "model": {
+                "inventory": 2698,
+                "zoom": 1710,
+                "rotation_x": 104,
+                "rotation_y": 1668
+            }
+        }
+    },
+    "rs:relic_part_1": {
+        "cache": {
+            "name": "Relic part 1",
+            "members": true,
+            "model": {
+                "inventory": 2585,
+                "zoom": 1310,
+                "rotation_x": 128,
+                "rotation_y": 1776,
+                "offset_x": -2
+            }
+        }
+    },
+    "rs:relic_part_2": {
+        "cache": {
+            "name": "Relic part 2",
+            "members": true,
+            "model": {
+                "inventory": 2587,
+                "zoom": 860,
+                "rotation_y": 1696
+            }
+        }
+    },
+    "rs:relic_part_3": {
+        "cache": {
+            "name": "Relic part 3",
+            "members": true,
+            "model": {
+                "inventory": 2588,
+                "zoom": 560,
+                "rotation_y": 108
+            }
+        }
+    },
+    "rs:skavid_map": {
+        "cache": {
+            "name": "Skavid map",
+            "members": true,
+            "model": {
+                "inventory": 2383,
+                "zoom": 2120,
+                "rotation_x": 312,
+                "rotation_y": 92,
+                "offset_x": 2,
+                "offset_y": 14
+            }
+        }
+    },
+    "rs:ogre_tooth": {
+        "cache": {
+            "name": "Ogre tooth",
+            "members": true,
+            "model": {
+                "inventory": 2522,
+                "zoom": 510,
+                "rotation_x": 292,
+                "rotation_y": 276,
+                "offset_x": 1,
+                "offset_y": 17
+            }
+        }
+    },
+    "rs:toban_s_key": {
+        "cache": {
+            "name": "Toban's key",
+            "members": true,
+            "model": {
+                "inventory": 2372,
+                "zoom": 700,
+                "rotation_x": 328,
+                "rotation_y": 20,
+                "offset_x": -3,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:rock_cake": {
+        "cache": {
+            "name": "Rock cake",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Eat",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2817,
+                "zoom": 740,
+                "rotation_x": 156,
+                "rotation_y": 152,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:crystal": {
+        "cache": {
+            "name": "Crystal",
+            "members": true,
+            "model": {
+                "inventory": 2335,
+                "zoom": 1320,
+                "rotation_x": 216,
+                "rotation_y": 128,
+                "offset_x": 1,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    18522,
+                    10167
+                ]
+            ]
+        }
+    },
+    "rs:crystal:2381": {
+        "cache": {
+            "name": "Crystal",
+            "members": true,
+            "model": {
+                "inventory": 2335,
+                "zoom": 1320,
+                "rotation_x": 216,
+                "rotation_y": 128,
+                "offset_x": 1,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    18522,
+                    55250
+                ]
+            ]
+        }
+    },
+    "rs:crystal:2382": {
+        "cache": {
+            "name": "Crystal",
+            "members": true,
+            "model": {
+                "inventory": 2335,
+                "zoom": 1320,
+                "rotation_x": 216,
+                "rotation_y": 128,
+                "offset_x": 1,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    18522,
+                    32433
+                ]
+            ]
+        }
+    },
+    "rs:crystal:2383": {
+        "cache": {
+            "name": "Crystal",
+            "members": true,
+            "model": {
+                "inventory": 2335,
+                "zoom": 1320,
+                "rotation_x": 216,
+                "rotation_y": 128,
+                "offset_x": 1,
+                "offset_y": -29
+            },
+            "colours": [
+                [
+                    22336,
+                    127
+                ]
+            ]
+        }
+    },
+    "rs:finger_nails": {
+        "cache": {
+            "name": "Finger nails",
+            "members": true,
+            "model": {
+                "inventory": 1787,
+                "zoom": 670,
+                "rotation_x": 348,
+                "rotation_y": 40,
+                "offset_y": -8
+            }
+        }
+    },
+    "rs:old_robe": {
+        "cache": {
+            "name": "Old robe",
+            "members": true,
+            "model": {
+                "inventory": 2786,
+                "zoom": 1370,
+                "rotation_x": 536,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:unusual_armour": {
+        "cache": {
+            "name": "Unusual armour",
+            "members": true,
+            "model": {
+                "inventory": 2574,
+                "zoom": 1500,
+                "rotation_x": 608,
+                "offset_y": 3
+            }
+        }
+    },
+    "rs:damaged_dagger": {
+        "cache": {
+            "name": "Damaged dagger",
+            "members": true,
+            "model": {
+                "inventory": 2672,
+                "zoom": 760,
+                "rotation_x": 472,
+                "rotation_y": 1276,
+                "offset_y": -4
+            }
+        }
+    },
+    "rs:tattered_eye_patch": {
+        "cache": {
+            "name": "Tattered eye patch",
+            "members": true,
+            "model": {
+                "inventory": 2417,
+                "zoom": 800,
+                "rotation_x": 296,
+                "rotation_y": 1952
+            }
+        }
+    },
+    "rs:vial:2389": {
+        "cache": {
+            "name": "Vial",
+            "members": true,
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    19241
+                ]
+            ]
+        }
+    },
+    "rs:vial:2390": {
+        "cache": {
+            "name": "Vial",
+            "members": true,
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    22422
+                ]
+            ]
+        }
+    },
+    "rs:ground_bat_bones": {
+        "cache": {
+            "name": "Ground bat bones",
+            "value": 20,
+            "members": true,
+            "model": {
+                "inventory": 2742,
+                "zoom": 1210,
+                "rotation_x": 264,
+                "rotation_y": 1892,
+                "offset_x": -6
+            },
+            "noted": true
+        }
+    },
+    "rs:gold": {
+        "cache": {
+            "name": "Gold",
+            "value": 300,
+            "members": true,
+            "model": {
+                "inventory": 2408,
+                "zoom": 820,
+                "rotation_x": 196,
+                "rotation_y": 1180,
+                "offset_x": 1,
+                "offset_y": -8
+            },
+            "colours": [
+                [
+                    7062,
+                    9129
+                ]
+            ]
+        }
+    },
+    "rs:potion:2394": {
+        "cache": {
+            "name": "Potion",
+            "value": 120,
+            "members": true,
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    14278
+                ]
+            ]
+        }
+    },
+    "rs:magic_ogre_potion": {
+        "cache": {
+            "name": "Magic ogre potion",
+            "value": 120,
+            "members": true,
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    26849
+                ]
+            ]
+        }
+    },
+    "rs:spell_scroll": {
+        "cache": {
+            "name": "Spell scroll",
+            "value": 5,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2600,
+                "zoom": 1040,
+                "rotation_x": 380,
+                "rotation_y": 120,
+                "offset_x": 1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:shaman_robe": {
+        "cache": {
+            "name": "Shaman robe",
+            "value": 40,
+            "members": true,
+            "inventory_options": [
+                "Search",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2786,
+                "zoom": 1210,
+                "rotation_x": 544,
+                "rotation_y": 2036,
+                "rotation_z": 164,
+                "offset_x": 1,
+                "offset_y": 8
+            }
+        }
+    },
+    "rs:nightshade": {
+        "cache": {
+            "name": "Nightshade",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Eat",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 7254,
+                "zoom": 1190,
+                "rotation_x": 1924,
+                "rotation_y": 1676,
+                "rotation_z": 324,
+                "offset_x": 12,
+                "offset_y": 3
+            }
+        }
+    },
+    "rs:silverlight_key": {
+        "cache": {
+            "name": "Silverlight key",
+            "value": 100,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 17470,
+                "zoom": 854,
+                "rotation_x": 534,
+                "rotation_y": 222,
+                "offset_x": -1,
+                "offset_y": 5
+            },
+            "rendering": {
+                "resize_x": 85,
+                "resize_y": 85,
+                "resize_z": 85
+            }
+        }
+    },
+    "rs:silverlight_key:2400": {
+        "cache": {
+            "name": "Silverlight key",
+            "value": 100,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 17469,
+                "zoom": 854,
+                "rotation_x": 534,
+                "rotation_y": 222,
+                "offset_x": -1,
+                "offset_y": 5
+            },
+            "rendering": {
+                "resize_x": 85,
+                "resize_y": 85,
+                "resize_z": 85
+            }
+        }
+    },
+    "rs:silverlight_key:2401": {
+        "cache": {
+            "name": "Silverlight key",
+            "value": 100,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                null,
+                "Destroy"
+            ],
+            "model": {
+                "inventory": 17471,
+                "zoom": 854,
+                "rotation_x": 534,
+                "rotation_y": 222,
+                "offset_x": -1,
+                "offset_y": 5
+            },
+            "rendering": {
+                "resize_x": 85,
+                "resize_y": 85,
+                "resize_z": 85
+            }
+        }
+    },
+    "rs:hazeel_scroll": {
+        "cache": {
+            "name": "Hazeel scroll",
+            "members": true,
+            "model": {
+                "inventory": 2600,
+                "zoom": 1040,
+                "rotation_x": 380,
+                "rotation_y": 120,
+                "offset_x": 1,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:chest_key:2404": {
+        "cache": {
+            "name": "Chest key",
+            "members": true,
+            "model": {
+                "inventory": 2372,
+                "zoom": 700,
+                "rotation_x": 328,
+                "rotation_y": 20,
+                "offset_x": -3,
+                "offset_y": 5
+            }
+        }
+    },
+    "rs:carnillean_armour": {
+        "cache": {
+            "name": "Carnillean armour",
+            "value": 65,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2605,
+                "zoom": 1250,
+                "rotation_x": 488,
+                "offset_x": -1
+            },
+            "wear": {
+                "male": [
+                    306,
+                    164,
+                    -1
+                ],
+                "female": [
+                    468,
+                    344,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    937
+                ],
+                [
+                    41,
+                    43945
+                ]
+            ]
+        }
+    },
+    "rs:hazeel_s_mark": {
+        "cache": {
+            "name": "Hazeel's mark",
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2392,
+                "zoom": 430,
+                "rotation_x": 288,
+                "rotation_y": 1764,
+                "offset_x": -1,
+                "offset_y": 12
+            },
+            "wear": {
+                "male": [
+                    286,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    450,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:ball": {
+        "cache": {
+            "name": "Ball",
+            "value": 1,
+            "members": true,
+            "model": {
+                "inventory": 2755,
+                "zoom": 970,
+                "rotation_x": 300,
+                "rotation_y": 1956
+            }
+        }
+    },
+    "rs:diary": {
+        "cache": {
+            "name": "Diary",
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2794,
+                "zoom": 840,
+                "rotation_x": 256,
+                "rotation_y": 152
+            },
+            "colours": [
+                [
+                    5018,
+                    334
+                ]
+            ]
+        }
+    },
+    "rs:door_key": {
+        "cache": {
+            "name": "Door key",
+            "members": true,
+            "model": {
+                "inventory": 2372,
+                "zoom": 700,
+                "rotation_x": 328,
+                "rotation_y": 20,
+                "offset_x": -3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    8128,
+                    7087
+                ]
+            ]
+        }
+    },
+    "rs:magnet": {
+        "cache": {
+            "name": "Magnet",
+            "value": 3,
+            "members": true,
+            "model": {
+                "inventory": 2798,
+                "zoom": 1130,
+                "rotation_x": 440,
+                "rotation_y": 132,
+                "offset_x": 3,
+                "offset_y": 7
+            }
+        }
+    },
+    "rs:key:2411": {
+        "cache": {
+            "name": "Key",
+            "members": true,
+            "model": {
+                "inventory": 2372,
+                "zoom": 700,
+                "rotation_x": 328,
+                "rotation_y": 20,
+                "offset_x": -3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    8128,
+                    66
+                ]
+            ]
+        }
+    },
+    "rs:saradomin_cape": {
+        "cache": {
+            "name": "Saradomin cape",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    127
+                ],
+                [
+                    7700,
+                    43943
+                ],
+                [
+                    11200,
+                    10714
+                ],
+                [
+                    6032,
+                    127
+                ]
+            ]
+        }
+    },
+    "rs:guthix_cape": {
+        "cache": {
+            "name": "Guthix cape",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    22426
+                ],
+                [
+                    7700,
+                    22426
+                ],
+                [
+                    11200,
+                    33690
+                ],
+                [
+                    6032,
+                    33690
+                ]
+            ]
+        }
+    },
+    "rs:zamorak_cape": {
+        "cache": {
+            "name": "Zamorak cape",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    0
+                ],
+                [
+                    7700,
+                    0
+                ],
+                [
+                    11200,
+                    926
+                ],
+                [
+                    6032,
+                    926
+                ]
+            ]
+        }
+    },
+    "rs:bronze_key": {
+        "cache": {
+            "name": "Bronze key",
+            "model": {
+                "inventory": 2372,
+                "zoom": 700,
+                "rotation_x": 328,
+                "rotation_y": 20,
+                "offset_x": -3,
+                "offset_y": 5
+            },
+            "colours": [
+                [
+                    8128,
+                    5652
+                ]
+            ]
+        }
+    },
+    "rs:wig": {
+        "cache": {
+            "name": "Wig",
+            "model": {
+                "inventory": 2783,
+                "zoom": 630,
+                "rotation_x": 320,
+                "rotation_y": 120,
+                "offset_x": 3,
+                "offset_y": 16
+            }
+        }
+    },
+    "rs:brass_monkey": {
+        "cache": {
+            "name": "Brass monkey",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:wig:2421": {
+        "cache": {
+            "name": "Wig",
+            "model": {
+                "inventory": 2783,
+                "zoom": 630,
+                "rotation_x": 320,
+                "rotation_y": 120,
+                "offset_x": 3,
+                "offset_y": 16
+            },
+            "colours": [
+                [
+                    10050,
+                    10326
+                ]
+            ]
+        }
+    },
+    "rs:blue_partyhat:2422": {
+        "cache": {
+            "name": "Blue partyhat",
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2635,
+                "zoom": 440,
+                "rotation_x": 76,
+                "rotation_y": 1852,
+                "offset_x": 1,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    187,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    363,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    29,
+                    -1
+                ],
+                "female_head": [
+                    87,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    43968
+                ]
+            ]
+        }
+    },
+    "rs:key_print": {
+        "cache": {
+            "name": "Key print",
+            "model": {
+                "inventory": 2389,
+                "zoom": 900,
+                "rotation_x": 268,
+                "rotation_y": 1988,
+                "offset_y": -9
+            }
+        }
+    },
+    "rs:paste": {
+        "cache": {
+            "name": "Paste",
+            "value": 5,
+            "model": {
+                "inventory": 2705,
+                "zoom": 760,
+                "rotation_x": 124,
+                "rotation_y": 1920,
+                "offset_y": -2
+            },
+            "colours": [
+                [
+                    61,
+                    3550
+                ]
+            ]
+        }
+    },
+    "rs:orbital_knife": {
+        "cache": {
+            "name": "Orbital knife",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:burnt_oomlie": {
+        "cache": {
+            "name": "Burnt oomlie",
+            "value": 1,
+            "members": true,
+            "model": {
+                "inventory": 2498,
+                "zoom": 870,
+                "rotation_x": 88,
+                "rotation_y": 1748,
+                "offset_x": -3
+            },
+            "colours": [
+                [
+                    4773,
+                    20
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:attack_potion_4": {
+        "cache": {
+            "name": "Attack potion(4)",
+            "value": 15,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    33608
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:restore_potion_4": {
+        "cache": {
+            "name": "Restore potion(4)",
+            "value": 110,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    840
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:defence_potion_4": {
+        "cache": {
+            "name": "Defence potion(4)",
+            "value": 150,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    22344
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:prayer_potion_4": {
+        "cache": {
+            "name": "Prayer potion(4)",
+            "value": 190,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    28488
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:super_attack_4": {
+        "cache": {
+            "name": "Super attack(4)",
+            "value": 225,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    43848
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:fishing_potion_4": {
+        "cache": {
+            "name": "Fishing potion(4)",
+            "value": 250,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    24
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:super_strength_4": {
+        "cache": {
+            "name": "Super strength(4)",
+            "value": 275,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    119
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:super_defence_4": {
+        "cache": {
+            "name": "Super defence(4)",
+            "value": 330,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    8008
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:ranging_potion_4": {
+        "cache": {
+            "name": "Ranging potion(4)",
+            "value": 360,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    36680
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:antipoison_4": {
+        "cache": {
+            "name": "Antipoison(4)",
+            "value": 360,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    18372
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:superantipoison_4": {
+        "cache": {
+            "name": "Superantipoison(4)",
+            "value": 360,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    62404
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:zamorak_brew_4": {
+        "cache": {
+            "name": "Zamorak brew(4)",
+            "value": 200,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    7099
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:antifire_potion_4": {
+        "cache": {
+            "name": "Antifire potion(4)",
+            "value": 330,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    51109
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:antifire_potion_3": {
+        "cache": {
+            "name": "Antifire potion(3)",
+            "value": 264,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2697,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    51109
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:antifire_potion_2": {
+        "cache": {
+            "name": "Antifire potion(2)",
+            "value": 198,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2384,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    51109
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:antifire_potion_1": {
+        "cache": {
+            "name": "Antifire potion(1)",
+            "value": 132,
+            "members": true,
+            "inventory_options": [
+                "Drink",
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2621,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    51109
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:flowers": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
+    },
+    "rs:flowers:2462": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    48596,
+                    947
+                ],
+                [
+                    37196,
+                    947
+                ],
+                [
+                    53167,
+                    947
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:flowers:2464": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    48596,
+                    43955
+                ],
+                [
+                    37196,
+                    43955
+                ],
+                [
+                    53167,
+                    43955
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:flowers:2466": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    48596,
+                    11200
+                ],
+                [
+                    37196,
+                    11200
+                ],
+                [
+                    53167,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:flowers:2468": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    48596,
+                    51136
+                ],
+                [
+                    37196,
+                    51136
+                ],
+                [
+                    53167,
+                    51136
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:flowers:2470": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    48596,
+                    7097
+                ],
+                [
+                    37196,
+                    7097
+                ],
+                [
+                    53167,
+                    7097
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:flowers:2472": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    48596,
+                    947
+                ],
+                [
+                    37196,
+                    43955
+                ],
+                [
+                    53167,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:flowers:2474": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    48596,
+                    127
+                ],
+                [
+                    37196,
+                    127
+                ],
+                [
+                    53167,
+                    127
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:flowers:2476": {
+        "cache": {
+            "name": "Flowers",
+            "value": 100,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 1781,
+                "zoom": 840,
+                "rotation_x": 612,
+                "rotation_y": 816,
+                "offset_y": -2
+            },
+            "wear": {
+                "male": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    677,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    48596,
+                    0
+                ],
+                [
+                    37196,
+                    0
+                ],
+                [
+                    53167,
+                    0
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:firestarter": {
+        "cache": {
+            "name": "Firestarter",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:unfinished_potion:2483": {
+        "cache": {
+            "name": "Unfinished potion",
+            "value": 68,
+            "members": true,
+            "inventory_options": [
+                null,
+                null,
+                null,
+                "Empty",
+                null
+            ],
+            "model": {
+                "inventory": 2697,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    4316
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:blue_d_hide_vamb": {
+        "cache": {
+            "name": "Blue d'hide vamb",
+            "value": 3000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2656,
+                "zoom": 740,
+                "rotation_x": 196,
+                "rotation_y": 1784,
+                "offset_x": 7,
+                "offset_y": -33
+            },
+            "wear": {
+                "male": [
+                    178,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    355,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    8472,
+                    43288
+                ],
+                [
+                    8720,
+                    43177
+                ],
+                [
+                    22416,
+                    43288
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:red_d_hide_vamb": {
+        "cache": {
+            "name": "Red d'hide vamb",
+            "value": 3600,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2656,
+                "zoom": 740,
+                "rotation_x": 196,
+                "rotation_y": 1784,
+                "offset_x": 7,
+                "offset_y": -33
+            },
+            "wear": {
+                "male": [
+                    178,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    355,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    8472,
+                    912
+                ],
+                [
+                    8720,
+                    540
+                ],
+                [
+                    22416,
+                    912
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:black_d_hide_vamb": {
+        "cache": {
+            "name": "Black d'hide vamb",
+            "value": 4320,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2656,
+                "zoom": 740,
+                "rotation_x": 196,
+                "rotation_y": 1784,
+                "offset_x": 7,
+                "offset_y": -33
+            },
+            "wear": {
+                "male": [
+                    178,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    355,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    8472,
+                    4
+                ],
+                [
+                    8720,
+                    16
+                ],
+                [
+                    22416,
+                    4
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:blue_d_hide_chaps": {
+        "cache": {
+            "name": "Blue d'hide chaps",
+            "value": 4320,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2507,
+                "zoom": 1720,
+                "rotation_x": 488,
+                "rotation_z": 224,
+                "offset_x": 7,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    258,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    423,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    22416,
+                    43288
+                ],
+                [
+                    22424,
+                    43177
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:red_d_hide_chaps": {
+        "cache": {
+            "name": "Red d'hide chaps",
+            "value": 5180,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2507,
+                "zoom": 1720,
+                "rotation_x": 488,
+                "rotation_z": 224,
+                "offset_x": 7,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    258,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    423,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    22416,
+                    912
+                ],
+                [
+                    22424,
+                    540
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:black_d_hide_chaps": {
+        "cache": {
+            "name": "Black d'hide chaps",
+            "value": 6220,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2507,
+                "zoom": 1720,
+                "rotation_x": 488,
+                "rotation_z": 224,
+                "offset_x": 7,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    258,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    423,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    22416,
+                    4
+                ],
+                [
+                    22424,
+                    16
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:blue_d_hide_body": {
+        "cache": {
+            "name": "Blue d'hide body",
+            "value": 9360,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2745,
+                "zoom": 1030,
+                "rotation_x": 548,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    314,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    477,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    22416,
+                    43288
+                ],
+                [
+                    22424,
+                    43177
+                ]
+            ],
+            "noted": true
+        }
+    }
+}

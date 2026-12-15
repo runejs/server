@@ -1,50 +1,41 @@
 {
-    "rs:herblore_hunting_potion": {
-        "game_id": 10109
-    },
     "rs:rogues_purse": {
-        "game_id": 1534
+        "cache": {
+            "name": "Rogue's purse",
+            "value": 5,
+            "members": true,
+            "model": {
+                "inventory": 2364,
+                "zoom": 700,
+                "rotation_x": 376,
+                "rotation_y": 1588,
+                "offset_x": 4
+            }
+        }
     },
     "rs:snake_weed": {
-        "game_id": 1526
-    },
-    "rs:marrentill": {
-        "game_id": 251
-    },
-    "rs:tarromin": {
-        "game_id": 253
-    },
-    "rs:harralander": {
-        "game_id": 255
-    },
-    "rs:ranarr_weed": {
-        "game_id": 257
-    },
-    "rs:toadflax": {
-        "game_id": 2998
-    },
-    "rs:irit_leaf": {
-        "game_id": 259
-    },
-    "rs:avantoe": {
-        "game_id": 261
-    },
-    "rs:kwuarm": {
-        "game_id": 263
-    },
-    "rs:snapdragon": {
-        "game_id": 3000
-    },
-    "rs:cadantine": {
-        "game_id": 265
-    },
-    "rs:lantadyme": {
-        "game_id": 2481
-    },
-    "rs:dwarf_weed": {
-        "game_id": 267
-    },
-    "rs:torstol": {
-        "game_id": 269
+        "cache": {
+            "name": "Snake weed",
+            "value": 5,
+            "members": true,
+            "model": {
+                "inventory": 2440,
+                "zoom": 1170,
+                "rotation_x": 484,
+                "rotation_y": 48,
+                "offset_x": -1,
+                "offset_y": 2
+            },
+            "colours": [
+                [
+                    26535,
+                    14141
+                ],
+                [
+                    27548,
+                    21293
+                ]
+            ]
+        }
     }
 }

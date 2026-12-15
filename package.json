@@ -9,7 +9,7 @@
         "start:game:dev": "npm run build && concurrently \"npm run build:watch\" \"npm run start:game\"",
         "start:login": "node --max-old-space-size=1024 dist/server/runner.js -- -login",
         "start:update": "node --max-old-space-size=1024 dist/server/runner.js -- -update",
-        "start:infra": "concurrently \"npm run start:update\" \"npm run start:login\"",
+        "start:infra": "npm run cache:build && concurrently \"npm run start:update\" \"npm run start:login\"",
         "start:standalone": "concurrently \"npm run start:infra\" \"npm run start:game\"",
         "game": "npm run start:game",
         "game:dev": "npm run start:game:dev",
@@ -34,7 +34,9 @@
         "items:mcp": "node dist/tools/item-config/mcp.js 3>&1 1>&2",
         "quests": "node dist/tools/dynamic-quests/cli.js 3>&1 1>&2",
         "quests:mcp": "node dist/tools/dynamic-quests/mcp.js 3>&1 1>&2",
-        "typecheck": "tsc -p ./ --noEmit"
+        "typecheck": "tsc -p ./ --noEmit",
+        "cache:build": "node dist/tools/cache-build.js",
+        "saves:migrate": "node dist/tools/save-migrate.js 3>&1 1>&2"
     },
     "repository": {
         "type": "git",
@@ -57,7 +59,6 @@
         "@runejs/common": "2.0.2-beta.3",
         "@runejs/filestore": "0.17.0",
         "@runejs/login-server": "2.1.0",
-        "@runejs/update-server": "1.4.0",
         "chokidar": "^5.0.0",
         "js-yaml": "^4.1.0",
         "json5": "^2.2.3",

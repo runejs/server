@@ -3,15 +3,20 @@
         "rs:leather_armour_base": {
             "tradable": true,
             "equippable": true,
-            "groups": ["leather", "equipment"]
+            "groups": [
+                "leather",
+                "equipment"
+            ]
         }
     },
     "rs:leather_cowl": {
-        "game_id": 1167,
         "extends": "rs:leather_armour_base",
         "examine": "Better than no armour!",
         "weight": 0.907,
-        "groups": ["head", "cowl"],
+        "groups": [
+            "head",
+            "cowl"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -44,14 +49,64 @@
         },
         "metadata": {
             "wikiId": "Leather_cowl"
+        },
+        "cache": {
+            "name": "Leather cowl",
+            "value": 24,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2541,
+                "zoom": 610,
+                "rotation_x": 108,
+                "rotation_y": 300,
+                "offset_x": 3,
+                "offset_y": -5
+            },
+            "wear": {
+                "male": [
+                    220,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    396,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    32,
+                    63
+                ],
+                "female_head": [
+                    90,
+                    120
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    43059,
+                    8596
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:leather_body": {
-        "game_id": 1129,
         "extends": "rs:leather_armour_base",
         "examine": "Better than no armour!",
         "weight": 2.721,
-        "groups": ["torso", "body"],
+        "groups": [
+            "torso",
+            "body"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "torso",
@@ -84,14 +139,48 @@
         },
         "metadata": {
             "wikiId": "Leather_body"
+        },
+        "cache": {
+            "name": "Leather body",
+            "value": 21,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2540,
+                "zoom": 750,
+                "rotation_x": 528,
+                "offset_y": 2
+            },
+            "wear": {
+                "male": [
+                    311,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    475,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:leather_chaps": {
-        "game_id": 1095,
         "extends": "rs:leather_armour_base",
         "examine": "Better than no armour!",
         "weight": 2.721,
-        "groups": ["legs", "chaps"],
+        "groups": [
+            "legs",
+            "chaps"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -123,14 +212,50 @@
         },
         "metadata": {
             "wikiId": "Leather_chaps"
+        },
+        "cache": {
+            "name": "Leather chaps",
+            "value": 20,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2555,
+                "zoom": 1720,
+                "rotation_x": 488,
+                "rotation_z": 224,
+                "offset_x": 7,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    262,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    425,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:leather_vambraces": {
-        "game_id": 1063,
         "extends": "rs:leather_armour_base",
         "examine": "Better than no armour!",
         "weight": 0.226,
-        "groups": ["hands", "vambraces"],
+        "groups": [
+            "hands",
+            "vambraces"
+        ],
         "equipment_data": {
             "equipment_slot": "hands",
             "requirements": {
@@ -161,14 +286,50 @@
         },
         "metadata": {
             "wikiId": "Leather_vambraces"
+        },
+        "cache": {
+            "name": "Leather vambraces",
+            "value": 18,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2656,
+                "zoom": 740,
+                "rotation_x": 196,
+                "rotation_y": 1784,
+                "offset_x": 7,
+                "offset_y": -33
+            },
+            "wear": {
+                "male": [
+                    177,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    354,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:leather_boots": {
-        "game_id": 1061,
         "extends": "rs:leather_armour_base",
         "examine": "Comfortable leather boots.",
         "weight": 0.34,
-        "groups": ["feet", "boots"],
+        "groups": [
+            "feet",
+            "boots"
+        ],
         "equipment_data": {
             "equipment_slot": "feet",
             "requirements": {
@@ -199,14 +360,56 @@
         },
         "metadata": {
             "wikiId": "Leather_boots"
+        },
+        "cache": {
+            "name": "Leather boots",
+            "value": 6,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2837,
+                "zoom": 770,
+                "rotation_x": 152,
+                "rotation_y": 160,
+                "offset_x": 1,
+                "offset_y": -6
+            },
+            "wear": {
+                "male": [
+                    185,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    361,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    4626,
+                    2452
+                ]
+            ],
+            "noted": true
         }
     },
     "rs:leather_gloves": {
-        "game_id": 1059,
         "extends": "rs:leather_armour_base",
         "examine": "These will keep my hands warm!",
         "weight": 0.226,
-        "groups": ["hands", "gloves"],
+        "groups": [
+            "hands",
+            "gloves"
+        ],
         "equipment_data": {
             "equipment_slot": "hands",
             "requirements": {
@@ -237,14 +440,50 @@
         },
         "metadata": {
             "wikiId": "Leather_gloves"
+        },
+        "cache": {
+            "name": "Leather gloves",
+            "value": 6,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2649,
+                "zoom": 930,
+                "rotation_x": 420,
+                "rotation_y": 828,
+                "offset_x": 8,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    179,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    356,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:coif": {
-        "game_id": 1169,
         "extends": "rs:leather_armour_base",
         "examine": "Light weight head protection.",
         "weight": 0.907,
-        "groups": ["head", "coif"],
+        "groups": [
+            "head",
+            "coif"
+        ],
         "equipment_data": {
             "equipment_slot": "head",
             "equipment_type": "hat",
@@ -277,14 +516,58 @@
         },
         "metadata": {
             "wikiId": "Coif"
+        },
+        "cache": {
+            "name": "Coif",
+            "value": 200,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2541,
+                "zoom": 610,
+                "rotation_x": 108,
+                "rotation_y": 300,
+                "offset_x": 3,
+                "offset_y": -5
+            },
+            "wear": {
+                "male": [
+                    220,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    396,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    32,
+                    63
+                ],
+                "female_head": [
+                    90,
+                    120
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:hardleather_body": {
-        "game_id": 1131,
         "extends": "rs:leather_armour_base",
         "examine": "Harder than normal leather.",
         "weight": 3.628,
-        "groups": ["torso", "body"],
+        "groups": [
+            "torso",
+            "body"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "torso",
@@ -317,14 +600,47 @@
         },
         "metadata": {
             "wikiId": "Hardleather_body"
+        },
+        "cache": {
+            "name": "Hardleather body",
+            "value": 170,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2474,
+                "zoom": 920,
+                "rotation_x": 628
+            },
+            "wear": {
+                "male": [
+                    296,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    5734,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:studded_body": {
-        "game_id": 1133,
         "extends": "rs:leather_armour_base",
         "examine": "Those studs should provide a bit more protection.",
         "weight": 5.443,
-        "groups": ["torso", "body"],
+        "groups": [
+            "torso",
+            "body"
+        ],
         "equipment_data": {
             "equipment_slot": "torso",
             "equipment_type": "torso",
@@ -357,14 +673,47 @@
         },
         "metadata": {
             "wikiId": "Studded_body"
+        },
+        "cache": {
+            "name": "Studded body",
+            "value": 850,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2565,
+                "zoom": 910,
+                "rotation_x": 580
+            },
+            "wear": {
+                "male": [
+                    303,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    466,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     },
     "rs:studded_chaps": {
-        "game_id": 1097,
         "extends": "rs:leather_armour_base",
         "examine": "Those studs should provide a bit more protection.",
         "weight": 4.535,
-        "groups": ["legs", "chaps"],
+        "groups": [
+            "legs",
+            "chaps"
+        ],
         "equipment_data": {
             "equipment_slot": "legs",
             "requirements": {
@@ -396,6 +745,40 @@
         },
         "metadata": {
             "wikiId": "Studded_chaps"
+        },
+        "cache": {
+            "name": "Studded chaps",
+            "value": 750,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2581,
+                "zoom": 1720,
+                "rotation_x": 488,
+                "rotation_z": 224,
+                "offset_x": 7,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    277,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    441,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
         }
     }
 }

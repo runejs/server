@@ -1,12 +1,17 @@
 {
     "___animations": "Animations for slash_sword are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:dragon_longsword": {
-        "game_id": 1305,
         "examine": "A very powerful sword.",
         "tradable": true,
         "weight": 1.814,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "dragon_metal", "longsword"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dragon_metal",
+            "longsword"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -54,15 +59,53 @@
         },
         "metadata": {
             "wikiId": "Dragon_longsword"
+        },
+        "cache": {
+            "name": "Dragon longsword",
+            "value": 100000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2834,
+                "zoom": 1570,
+                "rotation_x": 400,
+                "rotation_y": 360,
+                "offset_y": -5
+            },
+            "wear": {
+                "male": [
+                    564,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    564,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
         }
     },
     "rs:excalibur": {
-        "game_id": 35,
         "examine": "This used to belong to King Arthur.",
         "tradable": false,
         "weight": 2.267,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "longsword"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "longsword"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -109,15 +152,53 @@
         },
         "metadata": {
             "wikiId": "Excalibur"
+        },
+        "cache": {
+            "name": "Excalibur",
+            "value": 200,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2458,
+                "zoom": 1500,
+                "rotation_x": 384,
+                "rotation_y": 932,
+                "offset_x": 6,
+                "offset_y": 17
+            },
+            "wear": {
+                "male": [
+                    501,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    501,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            }
         }
     },
     "rs:silverlight": {
-        "game_id": 2402,
         "examine": "The magical sword 'Silverlight'.",
         "tradable": false,
         "weight": 1.814,
         "equippable": true,
-        "groups": ["equipment", "weapon", "main_hand", "longsword"],
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "longsword"
+        ],
         "equipment_data": {
             "equipment_slot": "main_hand",
             "equipment_type": "one_handed",
@@ -156,6 +237,46 @@
         },
         "metadata": {
             "wikiId": "Silverlight"
+        },
+        "cache": {
+            "name": "Silverlight",
+            "value": 50,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2566,
+                "zoom": 980,
+                "rotation_x": 196,
+                "rotation_y": 864,
+                "rotation_z": 84,
+                "offset_x": -2,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    513,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    513,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    33
+                ]
+            ]
         }
     }
 }

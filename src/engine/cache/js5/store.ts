@@ -1,0 +1,106 @@
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'fs';
+import { join } from 'path';
+import { encodeGroupFiles, decodeGroupFiles } from './archive';
+import { type Compression, containerCrc, decodeContainer, encodeContainer } from './container';
+import { type ReferenceTable, decodeReferenceTable, encodeReferenceTable } from './reference-table';
+import { appendSectors, readIndexEntry, readSectors, writeIndexEntry } from './sectors';
+
+const META_INDEX = 255;
+const CACHE_FILE = /^main_file_cache\.(dat2|idx(\d+))$/;
+
+/**
+ * A JS5 cache held in memory as its raw files, which can read any stored file, replace one group, and be written
+ * out again. Everything it does not replace stays byte for byte what was read.
+ */
+export class Js5Store {
+    private constructor(
+        private data: Buffer,
+        private readonly indexes: Map<number, Buffer>,
+    ) {}
+
+    public static open(dir: string): Js5Store {
+        const indexes = new Map<number, Buffer>();
+        let data: Buffer | null = null;
+        for (const name of readdirSync(dir)) {
+            const match = CACHE_FILE.exec(name);
+            if (!match) {
+                continue;
+            }
+            const contents = readFileSync(join(dir, name));
+            if (match[1] === 'dat2') {
+                data = contents;
+            } else {
+                indexes.set(Number(match[2]), contents);
+            }
+        }
+        if (!data || !indexes.has(META_INDEX)) {
+            throw new Error(`${dir} holds no JS5 cache (main_file_cache.dat2 and .idx255).`);
+        }
+        return new Js5Store(data, indexes);
+    }
+
+    /** The stored bytes of a file: a container, with its version trailer when it has one. */
+    public read(indexId: number, fileId: number): Buffer | null {
+        const index = this.indexes.get(indexId);
+        const entry = index ? readIndexEntry(index, fileId) : null;
+        return entry ? readSectors(this.data, indexId, fileId, entry) : null;
+    }
+
+    public referenceTable(indexId: number): ReferenceTable {
+        const stored = this.read(META_INDEX, indexId);
+        if (!stored) {
+            throw new Error(`Index ${indexId} has no reference table.`);
+        }
+        return decodeReferenceTable(decodeContainer(stored).data);
+    }
+
+    /** A group's files by id, from the reference table's child list. */
+    public groupFiles(indexId: number, groupId: number): Map<number, Buffer> {
+        const entry = this.referenceTable(indexId).groups.get(groupId);
+        const stored = this.read(indexId, groupId);
+        if (!entry || !stored) {
+            throw new Error(`Index ${indexId} has no group ${groupId}.`);
+        }
+        const files = decodeGroupFiles(decodeContainer(stored).data, entry.children.length);
+        return new Map(entry.children.map((child, i) => [child.id, files[i]]));
+    }
+
+    /**
+     * Replaces a group with files 0 to n-1, wrapped and compressed as given, and rewrites the index's reference
+     * table (same compression as before) with the group's new CRC, version and child list.
+     * @returns The CRC the reference table now holds for the group.
+     */
+    public replaceGroup(indexId: number, groupId: number, files: Buffer[], version: number, compression: Compression): number {
+        const container = encodeContainer(encodeGroupFiles(files), compression, version);
+        const crc = containerCrc(container, true);
+        this.writeFile(indexId, groupId, container);
+
+        const tableStored = this.read(META_INDEX, indexId)!;
+        const { compression: tableCompression, data: tableData } = decodeContainer(tableStored);
+        const table = decodeReferenceTable(tableData);
+        const old = table.groups.get(groupId);
+        table.groups.set(groupId, {
+            ...old,
+            crc,
+            version,
+            children: files.map((_, id) => ({ id, nameHash: old?.children[id]?.nameHash })),
+        });
+        this.writeFile(META_INDEX, indexId, encodeContainer(encodeReferenceTable(table), tableCompression));
+        return crc;
+    }
+
+    /** Writes the cache files to `dir`; other files there are left alone. */
+    public write(dir: string): void {
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'main_file_cache.dat2'), this.data);
+        for (const [id, index] of this.indexes) {
+            writeFileSync(join(dir, `main_file_cache.idx${id}`), index);
+        }
+    }
+
+    private writeFile(indexId: number, fileId: number, stored: Buffer): void {
+        const { data, entry } = appendSectors(this.data, indexId, fileId, stored);
+        this.data = data;
+        this.indexes.set(indexId, writeIndexEntry(this.indexes.get(indexId) ?? Buffer.alloc(0), fileId, entry));
+    }
+}

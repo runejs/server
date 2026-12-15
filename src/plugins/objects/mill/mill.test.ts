@@ -1,9 +1,9 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
-import { itemIds } from '@engine/world/config/item-ids';
 import { action as pullLever, FLOUR_BIN_CONFIG } from './hopper-controls.plugin';
 import { action as fillHopper, MILL_FLOUR, MILL_GRAIN } from './hopper.plugin';
+import { gameId } from '@engine/config/item-keys';
 
 /**
  * The mill in the order a player uses it: grain into the hopper upstairs, pull the lever, flour waits in the bin.
@@ -19,7 +19,7 @@ describe('the mill', () => {
             player: harness.player,
             object: hopper,
             objectConfig: { name: 'Hopper' },
-            item: { itemId: itemIds.grain, amount: 1 },
+            item: { itemId: gameId('rs:grain'), amount: 1 },
             position: harness.player.position,
         } as unknown as ItemOnObjectAction);
 
@@ -33,7 +33,7 @@ describe('the mill', () => {
         } as unknown as ObjectInteractionAction);
 
     beforeEach(() => {
-        harness = createPlayerHarness({ inventory: [itemIds.grain] });
+        harness = createPlayerHarness({ inventory: [gameId('rs:grain')] });
     });
 
     describe('grain used on the hopper', () => {
@@ -69,7 +69,7 @@ describe('the mill', () => {
         });
 
         it('keeps the grain', () => {
-            expect(harness.carried()).toEqual([itemIds.grain]);
+            expect(harness.carried()).toEqual([gameId('rs:grain')]);
         });
 
         it('says so', () => {

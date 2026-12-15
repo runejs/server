@@ -1,11 +1,11 @@
 import { randomBetween } from '@engine/util/num';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import { itemIds } from '@engine/world/config/item-ids';
 import { objectIds } from '@engine/world/config/object-ids';
 import type { WorldItem } from '@engine/world/items/world-item';
 import type { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
+import { gameId } from '@engine/config/item-keys';
 
 const fireDurationTicks = (): number => {
     return randomBetween(100, 200); // 1-2 minutes
@@ -70,7 +70,7 @@ export const lightFire = (player: Player, position: Position, worldItemLog: Worl
     }
 
     player.instance.spawnTemporaryGameObject(fireObject, position, fireDurationTicks()).then(() => {
-        player.instance.spawnWorldItem({ itemId: itemIds.ashes, amount: 1 }, position, { expires: 300 });
+        player.instance.spawnWorldItem({ itemId: gameId('rs:ashes'), amount: 1 }, position, { expires: 300 });
     });
 
     player.face(position, false);

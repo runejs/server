@@ -1,0 +1,1943 @@
+{
+    "rs:coins:stack_25": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2667,
+                "zoom": 710,
+                "rotation_x": 184,
+                "rotation_y": 2012,
+                "offset_x": 3
+            }
+        }
+    },
+    "rs:coins:stack_100": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2825,
+                "zoom": 710,
+                "rotation_x": 184,
+                "rotation_y": 2012,
+                "offset_x": 3
+            }
+        }
+    },
+    "rs:coins:stack_250": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2423,
+                "zoom": 650,
+                "rotation_x": 160,
+                "rotation_y": 2044,
+                "offset_x": 2,
+                "offset_y": -2
+            }
+        }
+    },
+    "rs:coins:stack_1000": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2710,
+                "zoom": 980,
+                "rotation_x": 172,
+                "rotation_y": 64,
+                "offset_x": 11,
+                "offset_y": 13
+            }
+        }
+    },
+    "rs:coins:stack_10000": {
+        "cache": {
+            "stackable": true,
+            "model": {
+                "inventory": 2775,
+                "zoom": 1000,
+                "rotation_x": 168,
+                "rotation_y": 80,
+                "offset_x": 11
+            }
+        }
+    },
+    "rs:white_apron": {
+        "cache": {
+            "name": "White apron",
+            "value": 2,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2592,
+                "zoom": 1580,
+                "rotation_x": 544,
+                "rotation_y": 172,
+                "offset_x": -4,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    305,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    467,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
+    },
+    "rs:cape": {
+        "cache": {
+            "name": "Cape",
+            "value": 2,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    7700,
+                    1950
+                ],
+                [
+                    11200,
+                    2749
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:brass_necklace": {
+        "cache": {
+            "name": "Brass necklace",
+            "value": 30,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2506,
+                "zoom": 600,
+                "rotation_x": 304,
+                "rotation_y": 160,
+                "offset_x": 5,
+                "offset_y": 44
+            },
+            "wear": {
+                "male": [
+                    281,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    445,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    9152,
+                    7085
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:blue_skirt": {
+        "cache": {
+            "name": "Blue skirt",
+            "value": 2,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    265,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    428,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    25238,
+                    38814
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:pink_skirt": {
+        "cache": {
+            "name": "Pink skirt",
+            "value": 2,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    265,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    428,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:black_skirt": {
+        "cache": {
+            "name": "Black skirt",
+            "value": 2,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    265,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    428,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    25238,
+                    10508
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:cape:1019": {
+        "cache": {
+            "name": "Cape",
+            "value": 7,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    7700,
+                    12
+                ],
+                [
+                    11200,
+                    54676
+                ],
+                [
+                    926,
+                    12
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:cape:1021": {
+        "cache": {
+            "name": "Cape",
+            "value": 32,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    7700,
+                    43420
+                ],
+                [
+                    11200,
+                    28
+                ],
+                [
+                    926,
+                    43420
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:cape:1023": {
+        "cache": {
+            "name": "Cape",
+            "value": 32,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    11200,
+                    11183
+                ],
+                [
+                    7700,
+                    11200
+                ],
+                [
+                    926,
+                    10043
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:eye_patch": {
+        "cache": {
+            "name": "Eye patch",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2417,
+                "zoom": 800,
+                "rotation_x": 296,
+                "rotation_y": 1952
+            },
+            "wear": {
+                "male": [
+                    236,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    410,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    68,
+                    -1
+                ],
+                "female_head": [
+                    126,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
+    },
+    "rs:cape:1027": {
+        "cache": {
+            "name": "Cape",
+            "value": 32,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    11200,
+                    22414
+                ],
+                [
+                    7700,
+                    22042
+                ],
+                [
+                    926,
+                    21778
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:cape:1029": {
+        "cache": {
+            "name": "Cape",
+            "value": 32,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    11200,
+                    47655
+                ],
+                [
+                    7700,
+                    51495
+                ],
+                [
+                    926,
+                    52754
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:cape:1031": {
+        "cache": {
+            "name": "Cape",
+            "value": 32,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2603,
+                "zoom": 2140,
+                "rotation_x": 400,
+                "rotation_y": 948,
+                "offset_x": 3,
+                "offset_y": 6
+            },
+            "wear": {
+                "male": [
+                    323,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    481,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    11200,
+                    5673
+                ],
+                [
+                    7700,
+                    5815
+                ],
+                [
+                    926,
+                    4783
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:zamorak_robe": {
+        "cache": {
+            "name": "Zamorak robe",
+            "value": 30,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "wear": {
+                "male": [
+                    265,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    428,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    25238,
+                    937
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:zamorak_robe:1035": {
+        "cache": {
+            "name": "Zamorak robe",
+            "value": 40,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2786,
+                "zoom": 1370,
+                "rotation_x": 536,
+                "offset_y": 7
+            },
+            "wear": {
+                "male": [
+                    170,
+                    292,
+                    -1
+                ],
+                "female": [
+                    348,
+                    456,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    8741,
+                    937
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:bunny_ears": {
+        "cache": {
+            "name": "Bunny ears",
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2553,
+                "zoom": 550,
+                "rotation_x": 360,
+                "rotation_y": 4
+            },
+            "wear": {
+                "male": [
+                    3352,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3353,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    33,
+                    -1
+                ],
+                "female_head": [
+                    91,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:santa_hat": {
+        "cache": {
+            "name": "Santa hat",
+            "value": 160,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2537,
+                "zoom": 540,
+                "rotation_x": 72,
+                "rotation_y": 136,
+                "offset_y": -3
+            },
+            "wear": {
+                "male": [
+                    189,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    366,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    69,
+                    -1
+                ],
+                "female_head": [
+                    127,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
+    },
+    "rs:green_h_ween_mask": {
+        "cache": {
+            "name": "Green h'ween mask",
+            "value": 15,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2438,
+                "zoom": 730,
+                "rotation_x": 516,
+                "offset_y": -10
+            },
+            "wear": {
+                "male": [
+                    3188,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3192,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    1755,
+                    -1
+                ],
+                "female_head": [
+                    3187,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    22420
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:blue_h_ween_mask": {
+        "cache": {
+            "name": "Blue h'ween mask",
+            "value": 15,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2438,
+                "zoom": 730,
+                "rotation_x": 516,
+                "offset_y": -10
+            },
+            "wear": {
+                "male": [
+                    3188,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3192,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    1755,
+                    -1
+                ],
+                "female_head": [
+                    3187,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    926,
+                    43934
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:red_h_ween_mask": {
+        "cache": {
+            "name": "Red h'ween mask",
+            "value": 15,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2438,
+                "zoom": 730,
+                "rotation_x": 516,
+                "offset_y": -10
+            },
+            "wear": {
+                "male": [
+                    3188,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    3192,
+                    -1,
+                    -1
+                ],
+                "male_head": [
+                    1755,
+                    -1
+                ],
+                "female_head": [
+                    3187,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
+    },
+    "rs:green_d_hide_vamb": {
+        "cache": {
+            "name": "Green d'hide vamb",
+            "value": 2500,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2656,
+                "zoom": 740,
+                "rotation_x": 196,
+                "rotation_y": 1784,
+                "offset_x": 7,
+                "offset_y": -33
+            },
+            "wear": {
+                "male": [
+                    178,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    355,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    8472,
+                    22416
+                ],
+                [
+                    7446,
+                    22408
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:green_d_hide_chaps": {
+        "cache": {
+            "name": "Green d'hide chaps",
+            "value": 3900,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2507,
+                "zoom": 1720,
+                "rotation_x": 488,
+                "rotation_z": 224,
+                "offset_x": 7,
+                "offset_y": 5
+            },
+            "wear": {
+                "male": [
+                    258,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    423,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
+    },
+    "rs:green_d_hide_body": {
+        "cache": {
+            "name": "Green d'hide body",
+            "value": 7800,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2745,
+                "zoom": 1030,
+                "rotation_x": 548,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    314,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    477,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "noted": true
+        }
+    },
+    "rs:dragon_med_helm": {
+        "cache": {
+            "name": "Dragon med helm",
+            "value": 100000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2477,
+                "zoom": 670,
+                "rotation_x": 92,
+                "rotation_y": 136,
+                "offset_x": 3,
+                "offset_y": -5
+            },
+            "wear": {
+                "male": [
+                    219,
+                    239,
+                    -1
+                ],
+                "female": [
+                    395,
+                    413,
+                    -1
+                ],
+                "male_head": [
+                    57,
+                    71
+                ],
+                "female_head": [
+                    117,
+                    129
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    61,
+                    924
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:wooden_shield": {
+        "cache": {
+            "name": "Wooden shield",
+            "value": 20,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2601,
+                "zoom": 1390,
+                "rotation_x": 328,
+                "rotation_y": 32,
+                "offset_x": 3,
+                "offset_y": 40
+            },
+            "wear": {
+                "male": [
+                    517,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    517,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "colours": [
+                [
+                    61,
+                    5784
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:dragon_sq_shield": {
+        "cache": {
+            "name": "Dragon sq shield",
+            "value": 500000,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2840,
+                "zoom": 1730,
+                "rotation_x": 352,
+                "rotation_y": 120,
+                "offset_x": 1,
+                "offset_y": 10
+            },
+            "wear": {
+                "male": [
+                    565,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    565,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
+    },
+    "rs:poisoned_dagger_p": {
+        "cache": {
+            "name": "Poisoned dagger(p)",
+            "value": 565,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2478,
+                "zoom": 760,
+                "rotation_x": 472,
+                "rotation_y": 1276,
+                "offset_y": -4
+            },
+            "wear": {
+                "male": [
+                    504,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    504,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 6
+            },
+            "noted": true
+        }
+    },
+    "rs:iban_s_staff": {
+        "cache": {
+            "name": "Iban's staff",
+            "value": 20,
+            "members": true,
+            "model": {
+                "inventory": 2835,
+                "zoom": 1410,
+                "rotation_x": 216,
+                "rotation_y": 1896,
+                "offset_x": 8
+            }
+        }
+    },
+    "rs:farmer_s_fork": {
+        "cache": {
+            "name": "Farmer's fork",
+            "model": {
+                "inventory": 2411,
+                "zoom": 1600,
+                "rotation_x": 812,
+                "rotation_y": 904,
+                "offset_x": -2,
+                "offset_y": 3
+            },
+            "noted": true
+        }
+    },
+    "rs:halberd": {
+        "cache": {
+            "name": "Halberd",
+            "model": {
+                "inventory": 2791,
+                "zoom": 1580,
+                "rotation_x": 224,
+                "rotation_y": 400,
+                "offset_x": -7,
+                "offset_y": -6
+            },
+            "noted": true
+        }
+    },
+    "rs:warhammer": {
+        "cache": {
+            "name": "Warhammer",
+            "model": {
+                "inventory": 2731,
+                "zoom": 1050,
+                "rotation_x": 344,
+                "rotation_y": 456,
+                "offset_x": 3,
+                "offset_y": 3
+            },
+            "noted": true
+        }
+    },
+    "rs:javelin": {
+        "cache": {
+            "name": "Javelin",
+            "model": {
+                "inventory": 2763,
+                "zoom": 1470,
+                "rotation_x": 268,
+                "rotation_y": 1964,
+                "offset_x": -2,
+                "offset_y": 63
+            },
+            "noted": true
+        }
+    },
+    "rs:scythe": {
+        "cache": {
+            "name": "Scythe",
+            "inventory_options": [
+                null,
+                "Wield",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2511,
+                "zoom": 1930,
+                "rotation_x": 336,
+                "rotation_y": 20,
+                "offset_x": 1,
+                "offset_y": 17
+            },
+            "wear": {
+                "male": [
+                    507,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    507,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            }
+        }
+    },
+    "rs:elven_sheep": {
+        "cache": {
+            "name": "Elven sheep",
+            "value": 1,
+            "inventory_options": [
+                "Wear",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2521,
+                "zoom": 1940,
+                "rotation_x": 572,
+                "offset_y": 1
+            },
+            "colours": [
+                [
+                    25238,
+                    62928
+                ]
+            ]
+        }
+    },
+    "rs:archery_ticket": {
+        "cache": {
+            "name": "Archery ticket",
+            "value": 25,
+            "stackable": true,
+            "members": true,
+            "model": {
+                "inventory": 2560,
+                "zoom": 830,
+                "rotation_x": 320,
+                "rotation_y": 132,
+                "offset_x": 6,
+                "offset_y": -2
+            }
+        }
+    },
+    "rs:weapon_poison:1465": {
+        "cache": {
+            "name": "Weapon poison",
+            "value": 11,
+            "members": true,
+            "model": {
+                "inventory": 2789,
+                "zoom": 550,
+                "rotation_x": 84,
+                "rotation_y": 1996,
+                "offset_y": -1
+            },
+            "colours": [
+                [
+                    61,
+                    43486
+                ]
+            ]
+        }
+    },
+    "rs:sea_slug": {
+        "cache": {
+            "name": "Sea slug",
+            "value": 4,
+            "members": true,
+            "model": {
+                "inventory": 2658,
+                "zoom": 690,
+                "rotation_x": 272,
+                "rotation_y": 140,
+                "offset_x": 6,
+                "offset_y": 128
+            }
+        }
+    },
+    "rs:damp_sticks": {
+        "cache": {
+            "name": "Damp sticks",
+            "members": true,
+            "model": {
+                "inventory": 2402,
+                "zoom": 1020,
+                "rotation_x": 316,
+                "rotation_y": 188,
+                "offset_x": 4,
+                "offset_y": 20
+            },
+            "colours": [
+                [
+                    5010,
+                    5392
+                ]
+            ]
+        }
+    },
+    "rs:dry_sticks": {
+        "cache": {
+            "name": "Dry sticks",
+            "members": true,
+            "inventory_options": [
+                "Rub-together",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2402,
+                "zoom": 1020,
+                "rotation_x": 316,
+                "rotation_y": 188,
+                "offset_x": 4,
+                "offset_y": 20
+            },
+            "colours": [
+                [
+                    5010,
+                    5392
+                ]
+            ]
+        }
+    },
+    "rs:broken_glass:1469": {
+        "cache": {
+            "name": "Broken glass",
+            "value": 0,
+            "members": true,
+            "model": {
+                "inventory": 2676,
+                "zoom": 984,
+                "rotation_x": 325,
+                "rotation_y": 50,
+                "offset_x": 2,
+                "offset_y": -2
+            },
+            "rendering": {
+                "ambient": 40,
+                "contrast": 20
+            }
+        }
+    },
+    "rs:red_bead": {
+        "cache": {
+            "name": "Red bead",
+            "value": 4,
+            "model": {
+                "inventory": 2456,
+                "zoom": 1020,
+                "rotation_x": 68,
+                "rotation_y": 68
+            },
+            "colours": [
+                [
+                    127,
+                    960
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:yellow_bead": {
+        "cache": {
+            "name": "Yellow bead",
+            "value": 4,
+            "model": {
+                "inventory": 2456,
+                "zoom": 1020,
+                "rotation_x": 68,
+                "rotation_y": 68
+            },
+            "colours": [
+                [
+                    127,
+                    11200
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:black_bead": {
+        "cache": {
+            "name": "Black bead",
+            "value": 4,
+            "model": {
+                "inventory": 2456,
+                "zoom": 1020,
+                "rotation_x": 68,
+                "rotation_y": 68
+            },
+            "colours": [
+                [
+                    127,
+                    0
+                ]
+            ],
+            "noted": true
+        }
+    },
+    "rs:white_bead": {
+        "cache": {
+            "name": "White bead",
+            "value": 4,
+            "model": {
+                "inventory": 2456,
+                "zoom": 1020,
+                "rotation_x": 68,
+                "rotation_y": 68
+            },
+            "noted": true
+        }
+    },
+    "rs:rock:1480": {
+        "cache": {
+            "name": "Rock",
+            "members": true,
+            "model": {
+                "inventory": 2394
+            }
+        }
+    },
+    "rs:orb_of_light": {
+        "cache": {
+            "name": "Orb of light",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 3176,
+                "zoom": 1390,
+                "rotation_x": 100,
+                "rotation_y": 1700
+            }
+        }
+    },
+    "rs:orb_of_light:1482": {
+        "cache": {
+            "name": "Orb of light",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 3176,
+                "zoom": 1390,
+                "rotation_x": 100,
+                "rotation_y": 1700
+            }
+        }
+    },
+    "rs:orb_of_light:1483": {
+        "cache": {
+            "name": "Orb of light",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 3176,
+                "zoom": 1390,
+                "rotation_x": 100,
+                "rotation_y": 1700
+            }
+        }
+    },
+    "rs:orb_of_light:1484": {
+        "cache": {
+            "name": "Orb of light",
+            "value": 20,
+            "members": true,
+            "model": {
+                "inventory": 3176,
+                "zoom": 1390,
+                "rotation_x": 100,
+                "rotation_y": 1700
+            }
+        }
+    },
+    "rs:damp_cloth": {
+        "cache": {
+            "name": "Damp cloth",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2725,
+                "zoom": 1360,
+                "rotation_x": 368,
+                "offset_y": -15
+            },
+            "colours": [
+                [
+                    7390,
+                    5400
+                ]
+            ]
+        }
+    },
+    "rs:piece_of_railing": {
+        "cache": {
+            "name": "Piece of railing",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2826,
+                "zoom": 1890,
+                "rotation_x": 240,
+                "rotation_y": 1960,
+                "offset_x": 1,
+                "offset_y": -37
+            }
+        }
+    },
+    "rs:unicorn_horn:1487": {
+        "cache": {
+            "name": "Unicorn horn",
+            "value": 20,
+            "members": true,
+            "model": {
+                "inventory": 2495,
+                "zoom": 840,
+                "rotation_x": 248,
+                "rotation_y": 132,
+                "offset_x": 4,
+                "offset_y": -8
+            }
+        }
+    },
+    "rs:paladin_s_badge": {
+        "cache": {
+            "name": "Paladin's badge",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2759,
+                "zoom": 580,
+                "rotation_x": 444,
+                "rotation_y": 156,
+                "offset_x": -2,
+                "offset_y": 3
+            }
+        }
+    },
+    "rs:paladin_s_badge:1489": {
+        "cache": {
+            "name": "Paladin's badge",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2759,
+                "zoom": 580,
+                "rotation_x": 444,
+                "rotation_y": 156,
+                "offset_x": -2,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    42570,
+                    18074
+                ]
+            ]
+        }
+    },
+    "rs:paladin_s_badge:1490": {
+        "cache": {
+            "name": "Paladin's badge",
+            "value": 10,
+            "members": true,
+            "model": {
+                "inventory": 2759,
+                "zoom": 580,
+                "rotation_x": 444,
+                "rotation_y": 156,
+                "offset_x": -2,
+                "offset_y": 3
+            },
+            "colours": [
+                [
+                    42570,
+                    1575
+                ]
+            ]
+        }
+    },
+    "rs:witch_s_cat": {
+        "cache": {
+            "name": "Witch's cat",
+            "members": true,
+            "model": {
+                "inventory": 3006,
+                "zoom": 880,
+                "rotation_x": 32,
+                "rotation_y": 152,
+                "rotation_z": 1940,
+                "offset_x": 13,
+                "offset_y": 21
+            },
+            "colours": [
+                [
+                    61,
+                    16
+                ]
+            ]
+        }
+    },
+    "rs:doll_of_iban": {
+        "cache": {
+            "name": "Doll of iban",
+            "value": 2,
+            "members": true,
+            "inventory_options": [
+                "Search",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2730,
+                "zoom": 1040,
+                "rotation_x": 364,
+                "rotation_y": 1736,
+                "offset_x": 2,
+                "offset_y": 15
+            }
+        }
+    },
+    "rs:old_journal": {
+        "cache": {
+            "name": "Old journal",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2633,
+                "zoom": 840,
+                "rotation_x": 256,
+                "rotation_y": 152
+            },
+            "colours": [
+                [
+                    5018,
+                    9104
+                ],
+                [
+                    10351,
+                    5330
+                ]
+            ]
+        }
+    },
+    "rs:history_of_iban": {
+        "cache": {
+            "name": "History of iban",
+            "value": 1,
+            "members": true,
+            "inventory_options": [
+                "Read",
+                null,
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2794,
+                "zoom": 840,
+                "rotation_x": 256,
+                "rotation_y": 152
+            }
+        }
+    },
+    "rs:klank_s_gauntlets": {
+        "cache": {
+            "name": "Klank's gauntlets",
+            "value": 6,
+            "members": true,
+            "inventory_options": [
+                null,
+                "Wear",
+                null,
+                null,
+                null
+            ],
+            "model": {
+                "inventory": 2649,
+                "zoom": 930,
+                "rotation_x": 420,
+                "rotation_y": 828,
+                "offset_x": 8,
+                "offset_y": -8
+            },
+            "wear": {
+                "male": [
+                    179,
+                    -1,
+                    -1
+                ],
+                "female": [
+                    356,
+                    -1,
+                    -1
+                ],
+                "male_offset": 0,
+                "female_offset": 0
+            },
+            "colours": [
+                [
+                    10004,
+                    30600
+                ]
+            ]
+        }
+    },
+    "rs:iban_s_dove": {
+        "cache": {
+            "name": "Iban's dove",
+            "value": 1,
+            "members": true,
+            "model": {
+                "inventory": 2793,
+                "zoom": 1920,
+                "rotation_x": 472,
+                "rotation_y": 2012,
+                "offset_x": -4
+            }
+        }
+    },
+    "rs:amulet_of_othanian": {
+        "cache": {
+            "name": "Amulet of othanian",
+            "value": 0,
+            "members": true,
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "colours": [
+                [
+                    11200,
+                    933
+                ],
+                [
+                    127,
+                    916
+                ]
+            ]
+        }
+    },
+    "rs:amulet_of_doomion": {
+        "cache": {
+            "name": "Amulet of doomion",
+            "value": 0,
+            "members": true,
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "colours": [
+                [
+                    11200,
+                    933
+                ],
+                [
+                    127,
+                    916
+                ]
+            ]
+        }
+    },
+    "rs:amulet_of_holthion": {
+        "cache": {
+            "name": "Amulet of holthion",
+            "value": 0,
+            "members": true,
+            "model": {
+                "inventory": 2796,
+                "zoom": 620,
+                "rotation_x": 424,
+                "rotation_y": 68,
+                "offset_x": 1,
+                "offset_y": 16
+            },
+            "colours": [
+                [
+                    11200,
+                    933
+                ],
+                [
+                    127,
+                    916
+                ]
+            ]
+        }
+    }
+}

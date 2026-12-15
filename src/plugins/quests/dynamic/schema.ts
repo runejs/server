@@ -152,6 +152,58 @@ export const Entry = z.union([
 ]);
 export type Entry = z.infer<typeof Entry>;
 
+/** An ordinary item the story uses as it is: any copy of it counts. */
+export const PlainSagaItem = z.strictObject({
+    id: LocalId,
+    item: ConfigKey,
+    /** What the item is in this story. */
+    as: z.string(),
+});
+
+const ColourPair = z.tuple([z.int().min(0).max(0xffff), z.int().min(0).max(0xffff)]);
+
+/**
+ * The quest's own item: a copy of an existing one (its models, worn look, weight), with its own name, examine,
+ * colours and options. Its key is `<quest id>/<id>`, so only the quest hands it out and only it counts.
+ */
+export const OwnSagaItem = z.strictObject({
+    id: LocalId,
+    /** The item it is a copy of: `rs:` or another quest item's key. */
+    clone: z.string().regex(/^(rs|dq):[A-Za-z0-9_:/]+$/, 'an item key such as rs:steel_med_helm'),
+    name: z.string().min(1).max(40).optional(),
+    examine: z.string().min(1).max(200).optional(),
+    /** `[from, to]` HSL colour pairs, replacing the clone's. */
+    colours: z.array(ColourPair).max(20).optional(),
+    textures: z.array(ColourPair).max(20).optional(),
+    /** The five inventory options, `null` for none. */
+    options: z.array(z.string().min(1).max(20).nullable()).max(5).optional(),
+    value: z.int().min(0).optional(),
+    stackable: z.boolean().optional(),
+    weight: z.number().min(0).optional(),
+    /** False for a clone of something wearable that is only to be carried. */
+    wearable: z.boolean().optional(),
+    /**
+     * For an item that an earlier version of the quest handed out as an ordinary one: a player who was given that
+     * one and should still hold it has it swapped for this, once, at their first login after the change. Owed means
+     * in one of `acts`, every `when` holding, the quest not complete, and not already holding this item; anything
+     * less, and nothing is swapped, ever (an ordinary item a player owns for other reasons is never touched).
+     */
+    replaces: z
+        .strictObject({
+            item: ConfigKey,
+            acts: z.array(z.int().min(1)).min(1),
+            when: z.array(Condition).optional(),
+        })
+        .optional(),
+    /** What the item is in this story. */
+    as: z.string(),
+});
+
+export const SagaItem = z.union([PlainSagaItem, OwnSagaItem]);
+export type SagaItem = z.infer<typeof SagaItem>;
+export type OwnSagaItem = z.infer<typeof OwnSagaItem>;
+export const isOwnItem = (item: SagaItem): item is OwnSagaItem => 'clone' in item;
+
 export const Beat = z.strictObject({
     id: LocalId,
     /**
@@ -166,6 +218,11 @@ export const Beat = z.strictObject({
     options: z.array(Option).min(2).max(5).optional(),
     /** One sentence for the quest journal, written from the player's side. */
     journal: z.string().max(200).optional(),
+    /**
+     * Items this beat brings into the story, the quest's own: given by this beat or later ones. They exist for the
+     * player the beat was written for as soon as it is staged, and for everyone once it is merged.
+     */
+    items: z.array(OwnSagaItem).max(5).optional(),
 });
 export type Beat = z.infer<typeof Beat>;
 
@@ -247,14 +304,6 @@ export const World = z.strictObject({
     signalAfter: z.int().min(1).optional(),
 });
 export type World = z.infer<typeof World>;
-
-export const SagaItem = z.strictObject({
-    id: LocalId,
-    item: ConfigKey,
-    /** What the item is in this story. */
-    as: z.string(),
-});
-export type SagaItem = z.infer<typeof SagaItem>;
 
 export const Act = z.strictObject({
     n: z.int().min(1),

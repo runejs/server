@@ -1,12 +1,12 @@
 import type { ItemOnObjectAction, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/num';
 /**
  * @Author NickNick
  */
 import { Skill } from '@engine/world/actor/skills';
-import { itemIds } from '@engine/world/config/item-ids';
 import {
     altars,
     combinationRunes,
@@ -101,7 +101,7 @@ const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAc
         return;
     }
 
-    const essenceAvailable = player.inventory.findAll(itemIds.essence.pure).length;
+    const essenceAvailable = player.inventory.findAll(gameId('rs:pure_essence')).length;
     const requiredRunesAvailable = player.inventory.amountInStack(requiredRunesIndex);
     if (essenceAvailable > 0 && requiredRunesIndex > 0) {
         const amountToCraft = Math.min(essenceAvailable, requiredRunesAvailable);
@@ -117,7 +117,7 @@ const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAc
         }
         // Remove essence from inventory.
         for (let i = 0; i < amountToCraft; i++) {
-            player.inventory.removeFirst(itemIds.essence.pure);
+            player.inventory.removeFirst(gameId('rs:pure_essence'));
         }
         // Add crafted runes to inventory.
         player.inventory.add({ itemId: rune.id, amount: amountToCraft });

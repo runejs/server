@@ -1,12 +1,12 @@
 import type { ButtonAction, ButtonActionHook } from '@engine/action/pipe/button.action';
 import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { gfxIds } from '@engine/world/config/gfx-ids';
-import { itemIds } from '@engine/world/config/item-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { TravelLocation } from '@engine/world/config/travel-locations';
 import type { Item } from '@engine/world/items/item';
@@ -39,46 +39,46 @@ enum Teleports {
  */
 const MagicCosts: Record<number, MagicCost> = {
     [Teleports.Varrock]: {
-        [itemIds.runes.air]: 3,
-        [itemIds.runes.law]: 1,
-        [itemIds.runes.fire]: 1,
+        [gameId('rs:air_rune')]: 3,
+        [gameId('rs:law_rune')]: 1,
+        [gameId('rs:fire_rune')]: 1,
     },
     [Teleports.Lumbridge]: {
-        [itemIds.runes.air]: 3,
-        [itemIds.runes.law]: 1,
-        [itemIds.runes.earth]: 1,
+        [gameId('rs:air_rune')]: 3,
+        [gameId('rs:law_rune')]: 1,
+        [gameId('rs:earth_rune')]: 1,
     },
     [Teleports.Falador]: {
-        [itemIds.runes.air]: 3,
-        [itemIds.runes.law]: 1,
-        [itemIds.runes.water]: 1,
+        [gameId('rs:air_rune')]: 3,
+        [gameId('rs:law_rune')]: 1,
+        [gameId('rs:water_rune')]: 1,
     },
     [Teleports.House]: {
-        [itemIds.runes.air]: 1,
-        [itemIds.runes.law]: 1,
-        [itemIds.runes.earth]: 1,
+        [gameId('rs:air_rune')]: 1,
+        [gameId('rs:law_rune')]: 1,
+        [gameId('rs:earth_rune')]: 1,
     },
     [Teleports.Camelot]: {
-        [itemIds.runes.air]: 5,
-        [itemIds.runes.law]: 1,
+        [gameId('rs:air_rune')]: 5,
+        [gameId('rs:law_rune')]: 1,
     },
     [Teleports.Ardougne]: {
-        [itemIds.runes.water]: 2,
-        [itemIds.runes.law]: 2,
+        [gameId('rs:water_rune')]: 2,
+        [gameId('rs:law_rune')]: 2,
     },
     [Teleports.Watchtower]: {
-        [itemIds.runes.law]: 2,
-        [itemIds.runes.earth]: 2,
+        [gameId('rs:law_rune')]: 2,
+        [gameId('rs:earth_rune')]: 2,
     },
     [Teleports.Trollheim]: {
-        [itemIds.runes.law]: 2,
-        [itemIds.runes.fire]: 2,
+        [gameId('rs:law_rune')]: 2,
+        [gameId('rs:fire_rune')]: 2,
     },
     [Teleports.Ape_atoll]: {
-        [itemIds.runes.fire]: 2,
-        [itemIds.runes.law]: 2,
-        [itemIds.runes.water]: 2,
-        [itemIds.banana]: 1,
+        [gameId('rs:fire_rune')]: 2,
+        [gameId('rs:law_rune')]: 2,
+        [gameId('rs:water_rune')]: 2,
+        [gameId('rs:banana')]: 1,
     },
 };
 
@@ -133,26 +133,26 @@ type MagicCost = Record<number, number>;
  */
 function hasInfinite(player: Player, resource: number): boolean {
     switch (resource) {
-        case itemIds.runes.air: {
-            if (player.equipment.has(itemIds.staffs.air)) {
+        case gameId('rs:air_rune'): {
+            if (player.equipment.has(gameId('rs:staff_of_air'))) {
                 return true;
             }
             break;
         }
-        case itemIds.runes.fire: {
-            if (player.equipment.has(itemIds.staffs.fire)) {
+        case gameId('rs:fire_rune'): {
+            if (player.equipment.has(gameId('rs:staff_of_fire'))) {
                 return true;
             }
             break;
         }
-        case itemIds.runes.water: {
-            if (player.equipment.has(itemIds.staffs.water)) {
+        case gameId('rs:water_rune'): {
+            if (player.equipment.has(gameId('rs:staff_of_water'))) {
                 return true;
             }
             break;
         }
-        case itemIds.runes.earth: {
-            if (player.equipment.has(itemIds.staffs.earth)) {
+        case gameId('rs:earth_rune'): {
+            if (player.equipment.has(gameId('rs:staff_of_earth'))) {
                 return true;
             }
             break;

@@ -1,7 +1,7 @@
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
-import { itemIds } from '@engine/world/config/item-ids';
 import { FORGE_CYCLE_TICKS, forge } from './forging.plugin';
 import type { Smithable } from './forging-types';
+import { gameId } from '@engine/config/item-keys';
 
 jest.mock('@engine/config/config-handler', () => ({
     findItem: () => ({ name: 'Bronze dagger' }),
@@ -12,14 +12,14 @@ const BRONZE_DAGGER: Smithable = {
     item: { itemId: 1205, amount: 1 },
     level: 1,
     experience: 12.5,
-    ingredient: { itemId: itemIds.bars.bronze, amount: 1 },
+    ingredient: { itemId: gameId('rs:bronze_bar'), amount: 1 },
 };
 
 /**
  * A player at the anvil with `bars` bronze bars.
  */
 const createSmith = (bars: number) => {
-    const harness = createPlayerHarness({ inventory: new Array(bars).fill(itemIds.bars.bronze) });
+    const harness = createPlayerHarness({ inventory: new Array(bars).fill(gameId('rs:bronze_bar')) });
     const inventory = harness.carried();
     Object.assign(harness.player, {
         inventory: {

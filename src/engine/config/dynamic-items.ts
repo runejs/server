@@ -1,0 +1,360 @@
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs';
+import { dirname } from 'path';
+import { encodeItemFile } from '@engine/cache/item-codec';
+import { ItemDetails } from '@engine/config/item-config';
+import { STATIC_ITEM_ID_LIMIT } from '@engine/config/item-registry';
+
+/**
+ * Items a running server adds: a quest's own grail, cloned from an existing item with its own name, examine and
+ * colours. They never enter the JS5 cache; the client is sent their definitions (see the definition packet), so they
+ * can appear while the game runs. Their ids come from a ledger kept with the content that declares them, in a range
+ * of their own above every static item.
+ */
+
+/** Permanent ids: declared in canon, recorded in the ledger, never reused. */
+export const DYNAMIC_ITEM_IDS = { first: STATIC_ITEM_ID_LIMIT, end: 60000 };
+/**
+ * Provisional ids: for items in content that is not canon yet (a game master's staged beat). Handed out in memory,
+ * never recorded, possibly different after a restart. Saves name items by key, so a provisional id never matters
+ * beyond the session.
+ */
+export const PROVISIONAL_ITEM_IDS = { first: 60000, end: 65535 };
+
+/** What content says about an item it adds. Only what recolouring an existing model allows: no new models. */
+export interface DynamicItemDeclaration {
+    /** The item's key, `dq:<quest>/<item>` for a quest's. */
+    key: string;
+    /** The item it starts as a copy of: models, worn models, weight, equipment, everything not overridden. */
+    clone: string;
+    name?: string;
+    examine?: string;
+    /** `[from, to]` 16-bit HSL colour pairs, replacing the clone's. */
+    colours?: [number, number][];
+    textures?: [number, number][];
+    /** The five inventory options, `null` for none. */
+    options?: (string | null)[];
+    value?: number;
+    stackable?: boolean;
+    weight?: number;
+    /** False makes a wearable clone something only to carry: no equipment data, no Wield or Wear option. */
+    wearable?: boolean;
+}
+
+const MAX_NAME_LENGTH = 40;
+const WEAR_OPTIONS = ['wield', 'wear'];
+
+/** What is wrong with a declaration, before any id is spent on it. */
+export const declarationProblems = (declaration: DynamicItemDeclaration, base: ItemDetails | null): string[] => {
+    const problems: string[] = [];
+    if (!base) {
+        problems.push(`${declaration.clone} is not an item to clone`);
+    }
+    if (declaration.name !== undefined && (declaration.name.length === 0 || declaration.name.length > MAX_NAME_LENGTH)) {
+        problems.push(`the name must be 1 to ${MAX_NAME_LENGTH} characters`);
+    }
+    for (const [from, to] of [...(declaration.colours ?? []), ...(declaration.textures ?? [])]) {
+        if (![from, to].every(value => Number.isInteger(value) && value >= 0 && value <= 0xffff)) {
+            problems.push(`colour and texture pairs are two numbers from 0 to 65535, not [${from}, ${to}]`);
+        }
+    }
+    if (declaration.options && declaration.options.length > 5) {
+        problems.push('an item has at most five inventory options');
+    }
+    if (declaration.value !== undefined && (!Number.isInteger(declaration.value) || declaration.value < 0)) {
+        problems.push('the value is a whole number of coins');
+    }
+    return problems;
+};
+
+/**
+ * The item a declaration describes, under `id`: a deep copy of the clone with the overrides applied. A quest item is
+ * untradeable, never noted and has no stack sizes, whatever its clone had.
+ */
+export const resolveDynamicItem = (declaration: DynamicItemDeclaration, base: ItemDetails, id: number): ItemDetails => {
+    const copy = JSON.parse(JSON.stringify(base)) as ItemDetails;
+    const definition = copy.definition;
+    definition.gameId = id;
+    delete definition.bankNoteId;
+    delete definition.bankNoteTemplate;
+    delete definition.stackableIds;
+    delete definition.stackableAmounts;
+    delete definition.tradable;
+
+    if (declaration.name !== undefined) {
+        definition.name = declaration.name;
+    }
+    if (declaration.colours !== undefined) {
+        definition.replacedColors = declaration.colours.map(([from, to]) => [from, to]);
+    }
+    if (declaration.textures !== undefined) {
+        definition.replacedTextures = declaration.textures.map(([from, to]) => [from, to]);
+    }
+    if (declaration.value !== undefined) {
+        definition.value = declaration.value;
+    }
+    if (declaration.stackable !== undefined) {
+        definition.stackable = declaration.stackable || undefined;
+    }
+    let options = declaration.options ?? definition.widgetOptions;
+    if (declaration.wearable === false) {
+        options = options?.map(option => (option && WEAR_OPTIONS.includes(option.toLowerCase()) ? null : option));
+    }
+    if (options) {
+        definition.widgetOptions = [...options, null, null, null, null, null].slice(0, 5);
+    }
+
+    const item: ItemDetails = Object.assign(new ItemDetails(), copy);
+    item.key = declaration.key;
+    item.gameId = id;
+    item.name = definition.name ?? '';
+    item.examine = declaration.examine ?? base.examine;
+    item.value = definition.value ?? 0;
+    item.stackable = Boolean(definition.stackable);
+    item.tradable = false;
+    item.weight = declaration.weight ?? base.weight;
+    item.inventoryOptions = (definition.widgetOptions ?? []) as string[];
+    item.definition = definition;
+    // Untradeable, never noted, no stack sizes: whatever the clone had.
+    for (const field of ['bankNoteId', 'bankNoteTemplate', 'stackableIds', 'stackableAmounts'] as const) {
+        delete (item as Partial<ItemDetails>)[field];
+    }
+    if (declaration.wearable === false) {
+        delete (item as Partial<ItemDetails>).equipmentData;
+        item.equippable = false;
+    }
+    return item;
+};
+
+/** The bytes the client decodes the item from, as a cache file would hold them. */
+export const encodeDynamicItem = (item: ItemDetails): Buffer => encodeItemFile(item.definition);
+
+export interface LedgerData {
+    next: { item: number };
+    items: Record<string, number>;
+}
+
+/**
+ * The permanent ids of items content adds, kept with that content (`data/quests/dynamic/ids.json`, the canon volume
+ * on the host, committed with the quest that uses them). Append-only: an id once given is that key's forever, even
+ * after the key's declaration is gone, because saves and clients may hold it.
+ */
+export class DynamicItemLedger {
+    private readonly byKey = new Map<string, number>();
+    private readonly byId = new Map<number, string>();
+    private next: number = DYNAMIC_ITEM_IDS.first;
+
+    public constructor(private readonly path: string | null) {}
+
+    public static load(path: string): DynamicItemLedger {
+        const ledger = new DynamicItemLedger(path);
+        ledger.merge(DynamicItemLedger.read(path));
+        return ledger;
+    }
+
+    private static read(path: string): LedgerData {
+        return existsSync(path)
+            ? (JSON.parse(readFileSync(path, 'utf8')) as LedgerData)
+            : { next: { item: DYNAMIC_ITEM_IDS.first }, items: {} };
+    }
+
+    /**
+     * Takes in another copy of the ledger (the file again, after a canon push or pull): every entry the two share
+     * must agree, and the union is kept, so an older copy written over a newer one loses nothing this server knows.
+     * @throws when a key has two ids or an id two keys: then saves could already hold an id that means two things.
+     */
+    public merge(data: LedgerData): void {
+        for (const [key, id] of Object.entries(data.items ?? {})) {
+            const known = this.byKey.get(key);
+            const owner = this.byId.get(id);
+            if ((known !== undefined && known !== id) || (owner !== undefined && owner !== key)) {
+                throw new Error(
+                    `The item ledger disagrees with itself: ${key} is ${id} there but ${known ?? '(none)'} here, ` +
+                        `and ${id} is ${owner ?? '(none)'} here. Find which copy is right before anything else loads.`,
+                );
+            }
+            if (id < DYNAMIC_ITEM_IDS.first || id >= DYNAMIC_ITEM_IDS.end) {
+                throw new Error(`The item ledger gives ${key} id ${id}, outside ${DYNAMIC_ITEM_IDS.first} to ${DYNAMIC_ITEM_IDS.end - 1}.`);
+            }
+            this.byKey.set(key, id);
+            this.byId.set(id, key);
+            this.next = Math.max(this.next, id + 1);
+        }
+        this.next = Math.max(this.next, data.next?.item ?? DYNAMIC_ITEM_IDS.first);
+    }
+
+    /** Reads the file again and merges it in. */
+    public reload(): void {
+        if (this.path) {
+            this.merge(DynamicItemLedger.read(this.path));
+        }
+    }
+
+    public idOf(key: string): number | undefined {
+        return this.byKey.get(key);
+    }
+
+    /** The key's permanent id, giving it the next one, and writing the ledger, when it has none. */
+    public allocate(key: string): number {
+        // What is on disk first: another writer's entries are kept, and a disagreement stops this before any id is spent.
+        this.reload();
+        const existing = this.byKey.get(key);
+        if (existing !== undefined) {
+            return existing;
+        }
+        if (this.next >= DYNAMIC_ITEM_IDS.end) {
+            throw new Error(`No dynamic item ids are left for ${key}.`);
+        }
+        const id = this.next++;
+        this.byKey.set(key, id);
+        this.byId.set(id, key);
+        this.save();
+        return id;
+    }
+
+    public toJSON(): LedgerData {
+        return { next: { item: this.next }, items: Object.fromEntries([...this.byKey].sort((a, b) => a[1] - b[1])) };
+    }
+
+    private save(): void {
+        if (!this.path) {
+            return;
+        }
+        mkdirSync(dirname(this.path), { recursive: true });
+        const temporary = `${this.path}.tmp`;
+        writeFileSync(temporary, `${JSON.stringify(this.toJSON(), null, 4)}\n`);
+        renameSync(temporary, this.path);
+    }
+}
+
+/** Hands out provisional ids in memory; a key keeps its id for as long as this server runs. */
+export class ProvisionalItemIds {
+    private readonly byKey = new Map<string, number>();
+    private next = PROVISIONAL_ITEM_IDS.first;
+
+    public idOf(key: string): number | undefined {
+        return this.byKey.get(key);
+    }
+
+    public allocate(key: string): number {
+        const existing = this.byKey.get(key);
+        if (existing !== undefined) {
+            return existing;
+        }
+        if (this.next >= PROVISIONAL_ITEM_IDS.end) {
+            throw new Error(`No provisional item ids are left for ${key}.`);
+        }
+        const id = this.next++;
+        this.byKey.set(key, id);
+        return id;
+    }
+}
+
+/**
+ * The items content has declared, registered in the server's item maps (so `findItem`, `gameId`, saves and the
+ * containers know them like any other item) under a permanent id when the declaration is canon and a provisional one
+ * when it is not. Listeners hear of every item that appears or changes, with the id it had before if it moved, to
+ * tell the clients.
+ */
+export class DynamicItems {
+    private readonly declared = new Map<string, DynamicItemDeclaration>();
+    private readonly listeners: ((item: ItemDetails, previousId?: number) => void)[] = [];
+
+    /**
+     * @param maps The server's item maps, read at every use: the config handler replaces them when configs reload.
+     */
+    public constructor(
+        public readonly ledger: DynamicItemLedger,
+        private readonly provisional: ProvisionalItemIds,
+        private readonly maps: () => { items: Record<string, ItemDetails>; itemIds: Record<number, string> },
+    ) {}
+
+    private get items(): Record<string, ItemDetails> {
+        return this.maps().items;
+    }
+
+    private get itemIds(): Record<number, string> {
+        return this.maps().itemIds;
+    }
+
+    /** The keys declared so far. */
+    public keys(): string[] {
+        return [...this.declared.keys()];
+    }
+
+    public onChange(listener: (item: ItemDetails, previousId?: number) => void): void {
+        this.listeners.push(listener);
+    }
+
+    /** Every item declared so far, as the server has it now. */
+    public all(): ItemDetails[] {
+        return [...this.declared.keys()].map(key => this.items[key]).filter((item): item is ItemDetails => !!item);
+    }
+
+    public isDeclared(key: string): boolean {
+        return this.declared.has(key);
+    }
+
+    /** What would be wrong with declaring this, without declaring it. */
+    public problems(declaration: DynamicItemDeclaration): string[] {
+        if (this.items[declaration.key] && !this.declared.has(declaration.key)) {
+            return [`${declaration.key} is already an item`];
+        }
+        if (declaration.clone === declaration.key) {
+            return ['an item cannot be a copy of itself'];
+        }
+        const previous = this.declared.get(declaration.key);
+        if (previous && previous.clone !== declaration.clone && this.ledger.idOf(declaration.key) !== undefined) {
+            return [
+                `${declaration.key} is a copy of ${previous.clone}; its models cannot change under the players who hold it. Declare a new item.`,
+            ];
+        }
+        return declarationProblems(declaration, this.items[declaration.clone] ?? null);
+    }
+
+    /**
+     * Registers (or updates) a declared item. Canon declarations get the ledger's permanent id, given now if the key
+     * has none; others keep a permanent id they already have, or get a provisional one.
+     * @returns the item, or the problems that kept it out.
+     */
+    public declare(declaration: DynamicItemDeclaration, canon: boolean): { item?: ItemDetails; problems: string[] } {
+        const problems = this.problems(declaration);
+        if (problems.length) {
+            return { problems };
+        }
+        const id = canon
+            ? this.ledger.allocate(declaration.key)
+            : (this.ledger.idOf(declaration.key) ?? this.provisional.allocate(declaration.key));
+        const current = this.items[declaration.key];
+        if (current?.gameId === id && JSON.stringify(this.declared.get(declaration.key)) === JSON.stringify(declaration)) {
+            return { item: current, problems: [] };
+        }
+        const previousId = current?.gameId;
+        if (previousId !== undefined && previousId !== id) {
+            delete this.itemIds[previousId];
+        }
+        const item = resolveDynamicItem(declaration, this.items[declaration.clone], id);
+        this.items[declaration.key] = item;
+        this.itemIds[id] = declaration.key;
+        this.declared.set(declaration.key, declaration);
+        for (const listener of this.listeners) {
+            listener(item, previousId !== id ? previousId : undefined);
+        }
+        return { item, problems: [] };
+    }
+
+    /**
+     * Takes back an item that never became canon (its staged beat was rejected): its key and provisional id stop
+     * resolving, so a player holding it keeps it until the next login, when it moves to their unmapped items.
+     */
+    public withdraw(key: string): void {
+        if (!this.declared.has(key) || this.ledger.idOf(key) !== undefined) {
+            return;
+        }
+        const id = this.items[key]?.gameId;
+        delete this.items[key];
+        if (id !== undefined) {
+            delete this.itemIds[id];
+        }
+        this.declared.delete(key);
+    }
+}

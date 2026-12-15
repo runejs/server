@@ -1,15 +1,25 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'fs';
-import { join } from 'path';
+import { createHash } from 'crypto';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'fs';
+import { join, resolve } from 'path';
 
 const CACHE_FILE_PATTERN = /^main_file_cache\.(dat2|idx\d+)$/;
 
 /**
- * Builds the client's on-disk cache from the server's, once.
+ * The cache directory the harness boots the server and the client from: `RUNEJS_CACHE_DIR` when set, otherwise
+ * the server checkout's `cache/`. The override lets a test run against a cache another tool has written.
+ */
+export const serverCacheDir = (): string => resolve(process.env.RUNEJS_CACHE_DIR ?? 'cache');
+
+const digest = (path: string): string => createHash('sha1').update(readFileSync(path)).digest('hex');
+
+/**
+ * Builds the client's on-disk cache from the server's.
  *
- * The 435 client and the server read the same file format, so the server's `cache/` directory is a complete client
+ * The 435 client and the server read the same file format, so the server's cache directory is a complete client
  * cache. Copying it means a headless client never has to download anything through the update server and never
- * touches the user's `~/.filestore_435`. Files already present are left alone, so a cache directory can be shared
- * by every client process on the machine.
+ * touches the user's `~/.filestore_435`. A file is copied only when its content differs, so a cache directory can be
+ * shared by every client process on the machine. Size alone is not enough to tell: rewriting one group of an
+ * index leaves that index file the same size with different bytes.
  *
  * @returns The absolute path of the client cache directory.
  */
@@ -24,7 +34,7 @@ export const ensureClientCache = (serverCacheDir: string, clientCacheDir: string
     for (const name of files) {
         const source = join(serverCacheDir, name);
         const target = join(clientCacheDir, name);
-        if (existsSync(target) && statSync(target).size === statSync(source).size) {
+        if (existsSync(target) && statSync(target).size === statSync(source).size && digest(target) === digest(source)) {
             continue;
         }
 

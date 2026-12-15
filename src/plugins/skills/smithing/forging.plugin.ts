@@ -1,11 +1,11 @@
 import type { ItemInteractionActionHook } from '@engine/action/pipe/item-interaction.action';
 import type { ItemOnObjectActionHook, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { findItem } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
-import { itemIds } from '@engine/world/config/item-ids';
 import { Position } from '@engine/world/position';
 import { anvilIds, bars, smithables, widgetItems } from '@plugins/skills/smithing/forging-constants';
 import type { Smithable } from '@plugins/skills/smithing/forging-types';
@@ -161,7 +161,7 @@ const openForgingInterface: itemOnObjectActionHandler = details => {
     player.face(new Position(object.x, object.y));
 
     // The player does not have a hammer.
-    if (!player.inventory.has(itemIds.hammer)) {
+    if (!player.inventory.has(gameId('rs:hammer'))) {
         player.sendMessage(`You need a hammer to work the metal with.`, true);
         return;
     }

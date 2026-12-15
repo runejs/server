@@ -2,9 +2,9 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import type { Player } from '@engine/world/actor/player/player';
-import { itemIds } from '@engine/world/config/item-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { ObjectConfig } from '@runejs/filestore';
+import { gameId } from '@engine/config/item-keys';
 
 function flourBin(details: { objectConfig: ObjectConfig; player: Player }): void {
     const { player, objectConfig } = details;
@@ -15,10 +15,10 @@ function flourBin(details: { objectConfig: ObjectConfig; player: Player }): void
         );
         player.sendMessage(`first.`);
     } else {
-        if (player.hasItemInInventory(itemIds.pot)) {
+        if (player.hasItemInInventory(gameId('rs:pot'))) {
             player.playSound(soundIds.potContentModified, 7);
-            player.removeFirstItem(itemIds.pot);
-            player.giveItem(itemIds.potOfFlour);
+            player.removeFirstItem(gameId('rs:pot'));
+            player.giveItem(gameId('rs:pot_of_flour'));
             details.player.savedMetadata['mill-flour'] -= 1;
         } else {
             player.sendMessage(`You need a pot to hold the flour in.`);
@@ -47,7 +47,7 @@ export default {
         {
             type: 'item_on_object',
             objectIds: [1781, 5792, 1782],
-            itemIds: [itemIds.pot],
+            itemIds: [gameId('rs:pot')],
             walkTo: true,
             handler: actionItem,
         },

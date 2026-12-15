@@ -1,6 +1,54 @@
 {
     "rs:coins": {
-        "game_id": 995,
-        "tradable": true
+        "tradable": true,
+        "cache": {
+            "name": "Coins",
+            "stackable": true,
+            "model": {
+                "inventory": 2484,
+                "zoom": 710,
+                "rotation_x": 184,
+                "rotation_y": 2012,
+                "offset_x": 3
+            },
+            "stack_variants": [
+                {
+                    "item": "rs:coins:stack_2",
+                    "amount": 2
+                },
+                {
+                    "item": "rs:coins:stack_3",
+                    "amount": 3
+                },
+                {
+                    "item": "rs:coins:stack_4",
+                    "amount": 4
+                },
+                {
+                    "item": "rs:coins:stack_5",
+                    "amount": 5
+                },
+                {
+                    "item": "rs:coins:stack_25",
+                    "amount": 25
+                },
+                {
+                    "item": "rs:coins:stack_100",
+                    "amount": 100
+                },
+                {
+                    "item": "rs:coins:stack_250",
+                    "amount": 250
+                },
+                {
+                    "item": "rs:coins:stack_1000",
+                    "amount": 1000
+                },
+                {
+                    "item": "rs:coins:stack_10000",
+                    "amount": 10000
+                }
+            ]
+        }
     }
 }

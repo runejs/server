@@ -1,11 +1,11 @@
 import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment-change.action';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/item-keys';
+import { SKILL_CAPES } from '@plugins/items/capes/skillcape-keys';
 import { lockEmote, unlockEmote } from '@plugins/buttons/player-emotes.plugin';
 
-export const skillcapeIds: Array<number> = Object.keys(itemIds.skillCapes).flatMap(skill => [
-    itemIds.skillCapes[skill].untrimmed,
-    itemIds.skillCapes[skill].trimmed,
-]);
+export const skillcapeIds: Array<number> = Object.values(SKILL_CAPES).flatMap(cape =>
+    cape.trimmed ? [gameId(cape.untrimmed), gameId(cape.trimmed)] : [gameId(cape.untrimmed)],
+);
 
 export const equip: equipmentChangeActionHandler = details => {
     const { player } = details;

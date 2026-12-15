@@ -1,83 +1,83 @@
 import { widgets } from '@engine/config/config-handler';
-import { itemIds } from '@engine/world/config/item-ids';
+import { gameId } from '@engine/config/item-keys';
 import type { Bar, Smeltable } from '@plugins/skills/smithing/smelting-types';
 
 const BRONZE: Bar = {
-    barId: itemIds.bars.bronze,
+    barId: gameId('rs:bronze_bar'),
     requiredLevel: 1,
     experience: 6.2,
     ingredients: [
-        { itemId: itemIds.ores.copper, amount: 1 },
-        { itemId: itemIds.ores.tin, amount: 1 },
+        { itemId: gameId('rs:copper_ore'), amount: 1 },
+        { itemId: gameId('rs:tin_ore'), amount: 1 },
     ],
 };
 
 const BLURITE: Bar = {
-    barId: itemIds.bars.blurite,
+    barId: gameId('rs:blurite_bar'),
     quest: 'theKnightsSword',
     requiredLevel: 8,
     experience: 8,
-    ingredients: [{ itemId: itemIds.ores.blurite, amount: 1 }],
+    ingredients: [{ itemId: gameId('rs:blurite_ore'), amount: 1 }],
 };
 
 const IRON: Bar = {
-    barId: itemIds.bars.iron,
+    barId: gameId('rs:iron_bar'),
     requiredLevel: 15,
     experience: 12.5,
-    ingredients: [{ itemId: itemIds.ores.iron, amount: 1 }],
+    ingredients: [{ itemId: gameId('rs:iron_ore'), amount: 1 }],
 };
 
 const SILVER: Bar = {
-    barId: itemIds.bars.silver,
+    barId: gameId('rs:silver_bar'),
     requiredLevel: 20,
     experience: 13.6,
-    ingredients: [{ itemId: itemIds.ores.silver, amount: 1 }],
+    ingredients: [{ itemId: gameId('rs:silver_ore'), amount: 1 }],
 };
 
 const STEEL: Bar = {
-    barId: itemIds.bars.steel,
+    barId: gameId('rs:steel_bar'),
     requiredLevel: 30,
     experience: 17.5,
     ingredients: [
-        { itemId: itemIds.ores.iron, amount: 1 },
-        { itemId: itemIds.ores.coal, amount: 2 },
+        { itemId: gameId('rs:iron_ore'), amount: 1 },
+        { itemId: gameId('rs:coal'), amount: 2 },
     ],
 };
 
 const GOLD: Bar = {
-    barId: itemIds.bars.gold,
+    barId: gameId('rs:gold_bar'),
     requiredLevel: 40,
     experience: 22.5,
-    ingredients: [{ itemId: itemIds.ores.gold, amount: 1 }],
+    ingredients: [{ itemId: gameId('rs:gold_ore'), amount: 1 }],
 };
 
 const MITHRIL: Bar = {
-    barId: itemIds.bars.mithril,
+    barId: gameId('rs:mithril_bar'),
     requiredLevel: 50,
     experience: 30,
     ingredients: [
-        { itemId: itemIds.ores.mithril, amount: 1 },
-        { itemId: itemIds.ores.coal, amount: 4 },
+        { itemId: gameId('rs:mithril_ore'), amount: 1 },
+        { itemId: gameId('rs:coal'), amount: 4 },
     ],
 };
 
 const ADAMANTITE: Bar = {
-    barId: itemIds.bars.adamantite,
+    barId: gameId('rs:adamantite_bar'),
     requiredLevel: 70,
     experience: 37.5,
     ingredients: [
-        { itemId: itemIds.ores.adamantite, amount: 1 },
-        { itemId: itemIds.ores.coal, amount: 6 },
+        { itemId: gameId('rs:adamantite_ore'), amount: 1 },
+        { itemId: gameId('rs:coal'), amount: 6 },
     ],
 };
 
 const RUNEITE: Bar = {
-    barId: itemIds.bars.runite,
+    barId: gameId('rs:runite_bar'),
     requiredLevel: 85,
     experience: 50,
     ingredients: [
-        { itemId: itemIds.ores.runite, amount: 1 },
-        { itemId: itemIds.ores.coal, amount: 8 },
+        { itemId: gameId('rs:runite_ore'), amount: 1 },
+        { itemId: gameId('rs:coal'), amount: 8 },
     ],
 };
 

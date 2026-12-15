@@ -1,7 +1,7 @@
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
-import { itemIds } from '@engine/world/config/item-ids';
 import { SMELT_CYCLE_TICKS, smelt } from './smelting.plugin';
 import type { Smeltable } from './smelting-types';
+import { gameId } from '@engine/config/item-keys';
 
 jest.mock('@engine/config/config-handler', () => ({
     ...jest.requireActual('@engine/config/config-handler'),
@@ -12,11 +12,11 @@ const BRONZE: Smeltable = {
     takesInput: false,
     count: 1,
     bar: {
-        barId: itemIds.bars.bronze,
+        barId: gameId('rs:bronze_bar'),
         requiredLevel: 1,
         ingredients: [
-            { itemId: itemIds.ores.copper, amount: 1 },
-            { itemId: itemIds.ores.tin, amount: 1 },
+            { itemId: gameId('rs:copper_ore'), amount: 1 },
+            { itemId: gameId('rs:tin_ore'), amount: 1 },
         ],
         experience: 6.2,
     },
@@ -26,7 +26,7 @@ const BRONZE: Smeltable = {
  * A player at the furnace with ore for `sets` bronze bars.
  */
 const createSmelter = (sets: number) => {
-    const harness = createPlayerHarness({ inventory: new Array(sets).fill([itemIds.ores.copper, itemIds.ores.tin]).flat() });
+    const harness = createPlayerHarness({ inventory: new Array(sets).fill([gameId('rs:copper_ore'), gameId('rs:tin_ore')]).flat() });
     Object.assign(harness.player, {
         inventory: {
             findIndex: (item: { itemId: number }) => harness.carried().indexOf(item.itemId),
@@ -35,7 +35,7 @@ const createSmelter = (sets: number) => {
         outgoingPackets: { playSound: jest.fn() },
     });
     Object.assign(harness.player.skills, { hasLevel: () => true });
-    const bars = () => harness.carried().filter(itemId => itemId === itemIds.bars.bronze).length;
+    const bars = () => harness.carried().filter(itemId => itemId === gameId('rs:bronze_bar')).length;
     return { ...harness, bars };
 };
 
