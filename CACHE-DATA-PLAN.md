@@ -1,6 +1,6 @@
 # Cache data plan for RuneJS
 
-Revision 2, 2026-12-15 (revision 1 plus the coordinator's decisions, section 4), written against `feat/dynamic-quest-system` at `66e1bfe6`, `feat/item-store` at `67d7fb97`
+Revision 3, 2026-12-15 (revision 2 plus phases 6 to 9: quest item stats, per-item data, live changes to normal items), written against `feat/dynamic-quest-system` at `66e1bfe6`, `feat/item-store` at `67d7fb97`
 (7 ahead, 178 behind main), and `refactored-client-435` master at `c7dd2b37`. Branch `feat/cache-data`, worktree
 `RuneJS/cache-data/server`. Approved; phases are built in order.
 
@@ -489,7 +489,133 @@ item but not the quest's, one ordinary item in the pack becomes the quest's. Oth
 Exit, met on a copy: the quest's scene plays through 12 of 12 against the converted copy (ledger 30000 to 30003), and
 the host saves hold no player mid-quest (every account was reset), so no swap is owed.
 
-### Phase 6: NPCs. Phase 7: objects and varbits.
+### Phase 6: fixes found while planning phases 7 to 9
+
+Evidence from mapping every place an item is created, moved or read (feat/dynamic-quest-system at `f7057a64`):
+
+- **Item ids above 32767 are read as negative in two inbound packets**: examine (`examine.packet.ts:7`) and one item
+  option variant (`item-interaction.packet.ts:47`) read a signed short. Every other item id read is unsigned. Quest
+  items have ids from 30000 and provisional ones from 60000, so examining a provisional item, or that option on one,
+  fails. Phase 4's scenes used 30000 to 30003 and never crossed it. Fix: read unsigned; scene with an id of 60000 up
+  through every inventory action, examine and the item option.
+- **Config examine text is never shown.** The examine packet carries only an id and answers from
+  `data/config/examine-item-data.yaml`; the item config's `examine` (static items, and every quest item's) is loaded
+  and never read. Fix: the config's examine where it has one, the yaml otherwise; a scene examines a quest item.
+- Seen along the way, left to their owners unless they get in the way of phase 8: the shop buy path always uses
+  inventory slot 0 (`buy-from-shop.plugin.ts:79`) and sends a debug line with the item key; selling, banking and
+  depositing ignore the clicked slot; `despawnWorldItem` removes the first ground item with the same id and amount,
+  not the one passed; ground item amounts go out as a short; the quest `take` of a stackable can take fewer than
+  asked.
+
+### Phase 7: a quest item's own stats
+
+An own saga item (saga or beat) may set what a wearable clone does, over the clone's:
+
+```json
+"equipment": {
+    "requirements": { "skills": { "attack": 40 } },
+    "offensive": { "stab": 30, "slash": 25, "crush": 0, "magic": 0, "ranged": 0, "speed": 5 },
+    "defensive": { "stab": 0, "slash": 0, "crush": 0, "magic": 0, "ranged": 0 },
+    "skill": { "strength": 28, "prayer": 2 },
+    "weapon": { "style": "slash_sword", "animations": { "attack": { "slash": 390 }, "block": 388 } }
+}
+```
+
+- Merged over the clone's `equipmentData` field by field. Slot and equipment type stay the clone's: the worn models
+  belong to them (a helm's models cannot be worn as a body). A clone with no equipment data, or `wearable: false`, may
+  not set any: there is nothing to wear.
+- Every consumer already reads stats by id through `findItem` (bonuses and the stats screen `player.ts:1569-1597`,
+  `1325-1345`; weapon speed, style, range and animations `combat/core/weapons.ts`, `attack-styles.ts`; can-equip
+  `player.ts:1193-1217`), and a declared item is registered in the item maps, so they read the quest item's stats
+  with no change. The exit proves it, not the reading.
+- Validation, as errors: known skill names and levels 1 to 99; bonuses whole numbers within the range the static
+  items use for that slot (computed from data/config/items, not written down); speed 1 to 10 ticks; a weapon style
+  from the combat style table; animation ids that are sequences in the cache. As warnings, for the keeper: a total of
+  bonuses above the best static item in that slot. Balance stays the keeper's judgement.
+
+Exit: unit tests for the merge and every validation rule; a scene in which the player wields a quest weapon with its
+own stats, the stats screen shows them, the combat tab names its style, a hit uses its speed and animation, and
+requirements refuse a player below them.
+
+### Phase 8: per-item data
+
+**Model.** `Item` gains `data?: ItemData`, absent for every existing item:
+`{ durability?: number; charges?: number; finder?: string; inscription?: string }`, closed (unknown fields are
+refused). The client still sees only ids, so **whatever must look different gets its own id**: the server never
+shows the client one id while holding another. Evidence: every inbound item packet names the item by id (and the slot)
+and the server checks that id against the slot's (`item-interaction.packet.ts`, `drop-item.packet.ts:13`, the
+item-on-x packets); examine and pickup send the id alone; names, menus and icons in the client come from the
+definition for that id. A display id that differs from the stored id would make nearly every action fail or need a
+translation at every inbound packet.
+
+- **Display state to id** (the operator doc's resolver): a family declares how data maps to ids. Barrows: durability
+  maps to the five stage ids the 435 cache already has (`rs:dharoks_helm_100` 4880 down to `_0` 4884). A stack's id
+  is always `display(type, data)`; when data changes across a stage boundary the slot's id changes with it.
+- **Per-stack name or inscription: no new client packet.** A stack whose name differs gets a variant id: a dynamic
+  item cloned from its type with that name, sent with the existing definition packet, from the ledger (ids
+  30000-59999), one id per distinct (type, display) pair, reused by every stack that shows the same. A per-slot name
+  packet would need changes to how the client draws every item widget and menu; the definition packet already does
+  the job, and examine and the menu then follow the id with no further change.
+- **Data that does not change the look** (exact durability within a stage, charges, finder) stays on the stack and
+  shows through the server: examine for what the id determines, and a "Check" option (the option packet names the
+  slot, examine does not) for charges and durability, as 2006 did for charged items.
+
+**Stacking.** Two stacks merge only when id and data are equal (`ItemContainer.add`, `addStacking`; today they merge
+by id and rebuild the slot, dropping data, `item-container.ts:161-176`, `210-216`). Items with data are not noted.
+
+**Where data must survive**, from the map (about 70 sites rebuild `{ itemId, amount }`; most are skills replacing an
+item with another and never see data): the container merge; bank deposit and withdraw (made slot-aware for items with
+data; they ignore the clicked slot today); equip and unequip (move references: kept); ground items (`WorldItem` gains
+data; spawn, respawn, despawn by object, not by id and amount; pickup of a tile with several same-id stacks takes the
+first and keeps its data); death (`death-drops.ts` keeps data on kept and dropped stacks); arena held items; saves.
+**There is no player-to-player trade**: when one is built it carries the stack.
+
+**Saves.** `SavedItem` gains `data`. The key written stays the key of the id shown (`rs:dharoks_helm_75`), so an older
+server, or a rollback, still loads the right stage; a family resolves the display id again from (type, data) on load.
+Legacy read path: a save without data loads as today; a Barrows stage id with no data decodes to its family with the
+durability at the top of that stage. Migrator: `saves:migrate` compares data too; dry run on read-only copies of the
+host saves (no data today, so the dry run proves the legacy path), then the live volume at an empty-server deploy with a
+backup taken first.
+
+**Barrows, the proof.** One item per piece with durability; the cache's stage ids for display; degrading while worn in
+combat; the stage changes as durability crosses each quarter; broken at 0. The 2006 rules (combat time per piece, what
+happens on death, repair) are checked against the wiki before building, and the open questions below say what is
+assumed.
+
+Exit:
+- Round trip over every id in every family: `display(decode(id)) === id`; every family id decodes to exactly one
+  (type, data).
+- Unit tests for the stacking rule, each surviving path, and the save format with its legacy read path; the migrator
+  dry run on host save copies with zero unmapped and zero changed.
+- Scene: a Barrows piece worn in combat degrades and its icon and name change at the stage; it survives bank,
+  drop and pickup, death, save and load with its exact durability; "Check" reports it; two pieces at different
+  durability never stack. A second scene: an inscribed quest item shows its own name in the client and keeps it.
+
+### Phase 9: live changes to normal items
+
+Editing a static (`rs:`) item reaches online clients without a restart, as quest items do:
+
+- **What may change live**: server facts (equipment data, weight, examine, metadata) and the client definition's
+  name, options, colours, value and model choice among existing models. Not live: a new key (the registry is read-only
+  on the host; quest items are the way to add), noting and stack sizes (they change derived ids).
+- **How it arrives**: an admin op and MCP tool `item_edit` (keeper or operator) with a partial config for one key,
+  and `items_reload`, which reads data/config/items again (for a developer's machine, or files copied into the
+  container). The server validates, applies server facts at once, re-encodes the definition, and sends it to every
+  client with the definitions bit, and at login to every later one.
+- **Built cache and the stale notice**: the built cache always encodes committed config. Live edits are overrides on
+  top, kept as a list, sent at login. A client's archive CRC therefore still matches the boot build, so a live-updated
+  client is not told to restart. The edits are kept in a file beside the quest canon (see question 1), so they survive
+  a restart and come back here with `canon.sh pull`; `items fold-edits` writes them into data/config/items to commit.
+  The next build then encodes them: exit test that the bytes the server sent for an edited item equal that item's
+  file in the build made after folding. After that deploy, clients started before it are told to restart, which is
+  correct: their cache is older.
+- Clients without the definitions bit do not see live client-visible edits (v4 makes that every client).
+
+Exit: unit tests (apply, validate, refuse what may not change, the fold and the byte equality); a scene: an item's
+name, options and colours change in a logged-in client, its stats change in the stats screen, the same client is not
+told to restart at its next login, and a server restart keeps the edit.
+
+### Phase 10: NPCs. Phase 11: objects and varbits.
 
 Each gets its own short plan section before it starts, following phases 0, 3 and 4 for its group, with the round
 trip over every id of the group, the shuffle test, and a scene: a boss shows its own name; a quest prop shows its
@@ -511,3 +637,19 @@ own options and changes state for one player only.
    worktrees, keep the branch as tag `archive/item-store`.
 
 Reports go to the coordinator at each phase's exit check, with commit ids from git output.
+
+## 5. Open questions for phases 6 to 9
+
+1. **Where live edits to normal items are kept on the host.** Proposed: `data/quests/dynamic/item-edits.json` in the
+   canon volume, the only volume that already travels to git (`canon.sh pull`). It is not quest data; the clean
+   alternative is a fourth volume, which is a host compose change for docker-host-management.
+2. **Barrows rules in late 2006**, to confirm before building (assumed until then): a piece lasts 15 hours of combat,
+   counted while worn in combat; it becomes "100" when first used; stages at each quarter; "0" is broken and cannot
+   be worn; on death a degraded piece is dropped as broken; repair (Bob in Lumbridge) is in scope only as far as a
+   repair op the proof needs.
+3. **Stat bounds for quest items**: hard limits from the static items' range per slot, a warning above the best static
+   item in the slot, the keeper deciding the rest. Or stricter (refuse anything above the best static item)?
+4. **Variant ids for per-stack names** come from the same ledger as quest items (30000-59999), one per distinct name
+   shown. Acceptable, or should inscriptions be limited (to quest items, say)?
+5. **Examine precedence**: config examine over the yaml file for every item, which changes the text of any static item
+   whose config examine differs from the yaml. Or config examine only for quest items?
