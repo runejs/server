@@ -1,6 +1,7 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
+import { isDeepStrictEqual } from 'util';
 import { loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
 import { buildCache } from './build-cache';
@@ -74,6 +75,27 @@ describeWithCache('buildCache', () => {
 
             items['rs:bronze_dagger'].definition.name = 'Bronze dagger (unrecorded)';
             expect(() => buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: readonly })).toThrow(/read-only/);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('builds every 435 item exactly as the 435 cache defines it, unless config deliberately changes it', async () => {
+        // Keys whose cache block deliberately differs from revision 435, with the reason. Empty: players see no change.
+        const changedOnPurpose: Record<string, string> = {};
+        const source = Js5Store.open(cacheDir).groupFiles(2, 10);
+        const fresh = new ItemRegistry(JSON.parse(readFileSync(resolve('data/config/item-registry.json'), 'utf8')));
+        const { items: loaded } = await loadItemConfigurations(resolve('data/config/items'), fresh);
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-435-'));
+        try {
+            buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items: loaded, registry: fresh });
+            const built = Js5Store.open(dir).groupFiles(2, 10);
+            const differing = [...source.keys()]
+                .filter(id => !isDeepStrictEqual(decodeItemFile(id, built.get(id)!), decodeItemFile(id, source.get(id)!)))
+                .map(id => fresh.keyOf(id) ?? `#${id}`)
+                .filter(key => !(key in changedOnPurpose));
+            expect(source.size).toBe(9932);
+            expect(differing).toEqual([]);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
