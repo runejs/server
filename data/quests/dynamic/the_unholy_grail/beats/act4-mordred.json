@@ -54,7 +54,7 @@
         ],
         "effects": [
             {
-                "cutscene": "mordred_steps_out"
+                "cutscene": "mordred_steps_forward"
             },
             {
                 "fight": true,
@@ -79,7 +79,7 @@
         ],
         "effects": [
             {
-                "cutscene": "mordred_steps_out"
+                "cutscene": "mordred_steps_forward"
             },
             {
                 "fight": true,
@@ -103,7 +103,7 @@
         ],
         "effects": [
             {
-                "cutscene": "mordred_steps_out"
+                "cutscene": "mordred_steps_forward"
             },
             {
                 "fight": true,

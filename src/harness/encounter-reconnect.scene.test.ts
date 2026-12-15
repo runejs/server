@@ -11,6 +11,9 @@ import type { Lockstep } from './time';
  * back, still in the fight. Dropped a second time and never reconnecting, the character is logged out once
  * LINK_DEAD_TICKS have passed, and the fight counts as left.
  */
+/** Wall-clock time between client steps while it reconnects, for the login server to answer. */
+const RECONNECT_STEP_MS = 20;
+
 describe('a dropped connection in a boss fight', () => {
     let scene: Scene;
     let player: PlayerChannel;
@@ -28,7 +31,12 @@ describe('a dropped connection in a boss fight', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 75 });
-        scene.placePlayer({ at: { x: 2758, y: 3496 }, skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 } });
+        scene.placePlayer({
+            at: { x: 2758, y: 3496 },
+            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 },
+            // A player away from their keyboard does not win the fight for them: no fighting back
+            settings: { autoRetaliateEnabled: false },
+        });
         ({ player, time } = await scene.begin());
 
         const starting = startBossFight(owner()!, 'boss:false_knight');
@@ -48,10 +56,15 @@ describe('a dropped connection in a boss fight', () => {
         await tickWithoutClient(5);
         seen.fightGoesOn = fight.arena.open && fight.boss.exists && outcome.value === undefined;
 
-        // The client notices and reconnects by itself
+        // The client notices and reconnects by itself. Until it has, the lockstep's byte count is the dead
+        // connection's, which the new one never reaches, so the client is stepped without waiting on bytes
+        const client = (scene as unknown as { client: { call<T>(op: string, args: object): Promise<T> } }).client;
         let status = { gameStatus: 0, inGame: false };
+        // The reconnection is paced by the network and the login server's password check, not by ticks: the client
+        // gets a moment of wall-clock time between steps, or its own patience runs out before the reply arrives
         for (let step = 0; step < 600 && (character.linkDead || !status.inGame); step++) {
-            status = await time.clientStep(0);
+            await new Promise(resolve => setTimeout(resolve, RECONNECT_STEP_MS));
+            status = await client.call<{ gameStatus: number; inGame: boolean }>('tick', { loops: 30, awaitBytes: 0, serverTick: 0 });
         }
         seen.reconnected = !character.linkDead && owner() === character;
         seen.clientInGame = status.inGame;

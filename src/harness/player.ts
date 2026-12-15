@@ -115,6 +115,26 @@ export interface AnimationView {
 
 export type CameraTurn = 'left' | 'right' | 'up' | 'down';
 
+export interface CameraTile {
+    x: number;
+    y: number;
+    level: number;
+    localX: number;
+    localY: number;
+    heightAboveFloor: number;
+}
+
+export interface CutsceneCameraView {
+    active: boolean;
+    position: CameraTile & { fineX: number; fineY: number };
+    yaw: number;
+    pitch: number;
+    moveTo: CameraTile;
+    lookAt: CameraTile;
+    shake: { channel: string; jitter: number; amplitude: number; frequency: number }[];
+    region: { baseX: number; baseY: number; size: number };
+}
+
 export interface CameraView {
     yaw: number;
     pitch: number;
@@ -318,6 +338,16 @@ export class PlayerChannel {
      */
     public key(code: number, down: boolean): Promise<{ code: number; down: boolean }> {
         return this.client.call('key', { code, down: down ? 1 : 0 });
+    }
+
+    /**
+     * The cutscene camera as the client has it (clients from 97461b33 on): whether it is in use, where it stands and
+     * looks as world tiles and heights above the floor, where it is moving and looking to, and any shake. Null outside
+     * the game or on an older client.
+     */
+    public async cutsceneCamera(): Promise<CutsceneCameraView | null> {
+        const status = await this.client.call<{ cutscene?: CutsceneCameraView }>('status', {});
+        return status.cutscene ?? null;
     }
 
     /**

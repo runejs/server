@@ -6,13 +6,14 @@ import { configCatalog, loadDynamicQuests } from '../plugins/quests/dynamic/regi
 import type { DynamicQuest } from '../plugins/quests/dynamic/store';
 import { validateQuest } from '../plugins/quests/dynamic/validate';
 import { FrameRecorder } from './frames';
-import type { PlayerChannel } from './player';
+import type { CutsceneCameraView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
  * The Unholy Grail's cutscenes as the quest's data has them, played from canon: the white knight walking into
- * Camelot's courtyard, and Sir Mordred stepping out of Keep Le Faye and knocking the player back. With a world loaded
+ * Camelot's courtyard, and Sir Mordred stepping forward at Keep Le Faye's gate and knocking the player back. The
+ * client's cutscene camera goes where the data says, and comes back to the player after. With a world loaded
  * the validator checks their floor and objects too. After Mordred's cutscene his boss fight starts where it leaves the
  * player, and he must appear outside the keep, where he can reach them: the fight used to put him behind its locked
  * door. Frames of both cutscenes are saved for a frame review on RUNEJS_RECORD_FRAMES=1.
@@ -29,8 +30,17 @@ describe('the Unholy Grail cutscenes', () => {
 
     const owner = () => scene.world.findPlayer(scene.username)!;
 
-    /** Plays a cutscene to its end, saving a frame a tick with what it should show. */
-    const play = async (cutscene: Cutscene, notes: Record<number, string>, recorder: FrameRecorder) => {
+    /**
+     * Plays a cutscene to its end, saving a frame a tick with what it should show, and reading the client's cutscene
+     * camera on the ticks asked for (and once more after the end, as `after`).
+     */
+    const play = async (
+        cutscene: Cutscene,
+        notes: Record<number, string>,
+        recorder: FrameRecorder,
+        cameraAt: number[] = [],
+    ): Promise<{ outcome?: CutsceneOutcome; cameras: Record<string, CutsceneCameraView | null> }> => {
+        const cameras: Record<string, CutsceneCameraView | null> = {};
         let clock = -1;
         const result: { outcome?: CutsceneOutcome } = {};
         playCutscene(owner(), cutscene, { onTick: tick => (clock = tick) }).then(outcome => (result.outcome = outcome));
@@ -41,9 +51,13 @@ describe('the Unholy Grail cutscenes', () => {
                 notes[clock] ??
                 (clock >= 0 && clock < (cutscene.length ?? 0) ? shows : "fading out, then back in with the player's own camera");
             await recorder.capture(player, clock, shows);
+            if (cameraAt.includes(clock) && !(String(clock) in cameras)) {
+                cameras[clock] = await player.cutsceneCamera();
+            }
         }
+        cameras.after = await player.cutsceneCamera();
         recorder.finish();
-        return result.outcome;
+        return { outcome: result.outcome, cameras };
     };
 
     beforeAll(async () => {
@@ -58,7 +72,7 @@ describe('the Unholy Grail cutscenes', () => {
 
         // The False Knight walks out of the hall
         const knight = quest.cutscene('false_knight_arrives')!;
-        seen.knightOutcome = await play(
+        const knightRun = await play(
             knight,
             {
                 0: 'the courtyard from the south-west, low; the hall door north of the fountain stands open',
@@ -68,28 +82,35 @@ describe('the Unholy Grail cutscenes', () => {
                 8: 'the player, south of the fountain, turns to face the knight',
             },
             new FrameRecorder('grail-false-knight-arrives', 'The Unholy Grail, act 2: the False Knight walks into the courtyard.'),
+            [1, 6],
         );
+        seen.knightOutcome = knightRun.outcome;
+        seen.knightCameras = knightRun.cameras;
         seen.backInCamelot = { x: owner().position.x, y: owner().position.y };
 
-        // Sir Mordred steps out of Keep Le Faye
-        owner().teleport(new Position(2761, 3402, 0));
+        // Sir Mordred steps forward at Keep Le Faye's gate
+        owner().teleport(new Position(2759, 3401, 0));
         await time.advance(4);
-        const mordred = quest.cutscene('mordred_steps_out')!;
-        seen.mordredOutcome = await play(
+        const mordred = quest.cutscene('mordred_steps_forward')!;
+        const mordredRun = await play(
             mordred,
             {
-                0: "Keep Le Faye's west wall from the south-west; Morgan Le Faye stands by the large doors, the player west of her",
-                1: 'Morgan turns to the doors and calls "Mordred! We have a guest."',
-                3: 'one of the large doors is gone; Sir Mordred walks out of the keep, west towards the player',
+                0: "Keep Le Faye's west wall and large doors from the south-west; Morgan Le Faye stands west of the doors, Sir Mordred beside the doors, the player further west",
+                1: 'Morgan turns to Mordred and calls "Mordred! We have a guest."',
+                2: 'Mordred turns to face the player',
+                3: 'Mordred walks west towards the player, past his mother',
                 4: 'the camera eases round to follow him',
-                9: 'Mordred, outside the doors, faces the player: "Mother says you want the Grail."',
-                10: 'Morgan turns to him: "Manners, darling."',
-                11: 'Mordred swings his sword',
-                12: 'the player is knocked two tiles west, still facing east; the camera shakes',
-                13: 'the camera pulls back and down towards the player',
+                8: 'Mordred, a tile from the player, says "Mother says you want the Grail."',
+                9: 'Morgan turns to him: "Manners, darling."',
+                10: 'Mordred swings his sword',
+                11: 'the player is knocked two tiles west, still facing east; the camera shakes up and down',
+                12: 'the camera pulls back and down towards the player',
             },
-            new FrameRecorder('grail-mordred-steps-out', 'The Unholy Grail, act 4: Sir Mordred steps out of Keep Le Faye.'),
+            new FrameRecorder('grail-mordred-steps-forward', 'The Unholy Grail, act 4: Sir Mordred steps forward at Keep Le Faye.'),
+            [1, 12, 14],
         );
+        seen.mordredOutcome = mordredRun.outcome;
+        seen.mordredCameras = mordredRun.cameras;
         seen.afterMordred = { x: owner().position.x, y: owner().position.y };
 
         // The boss fight starts where the cutscene left the player
@@ -124,9 +145,30 @@ describe('the Unholy Grail cutscenes', () => {
         expect(seen.backInCamelot).toEqual({ x: 2758, y: 3494 });
     });
 
-    it("play Sir Mordred stepping out of the keep, and leave the player at the keep's gate", () => {
+    it('play Sir Mordred stepping forward, and leave the player where his blow knocked them', () => {
         expect(seen.mordredOutcome).toBe('finished');
-        expect(seen.afterMordred).toEqual({ x: 2759, y: 3402 });
+        expect(seen.afterMordred).toEqual({ x: 2756, y: 3402 });
+    });
+
+    it("put the client's cutscene camera where the data says, shake it, and give the camera back after", () => {
+        const knight = seen.knightCameras as Record<string, CutsceneCameraView | null>;
+        expect(knight[1]).toMatchObject({
+            active: true,
+            moveTo: { x: 2753, y: 3493, heightAboveFloor: 650 },
+            lookAt: { x: 2758, y: 3502, heightAboveFloor: 150 },
+        });
+        expect(knight[6]?.lookAt).toMatchObject({ x: 2758, y: 3500, heightAboveFloor: 150 });
+        expect(knight.after?.active).toBe(false);
+
+        const mordred = seen.mordredCameras as Record<string, CutsceneCameraView | null>;
+        expect(mordred[1]).toMatchObject({
+            active: true,
+            moveTo: { x: 2755, y: 3396, heightAboveFloor: 700 },
+            lookAt: { x: 2761, y: 3402, heightAboveFloor: 150 },
+        });
+        expect(mordred[12]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 8, frequency: 40 }]);
+        expect(mordred[14]?.moveTo).toMatchObject({ x: 2752, y: 3398, heightAboveFloor: 550 });
+        expect(mordred.after).toMatchObject({ active: false, shake: [] });
     });
 
     it('start his fight with Mordred outside the keep, where he reaches the player', () => {

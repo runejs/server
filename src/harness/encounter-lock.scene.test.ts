@@ -22,7 +22,8 @@ describe('an encounter hold', () => {
     const LOGOUT_TAB = 10;
     const LOGOUT_BUTTON = 'widget:' + ((182 << 16) | 6);
     const HALL_DOOR = 1519;
-    const COURTYARD = { x: 2753, y: 3494, w: 11, h: 9, level: 0 };
+    // The courtyard, and the row of the hall's doorway: the door stands on that row's north edge
+    const COURTYARD = { x: 2753, y: 3494, w: 11, h: 10, level: 0 };
     const COURTYARD_MESSAGE = 'The knights bar the way.';
 
     let scene: Scene;
@@ -60,6 +61,8 @@ describe('an encounter hold', () => {
         scene.placePlayer({
             at: START,
             skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99, magic: 99 },
+            // Fighting back would turn the walk out into a fight
+            settings: { autoRetaliateEnabled: false },
             inventory: [rune('rs:law_rune', 5), rune('rs:fire_rune', 5), rune('rs:air_rune', 15)],
         });
         ({ player, time } = await scene.begin());
@@ -70,10 +73,11 @@ describe('an encounter hold', () => {
         seen.heldInFight = owner().lock.has('encounter');
 
         chat.length = 0;
-        await player.walkTo(bounds.x - 3, owner().position.y);
+        // The courtyard's way out is south, through the gap in its south wall
+        await player.walkTo(START.x, bounds.y - 3);
         await advance(16);
         seen.walkedTo = { x: owner().position.x, y: owner().position.y };
-        seen.walkEdgeX = bounds.x;
+        seen.walkEdgeY = bounds.y;
         seen.arenaOpenAfterWalk = first.arena.open;
         seen.walkChat = [...chat];
 
@@ -128,7 +132,9 @@ describe('an encounter hold', () => {
         const door = (await player.look(4)).entities.find(e => e.type === 'object' && e.id === HALL_DOOR);
         await player.click(door!.ref, 'Open');
         await advance(4);
-        seen.doorOpened = !(await player.look(4)).entities.some(e => e.type === 'object' && e.id === HALL_DOOR && e.at.y === 3503);
+        seen.doorOpened = !(await player.look(4)).entities.some(
+            e => e.type === 'object' && e.id === HALL_DOOR && e.at.x === 2758 && e.at.y === 3503,
+        );
         chat.length = 0;
         await player.walkTo(2758, 3506);
         await advance(8);
@@ -149,7 +155,7 @@ describe('an encounter hold', () => {
     });
 
     it('stops a walk out at the edge of the arena rather than bouncing the player back', () => {
-        expect((seen.walkedTo as { x: number }).x).toBe(seen.walkEdgeX);
+        expect((seen.walkedTo as { y: number }).y).toBe(seen.walkEdgeY);
         expect(seen.arenaOpenAfterWalk).toBe(true);
         expect(seen.walkChat).toContain(HOLD_MESSAGE);
     });
