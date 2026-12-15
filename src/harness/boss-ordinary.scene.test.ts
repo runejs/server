@@ -18,7 +18,7 @@ import { Scene } from './scene';
  * - from the bank, the mithril armour and scimitar, the amulet of strength and 20 swordfish beat the False Knight
  *   every time on 4 to 8 of 24 pieces of food, and Sir Mordred 8 times in 10, both deaths in the slowest fights;
  * - the same with the bank's attack and strength potions, drunk as they wear off, beats Mordred every time on 11 to
- *   20 of the food;
+ *   20 of the food (on 2026-12-15, with cast homes applied as NPCs spawn, the same ten seeds took 6 to 21, median 14);
  * - the bank's rune thrownaxes, at the kit's Ranged 43, beat Mordred on 4 pieces of food: his Ranged defence is 0.
  * The tests hold the two lines the Grail is tuned for.
  */
@@ -43,8 +43,11 @@ const POTIONS = [
     { doses: potions['rs:attack_potion'].doses, skill: 'attack' as const },
     { doses: potions['rs:strength_potion'].doses, skill: 'strength' as const },
 ];
-// Mordred is the harder fight: even played well he takes this much of the food
-const MORDRED_LEAST_EATEN = 8;
+// Mordred is the harder fight: a typical one, the median of ten seeds, takes this much of the food. Single seeds
+// vary from 6 to 21, and which seed lands where moves whenever anything in the world draws a random number in a
+// different order (an NPC walking from a different tile, say), so the line is held over the ten together.
+const MORDRED_SEEDS = [401, 402, 403, 404, 405, 406, 407, 408, 409, 410];
+const MORDRED_MEDIAN_EATEN = 10;
 
 interface Loadout {
     equipment: Partial<Record<EquipmentSlot, Item>>;
@@ -153,16 +156,22 @@ describe.each(SEEDS)('the False Knight against the kit with armour and food from
     });
 });
 
-describe.each(SEEDS)('Sir Mordred against the kit with armour, food and potions from the bank, seed %i', seed => {
-    let result: Awaited<ReturnType<typeof fight>>;
+describe('Sir Mordred against the kit with armour, food and potions from the bank', () => {
+    const results: { seed: number; outcome?: BossOutcome; eaten: number; food: number }[] = [];
 
     beforeAll(async () => {
-        result = await fight('boss:sir_mordred', seed, () => fromTheBank(true));
-    }, 600_000);
+        for (const seed of MORDRED_SEEDS) {
+            results.push({ seed, ...(await fight('boss:sir_mordred', seed, () => fromTheBank(true))) });
+        }
+    }, 1_800_000);
 
-    it('is won, but only after a good part of the food', () => {
-        expect(result.outcome).toBe('won');
-        expect(result.eaten).toBeGreaterThanOrEqual(MORDRED_LEAST_EATEN);
-        expect(result.eaten).toBeLessThan(result.food);
+    it('is won every time, with food left over', () => {
+        expect(results.filter(result => result.outcome !== 'won' || result.eaten >= result.food)).toEqual([]);
+    });
+
+    it('takes a good part of the food in a typical fight', () => {
+        const eaten = results.map(result => result.eaten).sort((a, b) => a - b);
+        const median = (eaten[eaten.length / 2 - 1] + eaten[eaten.length / 2]) / 2;
+        expect(median).toBeGreaterThanOrEqual(MORDRED_MEDIAN_EATEN);
     });
 });

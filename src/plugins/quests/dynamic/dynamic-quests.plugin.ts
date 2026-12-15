@@ -28,7 +28,7 @@ import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe
 import { type FrontierSink, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests } from './registry';
 import { conditionHolds } from './rules';
-import type { Trigger } from './schema';
+import type { Home, Trigger } from './schema';
 import { type FrontierRecord, QuestService, questFolder } from './service';
 import { currentAct, questState } from './state';
 import type { DynamicQuest } from './store';
@@ -324,21 +324,43 @@ const castInWorld = (quest: DynamicQuest, npcKey: string): Npc[] => {
     });
 };
 
+/** Moves one cast member to its home, or back to where the game spawned it when it has none. */
+const settle = (npc: Npc, home: Home | undefined): void => {
+    const { position, movementRadius } = npc.original;
+    const target = home ? new Position(home.at.x, home.at.y, home.at.level) : position;
+    const radius = home ? (home.radius ?? movementRadius) : movementRadius;
+    if (!npc.initialPosition.equals(target) || npc.movementRadius !== radius) {
+        npc.rehome(target, radius);
+    }
+};
+
+const homeOf = (quest: DynamicQuest, role: string): Home | undefined =>
+    (service.world(quest.id).homes ?? []).find(candidate => candidate.role === role);
+
+/** Settles every cast member already in the world, after a canon change. */
 const applyHomes = (): void => {
     if (!activeWorld) {
         return;
     }
     for (const quest of service.quests()) {
-        const homes = service.world(quest.id).homes ?? [];
         for (const member of quest.saga.cast) {
-            const home = homes.find(candidate => candidate.role === member.role);
+            const home = homeOf(quest, member.role);
             for (const npc of castInWorld(quest, member.npc)) {
-                const { position, movementRadius } = npc.original;
-                const target = home ? new Position(home.at.x, home.at.y, home.at.level) : position;
-                const radius = home ? (home.radius ?? movementRadius) : movementRadius;
-                if (!npc.initialPosition.equals(target) || npc.movementRadius !== radius) {
-                    npc.rehome(target, radius);
-                }
+                settle(npc, home);
+            }
+        }
+    }
+};
+
+/**
+ * Settles a cast member as it enters the world: at startup, before anyone has logged in, and on a respawn (rehoming
+ * rewrites the NPC's spawn, so a respawn usually lands home already).
+ */
+const enteredWorld = ({ npc }: { npc: Npc }): void => {
+    for (const quest of service.quests()) {
+        for (const member of quest.saga.cast) {
+            if (member.npc === npc.key && castInWorld(quest, member.npc).includes(npc)) {
+                settle(npc, homeOf(quest, member.role));
             }
         }
     }
@@ -433,16 +455,9 @@ const startSampling = (): void => {
     });
 };
 
-let housed = false;
-
 const loggedIn = ({ player }: { player: Player }): void => {
     sessionOf(player);
     startSampling();
-    // The world's NPCs exist by the first login; homes after that follow canon changes.
-    if (!housed) {
-        housed = true;
-        applyHomes();
-    }
 };
 
 /** The game-master and keeper surface, served on the admin channel and wrapped as MCP tools by `runejs-quests`. */
@@ -508,9 +523,7 @@ registerAdminOp('dq_reload', () => {
 
 /** Refills what the hooks listen for from canon and staged beats, and registers sagas that arrived since boot. */
 const refreshHooks = (): void => {
-    if (housed) {
-        applyHomes();
-    }
+    applyHomes();
     const quests = service.quests();
     const byId = new Map(quests.map(quest => [quest.id, quest]));
     const beats = [
@@ -564,6 +577,7 @@ export default {
     // Registered whether or not anything is cast or planted yet: they read the arrays above, which can fill later.
     hooks: [
         { type: 'player_init', handler: loggedIn },
+        { type: 'npc_init', npcs: castKeys, handler: enteredWorld },
         { type: 'npc_interaction', npcs: castKeys, options: 'talk-to', walkTo: true, handler: talk },
         { type: 'npc_death', npcs: castKeys, handler: kill },
         // No key filter: a cast member a quest turned has another NPC's key while it fights.
