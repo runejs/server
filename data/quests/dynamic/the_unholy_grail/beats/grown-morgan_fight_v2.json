@@ -1,0 +1,22 @@
+{
+    "id": "morgan_fight_v2",
+    "supersedes": "morgan_fight",
+    "entry": {
+        "after": {
+            "beat": "morgan_meets",
+            "option": "fight"
+        }
+    },
+    "lines": [
+        {
+            "who": "text",
+            "text": "Sir Mordred pushes off the wall beside the door and strides round the dead tree towards you, already swinging."
+        }
+    ],
+    "effects": [
+        {
+            "fight": true,
+            "boss": "boss:sir_mordred"
+        }
+    ]
+}
