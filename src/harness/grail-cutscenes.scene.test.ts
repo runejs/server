@@ -12,7 +12,7 @@ import type { Lockstep } from './time';
 
 /**
  * The Unholy Grail's cutscenes as the quest's data has them, played from canon: the white knight walking into
- * Camelot's courtyard, and Sir Mordred stepping forward at Keep Le Faye's gate and knocking the player back. The
+ * Camelot's courtyard, and Sir Mordred's first blow at Keep Le Faye's gate knocking the player back. The
  * client's cutscene camera goes where the data says, and comes back to the player after. With a world loaded
  * the validator checks their floor and objects too. After Mordred's cutscene his boss fight starts where it leaves the
  * player, and he must appear outside the keep, where he can reach them: the fight used to put him behind its locked
@@ -99,26 +99,23 @@ describe('the Unholy Grail cutscenes', () => {
         seen.knightCameras = knightRun.cameras;
         seen.backInCamelot = { x: owner().position.x, y: owner().position.y };
 
-        // Sir Mordred steps forward at Keep Le Faye's gate
+        // Sir Mordred strikes at Keep Le Faye's gate
         owner().teleport(new Position(2759, 3401, 0));
         await time.advance(4);
         const mordred = quest.cutscene('mordred_steps_forward')!;
         const mordredRun = await play(
             mordred,
             {
-                0: "Keep Le Faye's west wall and large doors from the south-west; Morgan Le Faye stands west of the doors, Sir Mordred beside the doors, the player further west",
-                1: 'Morgan turns to Mordred and calls "Mordred! We have a guest."',
-                2: 'Mordred turns to face the player',
-                3: 'Mordred walks west towards the player, past his mother',
-                4: 'the camera eases round to follow him',
-                8: 'Mordred, a tile from the player, says "Mother says you want the Grail."',
-                9: 'Morgan turns to him: "Manners, darling."',
-                10: 'Mordred swings his sword',
-                11: 'the player is knocked two tiles west, still facing east; the camera shakes up and down',
-                12: 'the camera pulls back and down towards the player',
+                0: "Keep Le Faye's west wall from the south-west; Sir Mordred stands a tile east of the player, Morgan Le Faye behind him by the doors",
+                1: 'Mordred faces the player: "Mother says you want the Grail."',
+                2: 'Morgan turns to watch her son',
+                3: 'Mordred swings his sword',
+                4: 'the player is knocked two tiles west, still facing east; the camera shakes up and down',
+                5: 'the camera pulls back and down towards the player',
+                6: 'Mordred steps after the player, one tile from them',
             },
-            new FrameRecorder('grail-mordred-steps-forward', 'The Unholy Grail, act 4: Sir Mordred steps forward at Keep Le Faye.'),
-            [1, 12, 14],
+            new FrameRecorder('grail-mordred-steps-forward', 'The Unholy Grail, act 4: Sir Mordred strikes at Keep Le Faye.'),
+            [1, 5, 7],
         );
         seen.mordredOutcome = mordredRun.outcome;
         seen.mordredCameras = mordredRun.cameras;
@@ -156,7 +153,7 @@ describe('the Unholy Grail cutscenes', () => {
         expect(seen.backInCamelot).toEqual({ x: 2758, y: 3494 });
     });
 
-    it('play Sir Mordred stepping forward, and leave the player where his blow knocked them', () => {
+    it('play Sir Mordred striking at the keep, and leave the player where his blow knocked them', () => {
         expect(seen.mordredOutcome).toBe('finished');
         expect(seen.afterMordred).toEqual({ x: 2756, y: 3402 });
     });
@@ -174,11 +171,11 @@ describe('the Unholy Grail cutscenes', () => {
         const mordred = seen.mordredCameras as Record<string, CutsceneCameraView | null>;
         expect(mordred[1]).toMatchObject({
             active: true,
-            moveTo: { x: 2755, y: 3396, heightAboveFloor: 700 },
-            lookAt: { x: 2761, y: 3402, heightAboveFloor: 150 },
+            moveTo: { x: 2755, y: 3397, heightAboveFloor: 650 },
+            lookAt: { x: 2759, y: 3402, heightAboveFloor: 150 },
         });
-        expect(mordred[12]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 8, frequency: 40 }]);
-        expect(mordred[14]?.moveTo).toMatchObject({ x: 2752, y: 3398, heightAboveFloor: 550 });
+        expect(mordred[5]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 8, frequency: 40 }]);
+        expect(mordred[7]?.moveTo).toMatchObject({ x: 2752, y: 3398, heightAboveFloor: 550 });
         expect(mordred.after).toMatchObject({ active: false, shake: [] });
     });
 

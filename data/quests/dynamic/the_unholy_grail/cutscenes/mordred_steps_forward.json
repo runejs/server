@@ -3,24 +3,21 @@
     "stage": { "around": { "x": 2760, "y": 3402 }, "radiusChunks": 1 },
     "player": { "at": { "x": 2758, "y": 3402 }, "face": "EAST" },
     "actors": {
-        "morgan": { "cast": "morgan", "at": { "x": 2760, "y": 3403 }, "face": "EAST" },
-        "mordred": { "cast": "mordred", "at": { "x": 2762, "y": 3403 }, "face": "WEST" }
+        "morgan": { "cast": "morgan", "at": { "x": 2760, "y": 3403 }, "face": "WEST" },
+        "mordred": { "cast": "mordred", "at": { "x": 2759, "y": 3402 }, "face": "WEST" }
     },
     "steps": [
-        { "at": 0, "camera": { "moveTo": { "x": 2755, "y": 3396, "height": 700 }, "lookAt": { "x": 2761, "y": 3402, "height": 150 } } },
+        { "at": 0, "camera": { "moveTo": { "x": 2755, "y": 3397, "height": 650 }, "lookAt": { "x": 2759, "y": 3402, "height": 150 } } },
         { "at": 0, "minimap": "black" },
         { "at": 0, "tabs": "hidden" },
-        { "at": 1, "actor": "morgan", "face": "mordred", "say": "Mordred! We have a guest." },
-        { "at": 2, "actor": "mordred", "face": "player" },
-        { "at": 3, "actor": "mordred", "walk": [{ "x": 2762, "y": 3402 }, { "x": 2759, "y": 3402 }], "ticks": 5 },
-        { "at": 4, "camera": { "lookAt": { "x": 2759, "y": 3402, "height": 150 }, "speed": { "base": 2, "scale": 6 } } },
-        { "at": 8, "actor": "mordred", "face": "player", "say": "Mother says you want the Grail." },
-        { "at": 9, "actor": "morgan", "face": "mordred", "say": "Manners, darling." },
-        { "at": 10, "actor": "mordred", "anim": 390 },
-        { "at": 11, "actor": "player", "exactMove": { "to": { "x": 2756, "y": 3402 }, "ticks": 1, "direction": "EAST" } },
-        { "at": 11, "shake": { "axis": "height", "jitter": 2, "amplitude": 8, "frequency": 40 } },
-        { "at": 12, "camera": { "moveTo": { "x": 2752, "y": 3398, "height": 550 }, "lookAt": { "x": 2757, "y": 3402, "height": 120 }, "speed": { "base": 4, "scale": 10 } } }
+        { "at": 1, "actor": "mordred", "face": "player", "say": "Mother says you want the Grail." },
+        { "at": 2, "actor": "morgan", "face": "mordred" },
+        { "at": 3, "actor": "mordred", "anim": 390 },
+        { "at": 4, "actor": "player", "exactMove": { "to": { "x": 2756, "y": 3402 }, "ticks": 1, "direction": "EAST" } },
+        { "at": 4, "shake": { "axis": "height", "jitter": 2, "amplitude": 8, "frequency": 40 } },
+        { "at": 5, "camera": { "moveTo": { "x": 2752, "y": 3398, "height": 550 }, "lookAt": { "x": 2757, "y": 3402, "height": 120 }, "speed": { "base": 4, "scale": 10 } } },
+        { "at": 6, "actor": "mordred", "walk": [{ "x": 2757, "y": 3402 }], "ticks": 2 }
     ],
-    "length": 15,
+    "length": 9,
     "end": "stay"
 }

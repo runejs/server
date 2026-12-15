@@ -54,9 +54,6 @@
         ],
         "effects": [
             {
-                "cutscene": "mordred_steps_forward"
-            },
-            {
                 "fight": true,
                 "boss": "boss:sir_mordred"
             }
