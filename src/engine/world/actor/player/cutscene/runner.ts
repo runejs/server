@@ -14,7 +14,7 @@ import type { WorldInstance } from '@engine/world/instances';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
-import { cutsceneLength, isActorStep } from './problems';
+import { cutsceneLength, cutsceneProblems, isActorStep } from './problems';
 import { type ActorStep, type Cutscene, type DialogueLine, PLAYER, type Step, type Tile, type WorldStep } from './schema';
 
 /**
@@ -32,6 +32,11 @@ export interface CutsceneOptions {
 const DARKNESS_STEPS = 4;
 // How long a walk may run over its distance when it has no budget of its own
 const WALK_GRACE_TICKS = 2;
+// Client cycles of 20 ms in a tick of 600
+const CYCLES_PER_TICK = 30;
+// How high a projectile flies when the step does not say, in units of 4 above the ground: about chest height
+const PROJECTILE_HEIGHT = 43;
+const EXACT_DIRECTIONS = { NORTH: 0, EAST: 1, SOUTH: 2, WEST: 3 } as const;
 
 type Abort = HoldBreak | ArenaCloseReason;
 
@@ -41,12 +46,17 @@ type Abort = HoldBreak | ArenaCloseReason;
  * player's tick queue would close the cutscene's own dialogue with its soft tasks. Whatever happens, the player
  * comes out with their own camera, minimap and tabs, with the cutscene's actors and objects gone.
  *
- * The cutscene is expected to have been checked (`cutsceneProblems` and the content's own validator); the runner
- * plays what it is given.
+ * A cutscene with structural problems (`cutsceneProblems`) is refused before it starts; ids are the content
+ * validator's to check.
  */
 export const playCutscene = async (player: Player, cutscene: Cutscene, options: CutsceneOptions = {}): Promise<CutsceneOutcome> => {
     if (player.lock.has('cutscene')) {
         throw new Error(`${player.username} is already watching a cutscene.`);
+    }
+    // Content is checked when it loads; this catches a cutscene built in code, before it holds anyone
+    const problems = cutsceneProblems(cutscene);
+    if (problems.length !== 0) {
+        throw new Error(`Cutscene ${cutscene.id} cannot be played: ${problems.join('; ')}`);
     }
     const run = new CutsceneRun(player, cutscene, options);
     return run.play();
@@ -249,6 +259,10 @@ class CutsceneRun {
         if (step.teleport) {
             this.place(actor, step.teleport);
         }
+        if (step.exactMove && actor === this.player) {
+            const { to, ticks, direction } = step.exactMove;
+            this.player.exactMove(this.position(to), ticks * CYCLES_PER_TICK, EXACT_DIRECTIONS[direction], this.arena !== null);
+        }
         const path = step.walk ?? step.run;
         if (path) {
             this.walk(actor, path, step.run !== undefined, step.at, step.ticks);
@@ -346,6 +360,8 @@ class CutsceneRun {
             this.stageInstance.playGraphic(this.position(at), id, height ?? 0, delay ?? 0);
         } else if ('sound' in step) {
             player.playSound(step.sound.id, step.sound.volume ?? 10);
+        } else if ('projectile' in step) {
+            this.fire(step.projectile);
         } else if ('jingle' in step) {
             player.outgoingPackets.playQuickSong(step.jingle, player.savedMetadata['currentSongIdPlaying'] ?? 0);
         } else if ('message' in step) {
@@ -396,6 +412,13 @@ class CutsceneRun {
             this.spawnedObjects.push(object);
             return;
         }
+        if ('animate' in change) {
+            const object = this.objectAt(change.animate.id, this.position(change.animate.at));
+            if (object) {
+                instance.animateGameObject(object, change.animate.anim);
+            }
+            return;
+        }
         const position = this.position(change.remove.at);
         const spawned = this.spawnedObjects.findIndex(
             object => object.objectId === change.remove.id && object.x === position.x && object.y === position.y,
@@ -410,6 +433,36 @@ class CutsceneRun {
             instance.hideGameObject(object);
             this.hiddenObjects.push(object);
         }
+    }
+
+    private fire(projectile: Extract<WorldStep, { projectile: unknown }>['projectile']): void {
+        const from = this.endpoint(projectile.from);
+        const to = this.endpoint(projectile.to);
+        if (!from || !to) {
+            return;
+        }
+        // Locked on to an actor target, so the client follows it if it moves: NPC index + 1, or -(player index + 1)
+        const target = typeof projectile.to === 'string' ? this.actor(projectile.to) : null;
+        const lockon = target === null ? 0 : target === this.player ? -(target.worldIndex + 1) : target.worldIndex + 1;
+        const flight = (projectile.ticks ?? 1) * CYCLES_PER_TICK;
+        this.player.outgoingPackets.sendProjectile(
+            from,
+            to.x - from.x,
+            to.y - from.y,
+            projectile.gfx,
+            projectile.startHeight ?? PROJECTILE_HEIGHT,
+            projectile.endHeight ?? PROJECTILE_HEIGHT,
+            flight,
+            lockon,
+            0,
+        );
+    }
+
+    private endpoint(end: Tile | string): Position | null {
+        if (typeof end === 'string') {
+            return this.actor(end)?.position.copy() ?? null;
+        }
+        return this.position(end);
     }
 
     private changeGroundItem(change: Extract<WorldStep, { groundItem: unknown }>['groundItem']): void {
@@ -434,6 +487,12 @@ class CutsceneRun {
         }
     }
 
+    /** An object on a tile: one the cutscene put there, or the map's own. */
+    private objectAt(id: number, position: Position): LandscapeObject | null {
+        const spawned = this.spawnedObjects.find(object => object.objectId === id && object.x === position.x && object.y === position.y);
+        return spawned ?? activeWorld.findObjectAtLocation(this.player, id, position).object;
+    }
+
     private showTabs(shown: boolean): void {
         for (const [type, index] of Object.entries(tabIndex)) {
             const widget = shown ? (this.player.interfaceState.getTab(type as TabType)?.widgetId ?? null) : null;
@@ -449,8 +508,9 @@ class CutsceneRun {
     private place(actor: Actor, tile: Tile): void {
         const to = this.position(tile);
         if (actor === this.player) {
-            // Within the stage's copy: a move the arena does not count as leaving
-            this.player.teleport(to, true, this.arena !== null);
+            // Within the stage's copy, a move the arena does not count as leaving; and no region reload, which would
+            // drop the client's cutscene camera, the stage's objects and its spot animations
+            this.player.jumpTo(to, this.arena !== null);
         } else {
             actor.teleport(to);
         }

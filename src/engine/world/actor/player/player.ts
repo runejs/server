@@ -122,6 +122,11 @@ export enum Rights {
 }
 
 /**
+ * How long a player whose connection dropped in an encounter stays in the world, in ticks: a minute.
+ */
+export const LINK_DEAD_TICKS = 100;
+
+/**
  * A player character within the game world.
  */
 export class Player extends Actor {
@@ -170,9 +175,10 @@ export class Player extends Actor {
      */
     public readonly metadata: Actor['metadata'] & Partial<PlayerMetadata> = {};
 
-    private readonly _socket: Socket;
-    private readonly _inCipher: Isaac;
-    private readonly _outCipher: Isaac;
+    private _socket: Socket;
+    private _inCipher: Isaac;
+    private _outCipher: Isaac;
+    private _linkDead = false;
     private readonly _outgoingPackets: OutboundPacketHandler;
     private readonly _equipment: ItemContainer;
     private _rights: Rights;
@@ -350,6 +356,54 @@ export class Player extends Actor {
 
         this.outgoingPackets.flushQueue();
         logger.info(`${this.username}:${this.worldIndex} has logged in.`);
+    }
+
+    /**
+     * Whether the player's connection is gone but their character is still in the world, held there by an encounter.
+     */
+    public get linkDead(): boolean {
+        return this._linkDead;
+    }
+
+    /**
+     * The client's connection has gone. A player an encounter holds stays in the world, as the game kept a player in
+     * combat: the fight plays out without them (they can die in it), and they are logged out once it lets go of
+     * them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile picks the same character up
+     * (`reattach`). Anyone else is logged out at once.
+     */
+    public connectionLost(): void {
+        if (!this.active || this._linkDead) {
+            return;
+        }
+        if (!this.lock.has('encounter')) {
+            this.logout();
+            return;
+        }
+        this._linkDead = true;
+        logger.info(`${this.username} lost their connection in an encounter; held in the world.`);
+        const holdOut = async (): Promise<void> => {
+            for (let tick = 0; tick < LINK_DEAD_TICKS && this._linkDead && this.lock.has('encounter'); tick++) {
+                await activeWorld.ticks(1);
+            }
+            if (this._linkDead) {
+                this._linkDead = false;
+                this.logout();
+            }
+        };
+        void holdOut();
+    }
+
+    /**
+     * A reconnecting client takes over a link-dead player: the game carries on writing to the new connection, and
+     * the client, which kept its own state through the reconnection, resumes where it was.
+     */
+    public reattach(socket: Socket, inCipher: Isaac, outCipher: Isaac): void {
+        this._socket = socket;
+        this._inCipher = inCipher;
+        this._outCipher = outCipher;
+        this._outgoingPackets.attach(socket);
+        this._linkDead = false;
+        logger.info(`${this.username} reconnected.`);
     }
 
     public overhead(text: string): void {
@@ -596,6 +650,9 @@ export class Player extends Actor {
                     logger.warn(`Player ${this.username} is in custom map area but has no custom map set.`);
                 }
             } else {
+                // The region is built around where the player stands now, which a move later in the tick than the
+                // one that asked for it may have changed: the client reads every tile against this one
+                this.lastMapRegionUpdatePosition = this.position;
                 this.outgoingPackets.updateCurrentMapChunk();
             }
         }
@@ -865,11 +922,17 @@ export class Player extends Actor {
     }
 
     /**
-     * Instantly teleports the player to the specified location.
+     * Instantly teleports the player to the specified location. Returns false, and leaves them where they are, when
+     * an encounter holding them keeps them from the tile.
      * @param newPosition The player's new position.
      * @param updateRegion Whether or not to sync the player's map region with their client. Defaults to true.
      */
-    public teleport(newPosition: Position, updateRegion: boolean = true, withinArena: boolean = false): void {
+    public teleport(newPosition: Position, updateRegion: boolean = true, withinArena: boolean = false): boolean {
+        // An encounter the player may not leave refuses any teleport out of it: a spell, a ladder, a plugin's
+        if (!this.lock.mayStandOn(newPosition)) {
+            this.sendMessage(this.lock.leaveRefusal);
+            return false;
+        }
         // A teleport the arena did not make takes the player out of it, to wherever the teleport goes
         if (!withinArena) {
             this._arena?.leave('teleport');
@@ -881,8 +944,12 @@ export class Player extends Actor {
         this.metadata.teleporting = true;
         this.stepped(originalPosition, newPosition, true);
 
-        this.updateFlags.mapRegionUpdateRequired = updateRegion;
-        this.lastMapRegionUpdatePosition = newPosition;
+        // Without a new region the client keeps reading tiles against the one it has; a move that needs none must
+        // not cancel one an earlier move this tick asked for
+        if (updateRegion) {
+            this.updateFlags.mapRegionUpdateRequired = true;
+            this.lastMapRegionUpdatePosition = newPosition;
+        }
 
         const oldChunk = activeWorld.chunkManager.getChunkForWorldPosition(originalPosition);
         const newChunk = activeWorld.chunkManager.getChunkForWorldPosition(newPosition);
@@ -896,6 +963,38 @@ export class Player extends Actor {
                 this.actionPipeline.call('region_change', regionChangeActionFactory(this, originalPosition, newPosition, true));
             }
         }
+        return true;
+    }
+
+    /**
+     * Puts the player on a tile at once, as a teleport does, but reloads the map region only when the client's loaded
+     * region does not comfortably hold the tile (the walking queue's rule) or the floor changes. A cutscene moves its
+     * player this way: a region reload drops the client's cutscene camera, its spawned objects and its spot animations.
+     */
+    public jumpTo(position: Position, withinArena: boolean = false): void {
+        const base = this.lastMapRegionUpdatePosition;
+        const localX = position.x - base.chunkX * 8;
+        const localY = position.y - base.chunkY * 8;
+        const inRegion = position.level === this.position.level && localX >= 16 && localX <= 87 && localY >= 16 && localY <= 87;
+        this.teleport(position, !inRegion, withinArena);
+    }
+
+    /**
+     * Moves the player along a straight line to a tile over `cycles` client cycles (30 to a tick), facing one way, as
+     * a jump or a knockback does: the client glides them, and the server has them on the end tile at once.
+     */
+    public exactMove(to: Position, cycles: number, direction: 0 | 1 | 2 | 3, withinArena: boolean = false): void {
+        const from = this.position;
+        this.updateFlags.exactMove = {
+            startX: from.x,
+            startY: from.y,
+            endX: to.x,
+            endY: to.y,
+            startCycle: 0,
+            endCycle: Math.max(1, cycles),
+            direction,
+        };
+        this.jumpTo(to, withinArena);
     }
 
     /**

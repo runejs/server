@@ -156,6 +156,11 @@ export class WalkingQueue {
 
         const originalPosition = this.actor.position;
 
+        // An encounter the player may not leave refuses the step before it is taken
+        if (!this.mayStepOnto(walkPosition)) {
+            return;
+        }
+
         if (this.actor.pathfinding.canMoveTo(originalPosition, walkPosition)) {
             const oldChunk = activeWorld.chunkManager.getChunkForWorldPosition(originalPosition);
             const lastMapRegionUpdatePosition = this.actor.lastMapRegionUpdatePosition;
@@ -181,7 +186,7 @@ export class WalkingQueue {
             const running = this.speed !== null ? this.speed === 'run' : isPlayer(this.actor) && this.actor.settings.runEnabled;
             if (running && this.queue.length !== 0) {
                 const runPosition = this.queue.shift();
-                if (runPosition && this.actor.pathfinding.canMoveTo(walkPosition, runPosition)) {
+                if (runPosition && this.mayStepOnto(runPosition) && this.actor.pathfinding.canMoveTo(walkPosition, runPosition)) {
                     const runDiffX = runPosition.x - walkPosition.x;
                     const runDiffY = runPosition.y - walkPosition.y;
                     runDir = this.calculateDirection(runDiffX, runDiffY);
@@ -244,6 +249,20 @@ export class WalkingQueue {
                 newChunk.addNpc(this.actor);
             }
         }
+    }
+
+    /**
+     * Whether the actor may step onto a tile: a player held by an encounter may not leave its bounds. A refused step
+     * ends the walk there and tells the player why.
+     */
+    private mayStepOnto(position: Position): boolean {
+        if (!isPlayer(this.actor) || this.actor.lock.mayStandOn(position)) {
+            return true;
+        }
+        this.clear();
+        this.resetDirections();
+        this.actor.sendMessage(this.actor.lock.leaveRefusal);
+        return false;
     }
 
     get valid(): boolean {

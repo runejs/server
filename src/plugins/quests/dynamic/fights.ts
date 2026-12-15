@@ -12,7 +12,8 @@ import { type TurnedCastMember, forgetTurned, markTurned } from './turned';
  * Quest fights: a beat's `fight` effect starts one, and the cast member's defeat ends it. See RuneJS/DYNAMIC-QUESTS-
  * PLAN.md.
  *
- * In an arena (the default) the player fades out, finds themselves in a private copy of the place (the builder's
+ * In an arena (the default) the player fades out, is held (no walking, teleporting or logging out until the fight is
+ * over), finds themselves in a private copy of the place (the builder's
  * arenas: a world instance at the real coordinates, which nobody else sees and where nobody else's NPCs are) facing
  * a copy of the cast member as the fighter, and fades back in. The shared cast member never changes, so every other
  * player still finds him where he was, talking. Without an arena the cast member itself turns, in the shared world.
@@ -61,6 +62,10 @@ export const startFight = async (
 
     await fadeOut(player);
     const arena = openArena(player, { around: player.position, sealed: true });
+    // Held until the fight is over: no walking, teleporting or logging out of the arena. The arena's closing lets go
+    // before it takes the player back.
+    const hold = player.lock.hold('encounter', { bounds: arena.bounds, message: "You can't leave until the fight is over." });
+    arena.onClose(() => hold.release());
     const fighter = await activeWorld.spawnNpc(options.as ?? party.castKey, party.npc.position.clone(), 'SOUTH', 0, arena.instance, {
         respawn: false,
     });

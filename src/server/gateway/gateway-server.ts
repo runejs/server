@@ -16,12 +16,19 @@ import { mayCreateAccount } from './account-gate';
 
 export type ServerType = 'game_server' | 'login_server' | 'update_server';
 
+/** The login type of a client reconnecting after its connection dropped. */
+const RECONNECTION = 18;
+/** The reply that tells a reconnecting client to carry on where it was (the login server's codes stop at 10). */
+const RECONNECTED = 15;
+
 export class GatewayServer extends SocketServer {
     private serverType: ServerType;
     private gameServerConnection: GameServerConnection;
     private loginServerSocket: Socket;
     private updateServerSocket: Socket;
     private serverKey: bigint;
+    /** 16 for a new login, 18 for a client reconnecting after its connection dropped. */
+    private loginType: number | null = null;
 
     public constructor(private readonly clientSocket: Socket) {
         super(clientSocket);
@@ -84,6 +91,10 @@ export class GatewayServer extends SocketServer {
 
     public decodeMessage(buffer: ByteBuffer): void | Promise<void> {
         if (this.serverType === 'login_server') {
+            // The login block opens with its type; the login server does not pass it on
+            if (this.loginType === null && this.serverKey !== undefined && buffer.length > 0) {
+                this.loginType = buffer[0];
+            }
             this.loginServerSocket.write(buffer);
         } else if (this.serverType === 'update_server') {
             this.updateServerSocket.write(buffer);
@@ -119,7 +130,13 @@ export class GatewayServer extends SocketServer {
                     const passwordHash = buffer.getString();
                     const lowDetail = buffer.get('byte') === 1;
 
-                    if (activeWorld.playerOnline(username)) {
+                    const online = activeWorld.findPlayer(username);
+                    if (online?.linkDead && this.loginType === RECONNECTION) {
+                        // The client lost its connection in an encounter and is reconnecting: the same character
+                        this.serverType = 'game_server';
+                        this.resumePlayer(online, [clientKey1, clientKey2]);
+                        return;
+                    } else if (activeWorld.playerOnline(username)) {
                         // Player is already logged in!
                         // @TODO move to login server
                         buffer = new ByteBuffer(1);
@@ -145,6 +162,33 @@ export class GatewayServer extends SocketServer {
         this.clientSocket.write(buffer);
     }
 
+    /**
+     * Hands a link-dead player's character to the reconnecting client. The reply is the game's "reconnected" code,
+     * after which the client resumes with everything it had, and the game writes to it as before.
+     */
+    private resumePlayer(player: Player, clientKeys: [number, number]): void {
+        const [inCipher, outCipher] = this.ciphers(clientKeys);
+        player.reattach(this.clientSocket, inCipher, outCipher);
+        this.gameServerConnection = new GameServerConnection(this.clientSocket, player);
+        const reply = new ByteBuffer(1);
+        reply.put(RECONNECTED, 'byte');
+        this.clientSocket.write(reply);
+    }
+
+    private ciphers(clientKeys: [number, number]): [Isaac, Isaac] {
+        const sessionKey: number[] = [
+            Number(clientKeys[0]),
+            Number(clientKeys[1]),
+            Number(this.serverKey >> BigInt(32)),
+            Number(this.serverKey),
+        ];
+        const inCipher = new Isaac(sessionKey);
+        for (let i = 0; i < 4; i++) {
+            sessionKey[i] += 50;
+        }
+        return [inCipher, new Isaac(sessionKey)];
+    }
+
     private async createPlayer(
         clientKeys: [number, number],
         gameClientId: number,
@@ -152,20 +196,7 @@ export class GatewayServer extends SocketServer {
         passwordHash: string,
         detail: 'high' | 'low',
     ): Promise<void> {
-        const sessionKey: number[] = [
-            Number(clientKeys[0]),
-            Number(clientKeys[1]),
-            Number(this.serverKey >> BigInt(32)),
-            Number(this.serverKey),
-        ];
-
-        const inCipher = new Isaac(sessionKey);
-
-        for (let i = 0; i < 4; i++) {
-            sessionKey[i] += 50;
-        }
-
-        const outCipher = new Isaac(sessionKey);
+        const [inCipher, outCipher] = this.ciphers(clientKeys);
 
         const player = new Player(this.clientSocket, inCipher, outCipher, gameClientId, username, passwordHash, detail === 'low');
 

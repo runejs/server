@@ -82,10 +82,16 @@ export const BossSchema = z
         name: z.string().optional(),
         // Where the boss appears, from the arena's middle
         spawn: z.object({ dx: z.int().min(-8).max(8), dy: z.int().min(-8).max(8) }).default({ dx: 3, dy: 0 }),
-        arena: z.object({ radiusChunks: z.int().min(0).max(2).default(1), sealed: z.boolean().default(true) }).default({
-            radiusChunks: 1,
-            sealed: true,
-        }),
+        arena: z
+            .object({
+                radiusChunks: z.int().min(0).max(2).default(1),
+                sealed: z.boolean().default(true),
+                // Held: the player cannot walk, teleport or log out of the arena until the fight is over
+                hold: z.boolean().default(true),
+            })
+            .default({ radiusChunks: 1, sealed: true, hold: true }),
+        // What a held player is told when they try to leave
+        holdMessage: z.string().max(80).optional(),
         phases: z.array(PhaseSchema).min(1),
         // The NPC that keeps what the player loses dying in this fight, until they talk to it; none means a death
         // here costs nothing

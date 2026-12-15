@@ -62,6 +62,25 @@ describe('cutscene data', () => {
         ]);
     });
 
+    it('moves only the player exactly, and one way of moving at a time', () => {
+        const cutscene = parse({
+            steps: [
+                { at: 0, actor: 'knight', exactMove: { to: { x: 2758, y: 3504 }, ticks: 1, direction: 'SOUTH' } },
+                { at: 1, actor: 'player', exactMove: { to: { x: 2758, y: 3495 }, ticks: 2, direction: 'NORTH' } },
+            ],
+        });
+        expect(cutsceneProblems(cutscene)).toEqual([
+            'steps.0.exactMove: only the player can be moved exactly; an NPC walks, runs or teleports',
+        ]);
+        const both = {
+            at: 0,
+            actor: 'player',
+            teleport: { x: 2758, y: 3495 },
+            exactMove: { to: { x: 2758, y: 3494 }, ticks: 1, direction: 'NORTH' },
+        };
+        expect(Cutscene.safeParse({ ...base, steps: [both] }).success).toBe(false);
+    });
+
     it('measures walks against their budgets, running two tiles a tick', () => {
         const cutscene = parse({
             steps: [

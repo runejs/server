@@ -141,6 +141,9 @@ export class PlayerSyncTask extends SyncTask<void> {
         if (updateFlags.overheadText !== null) {
             mask |= 0x80;
         }
+        if (updateFlags.exactMove !== null) {
+            mask |= 0x400;
+        }
 
         if (mask >= 0x100) {
             mask |= 0x2;
@@ -204,6 +207,19 @@ export class PlayerSyncTask extends SyncTask<void> {
             updateMaskData.put(damage.damageType.valueOf());
             updateMaskData.put(damage.remainingHitpoints);
             updateMaskData.put(damage.maxHitpoints);
+        }
+
+        // Then the exact move, its tiles in the viewer's loaded region
+        if (updateFlags.exactMove !== null) {
+            const move = updateFlags.exactMove;
+            const base = this.player.lastMapRegionUpdatePosition;
+            updateMaskData.put(move.startX - base.chunkX * 8);
+            updateMaskData.put(move.startY - base.chunkY * 8);
+            updateMaskData.put(move.endX - base.chunkX * 8);
+            updateMaskData.put(move.endY - base.chunkY * 8);
+            updateMaskData.put(move.startCycle, 'SHORT');
+            updateMaskData.put(move.endCycle, 'SHORT', 'LITTLE_ENDIAN');
+            updateMaskData.put(move.direction);
         }
 
         if (updateFlags.chatMessages.length !== 0) {

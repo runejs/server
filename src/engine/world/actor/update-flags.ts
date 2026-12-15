@@ -21,6 +21,22 @@ export interface Graphic {
 }
 
 /**
+ * A player moved along a straight line over a set time rather than by walking: a jump, a slide, a knockback. Tiles
+ * are world tiles; times are client cycles of 20 ms (30 to a tick) from when the client reads it. The player glides
+ * to the start tile until `startCycle`, then from start to end until `endCycle`, facing `direction` (0 north,
+ * 1 east, 2 south, 3 west).
+ */
+export interface ExactMove {
+    startX: number;
+    startY: number;
+    endX: number;
+    endY: number;
+    startCycle: number;
+    endCycle: number;
+    direction: 0 | 1 | 2 | 3;
+}
+
+/**
  * An animation.
  */
 export interface Animation {
@@ -64,6 +80,7 @@ export class UpdateFlags {
     private _secondaryDamage: Damage | null;
     /** Words over a player's head that are not chat: a cutscene line, a shout. NPCs say theirs as chat messages. */
     private _overheadText: string | null;
+    private _exactMove: ExactMove | null;
 
     public constructor() {
         this._chatMessages = [];
@@ -80,6 +97,7 @@ export class UpdateFlags {
         this._damage = null;
         this._secondaryDamage = null;
         this._overheadText = null;
+        this._exactMove = null;
 
         if (this._chatMessages.length !== 0) {
             this._chatMessages.shift();
@@ -134,7 +152,8 @@ export class UpdateFlags {
             this._faceActor !== null ||
             this._damage !== null ||
             this._secondaryDamage !== null ||
-            this._overheadText !== null
+            this._overheadText !== null ||
+            this._exactMove !== null
         );
     }
 
@@ -192,6 +211,14 @@ export class UpdateFlags {
 
     public set animation(value: Animation | null) {
         this._animation = value;
+    }
+
+    public get exactMove(): ExactMove | null {
+        return this._exactMove;
+    }
+
+    public set exactMove(value: ExactMove | null) {
+        this._exactMove = value;
     }
 
     public get overheadText(): string | null {

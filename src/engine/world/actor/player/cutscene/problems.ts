@@ -107,7 +107,19 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
             });
         }
         if ('object' in step) {
-            onStage(`${where}.object`, 'add' in step.object ? step.object.add.at : step.object.remove.at);
+            const change = step.object;
+            onStage(`${where}.object`, 'add' in change ? change.add.at : 'remove' in change ? change.remove.at : change.animate.at);
+        }
+        if ('projectile' in step) {
+            for (const end of [step.projectile.from, step.projectile.to]) {
+                if (typeof end === 'string') {
+                    if (!known(end)) {
+                        problem(`${where}.projectile`, `${end} is not an actor on stage`);
+                    }
+                } else {
+                    onStage(`${where}.projectile`, end);
+                }
+            }
         }
         if ('groundItem' in step) {
             onStage(`${where}.groundItem`, 'add' in step.groundItem ? step.groundItem.add.at : step.groundItem.remove.at);
@@ -132,6 +144,13 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
         }
         if (ref === PLAYER && (step.transform !== undefined || step.despawn !== undefined)) {
             problem(where, 'the player cannot be transformed or taken off the stage');
+        }
+        if (step.exactMove) {
+            if (ref !== PLAYER) {
+                problem(`${where}.exactMove`, 'only the player can be moved exactly; an NPC walks, runs or teleports');
+            }
+            onStage(`${where}.exactMove`, step.exactMove.to);
+            position.set(ref, step.exactMove.to);
         }
         if (typeof step.face === 'string' && !known(step.face)) {
             problem(`${where}.face`, `${step.face} is not an actor on stage`);

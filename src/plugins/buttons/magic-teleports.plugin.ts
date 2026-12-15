@@ -242,9 +242,23 @@ const alreadyTeleporting = 'You are already teleporting.';
 const homeTeleporting = new WeakSet<Player>();
 
 /**
+ * Whether an encounter keeps the player from going to a tile, telling them so when it does.
+ */
+const heldHere = (player: Player, destination: Position): boolean => {
+    if (player.lock.mayStandOn(destination)) {
+        return false;
+    }
+    player.sendMessage(player.lock.leaveRefusal);
+    return true;
+};
+
+/**
  * Casts the home teleport spell (not their player owned home).
  */
 const homeTeleport = async (player: Player): Promise<void> => {
+    if (heldHere(player, TeleportLocations[Teleports.Home])) {
+        return;
+    }
     if (homeTeleporting.has(player)) {
         player.sendMessage(alreadyTeleporting);
         return;
@@ -281,6 +295,15 @@ const homeTeleport = async (player: Player): Promise<void> => {
 const castTeleport = async (player: Player, spell: Teleports): Promise<void> => {
     if (player.delayManager.isDelayed()) {
         player.sendMessage(alreadyTeleporting);
+        return;
+    }
+
+    // An encounter the player may not leave refuses the spell before the runes go
+    if (spell !== Teleports.House && heldHere(player, TeleportLocations[spell])) {
+        return;
+    }
+    if (spell === Teleports.House && player.lock.has('encounter')) {
+        player.sendMessage(player.lock.leaveRefusal);
         return;
     }
 

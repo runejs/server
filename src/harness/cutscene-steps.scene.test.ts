@@ -12,7 +12,8 @@ import { Conversation } from './util/conversation';
  * A cutscene played in a private copy of Camelot's courtyard while a second player stands beside the first: the hall's
  * large door is taken away and a white knight walks out through the doorway on a tick budget, Merlin steps onto the stage later, the knight shouts and swings, a table and a
  * grail appear and go, a dialogue holds the cutscene's clock until it is clicked through, the knight runs off and
- * leaves in a flash. The second player sees none of it; the first ends where they started, free to walk, and the
+ * leaves in a flash; the player pulls a lever, Merlin throws a wind strike after the knight and the blast knocks the
+ * player back a tile. The second player sees none of it; the first ends where they started, free to walk, and the
  * door is back.
  */
 describe('a cutscene', () => {
@@ -23,6 +24,12 @@ describe('a cutscene', () => {
     const TABLE = 595;
     const TELEPORT_FLASH = 111;
     const HALL_DOOR = 1519;
+    const PARTY_LEVER = 2416;
+    const LEVER_PULL = 450;
+    const PLAYER_PULLS = 798;
+    const WIND_STRIKE = 91;
+    const LEVER_AT = { x: 2756, y: 3502 };
+    const KNOCKED_TO = { x: 2761, y: 3501 };
     const DOORWAY = { x: 2758, y: 3503 };
     const SHOUT = 'The Grail. Now.';
     const LINE = 'You are no knight of mine.';
@@ -51,10 +58,16 @@ describe('a cutscene', () => {
             { at: 12, actor: 'knight', run: [{ x: 2758, y: 3506 }], ticks: 3 },
             { at: 12, groundItem: { remove: { item: 'rs:holy_grail', at: { x: 2757, y: 3500 } } } },
             { at: 13, object: { remove: { id: TABLE, at: { x: 2756, y: 3501 } } } },
-            { at: 15, spotAnim: { id: TELEPORT_FLASH, at: { x: 2758, y: 3506 } } },
-            { at: 15, actor: 'knight', despawn: true },
+            { at: 14, object: { add: { id: PARTY_LEVER, at: LEVER_AT } } },
+            { at: 15, actor: 'player', anim: PLAYER_PULLS },
+            { at: 15, object: { animate: { id: PARTY_LEVER, at: LEVER_AT, anim: LEVER_PULL } } },
+            { at: 15, projectile: { from: 'merlin', to: { x: 2758, y: 3506 }, gfx: WIND_STRIKE, ticks: 2 } },
+            { at: 16, spotAnim: { id: TELEPORT_FLASH, at: { x: 2758, y: 3506 } } },
+            { at: 16, actor: 'knight', despawn: true },
+            { at: 17, actor: 'player', exactMove: { to: KNOCKED_TO, ticks: 1, direction: 'WEST' } },
+            { at: 17, shake: { axis: 'height', jitter: 2, amplitude: 10, frequency: 40 } },
         ],
-        length: 17,
+        length: 20,
     });
 
     let scene: Scene;
@@ -127,6 +140,8 @@ describe('a cutscene', () => {
         );
 
         await chat.until(LINE);
+        // The client echoes the player's own overhead line into their chatbox, as the game did
+        seen.playerLine = (await player.look(0)).chat.some(line => line.text === 'Never.');
         const clockAtDialogue = clock;
         for (let wait = 0; wait < 4; wait++) {
             await step('Merlin speaks in the chatbox; nothing moves while the player reads');
@@ -142,8 +157,18 @@ describe('a cutscene', () => {
             entity => entity.type === 'object' && entity.id === TABLE && entity.at.x === 2756 && entity.at.y === 3501,
         );
         seen.grailGone = after.groundItems.length === 0;
-        await untilClock(16, () => 'a flash where the knight stood, and he is gone');
+        await untilClock(15, () => 'a lever stands west of the player');
+        seen.lever = (await player.look(8)).entities.some(
+            entity => entity.type === 'object' && entity.id === PARTY_LEVER && entity.at.x === LEVER_AT.x && entity.at.y === LEVER_AT.y,
+        );
+        await untilClock(
+            17,
+            () => 'the player pulls the lever, which swings; a wind strike flies from Merlin to the knight, who vanishes in a flash',
+        );
         seen.knightGone = (await knightTile(player)) === null;
+        await untilClock(19, () => 'the player is knocked a tile east, facing west, and the camera shakes');
+        seen.knockedTo = { x: owner.position.x, y: owner.position.y };
+        seen.clientKnockedTo = (await player.look(0)).self.position;
         for (let guard = 0; outcome === undefined && guard < 20; guard++) {
             await step('fading out and back in where the player started, with their own camera');
         }
@@ -174,6 +199,10 @@ describe('a cutscene', () => {
         expect(seen.knightArrived).toEqual({ x: 2758, y: 3501 });
     });
 
+    it("shows the player's own overhead line", () => {
+        expect(seen.playerLine).toBe(true);
+    });
+
     it('shows the shout and the swing', () => {
         const shouts = observed.filter(o => o.type === 'npc.chat').map(o => (o as { text?: unknown }).text);
         const swings = observed.filter(o => o.type === 'npc.animation').map(o => (o as { animation?: unknown }).animation);
@@ -193,6 +222,12 @@ describe('a cutscene', () => {
         expect(seen.tableGone).toBe(true);
         expect(seen.grailGone).toBe(true);
         expect(seen.knightGone).toBe(true);
+    });
+
+    it('pulls a lever and knocks the player back along a line', () => {
+        expect(seen.lever).toBe(true);
+        expect(seen.knockedTo).toEqual(KNOCKED_TO);
+        expect(seen.clientKnockedTo).toEqual(KNOCKED_TO);
     });
 
     it('stops its clock while a dialogue waits', () => {

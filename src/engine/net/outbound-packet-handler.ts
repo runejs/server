@@ -31,7 +31,7 @@ export class OutboundPacketHandler {
     private static privateMessageCounter: number = Math.floor(Math.random() * 100000000);
 
     private readonly player: Player;
-    private readonly socket: Socket;
+    private socket: Socket;
     private updatingQueue: Buffer[];
     private packetQueue: Buffer[];
 
@@ -40,6 +40,16 @@ export class OutboundPacketHandler {
         this.packetQueue = [];
         this.player = player;
         this.socket = player.socket;
+    }
+
+    /**
+     * Writes to a new connection from now on, for a player who reconnected. Whatever was queued for the old one was
+     * enciphered for it and is dropped.
+     */
+    public attach(socket: Socket): void {
+        this.socket = socket;
+        this.packetQueue = [];
+        this.updatingQueue = [];
     }
 
     public resetCamera(): void {
@@ -281,6 +291,21 @@ export class OutboundPacketHandler {
         const packet = new Packet(143);
         packet.put(offset);
         packet.put((locationObject.type << 2) + (locationObject.orientation & 3));
+
+        this.queue(packet);
+    }
+
+    /**
+     * Plays an animation on an object already standing on its tile (a door swinging, a lever pulled). The object is
+     * found by its tile and its shape; nothing new is spawned.
+     */
+    public animateLocationObject(locationObject: LandscapeObject, position: Position, animationId: number, offset: number = 0): void {
+        this.updateReferencePosition(position);
+
+        const packet = new Packet(49);
+        packet.put(offset);
+        packet.put((locationObject.type << 2) + (locationObject.orientation & 3));
+        packet.put(animationId, 'SHORT', 'LITTLE_ENDIAN');
 
         this.queue(packet);
     }

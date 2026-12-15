@@ -391,6 +391,15 @@ export class WorldInstance {
     }
 
     /**
+     * Plays an animation on an object for everyone in the instance who can see its tile. Nothing is stored: a player
+     * who comes into range later sees the object still.
+     */
+    public animateGameObject(object: LandscapeObject, animationId: number): void {
+        const position = new Position(object.x, object.y, object.level);
+        this.playersSyncedWith(position).forEach(player => player.outgoingPackets.animateLocationObject(object, position, animationId));
+    }
+
+    /**
      * Hides a static game object from an instance.
      * @param object The cache game object to hide from the instance.
      */

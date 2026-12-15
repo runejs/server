@@ -94,17 +94,39 @@ export const ActorStep = z
         transform: ConfigKey.optional(),
         /** Put the actor on a tile at once. */
         teleport: Tile.optional(),
+        /**
+         * The player only: moved along a straight line to a tile over some ticks, facing one way, as a jump or a
+         * knockback moves them. NPCs have no such move in this client; they walk, run or teleport.
+         */
+        exactMove: z
+            .strictObject({
+                to: Tile,
+                ticks: z.int().min(1).max(10),
+                direction: z.enum(['NORTH', 'EAST', 'SOUTH', 'WEST']),
+            })
+            .optional(),
         /** Take the actor off the stage. */
         despawn: z.literal(true).optional(),
     })
     .refine(
         step =>
-            [step.walk, step.run, step.face, step.anim, step.gfx, step.say, step.transform, step.teleport, step.despawn].some(
-                part => part !== undefined,
-            ),
+            [
+                step.walk,
+                step.run,
+                step.face,
+                step.anim,
+                step.gfx,
+                step.say,
+                step.transform,
+                step.teleport,
+                step.exactMove,
+                step.despawn,
+            ].some(part => part !== undefined),
         { message: 'an actor step does something' },
     )
-    .refine(step => !(step.walk && step.run), { message: 'an actor walks or runs, not both', path: ['run'] })
+    .refine(step => [step.walk, step.run, step.teleport, step.exactMove].filter(Boolean).length <= 1, {
+        message: 'an actor walks, runs, teleports or moves exactly in one step, not several of them',
+    })
     .refine(step => step.ticks === undefined || step.walk !== undefined || step.run !== undefined, {
         message: 'ticks is the budget of a walk or run',
         path: ['ticks'],
@@ -139,6 +161,14 @@ export const ObjectChange = z.union([
             at: Tile,
         }),
     }),
+    /** An animation on an object standing on its tile, the map's or one the cutscene put there: a door swinging open. */
+    z.strictObject({
+        animate: z.strictObject({
+            id: z.int().min(0),
+            at: Tile,
+            anim: z.int().min(0).max(65534),
+        }),
+    }),
 ]);
 
 export const GroundItemChange = z.union([
@@ -166,6 +196,20 @@ export const WorldStep = z.union([
     z.strictObject({
         at: Tick,
         sound: z.strictObject({ id: z.int().min(0).max(65535), volume: z.int().min(1).max(10).optional() }),
+    }),
+    z.strictObject({
+        at: Tick,
+        /** A spell, an arrow or a thrown thing flying from a tile or actor to another, locked on to an actor target. */
+        projectile: z.strictObject({
+            from: z.union([Tile, ActorRef]),
+            to: z.union([Tile, ActorRef]),
+            gfx: z.int().min(0).max(65534),
+            /** How long it flies; one tick when absent. */
+            ticks: z.int().min(1).max(10).optional(),
+            /** Heights above the ground at each end, in units of 4. */
+            startHeight: Byte.optional(),
+            endHeight: Byte.optional(),
+        }),
     }),
     z.strictObject({ at: Tick, jingle: z.int().min(0).max(65535) }),
     z.strictObject({ at: Tick, message: z.string().min(1).max(80) }),

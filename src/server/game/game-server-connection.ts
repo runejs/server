@@ -129,7 +129,8 @@ export class GameServerConnection {
 
     public connectionDestroyed(): void {
         logger.info(`Connection destroyed.`);
-        this.player?.logout();
+        // Logged out at once, or kept in the world for a while when an encounter holds them
+        this.player?.connectionLost();
     }
 
     public closeSocket(): void {

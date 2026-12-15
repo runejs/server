@@ -4,6 +4,7 @@ import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
+import type { Hold } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Arena, openArena } from '@engine/world/arena';
 import { areaContains } from '@engine/world/map/area';
@@ -39,6 +40,8 @@ export interface BossFightOptions {
     fade?: boolean;
 }
 
+// What a held player is told when they try to leave a boss's arena, unless the boss says otherwise
+const HOLD_MESSAGE = "You can't leave until the fight is over.";
 // How long the beaten boss's arena stays open before the player is brought back
 const AFTER_VICTORY_TICKS = 3;
 // How close to the player the hazards of a phase land when they target the arena
@@ -74,6 +77,7 @@ class Fight implements BossFight {
         public readonly arena: Arena,
         public readonly boss: Npc,
         private readonly fade: boolean,
+        private readonly hold: Hold | null,
     ) {
         this.outcome = new Promise(resolve => (this.settle = resolve));
         arena.onClose(reason => {
@@ -150,6 +154,8 @@ class Fight implements BossFight {
         if (this.fade && this.arena.open) {
             await fadeOut(this.player);
         }
+        // Won: the player may leave, and closing the arena takes them back
+        this.hold?.release();
         this.arena.close();
         setDarkness(this.player, 0);
         if (this.fade) {
@@ -227,6 +233,7 @@ class Fight implements BossFight {
     private end(outcome: BossOutcome): void {
         this.over = true;
         this.generation++;
+        this.hold?.release();
         setDarkness(this.player, 0);
         fights.delete(this.boss.uuid);
         this.settle(outcome);
@@ -358,9 +365,13 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         sealed: definition.arena.sealed,
         keeper: definition.keeper,
     });
+    // Held in the arena until the fight is over: no walking, teleporting or logging out of it
+    const hold = definition.arena.hold
+        ? player.lock.hold('encounter', { bounds: arena.bounds, message: definition.holdMessage ?? HOLD_MESSAGE })
+        : null;
     const at = new Position(around.x + definition.spawn.dx, around.y + definition.spawn.dy, around.level);
     const boss = await activeWorld.spawnNpc(definition.npc, at, 'WEST', 0, arena.instance, { respawn: false });
-    const fight = new Fight(id, definition, player, arena, boss, fade);
+    const fight = new Fight(id, definition, player, arena, boss, fade, hold);
     fights.set(boss.uuid, fight);
     if (fade) {
         await fadeIn(player);
