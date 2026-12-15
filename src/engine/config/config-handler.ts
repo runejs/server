@@ -43,11 +43,18 @@ export const useDynamicItems = (path: string): DynamicItems => {
             items: itemMap,
             itemIds: itemIdMap,
         }));
+        dynamicItems.onChange((item, previousId) => dynamicItemListeners.forEach(listener => listener(item, previousId)));
         dynamicItemLedgerPath = path;
     }
     return dynamicItems;
 };
 let dynamicItemLedgerPath: string | null = null;
+const dynamicItemListeners: ((item: ItemDetails, previousId?: number) => void)[] = [];
+
+/** Hears of every item content declares or changes, with the id it had before if it moved. */
+export const onDynamicItem = (listener: (item: ItemDetails, previousId?: number) => void): void => {
+    dynamicItemListeners.push(listener);
+};
 
 /** Which key an item id is, and which id a key is, for saves; see `saved-items.ts`. */
 export const itemIdentity = {
