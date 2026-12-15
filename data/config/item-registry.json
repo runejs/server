@@ -1,10 +1,10 @@
 {
-    "next_id": 9932,
+    "next_id": 9933,
     "versions": {
-        "items": 131
+        "items": 132
     },
     "hash": {
-        "items": "356bfbafa0292c2aecad952993e716b48eed5e68"
+        "items": "d62c406f71bacc87bf3ddcb0e74192378ff1c946"
     },
     "ids": {
         "rs:dwarf_remains": 0,
@@ -9938,6 +9938,7 @@
         "rs:unnamed_9928": 9928,
         "rs:unnamed_9929": 9929,
         "rs:unnamed_9930": 9930,
-        "rs:unnamed_9931": 9931
+        "rs:unnamed_9931": 9931,
+        "rs:hennings_whip": 9932
     }
 }
