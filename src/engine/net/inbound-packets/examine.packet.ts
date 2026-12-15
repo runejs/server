@@ -5,7 +5,7 @@ import { examineItem } from '@engine/world/config/item-examine';
 
 const examinePacket = (player: Player, packet: PacketData) => {
     const { packetId, buffer } = packet;
-    // Unsigned: item ids run past 32767 (items added while the game runs).
+    // Unsigned: item ids run to 65535 (quest items start at 30000), and no item, object or npc id is negative
     const id = buffer.get('short', 'u', 'le');
 
     let message;

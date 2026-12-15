@@ -44,7 +44,6 @@ const option5 = buffer => {
 
 export const inventoryOption1 = buffer => {
     const slot = buffer.get('short', 'u', 'le');
-    // Unsigned: item ids run past 32767 (items added while the game runs).
     const itemId = buffer.get('short', 'u', 'le');
     const containerId = buffer.get('short', 's', 'le');
     const widgetId = buffer.get('short', 'u');
