@@ -2,6 +2,7 @@ import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
 import { dataPath } from '@engine/config/data-dir';
+import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
 import { useItemRegistry } from '@engine/config/item-keys';
 import { ItemRegistry, registryOptionsFromEnv } from '@engine/config/item-registry';
 
@@ -28,6 +29,22 @@ import _ from 'lodash';
 export let itemMap: { [key: string]: ItemDetails };
 export let itemGroupMap: Record<string, Record<string, boolean>>;
 export let itemIdMap: { [key: number]: string };
+
+/**
+ * Items content adds while the server runs (quest items), once something has opened their ledger with
+ * `useDynamicItems`. They live in `itemMap` and `itemIdMap` like every other item.
+ */
+export let dynamicItems: DynamicItems | null = null;
+
+/** Opens the ledger at `path` and makes declared items part of the item maps. Again with the same path, a no-op. */
+export const useDynamicItems = (path: string): DynamicItems => {
+    if (!dynamicItems || dynamicItemLedgerPath !== path) {
+        dynamicItems = new DynamicItems(DynamicItemLedger.load(path), new ProvisionalItemIds(), itemMap, itemIdMap);
+        dynamicItemLedgerPath = path;
+    }
+    return dynamicItems;
+};
+let dynamicItemLedgerPath: string | null = null;
 
 /** Which key an item id is, and which id a key is, for saves; see `saved-items.ts`. */
 export const itemIdentity = {
