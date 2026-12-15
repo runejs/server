@@ -4,6 +4,7 @@ import { homedir } from 'os';
 import { join, resolve } from 'path';
 import { promisify } from 'util';
 import { AdminClient } from '../../harness/live';
+import { type LastWake, shouldWake } from './wake-policy';
 
 /**
  * The dynamic quests' director: keeps a game-master seat for every player with open frontiers and a keeper seat
@@ -57,9 +58,6 @@ interface CvSession {
     /** `disconnected` once the seat's process is gone, while `status` can still say running. */
     activity?: string;
 }
-
-/** How long after a spawn or a wake before the same seat is woken again. */
-const WAKE_GAP_MS = 60_000;
 
 /** The least time between two spawns: each Claude Code start is a burst of work for this machine. */
 const SPAWN_GAP_MS = 10_000;
@@ -133,7 +131,7 @@ const live = (session: CvSession): boolean => session.status === 'running' && se
 const safeTitle = (title: string): string => title.replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 60);
 
 class Director {
-    private readonly lastTouched = new Map<string, number>();
+    private readonly lastWake = new Map<string, LastWake>();
     private readonly cv = new Claudiverse();
     /** The live seat behind each base title, once found or spawned. */
     private readonly seats = new Map<string, CvSession>();
@@ -142,20 +140,21 @@ class Director {
     public constructor(private readonly options: Options) {}
 
     public async pass(): Promise<void> {
-        const frontiers = (await this.admin('dq_frontiers', { status: 'queued' })) as { player: string; priority: string }[];
+        const frontiers = (await this.admin('dq_frontiers', { status: 'queued' })) as { id: string; player: string; priority: string }[];
         const staged = (await this.admin('dq_staged')) as { quest: string }[];
 
-        const players = new Map<string, number>();
+        const players = new Map<string, string[]>();
         for (const frontier of frontiers) {
-            players.set(frontier.player, (players.get(frontier.player) ?? 0) + 1);
+            players.set(frontier.player, [...(players.get(frontier.player) ?? []), frontier.id]);
         }
-        for (const [player, count] of players) {
+        for (const [player, ids] of players) {
             await this.ensure(
                 safeTitle(`dq-gm-${player}`),
                 join(this.options.seatsDir, `gm-${player}`),
                 'game-master.md',
                 { player },
-                `[dq-director] ${count} frontier(s) are open for ${player}. Drain them with dq_next_frontier (player "${player}").`,
+                `[dq-director] ${ids.length} frontier(s) are open for ${player}. Drain them with dq_next_frontier (player "${player}").`,
+                [...ids].sort().join(','),
             );
         }
 
@@ -182,24 +181,39 @@ class Director {
                         : 'Commit',
                 },
                 `[dq-director] ${work.filter(Boolean).join(' ')}`,
+                JSON.stringify([
+                    staged
+                        .filter(file => file.quest === quest)
+                        .map(file => JSON.stringify(file))
+                        .sort(),
+                    signals.get(quest) ?? 0,
+                ]),
             );
         }
     }
 
     /**
-     * Wakes the seat if it is alive, spawns it if not; neither more often than once a minute per seat. A seat stays
+     * Wakes the seat if it is alive, spawns it if not, when its work changed (see wake-policy.ts). A seat stays
      * alive between turns (an idle seat costs nothing), so a spawn only happens for a new player or quest, or after a
      * seat ended. Spawns are spaced and capped.
      */
-    private async ensure(base: string, workdir: string, brief: string, fill: Record<string, string>, wake: string): Promise<void> {
+    private async ensure(
+        base: string,
+        workdir: string,
+        brief: string,
+        fill: Record<string, string>,
+        wake: string,
+        work: string,
+    ): Promise<void> {
         const now = Date.now();
-        if (now - (this.lastTouched.get(base) ?? 0) < WAKE_GAP_MS) {
+        if (!shouldWake(this.lastWake.get(base), work, now)) {
             return;
         }
+        const touched = { at: now, work };
 
         const seat = await this.liveSeat(base);
         if (seat) {
-            this.lastTouched.set(base, now);
+            this.lastWake.set(base, touched);
             const status = await this.cv.wake(seat, wake);
             log(`woke ${seat.title}: ${status}`);
             return;
@@ -211,16 +225,18 @@ class Director {
         const alive = await this.liveSeatCount();
         if (alive >= this.options.maxSeats) {
             log(`not spawning for ${base}: ${alive} quest seats are alive, the most allowed (--max-seats)`);
-            this.lastTouched.set(base, now);
+            // Could not spawn: try again next minute, whatever the work
+            this.lastWake.set(base, { at: now, work: '' });
             return;
         }
         const title = await this.freeTitle(base);
         if (!title) {
             log(`not spawning for ${base}: every suffixed title is still held by an ended seat`);
-            this.lastTouched.set(base, now);
+            // Could not spawn: try again next minute, whatever the work
+            this.lastWake.set(base, { at: now, work: '' });
             return;
         }
-        this.lastTouched.set(base, now);
+        this.lastWake.set(base, touched);
         this.lastSpawn = now;
 
         mkdirSync(workdir, { recursive: true });
