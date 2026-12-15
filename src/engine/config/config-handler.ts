@@ -1,8 +1,11 @@
+import { readFileSync } from 'fs';
 import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
 import { dataPath } from '@engine/config/data-dir';
 import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
+import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
+import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
 import { ItemRegistry, registryOptionsFromEnv } from '@engine/config/item-registry';
 
@@ -23,7 +26,7 @@ import type { Quest } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
 import type { ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
-import { filestore } from '@server/game/game-server';
+import { filestore, serverConfig } from '@server/game/game-server';
 import _ from 'lodash';
 
 export let itemMap: { [key: string]: ItemDetails };
@@ -39,16 +42,35 @@ export let dynamicItems: DynamicItems | null = null;
 /** Opens the ledger at `path` and makes declared items part of the item maps. Again with the same path, a no-op. */
 export const useDynamicItems = (path: string): DynamicItems => {
     if (!dynamicItems || dynamicItemLedgerPath !== path) {
-        dynamicItems = new DynamicItems(DynamicItemLedger.load(path), new ProvisionalItemIds(), () => ({
-            items: itemMap,
-            itemIds: itemIdMap,
-        }));
+        dynamicItems = new DynamicItems(
+            DynamicItemLedger.load(path),
+            new ProvisionalItemIds(),
+            () => ({ items: itemMap, itemIds: itemIdMap }),
+            equipmentLimits,
+        );
         dynamicItems.onChange((item, previousId) => dynamicItemListeners.forEach(listener => listener(item, previousId)));
         dynamicItemLedgerPath = path;
     }
     return dynamicItems;
 };
 let dynamicItemLedgerPath: string | null = null;
+let limitsFor: { items: object; limits: EquipmentLimits } | null = null;
+
+/** What the game's own items allow, for judging a quest item's stats; computed once per load of the item configs. */
+const equipmentLimits = (): EquipmentLimits => {
+    if (limitsFor?.items !== itemMap) {
+        const staticItems = Object.values(itemMap).filter(item => !dynamicItems?.isDeclared(item.key));
+        const styleTables = JSON.parse(readFileSync(dataPath('config', 'combat-styles.json'), 'utf8'));
+        const sequences =
+            Js5Store.open(serverConfig?.cacheDir || 'cache')
+                .referenceTable(2)
+                .groups.get(SEQUENCE_GROUP)?.children.length ?? 0;
+        limitsFor = { items: itemMap, limits: computeEquipmentLimits(staticItems, styleTables, sequences) };
+    }
+    return limitsFor.limits;
+};
+/** Index 2's group of animation sequences. */
+const SEQUENCE_GROUP = 12;
 const dynamicItemListeners: ((item: ItemDetails, previousId?: number) => void)[] = [];
 
 /** Hears of every item content declares or changes, with the id it had before if it moved. */

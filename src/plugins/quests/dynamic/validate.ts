@@ -14,6 +14,8 @@ export interface QuestCatalog {
     itemExists(key: string): boolean;
     /** What is wrong with one of a quest's own items. Without it, only its clone's existence is checked. */
     itemProblems?(declaration: DynamicItemDeclaration): string[];
+    /** What the keeper should look at in one of a quest's own items (stats above the game's best in the slot). */
+    itemWarnings?(declaration: DynamicItemDeclaration): string[];
     /** Whether this object stands on this tile with this option. Without it, planted objects are not checked. */
     objectAt?(objectId: number, at: { x: number; y: number; level: number }, option: string): boolean;
     /** Whether a boss with this id is defined. Without it, boss ids are not checked. */
@@ -92,6 +94,11 @@ export const validateQuest = (quest: DynamicQuest, catalog: QuestCatalog): Findi
               : [`${declaration.clone} is not an item to clone`];
         for (const problem of problems) {
             error(where, problem);
+        }
+        if (problems.length === 0) {
+            for (const note of catalog.itemWarnings?.(declaration) ?? []) {
+                warning(where, note);
+            }
         }
     }
 

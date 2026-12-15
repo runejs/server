@@ -162,7 +162,7 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'dq_item',
         {
             description:
-                'Keeper: adds one of the quest\'s own items to the saga, or changes one (by `id`): a copy of an existing item, with its own name, examine, colours and options, so only the quest hands it out and only it counts (any steel helm is not Lancelot\'s grail). { "id", "clone": an item key such as rs:steel_med_helm, "name"?, "examine"?, "colours"?: [[from, to]] 16-bit HSL pairs replacing the clone\'s, "options"?: five inventory options with null for none, "value"?, "stackable"?, "weight"?, "wearable"?: false for a wearable clone only to be carried, "as": what it is in the story }. No new models: pick a clone that looks right and recolour it. It exists at once for everyone, with a permanent id; an item\'s clone cannot change once it exists (declare a new one). Beats give it by its id. Written to saga.json and ids.json at once; commit both like a merged beat.',
+                'Keeper: adds one of the quest\'s own items to the saga, or changes one (by `id`): a copy of an existing item, with its own name, examine, colours and options, so only the quest hands it out and only it counts (any steel helm is not Lancelot\'s grail). { "id", "clone": an item key such as rs:steel_med_helm, "name"?, "examine"?, "colours"?: [[from, to]] 16-bit HSL pairs replacing the clone\'s, "options"?: five inventory options with null for none, "value"?, "stackable"?, "weight"?, "wearable"?: false for a wearable clone only to be carried, "equipment"?: stats over those of the clone { requirements: { skills }, offensive: { stab, slash, crush, magic, ranged, speed }, defensive, skill: { strength, prayer, ranged_strength, magic_damage }, weapon: { style, animations: { attack, block }, attack_range } }, within what the items of the game in that slot have (above the best of them comes back as a warning, your call), "as": what it is in the story }. No new models: pick a clone that looks right and recolour it. It exists at once for everyone, with a permanent id; an item\'s clone cannot change once it exists (declare a new one). Beats give it by its id. Written to saga.json and ids.json at once; commit both like a merged beat.',
             inputSchema: {
                 quest: z.string(),
                 item: z.object({
@@ -177,6 +177,21 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
                     stackable: z.boolean().optional(),
                     weight: z.number().optional(),
                     wearable: z.boolean().optional(),
+                    equipment: z
+                        .object({
+                            requirements: z.object({ skills: z.record(z.string(), z.number().int()) }).optional(),
+                            offensive: z.record(z.string(), z.number().int()).optional(),
+                            defensive: z.record(z.string(), z.number().int()).optional(),
+                            skill: z.record(z.string(), z.number().int()).optional(),
+                            weapon: z
+                                .object({
+                                    style: z.string().optional(),
+                                    animations: z.record(z.string(), z.unknown()).optional(),
+                                    attack_range: z.number().int().optional(),
+                                })
+                                .optional(),
+                        })
+                        .optional(),
                     as: z.string(),
                 }),
             },

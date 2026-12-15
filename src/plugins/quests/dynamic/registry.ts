@@ -78,6 +78,7 @@ export const configCatalog: QuestCatalog = {
     },
     // The running server knows which items are already declared; the offline validator checks only the declaration.
     itemProblems: declaration => dynamicItems?.problems(declaration) ?? declarationProblems(declaration, findItem(declaration.clone)),
+    itemWarnings: declaration => dynamicItems?.warnings(declaration) ?? [],
 };
 
 export interface LoadedQuest {

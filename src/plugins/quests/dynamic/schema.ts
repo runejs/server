@@ -183,6 +183,34 @@ export const OwnSagaItem = z.strictObject({
     /** False for a clone of something wearable that is only to be carried. */
     wearable: z.boolean().optional(),
     /**
+     * What a wearable clone does, over its clone's stats, field by field; slot and equipment type stay the clone's.
+     * Bonuses must stay within what the game's own items in that slot have; above the best of them is the keeper's
+     * call (a warning).
+     */
+    equipment: z
+        .strictObject({
+            requirements: z.strictObject({ skills: z.partialRecord(SkillName, z.int().min(1).max(99)) }).optional(),
+            offensive: z.partialRecord(z.enum(['stab', 'slash', 'crush', 'magic', 'ranged', 'speed']), z.int()).optional(),
+            defensive: z.partialRecord(z.enum(['stab', 'slash', 'crush', 'magic', 'ranged']), z.int()).optional(),
+            skill: z.partialRecord(z.enum(['strength', 'prayer', 'ranged_strength', 'magic_damage']), z.int()).optional(),
+            weapon: z
+                .strictObject({
+                    style: z.string().optional(),
+                    animations: z
+                        .strictObject({
+                            attack: z.record(z.string(), z.int().min(0)).optional(),
+                            block: z.int().min(0).optional(),
+                            stand: z.int().min(0).optional(),
+                            walk: z.int().min(0).optional(),
+                            run: z.int().min(0).optional(),
+                        })
+                        .optional(),
+                    attack_range: z.int().min(1).max(10).optional(),
+                })
+                .optional(),
+        })
+        .optional(),
+    /**
      * For an item that an earlier version of the quest handed out as an ordinary one: a player who was given that
      * one and should still hold it has it swapped for this, once, at their first login after the change. Owed means
      * in one of `acts`, every `when` holding, the quest not complete, and not already holding this item; anything

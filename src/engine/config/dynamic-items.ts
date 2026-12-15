@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs';
 import { dirname } from 'path';
 import { encodeItemFile } from '@engine/cache/item-codec';
-import { ItemDetails } from '@engine/config/item-config';
+import { type EquipmentLimits, bonusTotal, bonusesOf } from '@engine/config/equipment-limits';
+import { type EquipmentData, ItemDetails, type WeaponStyle } from '@engine/config/item-config';
 import { STATIC_ITEM_ID_LIMIT } from '@engine/config/item-registry';
 
 /**
@@ -38,7 +39,199 @@ export interface DynamicItemDeclaration {
     weight?: number;
     /** False makes a wearable clone something only to carry: no equipment data, no Wield or Wear option. */
     wearable?: boolean;
+    /** What a wearable clone does, over the clone's: field by field. Slot and equipment type stay the clone's. */
+    equipment?: EquipmentDeclaration;
 }
+
+export interface EquipmentDeclaration {
+    requirements?: { skills?: Record<string, number> };
+    /** stab, slash, crush, magic, ranged, and speed (ticks between attacks). */
+    offensive?: Record<string, number>;
+    defensive?: Record<string, number>;
+    /** strength, prayer, ranged_strength, magic_damage. */
+    skill?: Record<string, number>;
+    /** Only for a weapon: its style (a combat style table), the animations that style plays, its reach. */
+    weapon?: {
+        style?: string;
+        animations?: { attack?: Record<string, number>; block?: number; stand?: number; walk?: number; run?: number };
+        attack_range?: number;
+    };
+}
+
+const SKILLS = [
+    'attack',
+    'defence',
+    'strength',
+    'hitpoints',
+    'ranged',
+    'prayer',
+    'magic',
+    'cooking',
+    'woodcutting',
+    'fletching',
+    'fishing',
+    'firemaking',
+    'crafting',
+    'smithing',
+    'mining',
+    'herblore',
+    'agility',
+    'thieving',
+    'slayer',
+    'farming',
+    'runecrafting',
+    'construction',
+];
+const BONUS_GROUPS: Record<'offensive' | 'defensive' | 'skill', string[]> = {
+    offensive: ['stab', 'slash', 'crush', 'magic', 'ranged', 'speed'],
+    defensive: ['stab', 'slash', 'crush', 'magic', 'ranged'],
+    skill: ['strength', 'prayer', 'ranged_strength', 'magic_damage'],
+};
+
+/** A clone's equipment data with a declaration's over it; the clone's own is not touched. */
+export const applyEquipment = (base: EquipmentData, declared: EquipmentDeclaration): EquipmentData => {
+    const out = JSON.parse(JSON.stringify(base)) as EquipmentData;
+    if (declared.requirements?.skills) {
+        out.requirements = {
+            ...(out.requirements ?? {}),
+            skills: { ...(out.requirements?.skills ?? {}), ...declared.requirements.skills },
+        };
+    }
+    if (declared.offensive) {
+        out.offensiveBonuses = { ...(out.offensiveBonuses ?? {}), ...declared.offensive };
+    }
+    if (declared.defensive) {
+        out.defensiveBonuses = { ...(out.defensiveBonuses ?? {}), ...declared.defensive };
+    }
+    if (declared.skill) {
+        out.skillBonuses = { ...(out.skillBonuses ?? {}), ...declared.skill };
+    }
+    const weapon = declared.weapon;
+    if (weapon && out.weaponInfo) {
+        const styleChanged = weapon.style !== undefined && weapon.style !== out.weaponInfo.style;
+        if (weapon.style !== undefined) {
+            out.weaponInfo.style = weapon.style as WeaponStyle;
+        }
+        if (weapon.attack_range !== undefined) {
+            out.weaponInfo.attack_range = weapon.attack_range;
+        }
+        if (weapon.animations || styleChanged) {
+            // A new style plays its own attacks, all declared (validation sees to it); block, stand, walk and run stay
+            // the clone's unless declared.
+            const current = out.weaponInfo.animations;
+            const { attack, ...rest } = weapon.animations ?? {};
+            out.weaponInfo.animations = {
+                ...(current ? { stand: current.stand, walk: current.walk, run: current.run } : {}),
+                ...rest,
+                // Validation refuses animations without a block animation, declared or the clone's.
+                block: (rest.block ?? current?.block) as number,
+                attack: { ...(styleChanged ? {} : (current?.attack ?? {})), ...(attack ?? {}) },
+            };
+        }
+    }
+    return out;
+};
+
+/**
+ * What is wrong with a quest item's stats (errors) and what the keeper should look at (warnings): limits come from the
+ * game's own items in the clone's slot.
+ */
+export const equipmentProblems = (
+    declaration: DynamicItemDeclaration,
+    base: ItemDetails | null,
+    limits: EquipmentLimits | null,
+): { errors: string[]; warnings: string[] } => {
+    const declared = declaration.equipment;
+    const errors: string[] = [];
+    const warnings: string[] = [];
+    if (!declared || !base) {
+        return { errors, warnings };
+    }
+    if (!base.equipmentData || declaration.wearable === false) {
+        errors.push('only a wearable item has stats: its clone is not worn, or it is declared not wearable');
+        return { errors, warnings };
+    }
+    for (const [skill, level] of Object.entries(declared.requirements?.skills ?? {})) {
+        if (!SKILLS.includes(skill)) {
+            errors.push(`a requirement names "${skill}", which is not a skill`);
+        } else if (!Number.isInteger(level) || level < 1 || level > 99) {
+            errors.push(`a ${skill} requirement is a level from 1 to 99, not ${level}`);
+        }
+    }
+    const slot = base.equipmentData.equipmentSlot;
+    const slotLimits = limits?.slots[slot];
+    for (const group of ['offensive', 'defensive', 'skill'] as const) {
+        for (const [name, value] of Object.entries(declared[group] ?? {})) {
+            if (!BONUS_GROUPS[group].includes(name)) {
+                errors.push(`"${group}.${name}" is not a bonus (${group}: ${BONUS_GROUPS[group].join(', ')})`);
+                continue;
+            }
+            if (!Number.isInteger(value)) {
+                errors.push(`${group}.${name} is a whole number, not ${value}`);
+                continue;
+            }
+            const range = slotLimits?.ranges[`${group}.${name}`] ?? [0, 0];
+            if (slotLimits && (value < range[0] || value > range[1])) {
+                errors.push(`${group}.${name} ${value} is outside what the game's ${slot} items have (${range[0]} to ${range[1]})`);
+            }
+        }
+    }
+    const weapon = declared.weapon;
+    if (weapon) {
+        if (!base.equipmentData.weaponInfo) {
+            errors.push('only a weapon has weapon data; the clone is not one');
+        } else {
+            const style = weapon.style ?? base.equipmentData.weaponInfo.style;
+            const needed = limits?.styles[style];
+            if (limits && !needed) {
+                errors.push(`"${style}" is not a weapon style (combat-styles.json)`);
+            }
+            const changedStyle = weapon.style !== undefined && weapon.style !== base.equipmentData.weaponInfo.style;
+            const attack = {
+                ...(changedStyle ? {} : (base.equipmentData.weaponInfo.animations?.attack ?? {})),
+                ...(weapon.animations?.attack ?? {}),
+            };
+            if (
+                (weapon.animations || changedStyle) &&
+                weapon.animations?.block === undefined &&
+                base.equipmentData.weaponInfo.animations?.block === undefined
+            ) {
+                errors.push('a weapon with attack animations needs a block animation, and its clone has none');
+            }
+            const missing = (needed ?? []).filter(name => attack[name] === undefined);
+            if (missing.length) {
+                errors.push(`the ${style} style also needs attack animations for: ${missing.join(', ')}`);
+            }
+            const ids = [
+                ...Object.values(weapon.animations?.attack ?? {}),
+                weapon.animations?.block,
+                weapon.animations?.stand,
+                weapon.animations?.walk,
+                weapon.animations?.run,
+            ].filter((id): id is number => id !== undefined);
+            for (const id of ids) {
+                if (!Number.isInteger(id) || id < 0 || (limits && id >= limits.sequenceCount)) {
+                    errors.push(`animation ${id} is not one the game has`);
+                }
+            }
+            if (
+                weapon.attack_range !== undefined &&
+                (!Number.isInteger(weapon.attack_range) || weapon.attack_range < 1 || weapon.attack_range > 10)
+            ) {
+                errors.push(`attack_range is 1 to 10 tiles, not ${weapon.attack_range}`);
+            }
+        }
+    }
+    if (!errors.length && slotLimits) {
+        const total = bonusTotal(applyEquipment(base.equipmentData, declared));
+        if (total > slotLimits.best) {
+            warnings.push(
+                `its bonuses total ${total}, above the best ${slot} item in the game (${slotLimits.bestKey}, ${slotLimits.best}): is that what the story wants?`,
+            );
+        }
+    }
+    return { errors, warnings };
+};
 
 const MAX_NAME_LENGTH = 40;
 const WEAR_OPTIONS = ['wield', 'wear'];
@@ -121,6 +314,8 @@ export const resolveDynamicItem = (declaration: DynamicItemDeclaration, base: It
     if (declaration.wearable === false) {
         delete (item as Partial<ItemDetails>).equipmentData;
         item.equippable = false;
+    } else if (declaration.equipment && base.equipmentData) {
+        item.equipmentData = applyEquipment(base.equipmentData, declaration.equipment);
     }
     return item;
 };
@@ -266,7 +461,14 @@ export class DynamicItems {
         public readonly ledger: DynamicItemLedger,
         private readonly provisional: ProvisionalItemIds,
         private readonly maps: () => { items: Record<string, ItemDetails>; itemIds: Record<number, string> },
+        /** What the game's own items allow, for judging a declared item's stats; none, no stat limits. */
+        private readonly limits: () => EquipmentLimits | null = () => null,
     ) {}
+
+    /** What the keeper should look at in a declaration that is otherwise fine. */
+    public warnings(declaration: DynamicItemDeclaration): string[] {
+        return equipmentProblems(declaration, this.items[declaration.clone] ?? null, this.limits()).warnings;
+    }
 
     private get items(): Record<string, ItemDetails> {
         return this.maps().items;
@@ -308,7 +510,8 @@ export class DynamicItems {
                 `${declaration.key} is a copy of ${previous.clone}; its models cannot change under the players who hold it. Declare a new item.`,
             ];
         }
-        return declarationProblems(declaration, this.items[declaration.clone] ?? null);
+        const base = this.items[declaration.clone] ?? null;
+        return [...declarationProblems(declaration, base), ...equipmentProblems(declaration, base, this.limits()).errors];
     }
 
     /**

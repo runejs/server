@@ -4,7 +4,7 @@ import { join } from 'path';
 import { contextFor } from './context';
 import { renderJournal } from './journal';
 import { type QuestActor, applyEffects, conditionHolds, effectsBlocked } from './rules';
-import { type Beat, type Condition, Line, QuestCutscene, type Saga } from './schema';
+import { type Beat, type Condition, Line, OwnSagaItem, QuestCutscene, type Saga } from './schema';
 import { QuestService } from './service';
 import type { DynamicQuestState } from './state';
 import { DynamicQuest, emptyWorld, readQuestDirectory } from './store';
@@ -754,6 +754,19 @@ describe("the quest's own items", () => {
             examine: 'Plain, and very old.',
         });
         expect(validateQuest(quest, catalog).filter(finding => finding.severity === 'error')).toEqual([]);
+    });
+
+    test('may carry their own stats, in the shape the server merges over the clone, and nothing else', () => {
+        const sword = {
+            id: 'replica',
+            clone: 'rs:steel_longsword',
+            as: 'a replica',
+            equipment: { offensive: { slash: 30 }, weapon: { style: 'slash_sword' } },
+        };
+        expect(OwnSagaItem.safeParse(sword).success).toBe(true);
+        expect(OwnSagaItem.safeParse({ ...sword, equipment: { offensive: { luck: 3 } } }).success).toBe(false);
+        expect(OwnSagaItem.safeParse({ ...sword, equipment: { slot: 'head' } }).success).toBe(false);
+        expect(new DynamicQuest(saga, []).itemDeclaration(sword).equipment).toEqual(sword.equipment);
     });
 
     test('are counted only as themselves: the clone does not stand in for them', () => {
