@@ -1,17 +1,17 @@
 {
     "id": "false_knight_arrives",
     "stage": { "around": { "x": 2758, "y": 3500 }, "radiusChunks": 1 },
-    "player": { "at": { "x": 2758, "y": 3496 }, "face": "NORTH" },
+    "player": { "at": { "x": 2758, "y": 3496 }, "face": "EAST" },
     "actors": {
         "knight": { "npc": "rs:white_knight", "at": { "x": 2758, "y": 3506 }, "face": "SOUTH" }
     },
     "steps": [
-        { "at": 0, "camera": { "moveTo": { "x": 2753, "y": 3493, "height": 650 }, "lookAt": { "x": 2758, "y": 3502, "height": 150 } } },
+        { "at": 0, "camera": { "moveTo": { "x": 2753, "y": 3493, "height": 720 }, "lookAt": { "x": 2758, "y": 3502, "height": 150 } } },
         { "at": 0, "minimap": "black" },
         { "at": 0, "tabs": "hidden" },
         { "at": 0, "object": { "remove": { "id": 1519, "at": { "x": 2758, "y": 3503 } } } },
         { "at": 1, "actor": "knight", "walk": [{ "x": 2758, "y": 3501 }], "ticks": 6 },
-        { "at": 4, "camera": { "lookAt": { "x": 2758, "y": 3500, "height": 150 }, "speed": { "base": 2, "scale": 8 } } },
+        { "at": 4, "camera": { "lookAt": { "x": 2758, "y": 3500, "height": 150 }, "speed": { "base": 0, "scale": 8 } } },
         { "at": 7, "actor": "knight", "say": "The grails. All three. Now.", "anim": 406 },
         { "at": 8, "actor": "player", "face": "knight" }
     ],

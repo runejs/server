@@ -39,8 +39,10 @@ describe('the Unholy Grail cutscenes', () => {
         notes: Record<number, string>,
         recorder: FrameRecorder,
         cameraAt: number[] = [],
-    ): Promise<{ outcome?: CutsceneOutcome; cameras: Record<string, CutsceneCameraView | null> }> => {
+        facingAt: number[] = [],
+    ): Promise<{ outcome?: CutsceneOutcome; cameras: Record<string, CutsceneCameraView | null>; facing: Record<number, unknown> }> => {
         const cameras: Record<string, CutsceneCameraView | null> = {};
+        const facing: Record<number, unknown> = {};
         let clock = -1;
         const result: { outcome?: CutsceneOutcome } = {};
         playCutscene(owner(), cutscene, { onTick: tick => (clock = tick) }).then(outcome => (result.outcome = outcome));
@@ -65,10 +67,13 @@ describe('the Unholy Grail cutscenes', () => {
             if (cameraAt.includes(clock) && !(String(clock) in cameras)) {
                 cameras[clock] = await player.cutsceneCamera();
             }
+            if (facingAt.includes(drawn) && !(String(drawn) in facing)) {
+                facing[drawn] = (await player.look(0)).self.facing;
+            }
         }
         cameras.after = await player.cutsceneCamera();
         recorder.finish();
-        return { outcome: result.outcome, cameras };
+        return { outcome: result.outcome, cameras, facing };
     };
 
     beforeAll(async () => {
@@ -86,16 +91,18 @@ describe('the Unholy Grail cutscenes', () => {
         const knightRun = await play(
             knight,
             {
-                0: 'the courtyard from the south-west, low; the hall door north of the fountain stands open',
+                0: 'the courtyard from the south-west, the player south of the fountain facing east; the hall door north of the fountain stands open',
                 1: 'a knight in white armour comes out of the hall doorway, walking south',
-                4: 'the camera turns slowly to follow the knight',
+                4: 'the camera turns slowly towards the knight, easing over the next ticks',
                 7: 'the white knight stands just north of the fountain, swings his sword and shouts "The grails. All three. Now."',
-                8: 'the player, south of the fountain, turns to face the knight',
+                8: 'the player, south of the fountain, turns from the east to face the knight in the north',
             },
             new FrameRecorder('grail-false-knight-arrives', 'The Unholy Grail, act 2: the False Knight walks into the courtyard.'),
             [1, 6],
+            [7, 8],
         );
         seen.knightOutcome = knightRun.outcome;
+        seen.playerFacing = knightRun.facing;
         seen.knightCameras = knightRun.cameras;
         seen.backInCamelot = { x: owner().position.x, y: owner().position.y };
 
@@ -110,9 +117,9 @@ describe('the Unholy Grail cutscenes', () => {
                 1: 'Mordred faces the player: "Mother says you want the Grail."',
                 2: 'Morgan turns to watch her son',
                 3: 'Mordred swings his sword',
-                4: 'the player is knocked two tiles west, still facing east; the camera shakes up and down',
-                5: 'the camera pulls back and down towards the player',
-                6: 'Mordred steps after the player, one tile from them',
+                4: 'the player starts gliding two tiles west, still facing east, over two ticks; the camera shakes up and down',
+                5: 'the player lands two tiles west; the camera pulls back and down towards them',
+                7: 'Mordred steps after the player, one tile from them',
             },
             new FrameRecorder('grail-mordred-steps-forward', 'The Unholy Grail, act 4: Sir Mordred strikes at Keep Le Faye.'),
             [1, 5, 7],
@@ -158,11 +165,17 @@ describe('the Unholy Grail cutscenes', () => {
         expect(seen.afterMordred).toEqual({ x: 2756, y: 3402 });
     });
 
+    it('turn the player to face the knight when the data says', () => {
+        const facing = seen.playerFacing as Record<number, { type: string } | null>;
+        expect(facing[7]).toBeNull();
+        expect(facing[8]).toMatchObject({ type: 'npc' });
+    });
+
     it("put the client's cutscene camera where the data says, shake it, and give the camera back after", () => {
         const knight = seen.knightCameras as Record<string, CutsceneCameraView | null>;
         expect(knight[1]).toMatchObject({
             active: true,
-            moveTo: { x: 2753, y: 3493, heightAboveFloor: 650 },
+            moveTo: { x: 2753, y: 3493, heightAboveFloor: 720 },
             lookAt: { x: 2758, y: 3502, heightAboveFloor: 150 },
         });
         expect(knight[6]?.lookAt).toMatchObject({ x: 2758, y: 3500, heightAboveFloor: 150 });
@@ -174,7 +187,7 @@ describe('the Unholy Grail cutscenes', () => {
             moveTo: { x: 2755, y: 3397, heightAboveFloor: 650 },
             lookAt: { x: 2759, y: 3402, heightAboveFloor: 150 },
         });
-        expect(mordred[5]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 8, frequency: 40 }]);
+        expect(mordred[5]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 40, frequency: 40 }]);
         expect(mordred[7]?.moveTo).toMatchObject({ x: 2752, y: 3398, heightAboveFloor: 550 });
         expect(mordred.after).toMatchObject({ active: false, shake: [] });
     });

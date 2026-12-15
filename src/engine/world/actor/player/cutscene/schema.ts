@@ -38,8 +38,9 @@ export const CameraTarget = z.strictObject({
 });
 
 /**
- * The client moves the camera `base` units plus `scale` thousandths of the distance left, every 20 ms. Absent, the
- * camera is there at once. A scale of 100 or more is also at once, so a moving camera keeps it under 100.
+ * The client moves the camera `base` units plus `scale` thousandths of the distance left, every 20 ms (30 times a
+ * tick). Absent, the camera is there at once. A scale of 100 or more is also at once, so a moving camera keeps it
+ * under 100. Any base is fast (base 2 turns about ten degrees a tick); a slow ease is base 0 with a scale of 5 to 10.
  */
 export const CameraSpeed = z.strictObject({
     base: Byte,
