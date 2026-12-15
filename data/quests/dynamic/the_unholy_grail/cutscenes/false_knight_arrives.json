@@ -11,7 +11,7 @@
         { "at": 0, "tabs": "hidden" },
         { "at": 0, "object": { "remove": { "id": 1519, "at": { "x": 2758, "y": 3503 } } } },
         { "at": 1, "actor": "knight", "walk": [{ "x": 2758, "y": 3501 }], "ticks": 6 },
-        { "at": 4, "camera": { "lookAt": { "x": 2758, "y": 3500, "height": 150 }, "speed": { "base": 0, "scale": 8 } } },
+        { "at": 4, "camera": { "lookAt": { "x": 2758, "y": 3499, "height": 120 }, "speed": { "base": 1, "scale": 30 } } },
         { "at": 7, "actor": "knight", "say": "The grails. All three. Now.", "anim": 406 },
         { "at": 8, "actor": "player", "face": "knight" }
     ],

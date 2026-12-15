@@ -119,7 +119,7 @@ describe('the Unholy Grail cutscenes', () => {
             {
                 0: 'the courtyard from the south-west, the player south of the fountain facing east; the hall door north of the fountain stands open',
                 1: 'a knight in white armour comes out of the hall doorway, walking south',
-                4: 'the camera turns slowly towards the knight, easing over the next ticks',
+                4: 'the camera turns down towards the ground between the knight and the player, easing out over a tick or two',
                 7: 'the white knight stands just north of the fountain, swings his sword and shouts "The grails. All three. Now."',
                 8: 'the player, south of the fountain, turns from the east to face the knight in the north',
             },
@@ -144,7 +144,8 @@ describe('the Unholy Grail cutscenes', () => {
                 2: 'Morgan turns to watch her son',
                 3: 'Mordred swings his sword',
                 4: 'the player starts gliding two tiles west, still facing east, over two ticks; the camera shakes up and down',
-                5: 'the player lands two tiles west; the camera pulls back and down towards them',
+                5: 'the player lands two tiles west, facing east',
+                6: 'the camera pulls back and down towards the player',
                 7: 'Mordred steps after the player, one tile from them',
             },
             new FrameRecorder('grail-mordred-steps-forward', 'The Unholy Grail, act 4: Sir Mordred strikes at Keep Le Faye.'),
@@ -215,7 +216,7 @@ describe('the Unholy Grail cutscenes', () => {
             moveTo: { x: 2753, y: 3493, heightAboveFloor: 720 },
             lookAt: { x: 2758, y: 3502, heightAboveFloor: 150 },
         });
-        expect(knight[6]?.lookAt).toMatchObject({ x: 2758, y: 3500, heightAboveFloor: 150 });
+        expect(knight[6]?.lookAt).toMatchObject({ x: 2758, y: 3499, heightAboveFloor: 120 });
         expect(knight.after?.active).toBe(false);
 
         const mordred = seen.mordredCameras as Record<string, CutsceneCameraView | null>;

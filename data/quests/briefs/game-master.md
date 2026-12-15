@@ -60,8 +60,9 @@ context pack, even if you remember the quest.
   `groundItem`, `spotAnim`, `projectile`, `shake`, `fade`, `minimap`, `tabs`, and `dialogue` (lines like a beat's,
   which hold the cutscene until the player clicks on). Keep it short, 10 to 40 ticks; the validator checks every id,
   tile and walk, and tells you what to fix.
-  The camera moves fast: a slow ease is `"speed": { "base": 0, "scale": 5 }` to `10` (scale 8 covers about a fifth of
-  what is left each tick); any base turns or moves it within a tick or two. Its pitch never goes flatter than about
+  The camera moves fast. The slowest move that arrives is `"speed": { "base": 1, "scale": 30 }` (an ease-out of
+  about five degrees a tick at the end); base 0 never arrives, and a small move with it never starts. A slow pan
+  needs a big move to be seen: aim the new look well away from the old one. Its pitch never goes flatter than about
   22 degrees, so keep a camera high enough above what it looks at, or the client tilts it down for you. A knockback
   (`exactMove`) of 2 to 3 ticks reads as a glide; a shake wants an amplitude of 30 to 60 to be felt.
 - `journal`: one sentence from the player's side, only when the story changed.
