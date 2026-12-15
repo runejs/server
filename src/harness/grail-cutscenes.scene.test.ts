@@ -58,8 +58,10 @@ describe('the Unholy Grail cutscenes', () => {
         const last = (cutscene.length ?? 1) - 1;
         let shows = '';
         let previous = -1;
+        let slicedDone = false;
         for (let tick = 0; tick < 60 && result.outcome === undefined; tick++) {
-            if (sliced && clock === sliced.tick && previous !== sliced.tick) {
+            if (sliced && clock === sliced.tick && !slicedDone) {
+                slicedDone = true;
                 // Frames inside the ticks of a glide: the client interpolates it cycle by cycle
                 for (let offset = 0; offset < sliced.ticks; offset++) {
                     const shown = sliced.tick + offset;
@@ -68,6 +70,8 @@ describe('the Unholy Grail cutscenes', () => {
                         await recorder.capture(player, shown, `tick ${shown} +${loops} loops: ${sliced.note(offset * 30 + loops)}`);
                     });
                 }
+                // Ticks after the glide without a note of their own carry on from its last tick's
+                shows = notes[sliced.tick + sliced.ticks - 1] ?? shows;
                 previous = clock;
                 continue;
             }
@@ -83,8 +87,9 @@ describe('the Unholy Grail cutscenes', () => {
             } else {
                 shows = notes[drawn] ?? shows;
             }
+            const over = clock === last && previous === last;
             previous = clock;
-            await recorder.capture(player, drawn, shows);
+            await recorder.capture(player, over ? last : drawn, shows);
             if (cameraAt.includes(clock) && !(String(clock) in cameras)) {
                 cameras[clock] = await player.cutsceneCamera();
             }
@@ -144,7 +149,7 @@ describe('the Unholy Grail cutscenes', () => {
             },
             new FrameRecorder('grail-mordred-steps-forward', 'The Unholy Grail, act 4: Sir Mordred strikes at Keep Le Faye.'),
             // Ticks 4 and 5 are captured in slices below; the camera is read before and after them
-            [1, 6, 8],
+            [1, 7],
             [],
             {
                 tick: 4,
@@ -219,8 +224,8 @@ describe('the Unholy Grail cutscenes', () => {
             moveTo: { x: 2755, y: 3397, heightAboveFloor: 650 },
             lookAt: { x: 2759, y: 3402, heightAboveFloor: 150 },
         });
-        expect(mordred[6]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 40, frequency: 40 }]);
-        expect(mordred[8]?.moveTo).toMatchObject({ x: 2752, y: 3398, heightAboveFloor: 550 });
+        expect(mordred[7]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 40, frequency: 40 }]);
+        expect(mordred[7]?.moveTo).toMatchObject({ x: 2752, y: 3398, heightAboveFloor: 550 });
         expect(mordred.after).toMatchObject({ active: false, shake: [] });
     });
 
