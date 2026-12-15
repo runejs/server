@@ -578,9 +578,24 @@ host saves (no data today, so the dry run proves the legacy path), then the live
 backup taken first.
 
 **Barrows, the proof.** One item per piece with durability; the cache's stage ids for display; degrading while worn in
-combat; the stage changes as durability crosses each quarter; broken at 0. The 2006 rules (combat time per piece, what
-happens on death, repair) are checked against the wiki before building, and the open questions below say what is
-assumed.
+combat; the stage changes as durability crosses each quarter; broken at 0.
+
+The rules, checked 2026-12-15 (2004scape has no Barrows: they came in 2005). The RuneScape wiki's history: degradation
+began on 17 May 2005, and the 100/75/50/25/0 stages ran unchanged until 1 September 2015, so late 2006 had them. The
+mechanics are from the Old School wiki (OSRS is the August 2007 game, the closest record of late 2006; its numbers come
+from Jagex's own posts):
+- 1000 points per piece, four quarters of 250: 15 hours of combat. One point on entering combat, then one per 90
+  ticks while still in combat, attacking or attacked, whether or not damage is taken.
+- A fresh piece has no number; the first use in combat makes it "100". Then 75, 50, 25 at each quarter, and 0.
+- 0 is broken: no bonuses, cannot be equipped; a piece that breaks while worn stays on until removed.
+- Dropped, any piece becomes 0.
+- Repair: 100 coins per missing point for a weapon, 90 a body, 80 legs, 60 a helm (a broken helm is 60,000), at Bob in
+  Lumbridge among others.
+- Traded only fully repaired or fully broken.
+- Death, where the sources are silent: the only rule found is a 2015 change protecting degraded pieces outside PvP.
+  Before it, a lost piece was dropped, and dropping breaks it. Chosen, as the simplest consistent with both: kept
+  pieces keep their points, lost pieces drop broken (0).
+- Not built: a "Check" option. Nothing in 2006 showed a piece's exact points; the stage is what players saw.
 
 Exit:
 - Round trip over every id in every family: `display(decode(id)) === id`; every family id decodes to exactly one
@@ -643,10 +658,7 @@ Reports go to the coordinator at each phase's exit check, with commit ids from g
 1. **Where live edits to normal items are kept on the host.** Proposed: `data/quests/dynamic/item-edits.json` in the
    canon volume, the only volume that already travels to git (`canon.sh pull`). It is not quest data; the clean
    alternative is a fourth volume, which is a host compose change for docker-host-management.
-2. **Barrows rules in late 2006**, to confirm before building (assumed until then): a piece lasts 15 hours of combat,
-   counted while worn in combat; it becomes "100" when first used; stages at each quarter; "0" is broken and cannot
-   be worn; on death a degraded piece is dropped as broken; repair (Bob in Lumbridge) is in scope only as far as a
-   repair op the proof needs.
+2. **Barrows rules in late 2006**: settled from the wikis, phase 8 lists them with their sources.
 3. **Stat bounds for quest items**: hard limits from the static items' range per slot, a warning above the best static
    item in the slot, the keeper deciding the rest. Or stricter (refuse anything above the best static item)?
 4. **Variant ids for per-stack names** come from the same ledger as quest items (30000-59999), one per distinct name
