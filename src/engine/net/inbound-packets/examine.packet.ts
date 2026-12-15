@@ -1,15 +1,17 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
+import { examineItem } from '@engine/world/config/item-examine';
 
 const examinePacket = (player: Player, packet: PacketData) => {
     const { packetId, buffer } = packet;
-    const id = buffer.get('short', 's', 'le');
+    // Unsigned: item ids run past 32767 (items added while the game runs).
+    const id = buffer.get('short', 'u', 'le');
 
     let message;
 
     if (packetId === 151) {
-        message = activeWorld.examine.getItem(id);
+        message = examineItem(id);
     } else if (packetId === 148) {
         message = activeWorld.examine.getObject(id);
     } else if (packetId === 247) {
