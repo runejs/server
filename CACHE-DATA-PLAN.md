@@ -25,6 +25,10 @@ shield exist; the Grand Exchange and bank placeholders do not. 2004scape is a be
 | 3. Quest items on the server | done | `d08c63e9` engine, `78c6952e` quests |
 | 4. Definition packet | done; gated on feature bit 1, not a version | client `de537e15` (feat/definition-push); server `923dca7e`, `18e88697` legacy clients turned away, `48e23f2c` version check reads the release bits only |
 | 5. The Unholy Grail | code done; conversion is the keeper's after deploy | `b3755764` |
+| 6. Fixes: high ids, quest examine | done | `303fcc3e` (main has the unsigned reads as `f35a19b0`) |
+| 7. Quest item stats | done | `4675f4e2` |
+| 8. Per-item data, Barrows | done | `0897b54b`, plan notes `67f98ec4` |
+| 9. Live edits to static items | done | `f85d631e` |
 
 Verification on feat/cache-data: the full scene suite file by file at `48e23f2c` with client 97461 (and the
 feature client for definition-push): 87 of 89 files green, 950 tests; camelot failed as on clean main (fixed by main's
@@ -614,6 +618,11 @@ Exit:
   durability never stack. A second scene: an inscribed quest item shows its own name in the client and keeps it.
 
 ### Phase 9: live changes to normal items
+
+**As built (`f85d631e`):** as below, with the edits applied by laying them over the configs as the loader reads them
+(so presets, variations and the cache block resolve as from files), only top-level item keys editable, and `canon.sh
+push` guarding ids.json and item-edits.json against an older copy (promised in phase 3, built here).
+
 
 Editing a static (`rs:`) item reaches online clients without a restart, as quest items do:
 
