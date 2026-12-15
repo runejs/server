@@ -4,6 +4,8 @@ import { encodeDynamicItem } from '@engine/config/dynamic-items';
 import { activeWorld } from '@engine/world';
 import { CLIENT_FEATURE_DEFINITIONS, hasClientFeature, onClientReport } from '@engine/world/actor/player/client-features';
 import type { Player } from '@engine/world/actor/player/player';
+import { schedule } from '@engine/world/task';
+import { serverConfig } from '@server/game/game-server';
 
 /**
  * Items a running server adds (a quest's own items) are not in any client's cache, so each client is sent their
@@ -65,7 +67,55 @@ onDynamicItem((item, previousId) => {
     }
 });
 
+/** As the version check: time for the client to report, and for the player to read the notice. */
+const REPORT_TICKS = 5;
+const READ_TICKS = 8;
+
+/** What a player whose client cannot show quest items is told, in chatbox lines. */
+export const cannotShowLines = (download?: string): string[] => [
+    'This world has items your client cannot show: it needs a newer RuneJS client.',
+    download ? `Get the new client: ${download}` : 'Ask whoever sent you the client for the new one.',
+    'You will be logged out in a few seconds.',
+];
+
+/**
+ * A client without the definitions feature would draw a quest item as a nameless "null" with the wrong model, and
+ * offer nothing for it: once a world has quest items, such a client is told to update and logged out, as the version
+ * check does, whether it logs in afterwards or was already here when the first one appeared.
+ */
+const turnAway = async (player: Player): Promise<void> => {
+    if (player.metadata.turnedAwayForItems) {
+        return;
+    }
+    player.metadata.turnedAwayForItems = true;
+    for (const line of cannotShowLines(serverConfig.clientDownload)) {
+        player.sendMessage(line);
+    }
+    await schedule(READ_TICKS);
+    if (activeWorld.playerOnline(player)) {
+        player.logout();
+    }
+};
+
+const canShow = (player: Player): boolean => hasClientFeature(player, CLIENT_FEATURE_DEFINITIONS);
+
+onDynamicItem(() => {
+    for (const player of activeWorld?.playerList ?? []) {
+        if (player && player.metadata.clientReportChecked && !canShow(player)) {
+            void turnAway(player);
+        }
+    }
+});
+
+const loggedIn = async ({ player }: { player: Player }): Promise<void> => {
+    await schedule(REPORT_TICKS);
+    player.metadata.clientReportChecked = true;
+    if (activeWorld.playerOnline(player) && (dynamicItems?.all().length ?? 0) > 0 && !canShow(player)) {
+        await turnAway(player);
+    }
+};
+
 export default {
     pluginId: 'rs:item_definitions',
-    hooks: [],
+    hooks: [{ type: 'player_init', handler: loggedIn }],
 };

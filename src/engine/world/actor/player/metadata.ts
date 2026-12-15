@@ -21,6 +21,10 @@ export type PlayerMetadata = {
     clientRelease: number;
     /** The feature bits the client reported after logging in; see client-features.ts. */
     clientFeatures: number;
+    /** Set once the client has had its chance to report what it can take (see item-definitions.plugin.ts). */
+    clientReportChecked: boolean;
+    /** Set once a client that cannot show quest items has been told to update. */
+    turnedAwayForItems: boolean;
     /** The reference-table CRC of every archive in the client's cache, as its login block said; see client-cache.ts. */
     clientCacheCrcs: number[];
 
