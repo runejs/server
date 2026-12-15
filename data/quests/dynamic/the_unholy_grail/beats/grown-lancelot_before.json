@@ -1,0 +1,49 @@
+{
+    "id": "lancelot_before",
+    "entry": {
+        "on": {
+            "talk": "lancelot"
+        },
+        "acts": [
+            0
+        ],
+        "when": []
+    },
+    "lines": [
+        {
+            "who": "text",
+            "text": "Sir Lancelot is standing in the light from the window, polishing something steel until it gleams."
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "Please don't stand there. You're in my light, and the light is very good just now."
+        },
+        {
+            "who": "player",
+            "emote": "GENERIC",
+            "text": "Sorry. What are you polishing?"
+        },
+        {
+            "who": "npc",
+            "emote": "POMPOUS",
+            "text": "The Holy Grail, which I alone recovered. Others will tell you otherwise. Others are wrong. The King is settling it in the throne room."
+        }
+    ],
+    "options": [
+        {
+            "id": "king",
+            "text": "I'll go and see the King.",
+            "end": true
+        },
+        {
+            "id": "others",
+            "text": "Who says otherwise?"
+        },
+        {
+            "id": "bye",
+            "text": "I'll leave you to your light.",
+            "end": true
+        }
+    ]
+}

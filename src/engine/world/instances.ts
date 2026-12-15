@@ -1,3 +1,4 @@
+import { findItem } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { activeWorld } from '@engine/world/index';
 import type { Item } from '@engine/world/items/item';
@@ -37,6 +38,11 @@ interface ItemSpawnConfig {
  * How long a dropped item stays visible only to the player who dropped it before everyone can see it.
  */
 const OWNED_ITEM_REVEAL_TICKS = 100;
+
+/**
+ * Whether an item may change hands: only an item configured `tradable: false` may not.
+ */
+const isTradeable = (itemId: number): boolean => findItem(itemId)?.tradable !== false;
 
 export interface InstancedChunk {
     /**
@@ -131,7 +137,9 @@ export class WorldInstance {
         mods.worldItems.push(worldItem);
         instancedChunk.mods.set(position.key, mods);
 
-        if (owner) {
+        // Revealed to everyone after OWNED_ITEM_REVEAL_TICKS, unless it cannot be traded: then, as 2004scape's revealObj
+        // skips it, it stays its owner's alone until it expires, so nobody else can see it or pick it up
+        if (owner && isTradeable(worldItem.itemId)) {
             schedule(OWNED_ITEM_REVEAL_TICKS).then(() => {
                 if (worldItem.removed) {
                     return;
@@ -140,7 +148,7 @@ export class WorldInstance {
                 this.worldItemAdded(worldItem, owner);
                 worldItem.owner = undefined;
             });
-        } else {
+        } else if (!owner) {
             this.worldItemAdded(worldItem);
         }
 
