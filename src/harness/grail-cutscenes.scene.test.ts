@@ -30,6 +30,14 @@ describe('the Unholy Grail cutscenes', () => {
 
     const owner = () => scene.world.findPlayer(scene.username)!;
 
+    /** Ticks to capture in slices of a tick, and what a frame `cycles` client cycles into them should show. */
+    interface Sliced {
+        tick: number;
+        ticks: number;
+        slices: number;
+        note: (cycles: number) => string;
+    }
+
     /**
      * Plays a cutscene to its end, saving a frame a tick with what it should show, and reading the client's cutscene
      * camera on the ticks asked for (and once more after the end, as `after`).
@@ -40,6 +48,7 @@ describe('the Unholy Grail cutscenes', () => {
         recorder: FrameRecorder,
         cameraAt: number[] = [],
         facingAt: number[] = [],
+        sliced?: Sliced,
     ): Promise<{ outcome?: CutsceneOutcome; cameras: Record<string, CutsceneCameraView | null>; facing: Record<number, unknown> }> => {
         const cameras: Record<string, CutsceneCameraView | null> = {};
         const facing: Record<number, unknown> = {};
@@ -50,6 +59,18 @@ describe('the Unholy Grail cutscenes', () => {
         let shows = '';
         let previous = -1;
         for (let tick = 0; tick < 60 && result.outcome === undefined; tick++) {
+            if (sliced && clock === sliced.tick && previous !== sliced.tick) {
+                // Frames inside the ticks of a glide: the client interpolates it cycle by cycle
+                for (let offset = 0; offset < sliced.ticks; offset++) {
+                    const shown = sliced.tick + offset;
+                    await time.advanceInSlices(sliced.slices, async slice => {
+                        const loops = (slice * 30) / sliced.slices;
+                        await recorder.capture(player, shown, `tick ${shown} +${loops} loops: ${sliced.note(offset * 30 + loops)}`);
+                    });
+                }
+                previous = clock;
+                continue;
+            }
             await time.advance(1);
             // When the step returns the runner has already begun the next tick of its clock: the frame shows the one
             // before, whose steps the client has just drawn
@@ -122,7 +143,18 @@ describe('the Unholy Grail cutscenes', () => {
                 7: 'Mordred steps after the player, one tile from them',
             },
             new FrameRecorder('grail-mordred-steps-forward', 'The Unholy Grail, act 4: Sir Mordred strikes at Keep Le Faye.'),
-            [1, 5, 7],
+            // Ticks 4 and 5 are captured in slices below; the camera is read before and after them
+            [1, 6, 8],
+            [],
+            {
+                tick: 4,
+                ticks: 2,
+                slices: 3,
+                note: cycles =>
+                    cycles < 60
+                        ? `mid-glide, about ${cycles / 10}/6 of the way west, facing east; the camera shakes`
+                        : 'the glide is over: the player stands two tiles west, facing east',
+            },
         );
         seen.mordredOutcome = mordredRun.outcome;
         seen.mordredCameras = mordredRun.cameras;
@@ -187,8 +219,8 @@ describe('the Unholy Grail cutscenes', () => {
             moveTo: { x: 2755, y: 3397, heightAboveFloor: 650 },
             lookAt: { x: 2759, y: 3402, heightAboveFloor: 150 },
         });
-        expect(mordred[5]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 40, frequency: 40 }]);
-        expect(mordred[7]?.moveTo).toMatchObject({ x: 2752, y: 3398, heightAboveFloor: 550 });
+        expect(mordred[6]?.shake).toEqual([{ channel: 'upDown', jitter: 2, amplitude: 40, frequency: 40 }]);
+        expect(mordred[8]?.moveTo).toMatchObject({ x: 2752, y: 3398, heightAboveFloor: 550 });
         expect(mordred.after).toMatchObject({ active: false, shake: [] });
     });
 

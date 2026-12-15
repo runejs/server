@@ -101,6 +101,45 @@ export class Lockstep implements Clock {
         return all;
     }
 
+    /**
+     * One tick, with the first client's thirty loops split into `slices` equal parts and `between` called after each:
+     * for frames inside a tick, such as a glide that the client interpolates cycle by cycle. Other clients take
+     * their loops in one go. Lockstep holds as in `advance`.
+     */
+    public async advanceInSlices(slices: number, between: (slice: number) => Promise<void>): Promise<Advance> {
+        if (slices < 1 || LOOPS_PER_SERVER_TICK % slices !== 0) {
+            throw new Error(`A tick's ${LOOPS_PER_SERVER_TICK} loops do not split into ${slices} equal slices.`);
+        }
+        for (const link of this.links) {
+            const { bytesSent } = await link.client.call<{ bytesSent: number }>('status', {});
+            await this.awaitServerReceived(link, bytesSent);
+        }
+        await this.tickDriver.advance(1);
+        this.lastObservations = [];
+        const observations: Observation[] = [];
+        const first = this.links[0];
+        let bytesSent = 0;
+        for (let slice = 1; slice <= slices; slice++) {
+            const socket = first.socket();
+            const result = await first.client.call<ClientTickResult>('tick', {
+                loops: LOOPS_PER_SERVER_TICK / slices,
+                awaitBytes: socket ? socket.bytesWritten : 0,
+                serverTick: this.world.currentTick,
+            });
+            observations.push(...result.observations);
+            bytesSent = result.bytesSent;
+            await between(slice);
+        }
+        await this.awaitServerReceived(first, bytesSent);
+        this.lastObservations.push(observations);
+        for (let index = 1; index < this.links.length; index++) {
+            const result = await this.clientStep(index);
+            await this.awaitServerReceived(this.links[index], result.bytesSent);
+            this.lastObservations.push(result.observations);
+        }
+        return { tick: this.world.currentTick, observations };
+    }
+
     public until(options: UntilOptions): Promise<Until> {
         return advanceUntil(async () => ({ tick: this.world.currentTick, observations: await this.step() }), options);
     }
