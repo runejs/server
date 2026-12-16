@@ -221,3 +221,79 @@ Still open:
 - **Deploy**: a cache rebuild on the host, and players restart their clients (new archive 6 group). The jingle fix
   reaches players with the next client release.
 - **False Knight**: same path, once the operator sends or picks a piece.
+
+### The game soundbank (2026-12-16): B/C hybrid, OSRS patches as an SF2
+
+The operator supplied an SF2 made from OSRS's instrument patches ("Old School RuneScape SoundFont", 22,736,618 bytes,
+Jagex material: used in this project, never published, never in a repository). The coordinator settled the synth
+question with it: the client plays the music through its own Gervill loaded with this soundbank, on every OS.
+Option C (porting OSRS's synth) stops at the note above.
+
+**What the file holds:** 137 presets, all named "Patch N" in OSRS numbering.
+- **Bank 0:** GM programs 0-127 except 49, 84 and 110. OSRS's cache has all three (checked index 15 groups on OpenRS2);
+  the SF2 omits them.
+- **Bank 1:** drum kits 0, 1, 16, 24, 25, 40, 50 and 56 (OSRS patches 128 and up).
+- **Bank 2:** four OSRS-only patches (256-259).
+
+**Three faults** found by rendering every program and drum key, and all repaired as the client reads the file (the
+file itself is never changed; client `MusicSoundbank`):
+1. **No drums at all.** SF2 drum kits belong in bank 128; these are in bank 1, so Gervill files them as melodic
+   instruments and channel 10 finds no kit. Fix: bank 1 → 128 in the preset headers, when the file has no bank 128 of
+   its own.
+2. **Gervill crashes** (ArithmeticException in SoftLinearResampler2). Ten samples (converted OSRS synth sounds) have a
+   sample rate of 0. They sit under programs 80 and 81, standard-kit key 27, the 808 kit (36, 38, 41), the brush kit
+   (38, 40) and the SFX kit. The 435 songs use program 81 and key 27, so those songs would crash the music
+   mid-song. Fix: rate 22050, as OSRS plays its synth sounds.
+3. **Missing programs fall back to piano** (Gervill falls back to program 0). 266 of the 446 songs use program 49
+   (1.4% of all notes; up to 31% in song 139); 13 use 110; none use 84. Fix: stand-ins through Gervill's public
+   `remapInstrument`: 49 → 48 (String Ensemble 1), 84 → 81, 110 → 40 (Violin).
+
+Still a gap, not repaired: the standard kit has **no low tom (key 45) or high tom (key 50)**; 47 and 48 share one
+sample. 151 songs use key 45 (song 35: 15% of its notes), 77 use key 50. Those hits are silent. Whether OSRS's own kit
+lacks them too is unchecked. A key stand-in (45 → 43, 50 → 48) would be a channel-10 remap in MidiPlayer.
+
+**How the game's songs come out** (measured, not listened to: the operator has to listen; files below):
+- **Loudness:** median level through the OSRS soundbank is 0.55-0.95 of the Mac's current (emergency set) depending
+  on the song: Lightwalk 2623 vs 4744, Camelot 2083 vs 2632, attack5 3935 vs 5237. Quieter overall but consistent,
+  since every song goes through it.
+- **Drums:** quieter in the mix than with the emergency set (attack5's drums alone: 459 vs 725 median).
+- **Repairs:** with them, no crash and no piano strings.
+
+**Sir Mordred's theme on the soundbank's presets** (all present, none of its programs missing):
+- **Bank 0:** tremolo guitar 30, ringing guitar 29, bass 33, low brass 61, horns 60, choir 52, organ 19,
+  pizzicato 45, timpani 47, harp 46.
+- **Drums:** kit 0 (kick 36, snare 38, crash 49, ride 51, china 52, toms 41/47/48). The middle tom moved from 45 to
+  47, since 45 is silent.
+- **Mix:** rebalanced for this soundbank: guitars and drums forward, the whole as loud as attack5 through it (median
+  3826 vs 3935). On the old system-synth fallback it is now louder than the game's songs (8843 vs 5237).
+
+**How the soundbank reaches players**, decided on evidence:
+- **Not bundled in the release jar.** Teammates build release jars themselves from the public GitHub branch
+  `dynaquest`, so bundling means committing Jagex's file to a public repository. The jar would also grow from 3.9 MB
+  to about 14 MB.
+- **Served by the update server, as a new cache archive (13)** (recommended). It reaches only this server's players,
+  the same channel as the 435 cache. The client caches it on disk, checks it by CRC, and updates it through the
+  reference table. Evidence and limits:
+  - The login block sends a fixed list of 13 named archive CRCs (`RS435LoginProtocol`), so a 14th archive does not
+    change the login packet.
+  - The client stores at most 1,000,000 bytes per group (`CacheIndex` max size) and refuses a group that decompresses
+    to 2,000,000 bytes or more (`CacheArchive.decompress`). So the SF2 is split into groups of under 1 MB: about 24.
+  - The client caps `main_file_cache.dat2` at 52,428,800 bytes (`Signlink`). The 435 cache is 30.2 MB and the SF2
+    gzips to 9.6 MB, which leaves about 12 MB of headroom for future cache growth. Worth knowing before more big
+    content goes in.
+  - The file lives outside git on the server (the server repository is public too): a path in the server config. The
+    cache build adds archive 13 when the file is there.
+- **Client:** load archive 13 outside the startup progress, so a server without it never stalls startup; assemble the
+  soundbank when complete; start the music player then, and play the song the server asked for meanwhile.
+  `-Drunejs.music.soundbank=<file>` stays as a developer override.
+- **Fallback:** no archive 13 (older server), or the soundbank fails to load: the system's MIDI receiver, as 435 did.
+  Older clients ignore the extra archive.
+- **Owners:** cache building is rune-js-cache-data's (`Js5Store` needs to create an index and its reference table;
+  the update server's CRC table then lists 14). I do the client side and the music start.
+
+**Built so far** (client 640a5935, server c4efa775):
+- **Client:** loader with the repairs and stand-ins; MidiPlayer plays through its own Gervill when a soundbank is
+  configured (the property for now), with the old receiver as fallback; harness status reports the soundbank and its
+  stand-ins.
+- **Scene:** plays Lightwalk and the theme through it (12/12 with `RUNEJS_MUSIC_SOUNDBANK`, which stays outside the
+  repo).
