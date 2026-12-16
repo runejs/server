@@ -10,6 +10,25 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
+ * These scenes read the client's music state, which only a client with the music status (client feat/music and later)
+ * reports: they run with RUNEJS_MUSIC_CLIENT_DIR set to such a client, and are skipped otherwise, as on a shared jar
+ * from before it.
+ */
+const musicClient = process.env.RUNEJS_MUSIC_CLIENT_DIR;
+const describeWithMusic = musicClient ? describe : describe.skip;
+
+/** Points the scene's client at the music client for the describe it is called in. */
+const useMusicClient = (): void => {
+    const clientDir = process.env.RUNEJS_CLIENT_DIR;
+    beforeAll(() => {
+        process.env.RUNEJS_CLIENT_DIR = musicClient;
+    });
+    afterAll(() => {
+        process.env.RUNEJS_CLIENT_DIR = clientDir;
+    });
+};
+
+/**
  * Sir Mordred's theme, end to end, as the client hears it: at Keep Le Faye the client plays Lightwalk; the fight
  * starts and the client loads the theme from its cache (song 700, the bytes of data/music) and plays it; the fight is
  * won and Lightwalk comes back. A jingle plays over the music for its own length and the song resumes after it.
@@ -17,15 +36,17 @@ import type { Lockstep } from './time';
  * The client runs its real MIDI player on Java's software synthesizer, headless, recording what it plays to a WAV
  * (the scene's `musicRecording`), so "playing" here is the client's own sequencer running the bytes it loaded.
  */
-describe('boss music', () => {
+describeWithMusic('boss music', () => {
+    useMusicClient();
     const KEEP = { x: 2758, y: 3402 };
     const LIGHTWALK = 74;
     const THEME_KEY = 'promises:mars_bringer_of_war';
     const FIGHTER = { attack: 60, strength: 60, defence: 99, hitpoints: 99 };
     const JINGLE = 12;
 
-    const recordingDir = mkdtempSync(join(tmpdir(), 'runejs-music-'));
-    const recording = join(recordingDir, 'mordred.wav');
+    // Made in beforeAll, so a skipped run leaves nothing behind
+    let recordingDir: string;
+    let recording: string;
     // Set to a path to keep the client's recording for listening
     const keep = process.env.RUNEJS_MUSIC_KEEP_RECORDING;
 
@@ -49,6 +70,8 @@ describe('boss music', () => {
     let jingleOver: ClientMusic;
 
     beforeAll(async () => {
+        recordingDir = mkdtempSync(join(tmpdir(), 'runejs-music-'));
+        recording = join(recordingDir, 'mordred.wav');
         scene = await Scene.create({ seed: 435, musicRecording: recording });
         scene.placePlayer({ at: KEEP, skills: FIGHTER });
         const begun = await scene.begin();
@@ -93,7 +116,9 @@ describe('boss music', () => {
             // Kept for listening: copied out before the temporary directory goes
             copyFileSync(recording, keep);
         }
-        rmSync(recordingDir, { recursive: true, force: true });
+        if (recordingDir) {
+            rmSync(recordingDir, { recursive: true, force: true });
+        }
     });
 
     it('plays Lightwalk at the keep, through the client player', () => {
@@ -149,7 +174,8 @@ describe('boss music', () => {
  * The fight lost: the player dies, the arena closes, and the music is the area's where they wake up, never the
  * boss's. The boss's song is not saved either: logging in again plays the area's song.
  */
-describe('boss music when the player dies', () => {
+describeWithMusic('boss music when the player dies', () => {
+    useMusicClient();
     const KEEP = { x: 2758, y: 3402 };
     const WEAK = { attack: 1, strength: 1, defence: 1, hitpoints: 10 };
 
@@ -215,14 +241,16 @@ describe('boss music when the player dies', () => {
 
 /**
  * The game's soundbank in the client's own synthesizer: set RUNEJS_MUSIC_SOUNDBANK to the SF2 (the operator's copy;
- * it is Jagex material and never in the repository). The client plays Lightwalk and the theme through it, with the
+ * it is Jagex material and never in the repository), and RUNEJS_MUSIC_CLIENT_DIR. The client plays Lightwalk and the theme through it, with the
  * programs the soundbank lacks played by stand-ins, and what it plays has sound.
  */
 const soundbank = process.env.RUNEJS_MUSIC_SOUNDBANK;
-(soundbank ? describe : describe.skip)('music through the game soundbank', () => {
+(soundbank && musicClient ? describe : describe.skip)('music through the game soundbank', () => {
+    useMusicClient();
     const KEEP = { x: 2758, y: 3402 };
-    const recordingDir = mkdtempSync(join(tmpdir(), 'runejs-soundbank-'));
-    const recording = join(recordingDir, 'soundbank.wav');
+    // Made in beforeAll, so a skipped run leaves nothing behind
+    let recordingDir: string;
+    let recording: string;
     const keep = process.env.RUNEJS_SOUNDBANK_KEEP_RECORDING;
 
     let scene: Scene;
@@ -230,6 +258,8 @@ const soundbank = process.env.RUNEJS_MUSIC_SOUNDBANK;
     let inTheFight: ClientMusic;
 
     beforeAll(async () => {
+        recordingDir = mkdtempSync(join(tmpdir(), 'runejs-soundbank-'));
+        recording = join(recordingDir, 'soundbank.wav');
         scene = await Scene.create({ seed: 437, musicRecording: recording, soundbank });
         scene.placePlayer({ at: KEEP, skills: { attack: 60, strength: 60, defence: 99, hitpoints: 99 } });
         const { player, time } = await scene.begin();
@@ -248,7 +278,9 @@ const soundbank = process.env.RUNEJS_MUSIC_SOUNDBANK;
         if (keep) {
             copyFileSync(recording, keep);
         }
-        rmSync(recordingDir, { recursive: true, force: true });
+        if (recordingDir) {
+            rmSync(recordingDir, { recursive: true, force: true });
+        }
     });
 
     it('plays through the soundbank, with stand-ins for what it lacks', () => {
