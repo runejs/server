@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { Js5Store } from '@engine/cache/js5';
+import { isModNamespace } from '@engine/config/item-additions';
 import { midiDurationMs } from '@engine/world/sound/midi';
 import { logger } from '@runejs/common';
 import { z } from 'zod';
@@ -28,12 +29,6 @@ export interface Song {
     file?: string;
 }
 
-/**
- * A mod's namespace, as items have them (rune-js-cache-data's isModNamespace): lower case letters and digits, with _ or
- * - inside but never at either end, and none of the game's or the harness's own.
- */
-const NAMESPACE = /^[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?$/;
-const RESERVED_NAMESPACES = ['rs', 'dq', 'item', 'npc', 'object', 'ground', 'widget', 'player'];
 const SLUG = /^[a-z0-9_]+$/;
 
 /** Whether a key can name a song or jingle: the game's own (rs:<name>, rs:jingle_<id>), or a mod's. */
@@ -44,7 +39,8 @@ export const isSongKey = (key: string): boolean => {
     if (at <= 0 || !SLUG.test(slug)) {
         return false;
     }
-    return namespace === 'rs' || (NAMESPACE.test(namespace) && !RESERVED_NAMESPACES.includes(namespace));
+    // The game's own, or a mod's namespace as items have them
+    return namespace === 'rs' || isModNamespace(namespace);
 };
 
 /** A song or jingle named in data: rs:lightwalk, rs:jingle_12, promises:mars_bringer_of_war. */
