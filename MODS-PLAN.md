@@ -334,7 +334,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | Phase | What | Exit |
 |---|---|---|
 | M1 (built) | Packages: mod.json, enable list, order, collisions, namespaced configs for items, spawns, shops; hooks per mod | two small mods, one depending on the other; every refusal in section 3 with its message; a scene with a mod's item and hook |
-| M2 = CACHE-DATA 10 | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
+| M2 = CACHE-DATA 10 (building) | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
 | M3 = CACHE-DATA 11 | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
 | M4 | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
 | M5 | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
@@ -365,6 +365,35 @@ needs them.
 - Exit: unit tests for every refusal and the order; the build tool's output loading the compiled engine; scene
   `mods` (two fixture mods in `src/harness/mods`): load order, the pack's item drawn from the built cache, its spawn
   on the ground, both mods' hooks answering its options, the addon's shop stocked with the pack's item.
+
+### M2 design (NPCs as data), as it is being built
+
+- **Codec** (`src/engine/cache/npc-codec.ts`, built): every 435 NPC decodes, encodes and decodes to the same definition;
+  none encodes longer. Bytes differ: the 435 packer wrote each NPC's opcodes in its own order (NPC 1: options 31, 32,
+  30) and some files repeat an opcode (the last wins), so the first build of group 9 from config moves its version
+  once and clients get one stale notice. `npcConfigFromDefinition` gives the server what @runejs/filestore gave it,
+  quirks and all, equal for all 5046 NPCs, so nothing that reads an NPC changes.
+- **Registry** (built): `KeyRegistry` (key-registry.ts) holds what the item registry did generically; `ItemRegistry`
+  and `NpcRegistry` are it with their ranges. NPCs: data/config/npc-registry.json, the counter and seeds below 7000
+  (7000 - 8191, NPC sync's 13-bit limit, for NPCs a running server adds). The counter skips an id a seeded key took.
+- **One key, one id.** Two of today's configs give one NPC two keys: 520 is `rs:lumbridge_shop_keeper` and
+  `rs:varrock_shop_keeper` (one NPC, a shop per town), and 571 is both of `rs:ardougne_baker`'s variations. Such a key
+  becomes `"as": "<key>"`: it *is* that NPC (same id, same definition, same look) with server facts of its own. The
+  definition-owning key is the import's key for the id (`rs:shop_keeper`).
+- **Import** (`npm run npcs -- import-cache`, one time, as `items import-cache` was): every config entry and variation
+  with a `game_id` gets the `cache` block of that id and loses the id; an id two entries claimed gets an imported key
+  of its own and both become `as` it; every id no config names becomes an entry under data/config/npcs/imported/,
+  keyed `rs:<name>` (`rs:<name>:<id>` when the name is taken, `rs:unnamed_<id>` without one); the registry is seeded
+  so every key keeps its id. Transforms name their children by key (`null` for none).
+- **The cache block**: `name`, `models`, `head_models`, `size`, `combat_level`, `animations` (`stand`, `walk`,
+  `turn_left`, `turn_right`, `turn_around`, `turn_right_quarter`, `turn_left_quarter`), `options` (five, `null` for
+  none, "Hidden" kept as written), `colours`, `scale_x`, `scale_y`, `ambient`, `contrast`, `head_icon`, `turn_speed`,
+  `minimap: false`, `render_priority: true`, `clickable: false`, `transforms` (`varbit`, `varp`, `children`).
+- **Reading**: one accessor for an NPC's definition by id or key, from config; the six places that read
+  `filestore.configStore.npcStore` today use it. Group 9 is built from config like the items' group 10, with its
+  version and hash in the NPC registry. Mods' `config/npcs` load after the game's, keyed in their namespace.
+- **Exit**: the codec round trips (done); the NPC id shuffle test (RUNEJS_NPC_ID_SHUFFLE); a scene where an NPC from a
+  mod shows its own name and options in the client.
 
 ## 8. Open questions
 
