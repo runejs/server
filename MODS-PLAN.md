@@ -335,7 +335,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 |---|---|---|
 | M1 (built) | Packages: mod.json, enable list, order, collisions, namespaced configs for items, spawns, shops; hooks per mod | two small mods, one depending on the other; every refusal in section 3 with its message; a scene with a mod's item and hook |
 | M2 = CACHE-DATA 10 (built) | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
-| M3 = CACHE-DATA 11 | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
+| M3 = CACHE-DATA 11 (building) | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
 | M4 | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
 | M5 | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
 | M6 | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
@@ -413,6 +413,30 @@ needs them.
   up by key, items too. The rest were tests holding NPC numbers; they name keys now.
 - Scene `mods`: the fixture pack's own NPC (a cache block of its own) stands where it spawns, and the client draws it
   with its own name and options.
+
+### M3 design (objects as data), as it is being built
+
+- **Codec** (`src/engine/cache/object-codec.ts`, built): all 19122 objects decode, encode and decode to the same
+  definition; none encodes longer. Like the client, an object keeps the first models its file gives (opcodes 1, 5).
+  `objectConfigFromDefinition` gives the server what @runejs/filestore did, equal for all 19122.
+- **Native objects stay numbers.** Section 4.1's table: objects get `rs:` keys only where content names one. Content
+  and maps name objects by number (src/engine/world/config/object-ids.ts, every l-file), so importing 19122 entries,
+  most of them unnamed scenery, would give keys nobody uses. Native definitions are read from the source cache's group
+  6 with our codec, never through @runejs/filestore, and group 6's native files are copied as they are: its bytes, and
+  clients' copies, do not change unless a mod adds an object.
+- **Registry**: data/config/object-registry.json holds keys outside the native 0 - 19121 only. A mod's object keeps
+  its source's number where it is free and below 40000 (40000 - 65534 is for objects a running server adds), else the
+  counter's next from 19122.
+- **Config**: data/config/objects/ and a mod's config/objects hold objects with a `cache` block (a mod's own, keyed in
+  its namespace). Its block mirrors the codec's fields; transforms name their children by key or, for a native object,
+  by number (`rs:object/<id>`).
+- **Reading**: one accessor, `objectDefinition(id)`, for the seven places that read `filestore.configStore.objectStore`
+  today: a configured object's definition, else the native one.
+- **Varbits** (config group 14) as a kind of their own, for the transforms a mod's objects and NPCs need: codec,
+  registry (native implicit), mods' varbits keyed in their namespace. Varps (group 16) only when a mod needs a new one;
+  the GWD slice's needs decide it at M6.
+- **Exit**: the codec round trips (done); the build writes every native object byte for byte and a mod's at its
+  registered number; a scene where a mod's object (a quest prop) shows its own name and options in the client.
 
 ## 8. Open questions
 
