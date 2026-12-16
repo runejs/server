@@ -334,7 +334,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | Phase | What | Exit |
 |---|---|---|
 | M1 (built) | Packages: mod.json, enable list, order, collisions, namespaced configs for items, spawns, shops; hooks per mod | two small mods, one depending on the other; every refusal in section 3 with its message; a scene with a mod's item and hook |
-| M2 = CACHE-DATA 10 (building) | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
+| M2 = CACHE-DATA 10 (built) | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
 | M3 = CACHE-DATA 11 | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
 | M4 | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
 | M5 | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
@@ -394,6 +394,20 @@ needs them.
   version and hash in the NPC registry. Mods' `config/npcs` load after the game's, keyed in their namespace.
 - **Exit**: the codec round trips (done); the NPC id shuffle test (RUNEJS_NPC_ID_SHUFFLE); a scene where an NPC from a
   mod shows its own name and options in the client.
+
+### As built: M2 (NPCs as data)
+
+- As the design above says, with: the import (`npm run npcs:import`) gave 93 entries and variations a cache block, made
+  4 `as` (the shop keepers on 520, the baker's variations on 571, now `as` rs:shop_keeper and rs:baker), and wrote
+  4953 under data/config/npcs/imported/; Biome formats the files.
+- Group 9 is built from config with its version and hash in the NPC registry (147 after the first build, from 146; the
+  item group stays 131); `build-cache.test` decodes every 435 NPC from it exactly as the 435 cache defines it.
+- `npcDefinition(id)` is the one reader; `findNpc` no longer falls back to the cache (every NPC has a key).
+- The NPC id shuffle (RUNEJS_NPC_ID_SHUFFLE) found one hidden number in the game: examine texts were looked up by
+  number in files written against the 435 ids. They are now mapped to keys through the committed registries and looked
+  up by key, items too. The rest were tests holding NPC numbers; they name keys now.
+- Scene `mods`: the fixture pack's own NPC (a cache block of its own) stands where it spawns, and the client draws it
+  with its own name and options.
 
 ## 8. Open questions
 
