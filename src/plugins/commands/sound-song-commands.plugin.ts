@@ -10,9 +10,12 @@ const soundAction: commandActionHandler = details => {
     player.playSound(args.soundId as number, args.volume as number);
 };
 
+// A jingle from the jingle archive, for as long as it lasts; the music comes back after it
 const quickSongAction: commandActionHandler = details => {
     const { player, args } = details;
-    player.outgoingPackets.playQuickSong(args.songId as number, args.prevSongId as number);
+    if (!player.music.jingle(`rs:jingle_${args.jingleId as number}`)) {
+        player.sendMessage(`No jingle ${args.jingleId}.`);
+    }
 };
 
 export default {
@@ -50,11 +53,7 @@ export default {
             commands: 'quicksong',
             args: [
                 {
-                    name: 'songId',
-                    type: 'number',
-                },
-                {
-                    name: 'prevSongId',
+                    name: 'jingleId',
                     type: 'number',
                 },
             ],

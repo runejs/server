@@ -3,6 +3,12 @@ import { bossProblems, loadBosses } from './boss-registry';
 jest.mock('@engine/config/config-handler', () => ({
     npcMap: { 'rs:sir_mordred': {}, 'rs:renegade_knight': {}, 'rs:sir_kay': {}, 'rs:white_knight': {}, 'rs:black_knight': {} },
     findItem: (key: string) => (key === 'rs:lit_black_candle' ? { gameId: 32 } : null),
+    findSong: (key: string) =>
+        ({
+            'promises:mars_bringer_of_war': { archive: 'song' },
+            'rs:lightwalk': { archive: 'song' },
+            'rs:jingle_12': { archive: 'jingle' },
+        })[key] ?? null,
 }));
 
 describe('boss definitions', () => {
@@ -12,6 +18,7 @@ describe('boss definitions', () => {
         const bosses = loadBosses();
         expect(bosses.get('boss:sir_mordred')?.phases.map(phase => phase.from)).toEqual([100, 66, 33]);
         expect(bosses.get('boss:false_knight')?.phases[1].as).toBe('rs:black_knight');
+        expect(bosses.get('boss:sir_mordred')?.music).toBe('promises:mars_bringer_of_war');
     });
 
     it('takes a boss with one phase from full hitpoints', () => {
@@ -39,5 +46,12 @@ describe('boss definitions', () => {
             'no NPC config rs:ghost_knight',
             'no item config rs:torch',
         ]);
+    });
+
+    it('takes music and a victory jingle the server knows, and refuses others', () => {
+        const scored = { ...minimal, music: 'rs:lightwalk', victoryJingle: 'rs:jingle_12', phases: [{ from: 100, music: 'rs:lightwalk' }] };
+        expect(bossProblems('boss:d', scored)).toEqual([]);
+        const unknown = { ...minimal, music: 'rs:nothing', victoryJingle: 'rs:lightwalk', phases: [{ from: 100, music: 'rs:jingle_12' }] };
+        expect(bossProblems('boss:e', unknown)).toEqual(['no song rs:nothing', 'no song rs:jingle_12', 'no jingle rs:lightwalk']);
     });
 });

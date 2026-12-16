@@ -1,0 +1,211 @@
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'fs';
+import { tmpdir } from 'os';
+import { join, resolve } from 'path';
+import { crc32 } from 'zlib';
+import { findSong } from '@engine/config/config-handler';
+import type { BossFight, BossOutcome } from '@plugins/bosses/boss-fight';
+import { startBossFight } from '@plugins/bosses/boss-fight';
+import type { ClientMusic, PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * Sir Mordred's theme, end to end, as the client hears it: at Keep Le Faye the client plays Lightwalk; the fight
+ * starts and the client loads the theme from its cache (song 700, the bytes of data/music) and plays it; the fight is
+ * won and Lightwalk comes back. A jingle plays over the music for its own length and the song resumes after it.
+ *
+ * The client runs its real MIDI player on Java's software synthesizer, headless, recording what it plays to a WAV
+ * (the scene's `musicRecording`), so "playing" here is the client's own sequencer running the bytes it loaded.
+ */
+describe('boss music', () => {
+    const KEEP = { x: 2758, y: 3402 };
+    const LIGHTWALK = 74;
+    const THEME_KEY = 'promises:mars_bringer_of_war';
+    const FIGHTER = { attack: 60, strength: 60, defence: 99, hitpoints: 99 };
+    const JINGLE = 12;
+
+    const recordingDir = mkdtempSync(join(tmpdir(), 'runejs-music-'));
+    const recording = join(recordingDir, 'mordred.wav');
+    // Set to a path to keep the client's recording for listening
+    const keep = process.env.RUNEJS_MUSIC_KEEP_RECORDING;
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let theme: { id: number; bytes: number; crc: number };
+
+    const settle = async (ticks: number): Promise<ClientMusic> => {
+        await time.advance(ticks);
+        return player.music();
+    };
+
+    let atTheKeep: ClientMusic;
+    let inTheFight: ClientMusic;
+    let afterTheFight: ClientMusic;
+    let outcome: BossOutcome | undefined;
+    // The client's song through the fight, each change once: the theme, then Lightwalk as the boss falls
+    const songsDuringFight: number[] = [];
+    let jingleStarted: ClientMusic;
+    let jingleOver: ClientMusic;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 435, musicRecording: recording });
+        scene.placePlayer({ at: KEEP, skills: FIGHTER });
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+
+        const song = findSong(THEME_KEY)!;
+        const midi = readFileSync(resolve('data/music', song.file!));
+        theme = { id: song.id, bytes: midi.length, crc: crc32(midi) };
+
+        atTheKeep = await settle(5);
+
+        const owner = scene.world.findPlayer(scene.username)!;
+        const starting = startBossFight(owner, 'boss:sir_mordred');
+        for (let tick = 0; tick < 12; tick++) {
+            await time.advance(1);
+        }
+        const fight: BossFight = await starting;
+        fight.outcome.then(result => (outcome = result));
+        inTheFight = await settle(2);
+
+        for (let tick = 0; tick < 600 && outcome === undefined; tick++) {
+            await time.advance(1);
+            if (tick % 5 === 0) {
+                const { song } = await player.music();
+                if (songsDuringFight[songsDuringFight.length - 1] !== song) {
+                    songsDuringFight.push(song);
+                }
+            }
+        }
+        afterTheFight = await settle(12);
+
+        owner.music.jingle(`rs:jingle_${JINGLE}`);
+        jingleStarted = await settle(2);
+        // The jingle lasts 8.3 s: 14 ticks of the client's 20 ms cycles, and a few more
+        jingleOver = await settle(18);
+    }, 900_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+        if (keep) {
+            // Kept for listening: copied out before the temporary directory goes
+            copyFileSync(recording, keep);
+        }
+        rmSync(recordingDir, { recursive: true, force: true });
+    });
+
+    it('plays Lightwalk at the keep, through the client player', () => {
+        expect(atTheKeep.playerStarted).toBe(true);
+        expect(atTheKeep.song).toBe(LIGHTWALK);
+        expect(atTheKeep.loaded).toMatchObject({ archive: 6, group: LIGHTWALK });
+        expect(atTheKeep.playing).toBe(true);
+    });
+
+    it("plays the boss's theme as the fight starts, loaded from the client's cache byte for byte", () => {
+        expect(inTheFight.song).toBe(theme.id);
+        expect(inTheFight.loaded).toMatchObject({ archive: 6, group: theme.id, bytes: theme.bytes, crc: theme.crc });
+        expect(inTheFight.playing).toBe(true);
+    });
+
+    it('keeps the theme through the whole fight, and goes back to the area as the boss falls', () => {
+        expect(outcome).toBe('won');
+        expect(songsDuringFight).toEqual([theme.id, LIGHTWALK]);
+    });
+
+    it('brings Lightwalk back when the fight is won', () => {
+        expect(afterTheFight.song).toBe(LIGHTWALK);
+        expect(afterTheFight.loaded).toMatchObject({ archive: 6, group: LIGHTWALK });
+        expect(afterTheFight.playing).toBe(true);
+    });
+
+    it('plays a jingle from the jingle archive over the music, then the song again', () => {
+        expect(jingleStarted.jingle).toBe(JINGLE);
+        expect(jingleStarted.jingleMsLeft).toBeGreaterThan(6000);
+        expect(jingleStarted.song).toBe(LIGHTWALK);
+        expect(jingleStarted.loaded).toMatchObject({ archive: 11, group: JINGLE });
+        expect(jingleOver.jingle).toBe(-1);
+        expect(jingleOver.loaded).toMatchObject({ archive: 6, group: LIGHTWALK });
+    });
+
+    it('recorded what the client played', () => {
+        expect(atTheKeep.recording).toBe(resolve(recording));
+        expect(existsSync(recording)).toBe(true);
+        const wav = readFileSync(recording);
+        expect(wav.toString('latin1', 0, 4)).toBe('RIFF');
+        // Some sound, not 44 bytes of header and silence
+        const samples = new Int16Array(wav.buffer, wav.byteOffset + 44, Math.floor((wav.length - 44) / 2));
+        const loudest = samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
+        expect(statSync(recording).size).toBeGreaterThan(44 + 44100 * 4);
+        expect(loudest).toBeGreaterThan(1000);
+    });
+});
+
+/**
+ * The fight lost: the player dies, the arena closes, and the music is the area's where they wake up, never the
+ * boss's. The boss's song is not saved either: logging in again plays the area's song.
+ */
+describe('boss music when the player dies', () => {
+    const KEEP = { x: 2758, y: 3402 };
+    const WEAK = { attack: 1, strength: 1, defence: 1, hitpoints: 10 };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let theme: number;
+    let inTheFight: ClientMusic;
+    let outcome: BossOutcome | undefined;
+    let afterDeath: ClientMusic;
+    let areaAfterDeath: number | null;
+    let afterRelog: ClientMusic;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 436 });
+        scene.placePlayer({ at: KEEP, skills: WEAK });
+        const begun = await scene.begin();
+        player = begun.player;
+        time = begun.time;
+        theme = findSong('promises:mars_bringer_of_war')!.id;
+
+        const owner = scene.world.findPlayer(scene.username)!;
+        const starting = startBossFight(owner, 'boss:sir_mordred');
+        for (let tick = 0; tick < 12; tick++) {
+            await time.advance(1);
+        }
+        (await starting).outcome.then(result => (outcome = result));
+        await time.advance(2);
+        inTheFight = await player.music();
+        for (let tick = 0; tick < 300 && outcome === undefined; tick++) {
+            await time.advance(1);
+        }
+        await time.advance(12);
+        afterDeath = await player.music();
+        const after = scene.world.findPlayer(scene.username)!;
+        areaAfterDeath = after.music.areaSongId();
+
+        await scene.relog(time);
+        await time.advance(3);
+        afterRelog = await player.music();
+    }, 900_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+    });
+
+    it('plays the theme while the fight lasts', () => {
+        expect(inTheFight.song).toBe(theme);
+    });
+
+    it("plays the area's song where the player wakes up", () => {
+        expect(outcome).toBe('died');
+        expect(areaAfterDeath).not.toBeNull();
+        expect(afterDeath.song).toBe(areaAfterDeath);
+        expect(afterDeath.song).not.toBe(theme);
+    });
+
+    it("plays the area's song after logging in again, never the boss's", () => {
+        expect(afterRelog.song).not.toBe(theme);
+        expect(afterRelog.song).toBe(areaAfterDeath);
+    });
+});

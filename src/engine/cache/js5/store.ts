@@ -66,11 +66,18 @@ export class Js5Store {
     }
 
     /**
-     * Replaces a group with files 0 to n-1, wrapped and compressed as given, and rewrites the index's reference
+     * Replaces (or adds) a group with files 0 to n-1, wrapped and compressed as given, and rewrites the index's reference
      * table (same compression as before) with the group's new CRC, version and child list.
      * @returns The CRC the reference table now holds for the group.
      */
-    public replaceGroup(indexId: number, groupId: number, files: Buffer[], version: number, compression: Compression): number {
+    public replaceGroup(
+        indexId: number,
+        groupId: number,
+        files: Buffer[],
+        version: number,
+        compression: Compression,
+        options: { nameHash?: number } = {},
+    ): number {
         const container = encodeContainer(encodeGroupFiles(files), compression, version);
         const crc = containerCrc(container, true);
         this.writeFile(indexId, groupId, container);
@@ -81,6 +88,8 @@ export class Js5Store {
         const old = table.groups.get(groupId);
         table.groups.set(groupId, {
             ...old,
+            // A group added to a named index needs a name of its own; a replaced one keeps its old name otherwise
+            nameHash: options.nameHash ?? old?.nameHash,
             crc,
             version,
             children: files.map((_, id) => ({ id, nameHash: old?.children[id]?.nameHash })),

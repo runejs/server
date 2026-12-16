@@ -41,6 +41,11 @@ export interface SceneOptions {
      * through the update server and download it, the way a player's client would after a change.
      */
     clientCache?: 'built' | 'source';
+    /**
+     * A WAV file for the first player's client to play its music into: the client starts its real MIDI player on
+     * Java's software synthesizer, headless, and records what it plays at the pace of the wall clock.
+     */
+    musicRecording?: string;
 }
 
 export type { PlayerPlacement } from './save';
@@ -202,7 +207,7 @@ export class Scene {
             resolve('.harness', 'client-cache'),
         );
 
-        this.client = await this.launchClient('client', HARNESS_USERNAME, cacheDir);
+        this.client = await this.launchClient('client', HARNESS_USERNAME, cacheDir, this.options.musicRecording);
         const links: ClientLink[] = [{ client: this.client, socket: () => this.serverPlayer(HARNESS_USERNAME)?.socket ?? null }];
         if (this.secondPlacement) {
             this.secondClient = await this.launchClient('client-2', SECOND_USERNAME, cacheDir);
@@ -240,7 +245,7 @@ export class Scene {
         await time.advance(SETTLE_TICKS);
     }
 
-    private async launchClient(folder: string, username: string, cacheDir: string): Promise<ClientProcess> {
+    private async launchClient(folder: string, username: string, cacheDir: string, musicRecording?: string): Promise<ClientProcess> {
         const clientDir = join(this.harness.workDir, folder);
         mkdirSync(clientDir, { recursive: true });
         const configPath = writeClientConfig(clientDir, {
@@ -249,8 +254,9 @@ export class Scene {
             cacheDir,
             username,
             password: HARNESS_PASSWORD,
+            music: musicRecording !== undefined,
         });
-        return ClientProcess.launch({ configPath, log: this.options.log });
+        return ClientProcess.launch({ configPath, log: this.options.log, musicRecording });
     }
 
     /**

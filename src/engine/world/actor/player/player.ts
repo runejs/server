@@ -47,6 +47,7 @@ import { ItemContainer, getItemFromContainer } from '@engine/world/items/item-co
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
+import { PlayerMusic } from '@engine/world/sound/player-music';
 import type { QuadtreeKey } from '@engine/world/world';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
@@ -144,6 +145,8 @@ export class Player extends Actor {
     public readonly interfaceState = new InterfaceState(this);
     /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */
     public readonly lock = new PlayerLock();
+    /** What the player hears: the area's song, unless a fight or cutscene holds the music. */
+    public readonly music = new PlayerMusic(this);
     public isLowDetail: boolean;
     public trackedPlayers: Player[];
     public trackedNpcs: Npc[];
@@ -843,7 +846,9 @@ export class Player extends Actor {
     }
 
     /**
-     * Plays the given song for the player.
+     * Plays the area's song, or the one the player chose, and remembers it (saved) as what they are listening to.
+     * While something holds the music (a boss fight, a cutscene: see {@link PlayerMusic}) it is only remembered, and
+     * plays when the hold is released.
      * @param songId The id of the song to play.
      */
     public playSong(songId: number): void {
@@ -853,13 +858,23 @@ export class Player extends Actor {
             return;
         }
 
+        this.savedMetadata['currentSongIdPlaying'] = songId;
+        if (this.music.held) {
+            return;
+        }
+        this.showNowPlaying(musicTrack.songName);
+        this.outgoingPackets.playSong(songId);
+    }
+
+    /**
+     * Writes a song's name under "Now playing" in the music tab.
+     */
+    public showNowPlaying(songName: string): void {
         this.modifyWidget(widgets.musicPlayerTab, {
             childId: 177,
-            text: musicTrack.songName,
+            text: songName,
             textColor: colors.green,
         });
-        this.savedMetadata['currentSongIdPlaying'] = songId;
-        this.outgoingPackets.playSong(songId);
     }
 
     /**

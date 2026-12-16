@@ -2,7 +2,7 @@
 
 Seat `rune-js-music`, worktree `RuneJS/music/server`, branch `feat/music` (off `feat/dynamic-quest-system` 2607aa49).
 Goal: the operator's own songs, adapted, as boss music for Sir Mordred (Keep Le Faye) and the False Knight. Sir Mordred
-first, end to end. Status: **plan only, waiting for the coordinator's go.**
+first, end to end. Status: **step 2 built and proven (Sir Mordred); see Progress at the end.**
 
 ## 1. How the 435 client plays music (verified)
 
@@ -55,6 +55,27 @@ its strings and brass are fine, its drums and plucked sounds are crude.
   2006 GS sound. Worth deciding separately; the arrangements below work for either.
 
 Which OS do the operator and teammates play on? That decides how much weight the Mac path gets.
+
+### Option C, researched (2026-12-16): OSRS's own synth and instruments
+
+What it would take, checked against the OpenOSRS deob source and an OpenRS2 OSRS cache (build 243):
+- **Data**: OSRS index 15 = instrument patches (192 groups, 16 KiB), index 14 = vorbis samples (612 groups, 4.1 MiB),
+  plus the synth sound effects in OSRS index 4 that patches point at (20 MiB index, only the referenced groups needed;
+  their ids clash with 435's index 4, so they need a store of their own). About 4-5 MB compressed, 24-32 MB of 8-bit
+  PCM once decoded. Caches: archive.openrs2.org.
+- **Code**: about 2,300-2,700 lines across about 12 classes: MidiPcmStream, MidiFileReader, MusicPatch, MusicPatchNode(2),
+  MusicPatchPcmStream, SoundCache, and a vorbis decoder (VorbisSample/Codebook/Floor/Residue/Mapping, about 1,000
+  lines). 435's RawPcmStream (522 lines) would need OSRS's version (about 1,200: pan, ramps, loops). 435 already has
+  PcmPlayer (22050 Hz, as OSRS), the mixer, RawSound and the synth sound classes.
+- **Behaviour**: patch = bank MSB << 14 + LSB << 7 + program, so bank 0 is General MIDI; channel 10 starts at patch 128
+  (GS drum kits). The game's 446 songs would play, but a CC32 = 0 on channel 10 turns its drums melodic. OSRS gives
+  CCs 16/48, 17/49, 65 and 81 meanings of its own. It ignores SysEx, reverb and chorus, and has no voice cap.
+- **Legal**: the patches, samples and synth code are Jagex's (OSRS); the deob has no licence. That is a second Jagex
+  product on top of the 435 cache already in use.
+- **Cheaper middle way** ("C-lite"): convert OSRS patches and samples to an SF2 (open tools do this, e.g.
+  brandoncouey/2008-music-tracks ExportSF2, BSD-2) and play it through the client's existing Gervill path, as in option
+  B. Less faithful to the in-game sound, by its authors' own account, but no synth port.
+Arrangements written GM-clean (as this one is) work under A, B and C.
 
 ## 2. How the server picks and plays songs (verified)
 
@@ -148,3 +169,55 @@ scene anywhere else.
   first phase and a harder one after the lights go out (phase 2 at 66%)?
 - Coordinator: option A or B (section 1); OK to fix the jingle decoder on client master.
 - Cache seat: song ids from 700 and the packaging shape in section 3.
+
+## Progress
+
+### Step 2 (2026-12-16): Sir Mordred, end to end
+
+Coordinator's go: fix the jingle bug, scenes on my own client jar, the design as planned. The operator picked the piece:
+**Holst's "Mars, the Bringer of War"** (public domain), arranged black-metal.
+
+- **Arrangement** `data/music/promises/mars_bringer_of_war.py` writes `mars_bringer_of_war.mid`. It was written from the
+  1921 full score (Goodwin & Tabb / B&H, archive.org `Holst_ThePlanets`); no one else's MIDI or arrangement was used.
+  Holst's material in it: the 5/4 ostinato (triplet, quarter, quarter, two eighths, quarter on G), the opening theme
+  (G held, D, D-flat to C), the tenor tuba's dotted fanfare, the bitonal fig. II climax (D-flat over G), and the fig. XII
+  ending (the ostinato hammered as chords, thinning, rallentando to C).
+  - **Intro** (8 bars): Holst's opening on pizzicato, timpani and harp, the theme in the horns.
+  - **Verse** (16 bars): distorted guitars and the drums on the ostinato, the theme as a low brass drone, the choir.
+  - **Climax** (16 bars): tremolo-picked guitar and blast beats, the theme in augmentation.
+  - **Interlude** (8 bars): half time, the theme in the organ.
+  - **Breakdown** (12 bars): D-flat over C, slowing to the held C; the timpani turn to G and the loop starts again.
+
+  One pass is 112 s and seamless. The file is two passes (48 KB; the game's own songs top out at 61 KB), GM only,
+  11 channels, at most 23 voices, no SysEx. Loudness through the client's synth is measured against the game's fight
+  music: median RMS 5194 against attack5's 5237 (Gervill emergency); a little quieter through GeneralUser GS.
+- **The 435 client never loops a song** (`aBoolean1790` is always false, so `setLoopCount(0)`): songs play once, then
+  silence. A held song is therefore re-sent by the server when it runs out (stop, then play again).
+- **Cache**: `data/music/songs.json` (key, name, archive, id, file) feeds the song registry and the cache build.
+  `buildCache` writes each added song as archive 6 group <id> (gzip, named by hash) or archive 11, and the build stamp
+  hashes the songs. Found and fixed on the way: `encodeGroupFiles` wrote a size table even for a one-file group, which
+  the client (and our decoder) read as the raw file, so a song would have had 5 junk bytes on the end.
+- **Server**: `PlayerMusic` (hold/change/release with linger, jingle with its real length, area song back on release),
+  boss `music`/phase `music`/`victoryJingle`, cutscene `song` step and a fixed `jingle` step (key or id),
+  `playQuickSong(jingleId, lengthMs)`, `::quicksong <id>`, `midiDurationMs` (agrees with the JDK on the cache's files).
+- **Client** (`refactored-client-435` branch `feat/music`, worktree `RuneJS/music/client`): the jingle decoder fixed,
+  the harness status `music` block, `-Drunejs.music.record=<wav>` (real MidiPlayer on Gervill as a stream, headless).
+- **Proof**: scene `src/harness/music.scene.test.ts` on my jar (9/9).
+  - **At the keep**: the client reports song 74 (Lightwalk), loaded from archive 6 group 74 and playing.
+  - **Fight**: the client reports song 700, and the bytes and CRC it loaded match `data/music`. It stays 700 for the
+    whole fight and goes to 74 as Mordred falls.
+  - **Jingle**: jingle 12 plays from archive 11 with its 8.3 s length; the client then goes back to Lightwalk by itself.
+  - **Recording**: the client's own recording has sound.
+  - **Death**: the client plays the area's song where the player wakes up; after a relog, never the boss's.
+
+  The harness had muted every client (`soundMuted: true`), so a recording client is now unmuted.
+
+Still open:
+- **Lead-in**: the cutscene `mordred_steps_forward` could start the theme (a `song` step at 0). It is canon (keeper,
+  canon.sh), so not a git edit of mine.
+- **Victory jingle**: not set until the operator picks one (the game's jingles are unnamed; I can render candidates).
+- **Music tab**: the list entry for the new song needs an interface edit (archive 3, interface 239); "now playing"
+  already shows "Bringer of War".
+- **Deploy**: a cache rebuild on the host, and players restart their clients (new archive 6 group). The jingle fix
+  reaches players with the next client release.
+- **False Knight**: same path, once the operator sends or picks a piece.

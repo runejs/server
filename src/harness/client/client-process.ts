@@ -40,6 +40,11 @@ export interface ClientProcessOptions {
      * Where the client's stdout and stderr go. Defaults to being discarded.
      */
     log?: (line: string) => void;
+    /**
+     * A WAV file the client plays its music into (its real MIDI player on Java's software synthesizer), instead of
+     * having no music player at all, as a headless client otherwise has.
+     */
+    musicRecording?: string;
 }
 
 export class ClientProtocolError extends Error {}
@@ -71,6 +76,9 @@ export class ClientProcess {
             [
                 '-Djava.awt.headless=true',
                 `-Drunejs.client.config=${options.configPath}`,
+                // The music recorder opens the software synthesizer as a stream, through an interface Java keeps private
+                '--add-exports=java.desktop/com.sun.media.sound=ALL-UNNAMED',
+                ...(options.musicRecording ? [`-Drunejs.music.record=${resolve(options.musicRecording)}`] : []),
                 '-cp',
                 jar,
                 'org.runejs.harness.HarnessMain',

@@ -4,8 +4,14 @@
  * the number of chunks. File ids are not in the payload; the reference table lists them, in order.
  */
 
-/** Packs files as a single-chunk group payload, which is how every group in this revision is stored. */
+/**
+ * Packs files as a single-chunk group payload, which is how every group in this revision is stored. A group of one
+ * file is that file alone, with no size table: the client (CacheArchive) and the decoder below read it that way.
+ */
 export const encodeGroupFiles = (files: Buffer[]): Buffer => {
+    if (files.length === 1) {
+        return Buffer.from(files[0]);
+    }
     const total = files.reduce((sum, file) => sum + file.length, 0);
     const out = Buffer.alloc(total + files.length * 4 + 1);
     let at = 0;

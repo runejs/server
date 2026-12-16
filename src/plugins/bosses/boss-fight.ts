@@ -6,6 +6,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
+import type { MusicHold } from '@engine/world/sound/player-music';
 import { type Arena, openArena } from '@engine/world/arena';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
@@ -78,6 +79,7 @@ class Fight implements BossFight {
         public readonly boss: Npc,
         private readonly fade: boolean,
         private readonly hold: Hold | null,
+        private music: MusicHold | null,
     ) {
         this.outcome = new Promise(resolve => (this.settle = resolve));
         arena.onClose(reason => {
@@ -112,6 +114,13 @@ class Fight implements BossFight {
         if (phase.shout) {
             this.boss.say(phase.shout);
         }
+        if (phase.music) {
+            if (this.music) {
+                this.music.change(phase.music);
+            } else {
+                this.music = this.player.music.hold(phase.music);
+            }
+        }
         if (phase.darkness) {
             this.watchDarkness(phase, generation);
         }
@@ -145,6 +154,12 @@ class Fight implements BossFight {
         }
         this.over = true;
         this.generation++;
+        // The victory jingle as the boss falls; the area's song is sent at once too, and the client plays it when the
+        // jingle is over
+        if (this.definition.victoryJingle) {
+            this.player.music.jingle(this.definition.victoryJingle);
+        }
+        this.releaseMusic();
         for (const add of this.adds) {
             if (add.exists) {
                 add.despawn();
@@ -234,9 +249,15 @@ class Fight implements BossFight {
         this.over = true;
         this.generation++;
         this.hold?.release();
+        this.releaseMusic();
         setDarkness(this.player, 0);
         fights.delete(this.boss.uuid);
         this.settle(outcome);
+    }
+
+    private releaseMusic(): void {
+        this.music?.release();
+        this.music = null;
     }
 
     private live(generation: number): boolean {
@@ -355,6 +376,8 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         throw new Error(`No boss ${id}.`);
     }
     const fade = options.fade ?? true;
+    // The fight's song starts as the screen goes dark (a cutscene before it may already be playing it)
+    const music = definition.music ? player.music.hold(definition.music) : null;
     if (fade) {
         await fadeOut(player);
     }
@@ -371,7 +394,7 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         : null;
     const at = new Position(around.x + definition.spawn.dx, around.y + definition.spawn.dy, around.level);
     const boss = await activeWorld.spawnNpc(definition.npc, at, 'WEST', 0, arena.instance, { respawn: false });
-    const fight = new Fight(id, definition, player, arena, boss, fade, hold);
+    const fight = new Fight(id, definition, player, arena, boss, fade, hold, music);
     fights.set(boss.uuid, fight);
     if (fade) {
         await fadeIn(player);

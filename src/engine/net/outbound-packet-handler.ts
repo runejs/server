@@ -173,10 +173,14 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public playQuickSong(songId: number, previousSongId: number): void {
+    /**
+     * Plays a jingle over the music. The client plays it for `lengthMs` and then goes back to the song it has been
+     * told to play; send the jingle's own length.
+     */
+    public playQuickSong(jingleId: number, lengthMs: number): void {
         const packet = new Packet(40);
-        packet.put(previousSongId, 'INT24');
-        packet.put(songId, 'SHORT');
+        packet.put(Math.min(Math.max(lengthMs, 0), 0xffffff), 'INT24');
+        packet.put(jingleId, 'SHORT');
 
         this.queue(packet);
     }

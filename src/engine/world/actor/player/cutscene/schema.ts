@@ -13,6 +13,8 @@ export const MAX_CUTSCENE_TICKS = 200;
 
 const Name = z.string().regex(/^[a-z0-9_]+$/, 'lower case letters, digits and underscores');
 const ConfigKey = z.string().regex(/^rs:[A-Za-z0-9_:]+$/, 'a config key such as rs:bucket');
+/** A song or jingle by key, as in data/music/songs.json: rs:lightwalk, rs:jingle_12, promises:my_song. */
+const SongKey = z.string().regex(/^[a-z0-9][a-z0-9_-]*:[a-z0-9_]+$/, 'a song key such as rs:lightwalk');
 const Tick = z.int().min(0).max(MAX_CUTSCENE_TICKS);
 const Byte = z.int().min(0).max(255);
 
@@ -214,7 +216,13 @@ export const WorldStep = z.union([
             endHeight: Byte.optional(),
         }),
     }),
-    z.strictObject({ at: Tick, jingle: z.int().min(0).max(65535) }),
+    /** A jingle over the music: a key (rs:jingle_<id> for the game's own) or the jingle archive's id. */
+    z.strictObject({ at: Tick, jingle: z.union([z.int().min(0).max(65535), SongKey]) }),
+    /**
+     * A song from here on, until the cutscene is over and a moment after, so a fight that follows can carry it on:
+     * the area's song comes back unless something else takes the music.
+     */
+    z.strictObject({ at: Tick, song: SongKey }),
     z.strictObject({ at: Tick, message: z.string().min(1).max(80) }),
     z.strictObject({ at: Tick, minimap: z.enum(['normal', 'locked', 'black']) }),
     z.strictObject({ at: Tick, tabs: z.enum(['shown', 'hidden']) }),

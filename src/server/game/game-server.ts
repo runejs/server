@@ -7,6 +7,7 @@ import { Filestore } from '@runejs/filestore';
 import { buildCache, referenceTableCrcs } from '@engine/cache/build-cache';
 import {
     itemMap,
+    songRegistry,
     itemRegistry,
     loadCoreConfigurations,
     itemAdditions,
@@ -69,6 +70,7 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         builtCacheDir,
         items: itemMap,
         registry: itemRegistry,
+        songs: songRegistry.added().map(song => ({ archive: song.archive, id: song.id, name: song.name, midi: songRegistry.midi(song)! })),
     });
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);
     saveItemRegistryIfDirty();

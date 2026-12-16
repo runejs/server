@@ -4,7 +4,7 @@ import { join, resolve } from 'path';
 import { isDeepStrictEqual } from 'util';
 import { loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
-import { buildCache } from './build-cache';
+import { buildCache, nameHash } from './build-cache';
 import { decodeItemFile } from './item-codec';
 import { Js5Store } from './js5';
 
@@ -98,6 +98,34 @@ describeWithCache('buildCache', () => {
                 .filter(key => !(key in changedOnPurpose));
             expect(source.size).toBe(9932);
             expect(differing).toEqual([]);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+    it('adds songs and jingles at their ids, the songs named, and rebuilds when one changes', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-music-'));
+        try {
+            const fresh = new ItemRegistry(registry.toJSON());
+            const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
+            const jingle = Js5Store.open(cacheDir).groupFiles(11, 12).get(0)!;
+            const songs = [
+                { archive: 'song' as const, id: 700, name: 'Bringer of War', midi },
+                { archive: 'jingle' as const, id: 300, name: 'A jingle', midi: jingle },
+            ];
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs }).changed).toBe(true);
+
+            const built = Js5Store.open(dir);
+            expect(built.groupFiles(6, 700).get(0)).toEqual(midi);
+            expect(built.groupFiles(11, 300).get(0)).toEqual(jingle);
+            const songTable = built.referenceTable(6);
+            expect(songTable.groups.get(700)!.nameHash).toBe(nameHash('bringer of war'));
+            // The game's own songs are untouched, names and all
+            expect(songTable.groups.get(74)!.nameHash).toBe(nameHash('lightwalk'));
+            expect(built.groupFiles(6, 74).get(0)).toEqual(Js5Store.open(cacheDir).groupFiles(6, 74).get(0));
+
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs }).changed).toBe(false);
+            const changed = [{ ...songs[0], midi: Buffer.concat([midi.subarray(0, midi.length - 1), Buffer.from([0])]) }];
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs: changed }).changed).toBe(true);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

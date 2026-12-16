@@ -8,6 +8,7 @@ import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold, HoldBreak } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
+import type { MusicHold } from '@engine/world/sound/player-music';
 import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
 import { type Direction, directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
@@ -32,6 +33,8 @@ export interface CutsceneOptions {
 const DARKNESS_STEPS = 4;
 // How long a walk may run over its distance when it has no budget of its own
 const WALK_GRACE_TICKS = 2;
+// How long a cutscene's song plays on after it ends, for a fight that follows it to take the music over seamlessly
+const MUSIC_LINGER_TICKS = 2;
 // Client cycles of 20 ms in a tick of 600
 const CYCLES_PER_TICK = 30;
 // How high a projectile flies when the step does not say, in units of 4 above the ground: about chest height
@@ -82,6 +85,8 @@ class CutsceneRun {
     private fading: 'in' | 'out' | null = null;
     private minimapChanged = false;
     private tabsHidden = false;
+    // The music a `song` step took, given back when the cutscene is over
+    private music: MusicHold | null = null;
 
     public constructor(
         private readonly player: Player,
@@ -363,7 +368,13 @@ class CutsceneRun {
         } else if ('projectile' in step) {
             this.fire(step.projectile);
         } else if ('jingle' in step) {
-            player.outgoingPackets.playQuickSong(step.jingle, player.savedMetadata['currentSongIdPlaying'] ?? 0);
+            player.music.jingle(typeof step.jingle === 'number' ? `rs:jingle_${step.jingle}` : step.jingle);
+        } else if ('song' in step) {
+            if (this.music) {
+                this.music.change(step.song);
+            } else {
+                this.music = player.music.hold(step.song);
+            }
         } else if ('message' in step) {
             player.sendMessage(step.message);
         } else if ('minimap' in step) {
@@ -527,6 +538,8 @@ class CutsceneRun {
         const last = player.position.copy();
 
         player.camera.reset();
+        this.music?.release({ lingerTicks: MUSIC_LINGER_TICKS });
+        this.music = null;
         if (this.minimapChanged) {
             player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
         }

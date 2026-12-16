@@ -229,12 +229,36 @@ export interface WalkResult {
     blockedBy?: { ref: string; name: string; at: Position; tilesFromTarget: number } | null;
 }
 
+export interface ClientMusic {
+    /** The song the server last asked for (-1 for none): the client plays it unless a jingle is playing. */
+    song: number;
+    /** The jingle playing over it, or -1. */
+    jingle: number;
+    jingleMsLeft: number;
+    volume: number;
+    /** Whether the client has a music player: only with a music recording, for a headless client. */
+    playerStarted: boolean;
+    playing: boolean;
+    recording: string | null;
+    /** The last song (archive 6) or jingle (archive 11) the player loaded, as the client's cache gave it. */
+    loaded: { archive: number; group: number; bytes: number; crc: number; loop: boolean } | null;
+}
+
 /**
  * What a player can do: look, read a menu, click. Served entirely by the client process, which has no access to
  * the server beyond the game connection itself.
  */
 export class PlayerChannel {
     public constructor(private readonly client: ClientProcess) {}
+
+    /**
+     * What the client's music system holds: the song and jingle it was told to play, whether its player is up and
+     * playing, and the last song or jingle it loaded from its cache.
+     */
+    public async music(): Promise<ClientMusic> {
+        const status = await this.client.call<{ music: ClientMusic }>('status');
+        return status.music;
+    }
 
     /**
      * A snapshot of everything the client currently models, out to `radius` tiles for scene entities.
