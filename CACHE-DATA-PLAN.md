@@ -663,7 +663,16 @@ What came out of building it:
   widens the range for the next.
 - `items fold-additions` refuses a key the files already define, and is run before `fold-edits`.
 - The harness gained `Scene.relog` (a server-side logout, the same client logs in again) and a placement that logs in
-  with a save the server wrote, for the restart. The harness cannot click inside the bank's containers, so the scene
+  with a save the server wrote, for the restart.
+- Mod namespaces (operator, 2026-12-16): an item made live is keyed `<namespace>:<slug>` (promises:hennings_whip),
+  apart from the game's rs: items. The namespace is a mod's, a content author or pack named like a GitHub account,
+  given outright to item_add (never taken from who is logged in or holds the item): lower case letters and digits,
+  `_` or `-` inside, never at either end (item files read `___` keys as comments); rs, dq and the harness's ref kinds
+  are reserved. The ledger records who made it (`by`) and when, apart from the key. The fold puts it in
+  `added/<namespace>.json`, where validate expects exactly that namespace's keys. Live edits work on it (only dq: is
+  refused). `item_rename` gives a live item a new key at the same ids, and the old key, the note's too, stays as an
+  alias: saves, ledger merges and `saves:migrate` (which now reads the canon's ledgers) resolve it. Quest, boss and
+  cutscene content still names rs: items only. Mods as packages are MODS-PLAN.md. The harness cannot click inside the bank's containers, so the scene
   sends the bank the item actions the client's clicks would, and reads what the client draws.
 
 The operator's ask: "we need support for those changes on the fly". Adding an `rs:` item takes a commit, a local build

@@ -1,9 +1,9 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { findItem, widgets } from '@engine/config/config-handler';
 import type { PlayerSave } from '@engine/world/actor/player/player-data';
-import { saveDirectory } from '@engine/world/actor/player/player-data';
+import { saveDirectory, savePlayerData } from '@engine/world/actor/player/player-data';
 import { cacheStale } from '@plugins/player/client-cache';
 import { handleAdminRequest } from '@server/admin/admin-server';
 import { builtCacheCrcs } from '@server/game/game-server';
@@ -21,10 +21,12 @@ afterAll(() => rmSync(canon, { recursive: true, force: true }));
 const styleTables = JSON.parse(readFileSync('data/config/combat-styles.json', 'utf8')) as Record<string, { widget: number }>;
 
 /**
- * A new static item made on a running server (phase 9b): the keeper's or operator's `item_add`, here the operator's
- * whip. A logged-in client sees it at once; it is given, wielded, banked and withdrawn as a note; a relog and a
- * restart keep it; the client's cache still matches the build all along; a live change to its special gives the
- * wielder the new combat tab; a client that cannot show it is turned away.
+ * A new item made on a running server (phase 9b): the keeper's or operator's `item_add`, here the operator's whip,
+ * keyed in a mod's namespace, apart from the game's rs: items. A logged-in client sees it at once;
+ * an admin's examine names its key; it is given, wielded, banked and withdrawn as a note; a relog and a restart keep
+ * it; the client's cache still matches the build all along; a live change to its special gives the wielder the new
+ * combat tab; a client that cannot show it is turned away. An item added before keys had namespaces (the host's
+ * rs:hennings_whip) is renamed into a namespace while held and wielded, and a save that names its old key still loads it.
  */
 describe('a static item added live', () => {
     const SEED = 43;
@@ -33,7 +35,8 @@ describe('a static item added live', () => {
     const PURPLE = (51 << 10) | (6 << 7) | 30;
     const GOLD = (8 << 10) | (7 << 7) | 70;
     const WHIP = {
-        key: 'rs:harness_whip',
+        namespace: 'harness',
+        slug: 'harness_whip',
         clone: 'rs:abyssal_whip',
         edit: {
             examine: "Henning's own whip. It hums with a faint purple glow.",
@@ -59,21 +62,35 @@ describe('a static item added live', () => {
         },
     };
 
+    /** The whip's key: its mod's namespace, and its slug. */
+    const KEY = 'harness:harness_whip';
+
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
     let saved: PlayerSave;
     const self = () => scene.world.findPlayer(scene.username)!;
-    const whip = () => findItem(WHIP.key)!;
+    const whip = () => findItem(KEY)!;
     const names = async () => (await player.look()).inventory.map(item => item.name);
     const combatTab = async () => (await player.look()).interfaces.tabs[0];
+    /** What the chatbox says after examining the first inventory slot. */
+    const examine = async (): Promise<string[]> => {
+        const before = (await player.look()).chat.length;
+        await player.click('item:0', 'Examine');
+        let lines: string[] = [];
+        for (let tick = 0; tick < 5 && lines.length < 2; tick++) {
+            await time.advance(1);
+            lines = (await player.look()).chat.slice(before).map(line => line.text);
+        }
+        return lines;
+    };
     const itemAction = (widget: { widgetId: number; containerId: number }, itemId: number, slot: number, option: string) =>
         self().actionPipeline.call('item_interaction', self(), itemId, slot, widget.widgetId, widget.containerId, option);
 
     describe('made while the player is logged in', () => {
         beforeAll(async () => {
             scene = await Scene.create({ seed: SEED });
-            scene.placePlayer({ at: AT, skills: { attack: 20 } });
+            scene.placePlayer({ at: AT, skills: { attack: 20 }, rights: 'admin' });
             ({ player, time } = await scene.begin());
             await time.advance(2);
         }, 180_000);
@@ -82,9 +99,20 @@ describe('a static item added live', () => {
             await scene.destroy();
         });
 
-        it('gets an id from the live range, and its note one too', async () => {
-            const result = (await handleAdminRequest({ op: 'item_add', ...WHIP })) as { errors: string[]; id: number; noteId: number };
+        it('is refused a key in a namespace the game keeps for itself', async () => {
+            const result = (await handleAdminRequest({ op: 'item_add', ...WHIP, namespace: 'rs' })) as { errors: string[] };
+            expect(result.errors.join()).toMatch(/not a namespace for items/);
+        });
+
+        it("gets its namespace's key, an id from the live range, and its note one too", async () => {
+            const result = (await handleAdminRequest({ op: 'item_add', ...WHIP, by: 'the harness' })) as {
+                errors: string[];
+                key: string;
+                id: number;
+                noteId: number;
+            };
             expect(result.errors).toEqual([]);
+            expect(result.key).toBe(KEY);
             expect(result.id).toBeGreaterThanOrEqual(20000);
             expect(result.noteId).toBe(result.id + 1);
             expect(whip().gameId).toBe(result.id);
@@ -92,9 +120,9 @@ describe('a static item added live', () => {
 
         it('is kept beside the canon, and nowhere in the item files', () => {
             const kept = JSON.parse(readFileSync(join(canon, 'item-additions.json'), 'utf8'));
-            expect(kept.ids[WHIP.key]).toBe(whip().gameId);
-            expect(kept.items[WHIP.key].file).toBe('equipment/whips.json');
-            expect(readFileSync('data/config/items/equipment/whips.json', 'utf8')).not.toContain(WHIP.key);
+            expect(kept.ids[KEY]).toBe(whip().gameId);
+            expect(kept.items[KEY]).toMatchObject({ file: 'added/harness.json', by: 'the harness' });
+            expect(readFileSync('data/config/items/equipment/whips.json', 'utf8')).not.toContain(KEY);
         });
 
         it('is drawn and named in the pack once given, with its own options', async () => {
@@ -103,6 +131,10 @@ describe('a static item added live', () => {
             await time.advance(2);
             expect(await names()).toEqual(['Hennings whip', 'Hennings whip']);
             expect((await player.menuFor('item:0')).options).toContain('Crack');
+        });
+
+        it("tells an admin who examines it the item's key", async () => {
+            expect(await examine()).toEqual(["Henning's own whip. It hums with a faint purple glow.", `Item: ${KEY}`]);
         });
 
         it('is wielded, with its own stats and the combat tab of the whip it was copied from', async () => {
@@ -145,7 +177,7 @@ describe('a static item added live', () => {
                 .flatMap(widget => widget.items ?? []);
             expect(drawn.map(item => item.name)).toContain('Hennings whip');
 
-            const note = findItem(`${WHIP.key}:noted`)!;
+            const note = findItem(`${KEY}:noted`)!;
             // The bank's note button, as the client's click sets it; the withdrawal runs on the next tick.
             self().settings.bankWithdrawNoteMode = 1;
             itemAction(widgets.bank.screenWidget, whip().gameId, self().bank.findIndex(whip().gameId), 'withdraw-1');
@@ -174,7 +206,7 @@ describe('a static item added live', () => {
             expect(self().getEquippedItem('main_hand')?.itemId).toBe(whip().gameId);
             expect(cacheStale(builtCacheCrcs, self().metadata.clientCacheCrcs)).toBe(false);
             saved = JSON.parse(readFileSync(join(saveDirectory(), `${scene.username}.json`), 'utf8'));
-            expect(saved.inventory.filter(Boolean)).toEqual([{ itemId: whip().gameId, amount: 1, key: WHIP.key }]);
+            expect(saved.inventory.filter(Boolean)).toEqual([{ itemId: whip().gameId, amount: 1, key: KEY }]);
         });
     });
 
@@ -202,7 +234,7 @@ describe('a static item added live', () => {
             const longsword = findItem('rs:dragon_longsword')!.equipmentData.weaponInfo!;
             const result = (await handleAdminRequest({
                 op: 'item_edit',
-                key: WHIP.key,
+                key: KEY,
                 edit: { equipment_data: { weapon_info: longsword } },
             })) as { errors: string[] };
             expect(result.errors).toEqual([]);
@@ -214,10 +246,92 @@ describe('a static item added live', () => {
         it('refuses an edit that names a special nobody performs', async () => {
             const result = (await handleAdminRequest({
                 op: 'item_edit',
-                key: WHIP.key,
+                key: KEY,
                 edit: { equipment_data: { weapon_info: { special_attack: { energy: 25, key: 'rs:no_such_special' } } } },
             })) as { errors: string[] };
             expect(result.errors.join()).toMatch(/no special attack the server has/);
+        });
+    });
+
+    describe('added before keys had namespaces, and renamed into one while held and wielded', () => {
+        /** As the host's rs:hennings_whip: a live item with an rs: key, made before item_add took a namespace. */
+        const OLD = 'rs:legacy_whip';
+        const NEW = 'harness:legacy_whip';
+        let id: number;
+        let oldSave: PlayerSave;
+
+        beforeAll(async () => {
+            const path = join(canon, 'item-additions.json');
+            const ledger = JSON.parse(readFileSync(path, 'utf8'));
+            id = ledger.next;
+            ledger.ids[OLD] = id;
+            ledger.ids[`${OLD}:noted`] = id + 1;
+            ledger.items[OLD] = { file: 'equipment/whips.json', config: ledger.items[KEY].config };
+            ledger.next = id + 2;
+            writeFileSync(path, JSON.stringify(ledger, null, 4));
+            scene = await Scene.create({ seed: SEED });
+            scene.placePlayer({ at: AT, skills: { attack: 20 }, rights: 'admin', inventory: [id], equipment: { main_hand: id } });
+            ({ player, time } = await scene.begin());
+            await time.advance(2);
+        }, 180_000);
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('is examined as its old key, and saved under it', async () => {
+            expect(await examine()).toEqual(["Henning's own whip. It hums with a faint purple glow.", `Item: ${OLD}`]);
+            savePlayerData(self());
+            oldSave = JSON.parse(readFileSync(join(saveDirectory(), `${scene.username}.json`), 'utf8'));
+            expect(oldSave.inventory.filter(Boolean)).toEqual([{ itemId: id, amount: 1, key: OLD }]);
+        });
+
+        it('takes its new key live: held and wielded at the same id, with the same stats, examined as the new key', async () => {
+            const result = (await handleAdminRequest({ op: 'item_rename', from: OLD, namespace: 'harness', slug: 'legacy_whip' })) as {
+                errors: string[];
+                key: string;
+                id: number;
+                noteId: number;
+            };
+            expect(result).toMatchObject({ errors: [], key: NEW, id, noteId: id + 1 });
+            await time.advance(2);
+            expect(findItem(OLD)).toBeNull();
+            expect(await names()).toEqual(['Hennings whip']);
+            expect(self().inventory.items.find(Boolean)?.itemId).toBe(id);
+            expect(self().getEquippedItem('main_hand')?.itemId).toBe(id);
+            expect(self().bonuses.offensive.slash).toBe(95);
+            expect(await examine()).toEqual(["Henning's own whip. It hums with a faint purple glow.", `Item: ${NEW}`]);
+            const kept = JSON.parse(readFileSync(join(canon, 'item-additions.json'), 'utf8'));
+            expect(kept.aliases).toMatchObject({ [OLD]: NEW, [`${OLD}:noted`]: `${NEW}:noted` });
+            expect(kept.items[NEW]).toMatchObject({ file: 'added/harness.json' });
+            expect(kept.items[OLD]).toBeUndefined();
+        });
+
+        it('is still there after a relog, and saved under its new key', async () => {
+            await scene.relog(time);
+            await time.advance(2);
+            expect(await names()).toEqual(['Hennings whip']);
+            expect(self().getEquippedItem('main_hand')?.itemId).toBe(id);
+            const save = JSON.parse(readFileSync(join(saveDirectory(), `${scene.username}.json`), 'utf8'));
+            expect(save.inventory.filter(Boolean)).toEqual([{ itemId: id, amount: 1, key: NEW }]);
+        });
+
+        describe('after a restart, from a save that still names the old key', () => {
+            beforeAll(async () => {
+                await scene.destroy();
+                scene = await Scene.create({ seed: SEED });
+                scene.placePlayer({ save: oldSave });
+                ({ player, time } = await scene.begin());
+                await time.advance(2);
+            }, 180_000);
+
+            it('loads the item it is now, held and wielded, and nothing is set aside', async () => {
+                expect(await names()).toEqual(['Hennings whip']);
+                expect(self().inventory.items.find(Boolean)?.itemId).toBe(id);
+                expect(self().getEquippedItem('main_hand')?.itemId).toBe(id);
+                expect(self().savedMetadata.unmappedItems).toBeUndefined();
+                expect(await examine()).toEqual(["Henning's own whip. It hums with a faint purple glow.", `Item: ${NEW}`]);
+            });
         });
     });
 });
