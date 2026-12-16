@@ -399,3 +399,41 @@ At M4 songs become a mod kind (MODS-PLAN section 4.1's "later" row). The move:
   - I'd take A: the mod then owns its music's use as well as its file.
 - **Cost:** small once M4's registries and per-part build exist: moving files, one registry entry, the binding, and
   pointing the build test and music scene at the mod. Nothing changes for players: same key, number and bytes.
+
+### The second soundbank, and room in the cache (2026-12-16)
+
+The operator found a fuller OSRS soundbank (Old_School_RuneScape.sf2, Polyphone, Jagex material like the first).
+Audited note by note against the 435 corpus (2,106,324 notes):
+
+| | first soundbank | candidate |
+|---|---|---|
+| stand-ins | 34,074 | 0 |
+| silent notes | 27,739 | 2,830 |
+| notes stretched 2 or more octaves | 91,214 | 44,385 |
+
+- **Repairs:** the client's four are all no-ops on the candidate (its own repair code returns the file
+  byte-identical).
+- **What it fixes:** the first soundbank's sparse brush, electronic and 808 kits silenced the drums of 29 songs and
+  8 jingles (Scape Main, the login music: 38%). Camelot's taiko was pitched three octaves up.
+- **What it lacks:** standard-kit keys 31-34 and 67.
+- **Song 700 for it:** v5, levels only, in `mordred_dark.py`. Merge it with the switch.
+- **The held drone:** its held notes die away within seconds (the first soundbank's do too, a little more slowly).
+  Re-striking held notes would restore it; that is an arrangement change, left for the operator's ear.
+
+**Cache headroom:** the client caps `main_file_cache.dat2` at 52,428,800 bytes. With the candidate soundbank (35
+groups, 16.0 MB stored) the host's dat2 is about 46.5 MB, so about 5.9 MB is left. Mods' cache data from M4 on
+(models, frames, sequences, maps, music, instrument overlays) needs that room. Before then:
+- **Raise the cap:** a client constant (`Signlink`'s 52,428,800), shipped in a release.
+- **Or slim the soundbank:** drop presets and samples no song uses (the audit knows which).
+
+### Kit fill (planned for the next client release)
+
+`SoundFontKits` fills only toms 45 and 50 from neighbours in the same kit. The general rule, GS-style, applies to
+every kit in bank 128:
+- **Standard kit:** a key it lacks comes from a neighbouring tom in the same kit (45, 50), else from the lowest-numbered
+  kit that has it (the candidate's keys 31-34 and 67).
+- **Every other kit:** a key it lacks comes from the standard kit, as Roland GS fills variation kits.
+- **Copied zones:** each is limited to its key and carries its source instrument's global generators, so it sounds
+  as in its own kit.
+- **Proof:** a harness probe plays single drum notes through the client's own installed soundbank, and a scene
+  checks every GM drum key 35-81 in the kits the songs select, with either soundbank.
