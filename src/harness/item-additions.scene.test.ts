@@ -22,11 +22,11 @@ const styleTables = JSON.parse(readFileSync('data/config/combat-styles.json', 'u
 
 /**
  * A new item made on a running server (phase 9b): the keeper's or operator's `item_add`, here the operator's whip,
- * made for an account and keyed in its namespace, apart from the game's rs: items. A logged-in client sees it at once;
+ * keyed in a mod's namespace, apart from the game's rs: items. A logged-in client sees it at once;
  * an admin's examine names its key; it is given, wielded, banked and withdrawn as a note; a relog and a restart keep
  * it; the client's cache still matches the build all along; a live change to its special gives the wielder the new
- * combat tab; a client that cannot show it is turned away. An item added before keys had owners (the host's
- * rs:hennings_whip) is renamed into one while held and wielded, and a save that names its old key still loads it.
+ * combat tab; a client that cannot show it is turned away. An item added before keys had namespaces (the host's
+ * rs:hennings_whip) is renamed into a namespace while held and wielded, and a save that names its old key still loads it.
  */
 describe('a static item added live', () => {
     const SEED = 43;
@@ -35,7 +35,7 @@ describe('a static item added live', () => {
     const PURPLE = (51 << 10) | (6 << 7) | 30;
     const GOLD = (8 << 10) | (7 << 7) | 70;
     const WHIP = {
-        owner: 'Harness Tester',
+        namespace: 'harness',
         slug: 'harness_whip',
         clone: 'rs:abyssal_whip',
         edit: {
@@ -62,8 +62,8 @@ describe('a static item added live', () => {
         },
     };
 
-    /** The whip's key: the owner's account as a namespace, and its slug. */
-    const KEY = 'harness_tester:harness_whip';
+    /** The whip's key: its mod's namespace, and its slug. */
+    const KEY = 'harness:harness_whip';
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -100,11 +100,11 @@ describe('a static item added live', () => {
         });
 
         it('is refused a key in a namespace the game keeps for itself', async () => {
-            const result = (await handleAdminRequest({ op: 'item_add', ...WHIP, owner: 'rs' })) as { errors: string[] };
-            expect(result.errors.join()).toMatch(/makes no namespace/);
+            const result = (await handleAdminRequest({ op: 'item_add', ...WHIP, namespace: 'rs' })) as { errors: string[] };
+            expect(result.errors.join()).toMatch(/not a namespace for items/);
         });
 
-        it("gets its owner's key, an id from the live range, and its note one too", async () => {
+        it("gets its namespace's key, an id from the live range, and its note one too", async () => {
             const result = (await handleAdminRequest({ op: 'item_add', ...WHIP, by: 'the harness' })) as {
                 errors: string[];
                 key: string;
@@ -121,7 +121,7 @@ describe('a static item added live', () => {
         it('is kept beside the canon, and nowhere in the item files', () => {
             const kept = JSON.parse(readFileSync(join(canon, 'item-additions.json'), 'utf8'));
             expect(kept.ids[KEY]).toBe(whip().gameId);
-            expect(kept.items[KEY]).toMatchObject({ file: 'added/harness_tester.json', owner: 'Harness Tester', by: 'the harness' });
+            expect(kept.items[KEY]).toMatchObject({ file: 'added/harness.json', by: 'the harness' });
             expect(readFileSync('data/config/items/equipment/whips.json', 'utf8')).not.toContain(KEY);
         });
 
@@ -253,10 +253,10 @@ describe('a static item added live', () => {
         });
     });
 
-    describe('added before keys had owners, and renamed into one while held and wielded', () => {
-        /** As the host's rs:hennings_whip: a live item with an rs: key, made before item_add took an owner. */
+    describe('added before keys had namespaces, and renamed into one while held and wielded', () => {
+        /** As the host's rs:hennings_whip: a live item with an rs: key, made before item_add took a namespace. */
         const OLD = 'rs:legacy_whip';
-        const NEW = 'harness_tester:legacy_whip';
+        const NEW = 'harness:legacy_whip';
         let id: number;
         let oldSave: PlayerSave;
 
@@ -287,7 +287,7 @@ describe('a static item added live', () => {
         });
 
         it('takes its new key live: held and wielded at the same id, with the same stats, examined as the new key', async () => {
-            const result = (await handleAdminRequest({ op: 'item_rename', from: OLD, owner: 'Harness Tester', slug: 'legacy_whip' })) as {
+            const result = (await handleAdminRequest({ op: 'item_rename', from: OLD, namespace: 'harness', slug: 'legacy_whip' })) as {
                 errors: string[];
                 key: string;
                 id: number;
@@ -303,7 +303,7 @@ describe('a static item added live', () => {
             expect(await examine()).toEqual(["Henning's own whip. It hums with a faint purple glow.", `Item: ${NEW}`]);
             const kept = JSON.parse(readFileSync(join(canon, 'item-additions.json'), 'utf8'));
             expect(kept.aliases).toMatchObject({ [OLD]: NEW, [`${OLD}:noted`]: `${NEW}:noted` });
-            expect(kept.items[NEW]).toMatchObject({ file: 'added/harness_tester.json', owner: 'Harness Tester' });
+            expect(kept.items[NEW]).toMatchObject({ file: 'added/harness.json' });
             expect(kept.items[OLD]).toBeUndefined();
         });
 

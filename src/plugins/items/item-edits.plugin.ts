@@ -97,8 +97,9 @@ registerAdminOp('item_edit_remove', request =>
 registerAdminOp('item_edits', () => itemEdits?.all() ?? {});
 
 /**
- * Adds an item live, `<owner's namespace>:<slug>` (promises:hennings_whip), apart from the game's own rs: items: { owner,
- * slug, clone, edit?, by? } copies an item and lays `edit` over the copy, { owner, slug, config, by? } takes a full item
+ * Adds an item live, `<namespace>:<slug>` (promises:hennings_whip), in a mod's namespace apart from the game's own rs:
+ * items: { namespace, slug, clone, edit?, by? } copies an item and lays `edit` over the copy, { namespace, slug,
+ * config, by? } takes a full item
  * config. It gets an id from the live range, can be given, worn, banked and saved at once, and stays live-only
  * (item-additions.json) until someone folds it into the files (added/<namespace>.json).
  */
@@ -115,7 +116,7 @@ registerAdminOp('item_add', request =>
             items: itemMap,
             modelCount: cacheModelCount(),
         });
-        const { key } = additionKey(String(request.owner ?? ''), String(request.slug ?? ''));
+        const { key } = additionKey(String(request.namespace ?? ''), String(request.slug ?? ''));
         if (!addition || !key) {
             return { errors };
         }
@@ -138,9 +139,9 @@ registerAdminOp('item_add', request =>
 );
 
 /**
- * Gives an item added live a new key, as `<owner's namespace>:<slug>`: { from, owner, slug }. Its ids stay, so whoever
+ * Gives an item added live a new key, as `<namespace>:<slug>`: { from, namespace, slug }. Its ids stay, so whoever
  * holds it keeps it; its old key, and its note's, become aliases, so a save that names them still loads it. Its edit
- * moves with it. For an item added before keys were namespaced (rs:hennings_whip), or made for the wrong account.
+ * moves with it. For an item added before keys were namespaced (rs:hennings_whip), or put in the wrong namespace.
  */
 registerAdminOp('item_rename', request =>
     liveItemChange(async () => {
@@ -150,7 +151,7 @@ registerAdminOp('item_rename', request =>
         itemAdditions.reload();
         const from = text(request, 'from');
         const entry = itemAdditions.all()[from];
-        const { key: to, error } = additionKey(String(request.owner ?? ''), String(request.slug ?? ''));
+        const { key: to, error } = additionKey(String(request.namespace ?? ''), String(request.slug ?? ''));
         const errors = [
             ...(entry ? [] : [`${from} is not an item added live and not folded`]),
             ...(error ? [error] : []),
@@ -161,8 +162,7 @@ registerAdminOp('item_rename', request =>
         if (errors.length || !to) {
             return { errors };
         }
-        const owner = String(request.owner);
-        itemAdditions.rename(from, to, { ...entry, file: additionFile(keyNamespace(to)), owner });
+        itemAdditions.rename(from, to, { ...entry, file: additionFile(keyNamespace(to)) });
         itemEdits?.rename(from, to);
         const changed = await reloadItems();
         return { errors: [], from, key: to, id: itemMap[to]?.gameId, noteId: itemMap[`${to}${NOTED_SUFFIX}`]?.gameId, changed };

@@ -19,9 +19,7 @@ export interface ItemAddition {
     /** The file under data/config/items the fold puts it in: `added/<namespace>.json`. */
     file: string;
     config: ItemConfiguration;
-    /** The account it was made by or for, as given; its key's namespace is made from it. */
-    owner?: string;
-    /** Who made it (the keeper, the operator), when the request said. */
+    /** Who made it (the keeper, the operator, an author), when the request said: a record, never part of the key. */
     by?: string;
     /** When it was made, ISO 8601. */
     created?: string;
@@ -230,41 +228,39 @@ export class ItemAdditions {
 
 /**
  * Key namespaces the code gives a meaning of its own: the game's items (`rs:`), quest items (`dq:`), and the kinds of
- * thing the harness names (`item:0`, `npc:…`). An account whose name makes one of them cannot own live items.
+ * thing the harness names (`item:0`, `npc:…`). No mod may use one.
  */
 export const RESERVED_NAMESPACES = ['rs', 'dq', 'item', 'npc', 'object', 'ground', 'widget', 'player'];
 /** An item's own part of a live key, its slug: snake case, without a `:suffix` (variations, notes and stack sizes). */
 const SLUG_PATTERN = /^[a-z0-9_]+$/;
-/** A namespace: an account name made into a key part. Not starting with `_`: item files read `___` keys as comments. */
-const NAMESPACE_PATTERN = /^[a-z0-9][a-z0-9_]*$/;
+/**
+ * A namespace: lower case letters and digits, with `_` or `-` inside (as a GitHub account, `promises`, or a pack's
+ * name). Never at either end: item files read `___` keys as comments.
+ */
+const NAMESPACE_PATTERN = /^[a-z0-9](?:[a-z0-9_-]{0,37}[a-z0-9])?$/;
 const MAX_NAME_LENGTH = 40;
 
 /**
- * The key namespace for an account: its name lowercased, with a space, or anything else a key part cannot hold, as
- * `_` (as the client's base-37 names do, where "a b" and "a_b" are one name). `hattifnatth_` stays as it is, and `1`
- * is `1`. Null when the name makes no namespace, or a reserved one.
+ * Whether `namespace` is one a mod (a content author or pack, named like a GitHub account) may key its items with: a
+ * plain lowercase key part, taken as given, and not reserved.
  */
-export const ownerNamespace = (account: string): string | null => {
-    const namespace = (account ?? '')
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9_]/g, '_');
-    return NAMESPACE_PATTERN.test(namespace) && !RESERVED_NAMESPACES.includes(namespace) ? namespace : null;
-};
+export const isModNamespace = (namespace: string): boolean =>
+    NAMESPACE_PATTERN.test(namespace ?? '') && !RESERVED_NAMESPACES.includes(namespace);
 
-/** Where the fold puts an owner's items: a file of their own, never a native item's. */
+/** Where the fold puts a namespace's items: a file of their own, never a native item's. */
 export const additionFile = (namespace: string): string => `added/${namespace}.json`;
 
 /** The namespace of a key (`promises` of `promises:hennings_whip`). */
 export const keyNamespace = (key: string): string => key.slice(0, Math.max(0, key.indexOf(':')));
 
 /**
- * What `item_add` asks for: the item `<owner's namespace>:<slug>`, made as a copy of `clone` with `edit` laid over it,
- * or from a full `config`. `by` says who made it, for the ledger.
+ * What `item_add` asks for: the item `<namespace>:<slug>`, made as a copy of `clone` with `edit` laid over it, or from
+ * a full `config`. The namespace is the mod's (`promises`), given outright, never taken from who is logged in or holds
+ * the item. `by` says who made it, for the ledger.
  */
 export interface AdditionRequest {
-    owner: string;
-    /** The key's own part, snake case: owner `promises` and slug `hennings_whip` make `promises:hennings_whip`. */
+    namespace: string;
+    /** The key's own part, snake case: namespace `promises` and slug `hennings_whip` make `promises:hennings_whip`. */
     slug: string;
     clone?: string;
     config?: ItemConfiguration;
@@ -272,13 +268,14 @@ export interface AdditionRequest {
     by?: string;
 }
 
-/** The key `request` asks for, or why it makes none. */
-export const additionKey = (owner: string, slug: string): { key: string | null; error?: string } => {
-    const namespace = ownerNamespace(owner);
-    if (!namespace) {
+/** The key a namespace and a slug make, or why they make none. */
+export const additionKey = (namespace: string, slug: string): { key: string | null; error?: string } => {
+    if (!isModNamespace(namespace)) {
         return {
             key: null,
-            error: `"${owner}" makes no namespace for items: an account name, not one of ${RESERVED_NAMESPACES.join(', ')}, not starting with _`,
+            error:
+                `"${namespace}" is not a namespace for items: lower case letters and digits, with _ or - inside, ` +
+                `and not one of ${RESERVED_NAMESPACES.join(', ')}`,
         };
     }
     if (!SLUG_PATTERN.test(slug ?? '')) {
@@ -323,7 +320,7 @@ export const prepareAddition = (
 ): { addition: ItemAddition | null; errors: string[] } => {
     const errors: string[] = [];
     const { clone, config, edit } = request;
-    const { key, error } = additionKey(request.owner, request.slug);
+    const { key, error } = additionKey(request.namespace, request.slug);
     if (!key) {
         errors.push(error!);
     } else if (context.registered(key) || context.registered(`${key}${NOTED_SUFFIX}`) || context.additions.aliases()[key] !== undefined) {
@@ -373,7 +370,6 @@ export const prepareAddition = (
     const addition: ItemAddition = {
         file: additionFile(keyNamespace(key)),
         config: made,
-        owner: request.owner,
         ...(request.by ? { by: request.by } : {}),
         created: new Date().toISOString(),
     };

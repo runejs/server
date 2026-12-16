@@ -1,5 +1,5 @@
 import { NOTE_TEMPLATE_KEY } from '@engine/config/item-cache-config';
-import { additionFile, keyNamespace, ownerNamespace } from '@engine/config/item-additions';
+import { additionFile, isModNamespace, keyNamespace } from '@engine/config/item-additions';
 import type { EquipmentSlot, EquipmentType, ItemConfiguration } from '@engine/config/item-config';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
@@ -80,15 +80,13 @@ const SKILL_NAMES: Record<SkillName, true> = {
 export const KEY_PATTERN = /^rs:[a-z0-9_]+(:[a-z0-9_]+)*$/;
 
 /**
- * Whether `key` is an item added live and folded into its owner's file (`added/<namespace>.json` holds
+ * Whether `key` is an item added live and folded into its namespace's file (`added/<namespace>.json` holds
  * `<namespace>:…` keys, and only those).
  */
-export const isFoldedOwnerKey = (key: string, file: string): boolean => {
+export const isFoldedNamespaceKey = (key: string, file: string): boolean => {
     const namespace = keyNamespace(key);
     return (
-        ownerNamespace(namespace) === namespace &&
-        file === additionFile(namespace) &&
-        /^[a-z0-9_]+(:[a-z0-9_]+)*$/.test(key.slice(namespace.length + 1))
+        isModNamespace(namespace) && file === additionFile(namespace) && /^[a-z0-9_]+(:[a-z0-9_]+)*$/.test(key.slice(namespace.length + 1))
     );
 };
 
@@ -115,11 +113,11 @@ export const validateScan = (scan: ScanResult, registry: RegistryView, combatSty
     const hasTemplate = keys.has(NOTE_TEMPLATE_KEY);
 
     for (const { key, file, config } of scan.items) {
-        if (!KEY_PATTERN.test(key) && !isFoldedOwnerKey(key, file)) {
+        if (!KEY_PATTERN.test(key) && !isFoldedNamespaceKey(key, file)) {
             warning(
                 file,
                 key,
-                'Keys are rs: followed by lower-case snake case, with :suffix segments; an item added live is <owner>: in added/<owner>.json.',
+                'Keys are rs: followed by lower-case snake case, with :suffix segments; an item added live is <namespace>: in added/<namespace>.json.',
             );
         }
         if (!config.cache && !config.variations?.length) {
