@@ -81,6 +81,18 @@ describe('the JS5 store', () => {
         }
     });
 
+    it("writes bzip2 only where compressjs's encoder round-trips, else gzip: index 0's reference table with one more group breaks it", () => {
+        // Index 0's table with a group 1341 added, as a mod's frame group adds it: compressjs's bzip2 corrupts it
+        const reference = decodeReferenceTable(decodeContainer(store.read(255, 0)!).data);
+        reference.groups.set(1341, { crc: 1, version: 1, children: [{ id: 0 }, { id: 3 }] });
+        const table = encodeReferenceTable(reference);
+        const container = decodeContainer(encodeContainer(table, 1));
+        expect(container.data).toEqual(table);
+        expect(container.compression).toBe(2);
+        const small = decodeContainer(store.read(255, 2)!).data;
+        expect(decodeContainer(encodeContainer(small, 1))).toMatchObject({ compression: 1, data: small });
+    });
+
     it('compresses a container that decompresses to the same data', () => {
         const { data, version } = decodeContainer(store.read(ITEM_INDEX, ITEM_GROUP)!);
         const again = decodeContainer(encodeContainer(data, 1, version));

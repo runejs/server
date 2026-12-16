@@ -27,6 +27,12 @@ export interface GameServerConfig {
     /** The mods that load, by namespace. Unset: every mod in `modsDir`. Disabling one is leaving it out. */
     mods?: string[];
     /**
+     * The format the cache build writes the sequences' group (config group 12) in: '435' (the default) keeps the 435
+     * cache's, which every 435 client reads; 'newer' re-encodes them in the format OSRS's take, and lets mods bring
+     * sequences, and only a client whose release reads it (MODS-PLAN.md 4.6) can play them.
+     */
+    sequenceFormat?: '435' | 'newer';
+    /**
      * The game's soundbank (an SF2 made from OSRS's instrument patches), served to clients as cache archive 13 for their
      * own synthesizer. Jagex's file: kept outside git, a path on each server. Unset, or no file there: no archive 13,
      * and clients play music through the system's MIDI device, as the 435 client did.

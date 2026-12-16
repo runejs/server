@@ -10,6 +10,9 @@ import { logger } from '@runejs/common';
 import { ItemConfig, encodeItemFile } from './item-codec';
 import { NpcDefinition, encodeNpcFile } from './npc-codec';
 import { ObjectDefinition, encodeObjectFile } from './object-codec';
+import { SequenceDefinition, type SequenceFormat, decodeSequenceFile, encodeSequenceFile } from './sequence-codec';
+import type { KindRegistry } from '@engine/config/kind-registries';
+import type { ModCacheGroups } from '@engine/mods/cache-files';
 import { Js5Store, containerCrc, encodeGroupFiles } from './js5';
 
 /**
@@ -42,6 +45,13 @@ export interface BuildCacheOptions {
      * 6. The 435 objects go in byte for byte; without any defined, group 6 stays the source cache's.
      */
     objects?: { definitions: Map<number, ObjectDefinition>; registry: ObjectRegistry };
+    /**
+     * Mods' raw cache files, numbered (MODS-PLAN.md 4.3): models, framemaps and frame groups each a group of their own,
+     * and sequences, which need group 12 in the newer format. `sequenceFormat` is the format group 12 is built in:
+     * '435' (the default, the 435 client's) leaves it as the source cache has it and refuses a mod's sequences;
+     * 'newer', with the client release that reads it, re-encodes the 435's and adds the mods'.
+     */
+    modCache?: { groups: ModCacheGroups; sequences: KindRegistry; sequenceFormat: SequenceFormat };
 }
 
 export interface BuiltSong {
@@ -78,6 +88,8 @@ export interface BuildStamp {
     npcs?: string;
     /** What the object group hashes to; absent when the build kept the source cache's. */
     objects?: string;
+    /** What the mods' raw files and the sequence group hash to; absent when the build wrote none. */
+    modCache?: string;
 }
 
 const ITEM_INDEX = 2;
@@ -85,6 +97,12 @@ const ITEM_GROUP = 10;
 const NPC_INDEX = 2;
 const NPC_GROUP = 9;
 const OBJECT_GROUP = 6;
+const SEQUENCE_GROUP = 12;
+const FRAME_INDEX = 0;
+const FRAMEMAP_INDEX = 1;
+const MODEL_INDEX = 7;
+/** A mod's model, framemap or frame group: its CRC, not its version, tells a client it changed. */
+const MOD_GROUP_VERSION = 1;
 const SONG_INDEX = 6;
 const JINGLE_INDEX = 11;
 // An added song's group version. The client tells a changed song by its CRC, which the reference table carries.
@@ -204,11 +222,54 @@ export const soundbankGroups = (soundbank: Buffer): Buffer[] => {
 const hashBytes = (bytes: Buffer | undefined): string | undefined => (bytes ? createHash('sha1').update(bytes).digest('hex') : undefined);
 
 /** The item archive always; the song and jingle archives when songs or jingles are added to them. */
-export const builtArchives = (songs: BuiltSong[] = []): number[] => [
+export const builtArchives = (songs: BuiltSong[] = [], modCache?: ModCacheGroups): number[] => [
+    ...(modCache?.frames.size ? [FRAME_INDEX] : []),
+    ...(modCache?.framemaps.size ? [FRAMEMAP_INDEX] : []),
     ITEM_INDEX,
     ...(songs.some(song => song.archive === 'song') ? [SONG_INDEX] : []),
+    ...(modCache?.models.size ? [MODEL_INDEX] : []),
     ...(songs.some(song => song.archive === 'jingle') ? [JINGLE_INDEX] : []),
 ];
+
+/**
+ * Group 12 in the newer sequence format: every 435 sequence re-encoded (losslessly, sequence-codec.test) and each
+ * mod's at its registered id, up to the highest.
+ */
+export const encodeSequenceGroup = (
+    nativeFiles: Map<number, Buffer>,
+    modSequences: Map<number, SequenceDefinition>,
+    registry: KindRegistry,
+): { files: Buffer[]; hash: string } => {
+    const files: Buffer[] = [];
+    const end = Math.max(registry.idEnd, nativeFiles.size, ...[...modSequences.keys()].map(id => id + 1));
+    for (let id = 0; id < end; id++) {
+        const native = nativeFiles.get(id);
+        const sequence =
+            modSequences.get(id) ??
+            (native ? decodeSequenceFile(id, native, '435') : Object.assign(new SequenceDefinition(), { gameId: id }));
+        files.push(encodeSequenceFile(sequence, 'newer'));
+    }
+    return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
+};
+
+/** One digest over the mods' raw groups and the sequence format, for the build stamp. */
+const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefined => {
+    if (!modCache) {
+        return undefined;
+    }
+    const { groups, sequenceFormat } = modCache;
+    if (!groups.models.size && !groups.framemaps.size && !groups.frames.size && !groups.sequences.size && sequenceFormat === '435') {
+        return undefined;
+    }
+    const digest = createHash('sha1').update(sequenceFormat);
+    const ordered = <T>(map: Map<number, T>) => [...map].sort((a, b) => a[0] - b[0]);
+    for (const [id, model] of ordered(groups.models)) digest.update(`m${id}:`).update(model);
+    for (const [id, framemap] of ordered(groups.framemaps)) digest.update(`fm${id}:`).update(framemap);
+    for (const [id, frames] of ordered(groups.frames))
+        for (const [file, frame] of ordered(frames)) digest.update(`f${id}/${file}:`).update(frame);
+    for (const [id, sequence] of ordered(groups.sequences)) digest.update(`s${id}:`).update(encodeSequenceFile(sequence, 'newer'));
+    return digest.digest('hex');
+};
 
 /**
  * An added song may not take a group the source cache already has (it would silently replace one of the game's
@@ -264,7 +325,22 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
                   Js5Store.open(options.sourceCacheDir).groupFiles(2, OBJECT_GROUP),
               )
             : undefined;
-    const archives = builtArchives(options.songs);
+    const archives = builtArchives(options.songs, options.modCache?.groups);
+    const modCacheHash = hashModCache(options.modCache);
+    if (options.modCache?.groups.sequences.size && options.modCache.sequenceFormat === '435') {
+        throw new Error(
+            "A mod brings sequences, which need group 12 in the newer format: set the server config's sequenceFormat to " +
+                "'newer' with the client release that reads it.",
+        );
+    }
+    const sequenceGroup =
+        options.modCache?.sequenceFormat === 'newer'
+            ? encodeSequenceGroup(
+                  Js5Store.open(options.sourceCacheDir).groupFiles(2, SEQUENCE_GROUP),
+                  options.modCache.groups.sequences,
+                  options.modCache.sequences,
+              )
+            : undefined;
     const stamp = readBuildStamp(builtCacheDir);
     if (
         stamp &&
@@ -275,6 +351,8 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         stamp.npcs === npcGroup?.hash &&
         (!npcGroup || options.npcs!.registry.hash.npcs === npcGroup.hash) &&
         stamp.objects === objectGroup?.hash &&
+        stamp.modCache === modCacheHash &&
+        (!sequenceGroup || options.modCache!.sequences.hash.sequences === sequenceGroup.hash) &&
         (!objectGroup || options.objects!.registry.hash.objects === objectGroup.hash)
     ) {
         return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
@@ -283,6 +361,9 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     const version = groupVersion('item group', registry, 'items', hash, 'data/config/item-registry.json');
     const npcVersion =
         npcGroup && groupVersion('NPC group', options.npcs!.registry, 'npcs', npcGroup.hash, 'data/config/npc-registry.json');
+    const sequenceVersion =
+        sequenceGroup &&
+        groupVersion('sequence group', options.modCache!.sequences, 'sequences', sequenceGroup.hash, 'data/config/registry/sequences.json');
     const objectVersion =
         objectGroup &&
         groupVersion('object group', options.objects!.registry, 'objects', objectGroup.hash, 'data/config/object-registry.json');
@@ -295,6 +376,22 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     }
     if (objectGroup) {
         store.replaceGroup(NPC_INDEX, OBJECT_GROUP, objectGroup.files, objectVersion!, 1);
+    }
+    if (sequenceGroup) {
+        store.replaceGroup(NPC_INDEX, SEQUENCE_GROUP, sequenceGroup.files, sequenceVersion!, 1);
+    }
+    // A mod's models, framemaps and frame groups are groups of their own; the CRC tells a client one changed.
+    const modGroups = options.modCache?.groups;
+    const writeAll = (index: number, groups: Map<number, Buffer[] | Map<number, Buffer>>) =>
+        groups.size &&
+        store.replaceGroups(
+            index,
+            [...groups].map(([groupId, files]) => ({ groupId, files, version: MOD_GROUP_VERSION, compression: GZIP })),
+        );
+    if (modGroups) {
+        writeAll(MODEL_INDEX, new Map([...modGroups.models].map(([id, model]) => [id, [model]])));
+        writeAll(FRAMEMAP_INDEX, new Map([...modGroups.framemaps].map(([id, framemap]) => [id, [framemap]])));
+        writeAll(FRAME_INDEX, modGroups.frames);
     }
     for (const song of options.songs ?? []) {
         if (song.archive === 'song') {
@@ -336,6 +433,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         ...(soundbank ? { soundbank } : {}),
         ...(npcGroup ? { npcs: npcGroup.hash } : {}),
         ...(objectGroup ? { objects: objectGroup.hash } : {}),
+        ...(modCacheHash ? { modCache: modCacheHash } : {}),
     };
     writeFileSync(join(builtCacheDir, BUILD_STAMP_FILE), `${JSON.stringify(written, null, 4)}\n`);
 
@@ -347,6 +445,12 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     }
     if (objectGroup && options.objects!.registry.hash.objects !== objectGroup.hash) {
         options.objects!.registry.setBuild('objects', objectVersion!, objectGroup.hash);
+    }
+    if (sequenceGroup && options.modCache!.sequences.hash.sequences !== sequenceGroup.hash) {
+        options.modCache!.sequences.setBuild('sequences', sequenceVersion!, sequenceGroup.hash);
+    }
+    for (const [namespace, bytes] of Object.entries(options.modCache?.groups.bytes ?? {})) {
+        logger.info(`The mod ${namespace}'s raw cache files: ${bytes} bytes before compression.`);
     }
     logger.info(
         `Built the item cache: ${itemCount} ids, group version ${version}` +

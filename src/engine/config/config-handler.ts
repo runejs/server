@@ -15,6 +15,8 @@ import { ItemRegistry, LIVE_STATIC_ITEM_IDS, registryOptionsFromEnv } from '@eng
 import { NpcRegistry, npcRegistryOptionsFromEnv } from '@engine/config/npc-registry';
 import { ObjectRegistry, objectRegistryOptionsFromEnv } from '@engine/config/object-registry';
 import { loadObjectConfigurations } from '@engine/config/object-config';
+import { CACHE_KINDS, type CacheKind, KindRegistry, kindRegistryOptionsFromEnv, kindRegistryPath } from '@engine/config/kind-registries';
+import { type ModCacheFiles, type ModCacheGroups, numberModCacheFiles, readModCacheFiles } from '@engine/mods/cache-files';
 import { NATIVE_OBJECT_PREFIX } from '@engine/config/object-cache-config';
 import { type ObjectDefinition, decodeObjectFile, objectConfigFromDefinition } from '@engine/cache/object-codec';
 import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
@@ -256,6 +258,20 @@ let nativeObjectFiles = new Map<number, Buffer>();
 const NATIVE_OBJECT_GROUP = 6;
 const objectRegistryPath = (): string => dataPath('config', 'object-registry.json');
 
+/** The registries of models, frame groups, framemaps and sequences (MODS-PLAN.md 4.1). */
+export let kindRegistries: Record<CacheKind, KindRegistry>;
+/** Every mod's raw cache files, numbered and their references rewritten: what the build writes for them. */
+export let modCacheGroups: ModCacheGroups = { models: new Map(), framemaps: new Map(), frames: new Map(), sequences: new Map(), bytes: {} };
+
+export function saveKindRegistriesIfDirty(): void {
+    for (const registry of Object.values(kindRegistries ?? {})) {
+        if (registry.dirty && !registry.shuffled) {
+            registry.save(kindRegistryPath(dataPath(), registry.cacheKind));
+            logger.info(`Saved ${kindRegistryPath(dataPath(), registry.cacheKind)}.`);
+        }
+    }
+}
+
 export function saveObjectRegistryIfDirty(): void {
     if (objectRegistry?.dirty && !objectRegistry.shuffled) {
         objectRegistry.save(objectRegistryPath());
@@ -405,6 +421,22 @@ export async function loadGameConfigurations(): Promise<void> {
     objectDefinitions = objects.definitions;
     objectIds = objects.ids;
     nativeObjectFiles = Js5Store.open(serverConfig?.cacheDir || 'cache').groupFiles(2, NATIVE_OBJECT_GROUP);
+
+    // Mods' raw cache files, numbered by the kinds' registries (MODS-PLAN.md 4.1 - 4.5)
+    kindRegistries = Object.fromEntries(
+        (Object.keys(CACHE_KINDS) as CacheKind[]).map(kind => [
+            kind,
+            KindRegistry.load(kindRegistryPath(dataPath(), kind), kind, kindRegistryOptionsFromEnv()),
+        ]),
+    ) as Record<CacheKind, KindRegistry>;
+    modCacheGroups = numberModCacheFiles(
+        activeMods
+            .filter(mod => mod.manifest.includes.cache)
+            .map(readModCacheFiles)
+            .filter((files): files is ModCacheFiles => files !== null),
+        kindRegistries,
+    );
+    saveKindRegistriesIfDirty();
 
     logger.info(
         `Loaded ${musicRegions.length} music regions, ${Object.keys(itemMap).length} items, ${itemSpawns.length} item spawns, ` +

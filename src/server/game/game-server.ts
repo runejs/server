@@ -21,6 +21,9 @@ import {
     npcRegistry,
     objectDefinitions,
     objectRegistry,
+    kindRegistries,
+    modCacheGroups,
+    saveKindRegistriesIfDirty,
     saveObjectRegistryIfDirty,
     xteaRegions,
 } from '@engine/config/config-handler';
@@ -97,12 +100,14 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         soundbank: readSoundbank(serverConfig.soundbankPath),
         npcs: { definitions: npcDefinitions, registry: npcRegistry },
         objects: { definitions: objectDefinitions, registry: objectRegistry },
+        modCache: { groups: modCacheGroups, sequences: kindRegistries.sequences, sequenceFormat: serverConfig.sequenceFormat ?? '435' },
     });
     builtArchives = built.archives;
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);
     saveItemRegistryIfDirty();
     saveNpcRegistryIfDirty();
     saveObjectRegistryIfDirty();
+    saveKindRegistriesIfDirty();
     // Live edits and additions are laid over the items after the build, which encodes only committed config: clients
     // are sent them, and their cache still matches the build. (On a first start the item-edits plugin opens them.)
     if (itemEdits || itemAdditions) {
