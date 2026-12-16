@@ -1,3 +1,5 @@
 {
-    "mars_bringer_of_war": { "name": "Bringer of War", "archive": "song" }
+    "mars_bringer_of_war": { "name": "Bringer of War", "archive": "song" },
+    "oppi_fjellet_dark": { "name": "Oppi fjellet (Dark)", "archive": "song" },
+    "oppi_fjellet_black": { "name": "Oppi fjellet (Black)", "archive": "song" }
 }

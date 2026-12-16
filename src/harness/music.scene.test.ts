@@ -304,3 +304,54 @@ const soundbank = process.env.RUNEJS_MUSIC_SOUNDBANK;
         expect(samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0)).toBeGreaterThan(1000);
     });
 });
+
+/**
+ * The songs the promises mod keeps for later, with nothing in the game playing them: ::song plays each by its key, and
+ * the client loads it from its cache, the mod's MIDI byte for byte.
+ */
+describeWithMusic('songs a mod keeps, played by ::song', () => {
+    useMusicClient();
+    const KEYS = ['promises:oppi_fjellet_dark', 'promises:oppi_fjellet_black'];
+
+    let scene: Scene;
+    let recordingDir: string;
+    const heard: Array<{ key: string; id: number; bytes: number; crc: number; music: ClientMusic }> = [];
+
+    beforeAll(async () => {
+        recordingDir = mkdtempSync(join(tmpdir(), 'runejs-mod-songs-'));
+        scene = await Scene.create({ seed: 439, musicRecording: join(recordingDir, 'mod-songs.wav') });
+        // ::song is an admin's command
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, rights: 'admin' });
+        const { player, time } = await scene.begin();
+        await time.advance(3);
+        for (const key of KEYS) {
+            const song = findSong(key)!;
+            const midi = readFileSync(song.file!);
+            await player.say(`::song ${key}`);
+            await time.advance(3);
+            heard.push({ key, id: song.id, bytes: midi.length, crc: crc32(midi), music: await player.music() });
+        }
+    }, 600_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+        if (recordingDir) {
+            rmSync(recordingDir, { recursive: true, force: true });
+        }
+    });
+
+    it('knows both songs by their keys and names, at ids of their own', () => {
+        expect(findSong('promises:oppi_fjellet_dark')).toMatchObject({ name: 'Oppi fjellet (Dark)', archive: 'song' });
+        expect(findSong('promises:oppi_fjellet_black')).toMatchObject({ name: 'Oppi fjellet (Black)', archive: 'song' });
+        const ids = heard.map(song => song.id);
+        expect(new Set([...ids, findSong('promises:mars_bringer_of_war')!.id]).size).toBe(3);
+    });
+
+    it("plays each through ::song, loaded from the client's cache byte for byte", () => {
+        for (const song of heard) {
+            expect([song.key, song.music.song]).toEqual([song.key, song.id]);
+            expect(song.music.loaded).toMatchObject({ archive: 6, group: song.id, bytes: song.bytes, crc: song.crc });
+            expect(song.music.playing).toBe(true);
+        }
+    });
+});
