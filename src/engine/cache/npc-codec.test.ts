@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'util';
 import { Js5Store } from './js5';
-import { decodeNpcFile, encodeNpcFile } from './npc-codec';
+import { Filestore } from '@runejs/filestore';
+import { decodeNpcFile, encodeNpcFile, npcConfigFromDefinition } from './npc-codec';
 
 describe('the NPC codec', () => {
     const files = Js5Store.open('cache').groupFiles(2, 9);
@@ -24,5 +25,19 @@ describe('the NPC codec', () => {
         // shorter, never longer.
         const longer = [...files].filter(([id, file]) => encodeNpcFile(decodeNpcFile(id, file)).length > file.length).map(([id]) => id);
         expect(longer).toEqual([]);
+    });
+
+    it('gives the server what @runejs/filestore gave it, for every 435 NPC', () => {
+        const filestore = new Filestore('cache', { xteas: {} });
+        const differing = [...files]
+            .filter(
+                ([id, file]) =>
+                    !isDeepStrictEqual(
+                        { ...npcConfigFromDefinition(decodeNpcFile(id, file)) },
+                        { ...filestore.configStore.npcStore.getNpc(id) },
+                    ),
+            )
+            .map(([id]) => id);
+        expect(differing).toEqual([]);
     });
 });

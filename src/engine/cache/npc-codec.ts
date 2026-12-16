@@ -1,4 +1,5 @@
 import { ByteBuffer } from '@runejs/common';
+import { NpcConfig } from '@runejs/filestore';
 
 /*
  * The 435 NPC definition codec (config group 9), mirroring the client's ActorDefinitionLoader opcode for opcode.
@@ -215,4 +216,76 @@ export const decodeNpcFile = (gameId: number, file: Buffer): NpcDefinition => {
         }
     }
     return npc;
+};
+
+/**
+ * What the server has always read of an NPC (@runejs/filestore's NpcConfig), from a definition: the same fields, with
+ * the same names and the same quirks, so nothing that reads an NPC changes when its definition comes from config
+ * instead of the cache. Opcode 17's turns are `turnAround`, `turnRight` and `turnLeft` there; opcodes 15 and 16,
+ * colours, ambient and contrast are not kept; a "Hidden" option is none.
+ */
+export const npcConfigFromDefinition = (npc: NpcDefinition): NpcConfig => {
+    const config = new NpcConfig();
+    config.gameId = npc.gameId;
+    if (npc.models) {
+        config.model.models = [...npc.models];
+    }
+    if (npc.headModels) {
+        config.model.headModels = [...npc.headModels];
+    }
+    if (npc.name !== undefined) {
+        config.name = npc.name;
+    }
+    if (npc.size !== undefined) {
+        config.rendering.boundary = npc.size;
+    }
+    if (npc.standAnimation !== undefined) {
+        config.animations.stand = npc.standAnimation;
+    }
+    if (npc.walkAnimation !== undefined) {
+        config.animations.walk = npc.walkAnimation;
+    }
+    if (npc.turnAroundAnimation !== undefined) {
+        config.animations.turnAround = npc.turnAroundAnimation;
+    }
+    if (npc.turnRightQuarterAnimation !== undefined) {
+        config.animations.turnRight = npc.turnRightQuarterAnimation;
+    }
+    if (npc.turnLeftQuarterAnimation !== undefined) {
+        config.animations.turnLeft = npc.turnLeftQuarterAnimation;
+    }
+    if (npc.options) {
+        // NpcConfig types its options as strings, but has always held null for a slot with none
+        config.options = npc.options.map(option => (option === null || option.toLowerCase() === 'hidden' ? null : option)) as string[];
+    }
+    if (npc.hiddenOnMinimap) {
+        config.minimapVisible = false;
+    }
+    if (npc.combatLevel !== undefined) {
+        config.combatLevel = npc.combatLevel;
+    }
+    if (npc.scaleX !== undefined) {
+        config.rendering.sizeX = npc.scaleX;
+    }
+    if (npc.scaleY !== undefined) {
+        config.rendering.sizeY = npc.scaleY;
+    }
+    if (npc.renderPriority) {
+        config.rendering.renderPriority = true;
+    }
+    if (npc.headIcon !== undefined) {
+        config.headIcon = npc.headIcon;
+    }
+    if (npc.turnSpeed !== undefined) {
+        config.turnDegrees = npc.turnSpeed;
+    }
+    if (npc.transforms) {
+        config.varbitId = npc.transforms.varbit;
+        config.settingId = npc.transforms.varp;
+        config.childrenIds = [...npc.transforms.children];
+    }
+    if (npc.unclickable) {
+        config.clickable = false;
+    }
+    return config;
 };
