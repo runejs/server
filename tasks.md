@@ -41,3 +41,14 @@ what a player notices first. Each task lists the evidence, the cause where known
 - [x] `placePlayer({ quests })` seeds quest progress into the save, so a scene can start mid- or post-quest.
 - [ ] `time_advance` in live mode returns every observation since the previous call, not just the window; document
   or add a `since` option.
+
+## Music
+
+- [ ] **Backlog: find a complete OSRS soundfont.** The live one is the operator's `Old_School_RuneScape.sf2`
+      (Polyphone, Rodolfo Ruiz-Velasco), on the host at `/opt/runejs/config/soundbank.sf2`, served as cache archive 13.
+      It has all 128 GM programs and its kits in bank 128, but the standard kit lacks keys 31-34 and 67 (sticks, square
+      click, metronome click and bell, high agogo): 2,830 silent notes in 44 songs and jingles (jingle 71 12%, In
+      Between 7%, Incantation 5.5%, Al-Kharid 5%). A font whose standard kit has those keys, and is otherwise as complete,
+      would replace it server-side only (no client release). Until then the client's kit fill (rune-js-music, next
+      client release) borrows them from the same font's kit 9. Its guitars (29/30) sound like a frog; a real
+      distorted guitar would come from a mod overlay (MUSIC-PLAN.md, Future). Keep the font out of git.
