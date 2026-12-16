@@ -37,9 +37,11 @@ TREM, RHYTHM, BASS, BRASS, PAD, CHOIR, ORGAN, LEAD_LAYER, TIMP, DRUMS, RHYTHM_LA
 # None keeps the channel's own in LEVELS. The operator chose tremolo strings with a low saw lead over the soundbank's
 # guitars (which sounded "like a frog"), and synth brass on synth bass for the rhythm; the levels put each pair where
 # v3's guitars sat in the mix, section by section. Other sounds can be tried from the command line (--lead, --rhythm).
+# The levels are set for the Old_School_RuneScape soundbank (v5): channel by channel, each sits where it sat through
+# the first soundbank (v4, in the history). Its held notes die away sooner, so the opening drone is quieter.
 SOUNDS = {
-    'lead': [(44, 'held', 1.0, 127), (81, 'tremolo', 0.7, 127)],
-    'rhythm': [(62, 64), (38, 64)],
+    'lead': [(44, 'held', 1.0, 121), (81, 'tremolo', 0.7, 127)],
+    'rhythm': [(62, 60), (38, 79)],
 }
 PROGRAMS = {
     BASS: 33,  # Electric Bass (finger): the drone
@@ -50,8 +52,8 @@ PROGRAMS = {
     TIMP: 47,  # Timpani: Holst's opening ostinato
 }
 # Levels through the game soundbank (see the client's MusicSoundbank), and MASTER to sit as loud as the game's music
-LEVELS = {TREM: 92, LEAD_LAYER: 92, RHYTHM: 96, RHYTHM_LAYER: 96, BASS: 100, BRASS: 104, PAD: 84, CHOIR: 104, ORGAN: 100, TIMP: 104, DRUMS: 100}
-MASTER = 1.0
+LEVELS = {TREM: 92, LEAD_LAYER: 92, RHYTHM: 96, RHYTHM_LAYER: 96, BASS: 120, BRASS: 104, PAD: 80, CHOIR: 89, ORGAN: 91, TIMP: 105, DRUMS: 95}
+MASTER = 0.97
 PANS = {TREM: 76, LEAD_LAYER: 84, RHYTHM: 40, RHYTHM_LAYER: 48, BASS: 64, BRASS: 58, PAD: 64, CHOIR: 70, ORGAN: 52, TIMP: 64, DRUMS: 64}
 REVERB = {TREM: 70, LEAD_LAYER: 70, RHYTHM: 40, RHYTHM_LAYER: 40, BASS: 30, BRASS: 60, PAD: 110, CHOIR: 110, ORGAN: 100, TIMP: 70, DRUMS: 60}
 

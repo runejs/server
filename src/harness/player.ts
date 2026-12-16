@@ -229,6 +229,13 @@ export interface WalkResult {
     blockedBy?: { ref: string; name: string; at: Position; tilesFromTarget: number } | null;
 }
 
+/** A note for the soundbank probe: a program on a channel (channel 9 plays drum kits) and a key. */
+export interface SoundbankNote {
+    channel: number;
+    program: number;
+    key: number;
+}
+
 export interface ClientMusic {
     /** The song the server last asked for (-1 for none): the client plays it unless a jingle is playing. */
     song: number;
@@ -266,6 +273,15 @@ export class PlayerChannel {
     public async music(): Promise<ClientMusic> {
         const status = await this.client.call<{ music: ClientMusic }>('status');
         return status.music;
+    }
+
+    /**
+     * Single notes played through the soundbank the client's music uses, each alone at velocity 100, with every repair
+     * the client made to it: each note's RMS over its first 0.3 s. Needs a client playing a game soundbank.
+     */
+    public async soundbankProbe(notes: SoundbankNote[]): Promise<Array<SoundbankNote & { rms: number }>> {
+        const answer = await this.client.call<{ notes: Array<SoundbankNote & { rms: number }> }>('soundbank_probe', { notes });
+        return answer.notes;
     }
 
     /**
