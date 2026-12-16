@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'util';
 import { Js5Store } from './js5';
-import { decodeObjectFile, encodeObjectFile } from './object-codec';
+import { Filestore } from '@runejs/filestore';
+import { decodeObjectFile, encodeObjectFile, objectConfigFromDefinition } from './object-codec';
 
 describe('the object codec', () => {
     const files = Js5Store.open('cache').groupFiles(2, 6);
@@ -22,5 +23,19 @@ describe('the object codec', () => {
             .filter(([id, file]) => encodeObjectFile(decodeObjectFile(id, file)).length > file.length)
             .map(([id]) => id);
         expect(longer).toEqual([]);
+    });
+
+    it('gives the server what @runejs/filestore gave it, for every 435 object', () => {
+        const filestore = new Filestore('cache', { xteas: {} });
+        const differing = [...files]
+            .filter(
+                ([id, file]) =>
+                    !isDeepStrictEqual(
+                        { ...objectConfigFromDefinition(decodeObjectFile(id, file)) },
+                        { ...filestore.configStore.objectStore.getObject(id) },
+                    ),
+            )
+            .map(([id]) => id);
+        expect(differing).toEqual([]);
     });
 });

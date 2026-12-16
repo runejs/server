@@ -1,4 +1,5 @@
 import { ByteBuffer } from '@runejs/common';
+import { ObjectConfig } from '@runejs/filestore';
 
 /*
  * The 435 object definition codec (config group 6), mirroring the client's GameObjectDefinitionLoader opcode for opcode.
@@ -274,4 +275,116 @@ export const decodeObjectFile = (gameId: number, file: Buffer): ObjectDefinition
         }
     }
     return object;
+};
+
+/**
+ * What the server has always read of an object (@runejs/filestore's ObjectConfig), from a definition: the same fields,
+ * names and quirks, so nothing that reads an object changes when its definition comes from config. Opcode 18 sets
+ * `walkable` false (and leaves `nonWalkable` as it was); opcodes 19 and 75 are true for a 1; the decor displacement
+ * and the sounds are not kept; contrast is multiplied by 5; a "Hidden" option is none.
+ */
+export const objectConfigFromDefinition = (object: ObjectDefinition): ObjectConfig => {
+    const config = new ObjectConfig();
+    const rendering = config.rendering as ObjectConfig['rendering'] & Record<string, unknown>;
+    config.gameId = object.gameId;
+    if (object.typedModels) {
+        rendering.objectModels = object.typedModels.map(([model]) => model);
+        rendering.objectModelTypes = object.typedModels.map(([, type]) => type);
+    } else if (object.models) {
+        rendering.objectModels = [...object.models];
+        // ObjectConfig types the model types as a list, but has always held null for models of every type
+        (rendering as Record<string, unknown>).objectModelTypes = null;
+    }
+    if (object.name !== undefined) {
+        config.name = object.name;
+    }
+    if (object.sizeX !== undefined) {
+        rendering.sizeX = object.sizeX;
+    }
+    if (object.sizeY !== undefined) {
+        rendering.sizeY = object.sizeY;
+    }
+    if (object.notSolid) {
+        config.solid = false;
+    }
+    if (object.notBlocking) {
+        config.walkable = false;
+    }
+    if (object.interactive !== undefined) {
+        config.hasOptions = object.interactive === 1;
+    }
+    if (object.adjustToTerrain) {
+        rendering.adjustToTerrain = true;
+    }
+    if (object.nonFlatShading) {
+        rendering.nonFlatShading = true;
+    }
+    if (object.wall) {
+        config.wall = true;
+    }
+    if (object.animation !== undefined) {
+        rendering.animationId = object.animation === 0xffff ? -1 : object.animation;
+    }
+    if (object.ambient !== undefined) {
+        rendering.ambient = object.ambient;
+    }
+    if (object.contrast !== undefined) {
+        rendering.contrast = 5 * object.contrast;
+    }
+    if (object.options) {
+        // ObjectConfig types its options as strings, but has always held null for a slot with none
+        config.options = object.options.map(option => (option === null || option.toLowerCase() === 'hidden' ? null : option)) as string[];
+    }
+    if (object.colours) {
+        rendering.recolorToFind = object.colours.map(([from]) => from);
+        rendering.recolorToReplace = object.colours.map(([, to]) => to);
+    }
+    if (object.mapIcon !== undefined) {
+        config.icon = object.mapIcon;
+    }
+    if (object.mirrored) {
+        rendering.rotated = true;
+    }
+    if (object.noShadow) {
+        rendering.castsShadow = false;
+    }
+    if (object.scaleX !== undefined) {
+        rendering.modelSizeX = object.scaleX;
+    }
+    if (object.scaleHeight !== undefined) {
+        rendering.modelSizeHeight = object.scaleHeight;
+    }
+    if (object.scaleY !== undefined) {
+        rendering.modelSizeY = object.scaleY;
+    }
+    if (object.mapScene !== undefined) {
+        rendering.mapSceneID = object.mapScene;
+    }
+    if (object.blockingMask !== undefined) {
+        rendering.face = object.blockingMask;
+    }
+    if (object.offsetX !== undefined) {
+        rendering.translateX = object.offsetX;
+    }
+    if (object.offsetHeight !== undefined) {
+        rendering.translateY = object.offsetHeight;
+    }
+    if (object.offsetY !== undefined) {
+        rendering.translateLevel = object.offsetY;
+    }
+    if (object.obstructsGround) {
+        rendering.obstructsGround = true;
+    }
+    if (object.hollow) {
+        rendering.hollow = true;
+    }
+    if (object.supportsItems !== undefined) {
+        config.supportsItems = object.supportsItems === 1;
+    }
+    if (object.transforms) {
+        config.varbitId = object.transforms.varbit;
+        config.configId = object.transforms.varp;
+        config.configChangeDest = [...object.transforms.children];
+    }
+    return config;
 };
