@@ -1,0 +1,82 @@
+import { cpSync, mkdtempSync, rmSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
+import { activeMods, findItem, shopMap } from '@engine/config/config-handler';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * Mods as packages (MODS-PLAN.md, M1), with the two mods in src/harness/mods: harness_pack brings an item, a spawn
+ * and a hook; harness_addon depends on it, sells its item in a shop of its own and hooks it too. The server loads
+ * them in dependency order, the client draws the pack's item from the cache the server built, the spawn lies on the
+ * ground, and both mods' hooks answer the item's options.
+ */
+describe('mods', () => {
+    const SEED = 51;
+    /** Lumbridge, beside the pack's spawn at 3223, 3218. */
+    const AT = { x: 3222, y: 3218 };
+    // The mods' items get registry ids: a copy of the data, so the checked-in registry is never written.
+    const dataDir = mkdtempSync(join(tmpdir(), 'runejs-mods-data-'));
+    cpSync('data', dataDir, { recursive: true });
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const charm = () => findItem('harness_pack:lucky_charm')!;
+
+    /** What the chatbox says after `act`, within a few ticks. */
+    const said = async (act: () => Promise<unknown>): Promise<string[]> => {
+        const before = (await player.look()).chat.length;
+        await act();
+        let lines: string[] = [];
+        for (let tick = 0; tick < 5 && lines.length === 0; tick++) {
+            await time.advance(1);
+            lines = (await player.look()).chat.slice(before).map(line => line.text);
+        }
+        return lines;
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED, dataDir, builtCacheDir: join(dataDir, 'build'), modsDir: 'src/harness/mods' });
+        scene.placePlayer({ at: AT, inventory: [charm().gameId, charm().gameId] });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+        rmSync(dataDir, { recursive: true, force: true });
+    });
+
+    it('load in dependency order', () => {
+        expect(activeMods.map(mod => `${mod.namespace} ${mod.manifest.version}`)).toEqual(['harness_pack 1.2.0', 'harness_addon 1.0.0']);
+    });
+
+    it("give the pack's item an id, and the client draws it from the built cache", async () => {
+        expect(charm().gameId).toBeGreaterThan(0);
+        const look = await player.look();
+        expect(look.inventory.map(item => [item.id, item.name])).toEqual([
+            [charm().gameId, 'Lucky charm'],
+            [charm().gameId, 'Lucky charm'],
+        ]);
+        expect((await player.menuFor('item:0')).options).toContain('Rub');
+    });
+
+    it("lay the pack's spawn on the ground", async () => {
+        const ground = (await player.look()).groundItems.map(item => [item.name, item.at.x, item.at.y]);
+        expect(ground).toContainEqual(['Lucky charm', 3223, 3218]);
+    });
+
+    it("answer the item's options with both mods' hooks", async () => {
+        expect(await said(() => player.click('item:0', 'Rub'))).toContain('The charm hums.');
+        expect(await said(() => player.click('item:1', 'Admire'))).toContain('The charm stall would buy that back.');
+    });
+
+    it("open the addon's shop, stocked with the pack's item", () => {
+        expect(shopMap['harness_addon:charm_stall']?.name).toBe('Charm stall');
+        expect(shopMap['harness_addon:charm_stall']?.originalStock).toEqual([
+            { itemKey: 'harness_pack:lucky_charm', amount: 5, restock: 60 },
+        ]);
+    });
+});

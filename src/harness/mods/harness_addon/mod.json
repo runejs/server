@@ -1,0 +1,9 @@
+{
+    "namespace": "harness_addon",
+    "description": "A stall that sells the harness pack's charm",
+    "version": "1.0.0",
+    "author": "rune-js-cache-data",
+    "depends_on": { "harness_pack": "^1.2.0" },
+    "collides": ["stall:lumbridge"],
+    "includes": { "configs": true, "hooks": true, "cache": false }
+}

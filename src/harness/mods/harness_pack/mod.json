@@ -1,0 +1,7 @@
+{
+    "namespace": "harness_pack",
+    "description": "A lucky charm, where the harness can find it",
+    "version": "1.2.0",
+    "author": "rune-js-cache-data",
+    "includes": { "configs": true, "hooks": true, "cache": false }
+}

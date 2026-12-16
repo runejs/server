@@ -35,6 +35,8 @@ export interface SceneOptions {
      * Where this scene's cache is built. Defaults to the shared `.harness/build`.
      */
     builtCacheDir?: string;
+    /** A folder of mods the scene's server loads (its config's `modsDir`); see `HarnessWorldOptions.modsDir`. */
+    modsDir?: string;
     /**
      * Which cache the client starts with. `built` (the default) copies the cache the server built, so the client
      * downloads nothing. `source` gives it the unbuilt source cache, so it has to notice the rebuilt item group
@@ -107,6 +109,7 @@ export class Scene {
             log: options.log,
             dataDir: options.dataDir,
             builtCacheDir: options.builtCacheDir,
+            modsDir: options.modsDir,
         });
         if (options.hour !== undefined) {
             worldClock.setHour(options.hour);

@@ -7,6 +7,8 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
 import type { ItemConfig } from '@engine/cache/item-codec';
 import { loadConfigurationFiles } from '@runejs/common/fs';
+import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
+import { ModError } from '@engine/mods/manifest';
 import _ from 'lodash';
 
 export type WeaponStyle =
@@ -339,6 +341,7 @@ export async function loadItemConfigurations(
     registry: ItemRegistry,
     overlay: Record<string, ItemEdit> = {},
     additions: Record<string, ItemConfiguration> = {},
+    mods: ModSource[] = [],
 ): Promise<LoadedItems> {
     const itemIds: { [key: number]: string } = {};
     const items: { [key: string]: ItemDetails } = {};
@@ -358,6 +361,43 @@ export async function loadItemConfigurations(
             }
         });
     });
+
+    // Each mod's items, in load order: its own keys only, never one the game or another mod already defines, and its
+    // presets named only from the namespaces it may see.
+    const problems: string[] = [];
+    for (const source of mods) {
+        for (const itemConfigs of await loadConfigurationFiles<ItemConfiguration>(source.dir)) {
+            for (const [key, config] of Object.entries(itemConfigs)) {
+                if (isCommentKey(key)) {
+                    continue;
+                }
+                if (key === 'presets') {
+                    for (const presetKey of Object.keys(config as ItemPresetConfiguration)) {
+                        const problem = definedKeyProblem(source, presetKey, 'its item presets');
+                        problem ? problems.push(problem) : (itemPresets[presetKey] = (config as ItemPresetConfiguration)[presetKey]);
+                    }
+                    continue;
+                }
+                const problem =
+                    definedKeyProblem(source, key, 'its items') ??
+                    (itemConfigurations[key] ? `${source.namespace} defines ${key}, which is already an item` : null);
+                if (problem) {
+                    problems.push(problem);
+                    continue;
+                }
+                for (const preset of [(config as ItemConfiguration).extends ?? []].flat()) {
+                    const named = namedKeyProblem(source, preset, `${key}'s extends`);
+                    if (named) {
+                        problems.push(named);
+                    }
+                }
+                itemConfigurations[key] = config as ItemConfiguration;
+            }
+        }
+    }
+    if (problems.length) {
+        throw new ModError(problems);
+    }
 
     for (const [key, config] of Object.entries(additions)) {
         itemConfigurations[key] ??= config;

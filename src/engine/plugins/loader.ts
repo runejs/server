@@ -1,6 +1,9 @@
 import type { ActionType } from '@engine/action/action-pipeline';
 import { type ActionHook, sortActionHooks } from '@engine/action/hook/action-hook';
+import { join } from 'path';
+import { activeMods } from '@engine/config/config-handler';
 import { loadPluginFiles } from '@engine/plugins/content-plugin';
+import { serverConfig } from '@server/game/game-server';
 import { Quest } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
 
@@ -33,7 +36,10 @@ export let questMap: PluginQuestMap = {};
 export async function loadPlugins(): Promise<void> {
     actionHookMap = {};
     questMap = {};
-    const plugins = await loadPluginFiles();
+    const plugins = await loadPluginFiles(
+        activeMods.filter(mod => mod.manifest.includes.hooks),
+        serverConfig?.modsBuildDir || join('dist', 'mods'),
+    );
 
     const pluginActionHookList = plugins?.filter(plugin => !!plugin?.hooks)?.map(plugin => plugin.hooks);
 

@@ -1,0 +1,14 @@
+{
+    "harness_pack:lucky_charm": {
+        "examine": "It feels lucky.",
+        "tradable": true,
+        "weight": 0.01,
+        "cache": {
+            "name": "Lucky charm",
+            "value": 7,
+            "inventory_options": [null, "Rub", "Admire", null, "Drop"],
+            "model": { "inventory": 2462, "zoom": 990, "rotation_x": 260, "rotation_y": 96, "offset_x": -3, "offset_y": -235 },
+            "colours": [[10171, 22464]]
+        }
+    }
+}

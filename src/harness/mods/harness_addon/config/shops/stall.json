@@ -1,0 +1,6 @@
+{
+    "harness_addon:charm_stall": {
+        "name": "Charm stall",
+        "stock": [{ "itemKey": "harness_pack:lucky_charm", "amount": 5, "restock": 60 }]
+    }
+}

@@ -28,6 +28,8 @@ import { loadShopConfigurations } from '@engine/config/shop-config';
 import { questMap } from '@engine/plugins/loader';
 import type { Quest } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
+import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
+import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
 import type { ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { filestore, serverConfig } from '@server/game/game-server';
@@ -164,7 +166,7 @@ export const loadLiveItems = async (change: LiveItemChange = {}): Promise<Loaded
     }
     const configs = Object.fromEntries(Object.entries(additions).map(([key, addition]) => [key, addition.config]));
     try {
-        return await loadItemConfigurations(dataPath('config', 'items'), registry, edits, configs);
+        return await loadItemConfigurations(dataPath('config', 'items'), registry, edits, configs, modSources(activeMods, 'items'));
     } catch (error) {
         throw new Error(`The items could not be read again: ${(error as Error).message}`);
     }
@@ -227,6 +229,11 @@ export const cacheModelCount = (): number => {
 const MODEL_INDEX = 7;
 export let itemRegistry: ItemRegistry;
 
+/** The mods that loaded, in load order (none until the configs load). */
+export let activeMods: Mod[] = [];
+/** Where mods are, when the server config names no `modsDir`. */
+const DEFAULT_MODS_DIR = 'mods';
+
 const itemRegistryPath = (): string => dataPath('config', 'item-registry.json');
 export let objectMap: { [key: number]: ObjectConfig };
 export let itemPresetMap: ItemPresetConfiguration;
@@ -261,11 +268,23 @@ export function saveItemRegistryIfDirty(): void {
 export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
+    // The mods first: which load and in what order, or why the server refuses to start (MODS-PLAN.md).
+    activeMods = loadMods(serverConfig?.modsDir || DEFAULT_MODS_DIR, serverConfig?.mods);
+    if (activeMods.length) {
+        logger.info(`Mods, in load order: ${activeMods.map(mod => `${mod.namespace} ${mod.manifest.version}`).join(', ')}.`);
+    }
+
     // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
     itemRegistry = ItemRegistry.load(itemRegistryPath(), registryOptionsFromEnv());
     useItemRegistry(itemRegistry);
     const registered = itemRegistry.size;
-    const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations(dataPath('config', 'items'), itemRegistry);
+    const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations(
+        dataPath('config', 'items'),
+        itemRegistry,
+        {},
+        {},
+        modSources(activeMods, 'items'),
+    );
     if (itemRegistry.size !== registered) {
         logger.info(`Assigned ids to ${itemRegistry.size - registered} new items.`);
     }
@@ -298,6 +317,34 @@ export async function loadGameConfigurations(): Promise<void> {
     itemSpawns = await loadItemSpawnConfigurations(dataPath('config', 'item-spawns'));
 
     shopMap = await loadShopConfigurations(dataPath('config', 'shops'));
+
+    // The mods' spawns and shops, after the game's: each names only what it may see, and a shop is in its own namespace.
+    const problems: string[] = [];
+    for (const source of modSources(activeMods, 'npc-spawns')) {
+        for (const spawn of await loadNpcSpawnConfigurations(source.dir)) {
+            const problem = namedKeyProblem(source, spawn.npcKey, 'its NPC spawns');
+            problem ? problems.push(problem) : npcSpawns.push(spawn);
+        }
+    }
+    for (const source of modSources(activeMods, 'item-spawns')) {
+        for (const spawn of await loadItemSpawnConfigurations(source.dir)) {
+            const problem = namedKeyProblem(source, spawn.itemKey, 'its item spawns');
+            problem ? problems.push(problem) : itemSpawns.push(spawn);
+        }
+    }
+    for (const source of modSources(activeMods, 'shops')) {
+        for (const [key, shop] of Object.entries(await loadShopConfigurations(source.dir))) {
+            const shopProblems = [
+                definedKeyProblem(source, key, 'its shops'),
+                shopMap[key] ? `${source.namespace} defines the shop ${key}, which is already a shop` : null,
+                ...shop.originalStock.map(stock => namedKeyProblem(source, stock.itemKey, `the shop ${key}'s stock`)),
+            ].filter((problem): problem is string => problem !== null);
+            shopProblems.length ? problems.push(...shopProblems) : (shopMap[key] = shop);
+        }
+    }
+    if (problems.length) {
+        throw new ModError(problems);
+    }
 
     objectMap = {};
 

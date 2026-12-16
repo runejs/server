@@ -43,6 +43,11 @@ export interface HarnessWorldOptions {
      * unchanged config rebuilds nothing.
      */
     builtCacheDir?: string;
+    /**
+     * The server config's `modsDir`: a folder of mods to load. Unset: the checkout's `mods/`, which has none. A world
+     * with mods that add items should also have a `dataDir` and a `builtCacheDir` of its own.
+     */
+    modsDir?: string;
 }
 
 export interface HarnessWorld {
@@ -161,6 +166,7 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         checkCredentials: true,
         showWelcome: false,
         tutorialEnabled: false,
+        ...(options.modsDir ? { modsDir: resolve(options.modsDir) } : {}),
     };
     writeFileSync(join(configDir, 'server-config.json'), JSON.stringify(config, null, 4));
     copyFileSync(join(SERVER_ROOT, 'config', 'file-names.properties'), join(configDir, 'file-names.properties'));

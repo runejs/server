@@ -333,7 +333,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 
 | Phase | What | Exit |
 |---|---|---|
-| M1 | Packages: mod.json, enable list, order, collisions, namespaced configs for items, spawns, shops; hooks per mod | two small mods, one depending on the other; every refusal in section 3 with its message; a scene with a mod's item and hook |
+| M1 (built) | Packages: mod.json, enable list, order, collisions, namespaced configs for items, spawns, shops; hooks per mod | two small mods, one depending on the other; every refusal in section 3 with its message; a scene with a mod's item and hook |
 | M2 = CACHE-DATA 10 | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
 | M3 = CACHE-DATA 11 | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
 | M4 | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
@@ -343,6 +343,28 @@ in a scene); the stale notice fires once for a client started before the mod, an
 
 Music joins at M4 as one more kind, from rune-js-music's step. Interfaces, spot anims and sounds come when a mod
 needs them.
+
+### As built: M1 (packages)
+
+- `src/engine/mods/manifest.ts` reads and checks every `mod.json` (zod), and orders and refuses as section 3 says,
+  every reason at once (`ModError`). Versions and ranges are a small module of our own (`1.2.3`, `^`, `~`, `>=`,
+  `*`), not a dependency on npm's semver, which the server only has transitively.
+- Configs: items (with presets), item spawns, NPC spawns and shops from each mod's `config/`, after the game's, with
+  the key checks of section 3 (`src/engine/mods/content.ts`). Phase 10/11's NPCs and objects join in M2 and M3.
+- Hooks: `npm run build` ends with `node dist/tools/mods-build.js`, which compiles `mods/<ns>/hooks/**.ts` into
+  `dist/mods/<ns>/hooks` as if they sat there already, so their `@engine/…` imports resolve to the compiled engine
+  (swc rewrites aliases relative to the file). A server running from source (jest) loads a mod's `.plugin.ts`
+  directly, so its hooks share the server's modules. A mod's plugin ids must be in its namespace. `tsc` checks mods'
+  hooks with the server.
+- The engine runs only the highest-priority hook for an action unless it says `multi`: a mod's hook for an option the
+  game already handles (Drop) never runs. Mod authors hook their own items' own options, or mark `multi`.
+- The `mod.key(...)` context of section 3 is not built: hooks name their keys outright (`findItem('gwd:…')`), and the
+  namespace check on plugin ids is what keeps them apart. Built when a mod needs it.
+- Deploy: the host image copies `mods/` (manifests, configs and the importer's cache data); `deploy.sh` syncs it.
+  `.gitignore` keeps `mods/*/cache/`, `mods/*/imported/` and `mods/*/imported.json` out of git.
+- Exit: unit tests for every refusal and the order; the build tool's output loading the compiled engine; scene
+  `mods` (two fixture mods in `src/harness/mods`): load order, the pack's item drawn from the built cache, its spawn
+  on the ground, both mods' hooks answering its options, the addon's shop stocked with the pack's item.
 
 ## 8. Open questions
 

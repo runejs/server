@@ -20,6 +20,12 @@ export interface GameServerConfig {
     cacheDir?: string;
     /** Where the cache built from config is written and served from. Defaults to `.cache/build`. */
     builtCacheDir?: string;
+    /** Where mods are (MODS-PLAN.md): one folder per mod, named by its namespace. Defaults to `mods`. */
+    modsDir?: string;
+    /** Where mods' hooks are compiled to (`npm run build` puts them in `dist/mods`). */
+    modsBuildDir?: string;
+    /** The mods that load, by namespace. Unset: every mod in `modsDir`. Disabling one is leaving it out. */
+    mods?: string[];
     /** The server's data directory. Defaults to `data`. */
     dataDir?: string;
     /**

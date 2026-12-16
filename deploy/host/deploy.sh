@@ -13,7 +13,7 @@ ssh "$RUNEJS_HOST" "mkdir -p '$RUNEJS_HOST_DIR/app' '$RUNEJS_HOST_DIR/config'"
 rsync -az --delete \
     --exclude '/deploy/host/host.env' \
     --include '/package.json' --include '/package-lock.json' \
-    --include '/dist/***' --include '/cache/***' --include '/deploy/***' \
+    --include '/dist/***' --include '/cache/***' --include '/deploy/***' --include '/mods/***' \
     --include '/data/***' --exclude '/data/saves/***' \
     --exclude '*' \
     ./ "$RUNEJS_HOST:$RUNEJS_HOST_DIR/app/"

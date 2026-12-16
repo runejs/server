@@ -23,6 +23,8 @@ COPY package.json package-lock.json ./
 COPY dist ./dist
 COPY data ./data
 COPY cache ./cache
+# Mods: their manifests, configs and imported cache data (their hooks are compiled into dist).
+COPY mods ./mods
 COPY deploy/host/start.sh ./start.sh
 # The volumes mounted here are seeded from the image on first use, so they start out owned by node too.
 RUN mkdir -p data/saves data/quests/dynamic .dq-staging .cache && chown -R node:node data .dq-staging .cache
