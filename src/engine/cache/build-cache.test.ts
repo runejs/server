@@ -278,7 +278,7 @@ describeWithCache('buildCache', () => {
         }
     });
 
-    it("writes a mod's raw files at their numbers, and its sequences only into a group 12 in the newer format", () => {
+    it("writes a mod's raw files at their numbers, and a sequence with frame sounds only into a group 12 in the newer format", () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-mod-cache-'));
         try {
             const sequences = new KindRegistry(
@@ -314,7 +314,7 @@ describeWithCache('buildCache', () => {
                     registry: fresh(),
                     modCache: { groups, sequences, sequenceFormat: '435' },
                 }),
-            ).toThrow(/need group 12 in the newer format/);
+            ).toThrow(/has frame sounds, which the 435 format cannot hold. Set the server config's sequenceFormat to 'newer'/);
 
             const built = buildCache({
                 sourceCacheDir: cacheDir,
@@ -340,6 +340,32 @@ describeWithCache('buildCache', () => {
                 .map(([id]) => id);
             expect(differing).toEqual([]);
             expect(sequences.versions.sequences).toBe(130);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("adds a mod's sequence to the 435 group 12 where the format holds it whole, the 435's files byte for byte", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-435-sequences-'));
+        try {
+            const sequences = new KindRegistry(
+                'sequences',
+                JSON.parse(readFileSync(resolve('data/config/registry/sequences.json'), 'utf8')),
+            );
+            const walk = Object.assign(new SequenceDefinition(), { gameId: 5108, frames: [{ length: 4, frame: 1341 * 65536 + 3 }] });
+            const groups = { models: new Map(), framemaps: new Map(), frames: new Map(), sequences: new Map([[5108, walk]]), bytes: {} };
+            buildCache({
+                sourceCacheDir: cacheDir,
+                builtCacheDir: dir,
+                items,
+                registry: new ItemRegistry(registry.toJSON()),
+                modCache: { groups, sequences, sequenceFormat: '435' },
+            });
+            const group12 = Js5Store.open(dir).groupFiles(2, 12);
+            const source = Js5Store.open(cacheDir).groupFiles(2, 12);
+            expect(group12.size).toBe(5109);
+            expect([...source].filter(([id, file]) => !file.equals(group12.get(id)!)).map(([id]) => id)).toEqual([]);
+            expect(decodeSequenceFile(5108, group12.get(5108)!, '435')).toEqual(walk);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

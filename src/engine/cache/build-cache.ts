@@ -47,9 +47,10 @@ export interface BuildCacheOptions {
     objects?: { definitions: Map<number, ObjectDefinition>; registry: ObjectRegistry };
     /**
      * Mods' raw cache files, numbered (MODS-PLAN.md 4.3): models, framemaps and frame groups each a group of their own,
-     * and sequences, which need group 12 in the newer format. `sequenceFormat` is the format group 12 is built in:
-     * '435' (the default, the 435 client's) leaves it as the source cache has it and refuses a mod's sequences;
-     * 'newer', with the client release that reads it, re-encodes the 435's and adds the mods'.
+     * and sequences, which go into group 12. `sequenceFormat` is the format group 12 is built in: '435' (the default,
+     * the 435 client's) keeps the source cache's files byte for byte and adds a mod's sequence only where the format
+     * holds it whole (no frame sounds, at most 255 frames: nothing is converted down); 'newer', with the client release
+     * that reads it, re-encodes the 435's and adds the mods' as they are.
      */
     modCache?: { groups: ModCacheGroups; sequences: KindRegistry; sequenceFormat: SequenceFormat };
 }
@@ -232,22 +233,34 @@ export const builtArchives = (songs: BuiltSong[] = [], modCache?: ModCacheGroups
 ];
 
 /**
- * Group 12 in the newer sequence format: every 435 sequence re-encoded (losslessly, sequence-codec.test) and each
- * mod's at its registered id, up to the highest.
+ * Group 12 in the given format, each mod's sequence at its registered id, up to the highest. In the newer format every
+ * 435 sequence is re-encoded (losslessly, sequence-codec.test); in the 435 one they are the source's files, and a mod's
+ * sequence the format cannot hold whole refuses the build.
  */
 export const encodeSequenceGroup = (
     nativeFiles: Map<number, Buffer>,
     modSequences: Map<number, SequenceDefinition>,
     registry: KindRegistry,
+    format: SequenceFormat,
 ): { files: Buffer[]; hash: string } => {
     const files: Buffer[] = [];
     const end = Math.max(registry.idEnd, nativeFiles.size, ...[...modSequences.keys()].map(id => id + 1));
     for (let id = 0; id < end; id++) {
         const native = nativeFiles.get(id);
+        const modded = modSequences.get(id);
+        if (format === '435' && !modded && native) {
+            files.push(native);
+            continue;
+        }
         const sequence =
-            modSequences.get(id) ??
-            (native ? decodeSequenceFile(id, native, '435') : Object.assign(new SequenceDefinition(), { gameId: id }));
-        files.push(encodeSequenceFile(sequence, 'newer'));
+            modded ?? (native ? decodeSequenceFile(id, native, '435') : Object.assign(new SequenceDefinition(), { gameId: id }));
+        try {
+            files.push(encodeSequenceFile(sequence, format));
+        } catch (error) {
+            throw new Error(
+                `${(error as Error).message} Set the server config's sequenceFormat to 'newer' with the client release that reads it.`,
+            );
+        }
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
 };
@@ -327,18 +340,13 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
             : undefined;
     const archives = builtArchives(options.songs, options.modCache?.groups);
     const modCacheHash = hashModCache(options.modCache);
-    if (options.modCache?.groups.sequences.size && options.modCache.sequenceFormat === '435') {
-        throw new Error(
-            "A mod brings sequences, which need group 12 in the newer format: set the server config's sequenceFormat to " +
-                "'newer' with the client release that reads it.",
-        );
-    }
     const sequenceGroup =
-        options.modCache?.sequenceFormat === 'newer'
+        options.modCache && (options.modCache.sequenceFormat === 'newer' || options.modCache.groups.sequences.size)
             ? encodeSequenceGroup(
                   Js5Store.open(options.sourceCacheDir).groupFiles(2, SEQUENCE_GROUP),
                   options.modCache.groups.sequences,
                   options.modCache.sequences,
+                  options.modCache.sequenceFormat,
               )
             : undefined;
     const stamp = readBuildStamp(builtCacheDir);
