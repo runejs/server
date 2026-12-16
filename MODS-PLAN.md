@@ -341,7 +341,12 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M6 | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
 | M7 | The GWD slice | section 6's scene |
 
-Music joins at M4 as one more kind, from rune-js-music's step. Interfaces, spot anims and sounds come when a mod
+Music joins at M4 as one more kind, from rune-js-music's step. When songs become a mod kind, the Mordred theme moves
+to mods/promises/. Native content never names a mod's key (a native boss naming a mod's song would refuse to load with
+the mod disabled), so the mod supplies the binding: an overlay on the native boss key (`boss:sir_mordred` → its song),
+the same mechanism as a mod overriding a native item. The mod owns both the song and its use; with the mod off, the boss
+plays its native music (coordinator, 2026-12-16, from rune-js-music's MUSIC-PLAN.md "Future"). A mod's own instrument
+presets in an archive 14 bank of their own come later. Interfaces, spot anims and sounds come when a mod
 needs them.
 
 ### As built: M1 (packages)
