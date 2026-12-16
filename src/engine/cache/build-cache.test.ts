@@ -109,10 +109,12 @@ describeWithCache('buildCache', () => {
             const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
             const jingle = Js5Store.open(cacheDir).groupFiles(11, 12).get(0)!;
             const songs = [
-                { archive: 'song' as const, id: 700, name: 'Bringer of War', midi },
-                { archive: 'jingle' as const, id: 300, name: 'A jingle', midi: jingle },
+                { key: 'test:song', archive: 'song' as const, id: 700, name: 'Bringer of War', midi },
+                { key: 'test:jingle', archive: 'jingle' as const, id: 300, name: 'A jingle', midi: jingle },
             ];
-            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs }).changed).toBe(true);
+            const first = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs });
+            expect(first.changed).toBe(true);
+            expect(first.archives).toEqual([2, 6, 11]);
 
             const built = Js5Store.open(dir);
             expect(built.groupFiles(6, 700).get(0)).toEqual(midi);
@@ -124,8 +126,39 @@ describeWithCache('buildCache', () => {
             expect(built.groupFiles(6, 74).get(0)).toEqual(Js5Store.open(cacheDir).groupFiles(6, 74).get(0));
 
             expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs }).changed).toBe(false);
-            const changed = [{ ...songs[0], midi: Buffer.concat([midi.subarray(0, midi.length - 1), Buffer.from([0])]) }];
+
+            // Changed bytes at the same id: the group's CRC changes and its version stays, which is how a client knows
+            // to fetch it again
+            const before = songTable.groups.get(700)!;
+            const edited = Buffer.from(midi);
+            edited[edited.length - 5] ^= 1;
+            const changed = [{ ...songs[0], midi: edited }, songs[1]];
             expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs: changed }).changed).toBe(true);
+            const after = Js5Store.open(dir).referenceTable(6).groups.get(700)!;
+            expect(after.crc).not.toBe(before.crc);
+            expect(after.version).toBe(before.version);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("refuses an added song or jingle at one of the game's ids, or with a song's name", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-clash-'));
+        try {
+            const fresh = new ItemRegistry(registry.toJSON());
+            const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
+            const build = (song: { archive: 'song' | 'jingle'; id: number; name: string }) => () =>
+                buildCache({
+                    sourceCacheDir: cacheDir,
+                    builtCacheDir: dir,
+                    items,
+                    registry: fresh,
+                    songs: [{ key: 'test:x', midi, ...song }],
+                });
+            // Jingle 100 and song 16 are in the cache though no music region names them
+            expect(build({ archive: 'jingle', id: 100, name: 'x' })).toThrow(/jingle 100 is already/);
+            expect(build({ archive: 'song', id: 16, name: 'x' })).toThrow(/song 16 is already/);
+            expect(build({ archive: 'song', id: 700, name: 'Lightwalk' })).toThrow(/hashes like song 74/);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

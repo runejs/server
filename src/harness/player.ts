@@ -238,6 +238,10 @@ export interface ClientMusic {
     volume: number;
     /** Whether the client has a music player: only with a music recording, for a headless client. */
     playerStarted: boolean;
+    /** Starting the player: off, waiting (for the soundbank to be known), starting, started. */
+    playerState: 'off' | 'waiting' | 'starting' | 'started';
+    /** Whether the update server has the soundbank's archive (13): -1 not known yet, 0 no, 1 yes. */
+    soundbankArchive: number;
     playing: boolean;
     recording: string | null;
     /** Where the game's soundbank came from, when the client plays through it; null for the system's receiver. */

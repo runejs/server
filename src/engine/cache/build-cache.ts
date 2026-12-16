@@ -25,6 +25,7 @@ export interface BuildCacheOptions {
 }
 
 export interface BuiltSong {
+    key: string;
     archive: 'song' | 'jingle';
     id: number;
     name: string;
@@ -34,6 +35,8 @@ export interface BuiltSong {
 export interface BuildCacheResult {
     /** False when the built directory already held this exact item group. */
     changed: boolean;
+    /** The archives the build writes groups into: what a client must hold the server's copy of. */
+    archives: number[];
     version: number;
     hash: string;
     /** The CRC the reference table holds for the item group. */
@@ -101,6 +104,34 @@ export const hashSongs = (songs: BuiltSong[] = []): string | undefined => {
     return digest.digest('hex');
 };
 
+/** The item archive always; the song and jingle archives when songs or jingles are added to them. */
+export const builtArchives = (songs: BuiltSong[] = []): number[] => [
+    ITEM_INDEX,
+    ...(songs.some(song => song.archive === 'song') ? [SONG_INDEX] : []),
+    ...(songs.some(song => song.archive === 'jingle') ? [JINGLE_INDEX] : []),
+];
+
+/**
+ * An added song may not take a group the source cache already has (it would silently replace one of the game's
+ * songs or jingles), nor a song's name hash (the client finds songs by name too, and two would be ambiguous).
+ */
+const refuseSongClashes = (store: Js5Store, songs: BuiltSong[]): void => {
+    const tables = { song: store.referenceTable(SONG_INDEX), jingle: store.referenceTable(JINGLE_INDEX) };
+    for (const song of songs) {
+        const table = tables[song.archive];
+        if (table.groups.has(song.id)) {
+            throw new Error(`${song.key}: ${song.archive} ${song.id} is already one of the game's ${song.archive}s.`);
+        }
+        if (song.archive === 'song') {
+            const hash = nameHash(song.name);
+            const named = [...table.groups].find(([, group]) => group.nameHash === hash);
+            if (named) {
+                throw new Error(`${song.key}: the name "${song.name}" hashes like song ${named[0]}'s, which the client would confuse.`);
+            }
+        }
+    }
+};
+
 export const readBuildStamp = (builtCacheDir: string): BuildStamp | null => {
     const path = join(builtCacheDir, BUILD_STAMP_FILE);
     if (!existsSync(path) || !existsSync(join(builtCacheDir, 'main_file_cache.dat2'))) {
@@ -124,9 +155,10 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     const itemCount = files.length;
 
     const music = hashSongs(options.songs);
+    const archives = builtArchives(options.songs);
     const stamp = readBuildStamp(builtCacheDir);
     if (stamp && stamp.hash === hash && registry.hash.items === hash && stamp.music === music) {
-        return { changed: false, version: stamp.version, hash, crc: stamp.crc, itemCount };
+        return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
     }
 
     const version = registry.hash.items === hash ? registry.versions.items : registry.versions.items + 1;
@@ -141,6 +173,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     }
 
     const store = Js5Store.open(options.sourceCacheDir);
+    refuseSongClashes(store, options.songs ?? []);
     const crc = store.replaceGroup(ITEM_INDEX, ITEM_GROUP, files, version, 1);
     for (const song of options.songs ?? []) {
         if (song.archive === 'song') {
@@ -167,7 +200,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         `Built the item cache: ${itemCount} ids, group version ${version}` +
             `${options.songs?.length ? `, and ${options.songs.length} added song(s)` : ''}, into ${builtCacheDir}.`,
     );
-    return { changed: true, version, hash, crc, itemCount };
+    return { changed: true, archives, version, hash, crc, itemCount };
 };
 
 /**

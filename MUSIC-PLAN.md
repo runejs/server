@@ -248,9 +248,12 @@ file itself is never changed; client `MusicSoundbank`):
    (1.4% of all notes; up to 31% in song 139); 13 use 110; none use 84. Fix: stand-ins through Gervill's public
    `remapInstrument`: 49 → 48 (String Ensemble 1), 84 → 81, 110 → 40 (Violin).
 
-Still a gap, not repaired: the standard kit has **no low tom (key 45) or high tom (key 50)**; 47 and 48 share one
-sample. 151 songs use key 45 (song 35: 15% of its notes), 77 use key 50. Those hits are silent. Whether OSRS's own kit
-lacks them too is unchecked. A key stand-in (45 → 43, 50 → 48) would be a channel-10 remap in MidiPlayer.
+4. **Silent toms**: the standard kit has **no zone for key 45 (low tom) or 50 (high tom)**, while 151 songs use 45
+   (song 35: 15% of its notes) and 77 use 50. Fix (coordinator: yes): each kit lacking them gets a copy of the nearest
+   tom's zone, limited to that key (`SoundFontKits`, the preset data rebuilt, samples untouched). Key 43's zone plays
+   a sample whose own pitch is 45, so 45 plays it at its own pitch; 50 plays the 47-48 sample a tone and a half up.
+   Measured: 45 and 50 now as loud as the other toms; every program and every other key renders exactly as before;
+   song 35's drums went from median 85 to 1065.
 
 **How the game's songs come out** (measured, not listened to: the operator has to listen; files below):
 - **Loudness:** median level through the OSRS soundbank is 0.55-0.95 of the Mac's current (emergency set) depending
@@ -297,3 +300,23 @@ lacks them too is unchecked. A key stand-in (45 → 43, 50 → 48) would be a ch
   stand-ins.
 - **Scene:** plays Lightwalk and the theme through it (12/12 with `RUNEJS_MUSIC_SOUNDBANK`, which stays outside the
   repo).
+
+### Decisions (coordinator, 2026-12-16) and where they stand
+
+- **Delivery**: cache archive 13 via the update server, go. The file stays out of git, configured by path on the
+  server and the host. rune-js-cache-data builds the cache side (index 13, its reference table, the CRC table) after
+  its namespace work, and reviews my archive 6/11 step. The group layout was sent to it: groups 0..N-1, one file
+  each, at most 950,000 raw bytes (the client's 1 MB stored and 2 MB decompressed limits), gzip, no names.
+- **Client side of archive 13** (client feat/music):
+  - The client keeps 14 index files.
+  - `UpdateServer.archiveCount()` reads the CRC table's length, and archive 13 is only requested when the server
+    lists it (the client reads CRC entries without bounds checks).
+  - `MusicSoundbank.poll()` fetches the groups one at a time in id order and keeps each as it arrives, since the
+    archive drops a file once handed over.
+  - The player starts once the soundbank is known (or known absent) and plays the song asked for meanwhile.
+- **Tom repair**: done (above).
+- **Namespace** `promises:mars_bringer_of_war`: confirmed.
+- **Held**: the victory jingle (operator), the music-tab entry (waits for interfaces as data), the cutscene lead-in
+  (keeper).
+- **No merge** until the operator's verdict on the previews; then server and client branches merge together, and the
+  soundbank ships with v4.

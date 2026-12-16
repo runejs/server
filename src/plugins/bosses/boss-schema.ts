@@ -1,3 +1,4 @@
+import { SongKeySchema } from '@engine/config/song-registry';
 import { z } from 'zod';
 
 /**
@@ -7,8 +8,6 @@ import { z } from 'zod';
  */
 
 const ConfigKey = z.string().regex(/^rs:[A-Za-z0-9_:]+$/, 'a config key such as rs:black_knight');
-// A song or jingle from the song registry (data/music/songs.json, the game's own as rs:<name> and rs:jingle_<id>)
-const SongKey = z.string().regex(/^[a-z0-9][a-z0-9_-]*:[a-z0-9_]+$/, 'a song key such as rs:lightwalk');
 
 /**
  * A telegraphed hazard: a warning graphic on some tiles, then, `warning` ticks later, the impact graphic and damage
@@ -77,7 +76,7 @@ export const PhaseSchema = z.object({
     hazards: z.array(HazardSchema).default([]),
     adds: z.array(AddSchema).default([]),
     // The phase's own song, in place of the one playing
-    music: SongKey.optional(),
+    music: SongKeySchema.optional(),
 });
 
 export const BossSchema = z
@@ -102,9 +101,9 @@ export const BossSchema = z
         keeper: ConfigKey.optional(),
         defeated: z.string().max(80).optional(),
         // The song that plays through the fight, in place of the area's; the area's comes back when it is over
-        music: SongKey.optional(),
+        music: SongKeySchema.optional(),
         // A jingle as the boss falls, before the area's song comes back
-        victoryJingle: SongKey.optional(),
+        victoryJingle: SongKeySchema.optional(),
     })
     .refine(boss => boss.phases[0].from === 100, { message: 'the first phase must be from 100' })
     .refine(boss => boss.phases.every((phase, i) => i === 0 || phase.from < boss.phases[i - 1].from), {

@@ -28,10 +28,31 @@ export interface Song {
     file?: string;
 }
 
-const SongKey = z.string().regex(/^[a-z0-9][a-z0-9_-]*:[a-z0-9_]+$/, 'a key such as rs:lightwalk or promises:my_song');
+/**
+ * A mod's namespace, as items have them (rune-js-cache-data's isModNamespace): lower case letters and digits, with _ or
+ * - inside but never at either end, and none of the game's or the harness's own.
+ */
+const NAMESPACE = /^[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?$/;
+const RESERVED_NAMESPACES = ['rs', 'dq', 'item', 'npc', 'object', 'ground', 'widget', 'player'];
+const SLUG = /^[a-z0-9_]+$/;
+
+/** Whether a key can name a song or jingle: the game's own (rs:<name>, rs:jingle_<id>), or a mod's. */
+export const isSongKey = (key: string): boolean => {
+    const at = key.indexOf(':');
+    const namespace = key.slice(0, at);
+    const slug = key.slice(at + 1);
+    if (at <= 0 || !SLUG.test(slug)) {
+        return false;
+    }
+    return namespace === 'rs' || (NAMESPACE.test(namespace) && !RESERVED_NAMESPACES.includes(namespace));
+};
+
+/** A song or jingle named in data: rs:lightwalk, rs:jingle_12, promises:mars_bringer_of_war. */
+export const SongKeySchema = z.string().refine(isSongKey, 'a song key such as rs:lightwalk or promises:my_song');
 
 export const AddedSongSchema = z.object({
-    key: SongKey,
+    // Added songs are a mod's; rs: keys are the game's own
+    key: SongKeySchema.refine(key => !key.startsWith('rs:'), "an added song's key is a mod's, not rs:"),
     name: z.string().min(1).max(40),
     archive: z.enum(['song', 'jingle']),
     // New songs sit above the cache's own (archive 6 ends at 646, archive 11 at 233)

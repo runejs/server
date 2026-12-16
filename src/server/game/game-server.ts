@@ -38,6 +38,8 @@ export const DEFAULT_BUILT_CACHE_DIR = '.cache/build';
  * sends them at login. Empty until the configuration has loaded.
  */
 export let builtCacheCrcs: number[] = [];
+/** The archives the build wrote into, whose copies a client must hold as the server's (see client-cache). */
+export let builtArchives: number[] = [];
 
 export const openGatewayServer = (host: string, port: number): Server => {
     return SocketServer.launch<GatewayServer>('Game Gateway Server', host, port, socket => new GatewayServer(socket));
@@ -65,13 +67,16 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
 
     await loadGameConfigurations();
     const builtCacheDir = serverConfig.builtCacheDir || DEFAULT_BUILT_CACHE_DIR;
-    buildCache({
+    const built = buildCache({
         sourceCacheDir,
         builtCacheDir,
         items: itemMap,
         registry: itemRegistry,
-        songs: songRegistry.added().map(song => ({ archive: song.archive, id: song.id, name: song.name, midi: songRegistry.midi(song)! })),
+        songs: songRegistry
+            .added()
+            .map(song => ({ key: song.key, archive: song.archive, id: song.id, name: song.name, midi: songRegistry.midi(song)! })),
     });
+    builtArchives = built.archives;
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);
     saveItemRegistryIfDirty();
     // Live edits and additions are laid over the items after the build, which encodes only committed config: clients

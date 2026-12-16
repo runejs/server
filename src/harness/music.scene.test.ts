@@ -98,6 +98,9 @@ describe('boss music', () => {
 
     it('plays Lightwalk at the keep, through the client player', () => {
         expect(atTheKeep.playerStarted).toBe(true);
+        // This server has no soundbank archive, so the client plays as the 435 client did
+        expect(atTheKeep.soundbankArchive).toBe(0);
+        expect(atTheKeep.soundbank).toBeNull();
         expect(atTheKeep.song).toBe(LIGHTWALK);
         expect(atTheKeep.loaded).toMatchObject({ archive: 6, group: LIGHTWALK });
         expect(atTheKeep.playing).toBe(true);

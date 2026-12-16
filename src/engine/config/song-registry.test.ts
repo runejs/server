@@ -1,6 +1,6 @@
 import { existsSync } from 'fs';
 import { join, resolve } from 'path';
-import { SongRegistry, SongsFileSchema, gameSongKey } from './song-registry';
+import { SongRegistry, SongsFileSchema, gameSongKey, isSongKey } from './song-registry';
 
 const gameSongs = [
     { songId: 74, songName: 'Lightwalk' },
@@ -48,5 +48,33 @@ describe('the song registry', () => {
         const registry = new SongRegistry(gameSongs, [], 'music', cacheDir);
         expect(registry.lengthMs(registry.find('rs:jingle_12')!)).toBe(8348);
         expect(registry.lengthMs(registry.find('rs:lightwalk')!)).toBe(184909);
+    });
+});
+
+describe('song keys', () => {
+    it("take the game's and a mod's namespaces, and refuse reserved or malformed ones", () => {
+        for (const key of ['rs:lightwalk', 'rs:jingle_12', 'promises:mars_bringer_of_war', 'my-mod:theme', 'a1:b2']) {
+            expect([key, isSongKey(key)]).toEqual([key, true]);
+        }
+        for (const key of [
+            'dq:theme',
+            'item:theme',
+            'npc:theme',
+            'player:theme',
+            'mod-:theme',
+            '-mod:theme',
+            'Mod:theme',
+            'mod:Theme',
+            ':theme',
+            'theme',
+        ]) {
+            expect([key, isSongKey(key)]).toEqual([key, false]);
+        }
+    });
+
+    it('refuse rs: for a song added to the cache', () => {
+        const added = { key: 'rs:theme', name: 'Theme', archive: 'song', id: 700, file: 'promises/theme.mid' };
+        expect(SongsFileSchema.safeParse({ songs: [added] }).success).toBe(false);
+        expect(SongsFileSchema.safeParse({ songs: [{ ...added, key: 'promises:theme' }] }).success).toBe(true);
     });
 });
