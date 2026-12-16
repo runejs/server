@@ -43,6 +43,11 @@ export interface HarnessWorldOptions {
      * unchanged config rebuilds nothing.
      */
     builtCacheDir?: string;
+    /**
+     * The server config's `soundbankPath`: the SF2 the cache build serves as archive 13. Unset: no archive 13. Give
+     * such a world a `builtCacheDir` of its own, so the shared build keeps no soundbank.
+     */
+    soundbankPath?: string;
 }
 
 export interface HarnessWorld {
@@ -161,6 +166,7 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         checkCredentials: true,
         showWelcome: false,
         tutorialEnabled: false,
+        ...(options.soundbankPath ? { soundbankPath: resolve(options.soundbankPath) } : {}),
     };
     writeFileSync(join(configDir, 'server-config.json'), JSON.stringify(config, null, 4));
     copyFileSync(join(SERVER_ROOT, 'config', 'file-names.properties'), join(configDir, 'file-names.properties'));

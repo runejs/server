@@ -1,10 +1,11 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'fs';
+import { randomBytes } from 'crypto';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { isDeepStrictEqual } from 'util';
 import { loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
-import { buildCache, nameHash } from './build-cache';
+import { MAX_DATA_FILE, SOUNDBANK_SLICE, buildCache, nameHash, referenceTableCrcs } from './build-cache';
 import { decodeItemFile } from './item-codec';
 import { Js5Store } from './js5';
 
@@ -159,6 +160,59 @@ describeWithCache('buildCache', () => {
             expect(build({ archive: 'jingle', id: 100, name: 'x' })).toThrow(/jingle 100 is already/);
             expect(build({ archive: 'song', id: 16, name: 'x' })).toThrow(/song 16 is already/);
             expect(build({ archive: 'song', id: 700, name: 'Lightwalk' })).toThrow(/hashes like song 74/);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('serves a soundbank as archive 13: slices in id order, each within what the client stores, and none without one', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-soundbank-'));
+        try {
+            const fresh = new ItemRegistry(registry.toJSON());
+            // Random bytes, which gzip cannot shrink: the worst case for the client's limits.
+            const soundbank = randomBytes(2 * SOUNDBANK_SLICE + 100_000);
+            const built = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, soundbank });
+            expect(built.changed).toBe(true);
+
+            const store = Js5Store.open(dir);
+            const table = store.referenceTable(13);
+            expect(table.format).toBe(5);
+            expect(table.settings).toBe(0);
+            expect([...table.groups.keys()]).toEqual([0, 1, 2]);
+            const slices = [0, 1, 2].map(group => {
+                expect(table.groups.get(group)!.children.map(child => child.id)).toEqual([0]);
+                const stored = store.read(13, group)!;
+                expect(stored.length).toBeLessThanOrEqual(1_000_000);
+                const slice = store.groupFiles(13, group).get(0)!;
+                expect(slice.length).toBeLessThan(2_000_000);
+                return slice;
+            });
+            expect(Buffer.concat(slices).equals(soundbank)).toBe(true);
+
+            // The update server's table lists it after the 13 archives the login block names
+            const crcs = referenceTableCrcs(dir);
+            expect(crcs).toHaveLength(14);
+            expect(crcs[13]).not.toBe(0);
+
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, soundbank }).changed).toBe(false);
+
+            // Without the soundbank again, archive 13 is gone, file and table
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh }).changed).toBe(true);
+            expect(existsSync(join(dir, 'main_file_cache.idx13'))).toBe(false);
+            expect(referenceTableCrcs(dir)).toHaveLength(13);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('refuses a build whose data file the client would not take', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-too-big-'));
+        try {
+            const fresh = new ItemRegistry(registry.toJSON());
+            const soundbank = randomBytes(MAX_DATA_FILE - statSync(join(cacheDir, 'main_file_cache.dat2')).size + 1_000_000);
+            expect(() => buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, soundbank })).toThrow(
+                /more than the client takes/,
+            );
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
