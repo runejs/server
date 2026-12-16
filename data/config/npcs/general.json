@@ -1,6 +1,5 @@
 {
     "rs:rat": {
-        "game_id": 47,
         "drop_table": [
             {
                 "itemKey": "rs:rats_tail",
@@ -55,13 +54,41 @@
         "metadata": {
             "level": 1,
             "wikiId": "Rat"
+        },
+        "cache": {
+            "name": "Rat",
+            "models": [9610],
+            "size": 1,
+            "combat_level": 1,
+            "animations": {
+                "stand": 2704,
+                "walk": 2703
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[8741, 24]],
+            "scale_x": 133,
+            "scale_y": 134,
+            "minimap": false
         }
     },
     "rs:dromunds_cat": {
-        "game_id": 2140
+        "cache": {
+            "name": "Dromund's cat",
+            "models": [3010, 3006, 7024],
+            "head_models": [6436],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 2134
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[61, 5400], [16, 10324], [123, 0], [64414, 478], [5904, 10266]],
+            "scale_x": 65,
+            "scale_y": 65,
+            "turn_speed": 0
+        }
     },
     "rs:scorpion": {
-        "game_id": 107,
         "killable": true,
         "respawn_time": 50,
         "skills": {
@@ -101,10 +128,20 @@
         "metadata": {
             "level": 14,
             "wikiId": "Scorpion"
+        },
+        "cache": {
+            "name": "Scorpion",
+            "models": [2967],
+            "size": 2,
+            "combat_level": 14,
+            "animations": {
+                "stand": 245,
+                "walk": 244
+            },
+            "options": [null, "Attack", null, null, null]
         }
     },
     "rs:poison_scorpion": {
-        "game_id": 108,
         "killable": true,
         "respawn_time": 50,
         "skills": {
@@ -143,6 +180,17 @@
         "metadata": {
             "level": 20,
             "wikiId": "Poison_Scorpion"
+        },
+        "cache": {
+            "name": "Poison Scorpion",
+            "models": [2967],
+            "size": 2,
+            "combat_level": 20,
+            "animations": {
+                "stand": 245,
+                "walk": 244
+            },
+            "options": [null, "Attack", null, null, null]
         }
     }
 }

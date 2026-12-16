@@ -32,6 +32,7 @@
         "test:scene": "for f in src/harness/*.scene.test.ts; do jest --config jest.scene.config.ts \"$f\" || exit 1; done",
         "harness:mcp": "node dist/harness/mcp/server.js 3>&1 1>&2",
         "items": "node dist/tools/item-config/cli.js 3>&1 1>&2",
+        "npcs:import": "node dist/tools/npc-import.js",
         "items:mcp": "node dist/tools/item-config/mcp.js 3>&1 1>&2",
         "quests": "node dist/tools/dynamic-quests/cli.js 3>&1 1>&2",
         "quests:mcp": "node dist/tools/dynamic-quests/mcp.js 3>&1 1>&2",

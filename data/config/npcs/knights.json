@@ -38,26 +38,106 @@
                 "ranged": 72
             },
             "drop_table": [
-                { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },
-                { "itemKey": "rs:coins", "frequency": "21/128", "amount": 35 },
-                { "itemKey": "rs:coins", "frequency": "14/128", "amount": 1 },
-                { "itemKey": "rs:coins", "frequency": "11/128", "amount": 6 },
-                { "itemKey": "rs:coins", "frequency": "10/128", "amount": 58 },
-                { "itemKey": "rs:coins", "frequency": "9/128", "amount": 12 },
-                { "itemKey": "rs:coins", "frequency": "2/128", "amount": 80 },
-                { "itemKey": "rs:iron_sword", "frequency": "4/128", "amount": 1 },
-                { "itemKey": "rs:iron_full_helm", "frequency": "2/128", "amount": 1 },
-                { "itemKey": "rs:steel_mace", "frequency": "1/128", "amount": 1 },
-                { "itemKey": "rs:mithril_arrow", "frequency": "4/128", "amount": 3 },
-                { "itemKey": "rs:body_rune", "frequency": "3/128", "amount": 9 },
-                { "itemKey": "rs:chaos_rune", "frequency": "3/128", "amount": 6 },
-                { "itemKey": "rs:earth_rune", "frequency": "3/128", "amount": 10 },
-                { "itemKey": "rs:death_rune", "frequency": "2/128", "amount": 2 },
-                { "itemKey": "rs:law_rune", "frequency": "2/128", "amount": 3 },
-                { "itemKey": "rs:cosmic_rune", "frequency": "1/128", "amount": 7 },
-                { "itemKey": "rs:mind_rune", "frequency": "1/128", "amount": 2 },
-                { "itemKey": "rs:tin_ore", "frequency": "1/128", "amount": 1 },
-                { "itemKey": "rs:bread", "frequency": "1/128", "amount": 1 }
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "21/128",
+                    "amount": 35
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "14/128",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "11/128",
+                    "amount": 6
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "10/128",
+                    "amount": 58
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "9/128",
+                    "amount": 12
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "2/128",
+                    "amount": 80
+                },
+                {
+                    "itemKey": "rs:iron_sword",
+                    "frequency": "4/128",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:iron_full_helm",
+                    "frequency": "2/128",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:steel_mace",
+                    "frequency": "1/128",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:mithril_arrow",
+                    "frequency": "4/128",
+                    "amount": 3
+                },
+                {
+                    "itemKey": "rs:body_rune",
+                    "frequency": "3/128",
+                    "amount": 9
+                },
+                {
+                    "itemKey": "rs:chaos_rune",
+                    "frequency": "3/128",
+                    "amount": 6
+                },
+                {
+                    "itemKey": "rs:earth_rune",
+                    "frequency": "3/128",
+                    "amount": 10
+                },
+                {
+                    "itemKey": "rs:death_rune",
+                    "frequency": "2/128",
+                    "amount": 2
+                },
+                {
+                    "itemKey": "rs:law_rune",
+                    "frequency": "2/128",
+                    "amount": 3
+                },
+                {
+                    "itemKey": "rs:cosmic_rune",
+                    "frequency": "1/128",
+                    "amount": 7
+                },
+                {
+                    "itemKey": "rs:mind_rune",
+                    "frequency": "1/128",
+                    "amount": 2
+                },
+                {
+                    "itemKey": "rs:tin_ore",
+                    "frequency": "1/128",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:bread",
+                    "frequency": "1/128",
+                    "amount": 1
+                }
             ],
             "metadata": {
                 "level": 33,
@@ -67,11 +147,24 @@
     },
     "rs:black_knight": {
         "extends": "rs:black_knight_base",
-        "game_id": 178
+        "cache": {
+            "name": "Black Knight",
+            "models": [218, 306, 164, 179, 268, 185, 518],
+            "size": 1,
+            "combat_level": 33,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[70, 24], [5532, 10508], [41, 10508], [61, 24], [57, 24]]
+        }
     },
     "rs:black_knight_aggressive": {
         "extends": "rs:black_knight_base",
-        "game_id": 179,
         "combat": {
             "aggressive": true,
             "aggression_radius": 5,
@@ -79,11 +172,25 @@
                 "attack": 2503,
                 "death": 512
             }
+        },
+        "cache": {
+            "name": "Black Knight",
+            "models": [218, 306, 164, 179, 268, 185, 518],
+            "size": 1,
+            "combat_level": 33,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[70, 24], [5532, 10508], [41, 10508], [61, 24], [57, 24]]
         }
     },
     "rs:white_knight": {
         "extends": "rs:knight_base",
-        "game_id": 19,
         "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
@@ -115,20 +222,54 @@
             "death": 836
         },
         "drop_table": [
-            { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },
-            { "itemKey": "rs:iron_longsword", "frequency": "2/128", "amount": 1 },
-            { "itemKey": "rs:steel_sword", "frequency": "1/128", "amount": 1 },
-            { "itemKey": "rs:steel_med_helm", "frequency": "1/128", "amount": 1 },
-            { "itemKey": "rs:mind_rune", "frequency": "11/128", "amount": 5 }
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_longsword",
+                "frequency": "2/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_sword",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_med_helm",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "11/128",
+                "amount": 5
+            }
         ],
         "metadata": {
             "level": 36,
             "wikiId": "White_Knight"
+        },
+        "cache": {
+            "name": "White Knight",
+            "models": [11744, 306, 164, 13318, 546, 268, 4954],
+            "size": 1,
+            "combat_level": 36,
+            "animations": {
+                "stand": 2561,
+                "walk": 2562,
+                "turn_around": 2562,
+                "turn_right_quarter": 2562,
+                "turn_left_quarter": 2562
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[5400, 5214], [5648, 5206], [41, 5206], [61, 5223], [57, 7269], [43311, 926]]
         }
     },
     "rs:renegade_knight": {
         "extends": "rs:knight_base",
-        "game_id": 237,
         "respawn_time": 500,
         "skills": {
             "hitpoints": 48,
@@ -154,15 +295,36 @@
                 "death": 512
             }
         },
-        "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }],
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
         "metadata": {
             "level": 37,
             "wikiId": "Renegade_Knight"
+        },
+        "cache": {
+            "name": "Renegade Knight",
+            "models": [232, 306, 164, 179, 268, 185, 518, 246],
+            "head_models": [65],
+            "size": 1,
+            "combat_level": 37,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[6798, 926], [10128, 10508], [41, 10508], [61, 24], [57, 24]]
         }
     },
     "rs:sir_mordred": {
         "extends": "rs:knight_base",
-        "game_id": 247,
         "respawn_time": 50,
         "skills": {
             "hitpoints": 38,
@@ -189,14 +351,35 @@
                 "death": 512
             }
         },
-        "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }],
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
         "metadata": {
             "level": 39,
             "wikiId": "Sir_Mordred"
+        },
+        "cache": {
+            "name": "Sir Mordred",
+            "models": [225, 306, 164, 179, 268, 185, 513, 246, 541, 240],
+            "head_models": [60],
+            "size": 1,
+            "combat_level": 39,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[61, 0], [41, 8], [57, 0], [4626, 0], [11218, 55188], [47168, 20]]
         }
     },
     "rs:black_knight_titan": {
-        "game_id": 221,
         "killable": true,
         "respawn_time": 10,
         "skills": {
@@ -235,10 +418,29 @@
             "defend": 129,
             "death": 131
         },
-        "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }],
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
         "metadata": {
             "level": 120,
             "wikiId": "Black_Knight_Titan"
+        },
+        "cache": {
+            "name": "Black Knight Titan",
+            "models": [2864, 2872],
+            "head_models": [4091],
+            "size": 1,
+            "combat_level": 120,
+            "animations": {
+                "stand": 130,
+                "walk": 127
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[920, 0], [11200, 50105], [960, 41], [4550, 41], [39145, 0], [955, 33]]
         }
     }
 }

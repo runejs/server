@@ -1,15 +1,12 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
+import { ModError } from '@engine/mods/manifest';
 import { type NpcPresetConfiguration, type NpcServerConfig, loadNpcConfigurations, resolveNpcExtends } from './npc-config';
-
-jest.mock('@server/game/game-server', () => ({
-    filestore: { configStore: { npcStore: { getNpc: () => ({}) } } },
-}));
+import { NpcRegistry } from './npc-registry';
 
 const presets: NpcPresetConfiguration = {
     'rs:knight_base': {
-        game_id: -1,
         killable: true,
         combat: { type: 'melee', attack_type: 'slash', sounds: { attack: 2500, death: 512 } },
         animations: { attack: 390, defend: 388, death: 836 },
@@ -21,7 +18,6 @@ const presets: NpcPresetConfiguration = {
     },
     'rs:black_knight_base': {
         extends: 'rs:knight_base',
-        game_id: -1,
         skills: { hitpoints: 42, attack: 25 },
         metadata: {},
     } as NpcServerConfig,
@@ -30,17 +26,16 @@ const presets: NpcPresetConfiguration = {
 describe('resolveNpcExtends', () => {
     it('lets an NPC override one field of its preset and keeps the rest', () => {
         const resolved = resolveNpcExtends(
-            { extends: 'rs:knight_base', game_id: 19, animations: { attack: 406 }, combat: { sounds: { attack: 2502 } }, metadata: {} },
+            { extends: 'rs:knight_base', animations: { attack: 406 }, combat: { sounds: { attack: 2502 } }, metadata: {} },
             presets,
         );
         expect(resolved.animations).toEqual({ attack: 406, defend: 388, death: 836 });
         expect(resolved.combat).toEqual({ type: 'melee', attack_type: 'slash', sounds: { attack: 2502, death: 512 } });
         expect(resolved.killable).toBe(true);
-        expect(resolved.game_id).toBe(19);
     });
 
     it('resolves a preset that extends another preset', () => {
-        const resolved = resolveNpcExtends({ extends: 'rs:black_knight_base', game_id: 178, metadata: {} }, presets);
+        const resolved = resolveNpcExtends({ extends: 'rs:black_knight_base', metadata: {} }, presets);
         expect(resolved.skills).toEqual({ hitpoints: 42, attack: 25 });
         expect(resolved.combat?.attack_type).toBe('slash');
         expect(resolved.extends).toBeUndefined();
@@ -48,15 +43,15 @@ describe('resolveNpcExtends', () => {
 
     it("replaces the preset's lists rather than merging them by index", () => {
         const resolved = resolveNpcExtends(
-            { extends: 'rs:knight_base', game_id: 1, drop_table: [{ itemKey: 'rs:ashes', frequency: 'always', amount: 1 }], metadata: {} },
+            { extends: 'rs:knight_base', drop_table: [{ itemKey: 'rs:ashes', frequency: 'always', amount: 1 }], metadata: {} },
             presets,
         );
         expect(resolved.drop_table).toEqual([{ itemKey: 'rs:ashes', frequency: 'always', amount: 1 }]);
     });
 
     it('survives a preset that extends itself', () => {
-        const looping: NpcPresetConfiguration = { 'rs:loop': { extends: 'rs:loop', game_id: -1, killable: true, metadata: {} } };
-        expect(resolveNpcExtends({ extends: 'rs:loop', game_id: 2, metadata: {} }, looping).killable).toBe(true);
+        const looping: NpcPresetConfiguration = { 'rs:loop': { extends: 'rs:loop', killable: true, metadata: {} } };
+        expect(resolveNpcExtends({ extends: 'rs:loop', metadata: {} }, looping).killable).toBe(true);
     });
 });
 
@@ -68,7 +63,9 @@ describe('loadNpcConfigurations', () => {
         // The preset lives in another file than the NPC that extends it
         writeFileSync(
             join(dir, 'a.json'),
-            JSON.stringify({ 'rs:aggressive_knight': { extends: 'rs:knight_base', game_id: 179, combat: { aggressive: true } } }),
+            JSON.stringify({
+                'rs:aggressive_knight': { extends: 'rs:knight_base', cache: { name: 'Knight' }, combat: { aggressive: true } },
+            }),
         );
         writeFileSync(join(dir, 'b.json'), JSON.stringify({ presets }));
     });
@@ -78,7 +75,7 @@ describe('loadNpcConfigurations', () => {
     });
 
     it("translates the NPC with its preset's words and its own on top", async () => {
-        const { npcs } = await loadNpcConfigurations(dir);
+        const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry());
         const knight = npcs['rs:aggressive_knight'];
         expect(knight.killable).toBe(true);
         expect(knight.combat?.aggressive).toBe(true);
@@ -91,7 +88,7 @@ describe('loadNpcConfigurations', () => {
             join(dir, 'c.json'),
             JSON.stringify({
                 'rs:battle_mage': {
-                    game_id: 900,
+                    cache: { name: 'Battle mage' },
                     combat: {
                         type: 'magic',
                         spell: 'rs:fire_strike',
@@ -99,10 +96,10 @@ describe('loadNpcConfigurations', () => {
                         attacks: [{ type: 'melee', attack_type: 'stab', weight: 3, animation: 412 }, { type: 'magic' }],
                     },
                 },
-                'rs:archer': { game_id: 901, combat: { type: 'ranged', attack_range: 7, ammunition: 'rs:bronze_arrow' } },
+                'rs:archer': { cache: { name: 'Archer' }, combat: { type: 'ranged', attack_range: 7, ammunition: 'rs:bronze_arrow' } },
             }),
         );
-        const { npcs } = await loadNpcConfigurations(dir);
+        const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry());
         expect(npcs['rs:battle_mage'].combat?.attacks).toEqual([
             { type: 'melee', attackType: 'stab', attackRange: 1, spell: 'rs:fire_strike', animation: 412, weight: 3 },
             { type: 'magic', attackType: 'magic', attackRange: 8, spell: 'rs:fire_strike', weight: 1 },
@@ -110,5 +107,55 @@ describe('loadNpcConfigurations', () => {
         expect(npcs['rs:archer'].combat?.attacks).toEqual([
             { type: 'ranged', attackType: 'ranged', attackRange: 7, ammunition: 'rs:bronze_arrow', weight: 1 },
         ]);
+    });
+
+    it('gives an NPC with a cache block an id and its definition; one that is as another, that id and its own facts', async () => {
+        writeFileSync(
+            join(dir, 'd.json'),
+            JSON.stringify({
+                'rs:shop_keeper': { cache: { name: 'Shop keeper', options: ['Talk-to', null, 'Trade', null, null] } },
+                'rs:varrock_shop_keeper': { as: 'rs:shop_keeper', metadata: { shop: 'rs:varrock_general_store' } },
+                'rs:guard': { cache: { name: 'Guard', transforms: { varbit: 1, varp: null, children: ['rs:shop_keeper', null] } } },
+            }),
+        );
+        const registry = new NpcRegistry();
+        const { npcs, npcIds, definitions } = await loadNpcConfigurations(dir, registry);
+        const id = registry.idOf('rs:shop_keeper')!;
+        expect(npcIds[id]).toBe('rs:shop_keeper');
+        expect(npcs['rs:varrock_shop_keeper'].gameId).toBe(id);
+        expect(npcs['rs:varrock_shop_keeper'].name).toBe('Shop keeper');
+        expect(npcs['rs:varrock_shop_keeper'].metadata).toEqual({ shop: 'rs:varrock_general_store' });
+        expect(definitions.get(registry.idOf('rs:guard')!)!.transforms!.children).toEqual([id, -1]);
+    });
+
+    it('refuses an as that names no NPC, and a transform into one that is not there', async () => {
+        writeFileSync(
+            join(dir, 'e.json'),
+            JSON.stringify({
+                'rs:ghost': { as: 'rs:nobody' },
+                'rs:shifter': { cache: { transforms: { varbit: 1, varp: null, children: ['rs:nobody'] } } },
+            }),
+        );
+        const failure = await loadNpcConfigurations(dir, new NpcRegistry()).catch(error => error);
+        expect(failure).toBeInstanceOf(ModError);
+        expect(failure.reasons.join(' | ')).toMatch(/rs:ghost is as rs:nobody, which is no NPC with a cache block/);
+        expect(failure.reasons.join(' | ')).toMatch(/turns into rs:nobody, which is not an NPC/);
+    });
+
+    it("takes a mod's NPCs in its own namespace, naming only what it may see", async () => {
+        const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-'));
+        try {
+            writeFileSync(
+                join(modDir, 'npcs.json'),
+                JSON.stringify({ 'pack:false_knight': { as: 'rs:aggressive_knight', combat: { aggressive: false } } }),
+            );
+            const mod = { namespace: 'pack', dir: modDir, visible: new Set(['rs', 'pack']) };
+            const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry(), [mod]);
+            expect(npcs['pack:false_knight'].name).toBe('Knight');
+            writeFileSync(join(modDir, 'npcs.json'), JSON.stringify({ 'rs:false_knight': { cache: { name: 'The False Knight' } } }));
+            await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod])).rejects.toThrow(/pack defines rs:false_knight in its NPCs/);
+        } finally {
+            rmSync(modDir, { recursive: true, force: true });
+        }
     });
 });

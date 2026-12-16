@@ -1,44 +1,230 @@
 {
     "rs:varrock_zaff": {
-        "game_id": 546
+        "cache": {
+            "name": "Zaff",
+            "models": [215, 181, 251, 292, 170, 176, 265, 553],
+            "head_models": [53, 83],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 813,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[25238, 38852], [8741, 38852], [6798, 10508], [4550, 6806]]
+        }
     },
     "rs:blue_moon_inn_bartender": {
-        "game_id": 734
+        "cache": {
+            "name": "Bartender",
+            "models": [217, 305, 151, 176, 259, 246],
+            "head_models": [55],
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[54397, 5326], [43072, 4550], [39145, 38193], [11142, 5549], [8741, 5551], [11162, 6808]]
+        }
     },
     "rs:blue_moon_inn_charlie": {
-        "game_id": 794
+        "cache": {
+            "name": "Charlie the cook",
+            "models": [235, 199, 302, 263, 176, 185, 151, 249],
+            "head_models": [67, 81, 41],
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[107, 123], [8741, 66], [25238, 9147]]
+        }
     },
     "rs:jonny_the_beard": {
-        "game_id": 645
+        "cache": {
+            "name": "Jonny the beard",
+            "models": [215, 251, 299, 159, 176, 254, 181],
+            "head_models": [53, 83],
+            "size": 1,
+            "combat_level": 2,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[25238, 43420], [8741, 10508], [43072, 4550]]
+        }
     },
     "rs:dr_harlow": {
-        "game_id": 756
+        "cache": {
+            "name": "Dr Harlow",
+            "models": [217, 245, 11190, 302, 3190, 159, 177, 11194, 254, 181],
+            "head_models": [55, 78, 11188],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 3040,
+                "walk": 3039,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[6798, 5223], [8741, 111], [43072, 4550], [25238, 142], [7446, 4550]]
+        }
     },
     "rs:varrock_horvic": {
-        "game_id": 549
+        "cache": {
+            "name": "Horvik",
+            "models": [215, 254, 246, 305, 159, 176, 181, 491],
+            "head_models": [53],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[25238, 5652], [8741, 5652], [6798, 6854], [54397, 4769], [43072, 4550]]
+        }
     },
     "rs:varrock_wilough": {
-        "game_id": 783
+        "cache": {
+            "name": "Wilough",
+            "models": [2897, 2909, 2918],
+            "head_models": [139],
+            "combat_level": 0,
+            "animations": {
+                "stand": 195,
+                "walk": 189
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[22426, 22464], [22424, 103]]
+        }
     },
     "rs:varrock_shilop": {
-        "game_id": 781
+        "cache": {
+            "name": "Shilop",
+            "models": [2897, 2909, 2918],
+            "head_models": [139],
+            "combat_level": 0,
+            "animations": {
+                "stand": 195,
+                "walk": 189
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[22426, 947], [22424, 103], [6550, 6854], [6798, 6854]]
+        }
     },
     "rs:varrock_baraek": {
-        "game_id": 547
+        "cache": {
+            "name": "Baraek",
+            "models": [230, 181, 248, 299, 159, 176, 254, 244, 330],
+            "head_models": [63, 80, 77],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[6798, 5784], [8741, 5921], [25238, 5652], [43072, 4550]]
+        }
     },
     "rs:romeo": {
-        "game_id": 639
+        "cache": {
+            "name": "Romeo",
+            "models": [12137, 10075, 246, 10077, 12086, 10073, 10074, 677, 10076, 185],
+            "head_models": [12132],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[50467, 557], [25238, 59934], [8621, 10805], [5904, 30100], [4550, 4544], [4626, 49420]]
+        }
     },
     "rs:varrock_shop_keeper": {
-        "game_id": 520
+        "as": "rs:shop_keeper"
     },
     "rs:varrock_shop_assistant": {
-        "game_id": 521
+        "cache": {
+            "name": "Shop assistant",
+            "models": [235, 254, 246, 305, 151, 176, 181],
+            "head_models": [67],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[25238, 5652], [8741, 4769], [6798, 10508], [43072, 4550], [54397, 4391]]
+        }
     },
     "rs:master_smithing_tutor": {
-        "game_id": 4905
+        "cache": {
+            "name": "Master smithing tutor",
+            "models": [230, 4925, 10984, 15412, 167, 179, 491, 274, 185],
+            "head_models": [63, 7380],
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[8741, 41282], [24, 41633], [6430, 99], [6439, 127], [25238, 41633], [4626, 38156]],
+            "scale_y": 120,
+            "render_priority": true
+        }
     },
     "rs:sawmill_operator": {
-        "game_id": 4250
+        "cache": {
+            "name": "Sawmill operator",
+            "models": [230, 9619, 249, 305, 10980, 179, 274, 181],
+            "head_models": [9616, 63, 81],
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Buy-plank", "Trade", null],
+            "colours": [[8741, 5276], [10004, 5276], [25238, 10518], [54397, 5165]],
+            "render_priority": true
+        }
     }
 }

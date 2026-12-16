@@ -1,30 +1,132 @@
 {
     "rs:hans": {
-        "game_id": 0,
         "skills": {
             "hitpoints": 10,
             "herblore": 99
+        },
+        "cache": {
+            "name": "Hans",
+            "models": [217, 246, 292, 162, 176, 254, 185, 320],
+            "head_models": [55],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[8078, 792], [8741, 1950], [43072, 4550], [9104, 792], [54397, 5301], [25238, 28]]
         }
     },
     "rs:runescape_guide": {
-        "game_id": 945
+        "cache": {
+            "name": "RuneScape Guide",
+            "models": [230, 249, 313, 157, 198, 267, 185, 176, 3330],
+            "head_models": [63, 81, 40],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[6798, 5173], [41, 931], [61, 931], [11187, 931], [10659, 931], [25238, 931]],
+            "render_priority": true
+        }
     },
     "rs:melee_combat_tutor": {
-        "game_id": 705
+        "cache": {
+            "name": "Melee combat tutor",
+            "models": [215, 253, 3379, 164, 177, 519, 18877, 268, 181, 18927],
+            "head_models": [85, 53],
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[61, 40239], [41, 117], [24, 41282], [7054, 127], [4626, 41125], [11200, 41282]],
+            "render_priority": true
+        }
     },
     "rs:lumbridge_shop_keeper": {
-        "game_id": 520
+        "as": "rs:shop_keeper"
     },
     "rs:lumbridge_bob": {
-        "game_id": 519
+        "cache": {
+            "name": "Bob",
+            "models": [235, 254, 246, 292, 151, 176, 276, 185, 326],
+            "head_models": [67],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[25238, 1934], [8741, 794], [4550, 6806], [6798, 10508], [43072, 6806]]
+        }
     },
     "rs:gillie_groats": {
-        "game_id": 3807
+        "cache": {
+            "name": "Gillie Groats",
+            "models": [391, 417, 467, 14588, 10706, 11119, 358, 14794],
+            "head_models": [114, 136],
+            "combat_level": 0,
+            "animations": {
+                "stand": 3950,
+                "walk": 3997
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[908, 33672], [532, 33676], [536, 33552], [412, 33300], [417, 33304], [8741, 33180]]
+        }
     },
     "rs:millie_miller": {
-        "game_id": 3806
+        "cache": {
+            "name": "Millie Miller",
+            "models": [399, 467, 8846, 10706, 11119, 358],
+            "head_models": [118],
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[8741, 293]]
+        }
     },
     "rs:lumbridge_castle_cook": {
-        "game_id": 278
+        "cache": {
+            "name": "Cook",
+            "models": [199, 215, 247, 13897, 10980, 10218, 12750, 181],
+            "head_models": [53, 41, 79],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[37, 47225], [57, 43292], [43928, 43292], [8860, 43292], [8741, 43177], [4626, 43280]],
+            "render_priority": true
+        }
     }
 }

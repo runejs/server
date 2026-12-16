@@ -1,62 +1,317 @@
 {
     "rs:king_arthur": {
-        "game_id": 251,
-        "metadata": { "wikiId": "King_Arthur" }
+        "metadata": {
+            "wikiId": "King_Arthur"
+        },
+        "cache": {
+            "name": "King Arthur",
+            "models": [215, 306, 164, 179, 268, 185, 501, 526, 252, 318, 201],
+            "head_models": [53, 84, 43],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[22430, 43968], [57, 107], [61, 107], [5056, 107], [4626, 70], [10128, 70]]
+        }
     },
     "rs:merlin": {
-        "game_id": 213,
-        "metadata": { "wikiId": "Merlin" }
+        "metadata": {
+            "wikiId": "Merlin"
+        },
+        "cache": {
+            "name": "Merlin",
+            "models": [214, 292, 170, 176, 265, 183, 250, 553, 567, 202, 324],
+            "head_models": [52, 82, 44],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 813,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[6798, 103], [8090, 38814], [25238, 38814], [4626, 38814], [43072, 4550], [8741, 38814]]
+        }
     },
     "rs:merlin_crystal": {
-        "game_id": 249,
-        "metadata": { "wikiId": "Merlin" }
+        "metadata": {
+            "wikiId": "Merlin"
+        },
+        "cache": {
+            "name": "Merlin",
+            "models": [214, 292, 170, 176, 265, 183, 250, 553, 567, 202, 324],
+            "head_models": [52, 82, 44],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 813,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[6798, 103], [8090, 38814], [25238, 38814], [4626, 38814], [43072, 4550], [8741, 38814]]
+        }
     },
     "rs:sir_lancelot": {
-        "game_id": 239,
-        "metadata": { "wikiId": "Sir_Lancelot" }
+        "metadata": {
+            "wikiId": "Sir_Lancelot"
+        },
+        "cache": {
+            "name": "Sir Lancelot",
+            "models": [206, 306, 164, 179, 268, 185, 518, 486, 246, 318],
+            "head_models": [46],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[10128, 70], [6798, 5807], [61, 107], [22430, 960], [4626, 70], [57, 107]]
+        }
     },
     "rs:sir_gawain": {
-        "game_id": 240,
-        "metadata": { "wikiId": "Sir_Gawain" }
+        "metadata": {
+            "wikiId": "Sir_Gawain"
+        },
+        "cache": {
+            "name": "Sir Gawain",
+            "models": [232, 306, 164, 179, 268, 185, 555, 248, 318],
+            "head_models": [65, 80],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 813,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[10128, 70], [6798, 5807], [61, 107], [22430, 960], [4626, 70], [57, 107]]
+        }
     },
     "rs:sir_kay": {
-        "game_id": 241,
-        "metadata": { "wikiId": "Sir_Kay" }
+        "metadata": {
+            "wikiId": "Sir_Kay"
+        },
+        "cache": {
+            "name": "Sir Kay",
+            "models": [225, 306, 164, 179, 268, 185, 502, 246, 318, 521],
+            "head_models": [60],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 813,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[10128, 70], [6798, 8], [61, 107], [22430, 960], [4626, 70], [57, 107]]
+        }
     },
     "rs:sir_bedivere": {
-        "game_id": 242,
-        "metadata": { "wikiId": "Sir_Bedivere" }
+        "metadata": {
+            "wikiId": "Sir_Bedivere"
+        },
+        "cache": {
+            "name": "Sir Bedivere",
+            "models": [210, 306, 164, 179, 268, 185, 540, 249, 318],
+            "head_models": [49, 81],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[10128, 70], [6798, 4626], [61, 107], [22430, 960], [4626, 70], [57, 107]]
+        }
     },
     "rs:sir_tristram": {
-        "game_id": 243,
-        "metadata": { "wikiId": "Sir_Tristram" }
+        "metadata": {
+            "wikiId": "Sir_Tristram"
+        },
+        "cache": {
+            "name": "Sir Tristram",
+            "models": [218, 306, 164, 179, 268, 185, 490, 486, 318],
+            "head_models": [56],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[10128, 70], [6798, 5807], [61, 107], [22430, 960], [4626, 70], [57, 107]]
+        }
     },
     "rs:sir_pelleas": {
-        "game_id": 244,
-        "metadata": { "wikiId": "Sir_Pelleas" }
+        "metadata": {
+            "wikiId": "Sir_Pelleas"
+        },
+        "cache": {
+            "name": "Sir Pelleas",
+            "models": [232, 306, 164, 179, 268, 185, 542, 517, 251, 318],
+            "head_models": [65, 83],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[10128, 70], [6798, 11222], [61, 107], [22430, 960], [4626, 70], [57, 107]]
+        }
     },
     "rs:sir_lucan": {
-        "game_id": 245,
-        "metadata": { "wikiId": "Sir_Lucan" }
+        "metadata": {
+            "wikiId": "Sir_Lucan"
+        },
+        "cache": {
+            "name": "Sir Lucan",
+            "models": [233, 306, 164, 179, 268, 185, 518, 521, 248, 318],
+            "head_models": [66, 80],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[10128, 70], [6798, 0], [61, 107], [22430, 960], [4626, 70], [57, 107]]
+        }
     },
     "rs:sir_palomedes": {
-        "game_id": 246,
-        "metadata": { "wikiId": "Sir_Palomedes" }
+        "metadata": {
+            "wikiId": "Sir_Palomedes"
+        },
+        "cache": {
+            "name": "Sir Palomedes",
+            "models": [219, 306, 164, 179, 268, 185, 490, 541, 248, 318],
+            "head_models": [57, 80],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[10128, 70], [6798, 7070], [61, 107], [22430, 960], [4626, 70], [57, 107]]
+        }
     },
     "rs:galahad": {
-        "game_id": 218,
-        "metadata": { "wikiId": "Galahad" }
+        "metadata": {
+            "wikiId": "Galahad"
+        },
+        "cache": {
+            "name": "Galahad",
+            "models": [223, 295, 162, 176, 265, 185, 284, 249],
+            "head_models": [59, 81],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[8090, 7070], [25238, 7070], [6798, 6057], [8741, 7070], [8090, 7070]]
+        }
     },
     "rs:lady_of_the_lake": {
-        "game_id": 250,
-        "metadata": { "wikiId": "The_Lady_of_the_Lake" }
+        "metadata": {
+            "wikiId": "The_Lady_of_the_Lake"
+        },
+        "cache": {
+            "name": "The Lady of the Lake",
+            "models": [390, 456, 332, 353, 421, 358, 417],
+            "head_models": [113],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[6798, 103], [7056, 127], [8741, 127], [25238, 127], [4626, 127]]
+        }
     },
     "rs:beggar": {
-        "game_id": 252,
-        "metadata": { "wikiId": "Beggar_(Merlin's_Crystal)" }
+        "metadata": {
+            "wikiId": "Beggar_(Merlin's_Crystal)"
+        },
+        "cache": {
+            "name": "Beggar",
+            "models": [230, 308, 173, 176, 275, 181, 250],
+            "head_models": [63, 82],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[6798, 103], [43072, 4550], [25238, 8472], [4626, 8], [4550, 5347]]
+        }
     },
     "rs:morgan_le_faye": {
-        "game_id": 248,
-        "metadata": { "wikiId": "Morgan_Le_Faye" }
+        "metadata": {
+            "wikiId": "Morgan_Le_Faye"
+        },
+        "cache": {
+            "name": "Morgan Le Faye",
+            "models": [390, 472, 348, 353, 421, 358, 534, 414],
+            "head_models": [113],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 813,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[6798, 0], [7056, 20], [8741, 20], [25238, 20], [4626, 0]]
+        }
     }
 }

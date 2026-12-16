@@ -8,6 +8,9 @@ import { ItemRegistry } from '@engine/config/item-registry';
 import { MAX_DATA_FILE, SOUNDBANK_SLICE, buildCache, nameHash, referenceTableCrcs } from './build-cache';
 import { decodeItemFile } from './item-codec';
 import { Js5Store } from './js5';
+import { decodeNpcFile } from './npc-codec';
+import { loadNpcConfigurations } from '@engine/config/npc-config';
+import { NpcRegistry } from '@engine/config/npc-registry';
 
 /**
  * Builds the checked-in items into a copy of the checkout's cache and reads the result back. Skipped without a
@@ -213,6 +216,31 @@ describeWithCache('buildCache', () => {
             expect(() => buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, soundbank })).toThrow(
                 /more than the client takes/,
             );
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('builds every 435 NPC from config exactly as the 435 cache defines it', async () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-npcs-'));
+        try {
+            const npcRegistry = new NpcRegistry(JSON.parse(readFileSync(resolve('data/config/npc-registry.json'), 'utf8')));
+            const { definitions } = await loadNpcConfigurations(resolve('data/config/npcs'), npcRegistry);
+            const fresh = new ItemRegistry(registry.toJSON());
+            buildCache({
+                sourceCacheDir: cacheDir,
+                builtCacheDir: dir,
+                items,
+                registry: fresh,
+                npcs: { definitions, registry: npcRegistry },
+            });
+            const built = Js5Store.open(dir).groupFiles(2, 9);
+            const source = Js5Store.open(cacheDir).groupFiles(2, 9);
+            expect(built.size).toBe(source.size);
+            const differing = [...source]
+                .filter(([id, file]) => !isDeepStrictEqual(decodeNpcFile(id, built.get(id)!), decodeNpcFile(id, file)))
+                .map(([id]) => id);
+            expect(differing).toEqual([]);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

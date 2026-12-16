@@ -1,5 +1,20 @@
 {
     "rs:hetty": {
-        "game_id": 307
+        "cache": {
+            "name": "Hetty",
+            "models": [405, 462, 348, 353, 428, 361, 377],
+            "head_models": [122, 102],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[25238, 10508], [6798, 16916], [38814, 10508], [8741, 10508], [27548, 4550]]
+        }
     }
 }

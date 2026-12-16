@@ -1,5 +1,20 @@
 {
     "rs:banker": {
-        "game_id": 494
+        "cache": {
+            "name": "Banker",
+            "models": [215, 246, 292, 162, 176, 254, 181, 320],
+            "head_models": [53],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Bank", null, null],
+            "colours": [[25238, 45], [8741, 45], [61, 4550], [6798, 41]]
+        }
     }
 }

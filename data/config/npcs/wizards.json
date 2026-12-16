@@ -38,7 +38,6 @@
         "variations": [
             {
                 "suffix": 0,
-                "game_id": 174,
                 "skills": {
                     "hitpoints": 12,
                     "attack": 5,
@@ -51,11 +50,25 @@
                 },
                 "metadata": {
                     "level": 7
+                },
+                "cache": {
+                    "name": "Dark wizard",
+                    "models": [208, 181, 246, 292, 170, 176, 265],
+                    "size": 1,
+                    "combat_level": 7,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": [null, "Attack", null, null, null],
+                    "colours": [[25238, 10508], [8741, 10508], [6798, 10508]]
                 }
             },
             {
                 "suffix": 1,
-                "game_id": 172,
                 "skills": {
                     "hitpoints": 24,
                     "attack": 17,
@@ -68,6 +81,21 @@
                 },
                 "metadata": {
                     "level": 20
+                },
+                "cache": {
+                    "name": "Dark wizard",
+                    "models": [208, 181, 251, 292, 170, 176, 265],
+                    "size": 1,
+                    "combat_level": 20,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": [null, "Attack", null, null, null],
+                    "colours": [[25238, 10508], [8741, 10508], [6798, 10508]]
                 }
             }
         ]

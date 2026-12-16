@@ -32,10 +32,7 @@
                 "ranged": -15
             },
             "animations": {
-                "attack": [
-                    310,
-                    309
-                ],
+                "attack": [310, 309],
                 "defend": 312,
                 "death": 313
             },
@@ -50,58 +47,150 @@
     },
     "rs:goblin": {
         "extends": "rs:goblin_base_l2",
-        "game_id": 100,
         "metadata": {
             "level": 2
+        },
+        "cache": {
+            "name": "Goblin",
+            "models": [2951, 2953, 2955, 2956],
+            "size": 1,
+            "combat_level": 2,
+            "animations": {
+                "stand": 311,
+                "walk": 308
+            },
+            "options": [null, "Attack", null, null, null]
         }
     },
     "rs:goblin_with_spear": {
         "extends": "rs:goblin_base_l2",
-        "game_id": 101,
         "metadata": {
             "level": 5
+        },
+        "cache": {
+            "name": "Goblin",
+            "models": [2951, 2953, 2955, 2956, 2957],
+            "head_models": [142],
+            "size": 1,
+            "combat_level": 5,
+            "animations": {
+                "stand": 311,
+                "walk": 308
+            },
+            "options": [null, "Attack", null, null, null]
         }
     },
     "rs:goblin_with_helmet": {
         "extends": "rs:goblin_base_l2",
-        "game_id": 102,
         "metadata": {
             "level": 13
+        },
+        "cache": {
+            "name": "Goblin",
+            "models": [2952, 2953, 2955, 2956],
+            "head_models": [15551],
+            "size": 1,
+            "combat_level": 13,
+            "animations": {
+                "stand": 311,
+                "walk": 308
+            },
+            "options": [null, "Attack", null, null, null]
         }
     },
     "rs:goblin_green_with_sprear": {
         "extends": "rs:goblin_base_l2",
-        "game_id": 298,
         "metadata": {
             "level": 5
+        },
+        "cache": {
+            "name": "Goblin",
+            "models": [2951, 2953, 2955, 2956, 2957],
+            "head_models": [142],
+            "size": 1,
+            "combat_level": 5,
+            "animations": {
+                "stand": 1737,
+                "walk": 1738
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[916, 22443]]
         }
     },
     "rs:goblin_red_with_sprear": {
         "extends": "rs:goblin_base_l2",
-        "game_id": 299,
         "metadata": {
             "level": 5
+        },
+        "cache": {
+            "name": "Goblin",
+            "models": [2951, 2953, 2955, 2956, 2957],
+            "head_models": [144],
+            "size": 1,
+            "combat_level": 5,
+            "animations": {
+                "stand": 1737,
+                "walk": 1738
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[916, 933]]
         }
     },
     "rs:goblin_red_with_shield": {
         "extends": "rs:goblin_base_l2",
-        "game_id": 444,
         "metadata": {
             "level": 5
+        },
+        "cache": {
+            "name": "Goblin",
+            "models": [5535, 5540, 5546, 5547, 5552, 5554],
+            "size": 1,
+            "combat_level": 5,
+            "animations": {
+                "stand": 311,
+                "walk": 308
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[14238, 9891]],
+            "scale_x": 126,
+            "scale_y": 126
         }
     },
     "rs:goblin_green_with_shield": {
         "extends": "rs:goblin_base_l2",
-        "game_id": 445,
         "metadata": {
             "level": 5
+        },
+        "cache": {
+            "name": "Goblin",
+            "models": [5535, 5540, 5546, 5547, 5552, 2957],
+            "size": 1,
+            "combat_level": 5,
+            "animations": {
+                "stand": 1737,
+                "walk": 1738
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[14238, 9891], [2974, 25121]],
+            "scale_x": 125,
+            "scale_y": 125
         }
     },
     "rs:goblin_guard": {
         "extends": "rs:goblin_base_l2",
-        "game_id": 489,
         "metadata": {
             "level": 42
+        },
+        "cache": {
+            "name": "Goblin guard",
+            "models": [2951, 2953, 2955, 2956, 2957],
+            "head_models": [142],
+            "combat_level": 42,
+            "animations": {
+                "stand": 311,
+                "walk": 308
+            },
+            "options": ["Talk-to", "Attack", null, null, null]
         }
     }
 }

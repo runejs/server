@@ -54,14 +54,49 @@
         }
     },
     "rs:betty": {
-        "game_id": 583
+        "cache": {
+            "name": "Betty",
+            "models": [378, 446, 469, 332, 353, 421, 361],
+            "head_models": [103],
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[43072, 4550], [6798, 0], [8741, 55186], [25238, 0], [9104, 127], [4550, 5466]]
+        }
     },
     "rs:Giant_rat": {
         "extends": "rs:giant_rat_base",
-        "game_id": 86
+        "cache": {
+            "name": "Giant rat",
+            "models": [18891, 18889, 18894, 18888],
+            "size": 2,
+            "combat_level": 3,
+            "animations": {
+                "stand": 4932,
+                "walk": 4931
+            },
+            "options": [null, "Attack", null, null, null]
+        }
     },
     "rs:Giant_rat_2": {
         "extends": "rs:giant_rat_base",
-        "game_id": 4924
+        "cache": {
+            "name": "Giant rat",
+            "models": [18892, 18890, 18895, 18888],
+            "size": 2,
+            "combat_level": 3,
+            "animations": {
+                "stand": 4932,
+                "walk": 4931
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[10295, 32836], [10291, 32844], [10287, 32836], [10283, 32840], [10279, 32832], [10275, 32827]]
+        }
     }
 }

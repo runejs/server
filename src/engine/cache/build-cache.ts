@@ -3,8 +3,11 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { join } from 'path';
 import type { ItemDetails } from '@engine/config/item-config';
 import type { ItemRegistry } from '@engine/config/item-registry';
+import type { KeyRegistry } from '@engine/config/key-registry';
+import type { NpcRegistry } from '@engine/config/npc-registry';
 import { logger } from '@runejs/common';
 import { ItemConfig, encodeItemFile } from './item-codec';
+import { NpcDefinition, encodeNpcFile } from './npc-codec';
 import { Js5Store, containerCrc, encodeGroupFiles } from './js5';
 
 /**
@@ -27,6 +30,11 @@ export interface BuildCacheOptions {
      * own synthesizer. Absent: the cache has no archive 13, and clients play music as the 435 client did.
      */
     soundbank?: Buffer;
+    /**
+     * The NPCs' definitions from config (MODS-PLAN.md, M2), with the registry that numbers them, for config group 9.
+     * Absent: group 9 stays the source cache's.
+     */
+    npcs?: { definitions: Map<number, NpcDefinition>; registry: NpcRegistry };
 }
 
 export interface BuiltSong {
@@ -59,10 +67,14 @@ export interface BuildStamp {
     music?: string;
     /** What the soundbank hashes to; absent when the build had none. */
     soundbank?: string;
+    /** What the NPC group hashes to; absent when the build kept the source cache's. */
+    npcs?: string;
 }
 
 const ITEM_INDEX = 2;
 const ITEM_GROUP = 10;
+const NPC_INDEX = 2;
+const NPC_GROUP = 9;
 const SONG_INDEX = 6;
 const JINGLE_INDEX = 11;
 // An added song's group version. The client tells a changed song by its CRC, which the reference table carries.
@@ -119,6 +131,34 @@ export const hashSongs = (songs: BuiltSong[] = []): string | undefined => {
         digest.update(`${song.archive}:${song.id}:${song.name}:`).update(song.midi);
     }
     return digest.digest('hex');
+};
+
+/** One file per NPC id up to the highest the NPC registry has handed out; an id no NPC holds is an empty definition. */
+export const encodeNpcGroup = (definitions: Map<number, NpcDefinition>, registry: NpcRegistry): { files: Buffer[]; hash: string } => {
+    const files: Buffer[] = [];
+    for (let id = 0; id < registry.idEnd; id++) {
+        files.push(encodeNpcFile(definitions.get(id) ?? Object.assign(new NpcDefinition(), { gameId: id })));
+    }
+    return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
+};
+
+/**
+ * The version a group built from a registry's content gets: the recorded one while its bytes are the recorded ones,
+ * one more when they change, which only a writable registry (a developer's machine) may record.
+ */
+const groupVersion = <G extends string>(what: string, registry: KeyRegistry<G>, group: G, hash: string, registryFile: string): number => {
+    const recorded = registry.hash[group] === hash;
+    if (!recorded && registry.readonly && !registry.shuffled) {
+        throw new Error(
+            `The ${what} built from config is not the one the registry records, and the registry is read-only here. ` +
+                `Run 'npm run cache:build' where the registry is writable and commit ${registryFile}.`,
+        );
+    }
+    const version = recorded ? registry.versions[group] : registry.versions[group] + 1;
+    if (version > MAX_GROUP_VERSION) {
+        throw new Error(`The ${what}'s version would be ${version}, more than the client's 16-bit version can hold.`);
+    }
+    return version;
 };
 
 /** The soundbank as archive 13's groups: consecutive slices, each one file, which the client joins in id order. */
@@ -184,26 +224,31 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
 
     const music = hashSongs(options.songs);
     const soundbank = hashBytes(options.soundbank);
+    const npcGroup = options.npcs && encodeNpcGroup(options.npcs.definitions, options.npcs.registry);
     const archives = builtArchives(options.songs);
     const stamp = readBuildStamp(builtCacheDir);
-    if (stamp && stamp.hash === hash && registry.hash.items === hash && stamp.music === music && stamp.soundbank === soundbank) {
+    if (
+        stamp &&
+        stamp.hash === hash &&
+        registry.hash.items === hash &&
+        stamp.music === music &&
+        stamp.soundbank === soundbank &&
+        stamp.npcs === npcGroup?.hash &&
+        (!npcGroup || options.npcs!.registry.hash.npcs === npcGroup.hash)
+    ) {
         return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
     }
 
-    const version = registry.hash.items === hash ? registry.versions.items : registry.versions.items + 1;
-    if (registry.hash.items !== hash && registry.readonly && !registry.shuffled) {
-        throw new Error(
-            'The item group built from config is not the one the item registry records, and the registry is read-only here. ' +
-                "Run 'npm run cache:build' where the registry is writable and commit data/config/item-registry.json.",
-        );
-    }
-    if (version > MAX_GROUP_VERSION) {
-        throw new Error(`The item group's version would be ${version}, more than the client's 16-bit version can hold.`);
-    }
+    const version = groupVersion('item group', registry, 'items', hash, 'data/config/item-registry.json');
+    const npcVersion =
+        npcGroup && groupVersion('NPC group', options.npcs!.registry, 'npcs', npcGroup.hash, 'data/config/npc-registry.json');
 
     const store = Js5Store.open(options.sourceCacheDir);
     refuseSongClashes(store, options.songs ?? []);
     const crc = store.replaceGroup(ITEM_INDEX, ITEM_GROUP, files, version, 1);
+    if (npcGroup) {
+        store.replaceGroup(NPC_INDEX, NPC_GROUP, npcGroup.files, npcVersion!, 1);
+    }
     for (const song of options.songs ?? []) {
         if (song.archive === 'song') {
             store.replaceGroup(SONG_INDEX, song.id, [song.midi], SONG_VERSION, GZIP, { nameHash: nameHash(song.name) });
@@ -235,16 +280,28 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         filter: source => !CACHE_FILE.test(source.split(/[\\/]/).pop() ?? ''),
     });
     store.write(builtCacheDir);
-    const written: BuildStamp = { hash, version, crc, itemCount, ...(music ? { music } : {}), ...(soundbank ? { soundbank } : {}) };
+    const written: BuildStamp = {
+        hash,
+        version,
+        crc,
+        itemCount,
+        ...(music ? { music } : {}),
+        ...(soundbank ? { soundbank } : {}),
+        ...(npcGroup ? { npcs: npcGroup.hash } : {}),
+    };
     writeFileSync(join(builtCacheDir, BUILD_STAMP_FILE), `${JSON.stringify(written, null, 4)}\n`);
 
     if (registry.hash.items !== hash) {
         registry.setBuild('items', version, hash);
     }
+    if (npcGroup && options.npcs!.registry.hash.npcs !== npcGroup.hash) {
+        options.npcs!.registry.setBuild('npcs', npcVersion!, npcGroup.hash);
+    }
     logger.info(
         `Built the item cache: ${itemCount} ids, group version ${version}` +
             `${options.songs?.length ? `, and ${options.songs.length} added song(s)` : ''}` +
-            `${options.soundbank ? `, and the soundbank (${soundbankGroups(options.soundbank).length} groups)` : ''}, into ${builtCacheDir}.`,
+            `${options.soundbank ? `, and the soundbank (${soundbankGroups(options.soundbank).length} groups)` : ''}` +
+            `${npcGroup ? `, and ${npcGroup.files.length} NPCs (group version ${npcVersion})` : ''}, into ${builtCacheDir}.`,
     );
     return { changed: true, archives, version, hash, crc, itemCount };
 };

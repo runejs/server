@@ -1,0 +1,731 @@
+{
+    "rs:guard:5000": {
+        "cache": {
+            "name": "Guard",
+            "models": [11737, 4220, 247, 301, 169, 8918, 19336, 523, 6090, 185],
+            "head_models": [11802, 79, 63],
+            "combat_level": 45,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[5161, 8472], [926, 9123], [4550, 4645], [10353, 8472], [5652, 8472], [8741, 7341]],
+            "ambient": 15
+        }
+    },
+    "rs:guard:5001": {
+        "cache": {
+            "name": "Guard",
+            "models": [11737, 230, 246, 294, 169, 177, 566, 517, 11869, 8919],
+            "head_models": [11802, 63],
+            "combat_level": 45,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[5161, 8472], [10002, 10382], [4550, 4645], [10353, 8472], [5772, 10382], [8741, 7341]],
+            "ambient": 15
+        }
+    },
+    "rs:guard:5002": {
+        "cache": {
+            "name": "Guard",
+            "models": [235, 248, 294, 151, 177, 566, 517, 6090, 185],
+            "head_models": [67, 80],
+            "combat_level": 45,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", "Attack", null, null, null],
+            "colours": [[5161, 8472], [926, 9123], [4550, 4645], [10353, 10382], [5652, 8472], [8741, 33]],
+            "ambient": 15
+        }
+    },
+    "rs:unnamed_5003": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5065,
+                "walk": 5064
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2829,
+                "varp": null,
+                "children": ["rs:a_floating_table"]
+            }
+        }
+    },
+    "rs:unnamed_5004": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5065,
+                "walk": 5064
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2830,
+                "varp": null,
+                "children": ["rs:a_floating_table"]
+            }
+        }
+    },
+    "rs:unnamed_5005": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5065,
+                "walk": 5064
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2831,
+                "varp": null,
+                "children": ["rs:a_floating_table"]
+            }
+        }
+    },
+    "rs:unnamed_5006": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5065,
+                "walk": 5064
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2832,
+                "varp": null,
+                "children": ["rs:a_floating_table"]
+            }
+        }
+    },
+    "rs:unnamed_5007": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5065,
+                "walk": 5064
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2833,
+                "varp": null,
+                "children": ["rs:a_floating_table"]
+            }
+        }
+    },
+    "rs:a_floating_table": {
+        "cache": {
+            "name": "A floating table",
+            "models": [19258],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5065,
+                "walk": 5064
+            },
+            "options": ["Spray", null, null, null, null],
+            "colours": [[7609, 41246], [7725, 41370], [8976, 41366], [7952, 41490], [8844, 41614]],
+            "ambient": 15,
+            "render_priority": true
+        }
+    },
+    "rs:unnamed_5009": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5059,
+                "walk": 5058
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2834,
+                "varp": null,
+                "children": ["rs:possessed_puppet"]
+            }
+        }
+    },
+    "rs:unnamed_5010": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5059,
+                "walk": 5058
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2835,
+                "varp": null,
+                "children": ["rs:possessed_puppet"]
+            }
+        }
+    },
+    "rs:unnamed_5011": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5059,
+                "walk": 5058
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2836,
+                "varp": null,
+                "children": ["rs:possessed_puppet"]
+            }
+        }
+    },
+    "rs:unnamed_5012": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5059,
+                "walk": 5058
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2837,
+                "varp": null,
+                "children": ["rs:possessed_puppet"]
+            }
+        }
+    },
+    "rs:unnamed_5013": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5059,
+                "walk": 5058
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2838,
+                "varp": null,
+                "children": ["rs:possessed_puppet"]
+            }
+        }
+    },
+    "rs:unnamed_5014": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5059,
+                "walk": 5058
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2839,
+                "varp": null,
+                "children": ["rs:possessed_puppet"]
+            }
+        }
+    },
+    "rs:unnamed_5015": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5059,
+                "walk": 5058
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2840,
+                "varp": null,
+                "children": ["rs:possessed_puppet"]
+            }
+        }
+    },
+    "rs:possessed_puppet": {
+        "cache": {
+            "name": "Possessed puppet",
+            "models": [19259],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5059,
+                "walk": 5058
+            },
+            "options": ["Spray", null, null, null, null],
+            "ambient": 15,
+            "render_priority": true
+        }
+    },
+    "rs:unnamed_5017": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5062,
+                "walk": 5061
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2841,
+                "varp": null,
+                "children": ["rs:hand_in_a_box"]
+            }
+        }
+    },
+    "rs:unnamed_5018": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5062,
+                "walk": 5061
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2842,
+                "varp": null,
+                "children": ["rs:hand_in_a_box"]
+            }
+        }
+    },
+    "rs:unnamed_5019": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5062,
+                "walk": 5061
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2843,
+                "varp": null,
+                "children": ["rs:hand_in_a_box"]
+            }
+        }
+    },
+    "rs:unnamed_5020": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5062,
+                "walk": 5061
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2844,
+                "varp": null,
+                "children": ["rs:hand_in_a_box"]
+            }
+        }
+    },
+    "rs:unnamed_5021": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5062,
+                "walk": 5061
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2845,
+                "varp": null,
+                "children": ["rs:hand_in_a_box"]
+            }
+        }
+    },
+    "rs:unnamed_5022": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5062,
+                "walk": 5061
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2846,
+                "varp": null,
+                "children": ["rs:hand_in_a_box"]
+            }
+        }
+    },
+    "rs:unnamed_5023": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5062,
+                "walk": 5061
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2847,
+                "varp": null,
+                "children": ["rs:hand_in_a_box"]
+            }
+        }
+    },
+    "rs:hand_in_a_box": {
+        "cache": {
+            "name": "Hand in a box",
+            "models": [19249],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5062,
+                "walk": 5061
+            },
+            "options": ["Spray", null, null, null, null],
+            "ambient": 15,
+            "render_priority": true
+        }
+    },
+    "rs:unnamed_5025": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5067,
+                "walk": 5068
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2848,
+                "varp": null,
+                "children": ["rs:wooden_ducks"]
+            }
+        }
+    },
+    "rs:unnamed_5026": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5067,
+                "walk": 5068
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2849,
+                "varp": null,
+                "children": ["rs:wooden_ducks"]
+            }
+        }
+    },
+    "rs:unnamed_5027": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5067,
+                "walk": 5068
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2850,
+                "varp": null,
+                "children": ["rs:wooden_ducks"]
+            }
+        }
+    },
+    "rs:unnamed_5028": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5067,
+                "walk": 5068
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2851,
+                "varp": null,
+                "children": ["rs:wooden_ducks"]
+            }
+        }
+    },
+    "rs:unnamed_5029": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5067,
+                "walk": 5068
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2852,
+                "varp": null,
+                "children": ["rs:wooden_ducks"]
+            }
+        }
+    },
+    "rs:unnamed_5030": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5067,
+                "walk": 5068
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2853,
+                "varp": null,
+                "children": ["rs:wooden_ducks"]
+            }
+        }
+    },
+    "rs:unnamed_5031": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5067,
+                "walk": 5068
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2854,
+                "varp": null,
+                "children": ["rs:wooden_ducks"]
+            }
+        }
+    },
+    "rs:wooden_ducks": {
+        "cache": {
+            "name": "Wooden ducks",
+            "models": [19248],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5067,
+                "walk": 5068
+            },
+            "options": ["Spray", null, null, null, null],
+            "colours": [[10401, 7607], [10396, 7603], [10392, 7597], [10388, 6569], [10512, 7585]],
+            "ambient": 15,
+            "render_priority": true
+        }
+    },
+    "rs:unnamed_5033": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5070,
+                "walk": 5071
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2855,
+                "varp": null,
+                "children": ["rs:toy_boatman"]
+            }
+        }
+    },
+    "rs:unnamed_5034": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5070,
+                "walk": 5071
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2856,
+                "varp": null,
+                "children": ["rs:toy_boatman"]
+            }
+        }
+    },
+    "rs:unnamed_5035": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5070,
+                "walk": 5071
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2857,
+                "varp": null,
+                "children": ["rs:toy_boatman"]
+            }
+        }
+    },
+    "rs:unnamed_5036": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5070,
+                "walk": 5071
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2858,
+                "varp": null,
+                "children": ["rs:toy_boatman"]
+            }
+        }
+    },
+    "rs:unnamed_5037": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5070,
+                "walk": 5071
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2859,
+                "varp": null,
+                "children": ["rs:toy_boatman"]
+            }
+        }
+    },
+    "rs:unnamed_5038": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5070,
+                "walk": 5071
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2860,
+                "varp": null,
+                "children": ["rs:toy_boatman"]
+            }
+        }
+    },
+    "rs:unnamed_5039": {
+        "cache": {
+            "combat_level": 1,
+            "animations": {
+                "stand": 5070,
+                "walk": 5071
+            },
+            "options": ["Spray", null, null, null, null],
+            "render_priority": true,
+            "transforms": {
+                "varbit": 2861,
+                "varp": null,
+                "children": ["rs:toy_boatman"]
+            }
+        }
+    },
+    "rs:toy_boatman": {
+        "cache": {
+            "name": "Toy boatman",
+            "models": [19247],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5070,
+                "walk": 5071
+            },
+            "options": ["Spray", null, null, null, null],
+            "ambient": 15,
+            "render_priority": true
+        }
+    },
+    "rs:red_geist": {
+        "cache": {
+            "name": "Red geist",
+            "models": [19251, 19255],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5073,
+                "walk": 5077
+            },
+            "options": ["Dismiss", null, null, null, null],
+            "colours": [[127, 557], [103, 65438], [82, 551], [74, 673], [57, 788], [28, 906]],
+            "ambient": 60,
+            "render_priority": true
+        }
+    },
+    "rs:green_geist": {
+        "cache": {
+            "name": "Green geist",
+            "models": [19251, 19254],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5073,
+                "walk": 5077
+            },
+            "options": ["Dismiss", null, null, null, null],
+            "colours": [[127, 21968], [103, 21949], [82, 23093], [74, 22187], [57, 23457], [28, 23442]],
+            "ambient": 60,
+            "render_priority": true
+        }
+    },
+    "rs:blue_geist": {
+        "cache": {
+            "name": "Blue geist",
+            "models": [19251, 19253],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5073,
+                "walk": 5077
+            },
+            "options": ["Dismiss", null, null, null, null],
+            "colours": [[127, 40522], [103, 40381], [82, 40501], [74, 40619], [57, 40865], [28, 37778]],
+            "ambient": 60,
+            "render_priority": true
+        }
+    },
+    "rs:yellow_geist": {
+        "cache": {
+            "name": "Yellow geist",
+            "models": [19251, 19257],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5073,
+                "walk": 5077
+            },
+            "options": ["Dismiss", null, null, null, null],
+            "colours": [[127, 9680], [103, 11709], [82, 11829], [74, 11947], [57, 12193], [28, 10130]],
+            "ambient": 60,
+            "render_priority": true
+        }
+    },
+    "rs:black_geist": {
+        "cache": {
+            "name": "Black geist",
+            "models": [19251, 19252],
+            "combat_level": 0,
+            "animations": {
+                "stand": 5073,
+                "walk": 5077
+            },
+            "options": ["Dismiss", null, null, null, null],
+            "colours": [[127, 8], [103, 12], [82, 16], [74, 20], [57, 24]],
+            "ambient": 15,
+            "render_priority": true
+        }
+    }
+}

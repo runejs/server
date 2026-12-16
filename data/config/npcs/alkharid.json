@@ -1,17 +1,92 @@
 {
     "rs:alkharid_gem_trader": {
-        "game_id": 540
+        "cache": {
+            "name": "Gem trader",
+            "models": [215, 254, 250, 170, 176, 181, 324, 292, 188],
+            "head_models": [53, 82, 30],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[4550, 4647], [25238, 29506], [6798, 10508], [8741, 22049]]
+        }
     },
     "rs:alkharid_dommik": {
-        "game_id": 545
+        "cache": {
+            "name": "Dommik",
+            "models": [217, 254, 253, 305, 151, 176, 181],
+            "head_models": [55, 85],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[25238, 10659], [8741, 5652], [6798, 5921], [43072, 4647], [4550, 4647], [54397, 4769]]
+        }
     },
     "rs:alkharid_louie": {
-        "game_id": 542
+        "cache": {
+            "name": "Louie Legs",
+            "models": [207, 268, 249, 170, 176, 185, 292],
+            "head_models": [47, 81],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[4550, 4647], [8741, 10508], [6798, 7700], [4626, 24]]
+        }
     },
     "rs:alkharid_ranael": {
-        "game_id": 544
+        "cache": {
+            "name": "Ranael",
+            "models": [390, 478, 332, 353, 428, 361, 376],
+            "head_models": [113, 43],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[4550, 4647], [8741, 1950], [6798, 10508], [7056, 1950], [25238, 33], [43072, 4647]]
+        }
     },
     "rs:alkharid_karim": {
-        "game_id": 543
+        "cache": {
+            "name": "Karim",
+            "models": [235, 254, 249, 305, 151, 176, 181],
+            "head_models": [67, 81],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[25238, 5652], [8741, 52636], [6798, 10508], [43072, 4647], [4550, 4647], [54397, 4769]]
+        }
     }
 }

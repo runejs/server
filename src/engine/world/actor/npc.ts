@@ -1,4 +1,4 @@
-import { findNpc } from '@engine/config/config-handler';
+import { findNpc, npcDefinition } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { activeWorld } from '@engine/world';
@@ -7,7 +7,6 @@ import { directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Position } from '@engine/world/position';
 import type { QuadtreeKey } from '@engine/world/world';
-import { filestore } from '@server/game/game-server';
 import { v4 } from 'uuid';
 import { Actor } from './actor';
 import type { SkillName } from './skills';
@@ -92,7 +91,7 @@ export class Npc extends Actor {
             }
         }
 
-        const cacheDetails = filestore.configStore.npcStore.getNpc(this.id);
+        const cacheDetails = npcDefinition(this.id);
         if (cacheDetails) {
             // NPC not registered on the server, but exists in the game cache - use that for our info and assume it's
             // Not a combatant NPC since we have no useful combat information for it.

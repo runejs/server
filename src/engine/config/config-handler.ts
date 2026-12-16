@@ -12,6 +12,8 @@ import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equ
 import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
 import { ItemRegistry, LIVE_STATIC_ITEM_IDS, registryOptionsFromEnv } from '@engine/config/item-registry';
+import { NpcRegistry, npcRegistryOptionsFromEnv } from '@engine/config/npc-registry';
+import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
 
 export { gameId } from '@engine/config/item-keys';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
@@ -31,7 +33,7 @@ import { logger } from '@runejs/common';
 import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
 import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
-import type { ObjectConfig, XteaRegion } from '@runejs/filestore';
+import type { NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { filestore, serverConfig } from '@server/game/game-server';
 import _ from 'lodash';
@@ -229,6 +231,10 @@ export const cacheModelCount = (): number => {
 /** The cache's model index. */
 const MODEL_INDEX = 7;
 export let itemRegistry: ItemRegistry;
+export let npcRegistry: NpcRegistry;
+/** Every NPC's definition, by id, from the configs: what group 9 is built from. */
+export let npcDefinitions = new Map<number, NpcDefinition>();
+const npcRegistryPath = (): string => dataPath('config', 'npc-registry.json');
 
 /** The mods that loaded, in load order (none until the configs load). */
 export let activeMods: Mod[] = [];
@@ -260,6 +266,22 @@ export async function loadCoreConfigurations(): Promise<void> {
 /**
  * Writes the registry when the loader assigned an id or the build recorded a version, and says so.
  */
+export function saveNpcRegistryIfDirty(): void {
+    if (npcRegistry?.dirty && !npcRegistry.shuffled) {
+        npcRegistry.save(npcRegistryPath());
+        logger.info(`Saved ${npcRegistryPath()}.`);
+    }
+}
+
+/**
+ * What the client is told of the NPC with this id (its cache block, as @runejs/filestore's NpcConfig gave it), or
+ * null for an id no NPC has. The one place the server reads an NPC's definition: config, never the cache.
+ */
+export const npcDefinition = (id: number): NpcConfig | null => {
+    const definition = npcDefinitions.get(id);
+    return definition ? npcConfigFromDefinition(definition) : null;
+};
+
 export function saveItemRegistryIfDirty(): void {
     // The id shuffle test's registry is a permutation of the real one and is never written.
     if (itemRegistry?.dirty && !itemRegistry.shuffled) {
@@ -309,10 +331,17 @@ export async function loadGameConfigurations(): Promise<void> {
         },
     });
 
-    const { npcs, npcIds, npcPresets } = await loadNpcConfigurations(dataPath('config', 'npcs'));
+    npcRegistry = NpcRegistry.load(npcRegistryPath(), npcRegistryOptionsFromEnv());
+    const { npcs, npcIds, npcPresets, definitions } = await loadNpcConfigurations(
+        dataPath('config', 'npcs'),
+        npcRegistry,
+        modSources(activeMods, 'npcs'),
+    );
+    saveNpcRegistryIfDirty();
     npcMap = npcs;
     npcIdMap = npcIds;
     npcPresetMap = npcPresets;
+    npcDefinitions = definitions;
 
     npcSpawns = await loadNpcSpawnConfigurations(dataPath('config', 'npc-spawns'));
     musicRegions = await loadMusicRegionConfigurations();
@@ -420,16 +449,9 @@ export const findNpc = (inputKey: number | string): NpcDetails => {
         const gameId = inputKey;
         const npcKey = npcIdMap[gameId];
 
-        // If we can't find a config in the project for this NPC - we fallback
-        // to the cache which is the basic info loaded by `fileserver`.
         if (!npcKey) {
-            const cacheNpc = filestore.configStore.npcStore.getNpc(gameId);
-            if (cacheNpc) {
-                return cacheNpc;
-            } else {
-                logger.warn(`NPC ${gameId} is not yet configured on the server and a matching cache NPC was not found.`);
-                throw new Error(`NPC ${gameId} is not yet configured on the server and a matching cache NPC was not found.`);
-            }
+            logger.warn(`NPC ${gameId} is not an NPC the configs define.`);
+            throw new Error(`NPC ${gameId} is not an NPC the configs define.`);
         }
     }
 

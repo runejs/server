@@ -30,7 +30,6 @@
     },
     "rs:green_dragon": {
         "extends": "rs:dragon_base",
-        "game_id": 941,
         "respawn_time": 60,
         "skills": {
             "hitpoints": 75,
@@ -54,11 +53,24 @@
         "metadata": {
             "level": 79,
             "wikiId": "Green_dragon"
+        },
+        "cache": {
+            "name": "Green dragon",
+            "models": [17407, 17425, 17418, 17423],
+            "size": 4,
+            "combat_level": 79,
+            "animations": {
+                "stand": 90,
+                "walk": 79
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[2469, 10537], [912, 11152], [1938, 11028], [1814, 10904], [2588, 10657], [910, 11150]],
+            "scale_x": 110,
+            "scale_y": 110
         }
     },
     "rs:elvarg": {
         "extends": "rs:dragon_base",
-        "game_id": 742,
         "respawn_time": 100,
         "skills": {
             "hitpoints": 120,
@@ -87,6 +99,19 @@
         "metadata": {
             "level": 83,
             "wikiId": "Elvarg"
+        },
+        "cache": {
+            "name": "Elvarg",
+            "models": [17404, 17406, 17405, 17423],
+            "size": 4,
+            "combat_level": 83,
+            "animations": {
+                "stand": 90,
+                "walk": 79
+            },
+            "options": [null, "Attack", null, null, null],
+            "scale_x": 110,
+            "scale_y": 110
         }
     }
 }

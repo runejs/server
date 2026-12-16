@@ -16,6 +16,9 @@ import {
     loadGameConfigurations,
     reloadItems,
     saveItemRegistryIfDirty,
+    saveNpcRegistryIfDirty,
+    npcDefinitions,
+    npcRegistry,
     xteaRegions,
 } from '@engine/config/config-handler';
 import { setDataDir } from '@engine/config/data-dir';
@@ -89,10 +92,12 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
             .added()
             .map(song => ({ key: song.key, archive: song.archive, id: song.id, name: song.name, midi: songRegistry.midi(song)! })),
         soundbank: readSoundbank(serverConfig.soundbankPath),
+        npcs: { definitions: npcDefinitions, registry: npcRegistry },
     });
     builtArchives = built.archives;
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);
     saveItemRegistryIfDirty();
+    saveNpcRegistryIfDirty();
     // Live edits and additions are laid over the items after the build, which encodes only committed config: clients
     // are sent them, and their cache still matches the build. (On a first start the item-edits plugin opens them.)
     if (itemEdits || itemAdditions) {

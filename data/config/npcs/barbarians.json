@@ -1,6 +1,5 @@
 {
     "rs:barbarian_woman": {
-        "game_id": 17,
         "killable": true,
         "respawn_time": 50,
         "skills": {
@@ -45,6 +44,22 @@
         "metadata": {
             "level": 9,
             "wikiId": "Barbarian"
+        },
+        "cache": {
+            "name": "Barbarian woman",
+            "models": [12142, 11785, 11771, 11777, 11782, 11779],
+            "head_models": [12135],
+            "size": 1,
+            "combat_level": 8,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[6798, 61], [8741, 8], [920, 41246], [25238, 8], [7446, 127], [4626, 8]]
         }
     }
 }

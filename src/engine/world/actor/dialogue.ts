@@ -1,4 +1,4 @@
-import { findItem, findNpc } from '@engine/config/config-handler';
+import { findItem, findNpc, npcDefinition } from '@engine/config/config-handler';
 import { wrapText } from '@engine/util/strings';
 import { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
@@ -672,7 +672,7 @@ async function runDialogueAction(
                 widgetId = npcWidgetIds[lines.length - 1];
                 player.outgoingPackets.setWidgetNpcHead(widgetId, 0, npcId);
 
-                const name = npcName ?? filestore.configStore.npcStore.getNpc(npcId)?.name;
+                const name = npcName ?? npcDefinition(npcId)?.name;
 
                 if (name) {
                     player.outgoingPackets.updateWidgetString(widgetId, 1, name);

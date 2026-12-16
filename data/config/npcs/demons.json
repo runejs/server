@@ -1,6 +1,5 @@
 {
     "rs:delrith": {
-        "game_id": 879,
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -44,6 +43,20 @@
         "metadata": {
             "level": 27,
             "wikiId": "Delrith"
+        },
+        "cache": {
+            "name": "Delrith",
+            "models": [17382, 17387, 17392],
+            "size": 2,
+            "combat_level": 27,
+            "animations": {
+                "stand": 66,
+                "walk": 63
+            },
+            "options": [null, "Attack", null, null, null],
+            "scale_x": 86,
+            "scale_y": 86,
+            "render_priority": true
         }
     }
 }

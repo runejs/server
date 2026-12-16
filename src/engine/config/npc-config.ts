@@ -4,7 +4,11 @@ import type { DefensiveBonuses } from '@engine/config/item-config';
 import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 import { NpcConfig } from '@runejs/filestore';
-import { filestore } from '@server/game/game-server';
+import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
+import { type NpcCacheBlock, npcDefinitionFromBlock } from '@engine/config/npc-cache-config';
+import type { NpcRegistry } from '@engine/config/npc-registry';
+import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
+import { ModError } from '@engine/mods/manifest';
 import _ from 'lodash';
 
 export interface NpcSkills {
@@ -151,7 +155,10 @@ export interface NpcCombatConfig {
 
 export interface NpcServerConfig {
     extends?: string | string[];
-    game_id: number;
+    /** What the client is told of this NPC (MODS-PLAN.md, M2): it owns an id, from the NPC registry. */
+    cache?: NpcCacheBlock;
+    /** Instead of a cache block: this NPC *is* the one with that key (same id, same look), with server facts of its own. */
+    as?: string;
     skills?: NpcSkills;
     killable?: boolean;
     // Ticks between the NPC's removal on death and its return
@@ -310,59 +317,126 @@ export const resolveNpcExtends = (
     return mergeRaw(resolved, own);
 };
 
-export async function loadNpcConfigurations(path: string): Promise<{
+/**
+ * Reads every NPC config under `path`, and then each mod's (`mods`, in load order), into the server's NPC details. An
+ * NPC with a `cache` block owns an id, from the registry (which assigns one to a key it has not seen); one that is
+ * `as` another is that NPC, with server facts of its own; one with neither is only a base for its variations.
+ * `definitions` holds what the client is told of every NPC, by id, for the cache build and for reading.
+ */
+export async function loadNpcConfigurations(
+    path: string,
+    registry: NpcRegistry,
+    mods: ModSource[] = [],
+): Promise<{
     npcs: { [key: string]: NpcDetails };
     npcIds: { [key: number]: string };
     npcPresets: NpcPresetConfiguration;
+    definitions: Map<number, NpcDefinition>;
 }> {
     const npcIds: { [key: number]: string } = {};
     const npcs: { [key: string]: NpcDetails } = {};
     let npcPresets: NpcPresetConfiguration = {};
+    const problems: string[] = [];
 
-    const files = await loadConfigurationFiles<{ presets: NpcPresetConfiguration | undefined } & { [key: string]: NpcServerConfig }>(path);
+    type Files = ({ presets?: NpcPresetConfiguration } & { [key: string]: NpcServerConfig })[];
+    const sources: { files: Files; mod?: ModSource }[] = [{ files: await loadConfigurationFiles(path) }];
+    for (const mod of mods) {
+        sources.push({ files: await loadConfigurationFiles(mod.dir), mod });
+    }
 
     // Presets first, from every file, since an NPC may extend a preset written in another file
-    for (const npcConfigs of files) {
-        if (npcConfigs.presets) {
-            npcPresets = { ...npcPresets, ...npcConfigs.presets };
+    for (const { files, mod } of sources) {
+        for (const npcConfigs of files) {
+            for (const [presetKey, preset] of Object.entries(npcConfigs.presets ?? {})) {
+                const problem = mod ? definedKeyProblem(mod, presetKey, 'its NPC presets') : null;
+                problem ? problems.push(problem) : (npcPresets[presetKey] = preset);
+            }
         }
     }
 
-    files.forEach(npcConfigs => {
-        for (const key of Object.keys(npcConfigs)) {
-            if (key === 'presets') {
-                continue;
-            }
-            const npcConfig = resolveNpcExtends(npcConfigs[key] as NpcServerConfig, npcPresets);
-            if (!isNaN(npcConfig.game_id)) {
-                npcIds[npcConfig.game_id] = key;
-                npcs[key] = {
-                    ...translateNpcServerConfig(key, npcConfig),
-                    ...filestore.configStore.npcStore.getNpc(npcConfig.game_id),
-                };
-            }
-            if (npcConfig.variations) {
-                for (const variation of npcConfig.variations) {
-                    try {
-                        const subKey = key + ':' + variation.suffix;
-                        // The variation is laid over the base before either is translated, so the defaults
-                        // translation fills in (melee, not aggressive, range one) come from the base's own
-                        // words rather than overwriting them
-                        const { variations: _variations, ...baseConfig } = npcConfig;
-                        const variationConfig = mergeRaw(baseConfig, resolveNpcExtends(variation, npcPresets)) as NpcServerConfig;
-                        npcIds[variation.game_id] = subKey;
-                        npcs[subKey] = {
-                            ...translateNpcServerConfig(subKey, variationConfig),
-                            ...filestore.configStore.npcStore.getNpc(variationConfig.game_id),
-                        } as NpcDetails;
-                    } catch (error) {
-                        logger.error(`Error registering npc variant ${key}_${variation.suffix}`);
-                        logger.error(error);
-                    }
+    // Every NPC and variation, resolved: its key, its config, and the mod that defines it.
+    const entries: { key: string; config: NpcServerConfig; mod?: ModSource }[] = [];
+    for (const { files, mod } of sources) {
+        for (const npcConfigs of files) {
+            for (const key of Object.keys(npcConfigs)) {
+                if (key === 'presets') {
+                    continue;
+                }
+                const definedProblem = mod ? definedKeyProblem(mod, key, 'its NPCs') : null;
+                if (definedProblem || entries.some(entry => entry.key === key)) {
+                    problems.push(definedProblem ?? `${key} is defined twice`);
+                    continue;
+                }
+                const npcConfig = resolveNpcExtends(npcConfigs[key] as NpcServerConfig, npcPresets);
+                const { variations, ...baseConfig } = npcConfig;
+                entries.push({ key, config: npcConfig, mod });
+                // The variation is laid over the base before either is translated, so the defaults translation fills
+                // in (melee, not aggressive, range one) come from the base's own words rather than overwriting them
+                for (const variation of variations ?? []) {
+                    const { cache: _baseCache, as: _baseAs, ...inherited } = baseConfig;
+                    entries.push({
+                        key: `${key}:${variation.suffix}`,
+                        config: mergeRaw(inherited, resolveNpcExtends(variation, npcPresets)) as NpcServerConfig,
+                        mod,
+                    });
                 }
             }
         }
-    });
+    }
 
-    return { npcs, npcIds, npcPresets };
+    // Ids first, for every NPC that owns one, so a transform may name an NPC defined later.
+    for (const { key, config } of entries) {
+        if (config.cache) {
+            registry.assign(key);
+        }
+    }
+    const owners = new Map(entries.filter(entry => entry.config.cache).map(entry => [entry.key, entry]));
+    const definitions = new Map<number, NpcDefinition>();
+    for (const { key, config, mod } of entries) {
+        if (config.cache) {
+            const id = registry.idOf(key)!;
+            try {
+                for (const child of config.cache.transforms?.children ?? []) {
+                    const named = child && mod ? namedKeyProblem(mod, child, `${key}'s transforms`) : null;
+                    if (named) {
+                        problems.push(named);
+                    }
+                }
+                definitions.set(
+                    id,
+                    npcDefinitionFromBlock(id, config.cache, child => (owners.has(child) ? registry.idOf(child) : undefined)),
+                );
+            } catch (error) {
+                problems.push((error as Error).message);
+            }
+        }
+    }
+
+    for (const { key, config, mod } of entries) {
+        let id: number | undefined;
+        if (config.cache) {
+            id = registry.idOf(key);
+            npcIds[id!] = key;
+        } else if (config.as) {
+            const named = mod ? namedKeyProblem(mod, config.as, `${key}'s as`) : null;
+            const owner = owners.get(config.as);
+            if (named || !owner) {
+                problems.push(named ?? `${key} is as ${config.as}, which is no NPC with a cache block`);
+                continue;
+            }
+            id = registry.idOf(config.as);
+        } else {
+            continue;
+        }
+        const definition = definitions.get(id!);
+        if (!definition) {
+            continue;
+        }
+        npcs[key] = { ...translateNpcServerConfig(key, config), ...npcConfigFromDefinition(definition) } as NpcDetails;
+    }
+
+    if (problems.length) {
+        throw new ModError(problems);
+    }
+    return { npcs, npcIds, npcPresets, definitions };
 }

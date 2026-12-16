@@ -3,11 +3,11 @@
         "variations": [
             {
                 "suffix": 0,
-                "game_id": 571
+                "as": "rs:baker"
             },
             {
                 "suffix": 1,
-                "game_id": 571
+                "as": "rs:baker"
             }
         ]
     },
@@ -15,30 +15,146 @@
         "variations": [
             {
                 "suffix": 0,
-                "game_id": 23
+                "cache": {
+                    "name": "Knight of Ardougne",
+                    "models": [218, 313, 164, 179, 268, 185, 518, 3330],
+                    "size": 1,
+                    "combat_level": 46,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": [null, "Attack", "Pickpocket", null, null],
+                    "colours": [[11187, 54185], [5532, 82], [54397, 48064], [6798, 48064]]
+                }
             },
             {
                 "suffix": 1,
-                "game_id": 26
+                "cache": {
+                    "name": "Knight of Ardougne",
+                    "models": [232, 313, 164, 179, 268, 185, 518, 3330],
+                    "size": 1,
+                    "combat_level": 46,
+                    "animations": {
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": [null, "Attack", "Pickpocket", null, null],
+                    "colours": [[11187, 54185], [5532, 82], [54397, 48064], [6798, 48064]]
+                }
             }
         ]
     },
     "rs:hero": {
-        "game_id": 21
+        "cache": {
+            "name": "Hero",
+            "models": [217, 306, 164, 179, 268, 185, 518, 246, 541],
+            "size": 1,
+            "combat_level": 69,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": [null, "Attack", "Pickpocket", null, null],
+            "colours": [[70, 36133], [5532, 39234], [41, 39234], [61, 36133], [57, 36133], [4550, 4657]]
+        }
     },
     "rs:silk_merchant": {
-        "game_id": 574
+        "cache": {
+            "name": "Silk merchant",
+            "models": [215, 198, 254, 248, 170, 176, 181, 292, 181],
+            "head_models": [53, 40, 80],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, null, null, null],
+            "colours": [[4550, 4647], [25238, 46307], [6798, 10508], [8741, 54722], [10659, 54722]]
+        }
     },
     "rs:fur_trader": {
-        "game_id": 573
+        "cache": {
+            "name": "Fur trader",
+            "models": [230, 299, 250, 159, 176, 254, 185],
+            "head_models": [63, 82],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[8741, 6057]]
+        }
     },
     "rs:spice_seller": {
-        "game_id": 572
+        "cache": {
+            "name": "Spice seller",
+            "models": [217, 292, 250, 162, 176, 260, 185, 280, 201],
+            "head_models": [55, 43, 82],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[25238, 6554], [8078, 6554], [8741, 2733], [61, 2733], [4550, 5683]]
+        }
     },
     "rs:gem_merchant": {
-        "game_id": 570
+        "cache": {
+            "name": "Gem merchant",
+            "models": [230, 292, 251, 151, 179, 254, 185, 283, 238, 186, 320],
+            "head_models": [63, 70, 83, 28],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[25238, 6038], [8741, 7395], [10128, 7395], [4550, 5551]]
+        }
     },
     "rs:silver_merchant": {
-        "game_id": 569
+        "cache": {
+            "name": "Silver merchant",
+            "models": [214, 302, 252, 159, 179, 274, 185, 281, 238],
+            "head_models": [52, 84, 70],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 808,
+                "walk": 819,
+                "turn_around": 820,
+                "turn_right_quarter": 821,
+                "turn_left_quarter": 822
+            },
+            "options": ["Talk-to", null, "Trade", null, null],
+            "colours": [[9152, 107], [11183, 107], [43072, 4550], [54397, 5555], [25238, 5584]]
+        }
     }
 }

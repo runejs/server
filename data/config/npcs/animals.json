@@ -1,6 +1,5 @@
 {
     "rs:chicken": {
-        "game_id": 41,
         "killable": true,
         "respawn_time": 25,
         "skills": {
@@ -56,10 +55,20 @@
         "metadata": {
             "level": 1,
             "wikiId": "Chicken"
+        },
+        "cache": {
+            "name": "Chicken",
+            "models": [2849],
+            "size": 1,
+            "combat_level": 1,
+            "animations": {
+                "stand": 54,
+                "walk": 53
+            },
+            "options": [null, "Attack", null, null, null]
         }
     },
     "rs:cow": {
-        "game_id": 81,
         "killable": true,
         "respawn_time": 90,
         "skills": {
@@ -114,6 +123,18 @@
         "metadata": {
             "level": 2,
             "wikiId": "Cow"
+        },
+        "cache": {
+            "name": "Cow",
+            "models": [3341, 3342],
+            "size": 2,
+            "combat_level": 2,
+            "animations": {
+                "stand": 2162,
+                "walk": 58
+            },
+            "options": [null, "Attack", null, null, null],
+            "colours": [[26, 10365], [10363, 5784], [30, 10365]]
         }
     }
 }

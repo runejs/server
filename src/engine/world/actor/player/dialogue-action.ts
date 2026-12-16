@@ -1,6 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { filestore } from '@server/game/game-server';
+import { npcDefinition } from '@engine/config/config-handler';
 
 export const dialogueWidgetIds = {
     PLAYER: [64, 65, 66, 67],
@@ -120,7 +120,7 @@ export class DialogueAction {
                     throw new Error('NPC not supplied.');
                 }
 
-                const cacheNpc = filestore.configStore.npcStore.getNpc(npc);
+                const cacheNpc = npcDefinition(npc);
 
                 if (!cacheNpc) {
                     throw new Error(`NPC ${npc} not found in cache.`);

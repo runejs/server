@@ -1,11 +1,39 @@
 {
     "rs:spy_penguin_sheep": {
-        "game_id": 3579
+        "cache": {
+            "name": "Sheep",
+            "models": [14084, 14085],
+            "combat_level": 0,
+            "animations": {
+                "stand": 3569,
+                "walk": 3568
+            },
+            "options": ["Shear", null, null, null, null],
+            "render_priority": true
+        }
     },
     "rs:sheep": {
-        "game_id": 43
+        "cache": {
+            "name": "Sheep",
+            "models": [3786, 3784, 3787],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 252,
+                "walk": 249
+            }
+        }
     },
     "rs:naked_sheep": {
-        "game_id": 42
+        "cache": {
+            "name": "Sheep",
+            "models": [3783, 3786, 3787],
+            "size": 1,
+            "combat_level": 0,
+            "animations": {
+                "stand": 252,
+                "walk": 249
+            }
+        }
     }
 }

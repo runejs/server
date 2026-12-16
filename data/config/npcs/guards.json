@@ -46,11 +46,24 @@
         "variations": [
             {
                 "suffix": 0,
-                "game_id": 9
+                "cache": {
+                    "name": "Guard",
+                    "models": [233, 246, 294, 151, 176, 254, 185, 519, 541],
+                    "size": 1,
+                    "combat_level": 21,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": [null, "Attack", "Pickpocket", null, null],
+                    "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
+                }
             },
             {
                 "suffix": 1,
-                "game_id": 10,
                 "skills": {
                     "hitpoints": 22,
                     "attack": 15,
@@ -90,31 +103,132 @@
                 "metadata": {
                     "level": 22,
                     "wikiId": "Guard"
+                },
+                "cache": {
+                    "name": "Guard",
+                    "models": [233, 246, 294, 151, 176, 254, 185, 508],
+                    "size": 1,
+                    "combat_level": 22,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": [null, "Attack", "Pickpocket", null, null],
+                    "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
                 }
             },
             {
                 "suffix": 2,
-                "game_id": 32
+                "cache": {
+                    "name": "Guard",
+                    "models": [225, 301, 162, 179, 274, 185, 502],
+                    "size": 1,
+                    "combat_level": 20,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": [null, "Attack", "Pickpocket", null, null],
+                    "colours": [[25238, 811], [8741, 43939]]
+                }
             },
             {
                 "suffix": 3,
-                "game_id": 206
+                "cache": {
+                    "name": "Guard",
+                    "models": [2971, 2986, 7051, 7040, 7043, 7065, 2993],
+                    "head_models": [1, 6],
+                    "size": 1,
+                    "combat_level": 10,
+                    "animations": {
+                        "stand": 101,
+                        "walk": 98
+                    },
+                    "options": ["Talk-to", "Attack", null, null, null],
+                    "colours": [[61, 12], [57, 12], [37, 12], [7054, 28]]
+                }
             },
             {
                 "suffix": 4,
-                "game_id": 344
+                "cache": {
+                    "name": "Guard",
+                    "models": [208, 185, 248, 311, 151, 179, 254, 276, 502, 541],
+                    "head_models": [48, 80],
+                    "size": 1,
+                    "combat_level": 0,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": ["Talk-to", null, null, null, null],
+                    "colours": [[61, 8472]]
+                }
             },
             {
                 "suffix": 5,
-                "game_id": 345
+                "cache": {
+                    "name": "Guard",
+                    "models": [208, 185, 248, 311, 151, 179, 254, 276, 508],
+                    "head_models": [48, 80],
+                    "size": 1,
+                    "combat_level": 0,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": ["Talk-to", null, null, null, null],
+                    "colours": [[61, 8472]]
+                }
             },
             {
                 "suffix": 6,
-                "game_id": 346
+                "cache": {
+                    "name": "Guard",
+                    "models": [208, 185, 248, 311, 151, 179, 254, 276, 508],
+                    "head_models": [48, 80],
+                    "size": 1,
+                    "combat_level": 0,
+                    "animations": {
+                        "stand": 808,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": ["Talk-to", null, null, null, null],
+                    "colours": [[61, 8472]]
+                }
             },
             {
                 "suffix": 7,
-                "game_id": 368
+                "cache": {
+                    "name": "Guard",
+                    "models": [233, 248, 294, 151, 176, 254, 185, 555],
+                    "head_models": [66, 80],
+                    "size": 1,
+                    "combat_level": 0,
+                    "animations": {
+                        "stand": 813,
+                        "walk": 819,
+                        "turn_around": 820,
+                        "turn_right_quarter": 821,
+                        "turn_left_quarter": 822
+                    },
+                    "options": ["Talk-to", null, null, null, null],
+                    "colours": [[25238, 10508], [8741, 6930], [61, 5652], [926, 5652]]
+                }
             }
         ]
     }
