@@ -1,5 +1,5 @@
 import type { CombatStyles, ConfiguredEntry, ScanResult } from './types';
-import { validateScan } from './validate';
+import { isFoldedNamespaceKey, validateScan } from './validate';
 
 const registry = { has: (key: string) => key !== 'rs:new' };
 
@@ -248,5 +248,16 @@ describe('validateScan', () => {
         );
         expect(result[0]).toEqual({ level: 'error', file: 'EQUIPMENT.md', key: undefined, message: 'Not JSON.' });
         expect(result[1].message).toMatch(/Slot 2h has no equipment index/);
+    });
+});
+
+describe('keys of items added live, once folded', () => {
+    it("are <namespace>: keys in their namespace's own file, and nowhere else", () => {
+        expect(isFoldedNamespaceKey('promises:hennings_whip', 'added/promises.json')).toBe(true);
+        expect(isFoldedNamespaceKey('promises:hennings_whip:noted', 'added/promises.json')).toBe(true);
+        expect(isFoldedNamespaceKey('promises:hennings_whip', 'equipment/whips.json')).toBe(false);
+        expect(isFoldedNamespaceKey('promises:hennings_whip', 'added/other.json')).toBe(false);
+        expect(isFoldedNamespaceKey('dq:hennings_whip', 'added/dq.json')).toBe(false);
+        expect(isFoldedNamespaceKey('rs:hennings_whip', 'added/rs.json')).toBe(false);
     });
 });

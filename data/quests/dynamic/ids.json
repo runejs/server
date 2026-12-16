@@ -1,0 +1,11 @@
+{
+    "next": {
+        "item": 30004
+    },
+    "items": {
+        "dq:the_unholy_grail/lancelot_grail": 30000,
+        "dq:the_unholy_grail/gawain_grail": 30001,
+        "dq:the_unholy_grail/kay_grail": 30002,
+        "dq:the_unholy_grail/holy_grail": 30003
+    }
+}

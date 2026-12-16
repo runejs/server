@@ -1,0 +1,359 @@
+# Mods plan for RuneJS
+
+Revision 1, 2026-12-16. Plan only: nothing here is built until the coordinator says go. Written by rune-js-cache-data
+against `feat/item-data` at `fc92330d` (main `b3ed6112` merged in), with CACHE-DATA-PLAN.md revision 4 as the base it extends.
+
+Inputs, so nobody needs to open them again:
+
+- The operator's issue [runejs/server#264](https://github.com/runejs/server/issues/264), "Plugin overhaul (packaging,
+  conflicts, cache)": each plugin a folder with a manifest, hooks, configs (items, NPCs, spawns) and cache files per
+  index, which the server adds to the fileserver for clients to update. The manifest describes the plugin, says what
+  it includes, what it collides with (`"collides": "skill_1"`) and what it depends on
+  (`"depends_on": "item_pack_osrs_180"`). Its comments: replace a skill wholesale (firemaking out, a magic-equipment
+  skill in); packet definitions as a plugin (a client revision dropped in); SchauweM: use package.json and npm for the
+  metadata and dependencies; Tynarus: split cache loading into a spike; the operator: cache loading is the point of
+  the issue; Jameskmonger: per-plugin configs risk everyone defining their own `rs:` keys for the same thing.
+- The coordinator's brief (2026-12-16): a mod is `mods/<namespace>/` with a manifest (namespace, description, version,
+  depends_on, collides, includes); load order follows depends_on, collisions refuse the boot with a reason; configs per
+  mod under its namespace with ids from a per-mod registry range, stable across boots; hooks per mod through the
+  existing loader, scoped to the mod; cache data per mod, phases 10 and 11 first, then raw files per index, merged
+  into the built cache and served; id ranges per mod and same-group conflicts settled. Worked example: a God Wars
+  Dungeon slice (entrance by Trollheim, main cavern, Bandos stronghold with followers and kill count, General Graardor
+  and his three bodyguards, his drops).
+- rune-js-gpu-render's format probe, `RuneJS/client-gpu-fix-reports/gwd-compat/REPORT.md`, and the coordinator's
+  ruling on it: **the GWD source is OSRS build 26 (OpenRS2 cache 352)**. Section 1.3 carries what it found.
+- The operator's decisions on the first draft (2026-12-16): **the client adapts to the newer sequence format** rather than
+  mod data being converted down, and **keys are primary, ids secondary** for every cache kind a mod brings: content
+  names everything by namespaced key, the registry assigns numbers, the importer keeps the source's numbers wherever
+  they are free and renumbers only on a real clash.
+- rune-js-music's proposal (2026-12-16): songs as data (`data/music/songs.json`, MIDI files), built into archives 6
+  and 11; music is one package kind here.
+
+## 1. What exists, and what it constrains
+
+### 1.1 Namespaces already in use
+
+Phase 9b made the first namespaced content: items added live are `<namespace>:<slug>` (promises:hennings_whip),
+where the namespace is a mod's (an author or pack, named like a GitHub account), given outright. `isModNamespace` in
+`src/engine/config/item-additions.ts` is the one rule: lower case letters and digits, `_` or `-` inside, never at
+either end (item files read `___` keys as comments); `rs`, `dq` and the harness's ref kinds (`item`, `npc`, `object`,
+`ground`, `widget`, `player`) reserved. A mod's namespace is the same thing: **everything a mod defines is keyed
+`<namespace>:…`**, and the game's own content stays `rs:`. That answers Jameskmonger's worry: a mod never defines an
+`rs:` key; it uses the game's by reference, and its own under its name.
+
+### 1.2 Ids today, per archive (435 cache, counted 2026-12-16)
+
+| What | Where | 435 has | Id width on the wire or in data | Already taken by plans |
+|---|---|---|---|---|
+| items | config group 10 | 9932 | u16 | registry 0 - 19999 (counter at 9932), live 20000 - 29999, quest 30000 - 59999, provisional 60000+ |
+| NPCs | config group 9 | 5046 | **13 bits in NPC sync (8191)** | dynamic 7000 - 8191 (CACHE-DATA-PLAN 2.2) |
+| objects | config group 6 | 19122 | u16 (spawn packets), smart deltas in map l-files | dynamic 40000 - 65534 (CACHE-DATA-PLAN 2.2) |
+| sequences | config group 12 | 5108 | u16 | |
+| spot anims | config group 13 | 877 | u16 | |
+| varbits / varps | config groups 14 / 16 | 2866 / 911 | u16 | |
+| frame groups | archive 0 | 1341 (0 - 1340) | frame id = group << 16 \| file: u16 group | |
+| framemaps | archive 1 | 1202 | u16 | |
+| interfaces | archive 3 | 469 | u16 (widget id << 16 \| child) | |
+| maps | archive 5 | 1554 named groups (`m<x>_<y>`, `l<x>_<y>`) | by name; l-files XTEA-keyed (data/config/xteas) | |
+| songs / jingles | archives 6 / 11 | 459 (ids to 646) / 232 | u16 | rune-js-music: songs from 700, jingles from 300 |
+| models | archive 7 | 19340 (0 - 19339) | u16 in every definition | |
+
+The server builds one group today (items, config group 10) into `.cache/build`, copying everything else from the
+source cache; the update server serves the built cache; the client compares reference-table CRCs at login and gets
+the stale-cache notice when they differ (phase 2). The client reads reference tables once, at startup, so **any new
+group in any archive needs a client restart, not a release**: the stale notice already says so.
+
+### 1.3 What the GWD source needs (rune-js-gpu-render's probe)
+
+From OSRS build 26 (OpenRS2 352), with the 435 client's own decoders:
+
+- **As they are:** NPC, item and object definitions (unknown opcodes only payload-free: object 27, item 65); every
+  model; frames and framemaps; the m44_83 / l44_83 terrain and locations; floors (overlays 42, 104 and underlays 58,
+  59 are byte-identical to ours).
+- **Sequences differ:** opcode 1's frame count is u16 there and u8 in 435, and opcode 13 (frame sounds) is unknown to
+  435. The probe's walkers found no other sequence opcode 435 lacks, over all 7081 OSRS 26 sequences. Decision: the
+  client reads the newer format (section 4.6), not the data converted down.
+- **The real work is ids.** 100 of the map's 108 object models are past our 19339; 99 of its 103 object types are past
+  our 19121 (4327 of 4702 placements); Graardor, the Bandos items and their sequences are new; and our cache has an
+  unrelated frame group 1124 where GWD's frames live.
+- Rejected sources: OSRS build 79 (some models re-encoded in the newer format our decoder cannot read: the chestplate's
+  arms 28826/28827, map models 16238/16239), RS build 495 (configs in archives 16, 18 - 20 to repack, objects
+  renumbered). OSRS 471 - 474 lack Saradomin's l45_82 key; 468 has no GWD.
+
+So keys, the registries that give them numbers, and the importer that keeps or rewrites those numbers (sections 4
+and 5) are the centre of this plan; packaging is the frame around them.
+
+## 2. A mod
+
+```
+mods/
+  gwd/
+    mod.json
+    config/
+      items/*.json        item configs, keys gwd:…
+      npcs/*.json         NPC configs (phase 10), keys gwd:…
+      objects/*.json      object configs (phase 11), keys gwd:…
+      npc-spawns/*.json   item-spawns/, scenery-spawns.yaml, shops/, bosses/, drops
+    hooks/
+      *.plugin.ts         content plugins, as src/plugins has them
+    cache/                files named by their key's slug; the registries give them numbers (section 4)
+      models/general_graardor.dat
+      frames/general_graardor/<file>.dat
+      framemaps/general_graardor.dat
+      sequences/general_graardor_walk.dat
+      maps/m44_83.dat, l44_83.dat (+ keys.json)
+      music/<slug>.mid
+    imported.json         every key's source number and source cache (section 5.2)
+```
+
+`mod.json`:
+
+```json
+{
+  "namespace": "gwd",
+  "description": "God Wars Dungeon: the Bandos stronghold, from OSRS build 26",
+  "version": "0.1.0",
+  "depends_on": { "promises": "^1.0.0" },
+  "collides": ["map:m44_83"],
+  "includes": { "configs": true, "hooks": true, "cache": true }
+}
+```
+
+- `namespace` must equal the folder's name and pass `isModNamespace`.
+- `version` is semver; `depends_on` names namespaces with semver ranges.
+- `collides` is a list of tags, `<kind>:<name>`. A mod collides with every other enabled mod that lists a tag it
+  lists (the issue's `skill_1` is `skill:firemaking`). Tags the loader derives itself are added: every map square a
+  mod writes (`map:m44_83`), every native group or key it overrides (section 4.4).
+- `includes` is checked, not trusted: a mod that says no hooks and has a hooks folder is refused, and the other way.
+- **npm and package.json (SchauweM's point).** Not now: dependencies here are between content packs that share a
+  namespace space, an id ledger and one built cache, which npm does not know about, and a mod is not a JS package
+  unless it has hooks. A mod may carry a package.json for its hooks' own dependencies later; mod.json stays the
+  server's contract. Open question 1.
+
+Which mods load: `serverConfig.mods`, a list of namespaces (absent: every folder under `mods/`); a listed mod that is
+missing refuses the boot. Disabling is leaving it out (issue #226's ask), never deleting it.
+
+## 3. Loading and order
+
+At boot, before item configs load:
+
+1. Read every enabled `mods/<ns>/mod.json`; validate it (zod schema, errors with the file and field).
+2. Order by `depends_on` (topological, ties by namespace for a stable order). Refuse, with the reason, on: a missing
+   dependency, a version outside the range, a cycle (naming it), two mods sharing a `collides` tag (naming both and
+   the tag), a mod defining a key outside its namespace.
+3. Configs: each loader (items, NPCs, objects, spawns, shops, bosses, drops) takes the native folder and then each
+   mod's folder in order. A mod may refer to `rs:` keys and to the keys of mods it depends on, never to others'
+   (an undeclared reference is an error naming the key and the missing dependency).
+4. Hooks: compiled with the rest (`swc mods -d dist/mods`), loaded through `loadPluginFiles` from
+   `dist/mods/<ns>/hooks`. A mod's pluginIds are prefixed `<ns>:`; a mod gets a small context
+   (`mod.key('graardor')` gives `gwd:graardor`, `mod.id(...)` its id) so its code never spells another namespace. A
+   disabled mod's hooks are never required.
+5. Cache: section 4, at the build.
+
+## 4. Ids, the build and conflicts
+
+### 4.1 Keys first: a registry per kind
+
+Items already work this way: content names `rs:bronze_dagger`, and `data/config/item-registry.json` says which number
+that is, once and for good. This plan gives every cache kind a mod brings the same shape:
+
+| Kind | Registry | Native keys | Native numbers |
+|---|---|---|---|
+| items | data/config/item-registry.json (as now) | `rs:` from the item configs | 0 - 9931, counter on from 9932 |
+| NPCs | data/config/registry/npcs.json (phase 10) | `rs:` from the NPC configs (`rs:alkharid_gem_trader` is 540 today) | 0 - 5045 |
+| objects | data/config/registry/objects.json (phase 11) | `rs:` from object configs, where content names one | 0 - 19121 |
+| models | data/config/registry/models.json | none: a native model is named by its number, `rs:model/1234` | 0 - 19339 |
+| frame groups | data/config/registry/frames.json | `rs:frames/1124` | 0 - 1340 |
+| framemaps | data/config/registry/framemaps.json | `rs:framemap/1003` | 0 - 1201 |
+| sequences | data/config/registry/sequences.json | `rs:sequence/808` | 0 - 5107 |
+| (later) spot anims, varbits, varps, interfaces, songs | the same | | |
+
+- A registry file is `{ "ids": { "<key>": <number> } }` for keys outside the native range, plus each kind's
+  `versions`/`hash` for the build (4.3). Native numbers are implicit: `rs:model/1234` is 1234, so 19340 native models
+  need no entries.
+- Keys are kind-scoped: `gwd:general_graardor` the NPC and `gwd:general_graardor` the model (its body) are different
+  entries in different files. Within a kind a key is the mod's namespace and a snake-case slug.
+- **A key, once given a number, keeps it**, and **a number, once given, is never given to another key**, even after
+  the key's mod is removed: saves, maps and other mods hold numbers. Written by a Mac's boot or the importer, committed,
+  read-only on the host and in CI (as the item registry).
+- **Numbers come from the source where they are free.** A mod's import proposes each thing's source number; the
+  registry gives it that number when no native thing and no registered key has it, and otherwise the next free number
+  above the kind's native range and every registered number. "Free" includes the dynamic ranges kept for live and
+  quest content (items 20000+, NPCs 7000+, objects 40000+): a source number inside one is a clash too.
+- The item registry's counter skips numbers a mod's item took (Bandos chestplate keeps 11832, so a native item added
+  later never gets 11832).
+- Content never spells a number: configs, hooks, spawns and drops name keys (`gwd:general_graardor`,
+  `gwd:bandos_chestplate`), resolved through the registry, as `gameId('rs:…')` resolves items today.
+
+### 4.2 GWD through the registries (from the probe's ids)
+
+| Thing | Key | Source number (OSRS 26) | Ours | Why |
+|---|---|---|---|---|
+| General Graardor (NPC) | gwd:general_graardor | 6458 | 6458 | free (ours end at 5045; dynamic starts 7000) |
+| his body models | gwd:general_graardor, gwd:general_graardor_2 | 27660, 27665 | same | free (ours end at 19339) |
+| stand / walk / attack | gwd:general_graardor_stand, …_walk, …_attack | 7017, 7016, 7018 | same | free (ours end at 5107) |
+| his frames | gwd:general_graardor | group 1124 | **1341** | clash: our group 1124 is something else |
+| framemap | gwd:general_graardor | 1003 | **1202** | clash: ours has a 1003 |
+| Bandos chestplate | gwd:bandos_chestplate | 11832 | 11832 | free in the item registry |
+| its models | gwd:bandos_chestplate, …_male, …_male_2, … | 28042, 27636, 27630, … | same | free |
+| the Big door | gwd:big_door | 26461 | 26461 | free (ours end at 19121; dynamic from 40000) |
+| the 100 map models past ours | gwd:<object>_<n> | 19340+ | same | free |
+| the 8 map models byte-identical to ours | rs:model/<n> | | ours | not imported |
+| object 85 (differs from ours) | gwd:<name> | 85 | **next free object** | clash: our 85 is another object |
+
+Only the clashes renumber, and only references to those are rewritten (4.5). Everything else goes in under its own
+number.
+
+### 4.3 The build
+
+`buildCache` grows from one part (items) to one part per kind, each with its hash and version in its registry, as
+items have now and as rune-js-music is adding for songs: the build is skipped only when every part's hash matches. A
+mod's configs are encoded by the codecs (items now, NPCs and objects in phases 10 and 11) and its raw files (models,
+frames, framemaps, sequences, maps) are written into their archives under their registered numbers, after the
+rewriting in 4.5. Every changed group's version moves, so clients started earlier get the stale notice once. Read-only
+on the host: a mod is built on a Mac and its registries committed, as items are.
+
+### 4.4 Same-group conflicts
+
+- Numbered groups never collide: the registry gives each key a number no other key has, so a mod's raw file is
+  written into a group no other mod and no native data has.
+- **Map squares are named, not numbered**, so they can collide: writing `m44_83` / `l44_83` makes the mod own that
+  square (the derived tag `map:m44_83`). Two enabled mods owning a square refuse the boot. Overwriting a square the
+  435 cache already has is allowed only when the mod lists it as `overrides: ["map:m45_58"]` in mod.json (a mod that
+  carves an entrance into Trollheim's landscape), and that tag collides as well.
+- A mod changing a native item, NPC or object does it as a live edit does, by an overlay on the `rs:` key
+  (`overrides` in its config), never by writing the native group; two mods overlaying the same key collide.
+- XTEA: a mod's l-files carry their keys in `maps/keys.json`; the server merges them with data/config/xteas and sends
+  them with the region, as for native squares.
+
+### 4.5 Rewriting references, and only on a clash
+
+When the registry gives a thing a number other than its source's, every reference to it inside the imported data is
+rewritten, and nothing else is touched:
+
+| Reference | Where it is | How it is rewritten |
+|---|---|---|
+| model ids | NPC, object and item definitions | by the codecs: definitions are configs naming model keys, encoded with the registered numbers |
+| sequence ids | NPC definitions (stand, walk, turns), object definitions (idle) | the same |
+| object ids | object and NPC transforms; map l-files | transforms by the codecs; l-files re-encoded (smart deltas, ids sorted) by an l-file rewriter |
+| NPC ids | NPC transforms | by the codecs |
+| frame ids (group << 16 \| file) | sequences | a sequence rewriter changes the group part |
+| framemap id | the header of each frame file | a frame rewriter |
+| floor ids | map m-files | none expected: GWD's floors are byte-identical to ours; a differing floor is a clash the importer refuses until floors are a kind |
+
+Each rewriter has a round-trip test over every file of its kind in the 435 cache (decode, rewrite to the same
+numbers, encode: identical bytes), as the item codec has over all 9932 items.
+
+### 4.6 Sequences in the newer format
+
+The operator's decision: the client reads the newer sequence format, and the data is not converted down.
+
+- **Client** (a step for rune-js-gpu-render once this plan is approved): the sequence decoder reads opcode 1's frame
+  count as a u16 and decodes and keeps opcode 13 (frame sounds); the walkers found no other opcode OSRS 26 has and
+  435 lacks. Playing frame sounds is a later choice; decoding them is required, as the next opcode follows them.
+- **Build:** sequences become a part the server builds, as items are: config group 12 encoded from data. The build
+  re-encodes all 5108 of 435's own sequences in the new format, losslessly (a round trip over all of them: decode the
+  435 format, encode the new, decode again, every field equal), and mods' sequences go in as their source has them.
+  The group's version moves once.
+- **Gate:** a client that reads the old format would read every sequence wrongly from the rebuilt group and draw no
+  animated NPC (the probe's result in reverse). So the release with the new decoder must ship with the build, and the
+  server turns away a client without it, as it does for the definitions feature: a new client feature bit, and the
+  version check's notice.
+
+## 5. The importer
+
+`npm run mods -- import <source cache> --namespace gwd --select <selection.json>`: takes content out of another cache
+into a mod folder, names it, registers it, and writes it with only the clashing references rewritten.
+
+### 5.1 Selection and closure
+
+The selection names roots: map squares (`m44_83`), NPC ids, item ids, object ids. The importer follows every
+reference from them until nothing new is found:
+
+| From | References followed |
+|---|---|
+| map l-file | object ids (every placement) |
+| map m-file | floor ids (overlays, underlays): must be byte-identical to ours |
+| object definition | models; the idle sequence; transforms (varbit or varp, and the object ids they switch to) |
+| NPC definition | models, chathead models; stand, walk and turn sequences; transforms (varbit or varp, NPC ids) |
+| item definition | inventory, worn and chathead models; note template and noted id; stack ids |
+| sequence | frame ids (group << 16 \| file) |
+| frame file | its framemap id |
+
+Each referenced thing is compared with ours at the same number: byte-identical is ours (`rs:model/<n>`) and not
+imported (8 of the map's 108 models); anything else is imported.
+
+### 5.2 Naming
+
+Keys come from the source where it names things: NPCs, items and objects by their definition's name
+(`gwd:general_graardor`, `gwd:bandos_chestplate`, `gwd:big_door`), with a number suffix for repeats. Unnamed kinds
+take their first user's key and a role: models (`gwd:general_graardor`, `…_2`), sequences (`gwd:general_graardor_walk`
+from the NPC's walk slot), frames and framemaps (from their first sequence). `imported.json` records every key's
+source number and source cache, which is both provenance and the way to import a later version of the same content
+onto the same keys.
+
+### 5.3 Checks before anything is written
+
+- Every imported definition decodes with our codecs opcode by opcode. Payload-free opcodes we lack (object 27, item
+  65) are kept as unknown-but-harmless and listed with their meaning (object 27: interact/clip type 1, which the
+  server's pathing may want); an unknown opcode with a payload refuses the import, naming the definition.
+- Every model decodes with our model decoder (OSRS 26's all do; a newer-format model refuses the import).
+- The counts per kind, the clashes and what each was renumbered to, and every reference that left the selection (a
+  model a GWD object shares with something outside it) are printed for a person to read before the mod is committed.
+- After rewriting, every reference resolves, and the files decode with the client's own decoders, as the probe did
+  (its tools are the start of this check).
+
+## 6. The worked example: a God Wars Dungeon slice
+
+Namespace `gwd` (the operator's call; promises is theirs, and the slice may live under it instead). Source: OSRS
+build 26, cache 352. Era: GWD is 2007 content in a late-2006 world, on purpose.
+
+- **Entrance by Trollheim.** The hole (with a rope, as in OSRS) spawned on the 435 Trollheim landscape as a scenery
+  spawn, not a map override, so no native square is owned. Climbing down lands at the dungeon's entry point.
+- **The main cavern and the Bandos stronghold.** The map squares that hold the entry point, the path through the
+  cavern, and Graardor's stronghold. The probe decoded m44_83 / l44_83 (the stronghold); the entry point's square
+  (likely 45_82, keyed in 352 per the coordinator's check of 471 - 474) is decoded the same way by the importer
+  before the plan is final. The other gods' wings stay walled off.
+- **Followers and kill count.** Bandos followers (goblins, hobgoblins, ogres, jogres, orks, cyclopes as OSRS 26 has
+  them) as NPC configs with combat from the wiki; killing one adds Bandos kill count, kept in the player's save;
+  40 opens the Big door (objects 26461/26503 in the source); leaving the dungeon resets it. The count is shown on an
+  overlay: first an existing 435 walkable interface with text children, so interfaces need not be imported for the
+  slice (open question 4).
+- **General Graardor and his bodyguards** (Sergeant Strongstack, Steelwill, Grimspike): stats, attacks, Graardor's
+  ranged smash on every player in the room, respawns, through the boss encounter system (data/config/bosses), with
+  the 2008 wiki as the source of numbers and 2004scape having none to check against.
+- **Drops:** Bandos chestplate, tassets, boots and hilt as `gwd:` items with their models and wiki stats, on
+  Graardor's drop table with wiki rates (the hilt as an item only, no godsword yet).
+
+Exit for the slice: a scene that walks in by the hole, kills followers to 40, opens the door, fights Graardor with the
+bodyguards, and picks up a drop; the client draws every imported model and plays every sequence (the probe's check,
+in a scene); the stale notice fires once for a client started before the mod, and never again after.
+
+## 7. Phases
+
+| Phase | What | Exit |
+|---|---|---|
+| M1 | Packages: mod.json, enable list, order, collisions, namespaced configs for items, spawns, shops; hooks per mod | two small mods, one depending on the other; every refusal in section 3 with its message; a scene with a mod's item and hook |
+| M2 = CACHE-DATA 10 | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
+| M3 = CACHE-DATA 11 | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
+| M4 | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
+| M5 | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
+| M6 | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
+| M7 | The GWD slice | section 6's scene |
+
+Music joins at M4 as one more kind, from rune-js-music's step. Interfaces, spot anims and sounds come when a mod
+needs them.
+
+## 8. Open questions
+
+1. mod.json, or package.json with a `runejs` block (SchauweM)? Proposed: mod.json; package.json only for hooks'
+   npm dependencies.
+2. Two mods importing the same thing from the same source (both want OSRS 26's model 27660): the second clashes and
+   gets a copy under its own key. Sharing would need one to depend on the other. Proposed: copies, until it matters.
+3. NPC numbers: native and mod NPCs share 0 - 6999 below the dynamic range, and OSRS's later NPC numbers run far past
+   8191, the 13-bit limit of NPC sync, so most later imports will renumber. Enough for GWD; wider NPC ids in sync are a
+   client release.
+4. Kill count overlay: reuse a 435 interface, or import OSRS's (interfaces as a kind, M8)?
+5. Mods overriding native map squares at all: allowed with `overrides` (4.4), or only additions?
+6. The GWD content is Jagex's; the source cache and the provenance in imported.json say where it came from. Shipping
+   it in this repository is the operator's call.

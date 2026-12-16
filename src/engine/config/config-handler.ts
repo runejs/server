@@ -11,7 +11,7 @@ import { type ItemAddition, ItemAdditions } from '@engine/config/item-additions'
 import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
 import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
-import { ItemRegistry, registryOptionsFromEnv } from '@engine/config/item-registry';
+import { ItemRegistry, LIVE_STATIC_ITEM_IDS, registryOptionsFromEnv } from '@engine/config/item-registry';
 
 export { gameId } from '@engine/config/item-keys';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
@@ -90,7 +90,8 @@ export const onDynamicItem = (listener: (item: ItemDetails, previousId?: number)
 
 /** Which key an item id is, and which id a key is, for saves; see `saved-items.ts`. */
 export const itemIdentity = {
-    idOf: (key: string): number | undefined => itemMap[key]?.gameId,
+    // A key an item added live had before a rename resolves to the item it is now.
+    idOf: (key: string): number | undefined => (itemMap[key] ?? itemMap[itemAdditions?.current(key) ?? key])?.gameId,
     keyOf: (id: number): string | undefined => itemIdMap[id],
     settle: (item: Item): Item => itemFamilies.settle(item),
 };
@@ -176,6 +177,16 @@ export const loadLiveItems = async (change: LiveItemChange = {}): Promise<Loaded
  */
 export const applyItems = (loaded: LoadedItems): string[] => {
     const families = loadItemFamilies(dataPath('config', 'item-families.json'), loaded.items);
+    // An item added live that no longer loads under its key was renamed: its old key goes (its id stays, under the new).
+    for (const key of Object.keys(itemMap).filter(key => !loaded.items[key] && isLiveStaticId(itemMap[key].gameId))) {
+        if (itemIdMap[itemMap[key].gameId] === key) {
+            delete itemIdMap[itemMap[key].gameId];
+        }
+        delete itemMap[key];
+        for (const members of Object.values(itemGroupMap)) {
+            delete members[key];
+        }
+    }
     const changed = Object.keys(loaded.items).filter(
         key => !itemMap[key] || JSON.stringify(itemMap[key]) !== JSON.stringify(loaded.items[key]),
     );
@@ -200,6 +211,8 @@ export const applyItems = (loaded: LoadedItems): string[] => {
     }
     return changed;
 };
+
+const isLiveStaticId = (id: number): boolean => id >= LIVE_STATIC_ITEM_IDS.first && id < LIVE_STATIC_ITEM_IDS.end;
 
 /** Reads the item configs again, with the live additions and edits, and puts what came out new or different in place. */
 export const reloadItems = async (): Promise<string[]> => applyItems(await loadLiveItems());

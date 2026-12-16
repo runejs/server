@@ -94,22 +94,77 @@
     "items": [
         {
             "id": "lancelot_grail",
-            "item": "rs:steel_med_helm",
+            "clone": "rs:steel_med_helm",
+            "name": "Lancelot's grail",
+            "examine": "A grail, Sir Lancelot insists. It has a visor.",
+            "wearable": false,
+            "replaces": {
+                "item": "rs:steel_med_helm",
+                "acts": [
+                    1,
+                    2
+                ],
+                "when": [
+                    {
+                        "flag": "got_lancelot"
+                    }
+                ]
+            },
             "as": "Sir Lancelot's grail, which looks a great deal like a polished helmet"
         },
         {
             "id": "gawain_grail",
-            "item": "rs:bowl",
+            "clone": "rs:bowl",
+            "name": "Gawain's grail",
+            "examine": "A grail, Sir Gawain insists. It smells of soup.",
+            "replaces": {
+                "item": "rs:bowl",
+                "acts": [
+                    1,
+                    2
+                ],
+                "when": [
+                    {
+                        "flag": "got_gawain"
+                    }
+                ]
+            },
             "as": "Sir Gawain's grail, a hermit's wooden soup bowl"
         },
         {
             "id": "kay_grail",
-            "item": "rs:jug",
+            "clone": "rs:jug",
+            "name": "Kay's grail",
+            "examine": "A grail, Sir Kay insists. There is gravy at the bottom.",
+            "replaces": {
+                "item": "rs:jug",
+                "acts": [
+                    1,
+                    2
+                ],
+                "when": [
+                    {
+                        "flag": "got_kay"
+                    }
+                ]
+            },
             "as": "Sir Kay's grail, a jug from behind the third cauldron"
         },
         {
             "id": "holy_grail",
-            "item": "rs:holy_grail",
+            "clone": "rs:holy_grail",
+            "examine": "It is very plain.",
+            "replaces": {
+                "item": "rs:holy_grail",
+                "acts": [
+                    5
+                ],
+                "when": [
+                    {
+                        "flag": "got_grail"
+                    }
+                ]
+            },
             "as": "The Holy Grail. It is very plain."
         }
     ],

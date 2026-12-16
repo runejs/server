@@ -162,7 +162,7 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'dq_item',
         {
             description:
-                'Keeper: adds one of the quest\'s own items to the saga, or changes one (by `id`): a copy of an existing item, with its own name, examine, colours and options, so only the quest hands it out and only it counts (any steel helm is not Lancelot\'s grail). { "id", "clone": an item key such as rs:steel_med_helm, "name"?, "examine"?, "colours"?: [[from, to]] 16-bit HSL pairs replacing the clone\'s, "options"?: five inventory options with null for none, "value"?, "stackable"?, "weight"?, "wearable"?: false for a wearable clone only to be carried, "equipment"?: stats over those of the clone { requirements: { skills }, offensive: { stab, slash, crush, magic, ranged, speed }, defensive, skill: { strength, prayer, ranged_strength, magic_damage }, weapon: { style, animations: { attack, block }, attack_range } }, within what the items of the game in that slot have (above the best of them comes back as a warning, your call), "as": what it is in the story }. No new models: pick a clone that looks right and recolour it. It exists at once for everyone, with a permanent id; an item\'s clone cannot change once it exists (declare a new one). Beats give it by its id. Written to saga.json and ids.json at once; commit both like a merged beat.',
+                'Keeper: adds one of the quest\'s own items to the saga, or changes one (by `id`): a copy of an existing item, with its own name, examine, colours and options, so only the quest hands it out and only it counts (any steel helm is not Lancelot\'s grail). { "id", "clone": an item key such as rs:steel_med_helm, "name"?, "examine"?, "colours"?: [[from, to]] 16-bit HSL pairs replacing the clone\'s, "options"?: five inventory options with null for none, "value"?, "stackable"?, "weight"?, "wearable"?: false for a wearable clone only to be carried, "replaces"?: { "item": the plain item an earlier version of the quest gave, "acts": [..], "when"?: [conditions] } so a player still holding it and owed this one has it swapped once at login, "equipment"?: stats over those of the clone { requirements: { skills }, offensive: { stab, slash, crush, magic, ranged, speed }, defensive, skill: { strength, prayer, ranged_strength, magic_damage }, weapon: { style, animations: { attack, block }, attack_range } }, within what the items of the game in that slot have (above the best of them comes back as a warning, your call), "as": what it is in the story }. No new models: pick a clone that looks right and recolour it. It exists at once for everyone, with a permanent id; an item\'s clone cannot change once it exists (declare a new one). Beats give it by its id. Written to saga.json and ids.json at once; commit both like a merged beat.',
             inputSchema: {
                 quest: z.string(),
                 item: z.object({
@@ -176,6 +176,13 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
                     stackable: z.boolean().optional(),
                     weight: z.number().optional(),
                     wearable: z.boolean().optional(),
+                    replaces: z
+                        .object({
+                            item: z.string(),
+                            acts: z.array(z.number().int()),
+                            when: z.array(z.record(z.string(), z.unknown())).optional(),
+                        })
+                        .optional(),
                     equipment: z
                         .object({
                             requirements: z.object({ skills: z.record(z.string(), z.number().int()) }).optional(),
@@ -202,7 +209,7 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'item_edit',
         {
             description:
-                'Keeper or operator: changes a static (rs:) item on the running server, for everyone, at once. { key, edit }: edit is a part of the item config, laid over it, fields given replacing what an earlier edit said: examine, weight, tradable, equipment_data (stats; the slot stays), cache { name, value, members, inventory_options (five, null for none), ground_options, colours ([[from, to]] HSL pairs), model (inventory model id and camera), wear (worn model ids) }. Models must already exist; noting, stack sizes and stackable cannot change live (a new item is item_add). Weapon data is checked: the style must be a combat style, animations ones the game has, special_attack.key a special the server performs; whoever wields it gets the new combat tab. Clients see the new look at once; stats apply to anyone wearing it. Kept in item-edits.json beside the quests: commit it like a merged beat (canon.sh pull); a developer folds it into the item files with items fold-edits.',
+                'Keeper or operator: changes a static item (rs:, or one added live, <namespace>:) on the running server, for everyone, at once. { key, edit }: edit is a part of the item config, laid over it, fields given replacing what an earlier edit said: examine, weight, tradable, equipment_data (stats; the slot stays), cache { name, value, members, inventory_options (five, null for none), ground_options, colours ([[from, to]] HSL pairs), model (inventory model id and camera), wear (worn model ids) }. Models must already exist; noting, stack sizes and stackable cannot change live (a new item is item_add). Weapon data is checked: the style must be a combat style, animations ones the game has, special_attack.key a special the server performs; whoever wields it gets the new combat tab. Clients see the new look at once; stats apply to anyone wearing it. Kept in item-edits.json beside the quests: commit it like a merged beat (canon.sh pull); a developer folds it into the item files with items fold-edits.',
             inputSchema: { key: z.string(), edit: z.record(z.string(), z.unknown()) },
         },
         ({ key, edit }) => call('item_edit', { key, edit }),
@@ -226,26 +233,38 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'item_add',
         {
             description:
-                'Keeper or operator: adds a new static (rs:) item on the running server, live only: it is kept in item-additions.json beside the quests and becomes committed item data only if a developer runs items fold-additions. ' +
-                '{ key, clone, edit?, file? } copies an existing item (rs:abyssal_whip) whole and lays edit over the copy, in item config form as for item_edit (examine, weight, equipment_data, cache { name, value, inventory_options, ground_options, colours, model, wear }); ' +
-                "{ key, config, file? } takes a full item config instead. key is rs: and snake case, never used before. file is where a fold would put it (default: the cloned item's file). " +
+                "Keeper or operator: adds a new item on the running server, live only, keyed <namespace>:<slug> (promises:hennings_whip) so it stays apart from the game's own rs: items. namespace is the mod's, a content author or pack named like a GitHub account, given outright: lower case letters and digits with _ or - inside (rs, dq and a few other names are reserved); slug is snake case. It is kept in item-additions.json beside the quests and becomes committed item data only if a developer runs items fold-additions (into added/<namespace>.json). " +
+                '{ namespace, slug, clone, edit?, by? } copies an existing item (rs:abyssal_whip) whole and lays edit over the copy, in item config form as for item_edit (examine, weight, equipment_data, cache { name, value, inventory_options, ground_options, colours, model, wear }); ' +
+                '{ namespace, slug, config, by? } takes a full item config instead. by says who made it, for the record. ' +
                 "Models must already exist; a noted item gets its note too; stack sizes cannot be made live. Stats must lie within what the game's items in that slot have (an error), and a warning says when they total above the best one. " +
-                'It can be given, worn, banked and saved at once, and clients see it at once; change it afterwards with item_edit. Returns its id.',
+                'It can be given, worn, banked and saved at once, and clients see it at once; change it afterwards with item_edit. Returns its key and id.',
             inputSchema: {
-                key: z.string(),
+                namespace: z.string(),
+                slug: z.string(),
                 clone: z.string().optional(),
                 edit: z.record(z.string(), z.unknown()).optional(),
                 config: z.record(z.string(), z.unknown()).optional(),
-                file: z.string().optional(),
+                by: z.string().optional(),
             },
         },
         request => call('item_add', request),
     );
 
     server.registerTool(
+        'item_rename',
+        {
+            description:
+                "Keeper or operator: gives an item added live (not folded) a new key, <namespace>:<slug>: { from, namespace, slug }. Its ids stay, so whoever holds it keeps it; its old key and its note's become aliases, so a save that names them still loads it; its live edit moves with it.",
+            inputSchema: { from: z.string(), namespace: z.string(), slug: z.string() },
+        },
+        request => call('item_rename', request),
+    );
+
+    server.registerTool(
         'item_additions',
         {
-            description: 'Every static item added live and not folded yet: id, note id, the file a fold would put it in, config.',
+            description:
+                'Every item added live and not folded yet, by key: id, note id, who made it and when, the file a fold would put it in, config.',
             inputSchema: {},
         },
         () => call('item_additions'),

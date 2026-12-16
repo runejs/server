@@ -245,7 +245,7 @@ const words = (text: string): string =>
         .map(sing)
         .join(' ');
 const keyWords = (key: string): string => {
-    const [base, ...variation] = key.replace(/^rs:/, '').split(':');
+    const [base, ...variation] = key.replace(/^[a-z0-9_]+:/, '').split(':');
     return words([base.replace(/_/g, ' '), ...variation.filter(part => part !== '0')].join(' '));
 };
 
@@ -317,7 +317,7 @@ describe('items found by game id', () => {
         const contradicted = curatedIds.flatMap(id => {
             const key = itemIds[id];
             const colour = key
-                .replace(/^rs:/, '')
+                .replace(/^[a-z0-9_]+:/, '')
                 .split(/[_:]/)
                 .find(word => HUES[word]);
             const recolour = items[key]?.definition?.replacedColors?.[0];

@@ -35,7 +35,8 @@ case "${1:-}" in
                     const registry = JSON.parse(fs.readFileSync(process.env.REGISTRY, "utf8")).ids;
                     const ids = Object.keys(remote.ids || {}).filter(key => (local.ids || {})[key] !== remote.ids[key]);
                     const items = Object.keys(remote.items || {}).filter(key => !(local.items || {})[key] && registry[key] !== remote.ids[key]);
-                    if (ids.length || items.length) { console.error("the host has items added live this copy lacks: " + [...new Set([...ids, ...items])].join(", ")); process.exit(1); }
+                    const aliases = Object.keys(remote.aliases || {}).filter(key => (local.aliases || {})[key] !== remote.aliases[key]);
+                    if (ids.length || items.length || aliases.length) { console.error("the host has items added live this copy lacks: " + [...new Set([...ids, ...items, ...aliases])].join(", ")); process.exit(1); }
                 } else if (JSON.stringify(remote) !== JSON.stringify(local)) {
                     console.error("the host has live item edits this copy does not"); process.exit(1);
                 }'; then
