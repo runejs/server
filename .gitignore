@@ -32,3 +32,8 @@ yarn-error.log*
 # Dynamic quests: staged beats and the frontier queue (see src/plugins/quests/dynamic/service.ts)
 .dq-staging/
 deploy/host/host.env
+
+# Live item state on the host (canon volume): carried by deploy/host/canon.sh, never committed. Live items stay
+# live-only unless someone deliberately runs `items fold-additions` / `items fold-edits`.
+data/quests/dynamic/item-additions.json
+data/quests/dynamic/item-edits.json

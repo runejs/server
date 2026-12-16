@@ -878,6 +878,19 @@ describe('quest cutscenes', () => {
             .filter(finding => finding.severity === 'error')
             .map(finding => `${finding.where}: ${finding.message}`);
 
+    test('the keeper can add an item to a quest whose beats play cutscenes', () => {
+        // dq_item once validated the quest without its cutscenes, so every beat that played one was refused
+        const root = mkdtempSync(join(tmpdir(), 'dq-items-cutscenes-'));
+        const questDirectory = join(root, 'quest');
+        mkdirSync(join(questDirectory, 'beats'), { recursive: true });
+        const service = new QuestService(
+            [{ quest: new DynamicQuest(saga, [...beats, plays], [], [arrival]), directory: questDirectory, world: emptyWorld() }],
+            join(root, 'staging'),
+            catalog,
+        );
+        expect(service.setItem(saga.id, { id: 'cup', clone: 'rs:bucket', name: 'An old cup', as: 'the cup' })).toEqual([]);
+    });
+
     test('load from cutscenes/<id>.json, and a file named otherwise is a problem', () => {
         const root = mkdtempSync(join(tmpdir(), 'dq-cutscene-'));
         mkdirSync(join(root, 'beats'));

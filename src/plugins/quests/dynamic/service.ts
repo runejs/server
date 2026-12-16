@@ -487,7 +487,8 @@ export class QuestService {
             ? loaded.quest.saga.items.map(candidate => (candidate.id === item.id ? item : candidate))
             : [...loaded.quest.saga.items, item];
         const saga = { ...loaded.quest.saga, items };
-        const quest = new DynamicQuest(saga, [...loaded.quest.list]);
+        // The quest as it will stand, cutscenes included: beats that play one are checked against them
+        const quest = new DynamicQuest(saga, [...loaded.quest.list], [], loaded.quest.cutscenes);
         const errors = validateQuest(quest, this.catalog).filter(finding => finding.severity === 'error');
         if (errors.length > 0) {
             return errors;
