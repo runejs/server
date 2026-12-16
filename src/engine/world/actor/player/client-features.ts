@@ -6,6 +6,11 @@ import type { Player } from './player';
  * that never reported, or lacks a bit, is sent none of that feature's packets: an unknown packet logs it out.
  */
 export const CLIENT_FEATURE_DEFINITIONS = 1;
+/**
+ * Bit 2: the client reads sequences in the newer format (opcode 1's frame count a short, opcode 13's frame sounds),
+ * which a server with sequenceFormat 'newer' builds group 12 in, and needs (MODS-PLAN.md 4.6).
+ */
+export const CLIENT_FEATURE_SEQUENCES = 2;
 
 export const releaseOf = (report: number): number => report & 0xffff;
 export const featuresOf = (report: number): number => report >>> 16;

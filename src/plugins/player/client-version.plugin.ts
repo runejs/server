@@ -2,7 +2,7 @@ import type { playerInitActionHandler } from '@engine/action/pipe/player-init.ac
 import { activeWorld } from '@engine/world';
 import { schedule } from '@engine/world/task';
 import { serverConfig } from '@server/game/game-server';
-import { clientOutdated, updateLines } from './client-version';
+import { clientOutdated, missingClientFeatures, requiredClientFeatures, updateLines } from './client-version';
 
 /** How long after logging in a release client has to report its version: it sends it with its first packets. */
 const REPORT_TICKS = 5;
@@ -10,20 +10,23 @@ const REPORT_TICKS = 5;
 const READ_TICKS = 8;
 
 /**
- * Turns away clients older than the server's minimumClientVersion: the player is told which version they have,
- * which the server needs and where to get it, then logged out. No minimum, no check.
+ * Turns away clients older than the server's minimumClientVersion, or without a feature the server needs (the newer
+ * sequence format, when group 12 is built in it): the player is told what they have, what the server needs and where
+ * to get it, then logged out. No minimum and nothing needed, no check.
  */
 const handler: playerInitActionHandler = async ({ player }) => {
     const minimum = serverConfig.minimumClientVersion;
-    if (minimum === undefined) {
+    const required = requiredClientFeatures(serverConfig);
+    if (minimum === undefined && !required) {
         return;
     }
     await schedule(REPORT_TICKS);
     const reported = player.metadata.clientRelease;
-    if (!activeWorld.playerOnline(player) || !clientOutdated(minimum, reported)) {
+    const missing = missingClientFeatures(required, player.metadata.clientFeatures);
+    if (!activeWorld.playerOnline(player) || (!clientOutdated(minimum, reported) && !missing)) {
         return;
     }
-    for (const line of updateLines(minimum, reported, serverConfig.clientDownload)) {
+    for (const line of updateLines(minimum, reported, serverConfig.clientDownload, missing)) {
         player.sendMessage(line);
     }
     await schedule(READ_TICKS);
