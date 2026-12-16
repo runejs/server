@@ -96,14 +96,13 @@ mods/
       npc-spawns/*.json   item-spawns/, scenery-spawns.yaml, shops/, bosses/, drops
     hooks/
       *.plugin.ts         content plugins, as src/plugins has them
-    cache/                files named by their key's slug and typed by extension; the registries give them numbers (section 4)
-      models/general_graardor.model
-      frames/general_graardor/<file>.frame
-      framemaps/general_graardor.framemap
-      sequences/general_graardor_walk.seq
-      maps/m44_83.terrain, l44_83.locs (+ keys.json)
-      music/<slug>.mid    listed in music/songs.json with its name and archive
-      numbers.json        the source numbers the registries keep where free
+    cache/                files named by their key's slug; the registries give them numbers (section 4)
+      models/general_graardor.dat
+      frames/general_graardor/<file>.dat
+      framemaps/general_graardor.dat
+      sequences/general_graardor_walk.dat
+      maps/m44_83.dat, l44_83.dat (+ keys.json)
+      music/<slug>.mid
     imported.json         every key's source number and source cache (section 5.2)
 ```
 
@@ -463,9 +462,8 @@ needs them.
 - **Registries** for models, frame groups, framemaps, sequences, songs and jingles (`data/config/registry/*.json`,
   `KindRegistry`): the 435's are implicit (`rs:model/1234`), a mod's keep their source number where it is free and
   past the 435's, else take the counter's next. Song 700 (`promises:mars_bringer_of_war`) is the first entry.
-- **A mod's cache/**: `models/<slug>.model`, `framemaps/<slug>.framemap`, `frames/<slug>/<file>.frame` (files keep
-  their ids), `sequences/<slug>.seq` in the newer format (an extension per kind, the operator's ask: any other file
-  there, a `.dat` among them, refuses the boot naming the extension it should have), `music/<slug>.mid` listed in `music/songs.json`, and `numbers.json`, the
+- **A mod's cache/**: `models/<slug>.dat`, `framemaps/<slug>.dat`, `frames/<slug>/<file>.dat` (files keep their ids),
+  `sequences/<slug>.dat` in the newer format, `music/<slug>.mid` listed in `music/songs.json`, and `numbers.json`, the
   source numbers. The boot numbers them, then rewrites only what moved: a frame's framemap (its first two bytes) and a
   sequence's frame groups, by the mod's own source numbers; a number the mod does not bring stays the 435's.
 - **Configs name models and sequences by key** (NPC and object cache blocks, NPC combat animations): a number is a

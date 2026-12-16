@@ -25,12 +25,12 @@ describe("a mod's raw cache files", () => {
         for (const sub of ['models', 'framemaps', 'frames/general_graardor', 'sequences']) {
             mkdirSync(join(cache, sub), { recursive: true });
         }
-        writeFileSync(join(cache, 'models', 'general_graardor.model'), Buffer.from([1, 2, 3]));
-        writeFileSync(join(cache, 'framemaps', 'general_graardor.framemap'), Buffer.from([9, 9]));
+        writeFileSync(join(cache, 'models', 'general_graardor.dat'), Buffer.from([1, 2, 3]));
+        writeFileSync(join(cache, 'framemaps', 'general_graardor.dat'), Buffer.from([9, 9]));
         // A frame naming its framemap by the source's number, 1003
         const frame = Buffer.from([0x03, 0xeb, 7, 7, 7]);
-        writeFileSync(join(cache, 'frames', 'general_graardor', '0.frame'), frame);
-        writeFileSync(join(cache, 'frames', 'general_graardor', '3.frame'), frame);
+        writeFileSync(join(cache, 'frames', 'general_graardor', '0.dat'), frame);
+        writeFileSync(join(cache, 'frames', 'general_graardor', '3.dat'), frame);
         const walk = Object.assign(new SequenceDefinition(), {
             gameId: 7016,
             frames: [
@@ -39,7 +39,7 @@ describe("a mod's raw cache files", () => {
             ],
             frameSounds: [0x010203],
         });
-        writeFileSync(join(cache, 'sequences', 'general_graardor_walk.seq'), encodeSequenceFile(walk, 'newer'));
+        writeFileSync(join(cache, 'sequences', 'general_graardor_walk.dat'), encodeSequenceFile(walk, 'newer'));
         writeFileSync(
             join(cache, 'numbers.json'),
             JSON.stringify({
@@ -98,26 +98,5 @@ describe("a mod's raw cache files", () => {
         ]);
         writeFileSync(join(music, 'stray.mid'), Buffer.from('MThd'));
         expect(() => readModCacheFiles(mod())).toThrow(ModError);
-    });
-
-    it("refuse a file without its kind's extension, naming the one it should have, and skip dotfiles", () => {
-        const cache = join(dir, 'gwd', 'cache');
-        writeFileSync(join(cache, 'models', '.DS_Store'), '');
-        writeFileSync(join(cache, 'models', 'old.dat'), Buffer.from([1]));
-        writeFileSync(join(cache, 'sequences', 'walk.dat'), Buffer.from([0]));
-        writeFileSync(join(cache, 'frames', 'general_graardor', 'first.frame'), Buffer.from([0]));
-        const failure = (() => {
-            try {
-                readModCacheFiles(mod());
-            } catch (error) {
-                return error as ModError;
-            }
-        })();
-        expect(failure).toBeInstanceOf(ModError);
-        expect(failure!.reasons).toEqual([
-            "gwd's cache/frames/general_graardor/first.frame: a frame is named by its file id (0.frame, 1.frame, ...)",
-            "gwd's cache/models/old.dat: a model is a .model file (gwd's cache/models/<name>.model), so it is not read",
-            "gwd's cache/sequences/walk.dat: a sequence is a .seq file (gwd's cache/sequences/<name>.seq), so it is not read",
-        ]);
     });
 });

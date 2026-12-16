@@ -73,14 +73,14 @@ describeWithSequences('sequences in the newer format', () => {
                 includes: { configs: true, hooks: false, cache: true },
             });
         write(join(anim, 'mod.json'), manifest('harness_anim'));
-        write(join(anim, 'cache', 'models', 'rat.model'), source.groupFiles(7, model).get(0)!);
+        write(join(anim, 'cache', 'models', 'rat.dat'), source.groupFiles(7, model).get(0)!);
         const frames = source.groupFiles(0, frameGroup);
         const framemap = frames.get(pose.frame % 65536)!.readUInt16BE(0);
-        write(join(anim, 'cache', 'framemaps', 'rat.framemap'), source.groupFiles(1, framemap).get(0)!);
+        write(join(anim, 'cache', 'framemaps', 'rat.dat'), source.groupFiles(1, framemap).get(0)!);
         for (const [file, bytes] of frames) {
-            write(join(anim, 'cache', 'frames', 'rat', `${file}.frame`), bytes);
+            write(join(anim, 'cache', 'frames', 'rat', `${file}.dat`), bytes);
         }
-        write(join(anim, 'cache', 'sequences', 'rat_pose.seq'), poseSequence());
+        write(join(anim, 'cache', 'sequences', 'rat_pose.dat'), poseSequence());
         write(
             join(anim, 'cache', 'numbers.json'),
             JSON.stringify({ models: { rat: model }, framemaps: { rat: framemap }, frames: { rat: frameGroup } }),
@@ -91,7 +91,7 @@ describeWithSequences('sequences in the newer format', () => {
         );
         const twin = join(modsDir, 'harness_twin');
         write(join(twin, 'mod.json'), manifest('harness_twin'));
-        write(join(twin, 'cache', 'sequences', 'rat_pose.seq'), poseSequence());
+        write(join(twin, 'cache', 'sequences', 'rat_pose.dat'), poseSequence());
         write(
             join(twin, 'config', 'npcs', 'rat.json'),
             JSON.stringify({ 'harness_twin:rat': posed({ models: [model], animations: { stand: 'harness_twin:rat_pose' } }) }),
