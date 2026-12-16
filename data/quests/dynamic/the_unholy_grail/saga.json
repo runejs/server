@@ -94,22 +94,30 @@
     "items": [
         {
             "id": "lancelot_grail",
-            "item": "rs:steel_med_helm",
+            "clone": "rs:steel_med_helm",
+            "name": "Lancelot's grail",
+            "examine": "A grail, Sir Lancelot insists. It has a visor.",
+            "wearable": false,
             "as": "Sir Lancelot's grail, which looks a great deal like a polished helmet"
         },
         {
             "id": "gawain_grail",
-            "item": "rs:bowl",
+            "clone": "rs:bowl",
+            "name": "Gawain's grail",
+            "examine": "A grail, Sir Gawain insists. It smells of soup.",
             "as": "Sir Gawain's grail, a hermit's wooden soup bowl"
         },
         {
             "id": "kay_grail",
-            "item": "rs:jug",
+            "clone": "rs:jug",
+            "name": "Kay's grail",
+            "examine": "A grail, Sir Kay insists. There is gravy at the bottom.",
             "as": "Sir Kay's grail, a jug from behind the third cauldron"
         },
         {
             "id": "holy_grail",
-            "item": "rs:holy_grail",
+            "clone": "rs:holy_grail",
+            "examine": "It is very plain.",
             "as": "The Holy Grail. It is very plain."
         }
     ],
