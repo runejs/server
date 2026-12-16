@@ -19,6 +19,6 @@ cache/
 ```
 
 Any other file in those folders (an old `.dat` among them) refuses the boot, naming the extension it should have.
-Everything here is committed, what the importer brings from a Jagex cache included (it is deterministic, so a
+Everything here is committed, what the importer brings from a Jagex cache included (from M6; it is deterministic, so a
 re-import gives the same bytes); the soundbank never is. `promises/` holds Sir Mordred's boss theme and its binding
 to `boss:sir_mordred`.
