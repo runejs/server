@@ -3,6 +3,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { findNpc } from '@engine/config/config-handler';
 
 /**
  * An NPC spawned into one player's personal instance is that player's alone: the owner sees it, talks to it and
@@ -12,7 +13,8 @@ describe('an NPC for one player', () => {
     const FIRST = { x: 3222, y: 3218 };
     const SECOND = { x: 3224, y: 3218 };
     const KNIGHT_AT = new Position(3223, 3220, 0);
-    const KNIGHT = 243;
+    // NPCs by key: their numbers are the registry's, never the test's (the NPC id shuffle test).
+    const KNIGHT = () => findNpc('rs:sir_tristram').gameId;
     const SHOUT = 'Only you can hear me.';
 
     let scene: Scene;
@@ -29,7 +31,7 @@ describe('an NPC for one player', () => {
     let presentAfterLogout: boolean;
 
     const seesKnight = async (channel: PlayerChannel) =>
-        (await channel.look(8)).entities.some(entity => entity.type === 'npc' && entity.id === KNIGHT);
+        (await channel.look(8)).entities.some(entity => entity.type === 'npc' && entity.id === KNIGHT());
     const overheads = (observations: Observation[]) =>
         observations.filter(o => o.type === 'npc.chat').map(o => String((o as { text?: unknown }).text));
 
@@ -56,7 +58,7 @@ describe('an NPC for one player', () => {
         ownerHeard = overheads(toOwner);
         otherHeard = overheads(toOther);
 
-        const ref = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.id === KNIGHT)!.ref;
+        const ref = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.id === KNIGHT())!.ref;
         await player.click(ref, 'Talk-to');
         talk = (await time.advance(4)).observations
             .filter(o => o.type === 'message.ReceiveChatboxMessage')

@@ -1,0 +1,15 @@
+{
+    "harness_pack:false_knight": {
+        "cache": {
+            "name": "The False Knight",
+            "models": [11744, 306, 164, 179, 546, 268, 4954],
+            "head_models": [14336],
+            "size": 1,
+            "combat_level": 77,
+            "animations": { "stand": 2561, "walk": 2562, "turn_around": 2562, "turn_right_quarter": 2562, "turn_left_quarter": 2562 },
+            "options": ["Talk-to", "Attack", null, "Challenge", null],
+            "colours": [[5400, 2], [5648, 2], [41, 2], [61, 2], [57, 7269], [10004, 2]]
+        },
+        "skills": { "hitpoints": 60, "attack": 50, "strength": 50, "defence": 50 }
+    }
+}

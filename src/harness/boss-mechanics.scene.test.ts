@@ -7,6 +7,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { findNpc } from '@engine/config/config-handler';
 
 const chatOf = (observations: Observation[]) =>
     observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String((o as { message?: unknown }).message));
@@ -99,8 +100,9 @@ describe('dying to a boss', () => {
  * a Black Knight from then on, slamming the ground around him.
  */
 describe('a boss that changes form', () => {
-    const WHITE_KNIGHT = 19;
-    const BLACK_KNIGHT = 178;
+    // NPCs by key: their numbers are the registry's, never the test's (the NPC id shuffle test).
+    const WHITE_KNIGHT = () => findNpc('rs:white_knight').gameId;
+    const BLACK_KNIGHT = () => findNpc('rs:black_knight').gameId;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -139,8 +141,8 @@ describe('a boss that changes form', () => {
     });
 
     it('starts as a White Knight and ends as a Black Knight', () => {
-        expect(forms).toContain(WHITE_KNIGHT);
-        expect(forms).toContain(BLACK_KNIGHT);
+        expect(forms).toContain(WHITE_KNIGHT());
+        expect(forms).toContain(BLACK_KNIGHT());
     });
 
     it('says so', () => {

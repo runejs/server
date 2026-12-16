@@ -4,6 +4,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { findNpc } from '@engine/config/config-handler';
 
 /**
  * Sir Mordred, a boss written as data (data/config/bosses/keep-le-faye.json), fought in an arena of the player's own:
@@ -14,8 +15,9 @@ import type { Lockstep } from './time';
 describe('a boss fight', () => {
     const FIRST = { x: 2758, y: 3494 };
     const SECOND = { x: 2760, y: 3494 };
-    const MORDRED = 247;
-    const RENEGADE_KNIGHT = 237;
+    // NPCs by key: their numbers are the registry's, never the test's (the NPC id shuffle test).
+    const MORDRED = () => findNpc('rs:sir_mordred').gameId;
+    const RENEGADE_KNIGHT = () => findNpc('rs:renegade_knight').gameId;
     const LIT_BLACK_CANDLE = 32;
     const DUST = 86;
     const ROCKFALL = 60;
@@ -122,13 +124,13 @@ describe('a boss fight', () => {
     });
 
     it('brings in the knights', () => {
-        expect(npcsSeen).toContain(MORDRED);
-        expect(npcsSeen).toContain(RENEGADE_KNIGHT);
+        expect(npcsSeen).toContain(MORDRED());
+        expect(npcsSeen).toContain(RENEGADE_KNIGHT());
     });
 
     it('happens out of sight of the player beside them', () => {
-        expect(npcsSeenBySecond).not.toContain(MORDRED);
-        expect(npcsSeenBySecond).not.toContain(RENEGADE_KNIGHT);
+        expect(npcsSeenBySecond).not.toContain(MORDRED());
+        expect(npcsSeenBySecond).not.toContain(RENEGADE_KNIGHT());
     });
 
     it('brings the player back where they started, with the lights on', () => {

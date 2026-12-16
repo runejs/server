@@ -2,6 +2,7 @@ import { Position } from '@engine/world/position';
 import type { Look, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { findNpc } from '@engine/config/config-handler';
 
 /**
  * Camelot as a quest needs it: the courtyard gate opens, the Round Table's knights stand where 2004 put them under
@@ -73,7 +74,7 @@ describe('Camelot', () => {
         beforeAll(async () => {
             scene.world.findPlayer(scene.username)!.teleport(new Position(THRONE_ROOM.x, THRONE_ROOM.y, 0));
             await time.advance(4);
-            const arthur = (await player.look(8)).entities.find(e => e.type === 'npc' && e.id === 251);
+            const arthur = (await player.look(8)).entities.find(e => e.type === 'npc' && e.id === findNpc('rs:king_arthur').gameId);
             arthurInClient = arthur && { name: arthur.name, options: arthur.options };
             arthurKey = scene.world.npcList.find(npc => npc && npc.worldIndex === arthur?.index)?.key;
             // Camelot's own knights: Sir Mordred, a cast member too, stands guard at Keep Le Faye, far to the south
@@ -142,11 +143,14 @@ describe('Camelot', () => {
             await time.advance(2);
             despawnedSeen = await seesNpc(temporary.worldIndex);
 
-            unconfiguredKey = (await world.spawnNpc(4946, new Position(SPAWN_AT.x - 2, SPAWN_AT.y, 0), 'SOUTH')).key;
+            const imported = findNpc('rs:ignatius_vulcan').gameId;
+            unconfiguredKey = (await world.spawnNpc(imported, new Position(SPAWN_AT.x - 2, SPAWN_AT.y, 0), 'SOUTH')).key;
 
-            await player.say('::npc 241');
+            // The command takes a number, as a player types it: Sir Kay's, whatever the registry gives him
+            const kay = findNpc('rs:sir_kay').gameId;
+            await player.say(`::npc ${kay}`);
             await time.advance(3);
-            const commanded = world.npcList.filter(npc => npc && npc.id === 241);
+            const commanded = world.npcList.filter(npc => npc && npc.id === kay);
             commandKey = commanded[commanded.length - 1]?.key;
         });
 
@@ -162,8 +166,8 @@ describe('Camelot', () => {
             expect(despawnedSeen).toBe(false);
         });
 
-        it('keys an NPC without a config by its id', () => {
-            expect(unconfiguredKey).toBe('unknown_4946');
+        it('keys an NPC no hand-written config names by the key the import gave it', () => {
+            expect(unconfiguredKey).toBe('rs:ignatius_vulcan');
         });
 
         it('gives an NPC spawned by command its config key', () => {

@@ -1,7 +1,7 @@
 import { cpSync, mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { activeMods, findItem, shopMap } from '@engine/config/config-handler';
+import { activeMods, findItem, findNpc, shopMap } from '@engine/config/config-handler';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -10,7 +10,8 @@ import type { Lockstep } from './time';
  * Mods as packages (MODS-PLAN.md, M1), with the two mods in src/harness/mods: harness_pack brings an item, a spawn
  * and a hook; harness_addon depends on it, sells its item in a shop of its own and hooks it too. The server loads
  * them in dependency order, the client draws the pack's item from the cache the server built, the spawn lies on the
- * ground, and both mods' hooks answer the item's options.
+ * ground, both mods' hooks answer the item's options, and the pack's NPC (MODS-PLAN.md, M2) stands where it spawns
+ * with a name and options of its own.
  */
 describe('mods', () => {
     const SEED = 51;
@@ -78,5 +79,13 @@ describe('mods', () => {
         expect(shopMap['harness_addon:charm_stall']?.originalStock).toEqual([
             { itemKey: 'harness_pack:lucky_charm', amount: 5, restock: 60 },
         ]);
+    });
+
+    it("spawn the pack's NPC, which the client draws with its own name and options", async () => {
+        const knight = (await player.look()).entities.find(entity => entity.type === 'npc' && entity.name === 'The False Knight');
+        expect(knight).toBeDefined();
+        expect(knight!.at).toMatchObject({ x: 3224, y: 3220 });
+        expect((await player.menuFor(knight!.ref)).options).toEqual(expect.arrayContaining(['Talk-to', 'Attack', 'Challenge']));
+        expect(findNpc('harness_pack:false_knight').gameId).toBeGreaterThanOrEqual(5046);
     });
 });
