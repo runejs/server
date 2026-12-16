@@ -347,3 +347,55 @@ best definitely"). It was developed into the full theme, `data/music/promises/mo
 - **Generator:** the chosen sounds are its defaults, and `--lead/--rhythm` try others (`--lead 30:tremolo --rhythm 29`
   gives v3's guitars back).
 - **Score:** written from the 1921 score; no one else's arrangement was used.
+
+## Future
+
+The operator's verdict on the final theme (2026-12-16): "sounds good, very Burzum synth phase, not so much Burzum black
+metal, but it works as a first test of plugin/mod supplied music." It stays song 700 as it is.
+
+### Real black-metal guitar
+
+The game soundbank has no usable distorted guitar: its GM 29 and 30 sounded "like a frog", and the closest presets
+by ear (tremolo strings with a saw, synth brass on synth bass) give the synth-phase sound above.
+
+- **Closest preset by ear:** costs nothing and is done. It cannot get closer than now, since the soundbank has nothing
+  nearer to a distorted guitar.
+- **An instrument overlay from a mod** (recommended): a small SF2 with only the presets a mod needs, loaded after the
+  game soundbank.
+  - *Source:* GeneralUser GS's guitar presets (GM 29/30) are the obvious candidate. Its licence allows use,
+    modification and redistribution in software, unlike the OSRS soundbank. Cut down to those presets it is a few MB.
+  - *Bank:* put the presets in a bank of the mod's own rather than over bank 0, and have the song select it (CC0/CC32;
+    the client's MidiPlayer passes bank selects through). Then the game's 446 songs keep the OSRS sounds, and only
+    songs that ask get the new guitar.
+  - *Fallback:* a client without the overlay falls back to bank 0's preset of that program (Gervill's own fallback),
+    which is today's sound.
+  - *Delivery:* a separate archive (14), so archive 13 keeps its layout and v4/v5 clients keep working. The client
+    looks for 14 the way it looks for 13 (a CRC in the table's slot), joins the groups, and loads each overlay in mod
+    order after the game soundbank; the same repairs apply.
+  - *Room:* the 52.4 MB dat2 cap leaves about 12 MB now; a guitar overlay fits, a full soundfont does not.
+  - *Work:* client loading of an ordered list of soundbanks; a build part for archive 14 from `mods/<ns>/cache/instruments/*.sf2`;
+    a bank number per mod from a registry (soundbank banks are a kind like the others).
+
+### Moving the Mordred theme into a mod (MODS-PLAN M4)
+
+At M4 songs become a mod kind (MODS-PLAN section 4.1's "later" row). The move:
+
+- **Files:** `mods/promises/mod.json`, `mods/promises/cache/music/mars_bringer_of_war.mid`, and the generator beside it
+  as its source (`mods/promises/sources/mordred_dark.py`, never loaded). Out go `data/music/promises/` and the entry in
+  `data/music/songs.json`.
+- **Number:** song 700 moves into the songs registry (`data/config/registry/songs.json`, `promises:mars_bringer_of_war`
+  → 700) and keeps 700 for good, per the registry rule. Clients holding group 700 keep a valid cache, because the
+  bytes do not change.
+- **Name and kind:** what `songs.json` holds besides the file ("Bringer of War", song or jingle) needs a home the
+  plan doesn't name yet. A per-mod `config/music.json` keyed by slug would do.
+- **Build:** the music step reads enabled mods' `cache/music/` through the registry instead of `data/music`. It keeps
+  the clash checks (ids, name hashes), and its hash and version join the per-part build (MODS-PLAN 4.3).
+- **The one real question, the boss's reference:** `data/config/bosses/keep-le-faye.json` is native data naming a
+  mod's key. Under MODS-PLAN only mods depending on `promises` may name its keys, so with the mod disabled the boss
+  would refuse to load.
+  - *Choice A:* the mod supplies the binding (e.g. `config/music-bindings.json`: `boss:sir_mordred` →
+    `promises:mars_bringer_of_war`).
+  - *Choice B:* a boss's `music` resolves softly (a disabled mod means no hold and a warning, never a refused boot).
+  - I'd take A: the mod then owns its music's use as well as its file.
+- **Cost:** small once M4's registries and per-part build exist: moving files, one registry entry, the binding, and
+  pointing the build test and music scene at the mod. Nothing changes for players: same key, number and bytes.
