@@ -420,5 +420,7 @@ needs them.
    client release.
 4. Kill count overlay: reuse a 435 interface, or import OSRS's (interfaces as a kind, M8)?
 5. Mods overriding native map squares at all: allowed with `overrides` (4.4), or only additions?
-6. The GWD content is Jagex's; the source cache and the provenance in imported.json say where it came from. Shipping
-   it in this repository is the operator's call.
+6. Decided (operator, 2026-12-16): imported Jagex content is committed with its mod, imported.json (provenance)
+   too; at M6 the .gitignore entries for mods/*/cache, mods/*/imported and mods/*/imported.json go. The importer
+   stays deterministic, so a re-import from OpenRS2 reproduces the committed files byte for byte: the check that
+   nobody edited them by hand. The soundbank stays outside git, configured by path.
