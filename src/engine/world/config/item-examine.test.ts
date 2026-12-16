@@ -15,7 +15,7 @@ jest.mock('@engine/config/config-handler', () => ({
 }));
 jest.mock('@engine/world', () => ({ activeWorld: { examine: { getItem: (id: number) => yaml[id] ?? null } } }));
 
-import { examineItem } from './item-examine';
+import { examineItem, examineItemLines } from './item-examine';
 
 describe('examining an item', () => {
     it("gives a quest item's own text, never its clone's", () => {
@@ -33,5 +33,12 @@ describe('examining an item', () => {
     it("gives the config's text for an item the yaml lacks", () => {
         expect(examineItem(1)).toBe('Config text the yaml lacks.');
         expect(examineItem(999)).toBeNull();
+    });
+
+    it("tells an admin the item's key on a line of its own, and nobody else", () => {
+        expect(examineItemLines(1205, true)).toEqual(['Config text for the dagger.', 'Item: rs:bronze_dagger']);
+        expect(examineItemLines(30000, true)).toEqual(["The quest's own text.", 'Item: dq:test/cup']);
+        expect(examineItemLines(1205, false)).toEqual(['Config text for the dagger.']);
+        expect(examineItemLines(99999, true)).toEqual([]);
     });
 });

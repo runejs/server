@@ -141,6 +141,14 @@ export interface CameraView {
     loops: number;
 }
 
+export interface BlitTrace {
+    blits: number;
+    /** Blits of a whole-frame menu's own buffer: one per frame while one is open. */
+    menuBlits: number;
+    menuDrops: number;
+    droppedPixels: number;
+}
+
 export interface Click extends Menu {
     clicked: MenuRow;
 }
@@ -240,6 +248,24 @@ export class PlayerChannel {
      */
     public menuFor(entity: string): Promise<Menu> {
         return this.client.call<Menu>('menu', { entity });
+    }
+
+    /**
+     * Opens the entity's right-click menu as a right click would, and leaves it open (the client opens it on its next
+     * loop iteration).
+     */
+    public openMenu(entity: string): Promise<Menu> {
+        return this.client.call<Menu>('open_menu', { entity });
+    }
+
+    /**
+     * What the fixed frame's blits did since the last call (the first call starts counting), after drawing `frames`
+     * more frames (a headless client draws only when asked): `menuDrops` is the number
+     * of frames in which a menu opened over the whole frame was missing from part of the window until its own blit put
+     * it there, which a player sees as flicker.
+     */
+    public blitTrace(frames = 0): Promise<BlitTrace> {
+        return this.client.call<BlitTrace>('blit_trace', { frames });
     }
 
     /**

@@ -1,7 +1,7 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import { activeWorld } from '@engine/world';
-import type { Player } from '@engine/world/actor/player/player';
-import { examineItem } from '@engine/world/config/item-examine';
+import { type Player, Rights } from '@engine/world/actor/player/player';
+import { examineItemLines } from '@engine/world/config/item-examine';
 
 const examinePacket = (player: Player, packet: PacketData) => {
     const { packetId, buffer } = packet;
@@ -11,7 +11,11 @@ const examinePacket = (player: Player, packet: PacketData) => {
     let message;
 
     if (packetId === 151) {
-        message = examineItem(id);
+        // An admin is told the item's key as well.
+        for (const line of examineItemLines(id, player.rights === Rights.ADMIN)) {
+            player.sendMessage(line);
+        }
+        return;
     } else if (packetId === 148) {
         message = activeWorld.examine.getObject(id);
     } else if (packetId === 247) {
