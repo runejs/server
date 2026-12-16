@@ -1,4 +1,5 @@
 import { Emote } from '@engine/world/actor/dialogue';
+import { SongKeySchema } from '@engine/config/song-registry';
 import { z } from 'zod';
 
 /**
@@ -214,7 +215,13 @@ export const WorldStep = z.union([
             endHeight: Byte.optional(),
         }),
     }),
-    z.strictObject({ at: Tick, jingle: z.int().min(0).max(65535) }),
+    /** A jingle over the music: a key (rs:jingle_<id> for the game's own) or the jingle archive's id. */
+    z.strictObject({ at: Tick, jingle: z.union([z.int().min(0).max(65535), SongKeySchema]) }),
+    /**
+     * A song from here on, until the cutscene is over and a moment after, so a fight that follows can carry it on:
+     * the area's song comes back unless something else takes the music.
+     */
+    z.strictObject({ at: Tick, song: SongKeySchema }),
     z.strictObject({ at: Tick, message: z.string().min(1).max(80) }),
     z.strictObject({ at: Tick, minimap: z.enum(['normal', 'locked', 'black']) }),
     z.strictObject({ at: Tick, tabs: z.enum(['shown', 'hidden']) }),

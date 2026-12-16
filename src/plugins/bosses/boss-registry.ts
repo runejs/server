@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
-import { findItem, npcMap } from '@engine/config/config-handler';
+import { findItem, findSong, npcMap } from '@engine/config/config-handler';
 import { logger } from '@runejs/common';
 import { type BossDefinition, BossSchema } from './boss-schema';
 
@@ -59,6 +59,15 @@ export const bossProblems = (id: string, raw: unknown): string[] => {
         if (!findItem(item)) {
             problems.push(`no item config ${item}`);
         }
+    }
+    const songs = [...(boss.music ? [boss.music] : []), ...boss.phases.flatMap(phase => (phase.music ? [phase.music] : []))];
+    for (const key of songs) {
+        if (findSong(key)?.archive !== 'song') {
+            problems.push(`no song ${key}`);
+        }
+    }
+    if (boss.victoryJingle && findSong(boss.victoryJingle)?.archive !== 'jingle') {
+        problems.push(`no jingle ${boss.victoryJingle}`);
     }
     return problems;
 };

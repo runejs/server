@@ -48,6 +48,11 @@ export interface HarnessWorldOptions {
      * with mods that add items should also have a `dataDir` and a `builtCacheDir` of its own.
      */
     modsDir?: string;
+    /**
+     * The server config's `soundbankPath`: the SF2 the cache build serves as archive 13. Unset: no archive 13. Give
+     * such a world a `builtCacheDir` of its own, so the shared build keeps no soundbank.
+     */
+    soundbankPath?: string;
 }
 
 export interface HarnessWorld {
@@ -167,6 +172,7 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         showWelcome: false,
         tutorialEnabled: false,
         ...(options.modsDir ? { modsDir: resolve(options.modsDir) } : {}),
+        ...(options.soundbankPath ? { soundbankPath: resolve(options.soundbankPath) } : {}),
     };
     writeFileSync(join(configDir, 'server-config.json'), JSON.stringify(config, null, 4));
     copyFileSync(join(SERVER_ROOT, 'config', 'file-names.properties'), join(configDir, 'file-names.properties'));

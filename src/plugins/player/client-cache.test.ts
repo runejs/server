@@ -9,6 +9,13 @@ describe('a client with an older cache', () => {
         expect(cacheStale(built, [11, 22, 99, 44])).toBe(true);
     });
 
+    it('is stale for the song archive (index 6) once the build adds songs to it', () => {
+        expect(cacheStale(built, [11, 22, 33, 44, 0, 0, 7], [2])).toBe(false);
+        const withSongs = [11, 22, 33, 44, 0, 0, 66];
+        expect(cacheStale(withSongs, [11, 22, 33, 44, 0, 0, 7], [2, 6])).toBe(true);
+        expect(cacheStale(withSongs, withSongs, [2, 6])).toBe(false);
+    });
+
     it('is not stale for a difference in an archive the server does not build', () => {
         expect(cacheStale(built, [0, 0, 33, 0])).toBe(false);
     });

@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import type { ItemDetails } from '@engine/config/item-config';
 import type { ItemRegistry } from '@engine/config/item-registry';
@@ -20,11 +20,28 @@ export interface BuildCacheOptions {
     builtCacheDir: string;
     items: { [key: string]: ItemDetails };
     registry: ItemRegistry;
+    /** Songs and jingles added to the cache (data/music/songs.json), each a standard MIDI file at its own id. */
+    songs?: BuiltSong[];
+    /**
+     * The game's soundbank (an SF2, from the server config's `soundbankPath`), served as archive 13 for the client's
+     * own synthesizer. Absent: the cache has no archive 13, and clients play music as the 435 client did.
+     */
+    soundbank?: Buffer;
+}
+
+export interface BuiltSong {
+    key: string;
+    archive: 'song' | 'jingle';
+    id: number;
+    name: string;
+    midi: Buffer;
 }
 
 export interface BuildCacheResult {
     /** False when the built directory already held this exact item group. */
     changed: boolean;
+    /** The archives the build writes groups into: what a client must hold the server's copy of. */
+    archives: number[];
     version: number;
     hash: string;
     /** The CRC the reference table holds for the item group. */
@@ -38,10 +55,29 @@ export interface BuildStamp {
     version: number;
     crc: number;
     itemCount: number;
+    /** What the added songs hash to; absent when the build added none. */
+    music?: string;
+    /** What the soundbank hashes to; absent when the build had none. */
+    soundbank?: string;
 }
 
 const ITEM_INDEX = 2;
 const ITEM_GROUP = 10;
+const SONG_INDEX = 6;
+const JINGLE_INDEX = 11;
+// An added song's group version. The client tells a changed song by its CRC, which the reference table carries.
+const SONG_VERSION = 1;
+const GZIP = 2;
+const SOUNDBANK_INDEX = 13;
+/**
+ * The most of the soundbank one archive 13 group holds. The client stores a group of at most 1,000,000 bytes
+ * (CacheIndex) and refuses one that decompresses to 2,000,000 or more (CacheArchive.decompress): 950,000 raw bytes
+ * still fit gzipped when a slice is all incompressible sample data.
+ */
+export const SOUNDBANK_SLICE = 950_000;
+const SOUNDBANK_VERSION = 1;
+/** The client refuses a data file larger than this (Signlink). */
+export const MAX_DATA_FILE = 52_428_800;
 export const BUILD_STAMP_FILE = 'built.json';
 const MAX_GROUP_VERSION = 0xffff;
 const CACHE_FILE = /^main_file_cache\.(dat2|idx\d+)$/;
@@ -60,6 +96,68 @@ export const encodeItemGroup = (items: { [key: string]: ItemDetails }, registry:
         files.push(encodeItemFile(byId.get(id)?.definition ?? new ItemConfig()));
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
+};
+
+/**
+ * The hash a group name is looked up by: Java's String.hashCode of the lower-cased name, as the client hashes it.
+ */
+export const nameHash = (name: string): number => {
+    let hash = 0;
+    for (const char of name.toLowerCase()) {
+        hash = (Math.imul(hash, 31) + char.charCodeAt(0)) | 0;
+    }
+    return hash;
+};
+
+/** One hash over every added song: its archive, id, name and bytes. Undefined for none. */
+export const hashSongs = (songs: BuiltSong[] = []): string | undefined => {
+    if (songs.length === 0) {
+        return undefined;
+    }
+    const digest = createHash('sha1');
+    for (const song of [...songs].sort((a, b) => a.archive.localeCompare(b.archive) || a.id - b.id)) {
+        digest.update(`${song.archive}:${song.id}:${song.name}:`).update(song.midi);
+    }
+    return digest.digest('hex');
+};
+
+/** The soundbank as archive 13's groups: consecutive slices, each one file, which the client joins in id order. */
+export const soundbankGroups = (soundbank: Buffer): Buffer[] => {
+    const groups: Buffer[] = [];
+    for (let at = 0; at < soundbank.length; at += SOUNDBANK_SLICE) {
+        groups.push(soundbank.subarray(at, at + SOUNDBANK_SLICE));
+    }
+    return groups;
+};
+
+const hashBytes = (bytes: Buffer | undefined): string | undefined => (bytes ? createHash('sha1').update(bytes).digest('hex') : undefined);
+
+/** The item archive always; the song and jingle archives when songs or jingles are added to them. */
+export const builtArchives = (songs: BuiltSong[] = []): number[] => [
+    ITEM_INDEX,
+    ...(songs.some(song => song.archive === 'song') ? [SONG_INDEX] : []),
+    ...(songs.some(song => song.archive === 'jingle') ? [JINGLE_INDEX] : []),
+];
+
+/**
+ * An added song may not take a group the source cache already has (it would silently replace one of the game's
+ * songs or jingles), nor a song's name hash (the client finds songs by name too, and two would be ambiguous).
+ */
+const refuseSongClashes = (store: Js5Store, songs: BuiltSong[]): void => {
+    const tables = { song: store.referenceTable(SONG_INDEX), jingle: store.referenceTable(JINGLE_INDEX) };
+    for (const song of songs) {
+        const table = tables[song.archive];
+        if (table.groups.has(song.id)) {
+            throw new Error(`${song.key}: ${song.archive} ${song.id} is already one of the game's ${song.archive}s.`);
+        }
+        if (song.archive === 'song') {
+            const hash = nameHash(song.name);
+            const named = [...table.groups].find(([, group]) => group.nameHash === hash);
+            if (named) {
+                throw new Error(`${song.key}: the name "${song.name}" hashes like song ${named[0]}'s, which the client would confuse.`);
+            }
+        }
+    }
 };
 
 export const readBuildStamp = (builtCacheDir: string): BuildStamp | null => {
@@ -84,9 +182,12 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     const { files, hash } = encodeItemGroup(options.items, registry);
     const itemCount = files.length;
 
+    const music = hashSongs(options.songs);
+    const soundbank = hashBytes(options.soundbank);
+    const archives = builtArchives(options.songs);
     const stamp = readBuildStamp(builtCacheDir);
-    if (stamp && stamp.hash === hash && registry.hash.items === hash) {
-        return { changed: false, version: stamp.version, hash, crc: stamp.crc, itemCount };
+    if (stamp && stamp.hash === hash && registry.hash.items === hash && stamp.music === music && stamp.soundbank === soundbank) {
+        return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
     }
 
     const version = registry.hash.items === hash ? registry.versions.items : registry.versions.items + 1;
@@ -101,23 +202,51 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     }
 
     const store = Js5Store.open(options.sourceCacheDir);
+    refuseSongClashes(store, options.songs ?? []);
     const crc = store.replaceGroup(ITEM_INDEX, ITEM_GROUP, files, version, 1);
+    for (const song of options.songs ?? []) {
+        if (song.archive === 'song') {
+            store.replaceGroup(SONG_INDEX, song.id, [song.midi], SONG_VERSION, GZIP, { nameHash: nameHash(song.name) });
+        } else {
+            store.replaceGroup(JINGLE_INDEX, song.id, [song.midi], SONG_VERSION, GZIP);
+        }
+    }
+    if (options.soundbank) {
+        if (store.hasIndex(SOUNDBANK_INDEX)) {
+            throw new Error(`The source cache already has an index ${SOUNDBANK_INDEX}; the soundbank needs it to itself.`);
+        }
+        store.createIndex(SOUNDBANK_INDEX, GZIP);
+        soundbankGroups(options.soundbank).forEach((slice, group) => {
+            store.replaceGroup(SOUNDBANK_INDEX, group, [slice], SOUNDBANK_VERSION, GZIP);
+        });
+    }
+    if (store.dataSize > MAX_DATA_FILE) {
+        throw new Error(`The built cache's data file would be ${store.dataSize} bytes, more than the client takes (${MAX_DATA_FILE}).`);
+    }
 
     mkdirSync(builtCacheDir, { recursive: true });
+    // A cache file an earlier build wrote and this one does not (archive 13, once its soundbank is gone) must go.
+    for (const name of readdirSync(builtCacheDir).filter(name => CACHE_FILE.test(name))) {
+        rmSync(join(builtCacheDir, name));
+    }
     // Files beside the cache (file names, map keys) come along; the cache files themselves are written fresh.
     cpSync(options.sourceCacheDir, builtCacheDir, {
         recursive: true,
         filter: source => !CACHE_FILE.test(source.split(/[\\/]/).pop() ?? ''),
     });
     store.write(builtCacheDir);
-    const written: BuildStamp = { hash, version, crc, itemCount };
+    const written: BuildStamp = { hash, version, crc, itemCount, ...(music ? { music } : {}), ...(soundbank ? { soundbank } : {}) };
     writeFileSync(join(builtCacheDir, BUILD_STAMP_FILE), `${JSON.stringify(written, null, 4)}\n`);
 
     if (registry.hash.items !== hash) {
         registry.setBuild('items', version, hash);
     }
-    logger.info(`Built the item cache: ${itemCount} ids, group version ${version}, into ${builtCacheDir}.`);
-    return { changed: true, version, hash, crc, itemCount };
+    logger.info(
+        `Built the item cache: ${itemCount} ids, group version ${version}` +
+            `${options.songs?.length ? `, and ${options.songs.length} added song(s)` : ''}` +
+            `${options.soundbank ? `, and the soundbank (${soundbankGroups(options.soundbank).length} groups)` : ''}, into ${builtCacheDir}.`,
+    );
+    return { changed: true, archives, version, hash, crc, itemCount };
 };
 
 /**

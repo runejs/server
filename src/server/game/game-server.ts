@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'fs';
 import type { Server } from 'net';
 
 import { logger } from '@runejs/common';
@@ -7,6 +8,7 @@ import { Filestore } from '@runejs/filestore';
 import { buildCache, referenceTableCrcs } from '@engine/cache/build-cache';
 import {
     itemMap,
+    songRegistry,
     itemRegistry,
     loadCoreConfigurations,
     itemAdditions,
@@ -37,6 +39,8 @@ export const DEFAULT_BUILT_CACHE_DIR = '.cache/build';
  * sends them at login. Empty until the configuration has loaded.
  */
 export let builtCacheCrcs: number[] = [];
+/** The archives the build wrote into, whose copies a client must hold as the server's (see client-cache). */
+export let builtArchives: number[] = [];
 
 export const openGatewayServer = (host: string, port: number): Server => {
     return SocketServer.launch<GatewayServer>('Game Gateway Server', host, port, socket => new GatewayServer(socket));
@@ -45,6 +49,18 @@ export const openGatewayServer = (host: string, port: number): Server => {
 /**
  * @param configDir Directory holding `server-config.json`. Defaults to `./config`.
  */
+/** The soundbank the server config names, or nothing (said in the log when the path names no file). */
+const readSoundbank = (path: string | undefined): Buffer | undefined => {
+    if (!path) {
+        return undefined;
+    }
+    if (!existsSync(path)) {
+        logger.warn(`The soundbank at ${path} is not there; the cache gets no archive 13, and clients play music without it.`);
+        return undefined;
+    }
+    return readFileSync(path);
+};
+
 export async function setupConfig(configDir?: string): Promise<boolean> {
     serverConfig = parseServerConfig<GameServerConfig>(configDir ? { configDir } : undefined);
 
@@ -64,12 +80,17 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
 
     await loadGameConfigurations();
     const builtCacheDir = serverConfig.builtCacheDir || DEFAULT_BUILT_CACHE_DIR;
-    buildCache({
+    const built = buildCache({
         sourceCacheDir,
         builtCacheDir,
         items: itemMap,
         registry: itemRegistry,
+        songs: songRegistry
+            .added()
+            .map(song => ({ key: song.key, archive: song.archive, id: song.id, name: song.name, midi: songRegistry.midi(song)! })),
+        soundbank: readSoundbank(serverConfig.soundbankPath),
     });
+    builtArchives = built.archives;
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);
     saveItemRegistryIfDirty();
     // Live edits and additions are laid over the items after the build, which encodes only committed config: clients

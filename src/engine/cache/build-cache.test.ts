@@ -1,10 +1,11 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'fs';
+import { randomBytes } from 'crypto';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { isDeepStrictEqual } from 'util';
 import { loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
-import { buildCache } from './build-cache';
+import { MAX_DATA_FILE, SOUNDBANK_SLICE, buildCache, nameHash, referenceTableCrcs } from './build-cache';
 import { decodeItemFile } from './item-codec';
 import { Js5Store } from './js5';
 
@@ -98,6 +99,120 @@ describeWithCache('buildCache', () => {
                 .filter(key => !(key in changedOnPurpose));
             expect(source.size).toBe(9932);
             expect(differing).toEqual([]);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+    it('adds songs and jingles at their ids, the songs named, and rebuilds when one changes', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-music-'));
+        try {
+            const fresh = new ItemRegistry(registry.toJSON());
+            const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
+            const jingle = Js5Store.open(cacheDir).groupFiles(11, 12).get(0)!;
+            const songs = [
+                { key: 'test:song', archive: 'song' as const, id: 700, name: 'Bringer of War', midi },
+                { key: 'test:jingle', archive: 'jingle' as const, id: 300, name: 'A jingle', midi: jingle },
+            ];
+            const first = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs });
+            expect(first.changed).toBe(true);
+            expect(first.archives).toEqual([2, 6, 11]);
+
+            const built = Js5Store.open(dir);
+            expect(built.groupFiles(6, 700).get(0)).toEqual(midi);
+            expect(built.groupFiles(11, 300).get(0)).toEqual(jingle);
+            const songTable = built.referenceTable(6);
+            expect(songTable.groups.get(700)!.nameHash).toBe(nameHash('bringer of war'));
+            // The game's own songs are untouched, names and all
+            expect(songTable.groups.get(74)!.nameHash).toBe(nameHash('lightwalk'));
+            expect(built.groupFiles(6, 74).get(0)).toEqual(Js5Store.open(cacheDir).groupFiles(6, 74).get(0));
+
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs }).changed).toBe(false);
+
+            // Changed bytes at the same id: the group's CRC changes and its version stays, which is how a client knows
+            // to fetch it again
+            const before = songTable.groups.get(700)!;
+            const edited = Buffer.from(midi);
+            edited[edited.length - 5] ^= 1;
+            const changed = [{ ...songs[0], midi: edited }, songs[1]];
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, songs: changed }).changed).toBe(true);
+            const after = Js5Store.open(dir).referenceTable(6).groups.get(700)!;
+            expect(after.crc).not.toBe(before.crc);
+            expect(after.version).toBe(before.version);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("refuses an added song or jingle at one of the game's ids, or with a song's name", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-clash-'));
+        try {
+            const fresh = new ItemRegistry(registry.toJSON());
+            const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
+            const build = (song: { archive: 'song' | 'jingle'; id: number; name: string }) => () =>
+                buildCache({
+                    sourceCacheDir: cacheDir,
+                    builtCacheDir: dir,
+                    items,
+                    registry: fresh,
+                    songs: [{ key: 'test:x', midi, ...song }],
+                });
+            // Jingle 100 and song 16 are in the cache though no music region names them
+            expect(build({ archive: 'jingle', id: 100, name: 'x' })).toThrow(/jingle 100 is already/);
+            expect(build({ archive: 'song', id: 16, name: 'x' })).toThrow(/song 16 is already/);
+            expect(build({ archive: 'song', id: 700, name: 'Lightwalk' })).toThrow(/hashes like song 74/);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('serves a soundbank as archive 13: slices in id order, each within what the client stores, and none without one', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-soundbank-'));
+        try {
+            const fresh = new ItemRegistry(registry.toJSON());
+            // Random bytes, which gzip cannot shrink: the worst case for the client's limits.
+            const soundbank = randomBytes(2 * SOUNDBANK_SLICE + 100_000);
+            const built = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, soundbank });
+            expect(built.changed).toBe(true);
+
+            const store = Js5Store.open(dir);
+            const table = store.referenceTable(13);
+            expect(table.format).toBe(5);
+            expect(table.settings).toBe(0);
+            expect([...table.groups.keys()]).toEqual([0, 1, 2]);
+            const slices = [0, 1, 2].map(group => {
+                expect(table.groups.get(group)!.children.map(child => child.id)).toEqual([0]);
+                const stored = store.read(13, group)!;
+                expect(stored.length).toBeLessThanOrEqual(1_000_000);
+                const slice = store.groupFiles(13, group).get(0)!;
+                expect(slice.length).toBeLessThan(2_000_000);
+                return slice;
+            });
+            expect(Buffer.concat(slices).equals(soundbank)).toBe(true);
+
+            // The update server's table lists it after the 13 archives the login block names
+            const crcs = referenceTableCrcs(dir);
+            expect(crcs).toHaveLength(14);
+            expect(crcs[13]).not.toBe(0);
+
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, soundbank }).changed).toBe(false);
+
+            // Without the soundbank again, archive 13 is gone, file and table
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh }).changed).toBe(true);
+            expect(existsSync(join(dir, 'main_file_cache.idx13'))).toBe(false);
+            expect(referenceTableCrcs(dir)).toHaveLength(13);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('refuses a build whose data file the client would not take', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-too-big-'));
+        try {
+            const fresh = new ItemRegistry(registry.toJSON());
+            const soundbank = randomBytes(MAX_DATA_FILE - statSync(join(cacheDir, 'main_file_cache.dat2')).size + 1_000_000);
+            expect(() => buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, soundbank })).toThrow(
+                /more than the client takes/,
+            );
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

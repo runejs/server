@@ -7,14 +7,16 @@ export interface ClientConfig {
     cacheDir: string;
     username: string;
     password: string;
+    /** Whether the client plays music (unmuted): only for a client that records its music. Muted otherwise. */
+    music?: boolean;
 }
 
 /**
  * Writes the YAML the client's `Configuration.read()` expects, into `dir`, and returns the file's path.
  *
  * Credentials are written as the client's static login details, which is how the login screen gets its
- * username and password pre-filled. Sound is muted and the login flames are off: neither has any bearing on
- * game state and both cost time per frame.
+ * username and password pre-filled. Sound is muted (unless the client records its music) and the login flames are
+ * off: neither has any bearing on game state and both cost time per frame.
  */
 export const writeClientConfig = (dir: string, config: ClientConfig): string => {
     const path = join(dir, 'client-435.conf.yaml');
@@ -35,7 +37,7 @@ export const writeClientConfig = (dir: string, config: ClientConfig): string => 
         '  renderFlames: false',
         '  resizable: false',
         '  shiftClickModifier: true',
-        '  soundMuted: true',
+        `  soundMuted: ${config.music ? 'false' : 'true'}`,
         'serverDisplayName: Harness',
         '',
     ];

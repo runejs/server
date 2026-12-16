@@ -54,6 +54,28 @@ export class Js5Store {
         return decodeReferenceTable(decodeContainer(stored).data);
     }
 
+    /** Whether the cache has an index `indexId`: a reference table for it in index 255. */
+    public hasIndex(indexId: number): boolean {
+        return this.read(META_INDEX, indexId) !== null;
+    }
+
+    /**
+     * Adds an index the cache does not have yet: an empty reference table under its id in index 255 (format 5, no
+     * names, as every 435 table), which `replaceGroup` then fills. Its idx file is written with its first group.
+     */
+    public createIndex(indexId: number, compression: Compression): void {
+        if (this.hasIndex(indexId)) {
+            throw new Error(`Index ${indexId} already exists.`);
+        }
+        const table: ReferenceTable = { format: 5, settings: 0, groups: new Map() };
+        this.writeFile(META_INDEX, indexId, encodeContainer(encodeReferenceTable(table), compression));
+    }
+
+    /** The size the data file (main_file_cache.dat2) has now. */
+    public get dataSize(): number {
+        return this.data.length;
+    }
+
     /** A group's files by id, from the reference table's child list. */
     public groupFiles(indexId: number, groupId: number): Map<number, Buffer> {
         const entry = this.referenceTable(indexId).groups.get(groupId);
@@ -66,11 +88,18 @@ export class Js5Store {
     }
 
     /**
-     * Replaces a group with files 0 to n-1, wrapped and compressed as given, and rewrites the index's reference
+     * Replaces (or adds) a group with files 0 to n-1, wrapped and compressed as given, and rewrites the index's reference
      * table (same compression as before) with the group's new CRC, version and child list.
      * @returns The CRC the reference table now holds for the group.
      */
-    public replaceGroup(indexId: number, groupId: number, files: Buffer[], version: number, compression: Compression): number {
+    public replaceGroup(
+        indexId: number,
+        groupId: number,
+        files: Buffer[],
+        version: number,
+        compression: Compression,
+        options: { nameHash?: number } = {},
+    ): number {
         const container = encodeContainer(encodeGroupFiles(files), compression, version);
         const crc = containerCrc(container, true);
         this.writeFile(indexId, groupId, container);
@@ -81,6 +110,8 @@ export class Js5Store {
         const old = table.groups.get(groupId);
         table.groups.set(groupId, {
             ...old,
+            // A group added to a named index needs a name of its own; a replaced one keeps its old name otherwise
+            nameHash: options.nameHash ?? old?.nameHash,
             crc,
             version,
             children: files.map((_, id) => ({ id, nameHash: old?.children[id]?.nameHash })),

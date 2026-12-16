@@ -30,6 +30,7 @@ import type { Quest } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
 import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
+import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
 import type { ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { filestore, serverConfig } from '@server/game/game-server';
@@ -242,6 +243,8 @@ export let npcIdMap: { [key: number]: string };
 export let npcPresetMap: NpcPresetConfiguration;
 export let npcSpawns: NpcSpawn[] = [];
 export let musicRegions: MusicTrack[] = [];
+/** Every song and jingle by key, the game's own and those added to the cache. */
+export let songRegistry: SongRegistry = new SongRegistry([], [], 'music', 'cache');
 export let itemSpawns: ItemSpawn[] = [];
 export let shopMap: { [key: string]: Shop };
 export let xteaRegions: { [key: number]: XteaRegion };
@@ -314,6 +317,7 @@ export async function loadGameConfigurations(): Promise<void> {
     npcSpawns = await loadNpcSpawnConfigurations(dataPath('config', 'npc-spawns'));
     musicRegions = await loadMusicRegionConfigurations();
     musicRegions.forEach(song => song.regionIds.forEach(region => musicRegionMap.set(region, song.songId)));
+    songRegistry = new SongRegistry(musicRegions, loadAddedSongs(dataPath('music')), dataPath('music'), serverConfig?.cacheDir || 'cache');
     itemSpawns = await loadItemSpawnConfigurations(dataPath('config', 'item-spawns'));
 
     shopMap = await loadShopConfigurations(dataPath('config', 'shops'));
@@ -473,6 +477,8 @@ export const findQuest = (questId: string): Quest | null => {
 export const findMusicTrack = (trackId: number): MusicTrack | null => {
     return musicRegions.find(track => track.songId === trackId) || null;
 };
+
+export const findSong = (key: string): Song | null => songRegistry.find(key);
 
 export const findMusicTrackByButtonId = (buttonId: number): MusicTrack | null => {
     return musicRegions.find(track => track.musicTabButtonId === buttonId) || null;

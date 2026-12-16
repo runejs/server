@@ -1,0 +1,11 @@
+{
+    "songs": [
+        {
+            "key": "promises:mars_bringer_of_war",
+            "name": "Bringer of War",
+            "archive": "song",
+            "id": 700,
+            "file": "promises/mars_bringer_of_war.mid"
+        }
+    ]
+}
