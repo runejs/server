@@ -1,4 +1,4 @@
-import { dynamicItems, findItem, npcMap } from '@engine/config/config-handler';
+import { dynamicItems, findItem, findObject, npcMap } from '@engine/config/config-handler';
 import { declarationProblems } from '@engine/config/dynamic-items';
 import { activeWorld } from '@engine/world';
 import { Position } from '@engine/world/position';
@@ -30,7 +30,7 @@ export const configCatalog: QuestCatalog = {
             return true;
         }
         try {
-            return !!filestore.configStore.objectStore.getObject(objectId);
+            return !!findObject(objectId);
         } catch {
             return false;
         }
@@ -53,7 +53,7 @@ export const configCatalog: QuestCatalog = {
         }
         const position = new Position(at.x, at.y, at.level);
         const object = activeWorld.chunkManager.getChunkForWorldPosition(position).getFilestoreLandscapeObject(objectId, position);
-        const options = filestore.configStore.objectStore.getObject(objectId)?.options ?? [];
+        const options = findObject(objectId)?.options ?? [];
         return !!object && options.some(candidate => candidate?.toLowerCase() === option.toLowerCase());
     },
     standable: at => {

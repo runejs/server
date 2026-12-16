@@ -335,7 +335,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 |---|---|---|
 | M1 (built) | Packages: mod.json, enable list, order, collisions, namespaced configs for items, spawns, shops; hooks per mod | two small mods, one depending on the other; every refusal in section 3 with its message; a scene with a mod's item and hook |
 | M2 = CACHE-DATA 10 (built) | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
-| M3 = CACHE-DATA 11 (building) | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
+| M3 = CACHE-DATA 11 (built) | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
 | M4 | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
 | M5 | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
 | M6 | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
@@ -432,11 +432,21 @@ needs them.
   by number (`rs:object/<id>`).
 - **Reading**: one accessor, `objectDefinition(id)`, for the seven places that read `filestore.configStore.objectStore`
   today: a configured object's definition, else the native one.
-- **Varbits** (config group 14) as a kind of their own, for the transforms a mod's objects and NPCs need: codec,
-  registry (native implicit), mods' varbits keyed in their namespace. Varps (group 16) only when a mod needs a new one;
-  the GWD slice's needs decide it at M6.
+- **Varbits and varps** move to M6: no exit of M3 needs them, and the GWD import's closure (section 5.1) shows which
+  ones a mod's transforms need. They follow this phase's pattern there: codec, registry with the 435's implicit,
+  mods' keyed in their namespace.
 - **Exit**: the codec round trips (done); the build writes every native object byte for byte and a mod's at its
   registered number; a scene where a mod's object (a quest prop) shows its own name and options in the client.
+
+### As built: M3 (objects as data)
+
+- As the design above says: the codec and the filestore-equal adapter, the object registry (empty of 435 objects, the
+  counter from 19122), object configs with cache blocks (a mod's own, keyed in its namespace; transforms by key or
+  `rs:object/<id>`), `findObject` reading a configured object's definition, else the 435 one with our codec, for the
+  seven places that read the cache before, and group 6 built only when content defines objects (the 435 files byte for
+  byte, `build-cache.test`). No object content exists outside the harness yet, so the deployed group 6 is unchanged.
+- Scene `mods`: the fixture pack's own object, a runed stone with Read and Touch, drawn by the client from the built
+  group 6.
 
 ## 8. Open questions
 

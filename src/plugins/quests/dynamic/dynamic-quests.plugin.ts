@@ -5,7 +5,7 @@ import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { TileCoords, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem, findNpc, useDynamicItems } from '@engine/config/config-handler';
+import { findItem, findNpc, findObject, useDynamicItems } from '@engine/config/config-handler';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { questMap } from '@engine/plugins/loader';
 import { activeWorld } from '@engine/world';
@@ -17,7 +17,6 @@ import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
 import { type AdminRequest, registerAdminOp } from '@server/admin/admin-server';
-import { filestore } from '@server/game/game-server';
 import { fightOf } from '../../bosses/boss-fight';
 import { loadBosses, reloadBosses } from '../../bosses/boss-registry';
 import { standDown } from '../../combat/core/turn-on';
@@ -306,7 +305,7 @@ const objectsAround = (centre: Position): NearbyObject[] => {
             if (object.level !== centre.level || Math.max(Math.abs(object.x - centre.x), Math.abs(object.y - centre.y)) > NEARBY_DISTANCE) {
                 continue;
             }
-            const config = filestore.configStore.objectStore.getObject(object.objectId);
+            const config = findObject(object.objectId);
             const options = (config?.options ?? []).filter((option): option is string => !!option && option !== 'null');
             if (config?.name && config.name !== 'null') {
                 found.push({ object: object.objectId, name: config.name, at: { x: object.x, y: object.y, level: object.level }, options });

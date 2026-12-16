@@ -1,0 +1,15 @@
+{
+    "harness_pack:runed_stone": {
+        "cache": {
+            "name": "Runed stone",
+            "models": [11701, 11702],
+            "size_x": 2,
+            "size_y": 2,
+            "adjust_to_terrain": true,
+            "ambient": 15,
+            "options": ["Read", null, "Touch", null, null],
+            "interactive": 1,
+            "colours": [[6430, 43968]]
+        }
+    }
+}

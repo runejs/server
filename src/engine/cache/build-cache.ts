@@ -5,9 +5,11 @@ import type { ItemDetails } from '@engine/config/item-config';
 import type { ItemRegistry } from '@engine/config/item-registry';
 import type { KeyRegistry } from '@engine/config/key-registry';
 import type { NpcRegistry } from '@engine/config/npc-registry';
+import type { ObjectRegistry } from '@engine/config/object-registry';
 import { logger } from '@runejs/common';
 import { ItemConfig, encodeItemFile } from './item-codec';
 import { NpcDefinition, encodeNpcFile } from './npc-codec';
+import { ObjectDefinition, encodeObjectFile } from './object-codec';
 import { Js5Store, containerCrc, encodeGroupFiles } from './js5';
 
 /**
@@ -35,6 +37,11 @@ export interface BuildCacheOptions {
      * Absent: group 9 stays the source cache's.
      */
     npcs?: { definitions: Map<number, NpcDefinition>; registry: NpcRegistry };
+    /**
+     * The objects content defines (MODS-PLAN.md, M3: mods' own), with the registry that numbers them, for config group
+     * 6. The 435 objects go in byte for byte; without any defined, group 6 stays the source cache's.
+     */
+    objects?: { definitions: Map<number, ObjectDefinition>; registry: ObjectRegistry };
 }
 
 export interface BuiltSong {
@@ -69,12 +76,15 @@ export interface BuildStamp {
     soundbank?: string;
     /** What the NPC group hashes to; absent when the build kept the source cache's. */
     npcs?: string;
+    /** What the object group hashes to; absent when the build kept the source cache's. */
+    objects?: string;
 }
 
 const ITEM_INDEX = 2;
 const ITEM_GROUP = 10;
 const NPC_INDEX = 2;
 const NPC_GROUP = 9;
+const OBJECT_GROUP = 6;
 const SONG_INDEX = 6;
 const JINGLE_INDEX = 11;
 // An added song's group version. The client tells a changed song by its CRC, which the reference table carries.
@@ -138,6 +148,27 @@ export const encodeNpcGroup = (definitions: Map<number, NpcDefinition>, registry
     const files: Buffer[] = [];
     for (let id = 0; id < registry.idEnd; id++) {
         files.push(encodeNpcFile(definitions.get(id) ?? Object.assign(new NpcDefinition(), { gameId: id })));
+    }
+    return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
+};
+
+/**
+ * The object group: every 435 object's file as the source cache has it, and each object content defines encoded at its
+ * registered id, up to the highest; an id neither has is an empty definition.
+ */
+export const encodeObjectGroup = (
+    definitions: Map<number, ObjectDefinition>,
+    registry: ObjectRegistry,
+    nativeFiles: Map<number, Buffer>,
+): { files: Buffer[]; hash: string } => {
+    const files: Buffer[] = [];
+    for (let id = 0; id < Math.max(registry.idEnd, nativeFiles.size); id++) {
+        const defined = definitions.get(id);
+        files.push(
+            defined
+                ? encodeObjectFile(defined)
+                : (nativeFiles.get(id) ?? encodeObjectFile(Object.assign(new ObjectDefinition(), { gameId: id }))),
+        );
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
 };
@@ -225,6 +256,14 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     const music = hashSongs(options.songs);
     const soundbank = hashBytes(options.soundbank);
     const npcGroup = options.npcs && encodeNpcGroup(options.npcs.definitions, options.npcs.registry);
+    const objectGroup =
+        options.objects && options.objects.definitions.size > 0
+            ? encodeObjectGroup(
+                  options.objects.definitions,
+                  options.objects.registry,
+                  Js5Store.open(options.sourceCacheDir).groupFiles(2, OBJECT_GROUP),
+              )
+            : undefined;
     const archives = builtArchives(options.songs);
     const stamp = readBuildStamp(builtCacheDir);
     if (
@@ -234,7 +273,9 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         stamp.music === music &&
         stamp.soundbank === soundbank &&
         stamp.npcs === npcGroup?.hash &&
-        (!npcGroup || options.npcs!.registry.hash.npcs === npcGroup.hash)
+        (!npcGroup || options.npcs!.registry.hash.npcs === npcGroup.hash) &&
+        stamp.objects === objectGroup?.hash &&
+        (!objectGroup || options.objects!.registry.hash.objects === objectGroup.hash)
     ) {
         return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
     }
@@ -242,12 +283,18 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     const version = groupVersion('item group', registry, 'items', hash, 'data/config/item-registry.json');
     const npcVersion =
         npcGroup && groupVersion('NPC group', options.npcs!.registry, 'npcs', npcGroup.hash, 'data/config/npc-registry.json');
+    const objectVersion =
+        objectGroup &&
+        groupVersion('object group', options.objects!.registry, 'objects', objectGroup.hash, 'data/config/object-registry.json');
 
     const store = Js5Store.open(options.sourceCacheDir);
     refuseSongClashes(store, options.songs ?? []);
     const crc = store.replaceGroup(ITEM_INDEX, ITEM_GROUP, files, version, 1);
     if (npcGroup) {
         store.replaceGroup(NPC_INDEX, NPC_GROUP, npcGroup.files, npcVersion!, 1);
+    }
+    if (objectGroup) {
+        store.replaceGroup(NPC_INDEX, OBJECT_GROUP, objectGroup.files, objectVersion!, 1);
     }
     for (const song of options.songs ?? []) {
         if (song.archive === 'song') {
@@ -288,6 +335,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         ...(music ? { music } : {}),
         ...(soundbank ? { soundbank } : {}),
         ...(npcGroup ? { npcs: npcGroup.hash } : {}),
+        ...(objectGroup ? { objects: objectGroup.hash } : {}),
     };
     writeFileSync(join(builtCacheDir, BUILD_STAMP_FILE), `${JSON.stringify(written, null, 4)}\n`);
 
@@ -297,11 +345,15 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     if (npcGroup && options.npcs!.registry.hash.npcs !== npcGroup.hash) {
         options.npcs!.registry.setBuild('npcs', npcVersion!, npcGroup.hash);
     }
+    if (objectGroup && options.objects!.registry.hash.objects !== objectGroup.hash) {
+        options.objects!.registry.setBuild('objects', objectVersion!, objectGroup.hash);
+    }
     logger.info(
         `Built the item cache: ${itemCount} ids, group version ${version}` +
             `${options.songs?.length ? `, and ${options.songs.length} added song(s)` : ''}` +
             `${options.soundbank ? `, and the soundbank (${soundbankGroups(options.soundbank).length} groups)` : ''}` +
-            `${npcGroup ? `, and ${npcGroup.files.length} NPCs (group version ${npcVersion})` : ''}, into ${builtCacheDir}.`,
+            `${npcGroup ? `, and ${npcGroup.files.length} NPCs (group version ${npcVersion})` : ''}` +
+            `${objectGroup ? `, and ${options.objects!.definitions.size} objects content defines (group version ${objectVersion})` : ''}, into ${builtCacheDir}.`,
     );
     return { changed: true, archives, version, hash, crc, itemCount };
 };

@@ -1,11 +1,10 @@
-import { widgets } from '@engine/config/config-handler';
+import { findObject, widgets } from '@engine/config/config-handler';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
-import { filestore } from '@server/game/game-server';
 
 const itemOnObjectPacket = (player: Player, packet: PacketData) => {
     const { buffer } = packet;
@@ -43,7 +42,7 @@ const itemOnObjectPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
-    let objectConfig = filestore.configStore.objectStore.getObject(objectId);
+    let objectConfig = findObject(objectId);
 
     if (!objectConfig) {
         logger.error(`Could not find object config for object id ${objectId}!`);
@@ -61,7 +60,7 @@ const itemOnObjectPacket = (player: Player, packet: PacketData) => {
             morphIndex = getVarbitMorphIndex(objectConfig.varbitId, player.metadata.configs);
         }
         if (morphIndex !== -1) {
-            objectConfig = filestore.configStore.objectStore.getObject(objectConfig.configChangeDest[morphIndex]);
+            objectConfig = findObject(objectConfig.configChangeDest[morphIndex]);
         }
     }
 

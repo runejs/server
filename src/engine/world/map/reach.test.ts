@@ -10,10 +10,8 @@ const CONFIGS: Record<number, { sizeX: number; sizeY: number; face: number }> = 
     1533: { sizeX: 1, sizeY: 1, face: 0 },
 };
 
-jest.mock('@server/game/game-server', () => ({
-    filestore: {
-        configStore: { objectStore: { getObject: (id: number) => ({ rendering: CONFIGS[id] }) } },
-    },
+jest.mock('@engine/config/config-handler', () => ({
+    findObject: (id: number) => ({ rendering: CONFIGS[id] }),
 }));
 
 const WALL_NORTH = 0x2;

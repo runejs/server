@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Rights } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
-import { filestore } from '@server/game/game-server';
+import { findObject } from '@engine/config/config-handler';
 
 interface ObjectInteractionData {
     objectId: number;
@@ -77,7 +77,7 @@ const objectInteractionPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
-    let objectConfig = filestore.configStore.objectStore.getObject(objectId);
+    let objectConfig = findObject(objectId);
 
     if (!objectConfig) {
         logger.error(`[object-interaction] Could not find object config for object id ${objectId}!`);
@@ -97,7 +97,7 @@ const objectInteractionPacket = (player: Player, packet: PacketData) => {
             morphIndex = getVarbitMorphIndex(objectConfig.varbitId, player.metadata.configs);
         }
         if (morphIndex !== -1) {
-            objectConfig = filestore.configStore.objectStore.getObject(objectConfig.configChangeDest[morphIndex]);
+            objectConfig = findObject(objectConfig.configChangeDest[morphIndex]);
         }
     }
 

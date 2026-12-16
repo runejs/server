@@ -1,7 +1,8 @@
 import { cpSync, mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { activeMods, findItem, findNpc, shopMap } from '@engine/config/config-handler';
+import type { LandscapeObject } from '@runejs/filestore';
+import { activeMods, findItem, findNpc, objectId, shopMap } from '@engine/config/config-handler';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -11,7 +12,7 @@ import type { Lockstep } from './time';
  * and a hook; harness_addon depends on it, sells its item in a shop of its own and hooks it too. The server loads
  * them in dependency order, the client draws the pack's item from the cache the server built, the spawn lies on the
  * ground, both mods' hooks answer the item's options, and the pack's NPC (MODS-PLAN.md, M2) stands where it spawns
- * with a name and options of its own.
+ * with a name and options of its own, as does its own object (M3), placed beside them.
  */
 describe('mods', () => {
     const SEED = 51;
@@ -87,5 +88,22 @@ describe('mods', () => {
         expect(knight!.at).toMatchObject({ x: 3224, y: 3220 });
         expect((await player.menuFor(knight!.ref)).options).toEqual(expect.arrayContaining(['Talk-to', 'Attack', 'Challenge']));
         expect(findNpc('harness_pack:false_knight').gameId).toBeGreaterThanOrEqual(5046);
+    });
+
+    it("place the pack's own object (a quest prop), which the client draws with its own name and options", async () => {
+        const stoneId = objectId('harness_pack:runed_stone')!;
+        expect(stoneId).toBeGreaterThanOrEqual(19122);
+        scene.world.globalInstance.spawnGameObject({
+            objectId: stoneId,
+            x: 3220,
+            y: 3220,
+            level: 0,
+            type: 10,
+            orientation: 0,
+        } as LandscapeObject);
+        await time.advance(2);
+        const stone = (await player.look()).entities.find(entity => entity.type === 'object' && entity.name === 'Runed stone');
+        expect(stone).toBeDefined();
+        expect((await player.menuFor(stone!.ref)).options).toEqual(expect.arrayContaining(['Read', 'Touch']));
     });
 });

@@ -2,8 +2,8 @@ import { activeWorld } from '@engine/world';
 import type { WorldInstance } from '@engine/world/instances';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
-import { filestore } from '@server/game/game-server';
 import type { Chunk } from './chunk';
+import { findObject } from '@engine/config/config-handler';
 
 /**
  * A map of collision masks for a chunk within the game world.
@@ -42,7 +42,7 @@ export class CollisionMap {
         const y: number = landscapeObject.y;
         const objectType = landscapeObject.type;
         const objectOrientation = landscapeObject.orientation;
-        const objectDetails = filestore.configStore.objectStore.getObject(landscapeObject.objectId);
+        const objectDetails = findObject(landscapeObject.objectId);
 
         if (!objectDetails) {
             logger.error(`Could not find object details for object id: ${landscapeObject.objectId} when marking collision map.`);

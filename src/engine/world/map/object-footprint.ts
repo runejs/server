@@ -1,6 +1,6 @@
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
-import { filestore } from '@server/game/game-server';
+import { findObject } from '@engine/config/config-handler';
 
 /**
  * The tiles a map object occupies: its anchor is the south-west corner, and its width and height come from its
@@ -15,7 +15,7 @@ export interface ObjectFootprint {
 }
 
 export const objectFootprint = (object: LandscapeObject): ObjectFootprint => {
-    const definition = filestore.configStore.objectStore.getObject(object.objectId);
+    const definition = findObject(object.objectId);
     if (!definition) {
         logger.warn(`Object with id ${object.objectId} does not exist in the object store.`);
     }

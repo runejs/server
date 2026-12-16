@@ -13,6 +13,10 @@ import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
 import { ItemRegistry, LIVE_STATIC_ITEM_IDS, registryOptionsFromEnv } from '@engine/config/item-registry';
 import { NpcRegistry, npcRegistryOptionsFromEnv } from '@engine/config/npc-registry';
+import { ObjectRegistry, objectRegistryOptionsFromEnv } from '@engine/config/object-registry';
+import { loadObjectConfigurations } from '@engine/config/object-config';
+import { NATIVE_OBJECT_PREFIX } from '@engine/config/object-cache-config';
+import { type ObjectDefinition, decodeObjectFile, objectConfigFromDefinition } from '@engine/cache/object-codec';
 import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
 
 export { gameId } from '@engine/config/item-keys';
@@ -35,7 +39,7 @@ import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
 import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
 import type { NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
-import { filestore, serverConfig } from '@server/game/game-server';
+import { serverConfig } from '@server/game/game-server';
 import _ from 'lodash';
 
 export let itemMap: { [key: string]: ItemDetails };
@@ -243,6 +247,21 @@ const DEFAULT_MODS_DIR = 'mods';
 
 const itemRegistryPath = (): string => dataPath('config', 'item-registry.json');
 export let objectMap: { [key: number]: ObjectConfig };
+export let objectRegistry: ObjectRegistry;
+/** Objects content defines (mods'), by id: what group 6 gains over the 435 cache's. */
+export let objectDefinitions = new Map<number, ObjectDefinition>();
+let objectIds: Record<string, number> = {};
+/** The source cache's object files, by id: the 435 objects, read as they are. */
+let nativeObjectFiles = new Map<number, Buffer>();
+const NATIVE_OBJECT_GROUP = 6;
+const objectRegistryPath = (): string => dataPath('config', 'object-registry.json');
+
+export function saveObjectRegistryIfDirty(): void {
+    if (objectRegistry?.dirty && !objectRegistry.shuffled) {
+        objectRegistry.save(objectRegistryPath());
+        logger.info(`Saved ${objectRegistryPath()}.`);
+    }
+}
 export let itemPresetMap: ItemPresetConfiguration;
 export let npcMap: { [key: string]: NpcDetails };
 export let npcIdMap: { [key: number]: string };
@@ -380,6 +399,12 @@ export async function loadGameConfigurations(): Promise<void> {
     }
 
     objectMap = {};
+    objectRegistry = ObjectRegistry.load(objectRegistryPath(), objectRegistryOptionsFromEnv());
+    const objects = await loadObjectConfigurations(dataPath('config', 'objects'), objectRegistry, modSources(activeMods, 'objects'));
+    saveObjectRegistryIfDirty();
+    objectDefinitions = objects.definitions;
+    objectIds = objects.ids;
+    nativeObjectFiles = Js5Store.open(serverConfig?.cacheDir || 'cache').groupFiles(2, NATIVE_OBJECT_GROUP);
 
     logger.info(
         `Loaded ${musicRegions.length} music regions, ${Object.keys(itemMap).length} items, ${itemSpawns.length} item spawns, ` +
@@ -468,19 +493,26 @@ export const findNpc = (inputKey: number | string): NpcDetails => {
     return npc;
 };
 
+/**
+ * What the client is told of the object with this id (as @runejs/filestore's ObjectConfig gave it), or null for an id
+ * no object has: a configured object's (a mod's, by its key), else the 435 cache's. The one place the server reads an
+ * object's definition.
+ */
 export const findObject = (objectId: number): ObjectConfig | null => {
     if (!objectMap[objectId]) {
-        const object = filestore.objectStore.getObject(objectId);
-        if (!object) {
+        const native = nativeObjectFiles.get(objectId);
+        const definition = objectDefinitions.get(objectId) ?? (native ? decodeObjectFile(objectId, native) : null);
+        if (!definition) {
             return null;
         }
-
-        objectMap[objectId] = object;
-        return object;
-    } else {
-        return objectMap[objectId];
+        objectMap[objectId] = objectConfigFromDefinition(definition);
     }
+    return objectMap[objectId];
 };
+
+/** The id of an object content defines, by key; a 435 object is named by number (`rs:object/<id>`). */
+export const objectId = (key: string): number | undefined =>
+    key.startsWith(NATIVE_OBJECT_PREFIX) ? Number(key.slice(NATIVE_OBJECT_PREFIX.length)) : objectIds[key];
 
 export const findShop = (shopKey: string): Shop | null => {
     if (!shopKey) {

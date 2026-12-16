@@ -1,6 +1,6 @@
 import type { LandscapeObject } from '@runejs/filestore';
-import { filestore } from '@server/game/game-server';
 import { objectFootprint } from './object-footprint';
+import { findObject } from '@engine/config/config-handler';
 
 /**
  * Where a player has to stand to use a map object, as the game decides it: the reach strategies of the client's
@@ -156,6 +156,6 @@ export const reachesObject = (flags: TileFlags, from: Tile, object: LandscapeObj
         return reachesWallDecoration(flags, from, object, type, orientation);
     }
 
-    const blocked = filestore.configStore.objectStore.getObject(object.objectId)?.rendering?.face ?? 0;
+    const blocked = findObject(object.objectId)?.rendering?.face ?? 0;
     return reachesRectangle(flags, from, objectFootprint(object), turnBlockedSides(blocked & 0xf, orientation));
 };

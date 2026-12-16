@@ -14,8 +14,9 @@ jest.mock('@engine/world/map/object-footprint', () => {
 });
 
 // Every object is open to approach from all sides
-jest.mock('@server/game/game-server', () => ({
-    filestore: { configStore: { objectStore: { getObject: () => ({ rendering: { face: 0 } }) } } },
+jest.mock('@engine/config/config-handler', () => ({
+    ...jest.requireActual('@engine/config/config-handler'),
+    findObject: () => ({ rendering: { face: 0 } }),
 }));
 
 /**

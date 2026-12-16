@@ -9,6 +9,8 @@ import { MAX_DATA_FILE, SOUNDBANK_SLICE, buildCache, nameHash, referenceTableCrc
 import { decodeItemFile } from './item-codec';
 import { Js5Store } from './js5';
 import { decodeNpcFile } from './npc-codec';
+import { ObjectDefinition, decodeObjectFile } from './object-codec';
+import { ObjectRegistry } from '@engine/config/object-registry';
 import { loadNpcConfigurations } from '@engine/config/npc-config';
 import { NpcRegistry } from '@engine/config/npc-registry';
 
@@ -241,6 +243,34 @@ describeWithCache('buildCache', () => {
                 .filter(([id, file]) => !isDeepStrictEqual(decodeNpcFile(id, built.get(id)!), decodeNpcFile(id, file)))
                 .map(([id]) => id);
             expect(differing).toEqual([]);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('writes every 435 object byte for byte, and an object content defines at its registered id', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-objects-'));
+        try {
+            const objectRegistry = new ObjectRegistry(JSON.parse(readFileSync(resolve('data/config/object-registry.json'), 'utf8')));
+            const stoneId = objectRegistry.assign('pack:standing_stone');
+            const stone = Object.assign(new ObjectDefinition(), {
+                gameId: stoneId,
+                name: 'Standing stone',
+                options: ['Read', null, null, null, null],
+            });
+            const fresh = new ItemRegistry(registry.toJSON());
+            buildCache({
+                sourceCacheDir: cacheDir,
+                builtCacheDir: dir,
+                items,
+                registry: fresh,
+                objects: { definitions: new Map([[stoneId, stone]]), registry: objectRegistry },
+            });
+            const built = Js5Store.open(dir).groupFiles(2, 6);
+            const source = Js5Store.open(cacheDir).groupFiles(2, 6);
+            expect([...source].filter(([id, file]) => !built.get(id)!.equals(file)).map(([id]) => id)).toEqual([]);
+            expect(decodeObjectFile(stoneId, built.get(stoneId)!)).toEqual(stone);
+            expect(objectRegistry.versions.objects).toBe(189);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
