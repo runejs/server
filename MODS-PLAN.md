@@ -341,6 +341,15 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M6 | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
 | M7 | The GWD slice | section 6's scene |
 
+**The data file budget** (coordinator, 2026-12-16): the client refuses a main_file_cache.dat2 over 52,428,800 bytes
+(Signlink), and the build refuses to write one (since the soundbank). With the operator's soundbank (35 groups) the
+host's is about 46.5 MB, so mods' cache data has about 6 MB. Measured on a build without the soundbank: 30.46 MB for
+21.6 MB of stored files; the difference is the format's 520-byte sectors rounding up each of 28,636 files, and only
+0.23 MB is space a replaced group left behind, so compacting the file would win almost nothing. The GWD slice (about a
+hundred models, a frame group, a few definitions) fits; past it, the lever is the client's cap, a constant raised in a
+client release with the server's version check, not the server. M4 adds the build's figure per mod to its log, so a
+mod's cost is visible before it ships.
+
 Music joins at M4 as one more kind, from rune-js-music's step. When songs become a mod kind, the Mordred theme moves
 to mods/promises/. Native content never names a mod's key (a native boss naming a mod's song would refuse to load with
 the mod disabled), so the mod supplies the binding: an overlay on the native boss key (`boss:sir_mordred` → its song),
