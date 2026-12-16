@@ -38,7 +38,7 @@ TREM, RHYTHM, BASS, BRASS, PAD, CHOIR, ORGAN, LEAD_LAYER, TIMP, DRUMS, RHYTHM_LA
 # guitars (which sounded "like a frog"), and synth brass on synth bass for the rhythm; the levels put each pair where
 # v3's guitars sat in the mix, section by section. Other sounds can be tried from the command line (--lead, --rhythm).
 # The levels are set for the Old_School_RuneScape soundbank (v5): channel by channel, each sits where it sat through
-# the first soundbank (v4, in the history). Its held notes die away sooner, so the opening drone is quieter.
+# the first soundbank (v4, in the history).
 SOUNDS = {
     'lead': [(44, 'held', 1.0, 121), (81, 'tremolo', 0.7, 127)],
     'rhythm': [(62, 60), (38, 79)],
@@ -75,24 +75,29 @@ def triad(root, octave, minor):
     return [base, base + (3 if minor else 4), base + 7]
 
 
+# The order of events at one tick: notes end, then programs and controllers are set, then notes start. (Starting a
+# note before its channel's program change plays it on program 0, a piano.)
+NOTE_OFF, PROGRAM, CONTROL, NOTE_ON = 0, 1, 2, 3
+
+
 class Song:
     def __init__(self):
         self.events = []
 
     def note(self, ch, tick, length, pitch, velocity):
         velocity = max(1, min(127, int(velocity)))
-        self.events.append((tick, 1, ch, bytes([0x90 | ch, pitch, velocity])))
-        self.events.append((tick + max(1, length), 0, ch, bytes([0x90 | ch, pitch, 0])))
+        self.events.append((tick, NOTE_ON, ch, bytes([0x90 | ch, pitch, velocity])))
+        self.events.append((tick + max(1, length), NOTE_OFF, ch, bytes([0x90 | ch, pitch, 0])))
 
     def chord(self, ch, tick, length, pitches, velocity):
         for p in pitches:
             self.note(ch, tick, length, p, velocity)
 
     def cc(self, ch, tick, number, value):
-        self.events.append((tick, 2, ch, bytes([0xB0 | ch, number, value])))
+        self.events.append((tick, CONTROL, ch, bytes([0xB0 | ch, number, value])))
 
     def program(self, ch, tick, program):
-        self.events.append((tick, 3, ch, bytes([0xC0 | ch, program])))
+        self.events.append((tick, PROGRAM, ch, bytes([0xC0 | ch, program])))
 
     def tempo(self, tick, bpm):
         self.events.append((tick, 4, -1, b'\xff\x51\x03' + int(round(60_000_000 / bpm)).to_bytes(3, 'big')))

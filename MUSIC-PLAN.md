@@ -417,8 +417,12 @@ Audited note by note against the 435 corpus (2,106,324 notes):
   8 jingles (Scape Main, the login music: 38%). Camelot's taiko was pitched three octaves up.
 - **What it lacks:** standard-kit keys 31-34 and 67.
 - **Song 700 for it:** v5, levels only, in `mordred_dark.py`. Merge it with the switch.
-- **The held drone:** its held notes die away within seconds (the first soundbank's do too, a little more slowly).
-  Re-striking held notes would restore it; that is an arrangement change, left for the operator's ear.
+- **The held drone, corrected (2026-12-17):** I first reported that these soundbanks' held notes die within seconds.
+  That was wrong. My generators wrote a channel's first note-ons before its program change at the same tick, so every
+  opening chord played on program 0, a piano, and decayed like one; the drone of every version up to v5 did. Probed
+  key by key, the organ, choir, pads, strings, contrabass, cello and low brass sustain from C1 to C5. Only the plucked
+  basses (32-39) die, as real ones do. Fixed: at one tick, notes end, then programs and controllers, then notes
+  start. The drone is back (1862 against 864) with no re-striking.
 
 **Cache headroom:** the client caps `main_file_cache.dat2` at 52,428,800 bytes. With the candidate soundbank (35
 groups, 16.0 MB stored) the host's dat2 is about 46.5 MB, so about 5.9 MB is left. Mods' cache data from M4 on
