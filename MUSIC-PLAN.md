@@ -320,3 +320,30 @@ file itself is never changed; client `MusicSoundbank`):
   (keeper).
 - **No merge** until the operator's verdict on the previews; then server and client branches merge together, and the
   soundbank ships with v4.
+
+### The final Mordred theme (2026-12-16)
+
+The operator heard three sketches (heavier and faster; closer to Holst; darker and slower) and chose the dark one ("c is
+best definitely"). It was developed into the full theme, `data/music/promises/mordred_dark.py`, which writes
+`mars_bringer_of_war.mid` (two passes, 40 KB). The key, name and id are unchanged: `promises:mars_bringer_of_war`,
+"Bringer of War", song 700.
+
+- **Form:** 112 bpm, 5/4, 56 bars per pass (2:34), drone to drone, so it loops seamlessly.
+  - **Drone:** organ and warm pad on an open G, the ostinato on soft timpani, the choir creeping in.
+  - **Theme:** the theme far back on the lead, with sparse drums.
+  - **Build:** the ostinato on the rhythm part, the theme doubled in low brass, the harmony climbing G, A-flat, B-flat,
+    D-flat.
+  - **Heavy:** no blast beats. Power chords and toms on the ostinato, the theme stretched out, then fig. II's D-flat
+    over G.
+  - **Fig. XII:** hammered and thinning, slowing to 86 bpm onto a held C.
+  - **The drone again.**
+- **Sounds:** the soundbank's guitars (GM 29/30) sounded "like a frog" to the operator. From 38 level-matched A/B clips
+  they chose:
+  - for the lead, tremolo strings (44) with a saw lead (81) under it at 70% velocity;
+  - for the rhythm, synth brass (62) on synth bass (38). Synth brass is the harshest sustained sound the 435 songs use
+    (120 places), found by measuring every preset's brightness.
+- **Mix:** each pair is levelled to where v3's guitars sat, section by section (within about 10%). Whole-mix median
+  loudness 3841, against attack5's 3935 through the soundbank. The arc runs from 1584 (drone) to 7009 (heavy).
+- **Generator:** the chosen sounds are its defaults, and `--lead/--rhythm` try others (`--lead 30:tremolo --rhythm 29`
+  gives v3's guitars back).
+- **Score:** written from the 1921 score; no one else's arrangement was used.
