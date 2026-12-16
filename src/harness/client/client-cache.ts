@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'fs';
 import { join, resolve } from 'path';
 
 const CACHE_FILE_PATTERN = /^main_file_cache\.(dat2|idx\d+)$/;
@@ -39,6 +39,11 @@ export const ensureClientCache = (serverCacheDir: string, clientCacheDir: string
         }
 
         copyFileSync(source, target);
+    }
+    // A cache file the server's cache does not have (an archive 13 an earlier client downloaded) would point into a
+    // data file that no longer holds it: the client's cache is the server's files, and no others.
+    for (const name of readdirSync(clientCacheDir).filter(name => CACHE_FILE_PATTERN.test(name) && !files.includes(name))) {
+        rmSync(join(clientCacheDir, name));
     }
 
     return clientCacheDir;

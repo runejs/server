@@ -36,6 +36,11 @@ export interface SceneOptions {
      */
     builtCacheDir?: string;
     /**
+     * The SF2 the server serves as cache archive 13 (its config's `soundbankPath`). Use with a `builtCacheDir` of the
+     * scene's own.
+     */
+    soundbankPath?: string;
+    /**
      * Which cache the client starts with. `built` (the default) copies the cache the server built, so the client
      * downloads nothing. `source` gives it the unbuilt source cache, so it has to notice the rebuilt item group
      * through the update server and download it, the way a player's client would after a change.
@@ -114,6 +119,7 @@ export class Scene {
             log: options.log,
             dataDir: options.dataDir,
             builtCacheDir: options.builtCacheDir,
+            soundbankPath: options.soundbankPath,
         });
         if (options.hour !== undefined) {
             worldClock.setHour(options.hour);

@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'fs';
 import type { Server } from 'net';
 
 import { logger } from '@runejs/common';
@@ -48,6 +49,18 @@ export const openGatewayServer = (host: string, port: number): Server => {
 /**
  * @param configDir Directory holding `server-config.json`. Defaults to `./config`.
  */
+/** The soundbank the server config names, or nothing (said in the log when the path names no file). */
+const readSoundbank = (path: string | undefined): Buffer | undefined => {
+    if (!path) {
+        return undefined;
+    }
+    if (!existsSync(path)) {
+        logger.warn(`The soundbank at ${path} is not there; the cache gets no archive 13, and clients play music without it.`);
+        return undefined;
+    }
+    return readFileSync(path);
+};
+
 export async function setupConfig(configDir?: string): Promise<boolean> {
     serverConfig = parseServerConfig<GameServerConfig>(configDir ? { configDir } : undefined);
 
@@ -75,6 +88,7 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         songs: songRegistry
             .added()
             .map(song => ({ key: song.key, archive: song.archive, id: song.id, name: song.name, midi: songRegistry.midi(song)! })),
+        soundbank: readSoundbank(serverConfig.soundbankPath),
     });
     builtArchives = built.archives;
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);

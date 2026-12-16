@@ -20,6 +20,12 @@ export interface GameServerConfig {
     cacheDir?: string;
     /** Where the cache built from config is written and served from. Defaults to `.cache/build`. */
     builtCacheDir?: string;
+    /**
+     * The game's soundbank (an SF2 made from OSRS's instrument patches), served to clients as cache archive 13 for their
+     * own synthesizer. Jagex's file: kept outside git, a path on each server. Unset, or no file there: no archive 13,
+     * and clients play music through the system's MIDI device, as the 435 client did.
+     */
+    soundbankPath?: string;
     /** The server's data directory. Defaults to `data`. */
     dataDir?: string;
     /**
