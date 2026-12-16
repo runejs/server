@@ -36,7 +36,8 @@ describe('Camelot and Keep Le Faye doors', () => {
             throw new Error(`No object ${id} at ${x},${y}.`);
         }
         await player.click(door.ref, option);
-        return chatOf((await time.advance(6)).observations);
+        // Long enough for the walk, the arrive delay and the locked gate's pause between its two lines
+        return chatOf((await time.advance(10)).observations);
     };
 
     beforeAll(async () => {

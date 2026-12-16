@@ -93,28 +93,28 @@ export const action: objectInteractionActionHandler = async details => {
 };
 
 /**
- * Ladders whose script waits the arrive delay before the climb, as 2004Scape's do for 1746 to 1748: a player who has
- * just walked up stands beside the ladder a tick before climbing. 12964 to 12966 came after 2004Scape's maps and
- * are taken to be the same ladders.
+ * Ladders whose script waits the arrive delay itself, as 2004Scape's do for 1746 to 1748 (p_arrivedelay): a player
+ * who walked up is held a second tick beside the ladder before the climb. 12964 to 12966 came after 2004Scape's
+ * maps and are taken to be the same ladders.
  */
-const ARRIVE_DELAYED_IDS = [1746, 1747, 1748, 12964, 12965, 12966];
+const SCRIPT_ARRIVE_DELAYED_IDS = [1746, 1747, 1748, 12964, 12965, 12966];
 
 /**
- * Climbed the tick the player gets there: the Wizards' Tower ladders (2147, 2148), which do not wait the arrive
- * delay in 2004Scape's scripts.
+ * The Wizards' Tower ladders (2147, 2148), whose script does not: climbed the tick after the player gets there, as
+ * any scenery is used.
  */
-const UNDELAYED_IDS = [2147, 2148];
+const OTHER_IDS = [2147, 2148];
 
-const hook = (objectIds: number[], arriveDelay: boolean) => ({
+const hook = (objectIds: number[], scriptArriveDelay: boolean) => ({
     type: 'object_interaction' as const,
     objectIds,
     options: ['climb', 'climb-up', 'climb-down'],
     walkTo: true,
-    arriveDelay,
+    scriptArriveDelay,
     handler: action,
 });
 
 export default {
     pluginId: 'rs:ladders',
-    hooks: [hook(ARRIVE_DELAYED_IDS, true), hook(UNDELAYED_IDS, false)],
+    hooks: [hook(SCRIPT_ARRIVE_DELAYED_IDS, true), hook(OTHER_IDS, false)],
 };

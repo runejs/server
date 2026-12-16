@@ -6,11 +6,11 @@ import { logger } from '@runejs/common';
 import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } from './staircases';
 
 /**
- * Staircases whose script waits the arrive delay before the climb, as 2004Scape's do for 1722 and 1723: a player
- * who has just walked up stands at the foot for a tick. The others (1725 and 1726, Camelot's among them) are
- * climbed the tick the player gets there.
+ * Staircases whose script waits the arrive delay itself, as 2004Scape's do for 1722 and 1723 (p_arrivedelay): a
+ * player who walked up stands at the foot two ticks. The others (Camelot's 1725 and 1726, Lumbridge's 1738 to 1740
+ * among them) are climbed the tick after the player gets there, as any scenery is used.
  */
-const ARRIVE_DELAYED_IDS = [1722, 1723];
+const SCRIPT_ARRIVE_DELAYED_IDS = [1722, 1723];
 
 type Way = 'up' | 'down';
 
@@ -80,17 +80,17 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: ARRIVE_DELAYED_IDS,
+            objectIds: SCRIPT_ARRIVE_DELAYED_IDS,
             options: ['climb', 'climb-up', 'climb-down'],
             walkTo: true,
+            scriptArriveDelay: true,
             handler: action,
         },
         {
             type: 'object_interaction',
-            objectIds: STAIRCASE_IDS.filter(id => !ARRIVE_DELAYED_IDS.includes(id)),
+            objectIds: STAIRCASE_IDS.filter(id => !SCRIPT_ARRIVE_DELAYED_IDS.includes(id)),
             options: ['climb', 'climb-up', 'climb-down'],
             walkTo: true,
-            arriveDelay: false,
             handler: action,
         },
     ],

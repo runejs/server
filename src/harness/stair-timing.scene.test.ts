@@ -4,10 +4,11 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * How soon a staircase takes the player up, counted in ticks of the client's own view. In 2004Scape's scripts
- * Camelot's staircase (1725) has no arrive delay and moves the player the tick the climb runs; Keep Le Faye's
- * (1722) waits the arrive delay, a tick when the player has just walked up, and then moves them; Lumbridge castle's
- * (1738) has none, like Camelot's.
+ * How soon a staircase takes the player up, counted in ticks of the client's own view. 2004Scape's engine uses
+ * scenery no sooner than the tick after the player's last step (Player.tryInteract's allowOpScenery), and a
+ * staircase moves the player the tick its script runs. Camelot's staircase (1725) and Lumbridge castle's (1738) have
+ * no arrive delay of their own, so a player who walked up is shown at the foot one tick; Keep Le Faye's (1722) waits
+ * the arrive delay as well (p_arrivedelay), so two.
  */
 describe('how soon a staircase is climbed', () => {
     let scene: Scene;
@@ -17,6 +18,7 @@ describe('how soon a staircase is climbed', () => {
     type Climb = { ticksToClimb: number; ticksShownAtFoot: number };
     const results: Record<string, Climb> = {};
     let ticksToOpenDoorAtHand = -1;
+    let ticksShownInDoorwayBeforeItOpened = -1;
 
     const teleport = async (x: number, y: number, level = 0): Promise<void> => {
         scene.world.findPlayer(scene.username)!.teleport(new Position(x, y, level));
@@ -65,6 +67,24 @@ describe('how soon a staircase is climbed', () => {
             }
         }
 
+        // A door walked up to: the south-west tower room's, closing the north edge of its tile, from inside the room
+        await teleport(2750, 3492);
+        const towerDoor = (await player.look(6)).entities.find(
+            e => e.type === 'object' && e.id === 1533 && e.at.x === 2750 && e.at.y === 3495,
+        );
+        await player.click(towerDoor!.ref, 'Open');
+        for (let tick = 1, shown = 0; tick <= 10; tick++) {
+            await time.advance(1);
+            const look = await player.look(6);
+            if (!look.entities.some(e => e.type === 'object' && e.id === 1533 && e.at.x === 2750 && e.at.y === 3495)) {
+                ticksShownInDoorwayBeforeItOpened = shown;
+                break;
+            }
+            if (look.self.position.x === 2750 && look.self.position.y === 3495) {
+                shown++;
+            }
+        }
+
         await teleport(2751, 3509);
 
         // Camelot's west staircase, its foot on the south side
@@ -90,16 +110,20 @@ describe('how soon a staircase is climbed', () => {
         expect(results.camelotFromFoot.ticksToClimb).toBe(ticksToOpenDoorAtHand);
     });
 
-    it('takes a player who walked to the foot of Camelot’s staircase up as they arrive, never showing them at the foot', () => {
-        expect(results.camelotWalkedUp.ticksShownAtFoot).toBe(0);
+    it('opens a door the player walked up to a tick after they reach it, as a staircase is climbed', () => {
+        expect(ticksShownInDoorwayBeforeItOpened).toBe(1);
     });
 
-    it('shows a player who walked to the foot of Keep Le Faye’s staircase there for the one tick of the arrive delay', () => {
-        expect(results.keepWalkedUp.ticksShownAtFoot).toBe(1);
+    it('shows a player who walked to the foot of Camelot’s staircase there for one tick, the step before scenery is used', () => {
+        expect(results.camelotWalkedUp.ticksShownAtFoot).toBe(1);
     });
 
-    it('takes a player who walked to Lumbridge castle’s staircase up as they arrive, never showing them at it', () => {
+    it('shows a player who walked to the foot of Keep Le Faye’s staircase there for two ticks, its own arrive delay on top', () => {
+        expect(results.keepWalkedUp.ticksShownAtFoot).toBe(2);
+    });
+
+    it('shows a player who walked to Lumbridge castle’s staircase there for one tick, as Camelot’s', () => {
         expect(results.lumbridgeWalkedUp.ticksToClimb).toBeGreaterThan(0);
-        expect(results.lumbridgeWalkedUp.ticksShownAtFoot).toBe(0);
+        expect(results.lumbridgeWalkedUp.ticksShownAtFoot).toBe(1);
     });
 });

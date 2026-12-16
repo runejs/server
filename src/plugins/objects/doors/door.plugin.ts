@@ -191,7 +191,6 @@ export default {
             ],
             options: ['open', 'close'],
             walkTo: true,
-            arriveDelay: false,
             handler: action,
         },
     ],

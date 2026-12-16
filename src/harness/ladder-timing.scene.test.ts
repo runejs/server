@@ -4,9 +4,9 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * How soon a ladder is climbed, counted in ticks of the client's own view. In 2004Scape's scripts a ladder waits
- * the arrive delay (a tick when the player has just walked up), then plays the climb and waits a tick
- * (`p_delay(0)`), then moves the player. Measured on the south-west tower ladder in Camelot (1747, at 2747,3493),
+ * How soon a ladder is climbed, counted in ticks of the client's own view. 2004Scape's engine uses scenery no sooner
+ * than the tick after the player's last step; a ladder's script then waits the arrive delay (p_arrivedelay, another
+ * tick when the player has just walked up), plays the climb and waits a tick (`p_delay(0)`), then moves the player. Measured on the south-west tower ladder in Camelot (1747, at 2747,3493),
  * against a door at hand that the game opens the tick the click is handled.
  */
 describe('how soon a ladder is climbed', () => {
@@ -93,8 +93,8 @@ describe('how soon a ladder is climbed', () => {
         expect(fromBeside.animated).toBe(true);
     });
 
-    it('shows a player who walked up beside it there for two ticks: the arrive delay, then the climb', () => {
-        expect(walkedUp.ticksShownBeside).toBe(2);
+    it('shows a player who walked up beside it there for three ticks: the step, the arrive delay, then the climb', () => {
+        expect(walkedUp.ticksShownBeside).toBe(3);
         expect(walkedUp.animated).toBe(true);
     });
 });

@@ -15,17 +15,24 @@ const LOCKED_GATES = [1589, 1590];
 // Keep Le Faye's front door, both leaves
 const KEEP_LE_FAYE_DOOR = [71, 72];
 
+/**
+ * 2004scape's p_delay(n) holds the player n + 1 ticks: the door's script waits p_delay(1) between its lines, the
+ * gate's p_delay(2).
+ */
+const LOCKED_DOOR_PAUSE_TICKS = 2;
+const LOCKED_GATE_PAUSE_TICKS = 3;
+
 const merlinsWorkshop: objectInteractionActionHandler = ({ player }) => player.sendMessage("The door won't open.");
 
 const lockedDoor: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You try to open the door...');
-    await player.delayManager.applyDelay(1);
+    await player.delayManager.applyDelay(LOCKED_DOOR_PAUSE_TICKS);
     player.sendMessage("The door is locked tight, I can't open it.");
 };
 
 const lockedGate: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You try to open the gate...');
-    await player.delayManager.applyDelay(2);
+    await player.delayManager.applyDelay(LOCKED_GATE_PAUSE_TICKS);
     player.sendMessage("The gate is locked securely, it won't open!");
 };
 
@@ -41,11 +48,16 @@ const keepLeFayeDoor: objectInteractionActionHandler = async ({ player, object, 
     passThroughDoor(player, object, position);
 };
 
-const hook = (objectIds: number[], handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
+/**
+ * @param scriptArriveDelay Whether the object's script waits the arrive delay itself, as 2004scape's locked doors
+ * and gates do (p_arrivedelay).
+ */
+const hook = (objectIds: number[], handler: objectInteractionActionHandler, scriptArriveDelay = false): ObjectInteractionActionHook => ({
     type: 'object_interaction',
     objectIds,
     options: 'open',
     walkTo: true,
+    scriptArriveDelay,
     handler,
 });
 
@@ -53,8 +65,8 @@ export default {
     pluginId: 'rs:locked_doors',
     hooks: [
         hook([MERLINS_WORKSHOP_DOOR], merlinsWorkshop),
-        hook(LOCKED_DOORS, lockedDoor),
-        hook(LOCKED_GATES, lockedGate),
+        hook(LOCKED_DOORS, lockedDoor, true),
+        hook(LOCKED_GATES, lockedGate, true),
         hook(KEEP_LE_FAYE_DOOR, keepLeFayeDoor),
     ],
 };

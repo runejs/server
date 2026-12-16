@@ -241,7 +241,6 @@ export default {
             objectIds: [1551, 1552, 1553, 1556, 12986, 12987, 12988, 12989],
             options: ['open', 'close'],
             walkTo: true,
-            arriveDelay: false,
             handler: action,
         },
     ],

@@ -31,7 +31,8 @@ export default {
             objectIds: objectIds.ladders.taverlyDungeonOverworld,
             options: ['climb-down'],
             walkTo: true,
-            arriveDelay: false,
+            // 2004Scape's loc_1759 waits the arrive delay itself
+            scriptArriveDelay: true,
             handler: enterDungeon,
         },
         {
@@ -39,7 +40,8 @@ export default {
             objectIds: objectIds.ladders.taverlyDungeonUnderground,
             options: ['climb-up'],
             walkTo: true,
-            arriveDelay: false,
+            // 2004Scape's loc_1755 waits the arrive delay itself
+            scriptArriveDelay: true,
             handler: exitDungeon,
         },
     ],
