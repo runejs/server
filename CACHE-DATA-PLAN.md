@@ -663,7 +663,15 @@ What came out of building it:
   widens the range for the next.
 - `items fold-additions` refuses a key the files already define, and is run before `fold-edits`.
 - The harness gained `Scene.relog` (a server-side logout, the same client logs in again) and a placement that logs in
-  with a save the server wrote, for the restart. The harness cannot click inside the bank's containers, so the scene
+  with a save the server wrote, for the restart.
+- Owner namespaces (operator, 2026-12-16): an item made live is keyed `<owner>:<slug>` (promises:hennings_whip), apart
+  from the game's rs: items. The namespace is the account lowercased, anything a key part cannot hold as `_` (as the
+  client's base-37 names: "a b" and "a_b" are one name); rs, dq and the harness's ref kinds are reserved, and none
+  starts with `_` (item files read `___` keys as comments). The ledger records the owner, who made it and when; the
+  fold puts it in `added/<owner>.json`, where validate expects exactly that owner's keys. Live edits work on it (only
+  dq: is refused). `item_rename` gives a live item a new key at the same ids, and the old key, the note's too, stays as
+  an alias: saves, ledger merges and `saves:migrate` (which now reads the canon's ledgers) resolve it. Quest, boss and
+  cutscene content still names rs: items only. The harness cannot click inside the bank's containers, so the scene
   sends the bank the item actions the client's clicks would, and reads what the client draws.
 
 The operator's ask: "we need support for those changes on the fly". Adding an `rs:` item takes a commit, a local build

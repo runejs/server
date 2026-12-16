@@ -16,26 +16,38 @@ import { LIVE_STATIC_ITEM_IDS } from '@engine/config/item-registry';
  */
 
 export interface ItemAddition {
-    /** The file under data/config/items the fold puts it in. */
+    /** The file under data/config/items the fold puts it in: `added/<namespace>.json`. */
     file: string;
     config: ItemConfiguration;
+    /** The account it was made by or for, as given; its key's namespace is made from it. */
+    owner?: string;
+    /** Who made it (the keeper, the operator), when the request said. */
+    by?: string;
+    /** When it was made, ISO 8601. */
+    created?: string;
 }
 
 export interface ItemAdditionsData {
     next: number;
     ids: Record<string, number>;
     items: Record<string, ItemAddition>;
+    /**
+     * Keys an item had before a rename, to the key it has now: a save that names the old key loads the item. Kept for
+     * good, as ids are.
+     */
+    aliases?: Record<string, string>;
 }
 
 /** The note a noted item brings, with an id of its own. */
 export const NOTED_SUFFIX = ':noted';
 
-const empty = (): ItemAdditionsData => ({ next: LIVE_STATIC_ITEM_IDS.first, ids: {}, items: {} });
+const empty = (): ItemAdditionsData => ({ next: LIVE_STATIC_ITEM_IDS.first, ids: {}, items: {}, aliases: {} });
 
 export class ItemAdditions {
     private readonly byKey = new Map<string, number>();
     private readonly byId = new Map<number, string>();
     private items: Record<string, ItemAddition> = {};
+    private readonly aliasOf = new Map<string, string>();
     private next = LIVE_STATIC_ITEM_IDS.first;
 
     private constructor(private readonly path: string | null) {}
@@ -62,7 +74,19 @@ export class ItemAdditions {
      * @throws when a key has two ids or an id two keys, as the quest item ledger does.
      */
     public merge(data: ItemAdditionsData): void {
-        for (const [key, id] of Object.entries(data.ids ?? {})) {
+        for (const [from, to] of Object.entries(data.aliases ?? {})) {
+            const known = this.aliasOf.get(from);
+            if (known !== undefined && known !== to) {
+                throw new Error(`The item additions disagree with themselves: ${from} was renamed ${to} there but ${known} here.`);
+            }
+            this.aliasOf.set(from, to);
+            this.forgetKey(from);
+        }
+        // A copy from before a rename names the item by its old key: read it as the key it has now.
+        const current = (key: string): string => this.current(key);
+        const ids = Object.entries(data.ids ?? {}).map(([key, id]) => [current(key), id] as [string, number]);
+        const items = Object.fromEntries(Object.entries(data.items ?? {}).map(([key, item]) => [current(key), item]));
+        for (const [key, id] of ids) {
             const known = this.byKey.get(key);
             const owner = this.byId.get(id);
             if ((known !== undefined && known !== id) || (owner !== undefined && owner !== key)) {
@@ -80,8 +104,31 @@ export class ItemAdditions {
             this.byId.set(id, key);
             this.next = Math.max(this.next, id + 1);
         }
-        this.items = { ...this.items, ...(data.items ?? {}) };
+        this.items = { ...this.items, ...items };
         this.next = Math.max(this.next, data.next ?? LIVE_STATIC_ITEM_IDS.first);
+    }
+
+    /** The key an item has now: `key` itself, or what it was renamed to (through any number of renames). */
+    public current(key: string): string {
+        let at = key;
+        for (let seen = 0; this.aliasOf.has(at) && seen < this.aliasOf.size; seen++) {
+            at = this.aliasOf.get(at)!;
+        }
+        return at;
+    }
+
+    /** Old keys to the key each was renamed to. */
+    public aliases(): Record<string, string> {
+        return Object.fromEntries(this.aliasOf);
+    }
+
+    private forgetKey(key: string): void {
+        const id = this.byKey.get(key);
+        if (id !== undefined) {
+            this.byKey.delete(key);
+            this.byId.delete(id);
+        }
+        delete this.items[key];
     }
 
     /** Reads the file again and merges it in. */
@@ -126,6 +173,30 @@ export class ItemAdditions {
         return out;
     }
 
+    /**
+     * Gives an item added here, and its note, a new key, keeping their ids; the old keys become aliases of the new, so
+     * a save that names them still loads the item. `addition` is the item's entry under its new key.
+     */
+    public rename(from: string, to: string, addition: ItemAddition): void {
+        this.reload();
+        if (!this.items[from] || this.byKey.get(from) === undefined) {
+            throw new Error(`${from} is not an item added live and not folded`);
+        }
+        if (this.byKey.has(to) || this.aliasOf.has(to)) {
+            throw new Error(`${to} is, or was, an item's key`);
+        }
+        const aliases: Record<string, string> = { [from]: to };
+        const ids: Record<string, number> = { [to]: this.byKey.get(from)! };
+        const note = this.byKey.get(`${from}${NOTED_SUFFIX}`);
+        if (note !== undefined) {
+            aliases[`${from}${NOTED_SUFFIX}`] = `${to}${NOTED_SUFFIX}`;
+            ids[`${to}${NOTED_SUFFIX}`] = note;
+        }
+        this.merge({ next: this.next, ids: {}, items: {}, aliases });
+        this.merge({ next: this.next, ids, items: { [to]: addition } });
+        this.save();
+    }
+
     /** Records the item and the ids `peek` gave it, and writes the file. */
     public add(key: string, addition: ItemAddition, ids: Record<string, number>): void {
         // What is on disk first: another writer's entries are kept, and a disagreement stops this before an id is spent.
@@ -142,6 +213,7 @@ export class ItemAdditions {
             next: this.next,
             ids: Object.fromEntries([...this.byKey].sort((a, b) => a[1] - b[1])),
             items: this.items,
+            aliases: Object.fromEntries(this.aliasOf),
         };
     }
 
@@ -156,21 +228,64 @@ export class ItemAdditions {
     }
 }
 
-/** A new live item's key: `rs:` and snake case, without a `:suffix` (those are variations, notes and stack sizes). */
-export const ADDED_KEY_PATTERN = /^rs:[a-z0-9_]+$/;
-const FILE_PATTERN = /^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.json$/;
-/** Where the fold puts an item made from a full config when the request names no file. */
-export const DEFAULT_ADDITION_FILE = 'added.json';
+/**
+ * Key namespaces the code gives a meaning of its own: the game's items (`rs:`), quest items (`dq:`), and the kinds of
+ * thing the harness names (`item:0`, `npc:…`). An account whose name makes one of them cannot own live items.
+ */
+export const RESERVED_NAMESPACES = ['rs', 'dq', 'item', 'npc', 'object', 'ground', 'widget', 'player'];
+/** An item's own part of a live key, its slug: snake case, without a `:suffix` (variations, notes and stack sizes). */
+const SLUG_PATTERN = /^[a-z0-9_]+$/;
+/** A namespace: an account name made into a key part. Not starting with `_`: item files read `___` keys as comments. */
+const NAMESPACE_PATTERN = /^[a-z0-9][a-z0-9_]*$/;
 const MAX_NAME_LENGTH = 40;
 
-/** What `item_add` asks for: a new key, made as a copy of `clone` with `edit` laid over it, or from a full `config`. */
+/**
+ * The key namespace for an account: its name lowercased, with a space, or anything else a key part cannot hold, as
+ * `_` (as the client's base-37 names do, where "a b" and "a_b" are one name). `hattifnatth_` stays as it is, and `1`
+ * is `1`. Null when the name makes no namespace, or a reserved one.
+ */
+export const ownerNamespace = (account: string): string | null => {
+    const namespace = (account ?? '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_]/g, '_');
+    return NAMESPACE_PATTERN.test(namespace) && !RESERVED_NAMESPACES.includes(namespace) ? namespace : null;
+};
+
+/** Where the fold puts an owner's items: a file of their own, never a native item's. */
+export const additionFile = (namespace: string): string => `added/${namespace}.json`;
+
+/** The namespace of a key (`promises` of `promises:hennings_whip`). */
+export const keyNamespace = (key: string): string => key.slice(0, Math.max(0, key.indexOf(':')));
+
+/**
+ * What `item_add` asks for: the item `<owner's namespace>:<slug>`, made as a copy of `clone` with `edit` laid over it,
+ * or from a full `config`. `by` says who made it, for the ledger.
+ */
 export interface AdditionRequest {
-    key: string;
+    owner: string;
+    /** The key's own part, snake case: owner `promises` and slug `hennings_whip` make `promises:hennings_whip`. */
+    slug: string;
     clone?: string;
     config?: ItemConfiguration;
     edit?: ItemEdit;
-    file?: string;
+    by?: string;
 }
+
+/** The key `request` asks for, or why it makes none. */
+export const additionKey = (owner: string, slug: string): { key: string | null; error?: string } => {
+    const namespace = ownerNamespace(owner);
+    if (!namespace) {
+        return {
+            key: null,
+            error: `"${owner}" makes no namespace for items: an account name, not one of ${RESERVED_NAMESPACES.join(', ')}, not starting with _`,
+        };
+    }
+    if (!SLUG_PATTERN.test(slug ?? '')) {
+        return { key: null, error: `"${slug}" is not an item's slug: snake case, without a :suffix` };
+    }
+    return { key: `${namespace}:${slug}` };
+};
 
 export interface AdditionContext {
     /** data/config/items */
@@ -207,10 +322,11 @@ export const prepareAddition = (
     context: AdditionContext,
 ): { addition: ItemAddition | null; errors: string[] } => {
     const errors: string[] = [];
-    const { key, clone, config, edit } = request;
-    if (!ADDED_KEY_PATTERN.test(key ?? '')) {
-        errors.push(`"${key}" is not a new item's key: rs: and snake case, without a :suffix`);
-    } else if (context.registered(key) || context.registered(`${key}${NOTED_SUFFIX}`)) {
+    const { clone, config, edit } = request;
+    const { key, error } = additionKey(request.owner, request.slug);
+    if (!key) {
+        errors.push(error!);
+    } else if (context.registered(key) || context.registered(`${key}${NOTED_SUFFIX}`) || context.additions.aliases()[key] !== undefined) {
         errors.push(`${key} is, or was, an item's key: a key is never given to a second item`);
     } else if (context.additions.has(key)) {
         errors.push(`${key} was already added; change it with item_edit`);
@@ -221,9 +337,6 @@ export const prepareAddition = (
     }
     if (config !== undefined && edit !== undefined) {
         errors.push('a full config needs no edit: write the config as it should be');
-    }
-    if (request.file !== undefined && (!FILE_PATTERN.test(request.file) || request.file.split('/').includes('imported'))) {
-        errors.push(`file "${request.file}" is not an item file path (like equipment/whips.json; not under imported/)`);
     }
 
     let raw: { file: string; config: ItemConfiguration } | null = null;
@@ -254,8 +367,15 @@ export const prepareAddition = (
         }
         errors.push(...modelProblems(cache, context.modelCount));
     }
-    if (errors.length) {
+    if (errors.length || !key) {
         return { addition: null, errors };
     }
-    return { addition: { file: request.file ?? raw?.file ?? DEFAULT_ADDITION_FILE, config: made }, errors };
+    const addition: ItemAddition = {
+        file: additionFile(keyNamespace(key)),
+        config: made,
+        owner: request.owner,
+        ...(request.by ? { by: request.by } : {}),
+        created: new Date().toISOString(),
+    };
+    return { addition, errors };
 };

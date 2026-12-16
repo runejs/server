@@ -1,5 +1,5 @@
 import type { CombatStyles, ConfiguredEntry, ScanResult } from './types';
-import { validateScan } from './validate';
+import { isFoldedOwnerKey, validateScan } from './validate';
 
 const registry = { has: (key: string) => key !== 'rs:new' };
 
@@ -248,5 +248,16 @@ describe('validateScan', () => {
         );
         expect(result[0]).toEqual({ level: 'error', file: 'EQUIPMENT.md', key: undefined, message: 'Not JSON.' });
         expect(result[1].message).toMatch(/Slot 2h has no equipment index/);
+    });
+});
+
+describe('keys of items added live, once folded', () => {
+    it("are <owner>: keys in their owner's own file, and nowhere else", () => {
+        expect(isFoldedOwnerKey('promises:hennings_whip', 'added/promises.json')).toBe(true);
+        expect(isFoldedOwnerKey('promises:hennings_whip:noted', 'added/promises.json')).toBe(true);
+        expect(isFoldedOwnerKey('promises:hennings_whip', 'equipment/whips.json')).toBe(false);
+        expect(isFoldedOwnerKey('promises:hennings_whip', 'added/other.json')).toBe(false);
+        expect(isFoldedOwnerKey('dq:hennings_whip', 'added/dq.json')).toBe(false);
+        expect(isFoldedOwnerKey('rs:hennings_whip', 'added/rs.json')).toBe(false);
     });
 });

@@ -8,7 +8,7 @@ import { encodeDynamicItem } from '@engine/config/dynamic-items';
 import { fromSavedItems, toSavedItems, type ItemIdentity } from '@engine/world/actor/player/saved-items';
 import { foldAdditions } from '../../tools/item-config/fold-edits';
 import { ConfigFolder } from '../../tools/item-config/sources';
-import { type AdditionRequest, type ItemAddition, ItemAdditions, prepareAddition } from './item-additions';
+import { type AdditionRequest, type ItemAddition, ItemAdditions, additionKey, ownerNamespace, prepareAddition } from './item-additions';
 import { type ItemDetails, loadItemConfigurations } from './item-config';
 import type { ItemEdit } from './item-edits';
 import { LIVE_STATIC_ITEM_IDS, ItemRegistry } from './item-registry';
@@ -42,7 +42,9 @@ const WHIP_EDIT: ItemEdit = {
         skill_bonuses: { strength: 88, prayer: 2 },
     },
 };
-const WHIP: AdditionRequest = { key: 'rs:test_whip', clone: 'rs:abyssal_whip', edit: WHIP_EDIT };
+const WHIP: AdditionRequest = { owner: 'Test Owner', slug: 'test_whip', clone: 'rs:abyssal_whip', edit: WHIP_EDIT };
+/** The key the whip gets: the owner's namespace and its slug. */
+const KEY = 'test_owner:test_whip';
 
 describe('the registry and items added live', () => {
     it('hands out its own ids only below the live range', () => {
@@ -91,6 +93,41 @@ describe('the item additions ledger', () => {
     });
 });
 
+describe("a live item's key", () => {
+    it("is the owner's account made into a namespace, and the item's id", () => {
+        expect(additionKey('promises', 'hennings_whip')).toEqual({ key: 'promises:hennings_whip' });
+        expect(ownerNamespace('Hattifnatth_')).toBe('hattifnatth_');
+        expect(ownerNamespace('1')).toBe('1');
+        expect(ownerNamespace('Sir Lancelot')).toBe('sir_lancelot');
+        expect(ownerNamespace('a-b.c')).toBe('a_b_c');
+    });
+
+    it('is never in a namespace the code gives a meaning of its own, nor one item files read as a comment', () => {
+        for (const reserved of ['rs', 'RS', 'dq', 'item', 'npc', 'object', 'ground', 'widget', 'player', '', ' ', '___note', '_x']) {
+            expect(ownerNamespace(reserved)).toBeNull();
+        }
+    });
+
+    it("can change: the ids stay, and the old keys, the note's too, lead to the new", () => {
+        const old: ItemAddition = { file: 'equipment/whips.json', config: {} as never };
+        const additions = ItemAdditions.from({
+            next: 20002,
+            ids: { 'rs:hennings_whip': 20000, 'rs:hennings_whip:noted': 20001 },
+            items: { 'rs:hennings_whip': old },
+        });
+        additions.rename('rs:hennings_whip', 'promises:hennings_whip', { ...old, file: 'added/promises.json', owner: 'promises' });
+        expect(additions.ids()).toEqual({ 'promises:hennings_whip': 20000, 'promises:hennings_whip:noted': 20001 });
+        expect(Object.keys(additions.all())).toEqual(['promises:hennings_whip']);
+        expect(additions.current('rs:hennings_whip')).toBe('promises:hennings_whip');
+        expect(additions.current('rs:hennings_whip:noted')).toBe('promises:hennings_whip:noted');
+        // A copy from before the rename agrees with it: its old key is read as the new.
+        additions.merge({ next: 20002, ids: { 'rs:hennings_whip': 20000 }, items: { 'rs:hennings_whip': old } });
+        expect(additions.ids()).toEqual({ 'promises:hennings_whip': 20000, 'promises:hennings_whip:noted': 20001 });
+        expect(() => additions.rename('promises:hennings_whip', 'promises:hennings_whip', old)).toThrow(/is, or was/);
+        expect(() => additions.rename('rs:abyssal_whip', 'promises:x', old)).toThrow(/not an item added live/);
+    });
+});
+
 describe('an item added live', () => {
     let items: Record<string, ItemDetails>;
     let limits: EquipmentLimits;
@@ -124,13 +161,15 @@ describe('an item added live', () => {
 
     it('is refused, with the reason, for what it cannot be', () => {
         const errors = (request: Partial<AdditionRequest>) =>
-            prepare({ key: 'rs:test_item', ...request } as AdditionRequest).errors.join(' | ');
-        expect(errors({ key: 'dq:x/y', clone: 'rs:abyssal_whip' })).toMatch(/not a new item's key/);
-        expect(errors({ key: 'rs:abyssal_whip', clone: 'rs:abyssal_whip' })).toMatch(/is, or was, an item's key/);
+            prepare({ owner: 'promises', slug: 'test_item', ...request } as AdditionRequest).errors.join(' | ');
+        expect(errors({ owner: 'rs', clone: 'rs:abyssal_whip' })).toMatch(/makes no namespace/);
+        expect(errors({ owner: 'DQ', clone: 'rs:abyssal_whip' })).toMatch(/makes no namespace/);
+        expect(errors({ owner: '_hidden', clone: 'rs:abyssal_whip' })).toMatch(/makes no namespace/);
+        expect(errors({ slug: 'whip:noted', clone: 'rs:abyssal_whip' })).toMatch(/not an item's slug/);
+        expect(errors({ slug: 'Whip', clone: 'rs:abyssal_whip' })).toMatch(/not an item's slug/);
         expect(errors({})).toMatch(/exactly one of clone/);
         expect(errors({ clone: 'rs:abyssal_whip', config: {} as never })).toMatch(/exactly one of clone/);
         expect(errors({ clone: 'rs:abyssal_whip:noted' })).toMatch(/not an item's own entry/);
-        expect(errors({ clone: 'rs:abyssal_whip', file: '../x.json' })).toMatch(/not an item file path/);
         expect(errors({ clone: 'rs:abyssal_whip', edit: { cache: { model: { inventory: MODEL_COUNT } } } })).toMatch(
             /is not one the game has/,
         );
@@ -143,20 +182,26 @@ describe('an item added live', () => {
     it('is a whole copy of its clone with the edit laid over, put in its file', () => {
         const { addition, errors } = prepare(WHIP);
         expect(errors).toEqual([]);
-        expect(addition!.file).toBe('equipment/whips.json');
+        expect(addition!.file).toBe('added/test_owner.json');
+        expect(addition!.owner).toBe('Test Owner');
+        expect(Date.parse(addition!.created!)).not.toBeNaN();
         expect(addition!.config.examine).toBe(WHIP_EDIT.examine);
         expect(addition!.config.cache?.name).toBe('Hennings whip');
         expect(addition!.config.equipment_data?.weapon_info?.special_attack?.key).toBe('rs:abyssal_whip');
-        expect(prepare({ key: 'rs:test_item', config: addition!.config }).addition!.file).toBe('added.json');
+        expect(prepare({ owner: 'promises', slug: 'test_item', config: addition!.config, by: 'the operator' }).addition).toMatchObject({
+            file: 'added/promises.json',
+            owner: 'promises',
+            by: 'the operator',
+        });
     });
 
     it('loads at its live ids, its note too, with everything its clone had but what changed', async () => {
         const { addition } = prepare(WHIP);
-        const { items: loaded } = await loadWith(WHIP.key, addition!, { 'rs:test_whip': 20000, 'rs:test_whip:noted': 20001 });
-        const whip = loaded['rs:test_whip'];
+        const { items: loaded } = await loadWith(KEY, addition!, { 'test_owner:test_whip': 20000, 'test_owner:test_whip:noted': 20001 });
+        const whip = loaded['test_owner:test_whip'];
         expect(whip.gameId).toBe(20000);
-        expect(loaded['rs:test_whip:noted'].gameId).toBe(20001);
-        expect(loaded['rs:test_whip:noted'].bankNoteId).toBe(20000);
+        expect(loaded['test_owner:test_whip:noted'].gameId).toBe(20001);
+        expect(loaded['test_owner:test_whip:noted'].bankNoteId).toBe(20000);
         expect(whip.name).toBe('Hennings whip');
         expect(whip.inventoryOptions).toEqual([null, 'Wield', 'Crack', null, 'Drop']);
         expect(whip.equipmentData.offensiveBonuses?.slash).toBe(95);
@@ -174,8 +219,11 @@ describe('an item added live', () => {
         const judge = async (edit: ItemEdit) => {
             const { addition, errors } = prepare({ ...WHIP, edit });
             expect(errors).toEqual([]);
-            const { items: loaded } = await loadWith(WHIP.key, addition!, { 'rs:test_whip': 20000, 'rs:test_whip:noted': 20001 });
-            return liveItemProblems(items['rs:abyssal_whip'], loaded['rs:test_whip'], limits, isSpecial);
+            const { items: loaded } = await loadWith(KEY, addition!, {
+                'test_owner:test_whip': 20000,
+                'test_owner:test_whip:noted': 20001,
+            });
+            return liveItemProblems(items['rs:abyssal_whip'], loaded['test_owner:test_whip'], limits, isSpecial);
         };
         expect(await judge({})).toEqual({ errors: [], warnings: [] });
         expect((await judge(WHIP_EDIT)).errors).toEqual([]);
@@ -198,8 +246,11 @@ describe('an item added live', () => {
     it('is judged on its weapon data: a style, animations and a special the game has', async () => {
         const judge = async (weapon: Record<string, unknown>) => {
             const { addition } = prepare({ ...WHIP, edit: { equipment_data: { weapon_info: weapon } } });
-            const { items: loaded } = await loadWith(WHIP.key, addition!, { 'rs:test_whip': 20000, 'rs:test_whip:noted': 20001 });
-            return liveItemProblems(items['rs:abyssal_whip'], loaded['rs:test_whip'], limits, isSpecial).errors.join(' | ');
+            const { items: loaded } = await loadWith(KEY, addition!, {
+                'test_owner:test_whip': 20000,
+                'test_owner:test_whip:noted': 20001,
+            });
+            return liveItemProblems(items['rs:abyssal_whip'], loaded['test_owner:test_whip'], limits, isSpecial).errors.join(' | ');
         };
         expect(await judge({ special_attack: { energy: 25, key: 'rs:dragon_longsword' } })).toBe('');
         expect(await judge({ special_attack: { energy: 25, key: 'rs:no_such_special' } })).toMatch(/no special attack the server has/);
@@ -211,8 +262,8 @@ describe('an item added live', () => {
 
     it('is sent as the next build encodes it once folded, and a save holding it loads the same after the fold', async () => {
         const { addition } = prepare(WHIP);
-        const ids = { 'rs:test_whip': 20000, 'rs:test_whip:noted': 20001 };
-        const { items: live } = await loadWith(WHIP.key, addition!, ids);
+        const ids = { 'test_owner:test_whip': 20000, 'test_owner:test_whip:noted': 20001 };
+        const { items: live } = await loadWith(KEY, addition!, ids);
         const identity = (byKey: Record<string, ItemDetails>): ItemIdentity => ({
             idOf: key => byKey[key]?.gameId,
             keyOf: id => Object.values(byKey).find(item => item.gameId === id)?.key,
@@ -224,7 +275,7 @@ describe('an item added live', () => {
             ],
             identity(live),
         );
-        expect(saved.map(item => item?.key)).toEqual(['rs:test_whip', 'rs:test_whip:noted']);
+        expect(saved.map(item => item?.key)).toEqual(['test_owner:test_whip', 'test_owner:test_whip:noted']);
 
         const dir = mkdtempSync(join(tmpdir(), 'runejs-fold-additions-'));
         try {
@@ -232,10 +283,10 @@ describe('an item added live', () => {
             const registryPath = join(dir, 'item-registry.json');
             cpSync('data/config/item-registry.json', registryPath);
             const additionsPath = join(dir, 'item-additions.json');
-            writeFileSync(additionsPath, JSON.stringify({ next: 20002, ids, items: { 'rs:test_whip': addition } }));
+            writeFileSync(additionsPath, JSON.stringify({ next: 20002, ids, items: { 'test_owner:test_whip': addition } }));
 
             const result = foldAdditions(new ConfigFolder(join(dir, 'items')), registryPath, additionsPath);
-            expect(result).toEqual({ folded: ids, files: ['equipment/whips.json'] });
+            expect(result).toEqual({ folded: ids, files: ['added/test_owner.json'] });
             expect(JSON.parse(readFileSync(additionsPath, 'utf8'))).toEqual({ next: 20002, ids, items: {} });
             expect(() => foldAdditions(new ConfigFolder(join(dir, 'items')), registryPath, join(dir, 'missing.json'))).toThrow(
                 /No additions file/,
@@ -246,8 +297,8 @@ describe('an item added live', () => {
             const { items: rebuilt } = await loadItemConfigurations(join(dir, 'items'), folded);
             buildCache({ sourceCacheDir: 'cache', builtCacheDir: join(dir, 'build'), items: rebuilt, registry: folded });
             const group = Js5Store.open(join(dir, 'build')).groupFiles(2, 10);
-            expect(group.get(20000)!.equals(encodeDynamicItem(live['rs:test_whip']))).toBe(true);
-            expect(group.get(20001)!.equals(encodeDynamicItem(live['rs:test_whip:noted']))).toBe(true);
+            expect(group.get(20000)!.equals(encodeDynamicItem(live['test_owner:test_whip']))).toBe(true);
+            expect(group.get(20001)!.equals(encodeDynamicItem(live['test_owner:test_whip:noted']))).toBe(true);
 
             const unmapped: never[] = [];
             const loadedAfter = fromSavedItems(saved, 'inventory', identity(rebuilt), unmapped);

@@ -42,7 +42,7 @@ describe('live edits to static items', () => {
 
     it('are refused for what cannot change live, with the reason', () => {
         const problems = (key: string, edit: ItemEdit) => editProblems(key, edit, items, 70000).join(' | ');
-        expect(problems('dq:x/y', {})).toMatch(/not a static item/);
+        expect(problems('dq:x/y', {})).toMatch(/is a quest item/);
         expect(problems('rs:bronze_dagger:noted', {})).toMatch(/made from another item/);
         expect(problems('rs:no_such_thing', {})).toMatch(/not an item/);
         expect(problems('rs:bronze_dagger', { cache: { noted: false } } as never)).toMatch(/noting/);

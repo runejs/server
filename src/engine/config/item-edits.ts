@@ -3,7 +3,7 @@ import { dirname } from 'path';
 import type { ItemDetails } from '@engine/config/item-config';
 
 /**
- * Live edits to static (`rs:`) items: what an operator or the keeper changes on a running server, kept beside the
+ * Live edits to static items (`rs:`, and items added live, `<owner>:`): what an operator or the keeper changes on a running server, kept beside the
  * quest canon (`item-edits.json`) so it survives a restart and comes back to git with `canon.sh pull`, where
  * `items fold-edits` writes it into data/config/items. An edit is laid over the item's config as it is loaded, so the
  * server, and the definition sent to clients, are what a build from the folded files gives. The built cache itself
@@ -79,8 +79,8 @@ export const modelProblems = (cache: { model?: object; wear?: object } | undefin
 /** What is wrong with an edit, before anything is applied. */
 export const editProblems = (key: string, edit: ItemEdit, items: Record<string, ItemDetails>, modelCount: number): string[] => {
     const problems: string[] = [];
-    if (!key.startsWith('rs:')) {
-        problems.push(`${key} is not a static item (rs:); a quest item is changed with dq_item`);
+    if (key.startsWith('dq:')) {
+        problems.push(`${key} is a quest item; a quest item is changed with dq_item`);
     } else if (/:noted$|:stack_\d+$/.test(key)) {
         problems.push(`${key} is made from another item; edit that one`);
     } else if (!items[key]) {
@@ -137,6 +137,15 @@ export class ItemEdits {
     public set(key: string, edit: ItemEdit): void {
         this.edits[key] = overlayConfig(this.edits[key] ?? {}, edit);
         this.save();
+    }
+
+    /** Moves a key's edit to the key its item now has (a renamed live item). */
+    public rename(from: string, to: string): void {
+        if (from in this.edits) {
+            this.edits[to] = this.edits[from];
+            delete this.edits[from];
+            this.save();
+        }
     }
 
     /** Drops a key's edit: the item goes back to its committed config. */
