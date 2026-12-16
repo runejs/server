@@ -240,6 +240,10 @@ export interface ClientMusic {
     playerStarted: boolean;
     playing: boolean;
     recording: string | null;
+    /** Where the game's soundbank came from, when the client plays through it; null for the system's receiver. */
+    soundbank: string | null;
+    /** General MIDI programs the soundbank lacks and the ones played instead, as "from=to". */
+    standIns: string[];
     /** The last song (archive 6) or jingle (archive 11) the player loaded, as the client's cache gave it. */
     loaded: { archive: number; group: number; bytes: number; crc: number; loop: boolean } | null;
 }

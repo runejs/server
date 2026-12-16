@@ -46,6 +46,8 @@ export interface SceneOptions {
      * Java's software synthesizer, headless, and records what it plays at the pace of the wall clock.
      */
     musicRecording?: string;
+    /** The game's soundbank (an SF2 file) for that client to play its music with, instead of the system's. */
+    soundbank?: string;
 }
 
 export type { PlayerPlacement } from './save';
@@ -256,7 +258,12 @@ export class Scene {
             password: HARNESS_PASSWORD,
             music: musicRecording !== undefined,
         });
-        return ClientProcess.launch({ configPath, log: this.options.log, musicRecording });
+        return ClientProcess.launch({
+            configPath,
+            log: this.options.log,
+            musicRecording,
+            soundbank: musicRecording ? this.options.soundbank : undefined,
+        });
     }
 
     /**

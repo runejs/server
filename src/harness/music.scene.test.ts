@@ -209,3 +209,60 @@ describe('boss music when the player dies', () => {
         expect(afterRelog.song).toBe(areaAfterDeath);
     });
 });
+
+/**
+ * The game's soundbank in the client's own synthesizer: set RUNEJS_MUSIC_SOUNDBANK to the SF2 (the operator's copy;
+ * it is Jagex material and never in the repository). The client plays Lightwalk and the theme through it, with the
+ * programs the soundbank lacks played by stand-ins, and what it plays has sound.
+ */
+const soundbank = process.env.RUNEJS_MUSIC_SOUNDBANK;
+(soundbank ? describe : describe.skip)('music through the game soundbank', () => {
+    const KEEP = { x: 2758, y: 3402 };
+    const recordingDir = mkdtempSync(join(tmpdir(), 'runejs-soundbank-'));
+    const recording = join(recordingDir, 'soundbank.wav');
+    const keep = process.env.RUNEJS_SOUNDBANK_KEEP_RECORDING;
+
+    let scene: Scene;
+    let atTheKeep: ClientMusic;
+    let inTheFight: ClientMusic;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 437, musicRecording: recording, soundbank });
+        scene.placePlayer({ at: KEEP, skills: { attack: 60, strength: 60, defence: 99, hitpoints: 99 } });
+        const { player, time } = await scene.begin();
+        await time.advance(5);
+        atTheKeep = await player.music();
+        const starting = startBossFight(scene.world.findPlayer(scene.username)!, 'boss:sir_mordred');
+        for (let tick = 0; tick < 14; tick++) {
+            await time.advance(1);
+        }
+        await starting;
+        inTheFight = await player.music();
+    }, 600_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+        if (keep) {
+            copyFileSync(recording, keep);
+        }
+        rmSync(recordingDir, { recursive: true, force: true });
+    });
+
+    it('plays through the soundbank, with stand-ins for what it lacks', () => {
+        expect(atTheKeep.soundbank).toBe(resolve(soundbank!));
+        expect(atTheKeep.standIns).toEqual(['49=48', '84=81', '110=40']);
+        expect(atTheKeep.song).toBe(74);
+        expect(atTheKeep.playing).toBe(true);
+    });
+
+    it("plays the boss's theme through it", () => {
+        expect(inTheFight.song).toBe(findSong('promises:mars_bringer_of_war')!.id);
+        expect(inTheFight.playing).toBe(true);
+    });
+
+    it('makes a sound', () => {
+        const wav = readFileSync(recording);
+        const samples = new Int16Array(wav.buffer, wav.byteOffset + 44, Math.floor((wav.length - 44) / 2));
+        expect(samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0)).toBeGreaterThan(1000);
+    });
+});

@@ -37,15 +37,18 @@ PROGRAMS = {
     TIMP: 47,  # Timpani
     HARP: 46,  # Orchestral Harp: Holst's harps
 }
-LEVELS = {GTR_TREM: 96, GTR_RING: 84, BASS: 104, LOWBRASS: 100, HORNS: 88, CHOIR: 80, ORGAN: 66, PIZZ: 92, TIMP: 104,
-          DRUMS: 110, HARP: 84}
-# Channel volume scale, so the theme sits as loud as the game's own fight music (attack1-6) through the client
-MASTER = 0.79
+# Channel levels, balanced through the game's soundbank (OSRS patches, see the client's MusicSoundbank): guitars and
+# drums in front, pads behind
+LEVELS = {GTR_TREM: 113, GTR_RING: 112, BASS: 105, LOWBRASS: 113, HORNS: 88, CHOIR: 85, ORGAN: 79, PIZZ: 105, TIMP: 104,
+          DRUMS: 133, HARP: 84}
+# Channel volume scale, so the theme sits about as loud as the game's own fight music (attack1-6) through the client
+MASTER = 0.86
 PANS = {GTR_TREM: 22, GTR_RING: 106, BASS: 64, LOWBRASS: 58, HORNS: 72, CHOIR: 64, ORGAN: 64, PIZZ: 44, TIMP: 64,
         DRUMS: 64, HARP: 84}
 
 # Drum notes (GM)
-KICK, SNARE, CRASH, RIDE, CHINA, TOM_LO, TOM_MID, TOM_HI, HAT = 36, 38, 49, 51, 52, 41, 45, 48, 42
+# (key 47 for the middle tom: the game's soundbank, made from OSRS's kit, has no low tom 45 or high tom 50)
+KICK, SNARE, CRASH, RIDE, CHINA, TOM_LO, TOM_MID, TOM_HI, HAT = 36, 38, 49, 51, 52, 41, 47, 48, 42
 
 # MIDI notes
 def n(name, octave):

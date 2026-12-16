@@ -45,6 +45,8 @@ export interface ClientProcessOptions {
      * having no music player at all, as a headless client otherwise has.
      */
     musicRecording?: string;
+    /** The game's soundbank (an SF2 file) for the client's synthesizer to play the music with. */
+    soundbank?: string;
 }
 
 export class ClientProtocolError extends Error {}
@@ -79,6 +81,7 @@ export class ClientProcess {
                 // The music recorder opens the software synthesizer as a stream, through an interface Java keeps private
                 '--add-exports=java.desktop/com.sun.media.sound=ALL-UNNAMED',
                 ...(options.musicRecording ? [`-Drunejs.music.record=${resolve(options.musicRecording)}`] : []),
+                ...(options.soundbank ? [`-Drunejs.music.soundbank=${resolve(options.soundbank)}`] : []),
                 '-cp',
                 jar,
                 'org.runejs.harness.HarnessMain',
