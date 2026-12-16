@@ -26,6 +26,23 @@ describe('the JS5 store', () => {
         expect(indexIds.length).toBeGreaterThan(10);
     });
 
+    it("writes a group's files at their own ids, gaps and all, and reads them back so", () => {
+        const copy = Js5Store.open(SOURCE);
+        const files = new Map([
+            [0, Buffer.from('first')],
+            [2, Buffer.from('third')],
+            [5, Buffer.from('sixth')],
+        ]);
+        copy.replaceGroup(0, 1400, files, 1, 2);
+        expect(
+            copy
+                .referenceTable(0)
+                .groups.get(1400)!
+                .children.map(child => child.id),
+        ).toEqual([0, 2, 5]);
+        expect(copy.groupFiles(0, 1400)).toEqual(files);
+    });
+
     it('re-encodes every reference table byte for byte', () => {
         for (const id of indexIds) {
             const { data } = decodeContainer(store.read(255, id)!);

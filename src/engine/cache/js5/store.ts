@@ -88,19 +88,22 @@ export class Js5Store {
     }
 
     /**
-     * Replaces (or adds) a group with files 0 to n-1, wrapped and compressed as given, and rewrites the index's reference
+     * Replaces (or adds) a group with files 0 to n-1 (or a map's, at their own ids), wrapped and compressed as given, and rewrites the index's reference
      * table (same compression as before) with the group's new CRC, version and child list.
      * @returns The CRC the reference table now holds for the group.
      */
     public replaceGroup(
         indexId: number,
         groupId: number,
-        files: Buffer[],
+        files: Buffer[] | Map<number, Buffer>,
         version: number,
         compression: Compression,
         options: { nameHash?: number } = {},
     ): number {
-        const container = encodeContainer(encodeGroupFiles(files), compression, version);
+        // A list is files 0 to n-1; a map keeps each file's own id (a frame group's frames), in id order.
+        const ids = Array.isArray(files) ? files.map((_, id) => id) : [...files.keys()].sort((a, b) => a - b);
+        const contents = Array.isArray(files) ? files : ids.map(id => (files as Map<number, Buffer>).get(id)!);
+        const container = encodeContainer(encodeGroupFiles(contents), compression, version);
         const crc = containerCrc(container, true);
         this.writeFile(indexId, groupId, container);
 
@@ -114,7 +117,7 @@ export class Js5Store {
             nameHash: options.nameHash ?? old?.nameHash,
             crc,
             version,
-            children: files.map((_, id) => ({ id, nameHash: old?.children[id]?.nameHash })),
+            children: ids.map(id => ({ id, nameHash: old?.children.find(child => child.id === id)?.nameHash })),
         });
         this.writeFile(META_INDEX, indexId, encodeContainer(encodeReferenceTable(table), tableCompression));
         return crc;
