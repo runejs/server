@@ -44,7 +44,7 @@ export interface HarnessWorldOptions {
      */
     builtCacheDir?: string;
     /**
-     * The server config's `modsDir`: a folder of mods to load. Unset: the checkout's `mods/`, which has none. A world
+     * The server config's `modsDir`: a folder of mods to load. Unset: the checkout's `mods/` (promises, the Mordred theme). A world
      * with mods that add items should also have a `dataDir` and a `builtCacheDir` of its own.
      */
     modsDir?: string;

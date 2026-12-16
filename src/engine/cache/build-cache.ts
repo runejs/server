@@ -28,7 +28,7 @@ export interface BuildCacheOptions {
     builtCacheDir: string;
     items: { [key: string]: ItemDetails };
     registry: ItemRegistry;
-    /** Songs and jingles added to the cache (data/music/songs.json), each a standard MIDI file at its own id. */
+    /** Songs and jingles added to the cache (data/music/songs.json and mods' cache/music), each a MIDI file at its own id. */
     songs?: BuiltSong[];
     /**
      * The game's soundbank (an SF2, from the server config's `soundbankPath`), served as archive 13 for the client's

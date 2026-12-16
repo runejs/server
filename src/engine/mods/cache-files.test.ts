@@ -1,11 +1,11 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { frameFramemap } from '@engine/cache/rewriters';
 import { SequenceDefinition, encodeSequenceFile } from '@engine/cache/sequence-codec';
 import { type CacheKind, KindRegistry } from '@engine/config/kind-registries';
 import { numberModCacheFiles, readModCacheFiles } from './cache-files';
-import type { Mod } from './manifest';
+import { type Mod, ModError } from './manifest';
 
 /** A mod's raw files as GWD's will come: source numbers past ours where they are free, and two that clash. */
 describe("a mod's raw cache files", () => {
@@ -15,6 +15,8 @@ describe("a mod's raw cache files", () => {
         frames: new KindRegistry('frames'),
         framemaps: new KindRegistry('framemaps'),
         sequences: new KindRegistry('sequences'),
+        songs: new KindRegistry('songs'),
+        jingles: new KindRegistry('jingles'),
     });
 
     beforeEach(() => {
@@ -73,5 +75,28 @@ describe("a mod's raw cache files", () => {
 
     it('is nothing for a mod without a cache folder', () => {
         expect(readModCacheFiles({ ...mod(), dir: join(dir, 'none') })).toBeNull();
+    });
+
+    it('number its songs and jingles in their archives, keeping a free source number, and refuse an unlisted file', () => {
+        const music = join(dir, 'gwd', 'cache', 'music');
+        mkdirSync(music, { recursive: true });
+        writeFileSync(join(music, 'armadyl_theme.mid'), Buffer.from('MThd'));
+        writeFileSync(join(music, 'victory.mid'), Buffer.from('MThd'));
+        writeFileSync(
+            join(music, 'songs.json'),
+            JSON.stringify({
+                armadyl_theme: { name: 'Armadyl Alliance', archive: 'song' },
+                victory: { name: 'Victory', archive: 'jingle' },
+            }),
+        );
+        const numbers = JSON.parse(readFileSync(join(dir, 'gwd', 'cache', 'numbers.json'), 'utf8'));
+        writeFileSync(join(dir, 'gwd', 'cache', 'numbers.json'), JSON.stringify({ ...numbers, songs: { armadyl_theme: 700 } }));
+        const numbered = numberModCacheFiles([readModCacheFiles(mod())!], registries());
+        expect(numbered.songs).toEqual([
+            { key: 'gwd:armadyl_theme', name: 'Armadyl Alliance', archive: 'song', id: 700, file: join(music, 'armadyl_theme.mid') },
+            { key: 'gwd:victory', name: 'Victory', archive: 'jingle', id: 234, file: join(music, 'victory.mid') },
+        ]);
+        writeFileSync(join(music, 'stray.mid'), Buffer.from('MThd'));
+        expect(() => readModCacheFiles(mod())).toThrow(ModError);
     });
 });

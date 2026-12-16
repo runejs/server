@@ -114,7 +114,7 @@ describeWithCache('buildCache', () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-music-'));
         try {
             const fresh = new ItemRegistry(registry.toJSON());
-            const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
+            const midi = readFileSync(resolve('mods/promises/cache/music/mars_bringer_of_war.mid'));
             const jingle = Js5Store.open(cacheDir).groupFiles(11, 12).get(0)!;
             const songs = [
                 { key: 'test:song', archive: 'song' as const, id: 700, name: 'Bringer of War', midi },
@@ -154,7 +154,7 @@ describeWithCache('buildCache', () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-clash-'));
         try {
             const fresh = new ItemRegistry(registry.toJSON());
-            const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
+            const midi = readFileSync(resolve('mods/promises/cache/music/mars_bringer_of_war.mid'));
             const build = (song: { archive: 'song' | 'jingle'; id: number; name: string }) => () =>
                 buildCache({
                     sourceCacheDir: cacheDir,
@@ -303,6 +303,7 @@ describeWithCache('buildCache', () => {
                     ],
                 ]),
                 sequences: new Map([[7016, walk]]),
+                songs: [],
                 bytes: { gwd: 10 },
             };
             const fresh = () => new ItemRegistry(registry.toJSON());
@@ -353,7 +354,14 @@ describeWithCache('buildCache', () => {
                 JSON.parse(readFileSync(resolve('data/config/registry/sequences.json'), 'utf8')),
             );
             const walk = Object.assign(new SequenceDefinition(), { gameId: 5108, frames: [{ length: 4, frame: 1341 * 65536 + 3 }] });
-            const groups = { models: new Map(), framemaps: new Map(), frames: new Map(), sequences: new Map([[5108, walk]]), bytes: {} };
+            const groups = {
+                models: new Map(),
+                framemaps: new Map(),
+                frames: new Map(),
+                sequences: new Map([[5108, walk]]),
+                songs: [],
+                bytes: {},
+            };
             buildCache({
                 sourceCacheDir: cacheDir,
                 builtCacheDir: dir,

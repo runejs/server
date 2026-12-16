@@ -1,0 +1,7 @@
+{
+    "namespace": "promises",
+    "description": "The Promises quest line's own: Sir Mordred's boss theme",
+    "version": "1.0.0",
+    "author": "rune-js-music",
+    "includes": { "configs": true, "hooks": false, "cache": true }
+}

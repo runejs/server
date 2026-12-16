@@ -2,11 +2,11 @@ import { join } from 'path';
 import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRules, readRegistryData } from '@engine/config/key-registry';
 
 /**
- * The registries of the cache kinds a mod brings as raw files (MODS-PLAN.md 4.1): models, frame groups, framemaps and
- * sequences. The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its
+ * The registries of the cache kinds a mod brings as raw files (MODS-PLAN.md 4.1): models, frame groups, framemaps,
+ * sequences, and songs and jingles (archives 6 and 11). The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its
  * namespace and numbered from the source's number where it is free, else the counter's next above the 435's.
  */
-export type CacheKind = 'models' | 'frames' | 'framemaps' | 'sequences';
+export type CacheKind = 'models' | 'frames' | 'framemaps' | 'sequences' | 'songs' | 'jingles';
 
 interface KindRules {
     /** What the 435 cache has: 0 to this, less one. */
@@ -22,6 +22,9 @@ export const CACHE_KINDS: Record<CacheKind, KindRules> = {
     frames: { native: 1341, end: 65536, prefix: 'rs:frames/' },
     framemaps: { native: 1202, end: 65536, prefix: 'rs:framemap/' },
     sequences: { native: 5108, end: 65536, prefix: 'rs:sequence/' },
+    // The game's songs and jingles are keyed by name (song-registry), so their prefixes name nothing a config uses
+    songs: { native: 647, end: 65536, prefix: 'rs:song/' },
+    jingles: { native: 234, end: 65536, prefix: 'rs:jingle/' },
 };
 
 const rules = (kind: CacheKind): RegistryRules<CacheKind> => ({
