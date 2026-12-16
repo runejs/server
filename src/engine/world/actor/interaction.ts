@@ -47,9 +47,15 @@ export interface InteractionRequest {
     pursuit?: 'route' | 'direct';
     /**
      * Whether arriving delays the actor for a tick when they moved on the way, which is what lines an
-     * action's animation up with the last step. Defaults to true; doors, ladders and combat pass false.
+     * action's animation up with the last step. Defaults to true; combat passes false.
      */
     arriveDelay?: boolean;
+    /**
+     * How many ticks the arrive delay lasts. Defaults to one: 2004Scape's engine uses scenery no sooner than the
+     * tick after the player's last step. Two when the object's own script waits the arrive delay as well
+     * (p_arrivedelay), as ladders and some staircases do.
+     */
+    arriveDelayTicks?: number;
     /**
      * Whether the interaction stays after acting, following the target and acting again every tick the actor
      * is within reach. Combat is the repeating interaction: the swing is decided each tick by the attack timer.
@@ -63,7 +69,13 @@ export interface InteractionRequest {
  */
 export type InteractionOutcome = void | boolean;
 
-type ActiveInteraction = InteractionRequest & { distance: number; arriveDelay: boolean; repeat: boolean; pursuit: 'route' | 'direct' };
+type ActiveInteraction = InteractionRequest & {
+    distance: number;
+    arriveDelay: boolean;
+    arriveDelayTicks: number;
+    repeat: boolean;
+    pursuit: 'route' | 'direct';
+};
 
 /**
  * How many ticks an interaction with a moving target may spend not moving and not in reach before it is given up.
@@ -124,6 +136,7 @@ export class Interaction {
         this.current = {
             distance: 1,
             arriveDelay: true,
+            arriveDelayTicks: 1,
             repeat: false,
             pursuit: 'route',
             ...request,
@@ -221,7 +234,7 @@ export class Interaction {
         const tick = this.actor.tickQueue.currentTick;
         const movedRecently = tick - this.lastMovedTick <= 1;
         if (arriving && current.arriveDelay && movedRecently) {
-            this.actor.delayManager.applyArriveDelay().then(() => this.run(current));
+            this.actor.delayManager.applyArriveDelay(current.arriveDelayTicks).then(() => this.run(current));
         } else {
             this.run(current);
         }

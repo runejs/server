@@ -17,9 +17,13 @@ export interface ObjectInteractionActionHook extends ActionHook<ObjectInteractio
     options: string | string[];
     // Whether or not the player needs to walk to this object before performing the action.
     walkTo: boolean;
-    // Whether arriving delays the player for a tick, to line the action up with the last step. Defaults to true;
-    // doors and ladders decline it, since the player is meant to pass straight through.
+    // Whether arriving delays the player for a tick, to line the action up with the last step. Defaults to true,
+    // as 2004Scape's engine has it: scenery is used no sooner than the tick after the player's last step, walking
+    // or running, doors and staircases included.
     arriveDelay?: boolean;
+    // Whether the object's own script waits the arrive delay on top of that (2004Scape's p_arrivedelay): a player
+    // who walked up is held a second tick. Ladders, Keep Le Faye's staircases and the locked doors do.
+    scriptArriveDelay?: boolean;
     // [optional] The tile, or tiles, of the object this hook is for. A hook pinned to the object's tile replaces the
     // hooks for that object id in general, so content can give one bookcase or chest its own behaviour.
     at?: TileCoords | TileCoords[];
@@ -127,6 +131,7 @@ const objectInteractionActionPipe = (
         player.interact({
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
             arriveDelay: walkToPlugins.every(plugin => plugin.arriveDelay !== false),
+            arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
             run: () => {
                 for (const plugin of walkToPlugins) {
                     plugin.handler?.({ player, object: landscapeObject, objectConfig, position, option, cacheOriginal });
