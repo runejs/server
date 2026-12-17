@@ -1,5 +1,5 @@
 import type { DynamicItemDeclaration } from '@engine/config/dynamic-items';
-import { cutsceneProblems, isActorStep } from '@engine/world/actor/player/cutscene/problems';
+import { cutsceneProblems, isActorStep, stageLevel } from '@engine/world/actor/player/cutscene/problems';
 import { type Beat, type Condition, type Effect, type QuestCutscene, type Trigger, type World, isOwnItem } from './schema';
 import type { DynamicQuest } from './store';
 
@@ -518,9 +518,12 @@ const checkCutsceneIds = (
     error: (where: string, message: string) => void,
     checkItem: (where: string, ref: string) => void,
 ): void => {
-    const level = cutscene.stage === 'shared' ? 0 : (cutscene.stage.around.level ?? 0);
+    // The floor the runner puts a tile without a level on. A shared stage that names none is a problem already
+    // reported, and its tiles' floors are unknown, so they are not checked here
+    const level = stageLevel(cutscene);
     const floor = (where: string, tile: { x: number; y: number; level?: number } | undefined) => {
-        if (tile && catalog.standable && !catalog.standable({ x: tile.x, y: tile.y, level: tile.level ?? level })) {
+        const onFloor = tile?.level ?? level;
+        if (tile && onFloor !== null && catalog.standable && !catalog.standable({ x: tile.x, y: tile.y, level: onFloor })) {
             error(where, `${tile.x},${tile.y} is not open floor`);
         }
     };
@@ -573,8 +576,9 @@ const checkCutsceneIds = (
             if ('animate' in change) {
                 animation(`${where}.object.animate`, change.animate.anim);
             }
-            const at = { x: target.at.x, y: target.at.y, level: target.at.level ?? level };
-            if (!added.has(key(target.id, at)) && catalog.objectOn && !catalog.objectOn(target.id, at)) {
+            const onFloor = target.at.level ?? level;
+            const at = { x: target.at.x, y: target.at.y, level: onFloor ?? 0 };
+            if (onFloor !== null && !added.has(key(target.id, at)) && catalog.objectOn && !catalog.objectOn(target.id, at)) {
                 error(`${where}.object`, `no object ${target.id} at ${at.x},${at.y},${at.level}`);
             }
             if ('remove' in change) {

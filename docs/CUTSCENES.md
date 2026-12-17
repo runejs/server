@@ -155,8 +155,8 @@ A cutscene is one JSON object. Every object in the format is strict: a field not
   `player` always means the player watching; no actor may be called that.
 - A **config key** (NPCs, items) is an `rs:` key: `^rs:[A-Za-z0-9_:]+$`, such as `rs:white_knight`.
 - A **tile** is `{ "x": int, "y": int, "level"?: int }` in world coordinates. `x` and `y` are 0 or more; `level`
-  is 0 to 3 and defaults to the stage's floor: `around.level` (0 when absent) on a private stage, the floor the
-  player is on when the cutscene starts on a shared stage.
+  is 0 to 3 and defaults to the stage's floor: `around.level` (0 when absent) on a private stage, `player.at.level`
+  on a shared stage, which must give it. The runner and the checks use the same floor.
 - A **direction** is one of `NORTH`, `SOUTH`, `EAST`, `WEST`, `NORTHEAST`, `NORTHWEST`, `SOUTHEAST`,
   `SOUTHWEST`.
 - An **actor reference** is an actor's name or `player`.
@@ -410,20 +410,23 @@ Each problem is reported as `"<where>: <what>"`, `where` a path such as `steps.3
 | ------- | ----- |
 | An actor is named `player`. | `actors.player` |
 | A shared-stage cutscene has no `player.at`. | `player.at` |
+| A shared-stage cutscene's `player.at` has no `level`. | `player.at.level` |
+| An actor's `enters` is at or past the cutscene's length: it would never come on. | `actors.<name>.enters` |
 | A tile is off a private stage: `player.at`, an actor's `at`, a step's `teleport`, `exactMove.to`, any `walk` or `run` tile, an `object`'s tile, a `groundItem`'s tile, a `spotAnim`'s tile, a `projectile`'s tile end. A tile on another floor than the stage's is off it. | the field |
 | A step's `at` is below the step before it: steps are listed in the order they play. | `steps.<n>` |
 | A step's `at` is not below the cutscene's length. | `steps.<n>` |
 | A camera target is more than 32 tiles from the stage's middle. | `steps.<n>.camera` |
-| A dialogue line's `actor` is not a declared actor (or is `player`). | `steps.<n>.dialogue.<line>` |
-| A projectile end names an actor that is not declared. | `steps.<n>.projectile` |
-| An actor step names an actor that is not declared. | `steps.<n>` |
-| An actor step comes before the actor's `enters` tick. | `steps.<n>` |
-| An actor step comes after the actor was despawned. | `steps.<n>` |
+| A dialogue line's `actor` is not on stage at the step's tick (see below), or is `player`. | `steps.<n>.dialogue.<line>` |
+| A projectile end names an actor that is not on stage at the step's tick. | `steps.<n>.projectile` |
+| An actor step's actor is not on stage at its tick. | `steps.<n>` |
 | The player is transformed or despawned. | `steps.<n>` |
 | An NPC is given an `exactMove`. | `steps.<n>.exactMove` |
-| A `face` names an actor that is not declared. | `steps.<n>.face` |
+| A `face` names an actor that is not on stage at the step's tick. | `steps.<n>.face` |
 | A walk or run's `ticks` is fewer than its distance needs. | `steps.<n>.ticks` |
 | A walk or run is still going when the cutscene ends. | `steps.<n>` |
+
+An actor is **on stage** at a tick when it is declared (or is `player`), its `enters` is not after the tick, and no
+earlier step (in list order, the same tick included) has despawned it. The message says which of the three failed.
 
 Walks are measured from where the actor stands at that point in the steps: its `at`, then each `teleport`,
 `exactMove` and walk in turn. The player's walks are measured only when `player.at` is given.
@@ -449,7 +452,8 @@ A cutscene that no beat plays is a warning, not an error.
 
 The offline validate command has no world loaded: it skips the open-floor checks and trusts that removed and
 animated objects stand where the cutscene says. Without the cache it also skips the object, animation and spot
-animation ids. On a shared stage these checks take a tile without `level` to be on floor 0.
+animation ids. A tile without `level` is checked on the stage's floor, as the runner plays it; on a shared stage
+without `player.at.level` (itself a problem) such tiles are not checked.
 
 ## Cutscenes in quests
 

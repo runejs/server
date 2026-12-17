@@ -26,6 +26,14 @@ export const stageBounds = (cutscene: Cutscene): Area | null => {
     };
 };
 
+/**
+ * The floor a tile without a `level` is on: a private stage's `around` floor (0 when it has none), and on a shared
+ * stage the floor of `player.at`, which a shared stage must name (see `cutsceneProblems`). Null for a shared stage
+ * that does not, which only a cutscene with problems has.
+ */
+export const stageLevel = (cutscene: Pick<Cutscene, 'stage' | 'player'>): number | null =>
+    cutscene.stage === 'shared' ? (cutscene.player?.at?.level ?? null) : (cutscene.stage.around.level ?? 0);
+
 /** The tick the cutscene ends on. */
 export const cutsceneLength = (cutscene: Cutscene): number => cutscene.length ?? Math.max(...cutscene.steps.map(step => step.at)) + 1;
 
@@ -52,6 +60,14 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
     if (cutscene.stage === 'shared' && cutscene.player?.at === undefined) {
         // Without a starting tile the camera's reach has nothing to be measured from
         problem('player.at', 'a shared-stage cutscene says where the player stands');
+    } else if (cutscene.stage === 'shared' && cutscene.player?.at?.level === undefined) {
+        // The floor its tiles are on: without it the game and its checks could put them on different floors
+        problem('player.at.level', 'a shared-stage cutscene names the floor it plays on: give player.at a level');
+    }
+    for (const [name, actor] of Object.entries(actors)) {
+        if (actor.enters !== undefined && actor.enters >= length) {
+            problem(`actors.${name}.enters`, `${name} would enter on tick ${actor.enters}, but the cutscene ends on tick ${length}`);
+        }
     }
 
     const onStage = (where: string, tile: Tile) => {
@@ -76,6 +92,20 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
     }
     const gone = new Set<string>();
     const known = (ref: string) => ref === PLAYER || ref in actors;
+    /** Why an actor is not on stage at a tick of the steps played so far, or null when it is. */
+    const absent = (ref: string, tick: number): string | null => {
+        if (!known(ref)) {
+            return `${ref} is not an actor on stage`;
+        }
+        const enters = ref === PLAYER ? undefined : actors[ref].enters;
+        if (enters !== undefined && tick < enters) {
+            return `${ref} enters on tick ${enters}, after this step`;
+        }
+        if (gone.has(ref)) {
+            return `${ref} has already left the stage`;
+        }
+        return null;
+    };
 
     let lastTick = 0;
     cutscene.steps.forEach((step, index) => {
@@ -101,8 +131,12 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
         }
         if ('dialogue' in step) {
             step.dialogue.forEach((line, lineIndex) => {
-                if (line.actor !== undefined && (!known(line.actor) || line.actor === PLAYER)) {
-                    problem(`${where}.dialogue.${lineIndex}`, `${line.actor} is not an actor on stage`);
+                if (line.actor === undefined) {
+                    return;
+                }
+                const why = line.actor === PLAYER ? `${line.actor} is not an actor on stage` : absent(line.actor, step.at);
+                if (why) {
+                    problem(`${where}.dialogue.${lineIndex}`, why);
                 }
             });
         }
@@ -113,8 +147,9 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
         if ('projectile' in step) {
             for (const end of [step.projectile.from, step.projectile.to]) {
                 if (typeof end === 'string') {
-                    if (!known(end)) {
-                        problem(`${where}.projectile`, `${end} is not an actor on stage`);
+                    const why = absent(end, step.at);
+                    if (why) {
+                        problem(`${where}.projectile`, why);
                     }
                 } else {
                     onStage(`${where}.projectile`, end);
@@ -131,16 +166,12 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
 
     function checkActorStep(step: ActorStep, where: string): void {
         const ref = step.actor;
-        if (!known(ref)) {
-            problem(where, `${ref} is not an actor on stage`);
-            return;
-        }
-        const declared = ref === PLAYER ? undefined : actors[ref];
-        if (declared?.enters !== undefined && step.at < declared.enters) {
-            problem(where, `${ref} enters on tick ${declared.enters}, after this step`);
-        }
-        if (gone.has(ref)) {
-            problem(where, `${ref} has already left the stage`);
+        const why = absent(ref, step.at);
+        if (why) {
+            problem(where, why);
+            if (!known(ref)) {
+                return;
+            }
         }
         if (ref === PLAYER && (step.transform !== undefined || step.despawn !== undefined)) {
             problem(where, 'the player cannot be transformed or taken off the stage');
@@ -152,8 +183,11 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
             onStage(`${where}.exactMove`, step.exactMove.to);
             position.set(ref, step.exactMove.to);
         }
-        if (typeof step.face === 'string' && !known(step.face)) {
-            problem(`${where}.face`, `${step.face} is not an actor on stage`);
+        if (typeof step.face === 'string') {
+            const target = absent(step.face, step.at);
+            if (target) {
+                problem(`${where}.face`, target);
+            }
         }
         if (step.teleport) {
             onStage(`${where}.teleport`, step.teleport);
