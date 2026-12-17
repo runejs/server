@@ -1,0 +1,83 @@
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join, relative } from 'path';
+import { decodeSequenceFile } from '@engine/cache/sequence-codec';
+import { runImport } from './cli';
+import { slugOf } from './importer';
+
+const sourceDir = process.env.RUNEJS_IMPORT_SOURCE;
+const describeWithSource = sourceDir ? describe : describe.skip;
+
+describe('import naming', () => {
+    it('makes a slug of a name, and none of an empty one or "null"', () => {
+        expect(slugOf('General Graardor')).toBe('general_graardor');
+        expect(slugOf("Sergeant Strongstack's  axe!")).toBe('sergeant_strongstack_s_axe');
+        expect(slugOf('null')).toBeNull();
+        expect(slugOf('')).toBeNull();
+        expect(slugOf(null)).toBeNull();
+    });
+});
+
+describeWithSource('the importer, from OSRS 26', () => {
+    const selection = { squares: ['44_83'], npcs: [6458] };
+    const tree = (dir: string): Map<string, Buffer> => {
+        const files = new Map<string, Buffer>();
+        const walk = (at: string) => {
+            for (const name of readdirSync(at).sort()) {
+                const path = join(at, name);
+                statSync(path).isDirectory() ? walk(path) : files.set(relative(dir, path), readFileSync(path));
+            }
+        };
+        walk(dir);
+        return files;
+    };
+    const options = (modsDir: string) => ({
+        sourceDir: sourceDir!,
+        sourceName: 'openrs2:352',
+        namespace: 'gwd',
+        selection,
+        modsDir,
+        dataDir: 'data',
+        cacheDir: 'cache',
+    });
+
+    it('writes the same bytes every time, and its sequences decode in the newer format', () => {
+        const first = mkdtempSync(join(tmpdir(), 'import-a-'));
+        const second = mkdtempSync(join(tmpdir(), 'import-b-'));
+        try {
+            runImport(options(first), true);
+            runImport(options(second), true);
+            // and once more over the first, as a re-import does
+            runImport(options(first), true);
+            const a = tree(first);
+            const b = tree(second);
+            expect([...a.keys()]).toEqual([...b.keys()]);
+            expect([...a].filter(([path, bytes]) => !b.get(path)!.equals(bytes)).map(([path]) => path)).toEqual([]);
+            const sequences = [...a].filter(([path]) => path.startsWith('gwd/cache/sequences/'));
+            expect(sequences.length).toBeGreaterThan(0);
+            for (const [, file] of sequences) {
+                decodeSequenceFile(0, file, 'newer');
+            }
+            const provenance = JSON.parse(a.get('gwd/imported.json')!.toString());
+            expect(provenance.source.name).toBe('openrs2:352');
+            expect(provenance.imported.npcs).toEqual({ 'gwd:general_graardor': 6458 });
+        } finally {
+            rmSync(first, { recursive: true, force: true });
+            rmSync(second, { recursive: true, force: true });
+        }
+    }, 120_000);
+
+    it('refuses to replace an import from other source bytes without --force', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'import-c-'));
+        try {
+            runImport(options(dir), true);
+            const path = join(dir, 'gwd', 'imported.json');
+            const provenance = JSON.parse(readFileSync(path, 'utf8'));
+            writeFileSync(path, JSON.stringify({ ...provenance, source: { ...provenance.source, data_sha256: 'other' } }));
+            expect(() => runImport(options(dir), true)).toThrow(/imported from other source bytes/);
+            expect(() => runImport({ ...options(dir), force: true }, true)).not.toThrow();
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    }, 120_000);
+});
