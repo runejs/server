@@ -341,7 +341,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M5 (built) | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
 | M6 (built) | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
 | M7 (built) | The GWD slice | section 6's scene |
-| M8 (backlog) | Sound effects as a mod kind: OSRS synth sounds a mod names (GWD's attacks, deaths, impacts) | first: whether OSRS's synth format is 435's (Jagex's one synth format, so the import is a copy) or not (a conversion); then a mod's sound played in a scene |
+| M8 (backlog) | New sound effects as a mod kind: sounds the 435 cache lacks (GWD's own, 3838-3889). Sounds it has play by id already: OSRS's old ids are the 435's, byte for byte (checked for every GWD capture) | first: whether OSRS's synth format is 435's (so the import is a copy) or not (a conversion); then a mod's new sound played in a scene |
 
 **The data file budget** (coordinator, 2026-12-16): the client refuses a main_file_cache.dat2 over 52,428,800 bytes
 (Signlink), and the build refuses to write one (since the soundbank). With the operator's soundbank (35 groups) the
@@ -597,7 +597,9 @@ ones, everything else period.
   Wave, its max hit its own (an attack's `max_hit` over its spell's); kill count with the bosses, to 4,000, kept
   through a logout (saved metadata); Graardor's kill count and the doors' captured texts; bodyguards back with him
   (`World.respawnNow`); his room's reset when empty. Still stand-ins: projectile profiles and launch heights
-  (rune-js-combat's per-attack profiles, then the captured values) and sounds (M8). The live stronghold door's gong
+  (rune-js-combat's per-attack profiles, then the captured values) and GWD's own sounds (M8); the captured sounds
+  the 435 cache shares play by id (NPC spells now play their spell's sounds; an attack's `miss_sound`). Area sounds
+  had reached only half their distance (`playLocationSound` passed a radius where a square's side is taken). The live stronghold door's gong
   animation (7214) is not in OSRS 26.
 - **Opcode 27** (clip type 1, dropped from 60 objects): it changes collision only for floor decorations, and none of
   them is placed as one; nothing to do.
