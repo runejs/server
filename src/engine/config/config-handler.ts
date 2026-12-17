@@ -18,6 +18,7 @@ import { loadObjectConfigurations } from '@engine/config/object-config';
 import { type RefResolver, kindRefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 import { type BossOverlay, loadBossOverlays } from '@engine/mods/boss-overlays';
 import { placeModSquares, squareClaimProblems } from '@engine/mods/map-squares';
+import { modScenerySpawns } from '@engine/world/config/scenery-spawns';
 import { nameHash } from '@engine/cache/build-cache';
 import { CACHE_KINDS, type CacheKind, KindRegistry, kindRegistryOptionsFromEnv, kindRegistryPath } from '@engine/config/kind-registries';
 import {
@@ -49,7 +50,7 @@ import { logger } from '@runejs/common';
 import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
 import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
-import type { NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
+import type { LandscapeObject, NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { serverConfig } from '@server/game/game-server';
 import _ from 'lodash';
@@ -278,6 +279,9 @@ const NATIVE_OBJECT_GROUP = 6;
 const MAP_INDEX = 5;
 const objectRegistryPath = (): string => dataPath('config', 'object-registry.json');
 
+/** The scenery the mods spawn (their config/scenery-spawns), placed with the game's own. */
+export let modScenery: LandscapeObject[] = [];
+
 /** The mods' overlays on the game's bosses, by boss key: what plays through the fight and as it falls. */
 export let bossOverlays = new Map<string, BossOverlay>();
 
@@ -499,6 +503,13 @@ export async function loadGameConfigurations(): Promise<void> {
     objectDefinitions = objects.definitions;
     objectIds = objects.ids;
     nativeObjectFiles = Js5Store.open(serverConfig?.cacheDir || 'cache').groupFiles(2, NATIVE_OBJECT_GROUP);
+
+    // The mods' scenery spawns, naming objects by key now the objects have ids
+    const sceneryProblems: string[] = [];
+    modScenery = modScenerySpawns(modSources(activeMods, 'scenery-spawns'), objectId, namedKeyProblem, sceneryProblems);
+    if (sceneryProblems.length) {
+        throw new ModError(sceneryProblems);
+    }
 
     // The mods' map squares (MODS-PLAN.md 4.4, M5): owned by one mod each, a 435 one only by an override, their
     // objects renumbered now the objects have ids. The client is sent zero keys for them: they are not encrypted.

@@ -7,7 +7,7 @@ import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 
 import { loadActionFiles } from '@engine/action/loader';
-import { findItem, findNpc, findObject, itemSpawns, npcSpawns } from '@engine/config/config-handler';
+import { findItem, findNpc, findObject, itemSpawns, modScenery, npcSpawns } from '@engine/config/config-handler';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { loadPlugins } from '@engine/plugins/loader';
 import type { Task } from '@engine/task/task';
@@ -89,7 +89,7 @@ export class World {
                     ? (duration, delay) => logger.info(`World tick completed in ${duration} ms, next tick in ${delay} ms.`)
                     : undefined,
             );
-        this.scenerySpawns = parseScenerySpawns();
+        this.scenerySpawns = [...parseScenerySpawns(), ...modScenery];
         this.playerTree = new Quadtree<QuadtreeKey>({
             width: 10000,
             height: 10000,

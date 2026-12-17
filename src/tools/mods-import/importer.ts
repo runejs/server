@@ -21,6 +21,11 @@ export interface Selection {
     npcs?: number[];
     objects?: number[];
     items?: number[];
+    /**
+     * Sequences no definition names (an NPC's attack, block and death are combat config, not cache), each with the
+     * slug its key gets: `{ "general_graardor_attack": 7018 }`.
+     */
+    sequences?: Record<string, number>;
 }
 
 export type ImportKind = 'npcs' | 'objects' | 'items' | 'models' | 'sequences' | 'frames' | 'framemaps' | 'varbits' | 'varps';
@@ -298,6 +303,15 @@ export const importSelection = (
     for (const npc of [...(selection.npcs ?? [])].sort((a, b) => a - b)) reach('npcs', npc, () => npcSlug(npc));
     for (const object of [...(selection.objects ?? [])].sort((a, b) => a - b)) reach('objects', object, () => objectSlug(object));
     for (const item of [...(selection.items ?? [])].sort((a, b) => a - b)) reach('items', item, () => itemSlug(item));
+    for (const [slug, sequence] of Object.entries(selection.sequences ?? {}).sort(([a], [b]) => a.localeCompare(b))) {
+        // One the 435 has the same of stays ours (content names it by number); one already imported keeps its key
+        if (imported.sequences.has(sequence) && imported.sequences.get(sequence) !== slug) {
+            throw new Error(
+                `The selection names sequence ${sequence} ${slug}, but it is already ${namespace}:${imported.sequences.get(sequence)}.`,
+            );
+        }
+        reach('sequences', sequence, () => slug);
+    }
     // Breadth first, so a thing is named after the first thing that reached it
     while (queue.length) {
         queue.shift()!();
