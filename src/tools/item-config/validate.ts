@@ -1,5 +1,5 @@
-import { NOTE_TEMPLATE_KEY } from '@engine/config/item-cache-config';
 import { additionFile, isModNamespace, keyNamespace } from '@engine/config/item-additions';
+import { NOTE_TEMPLATE_KEY } from '@engine/config/item-cache-config';
 import type { EquipmentSlot, EquipmentType, ItemConfiguration } from '@engine/config/item-config';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
@@ -240,7 +240,8 @@ export const validateScan = (scan: ScanResult, registry: RegistryView, combatSty
             error(file, key, `Weapon style "${weapon.style}" is not in combat-styles.json.`);
             return;
         }
-        const needed = new Set(table.styles.map(style => style.animation));
+        // A staff's Spell style casts with the spellbook's animation (combat-spells.json), not one on the weapon
+        const needed = new Set(table.styles.map(style => style.animation).filter(animation => animation !== 'cast'));
         const written = Object.keys(weapon.animations?.attack ?? {});
         for (const animation of written) {
             if (!needed.has(animation)) {

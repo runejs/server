@@ -7,6 +7,14 @@ set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
 cd "$repo"
+# What is synced must be what is committed: a local test build rewrites data/config's registries (another mod set or
+# sequence format), and the host, whose registry is read-only, then refuses to build its cache and never starts.
+dirty=$(git status --porcelain --untracked-files=no -- data mods cache deploy package.json package-lock.json ':!data/saves')
+if [ -n "$dirty" ] && [ "${DEPLOY_DIRTY:-}" != 1 ]; then
+    echo "Refusing to deploy: synced files differ from the commit (set DEPLOY_DIRTY=1 to deploy them anyway):" >&2
+    echo "$dirty" >&2
+    exit 1
+fi
 npm run -s build
 
 # Git mods (MODS-PLAN.md M9): the host's own config names them, each pinned to a full commit. They are fetched here,

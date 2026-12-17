@@ -679,6 +679,9 @@ export const findMusicTrack = (trackId: number): MusicTrack | null => {
 
 export const findSong = (key: string): Song | null => songRegistry.find(key);
 
+/** Every song and jingle the server knows by key. */
+export const allSongs = (): Song[] => songRegistry.songs();
+
 export const findMusicTrackByButtonId = (buttonId: number): MusicTrack | null => {
     return musicRegions.find(track => track.musicTabButtonId === buttonId) || null;
 };

@@ -1,43 +1,447 @@
 {
+    "presets": {
+        "rs:bronze_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts",
+                "bolt"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 10,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:opal_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 28,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:sapphire_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 36
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 83,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:emerald_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 46
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 85,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:onyx_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 61
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 120,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:blurite_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 16
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 28,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:iron_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "iron_metal",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 26
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 46,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:steel_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "steel_metal",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 31
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 64,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:mithril_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "mithril_metal",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 36
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 82,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:runite_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 61
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 115,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:silver_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 26
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 36,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:jade_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 16
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 30,
+                    "magic_damage": 0
+                }
+            }
+        }
+    },
     "rs:bronze_bolt": {
+        "extends": "rs:bronze_bolts_base",
         "examine": "Bronze crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts",
-            "bolt"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 1
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 10,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Bronze_bolts",
             "projectile": {
@@ -175,43 +579,10 @@
         }
     },
     "rs:opal_bolt": {
+        "extends": "rs:opal_bolts_base",
         "examine": "Opal tipped Bronze crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 1
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 28,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Opal_bolts",
             "projectile": {
@@ -282,43 +653,10 @@
         }
     },
     "rs:blurite_bolt": {
+        "extends": "rs:blurite_bolts_base",
         "examine": "Blurite crossbow bolts.",
         "tradable": false,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 16
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 28,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Blurite_bolts",
             "projectile": {
@@ -389,43 +727,10 @@
         }
     },
     "rs:jade_bolt": {
+        "extends": "rs:jade_bolts_base",
         "examine": "Enchanted Jade tipped Blurite Crossbow Bolts.",
         "tradable": false,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 16
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 30,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Jade_bolts_(e)",
             "projectile": {
@@ -499,44 +804,10 @@
         }
     },
     "rs:iron_bolt": {
+        "extends": "rs:iron_bolts_base",
         "examine": "Iron crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "iron_metal",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 26
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 46,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Iron_bolts",
             "projectile": {
@@ -607,43 +878,10 @@
         }
     },
     "rs:silver_bolt": {
+        "extends": "rs:silver_bolts_base",
         "examine": "Silver crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 26
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 36,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Silver_bolts",
             "projectile": {
@@ -714,44 +952,10 @@
         }
     },
     "rs:steel_bolt": {
+        "extends": "rs:steel_bolts_base",
         "examine": "Steel crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "steel_metal",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 31
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 64,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Steel_bolts",
             "projectile": {
@@ -822,44 +1026,10 @@
         }
     },
     "rs:mithril_bolt": {
+        "extends": "rs:mithril_bolts_base",
         "examine": "Mithril crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "mithril_metal",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 36
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 82,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Mithril_bolts",
             "projectile": {
@@ -930,43 +1100,10 @@
         }
     },
     "rs:sapphire_bolt": {
+        "extends": "rs:sapphire_bolts_base",
         "examine": "Sapphire tipped Mithril crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 36
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 83,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Sapphire_bolts",
             "projectile": {
@@ -1040,43 +1177,10 @@
         }
     },
     "rs:emerald_bolt": {
+        "extends": "rs:emerald_bolts_base",
         "examine": "Emerald tipped Mithril crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 46
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 85,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Emerald_bolts",
             "projectile": {
@@ -1258,43 +1362,10 @@
         }
     },
     "rs:runite_bolt": {
+        "extends": "rs:runite_bolts_base",
         "examine": "Runite crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 61
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 115,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Runite_bolts",
             "projectile": {
@@ -1365,43 +1436,10 @@
         }
     },
     "rs:onyx_bolt": {
+        "extends": "rs:onyx_bolts_base",
         "examine": "Onyx tipped Runite crossbow bolts.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bolts"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 61
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 120,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Onyx_bolts",
             "projectile": {

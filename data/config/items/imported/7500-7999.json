@@ -629,6 +629,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "You'll look daft, but at least you won't drown!",
+        "tradable": false,
+        "weight": 5,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helmet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fishbowl_helmet"
         }
     },
     "rs:diving_apparatus": {
@@ -665,6 +700,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "I'll need a helmet to make this work.",
+        "tradable": false,
+        "weight": 10,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "apparatus"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Diving_apparatus"
         }
     },
     "rs:fresh_crab_claw": {
@@ -713,6 +783,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "If it's good enough for crabs, it's good enough for me!",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "claw"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 4,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crab_claw"
         }
     },
     "rs:fresh_crab_shell": {
@@ -772,6 +877,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "If it's good enough for crabs, it's good enough for me!",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helmet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 4,
+                "crush": 3,
+                "magic": -1,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crab_helmet"
         }
     },
     "rs:broken_crab_claw": {
@@ -1662,6 +1802,42 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Aside from the braaaains on the lapel, it's still quite good.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "Zombie_shirt"
         }
     },
     "rs:zombie_trousers": {
@@ -1694,6 +1870,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Good for a shamble about town.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "trousers"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Zombie_trousers"
         }
     },
     "rs:zombie_mask": {
@@ -1737,6 +1948,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "I look 40,000 years old in this...",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "mask"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Zombie_mask"
         }
     },
     "rs:zombie_gloves": {
@@ -1771,6 +2017,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Smells pretty funky.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Zombie_gloves"
         }
     },
     "rs:zombie_boots": {
@@ -1805,6 +2086,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Thrilling.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Zombie_boots"
         }
     },
     "rs:item": {
@@ -2542,6 +2858,7 @@
         }
     },
     "rs:rod_of_ivandis_10": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(10)",
             "value": 1000,
@@ -2588,9 +2905,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A fully charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_9": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(9)",
             "value": 1000,
@@ -2637,9 +2962,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_8": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(8)",
             "value": 1000,
@@ -2686,9 +3019,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_7": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(7)",
             "value": 1000,
@@ -2735,9 +3076,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_6": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(6)",
             "value": 1000,
@@ -2784,9 +3133,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_5": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(5)",
             "value": 1000,
@@ -2833,9 +3190,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_4": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(4)",
             "value": 1000,
@@ -2882,9 +3247,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_3": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(3)",
             "value": 1000,
@@ -2931,9 +3304,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_2": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(2)",
             "value": 1000,
@@ -2980,9 +3361,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "2! 2 charges left! Ha Ha Ha.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_1": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(1)",
             "value": 1000,
@@ -3029,7 +3418,14 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_clay_mould": {
         "cache": {
@@ -3363,7 +3759,60 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "A specially crafted hammer with strange markings on it.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "gadderhammer"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": -4,
+                "slash": -4,
+                "crush": 35,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 35,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Gadderhammer"
+        },
+        "___animations": "not yet watched"
     },
     "rs:unnamed_7670": {
         "cache": {
@@ -3377,6 +3826,7 @@
         }
     },
     "rs:boxing_gloves": {
+        "extends": "rs:boxing_gloves_base",
         "cache": {
             "name": "Boxing gloves",
             "value": 0,
@@ -3411,7 +3861,14 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
-        }
+        },
+        "examine": "I think they look a bit silly.",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Boxing_gloves"
+        },
+        "___animations": "not yet watched"
     },
     "rs:whoopsie:7672": {
         "cache": {
@@ -3439,6 +3896,7 @@
         }
     },
     "rs:boxing_gloves:7673": {
+        "extends": "rs:boxing_gloves_base",
         "cache": {
             "name": "Boxing gloves",
             "value": 0,
@@ -3479,7 +3937,14 @@
                     43955
                 ]
             ]
-        }
+        },
+        "examine": "I think they look a bit silly.",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Boxing_gloves"
+        },
+        "___animations": "not yet watched"
     },
     "rs:whoopsie:7674": {
         "cache": {
@@ -3544,7 +4009,56 @@
                     7952
                 ]
             ]
-        }
+        },
+        "examine": "A less-than razor sharp sword.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sword"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 4,
+                "slash": 3,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 5,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Wooden_sword"
+        },
+        "___animations": "not yet watched"
     },
     "rs:wooden_shield:7676": {
         "cache": {
@@ -3589,6 +4103,41 @@
                     6707
                 ]
             ]
+        },
+        "examine": "A less-than strong shield.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Wooden_shield_(Weapons_rack)"
         }
     },
     "rs:magic_stone:7677": {
@@ -6378,6 +6927,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A non-magical copy of the Makeover Mage's amulet.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Yin_yang_amulet"
         }
     },
     "rs:zaros_mjolnir": {
@@ -6450,7 +7034,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A heavy duty sword.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sword"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Anger_sword"
+        },
+        "___animations": "not yet watched"
     },
     "rs:anger_battleaxe": {
         "cache": {
@@ -6486,7 +7119,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A heavy duty axe.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "battleaxe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": -1
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "axe",
+                "animations": {
+                    "attack": {
+                        "slash": 395,
+                        "crush": 401
+                    },
+                    "block": 397
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Anger_battleaxe"
+        },
+        "___animations": "not yet watched"
     },
     "rs:anger_mace": {
         "cache": {
@@ -6522,7 +7204,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A heavy duty mace.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mace"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 400
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Anger_mace"
+        },
+        "___animations": "not yet watched"
     },
     "rs:anger_spear": {
         "cache": {
@@ -6557,7 +7288,58 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A heavy duty spear.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "spear"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Anger_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:jug_of_vinegar": {
         "cache": {
@@ -8608,6 +9390,46 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Makes me feel baaad to the bone.",
+        "tradable": false,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 19,
+                "slash": 21,
+                "crush": 16,
+                "magic": 0,
+                "ranged": 19
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ram_skull_helm"
         }
     },
     "rs:bonesack": {
@@ -8644,6 +9466,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "The Bonesack is a little old item that protects like leather.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "bonesack"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 4,
+                "crush": 4,
+                "magic": 4,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bonesack"
         }
     },
     "rs:bottle_of_wine": {
@@ -8809,6 +9666,40 @@
                 "offset_x": -11,
                 "offset_y": -11
             }
+        },
+        "examine": "A ring given to you by the Easter Bunny.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Easter_ring"
         }
     },
     "rs:easter_egg:7928": {

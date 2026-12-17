@@ -6030,6 +6030,7 @@
         }
     },
     "rs:rune_heraldic_helm": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6081,6 +6082,12 @@
                     43939
                 ]
             ]
+        },
+        "examine": "The colours represent the symbol of Arrav.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Arrav)"
         }
     },
     "rs:whoopsie:8465": {
@@ -6109,6 +6116,7 @@
         }
     },
     "rs:rune_heraldic_helm:8466": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6160,6 +6168,12 @@
                     115
                 ]
             ]
+        },
+        "examine": "The colours represent Asgarnia.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Asgarnia)"
         }
     },
     "rs:whoopsie:8467": {
@@ -6188,6 +6202,7 @@
         }
     },
     "rs:rune_heraldic_helm:8468": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6239,6 +6254,12 @@
                     6845
                 ]
             ]
+        },
+        "examine": "The colours represent the Dorgeshuun brooch.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Dorgeshuun)"
         }
     },
     "rs:whoopsie:8469": {
@@ -6267,6 +6288,7 @@
         }
     },
     "rs:rune_heraldic_helm:8470": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6318,6 +6340,12 @@
                     62375
                 ]
             ]
+        },
+        "examine": "The colours represent a dragon.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Dragon)"
         }
     },
     "rs:whoopsie:8471": {
@@ -6346,6 +6374,7 @@
         }
     },
     "rs:rune_heraldic_helm:8472": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6397,6 +6426,12 @@
                     60983
                 ]
             ]
+        },
+        "examine": "The colours represent a fairy.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Fairy)"
         }
     },
     "rs:whoopsie:8473": {
@@ -6425,6 +6460,7 @@
         }
     },
     "rs:rune_heraldic_helm:8474": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6476,6 +6512,12 @@
                     35763
                 ]
             ]
+        },
+        "examine": "The colours represent Guthix.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Guthix)"
         }
     },
     "rs:whoopsie:8475": {
@@ -6504,6 +6546,7 @@
         }
     },
     "rs:rune_heraldic_helm:8476": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6555,6 +6598,12 @@
                     63783
                 ]
             ]
+        },
+        "examine": "The colours represent the HAM cult.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(HAM)"
         }
     },
     "rs:whoopsie:8477": {
@@ -6583,6 +6632,7 @@
         }
     },
     "rs:rune_heraldic_helm:8478": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6634,6 +6684,12 @@
                     0
                 ]
             ]
+        },
+        "examine": "The colours represent the mythical 'horse'.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Horse)"
         }
     },
     "rs:whoopsie:8479": {
@@ -6662,6 +6718,7 @@
         }
     },
     "rs:rune_heraldic_helm:8480": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6713,6 +6770,12 @@
                     9164
                 ]
             ]
+        },
+        "examine": "The colours represent a Jogre.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Jogre)"
         }
     },
     "rs:whoopsie:8481": {
@@ -6741,6 +6804,7 @@
         }
     },
     "rs:rune_heraldic_helm:8482": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6792,6 +6856,12 @@
                     823
                 ]
             ]
+        },
+        "examine": "The colours represent Kandarin.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Kandarin)"
         }
     },
     "rs:whoopsie:8483": {
@@ -6820,6 +6890,7 @@
         }
     },
     "rs:rune_heraldic_helm:8484": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6871,6 +6942,12 @@
                     22329
                 ]
             ]
+        },
+        "examine": "The colours represent Misthalin.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Misthalin)"
         }
     },
     "rs:whoopsie:8485": {
@@ -6899,6 +6976,7 @@
         }
     },
     "rs:rune_heraldic_helm:8486": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -6950,6 +7028,12 @@
                     9152
                 ]
             ]
+        },
+        "examine": "The colours represent money.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Money)"
         }
     },
     "rs:whoopsie:8487": {
@@ -6978,6 +7062,7 @@
         }
     },
     "rs:rune_heraldic_helm:8488": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -7029,6 +7114,12 @@
                     119
                 ]
             ]
+        },
+        "examine": "The colours represent Saradomin.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Saradomin)"
         }
     },
     "rs:whoopsie:8489": {
@@ -7057,6 +7148,7 @@
         }
     },
     "rs:rune_heraldic_helm:8490": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -7108,6 +7200,12 @@
                     24
                 ]
             ]
+        },
+        "examine": "The colours represent a skull.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Skull)"
         }
     },
     "rs:whoopsie:8491": {
@@ -7136,6 +7234,7 @@
         }
     },
     "rs:rune_heraldic_helm:8492": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -7187,6 +7286,12 @@
                     6080
                 ]
             ]
+        },
+        "examine": "The colours represent Varrock.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Varrock)"
         }
     },
     "rs:whoopsie:8493": {
@@ -7215,6 +7320,7 @@
         }
     },
     "rs:rune_heraldic_helm:8494": {
+        "extends": "rs:rune_heraldic_helm_base",
         "cache": {
             "name": "Rune heraldic helm",
             "value": 35200,
@@ -7266,6 +7372,12 @@
                     935
                 ]
             ]
+        },
+        "examine": "The colours represent Zamorak.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_heraldic_helm_(Zamorak)"
         }
     },
     "rs:whoopsie:8495": {
