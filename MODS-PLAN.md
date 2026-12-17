@@ -131,7 +131,8 @@ mods/
   server's contract. Open question 1.
 
 Which mods load: `serverConfig.mods`, a list of namespaces (absent: every folder under `mods/`); a listed mod that is
-missing refuses the boot. Disabling is leaving it out (issue #226's ask), never deleting it.
+missing refuses the boot. Disabling is leaving it out (issue #226's ask), never deleting it. A mod may also come from
+a git repository pinned to a commit instead of a folder: M9.
 
 ## 3. Loading and order
 
@@ -341,6 +342,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M5 (built) | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
 | M6 (built) | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
 | M7 (built) | The GWD slice | section 6's scene |
+| M9 (built) | Mods from git: a namespace pinned to a repository's commit, fetched at build time | a mod served from a local bare repository loads by commit; a wrong commit, a namespace mismatch, a changed checkout refused; the lock moved by its ref |
 
 **The data file budget** (coordinator, 2026-12-16): the client refuses a main_file_cache.dat2 over 52,428,800 bytes
 (Signlink), and the build refuses to write one (since the soundbank). With the operator's soundbank (35 groups) the
@@ -597,6 +599,65 @@ ones, everything else period.
   sequence, the NPCs drawn, the stronghold walked, every spot anim built with its model and sequence, the launch and
   cast graphics drawn on a tile). Projectiles in flight and Graardor's pale dust on the snow are not measured by
   pixels; frames of the fight are in `review/m7-fight` for a look.
+
+### As built: M9 (mods from git)
+
+The operator's ask: a mod as a pinned git dependency, as package.json and its lockfile pin a package.
+
+- **The config.** `serverConfig.mods` takes today's list of namespaces (all local) or a map from namespace to
+  `"local"` or `{ "git": "<url>", "ref": "<branch or tag>", "commit": "<full sha>" }`:
+
+  ```json
+  "mods": {
+      "promises": "local",
+      "gwd": { "git": "git@github.com:someone/runejs-gwd.git", "ref": "main", "commit": "0123456789abcdef0123456789abcdef01234567" }
+  }
+  ```
+
+  The map's keys are the mods that load. `src/engine/mods/sources.ts` reads it (zod, every problem at once, naming the
+  entry).
+- **The commit is the lock.** Only a full 40-character lower-case sha is accepted; a short sha, a branch or a tag in
+  `commit` is refused. `ref` is what `npm run mods:update` follows and is otherwise informational: what loads is the
+  commit, whatever the branch holds now.
+- **Fetching** (`npm run mods:fetch`, src/tools/mods-remote) is build time only. Each commit goes to
+  `.cache/mods/<namespace>/<commit>/`: `git init`, a shallow fetch of exactly that sha (GitHub and git's protocol v2
+  hand out a reachable commit by sha), falling back to fetching the ref's history when a server will not, then a
+  detached checkout. It is made beside its place and moved there only once HEAD is the commit and `git status` is
+  clean, so a fetched folder is never half-made, and nothing is left behind when a fetch fails. A commit already
+  fetched is checked, not fetched again, so offline builds work from the cache; `--offline` never touches the network.
+  `--compile` builds the fetched mods' hooks into dist (`mods-build` does it too for the local config's git mods).
+- **Loading.** The boot never runs git or reaches the network (the host has neither): it finds each git mod's
+  checkout and reads its `.git/HEAD` (detached, or through a ref), and refuses a missing checkout ("run npm run
+  mods:fetch") or one at another commit. Then the checkout loads as an ordinary mod, through the same manifest checks;
+  its `mod.json` namespace must be its key in the config. Hooks, configs and cache files are read through `mod.dir`
+  everywhere, so nothing else changed.
+- **A local folder with a git mod's namespace** is refused, naming both, unless the entry says `"local-override":
+  true`: then the folder loads instead (for working on the mod) and the lock stays as it is. An override with no folder
+  is refused.
+- **Updating** is explicit: `npm run mods:update -- <namespace> [--config <file>]` resolves the entry's ref with `git
+  ls-remote` (an annotated tag's commit, not the tag object; a branch and a tag of one name that disagree are refused)
+  and rewrites the config's commit, then says to fetch. Nothing updates on its own.
+- **Deploy.** The lock that matters on the host is the host's own `config/server-config.json`, which only the host
+  has. `deploy.sh` reads it over ssh into memory (it holds the server's private key, so it is never written on the
+  Mac) and pipes it to `mods:fetch --config - --compile`: the commits are fetched on the Mac, with the operator's git
+  credentials, and their hooks compiled into the dist that ships. A second rsync sends exactly those checkouts, and
+  `--delete-excluded` removes older commits from the build context. The Dockerfile copies `.cache/mods` into the
+  image; the host runs no git and fetches nothing, and its config should leave `modsCacheDir` unset so the server
+  looks where the image puts them. A commit the remote does not have stops the deploy before anything is synced.
+- **Credentials** are git's own: an ssh URL with the machine's keys, or an https URL and a credential helper. A user
+  name or token in an https URL, or a password in any URL, is refused; git never prompts (`GIT_TERMINAL_PROMPT=0`).
+- **Trust.** A git mod's hooks are code that runs in the server with its rights. Pinning a full sha is the trust
+  boundary: the code that runs is the code someone read at that commit, and moving the pin with `mods:update` is the
+  decision to trust new code. Read the diff between the old and the new commit before deploying an update.
+- **Not done.** `tsc` checks the local mods' hooks with the server, not a git mod's (its author's own checks, and
+  the boot, are what it gets). Dependencies between git mods are the manifest's `depends_on`, as for local ones; there
+  is no resolver that fetches a mod's dependencies for it: the config names every mod it loads.
+- Tests: `sources.test` (the config's forms and every refusal, locating, HEAD through a ref); `remote.test` against a
+  bare repository on disk (loads the locked commit, an older commit by sha, offline, a missing commit with nothing
+  half-fetched, a namespace mismatch, a changed checkout, the lock moved along a branch and to an annotated tag's
+  commit, a missing ref); `mods-build.test` (a fetched mod's hooks compiled from its checkout, not a local folder of
+  its name). Scene `remote-mods`: the harness pack published to a bare repository, fetched by commit, loaded before
+  a local mod that depends on it; the client draws its item and its own hook answers.
 
 ## 8. Open questions
 
