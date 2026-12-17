@@ -1,0 +1,58 @@
+import { findMusicTrack } from '@engine/config/config-handler';
+import { Position } from '@engine/world/position';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * A sample of the 2006 places given their songs from the OSRS Wiki's unlock areas, each a whole map region (or a set
+ * of them) whose 435 map holds that place. Lunar Isle is split as the wiki's classic music mode splits it: The Lunar
+ * Isle on the west side, Isle of Everywhere on the east. Tolna's Rift's anger room is upstairs, on plane 1.
+ */
+describe('songs placed by their unlock areas', () => {
+    const PLACES = [
+        { place: 'Lunar Isle, west', at: { x: 2090, y: 3915, level: 0 }, song: 'The Lunar Isle' },
+        { place: 'Lunar Isle, east', at: { x: 2140, y: 3930, level: 0 }, song: 'Isle of Everywhere' },
+        { place: 'the Telekinetic Theatre', at: { x: 3360, y: 9690, level: 0 }, song: 'Mind Over Matter' },
+        { place: 'the Lava Maze Dungeon', at: { x: 3040, y: 10270, level: 0 }, song: 'Attack 3' },
+        { place: 'the Elemental Workshop II', at: { x: 1950, y: 5150, level: 0 }, song: 'Prime Time' },
+        { place: "the Mos Le'Harmless Cave", at: { x: 3800, y: 9440, level: 0 }, song: 'Little Cave of Horrors' },
+        { place: 'the anger room', at: { x: 2980, y: 5215, level: 1 }, song: 'Wrath And Ruin' },
+    ];
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const heard = new Map<string, { playing: string | undefined; unlocked: string[] }>();
+    let chat: string[] = [];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 12 });
+        scene.placePlayer({ at: { x: 3222, y: 3218 } });
+        ({ player, time } = await scene.begin());
+        const actor = scene.world.findPlayer(scene.username)!;
+        for (const { place, at } of PLACES) {
+            actor.teleport(new Position(at.x, at.y, at.level));
+            await time.advance(2);
+            const playing = actor.savedMetadata['currentSongIdPlaying'];
+            heard.set(place, {
+                playing: typeof playing === 'number' ? findMusicTrack(playing)?.songName : undefined,
+                unlocked: actor.musicTracks.map(id => findMusicTrack(id)?.songName ?? `#${id}`),
+            });
+        }
+        chat = (await player.look()).chat.map(line => line.text);
+    });
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it.each(PLACES)('plays $song in $place', ({ place, song }) => {
+        expect(heard.get(place)?.playing).toBe(song);
+        expect(heard.get(place)?.unlocked).toContain(song);
+    });
+
+    it.each(PLACES)('tells the client $song is unlocked', ({ song }) => {
+        expect(chat.some(text => text.includes('You have unlocked a new music track') && text.includes(song))).toBe(true);
+    });
+});
