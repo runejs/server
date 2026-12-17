@@ -150,6 +150,8 @@ describe('an item added live', () => {
     let items: Record<string, ItemDetails>;
     let limits: EquipmentLimits;
     const isSpecial = (key: string) => key === 'rs:abyssal_whip' || key === 'rs:dragon_longsword';
+    // Most tests here load every item again, several times over: a second or more a load while the whole suite runs
+    jest.setTimeout(60_000);
 
     beforeAll(async () => {
         const registry = new ItemRegistry(registryData(), { readonly: true });
