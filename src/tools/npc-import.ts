@@ -6,7 +6,7 @@ import { npcBlockFromDefinition } from '@engine/config/npc-cache-config';
 import { NpcRegistry } from '@engine/config/npc-registry';
 
 /**
- * `npm run npcs:import`: the one-time move of the 435 cache's NPC definitions into config (MODS-PLAN.md, M2), as
+ * `npm run npcs:import`: the one-time move of the 435 cache's NPC definitions into config (docs/MODS.md#config), as
  * `items import-cache` was for items. Every config entry or variation with a `game_id` gets the `cache` block of that
  * id and loses the id; an id two entries claim gets a key of its own and both become `as` it; every id no config
  * names becomes an entry under data/config/npcs/imported/; the registry is seeded so every key keeps its id.

@@ -10,7 +10,7 @@ import { type Mod, ModError } from '@engine/mods/manifest';
 import { type ModSquareFiles, type SquareName, readModSquares } from '@engine/mods/map-squares';
 
 /**
- * A mod's raw cache files (MODS-PLAN.md 4.3 - 4.5), under its `cache/`, each named by its slug, so its key is
+ * A mod's raw cache files (docs/MODS.md#cache), under its `cache/`, each named by its slug, so its key is
  * `<namespace>:<slug>` in its kind:
  * - `models/<slug>.dat`, a model as the cache stores it;
  * - `framemaps/<slug>.dat`;
@@ -174,7 +174,7 @@ export const emptyModCacheGroups = (): ModCacheGroups => ({
 });
 
 /**
- * Gives every mod's raw files their numbers (the source's where free, MODS-PLAN.md 4.1) and rewrites the references
+ * Gives every mod's raw files their numbers (the source's where free, docs/MODS.md#numbering) and rewrites the references
  * between them that moved: a frame's framemap and a sequence's frame groups, by the source numbers in the mod's
  * numbers.json. A reference to a number the mod does not bring (a 435 framemap) stays as it is.
  */

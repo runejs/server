@@ -3,7 +3,7 @@ import { join } from 'path';
 import { rewriteLocObjects } from '@engine/cache/locs-codec';
 
 /**
- * A mod's map squares (MODS-PLAN.md 4.4, M5): `cache/maps/m<x>_<y>.dat` (the terrain) and `l<x>_<y>.dat` (the
+ * A mod's map squares (docs/MODS.md#map-squares): `cache/maps/m<x>_<y>.dat` (the terrain) and `l<x>_<y>.dat` (the
  * objects on it), always both, unencrypted (the importer decrypts what it takes from a Jagex cache, so the client is
  * sent zero keys for them). Squares are named, not numbered, so two mods can want the same one: writing a square makes
  * a mod own it, tag `map:m<x>_<y>`. Two enabled mods owning one square refuse the boot, and so does a mod writing a

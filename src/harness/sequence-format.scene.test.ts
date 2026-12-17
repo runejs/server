@@ -12,7 +12,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * A server with group 12 in the newer sequence format (MODS-PLAN.md 4.6) and the client release that reads it: the
+ * A server with group 12 in the newer sequence format (docs/MODS.md#sequences-and-the-client) and the client release that reads it: the
  * client is not turned away, reads every one of the 435's 5108 sequences re-encoded as the 435 cache has them, and
  * draws a mod's rat, posed by a sequence with frame sounds (which the 435 format cannot hold), exactly as the 435 rat
  * in the same pose. Only such a client can: these run with RUNEJS_SEQUENCE_CLIENT_DIR set to one, and are skipped

@@ -11,8 +11,8 @@ import type { Lockstep } from './time';
 
 /**
  * A Barrows piece is one item whose durability decides which of the cache's stage items it shows: fresh, then 100
- * on its first fight, 75, 50 and 25 at each quarter of its 1000 points, broken at 0. Late 2006 rules (CACHE-DATA-PLAN.md
- * phase 8). The stage the client draws and names is the server's; the exact points survive what a stack goes through.
+ * on its first fight, 75, 50 and 25 at each quarter of its 1000 points, broken at 0. Late 2006 rules. The
+ * stage the client draws and names is the server's; the exact points survive what a stack goes through.
  */
 const id = (key: string): number => findItem(key)!.gameId;
 const AT = { x: 3222, y: 3218 };

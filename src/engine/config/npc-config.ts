@@ -231,7 +231,7 @@ export interface NpcCombatConfig {
 
 export interface NpcServerConfig {
     extends?: string | string[];
-    /** What the client is told of this NPC (MODS-PLAN.md, M2): it owns an id, from the NPC registry. */
+    /** What the client is told of this NPC (docs/MODS.md#config): it owns an id, from the NPC registry. */
     cache?: NpcCacheBlock;
     /** Instead of a cache block: this NPC *is* the one with that key (same id, same look), with server facts of its own. */
     as?: string;
@@ -492,7 +492,7 @@ export async function loadNpcConfigurations(
     registry: NpcRegistry,
     mods: ModSource[] = [],
     ref: RefResolver = nativeRefsOnly,
-    /** A mod's NPC's source number, kept where free (MODS-PLAN.md 4.1). */
+    /** A mod's NPC's source number, kept where free (docs/MODS.md#numbering). */
     sourceNumber: (key: string) => number | undefined = () => undefined,
 ): Promise<{
     npcs: { [key: string]: NpcDetails };
@@ -531,7 +531,7 @@ export async function loadNpcConfigurations(
                 }
                 const definedProblem = mod ? definedKeyProblem(mod, key, 'its NPCs') : null;
                 // A mod's own config adds server facts to an NPC its import defines: the key twice in one mod, exactly
-                // one of the two with the cache block, is one NPC (MODS-PLAN.md, M7)
+                // one of the two with the cache block, is one NPC (docs/MODS.md#config)
                 const existing = entries.find(entry => entry.key === key);
                 const incoming = npcConfigs[key] as NpcServerConfig;
                 if (!definedProblem && existing && mod && existing.mod === mod && !!existing.config.cache !== !!incoming.cache) {

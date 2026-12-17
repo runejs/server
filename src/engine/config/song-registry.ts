@@ -13,7 +13,7 @@ import { z } from 'zod';
  * game's own songs are keyed `rs:<name>` from the music regions (`rs:lightwalk` is song 74), its jingles, which the
  * cache leaves unnamed, `rs:jingle_<id>`. Songs added to the cache are keyed `<namespace>:<slug>` like live items and
  * carry the ids the cache build puts them at: a mod's (its cache/music, numbered by the songs' and jingles' registries,
- * MODS-PLAN.md M4), or one listed in `data/music/songs.json` with its .mid beside it and its id written out.
+ * docs/MODS.md#music), or one listed in `data/music/songs.json` with its .mid beside it and its id written out.
  */
 
 export const SONG_ARCHIVE = 6;

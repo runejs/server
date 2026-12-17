@@ -101,7 +101,7 @@ export const slugOf = (name: string | null | undefined): string | null => {
 };
 
 /**
- * Imports `selection` from `source` as `namespace`'s (MODS-PLAN.md 5, M6 design). The closure follows every
+ * Imports `selection` from `source` as `namespace`'s (docs/MODS.md#the-importer). The closure follows every
  * reference from the roots; a thing the 435 (`ours`) has the same of at the same number stays ours. Everything else
  * is named from the source (or from its first user and role) and written as the mod's files, in an order fixed by the
  * selection, so the same source and selection always write the same bytes.
@@ -115,7 +115,7 @@ export const importSelection = (
     nativeKey: { npcs: (id: number) => string | undefined; items: (id: number) => string | undefined },
     /**
      * The previous import's slugs by kind and source number (its imported.json): a thing imported again keeps its key,
-     * however the closure reaches it now (MODS-PLAN.md 5.2).
+     * however the closure reaches it now (docs/MODS.md#the-importer).
      */
     previous: Partial<Record<ImportKind, Map<number, string>>> = {},
 ): ImportResult => {

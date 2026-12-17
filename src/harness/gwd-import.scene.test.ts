@@ -12,7 +12,7 @@ import { decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import type { Lockstep } from './time';
 
 /**
- * The God Wars import (MODS-PLAN.md M6) in the game: mods/gwd as the importer wrote it, from OSRS build 26. Its
+ * The God Wars import (docs/MODS.md#the-importer) in the game: mods/gwd as the importer wrote it, from OSRS build 26. Its
  * sequences include frame sounds, so it needs group 12 in the newer format and the client that reads it: these run
  * with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise.
  */

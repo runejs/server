@@ -31,7 +31,7 @@ import { isSpecialAttackKey } from '../combat/core/specials';
 import { dynamicQuestRoot } from '../quests/dynamic/store';
 
 /**
- * Live changes to static items (CACHE-DATA-PLAN.md phases 9 and 9b). The operator or the keeper changes an `rs:` item
+ * Live changes to static items (docs/LIVE-ITEMS.md). The operator or the keeper changes an `rs:` item
  * on the running server (`item_edit`), or adds a new one (`item_add`); both are kept beside the quest canon, so they
  * survive a restart and travel to git with `canon.sh pull`, where nothing folds them into the item files unless
  * someone asks. Server facts apply at once; what the client draws goes out as a definition (item-definitions).
