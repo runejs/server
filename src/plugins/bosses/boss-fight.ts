@@ -6,14 +6,14 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
-import type { MusicHold } from '@engine/world/sound/player-music';
 import { type Arena, openArena } from '@engine/world/arena';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
+import type { MusicHold } from '@engine/world/sound/player-music';
 import { setPhase } from '@plugins/combat/core/boss';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { fireProjectile } from '@plugins/combat/core/projectiles';
+import { SPELL, fireProjectile, flightTicks } from '@plugins/combat/core/projectiles';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { findBoss } from './boss-registry';
 import type { BossDefinition, Hazard, Phase, Special } from './boss-schema';
@@ -49,9 +49,6 @@ const AFTER_VICTORY_TICKS = 3;
 const ARENA_HAZARD_RADIUS = 4;
 // How often a phase's darkness is looked at again, for a candle lit in the middle of it
 const DARKNESS_CHECK_TICKS = 2;
-// A projectile's flight, in client cycles of 20 ms, as combat throws it: thirty cycles to a tick
-const PROJECTILE_CYCLES = (distance: number): number => 46 + distance * 5;
-const CYCLES_PER_TICK = 30;
 
 const fights = new Map<string, Fight>();
 
@@ -233,16 +230,17 @@ class Fight implements BossFight {
             return;
         }
 
-        let delay = 0;
+        // A special's projectile flies as a spell does; its graphic shows as it lands, its hit in the flight's
+        // whole ticks, as an NPC's spell
+        let landing = 0;
         if (special.projectile !== undefined) {
             const distance = Math.max(Math.abs(target.position.x - boss.position.x), Math.abs(target.position.y - boss.position.y));
-            fireProjectile(boss, target, special.projectile, distance);
-            delay = Math.ceil(PROJECTILE_CYCLES(distance) / CYCLES_PER_TICK);
+            landing = fireProjectile(boss, target, special.projectile, distance, SPELL);
         }
         if (special.targetGraphic !== undefined) {
-            target.playGraphics({ id: special.targetGraphic, delay: delay * CYCLES_PER_TICK, height: 100 });
+            target.playGraphics({ id: special.targetGraphic, delay: landing, height: 100 });
         }
-        dealDamage(target, { damage, source: boss, delay });
+        dealDamage(target, { damage, source: boss, delay: flightTicks(landing) });
     }
 
     private end(outcome: BossOutcome): void {

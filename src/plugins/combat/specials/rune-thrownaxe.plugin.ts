@@ -4,10 +4,9 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { inMultiwayArea } from '../core/areas';
 import { isDying } from '../core/combat-state';
-import { rangedHitDelay } from '../core/formulas';
 import { queueHit } from '../core/hits';
 import { npcDetailsOf } from '../core/npc-details';
-import { fireProjectile } from '../core/projectiles';
+import { THROWN, fireProjectile, flightCycles, flightTicks } from '../core/projectiles';
 import { distanceToFootprint } from '../core/reach';
 import { playerRangedRoll, resolveSwing } from '../core/rolls';
 import { registerSpecialAttack, setSpecialEnergy, specialEnergyOf } from '../core/specials';
@@ -40,7 +39,7 @@ const chainHit = async (attacker: Player, target: Actor): Promise<void> => {
     }
     const struck = new Set<Actor>([target]);
     let from = target;
-    let delay = rangedHitDelay(distanceToFootprint(attacker, target));
+    let delay = flightTicks(flightCycles(THROWN, distanceToFootprint(attacker, target)));
     for (let bounce = 0; bounce < MAX_BOUNCES && specialEnergyOf(attacker) >= BOUNCE_COST; bounce++) {
         const next = nextInChain(attacker, from, struck);
         if (!next) {
@@ -48,8 +47,7 @@ const chainHit = async (attacker: Player, target: Actor): Promise<void> => {
         }
         setSpecialEnergy(attacker, specialEnergyOf(attacker) - BOUNCE_COST);
         const distance = distanceToFootprint(from, next);
-        fireProjectile(from, next, TRAVEL_GRAPHIC, distance);
-        delay += rangedHitDelay(distance);
+        delay += flightTicks(fireProjectile(from, next, TRAVEL_GRAPHIC, distance, THROWN));
         queueHit(next, await resolveSwing(attacker, next, playerRangedRoll(attacker), 'ranged', delay));
         struck.add(next);
         from = next;

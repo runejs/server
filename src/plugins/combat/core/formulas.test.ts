@@ -1,4 +1,4 @@
-import { effectiveLevel, hitChance, magicHitDelay, maxHit, npcEffectiveLevel, product, rangedHitDelay, roll } from './formulas';
+import { effectiveLevel, hitChance, maxHit, npcEffectiveLevel, product, roll } from './formulas';
 
 /**
  * The worked example from COMBAT-PLAN.md, which is the OSRS wiki's: a new player with a bronze dagger (stab +4,
@@ -46,18 +46,6 @@ describe('the goblin against that player', () => {
 describe('a prayer on the effective level', () => {
     it('should multiply the level before the stance bonus and the eight', () => {
         expect(effectiveLevel(60, 3, 1.15)).toBe(69 + 3 + 8);
-    });
-});
-
-describe('hit delays', () => {
-    it('should land an arrow a tick later up close and two ticks later at the edge of range', () => {
-        expect(rangedHitDelay(1)).toBe(1);
-        expect(rangedHitDelay(7)).toBe(2);
-    });
-
-    it('should land a spell a tick later up close and three ticks later at range', () => {
-        expect(magicHitDelay(1)).toBe(1);
-        expect(magicHitDelay(6)).toBe(3);
     });
 });
 

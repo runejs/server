@@ -119,6 +119,9 @@ export class OutboundPacketHandler {
         speed: number,
         lockon: number,
         delay: number,
+        // The arc's slope and how far along its line the projectile starts: a spell's unless given
+        slope = 16,
+        startOffset = 64,
     ) {
         this.updateReferencePosition(position);
 
@@ -133,8 +136,8 @@ export class OutboundPacketHandler {
         packet.put(endHeight);
         packet.put(delay, 'SHORT', 'BIG_ENDIAN');
         packet.put(speed, 'SHORT', 'BIG_ENDIAN');
-        packet.put(16);
-        packet.put(64);
+        packet.put(slope);
+        packet.put(startOffset);
         this.queue(packet);
     }
 

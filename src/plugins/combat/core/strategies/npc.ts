@@ -11,15 +11,23 @@ import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, isDrained } from '../effects';
-import { magicHitDelay, rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
 import { chooseAttack, farthestReach, npcAttacksOf } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
-import { npcSoundsOf, playFightSound } from '../sounds';
-import { fireProjectile } from '../projectiles';
+import {
+    type ProjectileProfile,
+    SPELL,
+    THROWN,
+    fireProjectile,
+    flightCycles,
+    flightDistance,
+    flightTicks,
+    spellProfile,
+} from '../projectiles';
 import { distanceToFootprint, footprintOf, meleeApproachTiles, withinMeleeReach } from '../reach';
 import { isRetreating, retreat, shouldRetreat } from '../retreat';
 import { type MeleeRoll, npcMagicRoll, npcMeleeRoll, npcRangedRoll, resolveMelee, resolveSwing } from '../rolls';
+import { npcSoundsOf, playFightSound } from '../sounds';
 import { CAST_ANIMATION, SPLASH_GRAPHIC, spellByKey } from '../spells';
 import type { AttackStrategy } from '../strategy';
 
@@ -48,30 +56,35 @@ const SPENT_AMMUNITION_TICKS = 200;
 export const retaliationDelay = (npc: Npc): number => Math.floor((npcDetailsOf(npc)?.offensiveStats?.speed || DEFAULT_NPC_SPEED) / 2);
 
 /**
- * The graphic over the NPC as it attacks: once a turn, however many its attack lands on.
+ * The graphic over the NPC as it attacks, at its profile's height and delay: once a turn, however many its attack
+ * lands on.
  */
-const playLaunch = (npc: Npc, attack: NpcAttackConfig, height: number): void => {
+const playLaunch = (npc: Npc, attack: NpcAttackConfig, profile: ProjectileProfile, height: number): void => {
     if (attack.projectile?.launch !== undefined) {
-        npc.playGraphics({ id: attack.projectile.launch, delay: 0, height });
+        npc.playGraphics({ id: attack.projectile.launch, delay: profile.launchDelay ?? 0, height: profile.launchHeight ?? height });
     }
 };
 
 /**
- * The graphic on the target as the attack lands: its impact on a hit, its miss graphic on a miss, when it has them.
+ * The graphic and sound on the target as the attack lands, at the flight's end cycle: its impact on a hit, its miss
+ * graphic and miss sound on a miss, when it has them.
  */
-const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, delay: number, fallback?: number): void => {
+const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, landing: number, fallback?: number): void => {
     if (!accurate) {
-        playFightSound([target], attack.missSound, delay * 30);
+        playFightSound([target], attack.missSound, landing);
     }
     const graphic = accurate ? attack.impact : (attack.missImpact ?? fallback);
     if (graphic !== undefined) {
         target.playGraphics({
             id: graphic,
-            delay: delay * 30,
+            delay: landing,
             height: accurate ? (attack.impactHeight ?? IMPACT_HEIGHT) : CAST_HEIGHT,
         });
     }
 };
+
+/** How a ranged attack's shot flies: its profile, or a thrown weapon's. */
+const rangedProfileOf = (attack: NpcAttackConfig): ProjectileProfile => attack.projectile?.profile ?? THROWN;
 
 /** An attack's own max and min hit over the roll its levels make (Graardor's smash, 15 to 35). */
 const withOwnHits = (roll: MeleeRoll, attack: NpcAttackConfig): MeleeRoll => ({
@@ -81,15 +94,19 @@ const withOwnHits = (roll: MeleeRoll, attack: NpcAttackConfig): MeleeRoll => ({
 });
 
 /**
- * An NPC's shot: the projectile to every player in view, the hit queued for the flight (or the attack's own
- * delay) with the block timed to its arrival, and now and then what it shot falling at the target's feet.
+ * An NPC's shot: the projectile to every player in view, the hit queued for the flight's whole ticks with the
+ * impact and the block timed to its arrival, and now and then what it shot falling at the target's feet.
  */
 const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const combat = npcDetailsOf(npc)?.combat;
-    const distance = distanceToFootprint(npc, target);
-    const delay = attack.hitDelay ?? rangedHitDelay(distance);
-    if (attack.projectile) {
-        fireProjectile(npc, target, attack.projectile.travel, distance);
+    const distance = flightDistance(npc, target);
+    // A shot flies as its attack's profile says, or as a thrown weapon does, as 2004scape's npc_combat_ranged sends
+    // every NPC's
+    const profile = rangedProfileOf(attack);
+    const landing = flightCycles(profile, distance);
+    const delay = flightTicks(landing);
+    if (attack.projectile?.travel !== undefined) {
+        fireProjectile(npc, target, attack.projectile.travel, distance, profile);
     }
     const struck = target.position.copy();
     const hit = await resolveSwing(npc, target, withOwnHits(npcRangedRoll(npc), attack), 'ranged', delay);
@@ -102,7 +119,7 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
             }
         };
     }
-    playLanding(target, attack, hit.accurate === true, delay);
+    playLanding(target, attack, hit.accurate === true, landing);
     queueHit(target, hit);
     showBlock(target, delay * 30 + BLOCK_DELAY);
 };
@@ -124,13 +141,15 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         // A caster of its own, no spell of the player's book (Steelwill's sonic blast): its own graphics, if it has
         // them, and a magic hit of up to its max hit, splashing when it misses
         if (attack.maxHit !== undefined) {
-            const distance = distanceToFootprint(npc, target);
-            const delay = attack.hitDelay ?? magicHitDelay(distance);
-            if (attack.projectile) {
-                fireProjectile(npc, target, attack.projectile.travel, distance);
+            const distance = flightDistance(npc, target);
+            const profile = attack.projectile?.profile ?? SPELL;
+            const landing = flightCycles(profile, distance);
+            const delay = flightTicks(landing);
+            if (attack.projectile?.travel !== undefined) {
+                fireProjectile(npc, target, attack.projectile.travel, distance, profile);
             }
             const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit), attack), 'magic', delay);
-            playLanding(target, attack, hit.accurate === true, delay, SPLASH_GRAPHIC);
+            playLanding(target, attack, hit.accurate === true, landing, SPLASH_GRAPHIC);
             if (!hit.accurate) {
                 hit.splat = false;
             }
@@ -141,20 +160,24 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     if ((spell.freeze && target.isFrozen()) || (spell.drain && isDrained(target, spell.drain.skill))) {
         return;
     }
-    const distance = distanceToFootprint(npc, target);
-    const delay = magicHitDelay(distance);
+    const distance = flightDistance(npc, target);
+    // The impact shows as the projectile lands; an NPC's spell hits in the flight's whole ticks (npc_spell_success)
+    const profile = attack.projectile?.profile ?? spellProfile(spell.key);
+    const landingCycles = flightCycles(profile, distance);
+    const delay = flightTicks(landingCycles);
     if (spell.graphics.cast !== undefined) {
-        npc.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
+        npc.playGraphics({ id: spell.graphics.cast, delay: profile.launchDelay ?? 0, height: profile.launchHeight ?? CAST_HEIGHT });
     }
-    if (spell.graphics.projectile !== undefined) {
-        fireProjectile(npc, target, spell.graphics.projectile, distance);
+    // The attack's own graphic to fly, if it names one, or the spell's
+    const travel = attack.projectile?.travel ?? spell.graphics.projectile;
+    if (travel !== undefined) {
+        fireProjectile(npc, target, travel, distance, profile);
     }
     // The spell's sounds, as a player's cast plays them: the cast now, the hit or the fail as it lands
     playFightSound([target], spell.sounds?.cast);
 
     // An attack's own max hit over its spell's (the Bandos spiritual mage's Earth Wave hits up to 17, not 15)
     const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay);
-    const landingCycles = delay * 30;
     playFightSound([target], hit.accurate ? spell.sounds?.hit : spell.sounds?.fail, landingCycles);
     if (!hit.accurate) {
         hit.splat = false;
@@ -292,7 +315,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             const attack = chooseAttack(npc, target, attacks) ?? attacks[0];
             if (attack.type === 'magic') {
                 attacker.playAnimation(attack.animation ?? (animations.length > 0 ? animations[0] : CAST_ANIMATION));
-                playLaunch(npc, attack, CAST_HEIGHT);
+                playLaunch(npc, attack, attack.projectile?.profile ?? SPELL, CAST_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => castSpell(npc, each, attack)));
                 return;
             }
@@ -322,7 +345,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             }
             playFightSound([target], npcSoundsOf(npc).attack);
             if (attack.type === 'ranged') {
-                playLaunch(npc, attack, LAUNCH_HEIGHT);
+                playLaunch(npc, attack, rangedProfileOf(attack), LAUNCH_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => shoot(npc, each, attack)));
                 return;
             }
