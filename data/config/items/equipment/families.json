@@ -3414,6 +3414,107 @@
                     "magic_damage": 0
                 }
             }
+        },
+        "rs:addy_fire_arrows_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "adamant_metal",
+                "arrow",
+                "arrows"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 30
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 31,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:menap_headgear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "hat",
+                "headgear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:menap_action_kilt_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "legs",
+                "kilt"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
         }
     }
 }

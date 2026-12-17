@@ -10008,6 +10008,7 @@
         }
     },
     "rs:menap_headgear": {
+        "extends": "rs:menap_headgear_base",
         "cache": {
             "name": "Menap headgear",
             "value": 35,
@@ -10048,6 +10049,15 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Good for keeping the sun off my neck.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_purple_hat"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:menaphite_top": {
@@ -10143,6 +10153,7 @@
         }
     },
     "rs:menap_action_kilt": {
+        "extends": "rs:menap_action_kilt_base",
         "cache": {
             "name": "Menap action kilt",
             "value": 20,
@@ -10190,9 +10201,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Look at those nobbily knees.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_purple_kilt"
         }
     },
     "rs:menap_headgear:6400": {
+        "extends": "rs:menap_headgear_base",
         "cache": {
             "name": "Menap headgear",
             "value": 35,
@@ -10239,6 +10257,15 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Good for keeping the sun off my neck.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_red_hat"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:menaphite_top:6402": {
@@ -10356,6 +10383,7 @@
         }
     },
     "rs:menap_action_kilt:6406": {
+        "extends": "rs:menap_action_kilt_base",
         "cache": {
             "name": "Menap action kilt",
             "value": 20,
@@ -10407,6 +10435,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Look at those nobbily knees.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_red_kilt"
         }
     },
     "rs:oak_blackjack_o": {
