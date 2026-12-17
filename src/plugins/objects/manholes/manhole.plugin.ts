@@ -20,8 +20,8 @@ const MANHOLE_COVER = 883;
 /** How long a manhole stays open, and its cover off, before the map has it closed again (2004Scape's 400). */
 export const MANHOLE_OPEN_TICKS = 400;
 
-/** 2004Scape's coffin_open, the cover scraping off. */
-const COVER_OFF_SOUND = 300;
+/** coffin_open, the cover scraping off (2004Scape's sound; the id is the cache's, as OSRS numbers it). */
+const COVER_OFF_SOUND = 54;
 
 /** The sewers lie 6400 tiles north of the streets above them. */
 const SEWER_OFFSET = 6400;

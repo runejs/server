@@ -1,4 +1,5 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
@@ -17,10 +18,6 @@ const TRAPDOOR_OPEN = 1570;
 
 /** How long a trapdoor stays open before the map has it shut again (2004Scape's 500). */
 export const TRAPDOOR_OPEN_TICKS = 500;
-
-/** 2004Scape's door_open and door_close. */
-const OPEN_SOUND = 167;
-const CLOSE_SOUND = 172;
 
 /** human_pickupfloor, the player bending down to climb in. */
 const CLIMB_DOWN_ANIMATION = 827;
@@ -62,7 +59,7 @@ const open: objectInteractionActionHandler = async ({ player, object, cacheOrigi
         return;
     }
     player.sendMessage('The trapdoor opens...');
-    player.playSound(OPEN_SOUND, 7);
+    player.playSound(soundIds.openDoor, 7);
     const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: TRAPDOOR_OPEN } };
     opened.set(key, trapdoor);
     instance.hideGameObject(object);
@@ -76,7 +73,7 @@ const open: objectInteractionActionHandler = async ({ player, object, cacheOrigi
 
 const close: objectInteractionActionHandler = ({ player, object }) => {
     player.sendMessage('You close the trapdoor.');
-    player.playSound(CLOSE_SOUND, 7);
+    player.playSound(soundIds.closeDoor, 7);
     shut(player.instance, keyOf(player.instance, object));
 };
 
