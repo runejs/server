@@ -2095,12 +2095,21 @@
                 "magic_damage": 0
             },
             "weapon_info": {
-                "style": "scythe"
+                "style": "scythe",
+                "animations": {
+                    "attack": {
+                        "slash": 437,
+                        "crush": 438
+                    },
+                    "block": 435,
+                    "stand": 847
+                }
             }
         },
         "metadata": {
             "wikiId": "Scythe_(Halloween_event)"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:elven_sheep": {
         "cache": {

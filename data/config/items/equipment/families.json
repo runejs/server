@@ -2403,8 +2403,23 @@
                     "prayer": 0,
                     "ranged_strength": 0,
                     "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "banner",
+                    "animations": {
+                        "attack": {
+                            "stab": 1428,
+                            "slash": 1428,
+                            "crush": 1428
+                        },
+                        "block": 1429,
+                        "stand": 1421,
+                        "walk": 1422,
+                        "run": 1427
+                    }
                 }
-            }
+            },
+            "___animations": "not yet watched"
         },
         "rs:steel_heraldic_helm_base": {
             "equippable": true,

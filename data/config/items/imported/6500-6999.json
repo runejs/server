@@ -7301,12 +7301,20 @@
                 "magic_damage": 0
             },
             "weapon_info": {
-                "style": "polestaff"
+                "style": "polestaff",
+                "animations": {
+                    "attack": {
+                        "crush": 413
+                    },
+                    "block": 415,
+                    "stand": 813
+                }
             }
         },
         "metadata": {
             "wikiId": "Guthix_mjolnir"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:saradomin_mjolnir": {
         "cache": {
@@ -7380,12 +7388,20 @@
                 "magic_damage": 0
             },
             "weapon_info": {
-                "style": "polestaff"
+                "style": "polestaff",
+                "animations": {
+                    "attack": {
+                        "crush": 413
+                    },
+                    "block": 415,
+                    "stand": 813
+                }
             }
         },
         "metadata": {
             "wikiId": "Saradomin_mjolnir"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:zamorak_mjolnir": {
         "cache": {
@@ -7459,12 +7475,20 @@
                 "magic_damage": 0
             },
             "weapon_info": {
-                "style": "polestaff"
+                "style": "polestaff",
+                "animations": {
+                    "attack": {
+                        "crush": 413
+                    },
+                    "block": 415,
+                    "stand": 813
+                }
             }
         },
         "metadata": {
             "wikiId": "Zamorak_mjolnir"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:cat_antipoison": {
         "cache": {
