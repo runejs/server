@@ -27,8 +27,28 @@ export const ModManifestSchema = z
         collides: z.array(z.string().regex(TAG_PATTERN, 'a tag is <kind>:<name>, as skill:firemaking')).default([]),
         overrides: z.array(z.string().regex(TAG_PATTERN, 'a tag is <kind>:<name>, as map:m45_58')).default([]),
         includes: z.object({ configs: z.boolean(), hooks: z.boolean(), cache: z.boolean() }).strict(),
+        /**
+         * What the server must offer for the mod to load (MODS-PLAN.md, M6): `sequence_format: "newer"` for a mod whose
+         * sequences only the newer format holds (frame sounds, more than 255 frames). A server without it leaves the
+         * mod out, saying why, or refuses to start when its config names the mod. Later needs join this map.
+         */
+        requires: z
+            .object({ sequence_format: z.enum(['435', 'newer']).optional() })
+            .strict()
+            .default({}),
     })
     .strict();
+
+/** What a server offers, against which a mod's `requires` is met or not. */
+export interface ServerOffers {
+    sequenceFormat: '435' | 'newer';
+}
+
+/** Why a server cannot load the mod, or null when it can. */
+export const unmetRequirement = (manifest: ModManifest, offers: ServerOffers): string | null =>
+    manifest.requires.sequence_format === 'newer' && offers.sequenceFormat !== 'newer'
+        ? "it needs sequences in the newer format (sequenceFormat 'newer', with the client release that reads them)"
+        : null;
 
 export type ModManifest = z.infer<typeof ModManifestSchema>;
 
@@ -95,7 +115,13 @@ const readMod = (modsDir: string, folder: string, reasons: string[]): Mod | null
  * @throws ModError naming every reason the mods cannot load: a bad manifest, a missing or disabled dependency, a
  * version outside the range asked for, a cycle, two mods claiming the same tag.
  */
-export const loadMods = (modsDir: string, enabled?: string[]): Mod[] => {
+export const loadMods = (
+    modsDir: string,
+    enabled?: string[],
+    offers: ServerOffers = { sequenceFormat: '435' },
+    /** Told of each mod left out for a requirement the server does not meet. */
+    leftOut: (namespace: string, why: string) => void = () => undefined,
+): Mod[] => {
     const reasons: string[] = [];
     const folders = isDirectory(modsDir)
         ? readdirSync(modsDir)
@@ -108,7 +134,24 @@ export const loadMods = (modsDir: string, enabled?: string[]): Mod[] => {
         }
     }
     const chosen = enabled ? folders.filter(folder => enabled.includes(folder)) : folders;
-    const mods = chosen.map(folder => readMod(modsDir, folder, reasons)).filter((mod): mod is Mod => mod !== null);
+    // A mod whose requirements this server does not meet is left out, unless the config names it: then it refuses
+    const unmetOut = new Set<string>();
+    const mods = chosen
+        .map(folder => readMod(modsDir, folder, reasons))
+        .filter((mod): mod is Mod => mod !== null)
+        .filter(mod => {
+            const unmet = unmetRequirement(mod.manifest, offers);
+            if (!unmet) {
+                return true;
+            }
+            if (enabled?.includes(mod.namespace)) {
+                reasons.push(`${mod.namespace} is enabled in the server config, but ${unmet}`);
+            } else {
+                unmetOut.add(mod.namespace);
+                leftOut(mod.namespace, unmet);
+            }
+            return false;
+        });
     const byNamespace = new Map(mods.map(mod => [mod.namespace, mod]));
 
     for (const mod of mods) {
@@ -116,7 +159,12 @@ export const loadMods = (modsDir: string, enabled?: string[]): Mod[] => {
             const found = byNamespace.get(dependency);
             if (!found) {
                 const there = folders.includes(dependency);
-                reasons.push(`${mod.namespace} depends on ${dependency}, which is ${there ? 'not enabled' : 'not installed'}`);
+                const why = unmetOut.has(dependency)
+                    ? 'left out: this server does not meet what it requires'
+                    : there
+                      ? 'not enabled'
+                      : 'not installed';
+                reasons.push(`${mod.namespace} depends on ${dependency}, which is ${why}`);
             } else if (!satisfies(found.manifest.version, range)) {
                 reasons.push(`${mod.namespace} depends on ${dependency} ${range}, but ${dependency} is ${found.manifest.version}`);
             }

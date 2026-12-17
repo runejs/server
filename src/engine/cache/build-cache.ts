@@ -2,9 +2,9 @@ import { createHash } from 'crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import type { ItemDetails } from '@engine/config/item-config';
-import type { ItemRegistry } from '@engine/config/item-registry';
+import { NATIVE_ITEM_COUNT, type ItemRegistry } from '@engine/config/item-registry';
 import type { KeyRegistry } from '@engine/config/key-registry';
-import type { NpcRegistry } from '@engine/config/npc-registry';
+import { NATIVE_NPC_COUNT, type NpcRegistry } from '@engine/config/npc-registry';
 import type { ObjectRegistry } from '@engine/config/object-registry';
 import { logger } from '@runejs/common';
 import { ItemConfig, encodeItemFile } from './item-codec';
@@ -137,13 +137,20 @@ const CACHE_FILE = /^main_file_cache\.(dat2|idx\d+)$/;
  * One file per id up to the highest the registry has handed out (an item added live and folded sits in the live range,
  * above the counter); an id no item holds is an empty definition, one byte.
  */
-export const encodeItemGroup = (items: { [key: string]: ItemDetails }, registry: ItemRegistry): { files: Buffer[]; hash: string } => {
+/**
+ * Where a built group ends: after the highest id loaded content uses, and never before the 435's own. Not at the
+ * registry's counter: a mod's number registered there (GWD's items keep 11832) must not grow the group of a server that
+ * does not load the mod, or that server's build differs from the one its registry records.
+ */
+const groupEnd = (ids: Iterable<number>, nativeCount: number): number => Math.max(nativeCount, ...[...ids].map(id => id + 1));
+
+export const encodeItemGroup = (items: { [key: string]: ItemDetails }): { files: Buffer[]; hash: string } => {
     const byId = new Map<number, ItemDetails>();
     for (const item of Object.values(items)) {
         byId.set(item.gameId, item);
     }
     const files: Buffer[] = [];
-    for (let id = 0; id < registry.idEnd; id++) {
+    for (let id = 0; id < groupEnd(byId.keys(), NATIVE_ITEM_COUNT); id++) {
         files.push(encodeItemFile(byId.get(id)?.definition ?? new ItemConfig()));
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
@@ -173,9 +180,9 @@ export const hashSongs = (songs: BuiltSong[] = []): string | undefined => {
 };
 
 /** One file per NPC id up to the highest the NPC registry has handed out; an id no NPC holds is an empty definition. */
-export const encodeNpcGroup = (definitions: Map<number, NpcDefinition>, registry: NpcRegistry): { files: Buffer[]; hash: string } => {
+export const encodeNpcGroup = (definitions: Map<number, NpcDefinition>): { files: Buffer[]; hash: string } => {
     const files: Buffer[] = [];
-    for (let id = 0; id < registry.idEnd; id++) {
+    for (let id = 0; id < groupEnd(definitions.keys(), NATIVE_NPC_COUNT); id++) {
         files.push(encodeNpcFile(definitions.get(id) ?? Object.assign(new NpcDefinition(), { gameId: id })));
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
@@ -187,11 +194,10 @@ export const encodeNpcGroup = (definitions: Map<number, NpcDefinition>, registry
  */
 export const encodeObjectGroup = (
     definitions: Map<number, ObjectDefinition>,
-    registry: ObjectRegistry,
     nativeFiles: Map<number, Buffer>,
 ): { files: Buffer[]; hash: string } => {
     const files: Buffer[] = [];
-    for (let id = 0; id < Math.max(registry.idEnd, nativeFiles.size); id++) {
+    for (let id = 0; id < groupEnd(definitions.keys(), nativeFiles.size); id++) {
         const defined = definitions.get(id);
         files.push(
             defined
@@ -251,11 +257,10 @@ export const builtArchives = (songs: BuiltSong[] = [], modCache?: ModCacheGroups
 export const encodeSequenceGroup = (
     nativeFiles: Map<number, Buffer>,
     modSequences: Map<number, SequenceDefinition>,
-    registry: KindRegistry,
     format: SequenceFormat,
 ): { files: Buffer[]; hash: string } => {
     const files: Buffer[] = [];
-    const end = Math.max(registry.idEnd, nativeFiles.size, ...[...modSequences.keys()].map(id => id + 1));
+    const end = groupEnd(modSequences.keys(), nativeFiles.size);
     for (let id = 0; id < end; id++) {
         const native = nativeFiles.get(id);
         const modded = modSequences.get(id);
@@ -390,19 +395,15 @@ export const readBuildStamp = (builtCacheDir: string): BuildStamp | null => {
  */
 export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     const { registry, builtCacheDir } = options;
-    const { files, hash } = encodeItemGroup(options.items, registry);
+    const { files, hash } = encodeItemGroup(options.items);
     const itemCount = files.length;
 
     const music = hashSongs(options.songs);
     const soundbank = hashBytes(options.soundbank);
-    const npcGroup = options.npcs && encodeNpcGroup(options.npcs.definitions, options.npcs.registry);
+    const npcGroup = options.npcs && encodeNpcGroup(options.npcs.definitions);
     const objectGroup =
         options.objects && options.objects.definitions.size > 0
-            ? encodeObjectGroup(
-                  options.objects.definitions,
-                  options.objects.registry,
-                  Js5Store.open(options.sourceCacheDir).groupFiles(2, OBJECT_GROUP),
-              )
+            ? encodeObjectGroup(options.objects.definitions, Js5Store.open(options.sourceCacheDir).groupFiles(2, OBJECT_GROUP))
             : undefined;
     const archives = builtArchives(options.songs, options.modCache?.groups);
     const modCacheHash = hashModCache(options.modCache);
@@ -411,7 +412,6 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
             ? encodeSequenceGroup(
                   Js5Store.open(options.sourceCacheDir).groupFiles(2, SEQUENCE_GROUP),
                   options.modCache.groups.sequences,
-                  options.modCache.sequences,
                   options.modCache.sequenceFormat,
               )
             : undefined;

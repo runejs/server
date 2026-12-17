@@ -52,6 +52,8 @@ export interface ImportResult {
     files: Map<string, Buffer>;
     /** Opcodes the 435 lacks, dropped from each definition, by key. */
     dropped: Record<string, { opcode: number; meaning: string }[]>;
+    /** What the mod must require of a server (mod.json `requires`): the newer sequence format for frame sounds. */
+    requires: { sequence_format?: 'newer' };
 }
 
 const singular: Record<ImportKind, string> = {
@@ -313,6 +315,10 @@ export const importSelection = (
         squares,
         files: new Map(),
         dropped,
+        // Frame sounds or more than 255 frames: only group 12 in the newer format holds the sequence whole
+        requires: [...definitions.sequences.values()].some(seq => seq.frameSounds?.length || (seq.frames?.length ?? 0) > 255)
+            ? { sequence_format: 'newer' }
+            : {},
     };
     writeFiles(result, source, definitions, imported, nativeKey);
     return result;

@@ -49,7 +49,8 @@ describeWithCache('buildCache', () => {
 
         const built = Js5Store.open(builtDir);
         const decoded = [...built.groupFiles(2, 10)].map(([id, file]) => decodeItemFile(id, file));
-        expect(decoded.length).toBe(registry.nextFreeId);
+        // The group ends after the highest item loaded, not at the counter: a mod's registered numbers do not grow it
+        expect(decoded.length).toBe(Math.max(...Object.values(items).map(item => item.gameId)) + 1);
         expect(decoded[1205].name).toBe('Bronze dagger');
         const canonical = (value: unknown) =>
             JSON.stringify(value, (_k, v) =>

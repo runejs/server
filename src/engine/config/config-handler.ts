@@ -367,7 +367,12 @@ export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
     // The mods first: which load and in what order, or why the server refuses to start (MODS-PLAN.md).
-    activeMods = loadMods(serverConfig?.modsDir || DEFAULT_MODS_DIR, serverConfig?.mods);
+    activeMods = loadMods(
+        serverConfig?.modsDir || DEFAULT_MODS_DIR,
+        serverConfig?.mods,
+        { sequenceFormat: serverConfig?.sequenceFormat ?? '435' },
+        (namespace, why) => logger.info(`The mod ${namespace} is left out: ${why}.`),
+    );
     if (activeMods.length) {
         logger.info(`Mods, in load order: ${activeMods.map(mod => `${mod.namespace} ${mod.manifest.version}`).join(', ')}.`);
     }

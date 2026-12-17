@@ -57,6 +57,37 @@ describe('mods', () => {
         }
     });
 
+    it('are left out, saying why, when the server does not meet what they require, and refuse when the config names them', () => {
+        const mods = modsFolder();
+        try {
+            mods.add('gwd', { requires: { sequence_format: 'newer' } });
+            mods.add('promises');
+            mods.add('slice', { depends_on: { gwd: '*' } });
+            const leftOut: string[] = [];
+            const note = (namespace: string, why: string) => leftOut.push(`${namespace}: ${why}`);
+            expect(loadMods(mods.dir, ['gwd', 'promises', 'slice'], { sequenceFormat: 'newer' }).map(mod => mod.namespace)).toEqual([
+                'gwd',
+                'promises',
+                'slice',
+            ]);
+            expect(loadMods(mods.dir, ['promises'], { sequenceFormat: '435' }, note).map(mod => mod.namespace)).toEqual(['promises']);
+            expect(leftOut).toEqual([]);
+            expect(reasons(() => loadMods(mods.dir, undefined, { sequenceFormat: '435' }, note))).toBe(
+                'slice depends on gwd, which is left out: this server does not meet what it requires',
+            );
+            expect(leftOut).toEqual([
+                "gwd: it needs sequences in the newer format (sequenceFormat 'newer', with the client release that reads them)",
+            ]);
+            expect(reasons(() => loadMods(mods.dir, ['gwd', 'promises'], { sequenceFormat: '435' }))).toMatch(
+                /^gwd is enabled in the server config, but it needs sequences in the newer format/,
+            );
+            mods.add('odd', { requires: { client_feature: 4 } });
+            expect(reasons(() => loadMods(mods.dir, ['odd']))).toMatch(/odd.*requires/);
+        } finally {
+            mods.done();
+        }
+    });
+
     it('refuse to load, with every reason, for a manifest that is wrong', () => {
         const mods = modsFolder();
         try {

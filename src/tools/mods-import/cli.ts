@@ -48,7 +48,12 @@ const provenance = (result: ImportResult, source: SourceCache, options: ImportOp
  * What differs between a re-import and the mod as it is: files it would write differently or that are missing, and
  * importer files the mod has that it would not write. Empty when the committed import is reproduced byte for byte.
  */
-export const checkImport = (modDir: string, files: Map<string, Buffer>): string[] => {
+/** Whether the mod's manifest lacks a requirement the import needs (the newer sequence format). */
+const missingRequirement = (manifestPath: string, result: ImportResult): boolean =>
+    result.requires.sequence_format !== undefined &&
+    JSON.parse(readFileSync(manifestPath, 'utf8')).requires?.sequence_format !== result.requires.sequence_format;
+
+export const checkImport = (modDir: string, files: Map<string, Buffer>, result?: ImportResult): string[] => {
     const differing = [...files]
         .filter(([path, bytes]) => !existsSync(join(modDir, path)) || !readFileSync(join(modDir, path)).equals(bytes))
         .map(([path]) => `differs or is missing: ${path}`);
@@ -65,7 +70,12 @@ export const checkImport = (modDir: string, files: Map<string, Buffer>): string[
         }
     };
     for (const dir of IMPORTED_CACHE_DIRS) walk(join(modDir, 'cache', dir));
-    return [...differing, ...extra];
+    const manifest = join(modDir, 'mod.json');
+    const requirement =
+        result && existsSync(manifest) && missingRequirement(manifest, result)
+            ? [`mod.json does not require what the import needs: ${JSON.stringify(result.requires)}`]
+            : [];
+    return [...differing, ...extra, ...requirement];
 };
 
 /** Runs the import: the report always, the files only when `write`. */
@@ -112,16 +122,21 @@ export const runImport = (
             mkdirSync(dirname(join(modDir, path)), { recursive: true });
             writeFileSync(join(modDir, path), files.get(path)!);
         }
-        if (!existsSync(join(modDir, 'mod.json'))) {
+        const manifestPath = join(modDir, 'mod.json');
+        if (!existsSync(manifestPath)) {
             writeFileSync(
-                join(modDir, 'mod.json'),
+                manifestPath,
                 importJson({
                     namespace: options.namespace,
                     description: `Imported from ${options.sourceName}`,
                     version: '0.1.0',
                     includes: { configs: true, hooks: false, cache: true },
+                    ...(Object.keys(result.requires).length ? { requires: result.requires } : {}),
                 }),
             );
+        } else if (missingRequirement(manifestPath, result)) {
+            const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+            writeFileSync(manifestPath, importJson({ ...manifest, requires: { ...manifest.requires, ...result.requires } }));
         }
     }
     return { result, report: report.lines, files };
@@ -143,7 +158,7 @@ if (require.main === module) {
     }
     const root = resolve(__dirname, '..', '..', '..');
     try {
-        const { report, files } = runImport(
+        const { report, files, result } = runImport(
             {
                 sourceDir: resolve(sourceDir),
                 sourceName: argument(args, 'source-name') ?? `openrs2:${/(\d+)\/?$/.exec(sourceDir)?.[1] ?? 'unknown'}`,
@@ -159,7 +174,7 @@ if (require.main === module) {
         console.log(report.join('\n'));
         if (args.includes('--check')) {
             const modsDir = resolve(argument(args, 'mods') ?? join(root, 'mods'));
-            const problems = checkImport(join(modsDir, namespace), files);
+            const problems = checkImport(join(modsDir, namespace), files, result);
             console.log(problems.length ? problems.join('\n') : `mods/${namespace} is what the import writes, byte for byte.`);
             process.exit(problems.length ? 1 : 0);
         }
