@@ -91,6 +91,8 @@ const npcInteractionActionPipe = (
     if (walkToPlugins.length > 0) {
         player.interact({
             target: { kind: 'actor', actor: npc },
+            // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
+            arriveDelay: false,
             run: () => settled(walkToPlugins.map(plugin => plugin.handler?.({ player, npc, position: npc.position, option }))),
         });
 
