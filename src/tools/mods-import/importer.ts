@@ -4,6 +4,7 @@ import { Js5Store } from '@engine/cache/js5';
 import { decodeLocs } from '@engine/cache/locs-codec';
 import { type NpcDefinition, decodeNpcFile } from '@engine/cache/npc-codec';
 import { type ObjectDefinition, decodeObjectFile } from '@engine/cache/object-codec';
+import { modelProblem } from '@engine/cache/model-check';
 import { frameFramemap } from '@engine/cache/rewriters';
 import { type SequenceDefinition, decodeSequenceFile } from '@engine/cache/sequence-codec';
 import { decodeVarbitFile } from '@engine/cache/var-codec';
@@ -185,8 +186,13 @@ export const importSelection = (
             }
             definition = decodeSequenceFile(id, file, 'newer');
         } else if (kind === 'models' || kind === 'framemaps') {
-            if (!source.single(kind === 'models' ? ARCHIVE.models : ARCHIVE.framemaps, id)) {
+            const file = source.single(kind === 'models' ? ARCHIVE.models : ARCHIVE.framemaps, id);
+            if (!file) {
                 throw new Error(`The source has no ${singular[kind]} ${id}.`);
+            }
+            const problem = kind === 'models' ? modelProblem(file) : null;
+            if (problem) {
+                throw new Error(`Model ${id} cannot be imported: ${problem}.`);
             }
         }
         if (sameAsOurs(kind, id, definition)) {

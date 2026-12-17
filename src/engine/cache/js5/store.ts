@@ -56,13 +56,21 @@ export class Js5Store {
         return entry ? readSectors(this.data, indexId, fileId, entry) : null;
     }
 
+    /** An index's reference table, decoded once until the table is written again. Read it; do not change it. */
     public referenceTable(indexId: number): ReferenceTable {
-        const stored = this.read(META_INDEX, indexId);
-        if (!stored) {
-            throw new Error(`Index ${indexId} has no reference table.`);
+        let table = this.tables.get(indexId);
+        if (!table) {
+            const stored = this.read(META_INDEX, indexId);
+            if (!stored) {
+                throw new Error(`Index ${indexId} has no reference table.`);
+            }
+            table = decodeReferenceTable(decodeContainer(stored).data);
+            this.tables.set(indexId, table);
         }
-        return decodeReferenceTable(decodeContainer(stored).data);
+        return table;
     }
+
+    private readonly tables = new Map<number, ReferenceTable>();
 
     /** Whether the cache has an index `indexId`: a reference table for it in index 255. */
     public hasIndex(indexId: number): boolean {
@@ -155,6 +163,9 @@ export class Js5Store {
     }
 
     private writeFile(indexId: number, fileId: number, stored: Buffer): void {
+        if (indexId === META_INDEX) {
+            this.tables.delete(fileId);
+        }
         const { data, entry } = appendSectors(this.data, indexId, fileId, stored);
         this.data = data;
         this.indexes.set(indexId, writeIndexEntry(this.indexes.get(indexId) ?? Buffer.alloc(0), fileId, entry));

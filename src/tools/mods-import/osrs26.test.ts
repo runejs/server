@@ -1,6 +1,7 @@
 import { join } from 'path';
 import { decodeItemFile } from '@engine/cache/item-codec';
 import { decodeNpcFile } from '@engine/cache/npc-codec';
+import { modelProblem } from '@engine/cache/model-check';
 import { decodeObjectFile } from '@engine/cache/object-codec';
 import { type DefinitionKind, translateDefinition } from './osrs26';
 import { CONFIG, SourceCache } from './source';
@@ -44,5 +45,16 @@ describeWithSource('every OSRS 26 definition', () => {
             }
         }
         expect(failing.slice(0, 5)).toEqual([]);
+    });
+
+    it('has every model but one in the layout the 435 client reads', () => {
+        const cache = source();
+        const failing: string[] = [];
+        for (const id of cache.store.referenceTable(7).groups.keys()) {
+            const problem = modelProblem(cache.single(7, id)!);
+            if (problem) failing.push(`${id}: ${problem}`);
+        }
+        // One of OSRS 26's models is already in the newer layout: importing it is refused, naming it
+        expect(failing).toEqual(['28037: a newer model layout (it ends in FF FF), which the 435 client cannot read']);
     });
 });
