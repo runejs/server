@@ -1,6 +1,7 @@
 import { mkdirSync } from 'fs';
-import { worldClock } from '@plugins/world/world-clock.plugin';
 import { join, resolve } from 'path';
+import type { ModsConfig } from '@engine/mods/sources';
+import { worldClock } from '@plugins/world/world-clock.plugin';
 
 import type { Player } from '@engine/world/actor/player/player';
 import type { Direction } from '@engine/world/direction';
@@ -11,8 +12,8 @@ import { ensureClientCache, serverCacheDir } from './client/client-cache';
 import { writeClientConfig } from './client/client-config';
 import { ClientProcess } from './client/client-process';
 import { PlayerChannel } from './player';
-import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type PlayerPlacement, writePlacedSave } from './save';
+import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
 
@@ -37,6 +38,10 @@ export interface SceneOptions {
     builtCacheDir?: string;
     /** A folder of mods the scene's server loads (its config's `modsDir`); see `HarnessWorldOptions.modsDir`. */
     modsDir?: string;
+    /** The mods that load and where from (its config's `mods`); see `HarnessWorldOptions.mods`. */
+    mods?: ModsConfig;
+    /** Where git mods are fetched to (its config's `modsCacheDir`). */
+    modsCacheDir?: string;
     /**
      * The SF2 the server serves as cache archive 13 (its config's `soundbankPath`). Use with a `builtCacheDir` of the
      * scene's own.
@@ -127,6 +132,8 @@ export class Scene {
             dataDir: options.dataDir,
             builtCacheDir: options.builtCacheDir,
             modsDir: options.modsDir,
+            mods: options.mods,
+            modsCacheDir: options.modsCacheDir,
             soundbankPath: options.soundbankPath,
             sequenceFormat: options.sequenceFormat,
         });

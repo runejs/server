@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } fro
 import type { Server } from 'net';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
+import type { ModsConfig } from '@engine/mods/sources';
 
 import { loadPackets } from '@engine/net/inbound-packet-handler';
 import { seedRandom, unseedRandom } from '@engine/util/rng';
@@ -12,8 +13,8 @@ import { World } from '@engine/world/world';
 import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
 import { launchUpdateServer } from '@server/update/update-server';
-import { freePort } from '../util/ports';
 import { serverCacheDir } from '../client/client-cache';
+import { freePort } from '../util/ports';
 
 export interface HarnessWorldOptions {
     /**
@@ -48,6 +49,13 @@ export interface HarnessWorldOptions {
      * with mods that add items should also have a `dataDir` and a `builtCacheDir` of its own.
      */
     modsDir?: string;
+    /**
+     * The server config's `mods`: which mods load and where from, git mods pinned to a commit included (MODS-PLAN.md
+     * M9). A git mod must be fetched to `modsCacheDir` before the world boots, as the build would.
+     */
+    mods?: ModsConfig;
+    /** The server config's `modsCacheDir`: where git mods are fetched to. */
+    modsCacheDir?: string;
     /**
      * The server config's `soundbankPath`: the SF2 the cache build serves as archive 13. Unset: no archive 13. Give
      * such a world a `builtCacheDir` of its own, so the shared build keeps no soundbank.
@@ -177,6 +185,8 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         showWelcome: false,
         tutorialEnabled: false,
         ...(options.modsDir ? { modsDir: resolve(options.modsDir) } : {}),
+        ...(options.mods ? { mods: options.mods } : {}),
+        ...(options.modsCacheDir ? { modsCacheDir: resolve(options.modsCacheDir) } : {}),
         ...(options.soundbankPath ? { soundbankPath: resolve(options.soundbankPath) } : {}),
         ...(options.sequenceFormat ? { sequenceFormat: options.sequenceFormat } : {}),
     };
