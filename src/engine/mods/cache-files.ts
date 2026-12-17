@@ -5,6 +5,7 @@ import { rewriteFrameFramemap, rewriteSequenceFrames } from '@engine/cache/rewri
 import { type SequenceDefinition, decodeSequenceFile } from '@engine/cache/sequence-codec';
 import type { CacheKind, KindRegistry } from '@engine/config/kind-registries';
 import { type Mod, ModError } from '@engine/mods/manifest';
+import { type ModSquareFiles, type SquareName, readModSquares } from '@engine/mods/map-squares';
 
 /**
  * A mod's raw cache files (MODS-PLAN.md 4.3 - 4.5), under its `cache/`, each named by its slug, so its key is
@@ -15,8 +16,9 @@ import { type Mod, ModError } from '@engine/mods/manifest';
  * - `sequences/<slug>.dat`, in the newer sequence format;
  * - `music/<slug>.mid`, a song or jingle as a standard MIDI file, each listed in `music/songs.json` as
  *   `{ <slug>: { name, archive: 'song' | 'jingle' } }`;
+ * - `maps/m<x>_<y>.dat` and `l<x>_<y>.dat`, a map square, unencrypted (map-squares);
  * - `numbers.json`, `{ <kind>: { <slug>: <source number> } }`, the numbers its source gave them (the importer writes
- *   it): the registry keeps one where it is free, and the frames and sequences name each other by them.
+ *   it): the registry keeps one where it is free, and the frames, sequences and squares name each other by them.
  */
 export interface ModCacheFiles {
     namespace: string;
@@ -25,7 +27,12 @@ export interface ModCacheFiles {
     frames: Map<string, Map<number, Buffer>>;
     sequences: Map<string, Buffer>;
     music: Map<string, ModMusicFile>;
-    numbers: Partial<Record<CacheKind, Record<string, number>>>;
+    /** Its map squares (map-squares), by `<x>_<y>`. */
+    squares: Map<SquareName, ModSquareFiles>;
+    /** The tags its mod.json overrides: a 435 square it may replace is one (`map:m50_50`). */
+    overrides: string[];
+    /** Source numbers by kind; `objects` numbers the objects its squares place. */
+    numbers: Partial<Record<CacheKind | 'objects', Record<string, number>>>;
 }
 
 /** A song or jingle a mod brings: its name in the music tab, its archive, and its MIDI file's path. */
@@ -104,6 +111,11 @@ export const readModCacheFiles = (mod: Mod): ModCacheFiles | null => {
             : [],
     );
     const numbersPath = join(dir, 'numbers.json');
+    const problems: string[] = [];
+    const squares = readModSquares(join(dir, 'maps'), mod.namespace, problems);
+    if (problems.length) {
+        throw new ModError(problems);
+    }
     return {
         namespace: mod.namespace,
         models: datFiles(join(dir, 'models')),
@@ -111,6 +123,8 @@ export const readModCacheFiles = (mod: Mod): ModCacheFiles | null => {
         frames,
         sequences: datFiles(join(dir, 'sequences')),
         music: readMusic(join(dir, 'music'), mod.namespace),
+        squares,
+        overrides: mod.manifest.overrides ?? [],
         numbers: existsSync(numbersPath) ? JSON.parse(readFileSync(numbersPath, 'utf8')) : {},
     };
 };
@@ -121,6 +135,8 @@ export interface ModCacheGroups {
     framemaps: Map<number, Buffer>;
     frames: Map<number, Map<number, Buffer>>;
     sequences: Map<number, SequenceDefinition>;
+    /** Every mod's map squares, their objects renumbered: placed after the objects load (config-handler). */
+    squares: Map<SquareName, ModSquareFiles>;
     /** Every mod's songs and jingles, numbered in their archives' registries; the song registry carries them to the build. */
     songs: ModSong[];
     /** Each mod's raw bytes, for the build's log: what it costs the data file before compression. */
@@ -132,6 +148,7 @@ export const emptyModCacheGroups = (): ModCacheGroups => ({
     framemaps: new Map(),
     frames: new Map(),
     sequences: new Map(),
+    squares: new Map(),
     songs: [],
     bytes: {},
 });
@@ -183,6 +200,9 @@ export const numberModCacheFiles = (mods: ModCacheFiles[], registries: Record<Ca
             const id = assign(archive === 'song' ? 'songs' : 'jingles', slug);
             out.songs.push({ key: `${mod.namespace}:${slug}`, name, archive, id, file: path });
             bytes += statSync(path).size;
+        }
+        for (const { map, locs } of mod.squares.values()) {
+            bytes += map.length + locs.length;
         }
         out.bytes[mod.namespace] = bytes;
     }

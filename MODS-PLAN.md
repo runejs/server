@@ -101,7 +101,7 @@ mods/
       frames/general_graardor/<file>.dat
       framemaps/general_graardor.dat
       sequences/general_graardor_walk.dat
-      maps/m44_83.dat, l44_83.dat (+ keys.json)
+      maps/m44_83.dat, l44_83.dat   a square, both files, unencrypted
       music/<slug>.mid
     imported.json         every key's source number and source cache (section 5.2)
 ```
@@ -223,8 +223,9 @@ on the host: a mod is built on a Mac and its registries committed, as items are.
   carves an entrance into Trollheim's landscape), and that tag collides as well.
 - A mod changing a native item, NPC or object does it as a live edit does, by an overlay on the `rs:` key
   (`overrides` in its config), never by writing the native group; two mods overlaying the same key collide.
-- XTEA: a mod's l-files carry their keys in `maps/keys.json`; the server merges them with data/config/xteas and sends
-  them with the region, as for native squares.
+- XTEA (as built, M5): a mod's l-files are stored unencrypted, the importer decrypting what it takes with the source's
+  keys, so there is no `keys.json`. The server drops the key of every square a mod owns and sends zeros, which the
+  client reads as plain; the server reads the squares from the cache it built.
 
 ### 4.5 Rewriting references, and only on a clash
 
@@ -337,7 +338,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M2 = CACHE-DATA 10 (built) | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
 | M3 = CACHE-DATA 11 (built) | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
 | M4 (built) | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
-| M5 | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
+| M5 (built) | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
 | M6 | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
 | M7 | The GWD slice | section 6's scene |
 
@@ -485,6 +486,25 @@ needs them.
 - Scenes: `mod-cache` (a mod's copy of the 435 rat's model, frames and framemap, all three clashing and renumbered,
   posed by its own sequence, drawn pixel for pixel as the 435 rat in the same pose, an unposed rat drawn otherwise);
   `client-version` (an old client turned away from a `'newer'` server); `music` (the theme from the mod).
+
+### As built: M5 (maps)
+
+- **A mod's squares**: `cache/maps/m<x>_<y>.dat` and `l<x>_<y>.dat`, both required, unencrypted. Anything else in
+  `maps/` refuses the boot with its name. Writing a square owns it, tag `map:m<x>_<y>`: two mods owning one refuse
+  the boot, a 435 square needs its tag in `overrides`, and an override for a square the mod does not write is refused.
+- **Objects on a square**: the l-file codec encodes every 435 square the committed keys decrypt byte for byte, and
+  the rewriter renumbers the objects a mod brings from its source numbers (`numbers.json` `objects`) to the object
+  registry's, leaving the 435's. The client's smart shorts limit a placed id to 32767 past the one before it: a
+  square cannot place object 40000 unless it places one within reach below it (dynamic objects are spawned, not
+  placed, so this is the importer's concern only).
+- **The build** writes squares into archive 5 by name: a 435 square's groups keep their ids, a new square's take the
+  next free ones, in name order.
+- **Serving and reading**: the keys of a mod's squares are dropped (the client then reads them plain), and after the
+  build the server's filestore is the built cache, so the server reads what it serves.
+- Scene `mod-maps`: a mod copies Varrock's middle square (50_53, encrypted in the 435) to 30_30 and overrides 50_53
+  with its own decrypted files. The client's collision map of the copy is the original's tile for tile (NPC tiles
+  aside), the server's region holds all its objects, and the player walks to the farthest open tile. With the key
+  removal disabled, the client misreads 50_53 and the scene fails. Two owning mods refused: `map-squares.test`.
 
 ## 8. Open questions
 

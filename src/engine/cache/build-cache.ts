@@ -13,7 +13,7 @@ import { ObjectDefinition, encodeObjectFile } from './object-codec';
 import { SequenceDefinition, type SequenceFormat, decodeSequenceFile, encodeSequenceFile } from './sequence-codec';
 import type { KindRegistry } from '@engine/config/kind-registries';
 import type { ModCacheGroups } from '@engine/mods/cache-files';
-import { Js5Store, containerCrc, encodeGroupFiles } from './js5';
+import { type GroupWrite, Js5Store, containerCrc, encodeGroupFiles } from './js5';
 
 /**
  * Builds the game cache the client downloads from the items in config. The source cache supplies every index the
@@ -102,6 +102,7 @@ const SEQUENCE_GROUP = 12;
 const FRAME_INDEX = 0;
 const FRAMEMAP_INDEX = 1;
 const MODEL_INDEX = 7;
+const MAP_INDEX = 5;
 /** A mod's model, framemap or frame group: its CRC, not its version, tells a client it changed. */
 const MOD_GROUP_VERSION = 1;
 const SONG_INDEX = 6;
@@ -227,6 +228,7 @@ export const builtArchives = (songs: BuiltSong[] = [], modCache?: ModCacheGroups
     ...(modCache?.frames.size ? [FRAME_INDEX] : []),
     ...(modCache?.framemaps.size ? [FRAMEMAP_INDEX] : []),
     ITEM_INDEX,
+    ...(modCache?.squares.size ? [MAP_INDEX] : []),
     ...(songs.some(song => song.archive === 'song') ? [SONG_INDEX] : []),
     ...(modCache?.models.size ? [MODEL_INDEX] : []),
     ...(songs.some(song => song.archive === 'jingle') ? [JINGLE_INDEX] : []),
@@ -265,13 +267,51 @@ export const encodeSequenceGroup = (
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
 };
 
+/**
+ * A mod's map squares into archive 5, which the client asks for by name: a 435 square's two groups are replaced where
+ * they are, keeping their ids; a new square's take the next free ids, in the squares' order, so a build is repeatable.
+ * Unencrypted: the server sends zero keys for a mod's square, and the client then reads it plain.
+ */
+const writeSquares = (store: Js5Store, squares: Map<string, { map: Buffer; locs: Buffer }>): void => {
+    if (!squares.size) {
+        return;
+    }
+    const table = store.referenceTable(MAP_INDEX);
+    const byName = new Map([...table.groups].map(([id, group]) => [group.nameHash, id]));
+    let next = Math.max(...table.groups.keys()) + 1;
+    const writes: GroupWrite[] = [];
+    for (const [square, { map, locs }] of [...squares].sort(([a], [b]) => a.localeCompare(b))) {
+        for (const [name, file] of [
+            [`m${square}`, map],
+            [`l${square}`, locs],
+        ] as const) {
+            const hash = nameHash(name);
+            writes.push({
+                groupId: byName.get(hash) ?? next++,
+                files: [file],
+                version: MOD_GROUP_VERSION,
+                compression: GZIP,
+                nameHash: hash,
+            });
+        }
+    }
+    store.replaceGroups(MAP_INDEX, writes);
+};
+
 /** One digest over the mods' raw groups and the sequence format, for the build stamp. */
 const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefined => {
     if (!modCache) {
         return undefined;
     }
     const { groups, sequenceFormat } = modCache;
-    if (!groups.models.size && !groups.framemaps.size && !groups.frames.size && !groups.sequences.size && sequenceFormat === '435') {
+    if (
+        !groups.models.size &&
+        !groups.framemaps.size &&
+        !groups.frames.size &&
+        !groups.sequences.size &&
+        !groups.squares.size &&
+        sequenceFormat === '435'
+    ) {
         return undefined;
     }
     const digest = createHash('sha1').update(sequenceFormat);
@@ -281,6 +321,9 @@ const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefin
     for (const [id, frames] of ordered(groups.frames))
         for (const [file, frame] of ordered(frames)) digest.update(`f${id}/${file}:`).update(frame);
     for (const [id, sequence] of ordered(groups.sequences)) digest.update(`s${id}:`).update(encodeSequenceFile(sequence, 'newer'));
+    for (const [square, { map, locs }] of [...groups.squares].sort(([a], [b]) => a.localeCompare(b))) {
+        digest.update(`m${square}:`).update(map).update(`l${square}:`).update(locs);
+    }
     return digest.digest('hex');
 };
 
@@ -400,6 +443,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         writeAll(MODEL_INDEX, new Map([...modGroups.models].map(([id, model]) => [id, [model]])));
         writeAll(FRAMEMAP_INDEX, new Map([...modGroups.framemaps].map(([id, framemap]) => [id, [framemap]])));
         writeAll(FRAME_INDEX, modGroups.frames);
+        writeSquares(store, modGroups.squares);
     }
     for (const song of options.songs ?? []) {
         if (song.archive === 'song') {
