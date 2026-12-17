@@ -9,16 +9,20 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * A mod's map square walked (MODS-PLAN.md M5's exit). The mod is made here: Lumbridge's square, 50_50, copied to
+ * A mod's map square walked (MODS-PLAN.md M5's exit). The mod is made here: Varrock's middle square, 50_53, copied to
  * 30_30, which the 435 cache does not have, decrypted as the importer will leave a square. The server builds it into
  * archive 5 and reads it from there, the client fetches it by name with zero keys, and the copy is the castle again:
- * the client's collision map around the player is the original's, tile for tile, and the player walks it.
+ * the client's collision map around the player is the original's, tile for tile, and the player walks it. The mod also
+ * overrides 50_53 itself with the same decrypted files, so the original is read through a replaced square as well.
  */
 describe("a mod's map square", () => {
     const SEED = 65;
-    const ORIGINAL = { x: 50, y: 50 };
+    /** Varrock's middle square: one the 435 cache encrypts, so replacing it has a key to drop. */
+    const ORIGINAL = { x: 50, y: 53 };
     const COPY = { x: 30, y: 30 };
-    /** The courtyard, on the square. */
+    /** How far around the player the client's map is read. */
+    const RADIUS = 10;
+    /** A street, on the square. */
     const SPOT = { x: 22, y: 18 };
     const at = (square: { x: number; y: number }, dx = 0, dy = 0) => ({ x: square.x * 64 + SPOT.x + dx, y: square.y * 64 + SPOT.y + dy });
 
@@ -48,13 +52,17 @@ describe("a mod's map square", () => {
             join(mod, 'mod.json'),
             JSON.stringify({
                 namespace: 'harness_maps',
-                description: "Lumbridge's square again, where the 435 has none",
+                description: "Varrock's square again, where the 435 has none",
                 version: '1.0.0',
+                overrides: [`map:m${ORIGINAL.x}_${ORIGINAL.y}`],
                 includes: { configs: false, hooks: false, cache: true },
             }),
         );
         writeFileSync(join(mod, 'cache', 'maps', `m${COPY.x}_${COPY.y}.dat`), terrain);
         writeFileSync(join(mod, 'cache', 'maps', `l${COPY.x}_${COPY.y}.dat`), locs);
+        // And Varrock's own square, replaced by itself unencrypted: its key must go, or client and server misread it
+        writeFileSync(join(mod, 'cache', 'maps', `m${square}.dat`), terrain);
+        writeFileSync(join(mod, 'cache', 'maps', `l${square}.dat`), locs);
 
         scene = await Scene.create({ seed: SEED, builtCacheDir: join(work, 'build'), modsDir: join(work, 'mods') });
         scene.placePlayer({ at: at(ORIGINAL) });
@@ -67,11 +75,18 @@ describe("a mod's map square", () => {
         rmSync(work, { recursive: true, force: true });
     });
 
+    /** The client's collision map around the player, without the coordinates that tell the two squares apart. */
+    const layout = (map: WorldMap): string[] => map.lines.map(line => line.replace(/^\s*\d+\s?/, ''));
     /**
-     * The client's collision map around the player, without the coordinates that tell the two squares apart, and
-     * without NPCs (N): Lumbridge's own stand in the original, and nobody spawns in the copy.
+     * The tiles where two layouts differ, as `x,y` from the window's corner, leaving out a tile where either shows an
+     * NPC (N): Varrock's own stand in the original, hiding the tile under them, and nobody spawns in the copy.
      */
-    const layout = (map: WorldMap): string[] => map.lines.map(line => line.replace(/^\s*\d+\s?/, '').replace(/N/g, '.'));
+    const differences = (a: string[], b: string[]): string[] =>
+        a.flatMap((line, row) =>
+            [...line].flatMap((glyph, column) =>
+                glyph === b[row]?.[column] || glyph === 'N' || b[row]?.[column] === 'N' ? [] : [`${column},${row}`],
+            ),
+        );
 
     let original: string[];
 
@@ -83,21 +98,34 @@ describe("a mod's map square", () => {
     });
 
     it("is the original's layout, tile for tile, as the client draws it", async () => {
-        original = layout(await player.map(10));
+        expect(scene.world.chunkManager.regionMap.get(`${ORIGINAL.x},${ORIGINAL.y}`)!.objects.length).toBe(originalLocs);
+        original = layout(await player.map(RADIUS));
         scene.world.findPlayer(scene.username)!.teleport(new Position(at(COPY).x, at(COPY).y, 0));
         await time.advance(4);
-        const copy = await player.map(10);
+        const copy = await player.map(RADIUS);
         expect(copy.self).toEqual(at(COPY));
-        expect(layout(copy)).toEqual(original);
+        expect(layout(copy).map(line => line.length)).toEqual(original.map(line => line.length));
+        expect(differences(layout(copy), original)).toEqual([]);
+        // And it is a real comparison: most of the window is walls and objects, not open ground
+        expect(original.join('').replace(/[.~N@]/g, '').length).toBeGreaterThan(100);
         const region = scene.world.chunkManager.regionMap.get(`${COPY.x},${COPY.y}`)!;
         expect(region.objects.length).toBe(originalLocs);
     });
 
     it('is walked: the client routes over it and the server moves the player there', async () => {
-        const target = at(COPY, 0, -6);
+        // The farthest open tile the client's own map of the copy says the player can reach
+        const map = await player.map(RADIUS);
+        const open = layout(map).flatMap((line, row) =>
+            [...line].flatMap((glyph, column) =>
+                glyph === '.' ? [{ x: map.self.x - RADIUS + column, y: map.self.y + RADIUS - row }] : [],
+            ),
+        );
+        const distance = (tile: { x: number; y: number }) => Math.abs(tile.x - map.self.x) + Math.abs(tile.y - map.self.y);
+        const target = open.sort((a, b) => distance(b) - distance(a))[0];
+        expect(distance(target)).toBeGreaterThanOrEqual(6);
         const walk = await player.walkTo(target.x, target.y);
-        expect(walk.targetReachable).toBe(true);
-        for (let tick = 0; tick < 12; tick++) {
+        expect(walk).toMatchObject({ targetReachable: true, sent: true, exact: true });
+        for (let tick = 0; tick < 40; tick++) {
             await time.advance(1);
             const position = scene.world.findPlayer(scene.username)!.position;
             if (position.x === target.x && position.y === target.y) {
