@@ -317,6 +317,11 @@ export const importSelection = (
             );
         }
         reach('sequences', sequence, () => slug);
+        // A previous import may have named it already: its key stays, and the selection must say the same
+        const named = imported.sequences.get(sequence);
+        if (named !== undefined && named !== slug) {
+            throw new Error(`The selection names sequence ${sequence} ${slug}, but it is already ${namespace}:${named}.`);
+        }
     }
     // Breadth first, so a thing is named after the first thing that reached it
     while (queue.length) {
