@@ -339,7 +339,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M3 = CACHE-DATA 11 (built) | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
 | M4 (built) | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
 | M5 (built) | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
-| M6 | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
+| M6 (built) | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
 | M7 | The GWD slice | section 6's scene |
 
 **The data file budget** (coordinator, 2026-12-16): the client refuses a main_file_cache.dat2 over 52,428,800 bytes
@@ -530,6 +530,32 @@ needs them.
   content is committed (decision 6) and checked by re-importing.
 - **The report**, printed before anything is written: counts per kind, every clash and its new number, references
   that leave the selection, dropped opcodes, and the bytes the mod adds, against the data file's budget.
+
+### As built: M6 (the importer)
+
+- `npm run mods:import -- --source <OpenRS2 folder> --namespace <ns> --select <selection.json> [--write | --check]`
+  (src/tools/mods-import). The source is OpenRS2 352's `disk.zip` unpacked and its `keys.json`, outside git. Map
+  squares decrypt with our own XTEA (the 2-byte version trailer is not encrypted; all 482 of the 435's keyed squares
+  decrypt). OSRS 26's NPCs, objects and items translate into the 435's layout and decode with our codecs, all 6479,
+  26564 and 11847 of them; every model is checked against the 435 client's model layout (all of OSRS 26's but 28037
+  pass, which is in the newer layout and would be refused).
+- Varbits and varps are kinds (groups 14 and 16), always the mod's own when imported. Configs name models, sequences,
+  varbits and varps by key everywhere: NPC and object cache blocks, NPC combat animations, item models.
+- Numbering: NPCs, objects and items keep their source numbers where free, as the raw kinds do, and every numbering
+  site gives the keepers their numbers before it numbers any clash. Built groups end after the highest id loaded,
+  not at the registry's counter, so a mod's registered numbers never change the build of a server without it.
+- `mod.json` `requires` (a validated map; first key `sequence_format`): a server that does not meet it leaves the mod
+  out with one log line, or refuses when its config names the mod. The importer writes it for frame sounds or more
+  than 255 frames.
+- Determinism: two imports write the same bytes, Biome leaves the importer's files alone, and `--check` proves a
+  mod is what a re-import writes (it exits non-zero on any difference, and on a missing requirement).
+- `mods/gwd`, from OSRS 26: four squares, Graardor, his sergeants, the Bandos followers and four Bandos items; 21
+  NPCs, 179 objects, 4 items, 221 models, 16 sequences, 9 frame groups, 8 framemaps, 2 varbits, a varp. Renumbered:
+  frames 1124, framemap 1003, model 16314, sequence 3743 (object 85 is in no selected square). About 0.37 MB of the
+  data file. 58 objects lose opcode 27 (clip type 1), which the server's pathing may want at M7. Graardor's walk carries
+  frame sounds, so gwd requires the newer sequence format and loads with the client release.
+- Scenes: `gwd-import` (with the sequence client): every imported sequence read as the source has it, Graardor and
+  the sergeants drawn with their options, the stronghold walked.
 
 ## 8. Open questions
 
