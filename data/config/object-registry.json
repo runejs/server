@@ -1,9 +1,10 @@
 {
     "next_id": 26563,
-    "versions": {
-        "objects": 188
+    "builds": {
+        "objects": {
+            "seeded": 188
+        }
     },
-    "hash": {},
     "ids": {
         "gwd:object_21804": 21804,
         "gwd:battle_tower": 26306,

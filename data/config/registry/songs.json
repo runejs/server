@@ -1,9 +1,10 @@
 {
     "next_id": 703,
-    "versions": {
-        "songs": 0
+    "builds": {
+        "songs": {
+            "seeded": 0
+        }
     },
-    "hash": {},
     "ids": {
         "promises:mars_bringer_of_war": 700,
         "promises:oppi_fjellet_black": 701,

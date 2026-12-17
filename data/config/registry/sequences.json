@@ -1,9 +1,10 @@
 {
     "next_id": 7079,
-    "versions": {
-        "sequences": 129
+    "builds": {
+        "sequences": {
+            "seeded": 129
+        }
     },
-    "hash": {},
     "ids": {
         "gwd:large_geyser_idle": 5771,
         "gwd:pillar_idle": 6069,

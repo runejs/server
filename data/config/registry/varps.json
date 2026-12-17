@@ -1,9 +1,10 @@
 {
     "next_id": 1049,
-    "versions": {
-        "varps": 36
+    "builds": {
+        "varps": {
+            "seeded": 36
+        }
     },
-    "hash": {},
     "ids": {
         "gwd:object_26371": 1048
     }

@@ -152,8 +152,8 @@ reference to the numbers the registries gave.
 Content names things by key; the client and the protocol need numbers. A **registry** per kind says which number
 each key has: `data/config/item-registry.json`, `npc-registry.json` and `object-registry.json`, and
 `data/config/registry/<kind>.json` for models, frames, framemaps, sequences, songs, jingles, varbits, varps and spot
-anims. Each holds `ids` (key to number), `next_id` (one past the highest number given), and the `versions` and
-`hash` of the built cache group.
+anims. Each holds `ids` (key to number), `next_id` (one past the highest number given), and `builds`: for its built
+cache group, the digest of each build to its version.
 
 - The game's own content keeps the 435 cache's numbers. Its items and NPCs have keys (`rs:abyssal_whip`), held in
   their registries at those numbers; its objects and raw cache content are named by number (`rs:model/1234`), and
@@ -176,8 +176,10 @@ anims. Each holds `ids` (key to number), `next_id` (one past the highest number 
   `RUNEJS_REGISTRY_READONLY=1` (as in CI and on a deployed server) refuses a key that has no number yet, so new
   content is registered by a writable build and committed with the mod.
 - The server builds the cache groups it serves from config (items, NPCs, objects, sequences, graphics, variables,
-  songs, map squares). A group's version goes up when its bytes change; a client holding an older build is told to
-  restart.
+  songs, map squares). Every configuration a server runs (the deployed server's mods, a developer's) finds its own
+  build in `builds` by its digest; a build new to the registry gets a version past every one recorded, so a version
+  is never given to two contents, and a client holding an older build is told to restart. A read-only server whose
+  build is not recorded refuses to start, naming the settings to run a writable build with.
 
 ## Sequences and the client
 
