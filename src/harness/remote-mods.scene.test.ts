@@ -9,7 +9,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * A mod as a git dependency (mods/README.md, Remote mods): the harness pack, committed to a repository served from disk (a
+ * A mod as a git dependency (docs/MODS.md#remote-mods): the harness pack, committed to a repository served from disk (a
  * file:// URL, no network), named in the server config by its commit and fetched as the build would fetch it, loads
  * as an ordinary mod. A local mod depends on it; the client draws the pack's item, and the pack's own hook, code from
  * the fetched checkout, answers it.

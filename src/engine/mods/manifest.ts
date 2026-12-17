@@ -117,7 +117,7 @@ const readMod = (dir: string, folder: string, reasons: string[], remote: boolean
 
 /**
  * The mods that load, in load order: every folder under `modsDir` with a mod.json, or only those `enabled` names,
- * with each of `remote`'s namespaces loaded from its folder there (a fetched checkout: mods/README.md, Remote mods) as though it
+ * with each of `remote`'s namespaces loaded from its folder there (a fetched checkout: docs/MODS.md#remote-mods) as though it
  * were under `modsDir`.
  * A mod loads after every mod it depends on (ties by namespace, so the order is the same on every machine).
  * @throws ModError naming every reason the mods cannot load: a bad manifest, a missing or disabled dependency, a
@@ -129,7 +129,7 @@ export const loadMods = (
     offers: ServerOffers = { sequenceFormat: '435' },
     /** Told of each mod left out for a requirement the server does not meet. */
     leftOut: (namespace: string, why: string) => void = () => undefined,
-    /** Remote mods' folders, by namespace (mods/README.md, Remote mods). */
+    /** Remote mods' folders, by namespace (docs/MODS.md#remote-mods). */
     remote: Record<string, string> = {},
 ): Mod[] => {
     const reasons: string[] = [];
