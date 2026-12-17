@@ -464,6 +464,10 @@ export async function loadItemConfigurations(
     });
 
     // Every key gets its id before any key is looked up, so a stack variant may name an item defined later.
+    registry.assignAllKeeping(
+        entries.map(({ key }) => ({ key, proposed: sourceNumber(key) })),
+        NATIVE_ITEM_COUNT,
+    );
     for (const entry of entries) {
         registry.assignKeeping(entry.key, sourceNumber(entry.key), NATIVE_ITEM_COUNT);
         if (entry.cache.noted) {

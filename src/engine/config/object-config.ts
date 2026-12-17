@@ -56,9 +56,10 @@ export async function loadObjectConfigurations(
         }
     }
 
-    for (const { key } of entries) {
-        registry.assignKeeping(key, sourceNumber(key), NATIVE_OBJECT_COUNT);
-    }
+    registry.assignAllKeeping(
+        entries.map(({ key }) => ({ key, proposed: sourceNumber(key) })),
+        NATIVE_OBJECT_COUNT,
+    );
     const definitions = new Map<number, ObjectDefinition>();
     const ids: Record<string, number> = {};
     for (const { key, config, mod } of entries) {

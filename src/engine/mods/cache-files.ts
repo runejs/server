@@ -173,6 +173,22 @@ export const emptyModCacheGroups = (): ModCacheGroups => ({
 export const numberModCacheFiles = (mods: ModCacheFiles[], registries: Record<CacheKind, KindRegistry>): ModCacheGroups => {
     const out: ModCacheGroups = emptyModCacheGroups();
     for (const mod of mods) {
+        // The keepers first in every kind, so a clash's new number never takes one this mod's files bring
+        const slugs: [CacheKind, Iterable<string>][] = [
+            ['models', mod.models.keys()],
+            ['framemaps', mod.framemaps.keys()],
+            ['frames', mod.frames.keys()],
+            ['sequences', mod.sequences.keys()],
+            ['varps', mod.varps.keys()],
+            ['varbits', mod.varbits.keys()],
+            ['songs', [...mod.music].filter(([, music]) => music.archive === 'song').map(([slug]) => slug)],
+            ['jingles', [...mod.music].filter(([, music]) => music.archive === 'jingle').map(([slug]) => slug)],
+        ];
+        for (const [kind, kindSlugs] of slugs) {
+            registries[kind].assignAllKeepingKind(
+                [...kindSlugs].map(slug => ({ key: `${mod.namespace}:${slug}`, proposed: mod.numbers[kind]?.[slug] })),
+            );
+        }
         const assign = (kind: CacheKind, slug: string) =>
             registries[kind].assignKeeping(`${mod.namespace}:${slug}`, mod.numbers[kind]?.[slug]);
         /** Source number to registered number, for the kind's slugs this mod brings. */

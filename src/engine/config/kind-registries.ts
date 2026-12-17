@@ -78,4 +78,9 @@ export class KindRegistry extends KeyRegistry<CacheKind> {
     public assignKeeping(key: string, proposed: number | undefined): number {
         return super.assignKeeping(key, proposed, CACHE_KINDS[this.cacheKind].native);
     }
+
+    /** Every key its id, the ones keeping their source number first (KeyRegistry.assignAllKeeping). */
+    public assignAllKeepingKind(entries: { key: string; proposed: number | undefined }[]): void {
+        super.assignAllKeeping(entries, CACHE_KINDS[this.cacheKind].native);
+    }
 }

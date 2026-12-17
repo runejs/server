@@ -178,6 +178,25 @@ export class KeyRegistry<G extends string> {
         return id;
     }
 
+    /** Whether a source number can be kept: past the native range, below the counter's end, and held by no key. */
+    public canKeep(proposed: number | undefined, nativeEnd: number): proposed is number {
+        return proposed !== undefined && proposed >= nativeEnd && proposed < this.rules.counterEnd && !this.byId.has(proposed);
+    }
+
+    /**
+     * Gives each key its id, the keepers first: every key whose source number is free takes it before any clash is
+     * numbered, so a clash's new number (above every number given) never takes a number another key brings.
+     */
+    public assignAllKeeping(entries: { key: string; proposed: number | undefined }[], nativeEnd: number): void {
+        const keepers = entries.filter(({ key, proposed }) => this.idOf(key) === undefined && this.canKeep(proposed, nativeEnd));
+        for (const { key, proposed } of keepers) {
+            this.assignKeeping(key, proposed, nativeEnd);
+        }
+        for (const { key, proposed } of entries) {
+            this.assignKeeping(key, proposed, nativeEnd);
+        }
+    }
+
     /**
      * The key's id, keeping `proposed` (its source's number, MODS-PLAN.md 4.1) when it is past the native range
      * (`nativeEnd`), below the counter's end and held by no key; else the counter's next, above every number given.
@@ -187,7 +206,7 @@ export class KeyRegistry<G extends string> {
         if (existing !== undefined) {
             return existing;
         }
-        if (proposed !== undefined && proposed >= nativeEnd && proposed < this.rules.counterEnd && !this.byId.has(proposed)) {
+        if (this.canKeep(proposed, nativeEnd)) {
             if (this.options.readonly) {
                 return this.assign(key);
             }

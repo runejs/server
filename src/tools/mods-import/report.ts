@@ -54,6 +54,13 @@ export const reportImport = (result: ImportResult, dataDir: string): ImportRepor
         if (!things.length) continue;
         // The boot numbers raw kinds in file-name order and configs in file order; the report does the same
         const ordered = kind in configRegistries ? things : [...things].sort((a, b) => a.slug.localeCompare(b.slug));
+        const entries = ordered.map(({ source, slug }) => ({ key: `${result.namespace}:${slug}`, proposed: source }));
+        if (kind in configRegistries) {
+            const [registry, nativeEnd] = configRegistries[kind as 'npcs'];
+            registry.assignAllKeeping(entries, nativeEnd);
+        } else {
+            kindRegistry(kind as CacheKind).assignAllKeepingKind(entries);
+        }
         for (const { source, slug } of ordered) {
             const key = `${result.namespace}:${slug}`;
             const ours =

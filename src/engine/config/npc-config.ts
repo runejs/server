@@ -436,11 +436,10 @@ export async function loadNpcConfigurations(
     }
 
     // Ids first, for every NPC that owns one, so a transform may name an NPC defined later.
-    for (const { key, config } of entries) {
-        if (config.cache) {
-            registry.assignKeeping(key, sourceNumber(key), NATIVE_NPC_COUNT);
-        }
-    }
+    registry.assignAllKeeping(
+        entries.filter(({ config }) => config.cache).map(({ key }) => ({ key, proposed: sourceNumber(key) })),
+        NATIVE_NPC_COUNT,
+    );
     const owners = new Map(entries.filter(entry => entry.config.cache).map(entry => [entry.key, entry]));
     const definitions = new Map<number, NpcDefinition>();
     // A mod names only models and sequences it can see: its own, rs and its dependencies'.

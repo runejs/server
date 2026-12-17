@@ -18,4 +18,17 @@ describe("the cache kinds' registries", () => {
         expect(frames.assignKeeping('other:frames', 2000)).toBe(2001);
         expect(frames.assignKeeping('other:unnumbered', undefined)).toBe(2002);
     });
+
+    it('number the keepers first, so a clash never takes a number another key brings', () => {
+        const models = new KindRegistry('models');
+        // The ork's 16314 is one of the 435's; numbered first, it would take 28181, Steelwill's own
+        models.assignAllKeepingKind([
+            { key: 'gwd:ork', proposed: 16314 },
+            { key: 'gwd:general_graardor', proposed: 28180 },
+            { key: 'gwd:sergeant_steelwill', proposed: 28181 },
+        ]);
+        expect(models.idOf('gwd:general_graardor')).toBe(28180);
+        expect(models.idOf('gwd:sergeant_steelwill')).toBe(28181);
+        expect(models.idOf('gwd:ork')).toBe(28182);
+    });
 });

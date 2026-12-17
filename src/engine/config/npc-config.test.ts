@@ -223,7 +223,8 @@ describe('loadNpcConfigurations', () => {
             const sources: Record<string, number> = { 'gwd:general_graardor': 6458, 'gwd:ork': 100 };
             await loadNpcConfigurations(dir, registry, [mod], undefined, key => sources[key]);
             expect(registry.idOf('gwd:general_graardor')).toBe(6458);
-            expect(registry.idOf('gwd:ork')).toBe(6459);
+            // The clash goes above every number given, the fixture's own NPCs' too
+            expect(registry.idOf('gwd:ork')).toBeGreaterThan(6458);
         } finally {
             rmSync(modDir, { recursive: true, force: true });
         }
