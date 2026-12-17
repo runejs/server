@@ -17,6 +17,7 @@ const WEAPON_STYLES: WeaponStyle[] = [
     'polestaff',
     'scythe',
     'spear',
+    'banner',
     'mace',
     'dagger',
     'magical_staff',
@@ -44,9 +45,25 @@ describe('the attack style tables', () => {
         expect(buttons).not.toContain(table.retaliateButton);
     });
 
-    it('uses a different widget for every weapon style', () => {
-        const widgets = WEAPON_STYLES.map(weaponStyle => attackStyleTables[weaponStyle].widget);
+    // The banner fights from the spear's tab: the same four buttons, with stances of its own
+    const SHARED_TABS: Partial<Record<WeaponStyle, WeaponStyle>> = { banner: 'spear' };
+
+    it('uses a different widget for every weapon style but those sharing a tab', () => {
+        const widgets = WEAPON_STYLES.filter(weaponStyle => !SHARED_TABS[weaponStyle]).map(
+            weaponStyle => attackStyleTables[weaponStyle].widget,
+        );
         expect(new Set(widgets).size).toBe(widgets.length);
+    });
+
+    it.each(Object.entries(SHARED_TABS))("%s shares %s's tab, button for button", (weaponStyle, shared) => {
+        const table = attackStyleTables[weaponStyle as WeaponStyle];
+        const other = attackStyleTables[shared as WeaponStyle];
+        expect(table.widget).toBe(other.widget);
+        expect(table.retaliateButton).toBe(other.retaliateButton);
+        expect(table.special).toEqual(other.special);
+        expect(table.styles.map(style => [style.name, style.button, style.varp])).toEqual(
+            other.styles.map(style => [style.name, style.button, style.varp]),
+        );
     });
 
     it('carries animations for the unarmed table, which no item can', () => {

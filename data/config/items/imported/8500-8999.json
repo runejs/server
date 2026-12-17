@@ -11367,11 +11367,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Cutthroat_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:guilded_smile_flag": {
         "cache": {
@@ -11511,11 +11526,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Bronze_fist_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:lucky_shot_flag": {
         "cache": {
@@ -11583,11 +11613,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Lucky_shot_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:treasure_flag": {
         "cache": {
@@ -11655,11 +11700,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Treasure_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:phasmatys_flag": {
         "cache": {
@@ -11727,11 +11787,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Phasmatys_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:bowl_of_red_water": {
         "cache": {

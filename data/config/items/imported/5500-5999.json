@@ -2026,12 +2026,22 @@
                 "magic_damage": 0
             },
             "weapon_info": {
-                "style": "unarmed"
+                "style": "unarmed",
+                "animations": {
+                    "attack": {
+                        "punch": 422,
+                        "kick": 423
+                    },
+                    "block": 424,
+                    "stand": 2257,
+                    "walk": 2258
+                }
             }
         },
         "metadata": {
             "wikiId": "Fox_(Recruitment_Drive)"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:chicken:5609": {
         "cache": {
