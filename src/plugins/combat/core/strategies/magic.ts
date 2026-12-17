@@ -1,22 +1,21 @@
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
+import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import { Skill } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { inMultiwayArea } from '../areas';
 import { clearAutocast } from '../autocast';
-import { spellbookOf } from '../spellbook';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
-import { magicHitDelay } from '../formulas';
 import { queueHit } from '../hits';
-import { fireProjectile } from '../projectiles';
 import { npcDetailsOf } from '../npc-details';
+import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound } from '../sounds';
+import { spellbookOf } from '../spellbook';
 import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellDamages, spellMaxHit } from '../spells';
 import type { AttackStrategy } from '../strategy';
 
@@ -55,6 +54,11 @@ export interface MagicOptions {
 const MAX_AREA_TARGETS = 9;
 
 /**
+ * A player's spell lands a tick after its flight's whole ticks, as 2004scape queues it after OSRS.
+ */
+const PLAYER_SPELL_EXTRA_TICKS = 1;
+
+/**
  * What else a burst or barrage strikes: NPCs that can fight, standing within a tile of the target.
  */
 const areaTargets = (caster: Player, target: Actor): Npc[] =>
@@ -76,12 +80,15 @@ const areaTargets = (caster: Player, target: Actor): Npc[] =>
  */
 const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promise<void> => {
     const distance = distanceToFootprint(caster, target);
-    const delay = magicHitDelay(distance);
+    // As 2004scape's player_magic: the impact shows as the projectile lands, and a player's spell hits a tick after
+    // the flight's whole ticks ("delayed an extra tick in osrs"); a spell with no projectile is timed as one would fly
+    const profile = spellProfile(spell.key);
+    const landingCycles = flightCycles(profile, distance);
+    const delay = flightTicks(landingCycles) + PLAYER_SPELL_EXTRA_TICKS;
     if (spell.graphics.projectile !== undefined) {
-        fireProjectile(caster, target, spell.graphics.projectile, distance);
+        fireProjectile(caster, target, spell.graphics.projectile, distance, profile);
     }
     const hit = await resolveSwing(caster, target, playerMagicRoll(caster, spellMaxHit(caster, spell)), 'magic', delay);
-    const landingCycles = delay * 30;
     if (!hit.accurate) {
         hit.splat = false;
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });

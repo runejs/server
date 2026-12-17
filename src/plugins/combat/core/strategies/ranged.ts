@@ -1,13 +1,12 @@
 import type { Actor } from '@engine/world/actor/actor';
-import type { Player } from '@engine/world/actor/player/player';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
+import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } from '../ammunition';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
-import { rangedHitDelay } from '../formulas';
 import { queueHit, showBlock } from '../hits';
 import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison';
-import { fireProjectile } from '../projectiles';
+import { ARROW, THROWN, fireProjectile, flightCycles, flightTicks } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
@@ -53,12 +52,13 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     const { style } = selectedStyle(attacker);
     const projectile = projectileOf(ammunition);
     const distance = distanceToFootprint(attacker, target);
-    const delay = rangedHitDelay(distance);
+    const profile = isThrownWeapon(weapon) ? THROWN : ARROW;
+    const delay = flightTicks(flightCycles(profile, distance));
 
     attacker.playAnimation(options.animation ?? attackAnimationFor(attacker, style));
     playFightSound([attacker, target], swingSoundOf(attacker, style));
     attacker.playGraphics({ id: options.launchGraphic ?? projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
-    fireProjectile(attacker, target, options.travelGraphic ?? projectile.travel, distance);
+    fireProjectile(attacker, target, options.travelGraphic ?? projectile.travel, distance, profile);
     // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
     const struck = target.position.copy();
     const plain = playerRangedRoll(attacker);

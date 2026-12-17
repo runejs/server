@@ -1,4 +1,4 @@
-import { magicHitDelay } from '@plugins/combat/core/formulas';
+import { SPELL, flightCycles, flightTicks } from '@plugins/combat/core/projectiles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -95,7 +95,8 @@ describe('casting Wind Strike at a goblin', () => {
         const hit = of('npc.hit')[0];
         expect(hit).toBeDefined();
         const landed = attempts[attempts.length - 1];
-        expect(Number(hit.tick)).toBe(landed.castTick + magicHitDelay(landed.distance));
+        // The flight's whole ticks and one more, as 2004scape queues a player's spell
+        expect(Number(hit.tick)).toBe(landed.castTick + flightTicks(flightCycles(SPELL, landed.distance)) + 1);
     });
 
     it('takes an air and a mind rune a cast', async () => {

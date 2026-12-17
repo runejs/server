@@ -1,6 +1,12 @@
+import { ARROW, DRAGONFIRE, type ProjectileProfile, SPELL, THROWN } from '@engine/config/projectile-profiles';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
-import { projectileLockOn } from '@engine/world/actor/util';
+import { isNpc, projectileLockOn } from '@engine/world/actor/util';
+import { Position } from '@engine/world/position';
+import { npcDetailsOf } from './npc-details';
+import { footprintOf } from './reach';
+
+export { ARROW, DRAGONFIRE, SPELL, THROWN, type ProjectileProfile };
 
 /**
  * How far away a player still sees the projectile: the client's view of the map.
@@ -8,30 +14,101 @@ import { projectileLockOn } from '@engine/world/actor/util';
 const VIEW_DISTANCE = 15;
 
 /**
- * The flight of an arrow as the game sends it, in client cycles: it leaves forty-one cycles after the swing
- * from a height of forty, and takes five cycles a tile plus five to come down to thirty-six.
+ * Client cycles in a game tick.
  */
-const ARROW = { startHeight: 40, endHeight: 36, delay: 41, length: 5, cyclesPerTile: 5 };
+export const CYCLES_PER_TICK = 30;
 
 /**
- * Shows every player in view a projectile flying from the attacker to the target, locked on to the target so
- * the client follows it if it moves.
+ * Spells whose projectile flies otherwise, as their magic.dbtable rows have it: the other curses and Iban Blast leave
+ * lower, the binding spells come down to the ground, Crumble Undead flies low and slow. Spells 2004scape does not
+ * have (the Ancient Magicks, Magic Dart) fly as a strike does.
  */
-export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, distance: number): void => {
+const SPELL_PROFILES: Record<string, ProjectileProfile> = {
+    'rs:confuse': { ...SPELL, startHeight: 36 },
+    'rs:weaken': { ...SPELL, startHeight: 36 },
+    'rs:enfeeble': { ...SPELL, startHeight: 36 },
+    'rs:stun': { ...SPELL, startHeight: 36 },
+    'rs:vulnerability': { ...SPELL, startHeight: 36 },
+    'rs:iban_blast': { ...SPELL, startHeight: 36 },
+    'rs:bind': { ...SPELL, startHeight: 45, endHeight: 0 },
+    'rs:snare': { ...SPELL, startHeight: 45, endHeight: 0 },
+    'rs:entangle': { ...SPELL, startHeight: 45, endHeight: 0 },
+    'rs:crumble_undead': { startHeight: 31, endHeight: 31, delay: 46, slope: 16, length: 0, offset: 64, step: 5 },
+};
+
+export const spellProfile = (spellKey: string | undefined): ProjectileProfile => (spellKey && SPELL_PROFILES[spellKey]) || SPELL;
+
+/**
+ * The tile a projectile leaves from. A player's, and an NPC's by default, is its south-west tile (2004scape's
+ * `npc_coord`). An NPC configured `centre` leaves from the tile `floor(size / 2)` in from it (exact for odd sizes, half
+ * a tile off for even ones, as 435's projectile starts on a tile); `centre_toward_target` from that tile and one more
+ * toward the target, as the King Black Dragon's script places its fire.
+ */
+export const projectileOrigin = (attacker: Actor, target: Actor): Position => {
     const from = attacker.position;
+    const origin = isNpc(attacker) ? npcDetailsOf(attacker)?.combat?.projectileOrigin : undefined;
+    if (!origin || origin === 'south_west') {
+        return from;
+    }
+    const half = Math.floor(footprintOf(attacker) / 2);
+    const centre = new Position(from.x + half, from.y + half, from.level);
+    if (origin === 'centre') {
+        return centre;
+    }
+    // One tile toward the target, along whichever of the eight directions it lies nearest
+    const dx = target.position.x - centre.x;
+    const dy = target.position.y - centre.y;
+    const stepX = Math.abs(dx) * 2 >= Math.abs(dy) ? Math.sign(dx) : 0;
+    const stepY = Math.abs(dy) * 2 >= Math.abs(dx) ? Math.sign(dy) : 0;
+    return new Position(centre.x + stepX, centre.y + stepY, centre.level);
+};
+
+/**
+ * How many tiles a projectile flies: from where it leaves to the nearest tile of the target, as 2004scape's
+ * `npc_range($coord)` and `distance($coord, $coord2)` count it.
+ */
+export const flightDistance = (attacker: Actor, target: Actor): number => {
+    const { x, y } = projectileOrigin(attacker, target);
+    const size = footprintOf(target);
+    const dx = Math.max(target.position.x - x, 0, x - (target.position.x + size - 1));
+    const dy = Math.max(target.position.y - y, 0, y - (target.position.y + size - 1));
+    return Math.max(dx, dy);
+};
+
+/**
+ * How many client cycles after the attack a projectile of this profile lands, `distance` tiles away.
+ */
+export const flightCycles = (profile: ProjectileProfile, distance: number): number =>
+    profile.delay + profile.length + distance * profile.step;
+
+/**
+ * The ticks until a hit carried by a projectile lands: the whole ticks of its flight, as 2004scape queues it.
+ */
+export const flightTicks = (cycles: number): number => Math.floor(cycles / CYCLES_PER_TICK);
+
+/**
+ * Shows every player in view a projectile flying from the attacker's origin to the target as the profile says,
+ * locked on to the target so the client follows it if it moves. Returns the cycles until it lands, which the impact
+ * graphic waits for and the hit's delay is counted from.
+ */
+export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, distance: number, profile: ProjectileProfile): number => {
+    const from = projectileOrigin(attacker, target);
     const lockon = projectileLockOn(target);
-    const duration = ARROW.delay + ARROW.length + distance * ARROW.cyclesPerTile;
+    const duration = flightCycles(profile, distance);
     for (const viewer of activeWorld.findNearbyPlayers(from, VIEW_DISTANCE * 2 + 1, attacker.instance.instanceId)) {
         viewer.outgoingPackets.sendProjectile(
             from,
             target.position.x - from.x,
             target.position.y - from.y,
             graphic,
-            ARROW.startHeight,
-            ARROW.endHeight,
+            profile.startHeight,
+            profile.endHeight,
             duration,
             lockon,
-            ARROW.delay,
+            profile.delay,
+            profile.slope,
+            profile.offset,
         );
     }
+    return duration;
 };
