@@ -98,4 +98,24 @@ describeWithSource('the importer, from OSRS 26', () => {
             rmSync(dir, { recursive: true, force: true });
         }
     }, 120_000);
+
+    it("keeps the previous import's keys when more roots change the order things are reached in", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'import-e-'));
+        try {
+            runImport(options(dir), true);
+            const before = JSON.parse(readFileSync(join(dir, 'gwd', 'imported.json'), 'utf8')).imported;
+            // Graardor's attack, reached first now, would name his frames after it on a fresh import
+            runImport({ ...options(dir), selection: { ...selection, sequences: { general_graardor_attack: 7018 } } }, true);
+            const after = JSON.parse(readFileSync(join(dir, 'gwd', 'imported.json'), 'utf8')).imported;
+            for (const [kind, keys] of Object.entries(before as Record<string, Record<string, number>>)) {
+                expect({ kind, keys: Object.fromEntries(Object.entries(after[kind]).filter(([key]) => key in keys)) }).toEqual({
+                    kind,
+                    keys,
+                });
+            }
+            expect(after.sequences['gwd:general_graardor_attack']).toBe(7018);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    }, 120_000);
 });

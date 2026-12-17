@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs';
 import { dirname, join, relative, resolve } from 'path';
 import { Js5Store } from '@engine/cache/js5';
-import { IMPORT_KINDS, type ImportResult, type Selection, importJson, importSelection } from './importer';
+import { IMPORT_KINDS, type ImportKind, type ImportResult, type Selection, importJson, importSelection } from './importer';
 import { reportImport } from './report';
 import { SourceCache } from './source';
 
@@ -78,6 +78,20 @@ export const checkImport = (modDir: string, files: Map<string, Buffer>, result?:
     return [...differing, ...extra, ...requirement];
 };
 
+/** The slugs a previous import gave each source number, by kind, from its imported.json; none without one. */
+const previousSlugs = (path: string, namespace: string): Partial<Record<ImportKind, Map<number, string>>> => {
+    if (!existsSync(path)) {
+        return {};
+    }
+    const imported: Record<string, Record<string, number>> = JSON.parse(readFileSync(path, 'utf8')).imported ?? {};
+    return Object.fromEntries(
+        Object.entries(imported).map(([kind, keys]) => [
+            kind,
+            new Map(Object.entries(keys).map(([key, number]) => [number, key.slice(namespace.length + 1)])),
+        ]),
+    );
+};
+
 /** Runs the import: the report always, the files only when `write`. */
 export const runImport = (
     options: ImportOptions,
@@ -89,12 +103,16 @@ export const runImport = (
         const byId = new Map(Object.entries(ids).map(([key, id]) => [id, key]));
         return (id: number) => byId.get(id);
     };
-    const result = importSelection(source, Js5Store.open(options.cacheDir), options.namespace, options.selection, {
-        npcs: registryIds('npc-registry.json'),
-        items: registryIds('item-registry.json'),
-    });
-    const report = reportImport(result, options.dataDir);
     const modDir = join(options.modsDir, options.namespace);
+    const result = importSelection(
+        source,
+        Js5Store.open(options.cacheDir),
+        options.namespace,
+        options.selection,
+        { npcs: registryIds('npc-registry.json'), items: registryIds('item-registry.json') },
+        previousSlugs(join(modDir, 'imported.json'), options.namespace),
+    );
+    const report = reportImport(result, options.dataDir);
     const files = new Map(result.files);
     const imported = provenance(result, source, options);
     files.set('imported.json', importJson(imported));

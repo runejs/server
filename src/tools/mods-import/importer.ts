@@ -98,6 +98,11 @@ export const importSelection = (
     selection: Selection,
     /** Our NPCs' and items' keys by id (their registries), for a transform or stack variant naming one of ours. */
     nativeKey: { npcs: (id: number) => string | undefined; items: (id: number) => string | undefined },
+    /**
+     * The previous import's slugs by kind and source number (its imported.json): a thing imported again keeps its key,
+     * however the closure reaches it now (MODS-PLAN.md 5.2).
+     */
+    previous: Partial<Record<ImportKind, Map<number, string>>> = {},
 ): ImportResult => {
     const imported = Object.fromEntries(IMPORT_KINDS.map(kind => [kind, new Map<number, string>()])) as Record<
         ImportKind,
@@ -206,7 +211,8 @@ export const importSelection = (
             shared[kind].add(id);
             return;
         }
-        const slug = uniqueSlug(kind, wanted());
+        const before = previous[kind]?.get(id);
+        const slug = before && !usedSlugs[kind].has(before) ? (usedSlugs[kind].add(before), before) : uniqueSlug(kind, wanted());
         imported[kind].set(id, slug);
         if (opcodes.length) {
             dropped[`${kind}:${slug}`] = opcodes.map(opcode => ({ opcode, meaning: DROPPED_MEANING[definitionKind[kind]!][opcode] }));
