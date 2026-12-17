@@ -1,0 +1,107 @@
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { WorldInstance } from '@engine/world/instances';
+import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
+import type { LandscapeObject } from '@runejs/filestore';
+
+/**
+ * Manholes, as 2004Scape's manholes.rs2 has them: Open pulls the cover off, leaving the open manhole and its cover
+ * beside it (a tile south, turned as the manhole is) for {@link MANHOLE_OPEN_TICKS}; Close puts the cover back;
+ * Climb down drops the player into the sewer below where they stand. None of them waits the arrive delay, so each
+ * answers the tick after the player's last step, as live OSRS climbs down Varrock's manhole (+1 in 6 of 6).
+ *
+ * The landing is 2004Scape's, the player's own tile 6400 north, not OSRS's: OSRS lands on its sewer ladder's tile,
+ * which the 435 cache's ladder (1755) stands solid on.
+ */
+const MANHOLE_CLOSED = 881;
+const MANHOLE_OPEN = 882;
+const MANHOLE_COVER = 883;
+
+/** How long a manhole stays open, and its cover off, before the map has it closed again (2004Scape's 400). */
+export const MANHOLE_OPEN_TICKS = 400;
+
+/** 2004Scape's coffin_open, the cover scraping off. */
+const COVER_OFF_SOUND = 300;
+
+/** The sewers lie 6400 tiles north of the streets above them. */
+const SEWER_OFFSET = 6400;
+
+interface Opened {
+    /** The latest opening, so that only its timer closes the manhole. */
+    opening: number;
+    original: LandscapeObject;
+    open: LandscapeObject;
+    cover: LandscapeObject;
+}
+
+/** Each manhole that stands open, by the tile the map has it on. */
+const opened = new Map<string, Opened>();
+let lastOpening = 0;
+
+const keyOf = (instance: WorldInstance, x: number, y: number, level: number): string => `${instance.instanceId}:${x},${y},${level}`;
+
+const close = (instance: WorldInstance, key: string): void => {
+    const manhole = opened.get(key);
+    if (!manhole) {
+        return;
+    }
+    opened.delete(key);
+    instance.despawnGameObject(manhole.cover);
+    // The open manhole first: on the closed one's tile and slot, removing it after would remove the closed one too
+    instance.despawnGameObject(manhole.open);
+    instance.showGameObject(manhole.original);
+};
+
+const open: objectInteractionActionHandler = async ({ player, object, cacheOriginal }) => {
+    if (!cacheOriginal) {
+        return;
+    }
+    const instance = player.instance;
+    const key = keyOf(instance, object.x, object.y, object.level);
+    if (opened.has(key)) {
+        return;
+    }
+    player.sendMessage('You pull back the cover from over the manhole.');
+    player.playSound(COVER_OFF_SOUND, 7);
+    const manhole = {
+        opening: ++lastOpening,
+        original: object,
+        open: { ...object, objectId: MANHOLE_OPEN },
+        cover: { ...object, objectId: MANHOLE_COVER, y: object.y - 1 },
+    };
+    opened.set(key, manhole);
+    instance.hideGameObject(object);
+    instance.spawnGameObject(manhole.open);
+    instance.spawnGameObject(manhole.cover);
+
+    await schedule(MANHOLE_OPEN_TICKS);
+    if (opened.get(key)?.opening === manhole.opening) {
+        close(instance, key);
+    }
+};
+
+const closeCover: objectInteractionActionHandler = ({ player, object }) => {
+    player.sendMessage('You place the cover back over the manhole.');
+    const instance = player.instance;
+    const key = keyOf(instance, object.x, object.y + 1, object.level);
+    if (opened.has(key)) {
+        close(instance, key);
+    } else {
+        instance.despawnGameObject(object);
+    }
+};
+
+const climbDown: objectInteractionActionHandler = ({ player }) => {
+    player.sendMessage('You climb down through the manhole.');
+    const { x, y, level } = player.position;
+    player.teleport(new Position(x, y + SEWER_OFFSET, level));
+};
+
+export default {
+    pluginId: 'rs:manholes',
+    hooks: [
+        { type: 'object_interaction', objectIds: MANHOLE_CLOSED, options: 'open', walkTo: true, handler: open },
+        { type: 'object_interaction', objectIds: MANHOLE_COVER, options: 'close', walkTo: true, handler: closeCover },
+        { type: 'object_interaction', objectIds: MANHOLE_OPEN, options: 'climb down', walkTo: true, handler: climbDown },
+    ],
+};
