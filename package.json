@@ -34,6 +34,8 @@
         "items": "node dist/tools/item-config/cli.js 3>&1 1>&2",
         "npcs:import": "node dist/tools/npc-import.js",
         "mods:import": "node dist/tools/mods-import/cli.js",
+        "mods:fetch": "node dist/tools/mods-remote/cli.js fetch",
+        "mods:update": "node dist/tools/mods-remote/cli.js update",
         "items:mcp": "node dist/tools/item-config/mcp.js 3>&1 1>&2",
         "quests": "node dist/tools/dynamic-quests/cli.js 3>&1 1>&2",
         "quests:mcp": "node dist/tools/dynamic-quests/mcp.js 3>&1 1>&2",

@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'fs';
 import { dirname, join, relative, resolve } from 'path';
+import { DEFAULT_MODS_CACHE_DIR, locateMods, parseModsConfig } from '@engine/mods/sources';
 import { transformSync } from '@swc/core';
 
 /**
@@ -19,37 +20,71 @@ const walk = (dir: string): string[] =>
         return statSync(path).isDirectory() ? walk(path) : path.endsWith('.ts') && !path.endsWith('.test.ts') ? [path] : [];
     });
 
-export const buildModHooks = (modsDir: string, distDir: string): string[] => {
+const compilerOptions = (distDir: string) => {
     const swcrc = JSON.parse(readFileSync(join(ROOT, '.swcrc'), 'utf8'));
     const options = { ...swcrc, swcrc: false, sourceMaps: false, jsc: { ...swcrc.jsc, baseUrl: resolve(distDir) } };
     delete options.$schema;
     delete options.exclude;
-    const written: string[] = [];
-    if (!existsSync(modsDir)) {
-        return written;
+    return options;
+};
+
+/** Compiles one mod's hooks, from the mod's folder wherever it is (a fetched checkout too), into `dist/mods/<ns>`. */
+export const buildHooksOf = (namespace: string, modDir: string, distDir: string): string[] => {
+    const hooks = join(modDir, 'hooks');
+    if (!existsSync(hooks)) {
+        return [];
     }
-    for (const namespace of readdirSync(modsDir).sort()) {
-        const hooks = join(modsDir, namespace, 'hooks');
-        if (!existsSync(hooks)) {
-            continue;
-        }
-        for (const source of walk(hooks)) {
-            const output = resolve(distDir, 'mods', namespace, 'hooks', relative(hooks, source).replace(/\.ts$/, '.js'));
-            const { code } = transformSync(readFileSync(source, 'utf8'), {
-                ...options,
-                filename: output.replace(/\.js$/, '.ts'),
-                sourceFileName: resolve(source),
-            });
-            mkdirSync(dirname(output), { recursive: true });
-            writeFileSync(output, code);
-            written.push(output);
-        }
+    const options = compilerOptions(distDir);
+    const written: string[] = [];
+    for (const source of walk(hooks)) {
+        const output = resolve(distDir, 'mods', namespace, 'hooks', relative(hooks, source).replace(/\.ts$/, '.js'));
+        const { code } = transformSync(readFileSync(source, 'utf8'), {
+            ...options,
+            filename: output.replace(/\.js$/, '.ts'),
+            sourceFileName: resolve(source),
+        });
+        mkdirSync(dirname(output), { recursive: true });
+        writeFileSync(output, code);
+        written.push(output);
     }
     return written;
 };
 
+/** Compiles the hooks of every mod folder in `modsDir`, and of each remote mod's folder in `remote` (by namespace). */
+export const buildModHooks = (modsDir: string, distDir: string, remote: Record<string, string> = {}): string[] => {
+    const local = existsSync(modsDir) ? readdirSync(modsDir).filter(name => statSync(join(modsDir, name)).isDirectory()) : [];
+    const written: string[] = [];
+    for (const namespace of local.sort()) {
+        if (!(namespace in remote)) {
+            written.push(...buildHooksOf(namespace, join(modsDir, namespace), distDir));
+        }
+    }
+    for (const namespace of Object.keys(remote).sort()) {
+        written.push(...buildHooksOf(namespace, remote[namespace], distDir));
+    }
+    return written;
+};
+
+/**
+ * The fetched folders of the remote mods a server config names (MODS-PLAN.md M9), for their hooks; none when there
+ * is no config. A remote mod that is not fetched stops the build, saying how to fetch it.
+ */
+const remoteModsOf = (configPath: string, modsDir: string): Record<string, string> => {
+    if (!existsSync(configPath)) {
+        return {};
+    }
+    const config = JSON.parse(readFileSync(configPath, 'utf8'));
+    const located = locateMods(parseModsConfig(config.mods), modsDir, config.modsCacheDir || join(ROOT, DEFAULT_MODS_CACHE_DIR));
+    if (located.problems.length) {
+        throw new Error(`The mods' hooks cannot be built:\n- ${located.problems.join('\n- ')}`);
+    }
+    return located.dirs;
+};
+
 if (require.main === module) {
     const modsDir = process.argv[2] ?? join(ROOT, 'mods');
-    const written = buildModHooks(modsDir, join(ROOT, 'dist'));
-    process.stdout.write(`Compiled ${written.length} mod hook file(s) from ${modsDir}.\n`);
+    const remote = remoteModsOf(join(ROOT, 'config', 'server-config.json'), modsDir);
+    const written = buildModHooks(modsDir, join(ROOT, 'dist'), remote);
+    const fetched = Object.keys(remote).length ? ` and ${Object.keys(remote).length} fetched mod(s)` : '';
+    process.stdout.write(`Compiled ${written.length} mod hook file(s) from ${modsDir}${fetched}.\n`);
 }
