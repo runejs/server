@@ -113,6 +113,25 @@ export interface AnimationView {
     ticks: number;
 }
 
+/**
+ * A projectile as the client holds it (a client with the `projectiles` command): where it is now, in fractional
+ * world tiles (a tile's centre is its number + 0.5), and its height in the client's units.
+ */
+export interface ProjectileView {
+    /** The same projectile from one call to the next. */
+    ref: number;
+    graphic: number;
+    /** What it follows: an NPC's index + 1, minus a player's index + 1, 0 for a tile. */
+    lockOn: number;
+    launched: boolean;
+    cyclesLeft: number;
+    x: number;
+    y: number;
+    height: number;
+    startX: number;
+    startY: number;
+}
+
 export type CameraTurn = 'left' | 'right' | 'up' | 'down';
 
 export interface CameraTile {
@@ -287,6 +306,11 @@ export class PlayerChannel {
     /**
      * A snapshot of everything the client currently models, out to `radius` tiles for scene entities.
      */
+    /** Every projectile the client holds now: what a scene samples loop by loop to follow a flight. */
+    public async projectiles(): Promise<ProjectileView[]> {
+        return (await this.client.call<{ projectiles: ProjectileView[] }>('projectiles', {})).projectiles;
+    }
+
     public look(radius?: number): Promise<Look> {
         return this.client.call<Look>('look', radius === undefined ? {} : { radius });
     }
