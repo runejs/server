@@ -1,4 +1,5 @@
 import type { playerDeathActionHandler } from '@engine/action/pipe/player-death.action';
+import { jingleEvents } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Skill } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
@@ -15,6 +16,10 @@ import { clearSkull, isSkulled } from './core/skull';
  */
 const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
     player.sendMessage('Oh dear, you are dead!');
+    const jingle = jingleEvents.death();
+    if (jingle) {
+        player.music.jingle(jingle);
+    }
     const winner = killer && isPlayer(killer) ? killer : undefined;
     winner?.sendMessage(defeatMessage(player));
     if (rules.dropItems) {

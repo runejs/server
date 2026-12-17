@@ -11,7 +11,8 @@ import { z } from 'zod';
  *
  * The client plays music by cache id: songs from archive 6, jingles from archive 11, each a standard MIDI file. The
  * game's own songs are keyed `rs:<name>` from the music regions (`rs:lightwalk` is song 74), its jingles, which the
- * cache leaves unnamed, `rs:jingle_<id>`. Songs added to the cache are keyed `<namespace>:<slug>` like live items and
+ * cache leaves unnamed, `rs:jingle_<id>`, and those named in data/config/music/jingles.json by that name as well
+ * (`rs:advance_attack` is jingle 29). Songs added to the cache are keyed `<namespace>:<slug>` like live items and
  * carry the ids the cache build puts them at: a mod's (its cache/music, numbered by the songs' and jingles' registries,
  * MODS-PLAN.md M4), or one listed in `data/music/songs.json` with its .mid beside it and its id written out.
  */
@@ -110,12 +111,22 @@ export class SongRegistry {
         added: Array<Omit<AddedSong, 'file'> & { file: string }>,
         private readonly musicDir: string,
         private readonly cacheDir: string,
+        gameJingles: Array<{ id: number; name: string }> = [],
     ) {
         for (const song of gameSongs) {
             const key = gameSongKey(song.songName);
             if (!this.byKey.has(key)) {
                 this.byKey.set(key, { key, id: song.songId, name: song.songName, archive: 'song' });
             }
+        }
+        for (const jingle of gameJingles) {
+            const key = `rs:${jingle.name}`;
+            if (this.byKey.has(key)) {
+                throw new Error(
+                    `jingle ${jingle.id} is named ${key}, which ${this.byKey.get(key)!.archive} ${this.byKey.get(key)!.id} already is`,
+                );
+            }
+            this.byKey.set(key, { key, id: jingle.id, name: jingle.name, archive: 'jingle' });
         }
         for (const song of added) {
             if (song.key.startsWith('rs:')) {
@@ -132,7 +143,7 @@ export class SongRegistry {
         }
     }
 
-    /** A song or jingle by key; the game's jingles as rs:jingle_<id>. */
+    /** A song or jingle by key; the game's jingles as rs:jingle_<id> too. */
     public find(key: string): Song | null {
         const known = this.byKey.get(key);
         if (known) {
@@ -156,7 +167,7 @@ export class SongRegistry {
         return null;
     }
 
-    /** Every song and jingle the server knows by key, the game's and those added (the game's jingles not listed). */
+    /** Every song and jingle the server knows by key, the game's and those added (the game's unnamed jingles not listed). */
     public songs(): Song[] {
         return [...this.byKey.values()];
     }

@@ -3,6 +3,7 @@ import type { AddressInfo, Socket } from 'net';
 import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
+import { random } from '@engine/util/rng';
 import {
     findItem,
     findMusicTrack,
@@ -13,6 +14,7 @@ import {
     itemFamilies,
     itemIdentity,
     itemMap,
+    jingleEvents,
     musicRegions,
     newPlayerKit,
     npcIdMap,
@@ -798,6 +800,10 @@ export class Player extends Actor {
                 slot: 'screen',
                 multi: false,
             });
+            const jingle = jingleEvents.questComplete(random());
+            if (jingle) {
+                this.music.jingle(jingle);
+            }
 
             this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.green });
 

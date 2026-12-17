@@ -52,6 +52,7 @@ import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/con
 import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
 import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
 import { MusicPlaces, MusicPlacesFileSchema, loadMusicPlaces } from '@engine/world/sound/music-places';
+import { JingleEvents, JinglesFileSchema, namedGameJingles } from '@engine/world/sound/jingles';
 import type { Position } from '@engine/world/position';
 import type { LandscapeObject, NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
@@ -340,6 +341,8 @@ export let xteaRegions: { [key: number]: XteaRegion };
 export let newPlayerKit: NewPlayerKit = emptyKit();
 
 export const musicRegionMap = new Map<number, number>();
+/** Which jingle plays when: a level gained, a quest completed, a death. */
+export let jingleEvents = JingleEvents.none();
 /** What plays where: music areas, a region's floors, then regions. */
 export let musicPlaces = new MusicPlaces(musicRegionMap, [], []);
 export const widgets: { [key: string]: any } = require('../../../data/config/widgets.json');
@@ -456,12 +459,15 @@ export async function loadGameConfigurations(): Promise<void> {
     npcSpawns = await loadNpcSpawnConfigurations(dataPath('config', 'npc-spawns'));
     musicRegions = await loadMusicRegionConfigurations();
     musicRegions.forEach(song => song.regionIds.forEach(region => musicRegionMap.set(region, song.songId)));
+    const jingles = JinglesFileSchema.parse(JSON.parse(readFileSync(dataPath('config', 'music', 'jingles.json'), 'utf8')));
     songRegistry = new SongRegistry(
         musicRegions,
         [...loadAddedSongs(dataPath('music')), ...modCacheGroups.songs],
         dataPath('music'),
         serverConfig?.cacheDir || 'cache',
+        namedGameJingles(jingles),
     );
+    jingleEvents = JingleEvents.load(jingles, key => songRegistry.find(key));
     itemSpawns = await loadItemSpawnConfigurations(dataPath('config', 'item-spawns'));
 
     shopMap = await loadShopConfigurations(dataPath('config', 'shops'));
