@@ -26,6 +26,7 @@ export type WeaponStyle =
     | 'polestaff'
     | 'scythe'
     | 'spear'
+    | 'banner'
     | 'mace'
     | 'dagger'
     | 'magical_staff'
