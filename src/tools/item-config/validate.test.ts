@@ -12,6 +12,12 @@ const combatStyles: CombatStyles = {
             { name: 'Block', animation: 'stab' },
         ],
     },
+    magical_staff: {
+        styles: [
+            { name: 'Bash', animation: 'crush' },
+            { name: 'Spell', animation: 'cast' },
+        ],
+    },
 };
 
 const cache = { name: 'Thing', value: 1 };
@@ -153,6 +159,23 @@ describe('validateScan', () => {
             'Requirement names unknown skill "runecraft".',
             'Weapon style "sword" is not in combat-styles.json.',
         ]);
+    });
+
+    it("does not ask a staff for a cast animation: the spellbook's plays", () => {
+        const result = validateScan(
+            scan([
+                item('rs:s', 's.json', {
+                    cache,
+                    equipment_data: {
+                        equipment_slot: 'main_hand',
+                        weapon_info: { style: 'magical_staff', animations: { attack: { crush: 419 }, block: 420 } as never },
+                    },
+                }),
+            ]),
+            registry,
+            combatStyles,
+        );
+        expect(messages(result)).toEqual([]);
     });
 
     it('checks animation keys against the style table', () => {

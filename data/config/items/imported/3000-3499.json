@@ -685,7 +685,62 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "It's a slightly magical stick.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "attack": 40
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 10,
+                "slash": -1,
+                "crush": 40,
+                "magic": 14,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 14,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 50,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_lava_staff"
+        },
+        "___animations": "not yet watched"
     },
     "rs:mime_mask": {
         "cache": {
@@ -726,6 +781,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A mime would wear this.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "mask"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mime_mask"
         }
     },
     "rs:mime_top": {
@@ -768,6 +858,42 @@
                     8
                 ]
             ]
+        },
+        "examine": "A mime would wear this.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Mime_top"
         }
     },
     "rs:mime_legs": {
@@ -809,6 +935,40 @@
                     8
                 ]
             ]
+        },
+        "examine": "A mime would wear these.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mime_legs"
         }
     },
     "rs:mime_gloves": {
@@ -849,6 +1009,41 @@
                     43117
                 ]
             ]
+        },
+        "examine": "A mime would wear these.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mime_gloves"
         }
     },
     "rs:mime_boots": {
@@ -889,6 +1084,41 @@
                     8
                 ]
             ]
+        },
+        "examine": "A mime would wear these.",
+        "tradable": false,
+        "weight": 0.34,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mime_boots"
         }
     },
     "rs:strange_box": {
@@ -1498,6 +1728,7 @@
         }
     },
     "rs:black_dart": {
+        "extends": "rs:black_dart_base",
         "cache": {
             "name": "Black dart",
             "value": 18,
@@ -1538,9 +1769,17 @@
                     0
                 ]
             ]
-        }
+        },
+        "examine": "A deadly throwing dart with a black tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Black_dart"
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_dart_p": {
+        "extends": "rs:black_dart_base",
         "cache": {
             "name": "Black dart(p)",
             "value": 18,
@@ -1585,7 +1824,17 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a black tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Black_dart",
+            "poison": {
+                "damage": 4
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:combination": {
         "cache": {
@@ -1671,6 +1920,9 @@
         }
     },
     "rs:climbing_boots": {
+        "examine": "Boots made for climbing.",
+        "tradable": true,
+        "weight": 0.34,
         "cache": {
             "name": "Climbing boots",
             "value": 12,
@@ -1711,6 +1963,38 @@
                 ]
             ],
             "noted": true
+        },
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Climbing_boots"
         }
     },
     "rs:spiked_boots": {
@@ -1753,6 +2037,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Climbing boots with spikes.",
+        "tradable": true,
+        "weight": 0.34,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Spiked_boots"
         }
     },
     "rs:stone_ball": {
@@ -1918,6 +2237,47 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A solid stone shield.",
+        "tradable": true,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 50,
+                    "strength": 50
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -12,
+                "ranged": -8
+            },
+            "defensive_bonuses": {
+                "stab": 40,
+                "slash": 42,
+                "crush": 38,
+                "magic": 0,
+                "ranged": 65
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Granite_shield"
         }
     },
     "rs:shaikahan_bones": {
@@ -2247,6 +2607,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A series of connected metal rings.",
+        "tradable": true,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "dragon_metal",
+            "chainbody"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 81,
+                "slash": 93,
+                "crush": 98,
+                "magic": -3,
+                "ranged": 82
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Dragon_chainbody"
         }
     },
     "rs:cooked_karambwan:3146": {
@@ -2621,6 +3023,7 @@
         }
     },
     "rs:bronze_spear_kp": {
+        "extends": "rs:bronze_spear_base",
         "cache": {
             "name": "Bronze spear(kp)",
             "value": 26,
@@ -2665,9 +3068,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned bronze tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Bronze_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_spear_kp": {
+        "extends": "rs:iron_spear_base",
         "cache": {
             "name": "Iron spear(kp)",
             "value": 91,
@@ -2712,9 +3123,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned iron tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Iron_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_spear_kp": {
+        "extends": "rs:steel_spear_base",
         "cache": {
             "name": "Steel spear(kp)",
             "value": 325,
@@ -2759,9 +3178,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned steel tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Steel_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_spear_kp": {
+        "extends": "rs:mithril_spear_base",
         "cache": {
             "name": "Mithril spear(kp)",
             "value": 845,
@@ -2806,9 +3233,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned mithril tipped spear.",
+        "tradable": false,
+        "weight": 1.814,
+        "metadata": {
+            "wikiId": "Mithril_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:adamant_spear_kp": {
+        "extends": "rs:adamant_spear_base",
         "cache": {
             "name": "Adamant spear(kp)",
             "value": 2080,
@@ -2853,9 +3288,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned adamantite tipped spear.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Adamant_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_spear_kp": {
+        "extends": "rs:rune_spear_base",
         "cache": {
             "name": "Rune spear(kp)",
             "value": 20800,
@@ -2900,9 +3343,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned rune tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rune_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:dragon_spear_kp": {
+        "extends": "rs:dragon_spear_base",
         "cache": {
             "name": "Dragon spear(kp)",
             "value": 62400,
@@ -2943,7 +3394,14 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned dragon tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Dragon_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:banana_left": {
         "cache": {
@@ -3002,6 +3460,7 @@
         }
     },
     "rs:bronze_halberd": {
+        "extends": "rs:bronze_weapon_base",
         "cache": {
             "name": "Bronze halberd",
             "value": 80,
@@ -3040,7 +3499,50 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A bronze halberd.",
+        "weight": 3.175,
+        "groups": [
+            "halberd"
+        ],
+        "equipment_data": {
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 7,
+                "stab": 7,
+                "slash": 8,
+                "crush": 0,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": -1,
+                "slash": 1,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 8,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "halberd",
+                "animations": {
+                    "attack": {
+                        "stab": 440,
+                        "slash": 440
+                    },
+                    "block": 430
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_halberd"
+        },
+        "___animations": "not yet watched"
     },
     "rs:king_s_message": {
         "cache": {
@@ -3119,6 +3621,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Lord Iorwerth's crystal pendant.",
+        "tradable": false,
+        "weight": 0.005,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "pendant"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_pendant"
         }
     },
     "rs:sulphur": {
@@ -4766,6 +5303,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A marshy coloured snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "snelm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 8,
+                "crush": 6,
+                "magic": -1,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Myre_snelm"
         }
     },
     "rs:blood_n_tar_snelm": {
@@ -4829,6 +5401,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A red and black Snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "snelm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 8,
+                "crush": 6,
+                "magic": -1,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Blood'n'tar_snelm"
         }
     },
     "rs:ochre_snelm": {
@@ -4892,6 +5499,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A muddy yellow snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "snelm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 8,
+                "crush": 6,
+                "magic": -1,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ochre_snelm"
         }
     },
     "rs:bruise_blue_snelm": {
@@ -4955,6 +5597,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A moody blue snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "snelm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 8,
+                "crush": 6,
+                "magic": -1,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bruise_blue_snelm"
         }
     },
     "rs:broken_bark_snelm": {
@@ -5018,6 +5695,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An orange and bark coloured snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "snelm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 8,
+                "crush": 6,
+                "magic": -1,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Broken_bark_snelm"
         }
     },
     "rs:myre_snelm:3337": {
@@ -5792,6 +6504,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A wooden helmet.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 9,
+                "crush": 11,
+                "magic": 3,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Splitbark_helm"
         }
     },
     "rs:splitbark_body": {
@@ -5829,6 +6582,48 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Provides good protection.",
+        "tradable": true,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "body"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 36,
+                "slash": 26,
+                "crush": 42,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Splitbark_body"
         }
     },
     "rs:splitbark_legs": {
@@ -5865,6 +6660,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "These should protect my legs.",
+        "tradable": true,
+        "weight": 3.628,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 7,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 22,
+                "slash": 20,
+                "crush": 25,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Splitbark_legs"
         }
     },
     "rs:splitbark_gauntlets": {
@@ -5901,6 +6736,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "These should keep my hands safe.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gauntlets"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 2,
+                "crush": 4,
+                "magic": 2,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Splitbark_gauntlets"
         }
     },
     "rs:splitbark_greaves": {
@@ -7304,6 +8180,10 @@
         }
     },
     "rs:black_plateskirt_t": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_plateskirt_base"
+        ],
         "cache": {
             "name": "Black plateskirt (t)",
             "value": 1920,
@@ -7354,9 +8234,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black plateskirt with trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Black_plateskirt_(t)"
         }
     },
     "rs:black_plateskirt_g": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_plateskirt_base"
+        ],
         "cache": {
             "name": "Black plateskirt (g)",
             "value": 1920,
@@ -7407,6 +8296,11 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black plateskirt with gold trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Black_plateskirt_(g)"
         }
     },
     "rs:adam_plateskirt_t": {
@@ -7516,6 +8410,10 @@
         }
     },
     "rs:rune_plateskirt_g": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_plateskirt_base"
+        ],
         "cache": {
             "name": "Rune plateskirt (g)",
             "value": 64000,
@@ -7566,9 +8464,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune plateskirt with gold trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Rune_plateskirt_(g)"
         }
     },
     "rs:rune_plateskirt_t": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_plateskirt_base"
+        ],
         "cache": {
             "name": "Rune plateskirt (t)",
             "value": 64000,
@@ -7619,6 +8526,11 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune plateskirt with trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Rune_plateskirt_(t)"
         }
     },
     "rs:gilded_platebody": {
@@ -7669,6 +8581,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune platebody with gold plate.",
+        "tradable": true,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "platebody"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 82,
+                "slash": 80,
+                "crush": 72,
+                "magic": -6,
+                "ranged": 80
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Gilded_platebody"
         }
     },
     "rs:gilded_platelegs": {
@@ -7718,6 +8671,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune platelegs with gold plate.",
+        "tradable": true,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "platelegs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 51,
+                "slash": 49,
+                "crush": 47,
+                "magic": -4,
+                "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gilded_platelegs"
         }
     },
     "rs:gilded_plateskirt": {
@@ -7772,6 +8765,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune plateskirt with gold plate.",
+        "tradable": true,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "plateskirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 51,
+                "slash": 49,
+                "crush": 47,
+                "magic": -4,
+                "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gilded_plateskirt"
         }
     },
     "rs:gilded_full_helm": {
@@ -7827,6 +8860,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune full helmet with gold plate.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 30,
+                "slash": 32,
+                "crush": 27,
+                "magic": -1,
+                "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "helmet"
+        },
+        "metadata": {
+            "wikiId": "Gilded_full_helm"
         }
     },
     "rs:gilded_kiteshield": {
@@ -7878,6 +8952,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune kiteshield with gold plate.",
+        "tradable": true,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "kiteshield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 44,
+                "slash": 48,
+                "crush": 46,
+                "magic": -1,
+                "ranged": 46
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gilded_kiteshield"
         }
     },
     "rs:clue_scroll:3490": {

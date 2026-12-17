@@ -65,6 +65,49 @@ const STYLE_BY_WIKI_TYPE: Partial<Record<WikiWeaponType, WeaponStyle>> = {
 };
 
 const METALS = ['bronze', 'iron', 'steel', 'black', 'white', 'mithril', 'adamant', 'rune', 'dragon'];
+/**
+ * Words that make an item metal equipment, so that "Black platebody" is black metal and "Black d'hide body" or
+ * "Black robe" is not.
+ */
+const METAL_CLASSES = [
+    'helm',
+    'platebody',
+    'chainbody',
+    'platelegs',
+    'plateskirt',
+    'shield',
+    'kiteshield',
+    'boots',
+    'gauntlets',
+    'dagger',
+    'sword',
+    'scimitar',
+    'longsword',
+    'mace',
+    'battleaxe',
+    'warhammer',
+    '2h',
+    'spear',
+    'halberd',
+    'claws',
+    'pickaxe',
+    'axe',
+    'hatchet',
+    'arrow',
+    'arrows',
+    'arrowtips',
+    'dart',
+    'darts',
+    'knife',
+    'knives',
+    'javelin',
+    'javelins',
+    'bolts',
+    'thrownaxe',
+    'brutal',
+    'hasta',
+    'sickle',
+];
 
 export const itemKey = (name: string): string => {
     const words = name
@@ -206,7 +249,7 @@ const groups = (wiki: WikiItem, slot: EquipmentSlot): string[] => {
         tags.push('weapon');
     }
     tags.push(slot);
-    if (METALS.includes(words[0])) {
+    if (METALS.includes(words[0]) && words.some(word => METAL_CLASSES.includes(word))) {
         tags.push(`${words[0]}_metal`);
     }
     const cls = words[words.length - 1];

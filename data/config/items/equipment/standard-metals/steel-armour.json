@@ -14,6 +14,35 @@
                     }
                 }
             }
+        },
+        "rs:steel_kiteshield_base": {
+            "groups": [
+                "off_hand",
+                "kiteshield"
+            ],
+            "equipment_data": {
+                "equipment_slot": "off_hand",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -8,
+                    "ranged": -3
+                },
+                "defensive_bonuses": {
+                    "stab": 13,
+                    "slash": 15,
+                    "crush": 14,
+                    "magic": -1,
+                    "ranged": 14
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
         }
     },
     "rs:steel_platelegs": {
@@ -542,36 +571,12 @@
         }
     },
     "rs:steel_kiteshield": {
-        "extends": "rs:steel_armour_base",
+        "extends": [
+            "rs:steel_armour_base",
+            "rs:steel_kiteshield_base"
+        ],
         "examine": "A large metal shield.",
         "weight": 5.443,
-        "groups": [
-            "off_hand",
-            "kiteshield"
-        ],
-        "equipment_data": {
-            "equipment_slot": "off_hand",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -8,
-                "ranged": -3
-            },
-            "defensive_bonuses": {
-                "stab": 13,
-                "slash": 15,
-                "crush": 14,
-                "magic": -1,
-                "ranged": 14
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Steel_kiteshield"
         },

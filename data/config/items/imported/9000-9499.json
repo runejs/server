@@ -87,6 +87,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Very nice boots from the Stronghold of Security.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 2,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fancy_boots"
         }
     },
     "rs:fighting_boots": {
@@ -120,6 +155,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Very nice boots from the Stronghold of Security.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 2,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fighting_boots"
         }
     },
     "rs:right_skull_half": {
@@ -228,7 +298,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A fragile magical Sceptre.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sceptre"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": -1,
+                "crush": 7,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 4,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Skull_sceptre"
+        },
+        "___animations": "not yet watched"
     },
     "rs:star_flower": {
         "cache": {
@@ -1238,6 +1357,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Mystical headgear.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": -5
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 3,
+                "crush": 3,
+                "magic": 3,
+                "ranged": -5
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Moonclan_helm"
         }
     },
     "rs:moonclan_hat": {
@@ -1281,6 +1435,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A mystical hat.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": -5
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 3,
+                "crush": 3,
+                "magic": 3,
+                "ranged": -5
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Moonclan_hat"
         }
     },
     "rs:moonclan_armour": {
@@ -1316,6 +1505,42 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Provides good protection.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 5,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 5,
+                "crush": 5,
+                "magic": 5,
+                "ranged": -10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Moonclan_armour"
         }
     },
     "rs:moonclan_skirt": {
@@ -1351,6 +1576,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "This should protect my legs.",
+        "tradable": false,
+        "weight": 3.628,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "skirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 5,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 5,
+                "crush": 5,
+                "magic": 5,
+                "ranged": -7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Moonclan_skirt"
         }
     },
     "rs:moonclan_gloves": {
@@ -1386,6 +1646,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "These should keep my hands safe.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": -5
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 2,
+                "ranged": -5
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Moonclan_gloves"
         }
     },
     "rs:moonclan_boots": {
@@ -1421,6 +1716,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Groovy foot protection.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": -5
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 2,
+                "ranged": -5
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Moonclan_boots"
         }
     },
     "rs:moonclan_cape": {
@@ -1466,6 +1796,41 @@
                     2749
                 ]
             ]
+        },
+        "examine": "A mystical cape.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 2,
+                "ranged": -2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Moonclan_cape"
         }
     },
     "rs:lunar_ore": {
@@ -1686,6 +2051,41 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A seal of passage issued by Brundt the Chieftain of the Fremennik.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "passage"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Seal_of_passage"
         }
     },
     "rs:lunar_staff": {
@@ -1721,7 +2121,61 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A Moonclan staff.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 65
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 3,
+                "slash": 2,
+                "crush": 16,
+                "magic": 13,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 2,
+                "magic": 13,
+                "ranged": 1
+            },
+            "skill_bonuses": {
+                "strength": 15,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_staff"
+        },
+        "___animations": "not yet watched"
     },
     "rs:empty_vial": {
         "cache": {
@@ -1966,7 +2420,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A staff enchanted by air.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "pt1"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": -1,
+                "slash": -1,
+                "crush": 10,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_staff_-_pt1"
+        },
+        "___animations": "not yet watched"
     },
     "rs:lunar_staff_pt2": {
         "cache": {
@@ -2001,7 +2504,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A staff enchanted by air and fire.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "pt2"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": -1,
+                "slash": -1,
+                "crush": 10,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_staff_-_pt2"
+        },
+        "___animations": "not yet watched"
     },
     "rs:lunar_staff_pt3": {
         "cache": {
@@ -2036,7 +2588,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A staff enchanted by air, fire and water.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "pt3"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": -1,
+                "slash": -1,
+                "crush": 10,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_staff_-_pt3"
+        },
+        "___animations": "not yet watched"
     },
     "rs:kindling": {
         "cache": {
@@ -2123,6 +2724,47 @@
                     61714
                 ]
             ]
+        },
+        "examine": "A mystical helmet.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "magic": 65,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 7,
+                "crush": 10,
+                "magic": 2,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_helm"
         }
     },
     "rs:lunar_torso": {
@@ -2175,6 +2817,47 @@
                     61714
                 ]
             ]
+        },
+        "examine": "Provides good protection.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "magic": 65,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 34,
+                "slash": 22,
+                "crush": 40,
+                "magic": 12,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Lunar_torso"
         }
     },
     "rs:lunar_legs": {
@@ -2229,6 +2912,46 @@
                     61714
                 ]
             ]
+        },
+        "examine": "These should protect my legs.",
+        "tradable": false,
+        "weight": 3.628,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "magic": 65,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 7,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 20,
+                "slash": 19,
+                "crush": 23,
+                "magic": 9,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_legs"
         }
     },
     "rs:lunar_gloves": {
@@ -2281,6 +3004,47 @@
                     61714
                 ]
             ]
+        },
+        "examine": "These should keep my hands safe.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "magic": 65,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 4,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 1,
+                "crush": 1,
+                "magic": 2,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_gloves"
         }
     },
     "rs:lunar_boots": {
@@ -2333,6 +3097,47 @@
                     61714
                 ]
             ]
+        },
+        "examine": "Mystical foot protection.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "requirements": {
+                "skills": {
+                    "magic": 65,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 2,
+                "crush": 2,
+                "magic": 2,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_boots"
         }
     },
     "rs:lunar_cape": {
@@ -2394,6 +3199,47 @@
                     16652
                 ]
             ]
+        },
+        "examine": "Oooo pretty!",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "requirements": {
+                "skills": {
+                    "magic": 65,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_cape"
         }
     },
     "rs:lunar_amulet": {
@@ -2444,6 +3290,41 @@
                     6573
                 ]
             ]
+        },
+        "examine": "Awesome.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_amulet"
         }
     },
     "rs:a_special_tiara": {
@@ -2513,6 +3394,40 @@
                     36007
                 ]
             ]
+        },
+        "examine": "A mysterious ring that can fill the wearer with magical power...",
+        "tradable": false,
+        "weight": 0.006,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lunar_ring"
         }
     },
     "rs:suqah_monster": {
@@ -2573,6 +3488,42 @@
                     61532
                 ]
             ]
+        },
+        "examine": "A tiara infused with the properties of the heavens.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "hat"
+        },
+        "metadata": {
+            "wikiId": "Astral_tiara"
         }
     },
     "rs:unnamed_9107": {
@@ -5079,6 +6030,7 @@
         }
     },
     "rs:opal_bolts_e": {
+        "extends": "rs:opal_bolts_base",
         "cache": {
             "name": "Opal bolts (e)",
             "stackable": true,
@@ -5142,9 +6094,21 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Opal tipped Bronze Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "equipment_data": {
+            "skill_bonuses": {
+                "ranged_strength": 14
+            }
+        },
+        "metadata": {
+            "wikiId": "Opal_bolts_(e)"
         }
     },
     "rs:pearl_bolts_e": {
+        "extends": "rs:pearl_bolts_base",
         "cache": {
             "name": "Pearl bolts (e)",
             "stackable": true,
@@ -5204,9 +6168,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Pearl tipped Iron Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Pearl_bolts_(e)"
         }
     },
     "rs:topaz_bolts_e": {
+        "extends": "rs:topaz_bolts_base",
         "cache": {
             "name": "Topaz bolts (e)",
             "stackable": true,
@@ -5270,9 +6241,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Red Topaz tipped Steel Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Topaz_bolts_(e)"
         }
     },
     "rs:sapphire_bolts_e": {
+        "extends": "rs:sapphire_bolts_base",
         "cache": {
             "name": "Sapphire bolts (e)",
             "stackable": true,
@@ -5336,9 +6314,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Sapphire tipped Mithril Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Sapphire_bolts_(e)"
         }
     },
     "rs:emerald_bolts_e": {
+        "extends": "rs:emerald_bolts_base",
         "cache": {
             "name": "Emerald bolts (e)",
             "stackable": true,
@@ -5402,9 +6387,23 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Emerald tipped Mithril Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 36
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Emerald_bolts_(e)"
         }
     },
     "rs:ruby_bolts_e": {
+        "extends": "rs:ruby_bolts_base",
         "cache": {
             "name": "Ruby bolts (e)",
             "stackable": true,
@@ -5468,9 +6467,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Ruby tipped Adamantite Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Ruby_bolts_(e)"
         }
     },
     "rs:diamond_bolts_e": {
+        "extends": "rs:diamond_bolts_base",
         "cache": {
             "name": "Diamond bolts (e)",
             "stackable": true,
@@ -5534,6 +6540,12 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Diamond tipped Adamantite Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Diamond_bolts_(e)"
         }
     },
     "rs:dragon_bolts_e": {
@@ -5606,6 +6618,7 @@
         }
     },
     "rs:onyx_bolts_e": {
+        "extends": "rs:onyx_bolts_base",
         "cache": {
             "name": "Onyx bolts (e)",
             "stackable": true,
@@ -5672,6 +6685,12 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Onyx tipped Runite Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Onyx_bolts_(e)"
         }
     },
     "rs:opal_bolts_e:stack_2": {
@@ -7339,6 +8358,7 @@
         }
     },
     "rs:blurite_bolts_p": {
+        "extends": "rs:blurite_bolts_base",
         "cache": {
             "name": "Blurite bolts(p)",
             "stackable": true,
@@ -7394,9 +8414,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned blurite bolts.",
+        "tradable": false,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Blurite_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:iron_bolts_p": {
+        "extends": "rs:iron_bolts_base",
         "cache": {
             "name": "Iron bolts (p)",
             "stackable": true,
@@ -7452,9 +8482,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned iron bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:steel_bolts_p": {
+        "extends": "rs:steel_bolts_base",
         "cache": {
             "name": "Steel bolts (p)",
             "stackable": true,
@@ -7510,9 +8550,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned steel bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:mithril_bolts_p": {
+        "extends": "rs:mithril_bolts_base",
         "cache": {
             "name": "Mithril bolts (p)",
             "stackable": true,
@@ -7568,6 +8618,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned mithril bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:addy_bolts_p": {
@@ -7629,6 +8688,7 @@
         }
     },
     "rs:runite_bolts_p": {
+        "extends": "rs:runite_bolts_base",
         "cache": {
             "name": "Runite bolts (p)",
             "stackable": true,
@@ -7684,9 +8744,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned runite bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Runite_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:silver_bolts_p": {
+        "extends": "rs:silver_bolts_base",
         "cache": {
             "name": "Silver bolts (p)",
             "stackable": true,
@@ -7742,9 +8812,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned silver bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Silver_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:blurite_bolts_p_plus": {
+        "extends": "rs:blurite_bolts_base",
         "cache": {
             "name": "Blurite bolts(p+)",
             "stackable": true,
@@ -7800,9 +8880,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned blurite bolts.",
+        "tradable": false,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Blurite_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:iron_bolts_p_plus": {
+        "extends": "rs:iron_bolts_base",
         "cache": {
             "name": "Iron bolts(p+)",
             "stackable": true,
@@ -7858,9 +8948,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned iron bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:steel_bolts_p_plus": {
+        "extends": "rs:steel_bolts_base",
         "cache": {
             "name": "Steel bolts(p+)",
             "stackable": true,
@@ -7916,9 +9016,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned steel bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:mithril_bolts_p_plus": {
+        "extends": "rs:mithril_bolts_base",
         "cache": {
             "name": "Mithril bolts(p+)",
             "stackable": true,
@@ -7974,6 +9084,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned mithril bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:addy_bolts_p_plus": {
@@ -8035,6 +9154,7 @@
         }
     },
     "rs:runite_bolts_p_plus": {
+        "extends": "rs:runite_bolts_base",
         "cache": {
             "name": "Runite bolts(p+)",
             "stackable": true,
@@ -8090,9 +9210,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned runite bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Runite_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:silver_bolts_p_plus": {
+        "extends": "rs:silver_bolts_base",
         "cache": {
             "name": "Silver bolts(p+)",
             "stackable": true,
@@ -8148,9 +9278,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned silver bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Silver_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:blurite_bolts_p_plus_plus": {
+        "extends": "rs:blurite_bolts_base",
         "cache": {
             "name": "Blurite bolts(p++)",
             "stackable": true,
@@ -8206,9 +9346,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned blurite bolts.",
+        "tradable": false,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Blurite_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:iron_bolts_p_plus_plus": {
+        "extends": "rs:iron_bolts_base",
         "cache": {
             "name": "Iron bolts(p++)",
             "stackable": true,
@@ -8264,9 +9414,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned iron bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:steel_bolts_p_plus_plus": {
+        "extends": "rs:steel_bolts_base",
         "cache": {
             "name": "Steel bolts(p++)",
             "stackable": true,
@@ -8322,9 +9482,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned steel bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:mithril_bolts_p_plus_plus": {
+        "extends": "rs:mithril_bolts_base",
         "cache": {
             "name": "Mithril bolts(p++)",
             "stackable": true,
@@ -8380,6 +9550,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned mithril bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:addy_bolts_p_plus_plus": {
@@ -8441,6 +9620,7 @@
         }
     },
     "rs:runite_bolts_p_plus_plus": {
+        "extends": "rs:runite_bolts_base",
         "cache": {
             "name": "Runite bolts(p++)",
             "stackable": true,
@@ -8496,9 +9676,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned runite bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Runite_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:silver_bolts_p_plus_plus": {
+        "extends": "rs:silver_bolts_base",
         "cache": {
             "name": "Silver bolts(p++)",
             "stackable": true,
@@ -8554,6 +9744,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned silver bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Silver_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:blurite_bolts_p:stack_2": {
@@ -9425,6 +10624,7 @@
         }
     },
     "rs:jade_bolts": {
+        "extends": "rs:jade_bolts_base",
         "cache": {
             "name": "Jade bolts",
             "stackable": true,
@@ -9488,9 +10688,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Jade tipped Blurite crossbow bolts.",
+        "tradable": false,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Jade_bolts"
         }
     },
     "rs:topaz_bolts": {
+        "extends": "rs:topaz_bolts_base",
         "cache": {
             "name": "Topaz bolts",
             "stackable": true,
@@ -9554,9 +10761,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Topaz tipped Steel crossbow bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Topaz_bolts"
         }
     },
     "rs:ruby_bolts": {
+        "extends": "rs:ruby_bolts_base",
         "cache": {
             "name": "Ruby bolts",
             "stackable": true,
@@ -9620,9 +10834,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Ruby tipped Adamantite crossbow bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Ruby_bolts"
         }
     },
     "rs:diamond_bolts": {
+        "extends": "rs:diamond_bolts_base",
         "cache": {
             "name": "Diamond bolts",
             "stackable": true,
@@ -9686,6 +10907,12 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Diamond tipped Adamantite crossbow bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Diamond_bolts"
         }
     },
     "rs:dragon_bolts": {
@@ -12661,6 +13888,46 @@
                     43288
                 ]
             ]
+        },
+        "examine": "A mithril grapple tipped bolt with a rope.",
+        "tradable": true,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "grapple"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mith_grapple"
         }
     },
     "rs:bronze_limbs": {
@@ -13674,6 +14941,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A scarf. You feel your upper lip stiffening.",
+        "tradable": true,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "scarf"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gnome_scarf"
         }
     },
     "rs:gnome_goggles": {
@@ -13718,6 +15020,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Tally Ho!",
+        "tradable": true,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "goggles"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gnome_goggles"
         }
     },
     "rs:reward_token:9474": {

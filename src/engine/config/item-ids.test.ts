@@ -198,7 +198,10 @@ const NAMED_OTHERWISE: Array<[keys: string[], reason: string]> = [
 /**
  * Items that must stack but do not, and why that is right.
  */
-const UNSTACKED: Array<[ids: number[], reason: string]> = [];
+const UNSTACKED: Array<[ids: number[], reason: string]> = [
+    [[7170], 'the mud pie is thrown one at a time; the cache does not stack it'],
+    [[9419], 'the mith grapple with its rope tied, worn in the quiver one at a time; the cache does not stack it'],
+];
 
 /**
  * Items the game lets a player eat that cannot be eaten here yet, and why.

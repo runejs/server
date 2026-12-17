@@ -1,6 +1,6 @@
 import { existsSync } from 'fs';
 import { join, resolve } from 'path';
-import { SongRegistry, SongsFileSchema, gameSongKey, isSongKey } from './song-registry';
+import { SongRegistry, SongsFileSchema, gameSongKey, isSongKey, lookupSongName } from './song-registry';
 
 const gameSongs = [
     { songId: 74, songName: 'Lightwalk' },
@@ -76,5 +76,38 @@ describe('song keys', () => {
         const added = { key: 'rs:theme', name: 'Theme', archive: 'song', id: 700, file: 'promises/theme.mid' };
         expect(SongsFileSchema.safeParse({ songs: [added] }).success).toBe(false);
         expect(SongsFileSchema.safeParse({ songs: [{ ...added, key: 'promises:theme' }] }).success).toBe(true);
+    });
+});
+
+describe('songs by a bare name', () => {
+    const registry = new SongRegistry(
+        gameSongs,
+        [
+            { key: 'promises:mars_bringer_of_war', name: 'Bringer of War', archive: 'song', id: 700, file: 'promises/m.mid' },
+            { key: 'promises:lightwalk_remix', name: 'Lightwalk Remix', archive: 'song', id: 701, file: 'promises/l.mid' },
+        ],
+        'music',
+        'cache',
+    );
+    const lookup = (name: string) => lookupSongName(name, key => registry.find(key), registry.songs());
+
+    it('lists every song the registry knows by key', () => {
+        expect(registry.songs().map(song => song.key)).toEqual(
+            expect.arrayContaining(['rs:lightwalk', 'rs:ice_melody', 'promises:mars_bringer_of_war']),
+        );
+    });
+
+    it("finds the game's own first, then a unique local part, then a unique start", () => {
+        expect(lookup('Lightwalk')).toEqual({ song: registry.find('rs:lightwalk') });
+        expect(lookup('jingle 12')).toEqual({ song: registry.find('rs:jingle_12') });
+        expect(lookup('mars_bringer_of_war')).toEqual({ song: registry.find('promises:mars_bringer_of_war') });
+        expect(lookup('mars')).toEqual({ song: registry.find('promises:mars_bringer_of_war') });
+        expect(lookup('ice')).toEqual({ song: registry.find('rs:ice_melody') });
+    });
+
+    it('returns every song a name could mean, or none', () => {
+        expect(lookup('light')).toEqual({ candidates: [registry.find('rs:lightwalk'), registry.find('promises:lightwalk_remix')] });
+        expect(lookup('nothing')).toEqual({ candidates: [] });
+        expect(lookup('  ')).toEqual({ candidates: [] });
     });
 });
