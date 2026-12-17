@@ -60,3 +60,7 @@ what a player notices first. Each task lists the evidence, the cause where known
       each kind: some may map to an existing format (e.g. a model to a standard 3D format, with a converter in the
       importer), some may be custom config files (JSON like item and NPC configs), and some may need their own tool to
       convert to and from. Don't invent extensions in the meantime (the operator, 2026-12-17).
+- [ ] **Backlog: sound effects as a mod kind (MODS-PLAN M8).** GWD is silent: OSRS sends sounds for attacks, deaths,
+      impacts and the Bandos door's gong, but mods have no sound-effect kind and OSRS sound ids aren't 435's. First
+      check whether OSRS's synth sound format matches 435's (Jagex's synth format); if it does, the import is a copy,
+      not a conversion. Then codec, registry, build, importer roots, and sounds on NPC attacks and objects.

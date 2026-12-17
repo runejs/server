@@ -76,7 +76,7 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
         };
     }
     if (attack.impact !== undefined) {
-        target.playGraphics({ id: attack.impact, delay: delay * 30, height: IMPACT_HEIGHT });
+        target.playGraphics({ id: attack.impact, delay: delay * 30, height: attack.impactHeight ?? IMPACT_HEIGHT });
     }
     queueHit(target, hit);
     showBlock(target, delay * 30 + BLOCK_DELAY);
@@ -111,7 +111,11 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             const hit = await resolveSwing(npc, target, npcMagicRoll(npc, attack.maxHit), 'magic', delay);
             const graphic = hit.accurate ? attack.impact : SPLASH_GRAPHIC;
             if (graphic !== undefined) {
-                target.playGraphics({ id: graphic, delay: landing, height: hit.accurate ? IMPACT_HEIGHT : CAST_HEIGHT });
+                target.playGraphics({
+                    id: graphic,
+                    delay: landing,
+                    height: hit.accurate ? (attack.impactHeight ?? IMPACT_HEIGHT) : CAST_HEIGHT,
+                });
             }
             if (!hit.accurate) {
                 hit.splat = false;

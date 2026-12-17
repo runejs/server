@@ -216,6 +216,48 @@ describe('loadNpcConfigurations', () => {
         }
     });
 
+    it("resolves an attack's graphics by key, and keeps its impact's height", async () => {
+        const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-graphics-'));
+        try {
+            const spotanims = new KindRegistry('spotanims');
+            spotanims.assignKeeping('gwd:general_graardor_projectile', 1202);
+            spotanims.assignKeeping('gwd:general_graardor_impact', 1203);
+            const ref = kindRefResolver({
+                models: new KindRegistry('models'),
+                sequences: new KindRegistry('sequences'),
+                varbits: new KindRegistry('varbits'),
+                varps: new KindRegistry('varps'),
+                spotanims,
+            });
+            writeFileSync(
+                join(modDir, 'npcs.json'),
+                JSON.stringify({
+                    'gwd:general_graardor': {
+                        cache: { name: 'General Graardor' },
+                        combat: {
+                            attacks: [
+                                { type: 'melee' },
+                                {
+                                    type: 'ranged',
+                                    projectile: { launch: 'rs:spotanim/24', travel: 'gwd:general_graardor_projectile' },
+                                    impact: 'gwd:general_graardor_impact',
+                                    impact_height: 0,
+                                },
+                            ],
+                        },
+                    },
+                }),
+            );
+            const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
+            const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref);
+            const [melee, smash] = npcs['gwd:general_graardor'].combat!.attacks;
+            expect(melee.impactHeight).toBeUndefined();
+            expect(smash).toMatchObject({ projectile: { launch: 24, travel: 1202 }, impact: 1203, impactHeight: 0 });
+        } finally {
+            rmSync(modDir, { recursive: true, force: true });
+        }
+    });
+
     it("keeps a mod's NPC's source number where it is free, and renumbers a clash", async () => {
         const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-numbers-'));
         try {

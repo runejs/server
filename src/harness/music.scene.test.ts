@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { crc32 } from 'zlib';
@@ -15,6 +15,8 @@ import type { Lockstep } from './time';
  * from before it.
  */
 const musicClient = process.env.RUNEJS_MUSIC_CLIENT_DIR;
+// A 16-bit sample louder than this is sound, not the silence around it
+const AUDIBLE_SAMPLE = 200;
 const describeWithMusic = musicClient ? describe : describe.skip;
 
 /** Points the scene's client at the music client for the describe it is called in. */
@@ -162,10 +164,13 @@ describeWithMusic('boss music', () => {
         expect(existsSync(recording)).toBe(true);
         const wav = readFileSync(recording);
         expect(wav.toString('latin1', 0, 4)).toBe('RIFF');
-        // Some sound, not 44 bytes of header and silence
+        // Some sound, not 44 bytes of header and silence. How long the file is depends on the wall clock (the recorder
+        // writes in real time and the scene runs in lockstep), which a loaded machine shortens, so what is counted is
+        // the sound in it: at least 0.05 s of audible samples, and a loud one
         const samples = new Int16Array(wav.buffer, wav.byteOffset + 44, Math.floor((wav.length - 44) / 2));
+        const audible = samples.filter(sample => Math.abs(sample) > AUDIBLE_SAMPLE).length;
         const loudest = samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
-        expect(statSync(recording).size).toBeGreaterThan(44 + 44100 * 4);
+        expect(audible).toBeGreaterThan(44100 * 2 * 0.05);
         expect(loudest).toBeGreaterThan(1000);
     });
 });
