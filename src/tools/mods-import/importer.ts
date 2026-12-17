@@ -239,7 +239,12 @@ export const importSelection = (
             return;
         }
         const before = previous[kind]?.get(id);
-        const slug = before && !usedSlugs[kind].has(before) ? (usedSlugs[kind].add(before), before) : uniqueSlug(kind, wanted());
+        // The name it had in the last import, if no other number has taken it since
+        const kept = before !== undefined && !usedSlugs[kind].has(before);
+        if (kept) {
+            usedSlugs[kind].add(before);
+        }
+        const slug = kept ? before : uniqueSlug(kind, wanted());
         imported[kind].set(id, slug);
         if (opcodes.length) {
             dropped[`${kind}:${slug}`] = opcodes.map(opcode => ({ opcode, meaning: DROPPED_MEANING[definitionKind[kind]!][opcode] }));
