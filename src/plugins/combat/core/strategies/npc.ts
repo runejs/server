@@ -62,7 +62,10 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
         fireProjectile(npc, target, attack.projectile.travel, distance);
     }
     const struck = target.position.copy();
-    const hit = await resolveSwing(npc, target, npcRangedRoll(npc), 'ranged', delay);
+    // An attack with a max hit of its own (Graardor's smash, 35 where his ranged level would make 58) caps the roll's
+    const rangedRoll = npcRangedRoll(npc);
+    const capped = attack.maxHit === undefined ? rangedRoll : { ...rangedRoll, maxHit: attack.maxHit };
+    const hit = await resolveSwing(npc, target, capped, 'ranged', delay);
     hit.poison = combat?.poisonSeverity;
     const ammunition = attack.ammunition ? findItem(attack.ammunition) : null;
     if (ammunition) {
@@ -90,6 +93,11 @@ const IMPACT_HEIGHT = 124;
 const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const spell = attack.spell ? spellByKey(attack.spell) : undefined;
     if (!spell) {
+        // A caster whose spell's graphics the cache does not have yet: a plain magic hit of up to its max hit
+        if (attack.maxHit !== undefined) {
+            const delay = magicHitDelay(distanceToFootprint(npc, target));
+            queueHit(target, await resolveSwing(npc, target, npcMagicRoll(npc, attack.maxHit), 'magic', delay));
+        }
         return;
     }
     if ((spell.freeze && target.isFrozen()) || (spell.drain && isDrained(target, spell.drain.skill))) {

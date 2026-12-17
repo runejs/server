@@ -86,6 +86,11 @@ export interface NpcAttackServerConfig {
     weight?: number;
     /** A ranged or magic attack that lands on every player within this many tiles of the NPC, as Graardor's smash. */
     area?: number;
+    /**
+     * The attack's own max hit: a ranged attack's replaces what its ranged level and bonus make; a magic attack
+     * without a spell (its graphics not in the cache yet) hits up to it, with no graphics.
+     */
+    max_hit?: number;
 }
 
 export interface NpcAttackConfig {
@@ -98,6 +103,7 @@ export interface NpcAttackConfig {
     animation?: number;
     weight: number;
     area?: number;
+    maxHit?: number;
 }
 
 export interface NpcCombatServerConfig {
@@ -248,6 +254,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig): NpcAttackConfig[] =
         animation: attack.animation,
         weight: attack.weight ?? 1,
         area: attack.area,
+        maxHit: attack.max_hit,
     }));
 };
 
