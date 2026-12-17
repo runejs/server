@@ -1,6 +1,6 @@
 import type { ItemCacheConfiguration } from '@engine/config/item-cache-config';
 import { NOTED_SUFFIX, NOTE_TEMPLATE_KEY, definitionFromCacheBlock, noteDefinition } from '@engine/config/item-cache-config';
-import { NATIVE_ITEM_COUNT, type ItemRegistry } from '@engine/config/item-registry';
+import type { ItemRegistry } from '@engine/config/item-registry';
 import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import { type ItemEdit, overlayConfig } from '@engine/config/item-edits';
 import { deepMerge } from '@engine/util/objects';
@@ -343,8 +343,6 @@ export async function loadItemConfigurations(
     overlay: Record<string, ItemEdit> = {},
     additions: Record<string, ItemConfiguration> = {},
     mods: ModSource[] = [],
-    /** A mod's item's source number, kept where free (docs/MODS.md#numbering). */
-    sourceNumber: (key: string) => number | undefined = () => undefined,
     /** Resolves the models a cache block names by key (cache-refs). */
     ref: RefResolver = nativeRefsOnly,
 ): Promise<LoadedItems> {
@@ -474,13 +472,10 @@ export async function loadItemConfigurations(
         }
     });
 
-    // Every key gets its id before any key is looked up, so a stack variant may name an item defined later.
-    registry.assignAllKeeping(
-        entries.map(({ key }) => ({ key, proposed: sourceNumber(key) })),
-        NATIVE_ITEM_COUNT,
-    );
+    // Every key gets its id before any key is looked up, so a stack variant may name an item defined later. A new key
+    // takes the lowest number free (docs/MODS.md#numbering).
     for (const entry of entries) {
-        registry.assignKeeping(entry.key, sourceNumber(entry.key), NATIVE_ITEM_COUNT);
+        registry.assign(entry.key);
         if (entry.cache.noted) {
             registry.assign(`${entry.key}${NOTED_SUFFIX}`);
         }

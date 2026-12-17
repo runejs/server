@@ -210,19 +210,35 @@ export const encodeObjectGroup = (
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
 };
 
+/** Whether a group's bytes are the ones its registry, or the registry's live layer, records. */
+const recordedBuild = <G extends string>(registry: KeyRegistry<G>, group: G, hash: string): boolean =>
+    registry.hash[group] === hash || registry.liveLayer?.build(group)?.hash === hash;
+
 /**
- * The version a group built from a registry's content gets: the recorded one while its bytes are the recorded ones,
- * one more when they change, which only a writable registry (a developer's machine) may record.
+ * The version a group built from a registry's content gets: the recorded one while its bytes are the recorded ones
+ * (the committed registry's, or its live layer's), past both when they change. Only a writable registry (a
+ * developer's machine) may record a change, except one that committed keys moving on the deployed server made
+ * (live-registry): its live layer records that build.
  */
 const groupVersion = <G extends string>(what: string, registry: KeyRegistry<G>, group: G, hash: string, registryFile: string): number => {
-    const recorded = registry.hash[group] === hash;
-    if (!recorded && registry.readonly && !registry.shuffled) {
-        throw new Error(
-            `The ${what} built from config is not the one the registry records, and the registry is read-only here. ` +
-                `Run 'npm run cache:build' where the registry is writable and commit ${registryFile}.`,
-        );
+    const live = registry.liveLayer?.build(group);
+    if (registry.hash[group] === hash) {
+        return registry.versions[group];
     }
-    const version = recorded ? registry.versions[group] : registry.versions[group] + 1;
+    if (live?.hash === hash) {
+        return live.version;
+    }
+    const version = Math.max(registry.versions[group], live?.version ?? 0) + 1;
+    const moved = Object.keys(registry.liveLayer?.moves ?? {}).length > 0;
+    if (registry.readonly && !registry.shuffled) {
+        if (!moved) {
+            throw new Error(
+                `The ${what} built from config is not the one the registry records, and the registry is read-only here. ` +
+                    `Run 'npm run cache:build' where the registry is writable and commit ${registryFile}.`,
+            );
+        }
+        registry.liveLayer!.setBuild(group, version, hash);
+    }
     if (version > MAX_GROUP_VERSION) {
         throw new Error(`The ${what}'s version would be ${version}, more than the client's 16-bit version can hold.`);
     }
@@ -436,7 +452,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     if (
         stamp &&
         stamp.hash === hash &&
-        registry.hash.items === hash &&
+        recordedBuild(registry, 'items', hash) &&
         stamp.music === music &&
         stamp.soundbank === soundbank &&
         stamp.npcs === npcGroup?.hash &&

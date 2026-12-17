@@ -11,7 +11,8 @@ import { ConfigFolder } from '../../tools/item-config/sources';
 import { type AdditionRequest, type ItemAddition, ItemAdditions, additionKey, isModNamespace, prepareAddition } from './item-additions';
 import { type ItemDetails, loadItemConfigurations } from './item-config';
 import type { ItemEdit } from './item-edits';
-import { LIVE_STATIC_ITEM_IDS, ItemRegistry } from './item-registry';
+import { ItemRegistry, NATIVE_ITEM_COUNT } from './item-registry';
+import { standaloneItemNumbers } from './dynamic-items';
 import { liveItemProblems } from './live-item-checks';
 
 // Several tests load every item config, some of them more than once: seconds on a machine that is busy, past the
@@ -51,18 +52,12 @@ const WHIP: AdditionRequest = { namespace: 'test_pack', slug: 'test_whip', by: '
 const KEY = 'test_pack:test_whip';
 
 describe('the registry and items added live', () => {
-    it('hands out its own ids only below the live range', () => {
-        const registry = new ItemRegistry({ next_id: LIVE_STATIC_ITEM_IDS.first - 1, versions: { items: 1 }, hash: {}, ids: {} });
-        expect(registry.assign('rs:last')).toBe(LIVE_STATIC_ITEM_IDS.first - 1);
-        expect(() => registry.assign('rs:one_more')).toThrow(/added on a running server/);
-    });
-
-    it('takes a folded live id without moving its counter, and builds up to it', () => {
-        const registry = new ItemRegistry({ next_id: 10, versions: { items: 1 }, hash: {}, ids: {} });
-        registry.seed('rs:added', 20003);
-        expect(registry.nextFreeId).toBe(10);
-        expect(registry.idEnd).toBe(20004);
-        expect(registry.assign('rs:next')).toBe(10);
+    it('takes a folded live id, builds up to it, and still gives the lowest free one below it', () => {
+        const registry = new ItemRegistry({ next_id: NATIVE_ITEM_COUNT, versions: { items: 1 }, hash: {}, ids: {} });
+        registry.seed('rs:added', NATIVE_ITEM_COUNT + 3);
+        expect(registry.nextFreeId).toBe(NATIVE_ITEM_COUNT);
+        expect(registry.idEnd).toBe(NATIVE_ITEM_COUNT + 4);
+        expect(registry.assign('rs:next')).toBe(NATIVE_ITEM_COUNT);
     });
 });
 
@@ -74,14 +69,16 @@ describe('the item additions ledger', () => {
         try {
             const path = join(dir, 'item-additions.json');
             const additions = ItemAdditions.load(path);
-            const ids = additions.peek('rs:a', true, id => id === LIVE_STATIC_ITEM_IDS.first);
-            expect(ids).toEqual({ 'rs:a': 20001, 'rs:a:noted': 20002 });
+            // The one allocator: the lowest number no item holds (here a static item holds the first past the game's)
+            const numbers = (skip: (id: number) => boolean) => standaloneItemNumbers(id => id === NATIVE_ITEM_COUNT || skip(id));
+            const ids = additions.peek('rs:a', true, numbers);
+            expect(ids).toEqual({ 'rs:a': NATIVE_ITEM_COUNT + 1, 'rs:a:noted': NATIVE_ITEM_COUNT + 2 });
             additions.add('rs:a', addition, ids);
-            expect(additions.peek('rs:b', false, () => false)).toEqual({ 'rs:b': 20003 });
+            expect(additions.peek('rs:b', false, numbers)).toEqual({ 'rs:b': NATIVE_ITEM_COUNT + 3 });
             const reread = ItemAdditions.load(path);
             expect(reread.ids()).toEqual(ids);
             expect(reread.all()).toEqual({ 'rs:a': addition });
-            expect(() => reread.add('rs:a', addition, { 'rs:a': 20005 })).toThrow(/already added/);
+            expect(() => reread.add('rs:a', addition, { 'rs:a': NATIVE_ITEM_COUNT + 5 })).toThrow(/already added/);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
@@ -93,7 +90,7 @@ describe('the item additions ledger', () => {
         expect(additions.ids()).toEqual({ 'rs:a': 20000, 'rs:b': 20001 });
         expect(Object.keys(additions.all())).toEqual(['rs:a']);
         expect(() => additions.merge({ next: 0, ids: { 'rs:a': 20004 }, items: {} })).toThrow(/disagree/);
-        expect(() => additions.merge({ next: 0, ids: { 'rs:c': 9000 }, items: {} })).toThrow(/outside/);
+        expect(() => additions.merge({ next: 0, ids: { 'rs:c': 9000 }, items: {} })).toThrow(/game's own/);
     });
 });
 
@@ -312,8 +309,9 @@ describe('an item added live', () => {
                 /No additions file/,
             );
 
+            // Folding seeds the added ids; the lowest number free stays where it was
             const folded = ItemRegistry.load(registryPath);
-            expect(folded.nextFreeId).toBe(registryData().next_id);
+            expect(folded.nextFreeId).toBe(new ItemRegistry(registryData()).nextFreeId);
             const { items: rebuilt } = await loadItemConfigurations(join(dir, 'items'), folded);
             buildCache({ sourceCacheDir: 'cache', builtCacheDir: join(dir, 'build'), items: rebuilt, registry: folded });
             const group = Js5Store.open(join(dir, 'build')).groupFiles(2, 10);

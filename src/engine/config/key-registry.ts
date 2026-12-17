@@ -1,3 +1,4 @@
+import type { LiveRegistry } from '@engine/config/live-registry';
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 
 /**
@@ -5,11 +6,15 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
  * and the protocol need numbers, and this says which is which, once and for good. A key no longer configured keeps
  * its entry, so its id is never given to something else, and an id a save or another client holds keeps its meaning.
  *
- * The file is generated (a new key gets the next id from the counter) and committed, because the assignment is part
- * of the content. Read-only in CI and on the deployed server, where an unregistered key is an error.
+ * Numbers are generated, and none is reserved: a new key, whatever adds it (a config, a mod, a running server), takes
+ * the lowest number no key holds, from the first past the game's own up to what the wire carries. Numbers held
+ * outside the file (items a running server added, kept beside the quest canon) are held all the same.
+ *
+ * The file is generated and committed, because the assignment is part of the content. Read-only in CI and on the
+ * deployed server, where an unregistered key is an error.
  */
 export interface RegistryData<G extends string> {
-    /** The id the next new key gets. Never decreases. */
+    /** One past the highest id ever given here. Never decreases. */
     next_id: number;
     /** The version of each built cache group, bumped by the build when the group's bytes change. */
     versions: Record<G, number>;
@@ -36,12 +41,12 @@ export interface RegistryRules<G extends string> {
     kind: string;
     /** The built group its versions and hash describe. */
     group: G;
-    /** The counter stops here: ids from it up are handed out some other way. */
-    counterEnd: number;
-    /** Who those ids are for, as "items added on a running server". */
-    counterEndFor: string;
-    /** Ids at or above this cannot be seeded either. */
-    seedEnd: number;
+    /** The first number a new key may take: the game's own run below it. */
+    firstNew: number;
+    /** No id reaches this: what the wire or the data carries ("item ids are 16 bits"). */
+    idEnd: number;
+    /** Why ids end there, for the message when they run out. */
+    idEndWhy: string;
     /** How a missing registry file is made. */
     seededBy: string;
 }
@@ -79,6 +84,10 @@ export class KeyRegistry<G extends string> {
     private readonly byId = new Map<number, string>();
     private nextId: number;
     private changed = false;
+    /** Numbers held outside the file (items a running server added): never given to a key here. */
+    private heldElsewhere: (id: number) => boolean = () => false;
+    /** The live layer beside the canon, where the deployed server records moves and the builds they make. */
+    public liveLayer: LiveRegistry | null = null;
     public versions: Record<G, number>;
     public hash: Partial<Record<G, string>>;
 
@@ -121,9 +130,34 @@ export class KeyRegistry<G extends string> {
         return this.byKey.size;
     }
 
-    /** The id the next assigned key would get. */
+    /** The live layer beside the canon (live-registry): the build versions a group past what it records. */
+    public attachLive(layer: LiveRegistry): void {
+        this.liveLayer = layer;
+    }
+
+    /** Tells the registry which numbers are held outside its file, so it never gives one of them to a key. */
+    public holdElsewhere(held: (id: number) => boolean): void {
+        this.heldElsewhere = held;
+    }
+
+    /** Whether a number is held, here or elsewhere. */
+    public held(id: number): boolean {
+        return this.byId.has(id) || this.heldElsewhere(id);
+    }
+
+    /** The id the next assigned key would get: the lowest no key holds, here or elsewhere, past the game's own. */
     public get nextFreeId(): number {
-        return this.nextId;
+        return this.lowestFree();
+    }
+
+    /** The lowest number no key holds, from `from` (the first new one by default) up; throws when none is left. */
+    public lowestFree(from = this.rules.firstNew, also: (id: number) => boolean = () => false): number {
+        for (let id = Math.max(from, this.rules.firstNew); id < this.rules.idEnd; id++) {
+            if (!this.held(id) && !also(id)) {
+                return id;
+            }
+        }
+        throw new Error(`No ${this.rules.kind.toLowerCase()} ids are left: ${this.rules.idEndWhy}.`);
     }
 
     /** One past the highest id any key has: the counter's, or a seeded id above it. */
@@ -151,7 +185,7 @@ export class KeyRegistry<G extends string> {
         return [...this.byKey.keys()];
     }
 
-    /** The key's id, assigning the next free one when the key is new (skipping any a seeded key holds). */
+    /** The key's id, giving it the lowest free one when the key is new. */
     public assign(key: string): number {
         const existing = this.byKey.get(key);
         if (existing !== undefined) {
@@ -163,69 +197,22 @@ export class KeyRegistry<G extends string> {
                 `${kind} ${key} has no id in the registry, and the registry is read-only here. Boot the server locally and commit the registry.`,
             );
         }
-        while (this.byId.has(this.nextId)) {
-            this.nextId++;
-        }
-        if (this.nextId >= this.rules.counterEnd) {
-            throw new Error(
-                `${kind} ${key} would get id ${this.nextId}; ids from ${this.rules.counterEnd} are for ${this.rules.counterEndFor}.`,
-            );
-        }
-        const id = this.nextId++;
+        const id = this.lowestFree();
         this.byKey.set(key, id);
         this.byId.set(id, key);
+        this.nextId = Math.max(this.nextId, id + 1);
         this.changed = true;
         return id;
     }
 
-    /** Whether a source number can be kept: past the native range, below the counter's end, and held by no key. */
-    public canKeep(proposed: number | undefined, nativeEnd: number): proposed is number {
-        return proposed !== undefined && proposed >= nativeEnd && proposed < this.rules.counterEnd && !this.byId.has(proposed);
-    }
-
     /**
-     * Gives each key its id, the keepers first: every key whose source number is free takes it before any clash is
-     * numbered, so a clash's new number (above every number given) never takes a number another key brings.
-     */
-    public assignAllKeeping(entries: { key: string; proposed: number | undefined }[], nativeEnd: number): void {
-        const keepers = entries.filter(({ key, proposed }) => this.idOf(key) === undefined && this.canKeep(proposed, nativeEnd));
-        for (const { key, proposed } of keepers) {
-            this.assignKeeping(key, proposed, nativeEnd);
-        }
-        for (const { key, proposed } of entries) {
-            this.assignKeeping(key, proposed, nativeEnd);
-        }
-    }
-
-    /**
-     * The key's id, keeping `proposed` (its source's number, docs/MODS.md#numbering) when it is past the native range
-     * (`nativeEnd`), below the counter's end and held by no key; else the counter's next, above every number given.
-     */
-    public assignKeeping(key: string, proposed: number | undefined, nativeEnd: number): number {
-        const existing = this.byKey.get(key);
-        if (existing !== undefined) {
-            return existing;
-        }
-        if (this.canKeep(proposed, nativeEnd)) {
-            if (this.options.readonly) {
-                return this.assign(key);
-            }
-            this.seed(key, proposed);
-            return proposed;
-        }
-        return this.assign(key);
-    }
-
-    /**
-     * Gives a key a particular id, as an import does when seeding from a cache. The id must be free. One below the
-     * counter's end moves the counter past it; one above (a live-born item, folded) leaves it where it is.
+     * Gives a key a particular id: the game's own as its cache numbers it, or one a running server gave (a live item,
+     * folded into the files). The id must be free here.
      */
     public seed(key: string, id: number): void {
         const { kind } = this.rules;
-        if (id >= this.rules.seedEnd) {
-            throw new Error(
-                `${kind} ${key} cannot be seeded with id ${id}; static ${kind.toLowerCase()} ids end below ${this.rules.seedEnd}.`,
-            );
+        if (id < 0 || id >= this.rules.idEnd) {
+            throw new Error(`${kind} ${key} cannot be seeded with id ${id}: ${this.rules.idEndWhy}.`);
         }
         const owner = this.byId.get(id);
         if (owner !== undefined && owner !== key) {
@@ -237,16 +224,39 @@ export class KeyRegistry<G extends string> {
         }
         this.byKey.set(key, id);
         this.byId.set(id, key);
-        if (id >= this.nextId && id < this.rules.counterEnd) {
-            this.nextId = id + 1;
-        }
+        this.nextId = Math.max(this.nextId, id + 1);
         this.changed = true;
+    }
+
+    /**
+     * Moves a key to another free id: a committed key whose number a running server gave another key (live-registry).
+     * A writable registry records the move, to be saved and committed; a read-only one holds it in memory only.
+     */
+    public relocate(key: string, id: number): void {
+        const from = this.byKey.get(key);
+        if (from === undefined) {
+            throw new Error(`${this.rules.kind} ${key} has no id to move.`);
+        }
+        const owner = this.byId.get(id);
+        if (owner !== undefined && owner !== key) {
+            throw new Error(`${this.rules.kind} id ${id} already belongs to ${owner}; ${key} cannot move there.`);
+        }
+        this.byId.delete(from);
+        this.byKey.set(key, id);
+        this.byId.set(id, key);
+        this.nextId = Math.max(this.nextId, id + 1);
+        if (!this.readonly) {
+            this.changed = true;
+        }
     }
 
     public setBuild(group: G, version: number, hash: string): void {
         this.versions[group] = version;
         this.hash[group] = hash;
-        this.changed = true;
+        // A read-only registry holds it for this run; its live layer records it (build-cache)
+        if (!this.readonly) {
+            this.changed = true;
+        }
     }
 
     public toJSON(): RegistryData<G> {

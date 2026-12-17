@@ -4,9 +4,8 @@ import { encodeLocs, decodeLocs } from '@engine/cache/locs-codec';
 import { ItemRegistry } from '@engine/config/item-registry';
 import { type CacheKind, KindRegistry, kindRegistryPath } from '@engine/config/kind-registries';
 import { type KeyRegistry } from '@engine/config/key-registry';
-import { NATIVE_ITEM_COUNT } from '@engine/config/item-registry';
-import { NATIVE_NPC_COUNT, NpcRegistry } from '@engine/config/npc-registry';
-import { NATIVE_OBJECT_COUNT, ObjectRegistry } from '@engine/config/object-registry';
+import { NpcRegistry } from '@engine/config/npc-registry';
+import { ObjectRegistry } from '@engine/config/object-registry';
 import { IMPORT_KINDS, type ImportKind, type ImportResult } from './importer';
 
 /** The data file's limit for the clients in use until the release that raises it (52,428,800 bytes, the clients' Signlink limit). */
@@ -17,7 +16,8 @@ const SECTOR_PAYLOAD = 512;
 export interface ImportReport {
     lines: string[];
     /** Each clash: what the source numbered it, and the number it gets here. */
-    clashes: { kind: ImportKind; key: string; source: number; ours: number }[];
+    /** The keys the registries do not hold yet, with the number each will get. */
+    numbered: { kind: ImportKind; key: string; source: number; ours: number }[];
     /** About what the mod adds to the data file: its groups gzipped, in 520-byte sectors. */
     storedBytes: number;
     rawBytes: number;
@@ -27,16 +27,16 @@ export interface ImportReport {
 const storedSize = (data: Buffer): number => Math.ceil((gzipSync(data).length + 11) / SECTOR_PAYLOAD) * SECTOR;
 
 /**
- * The report printed before anything is written (docs/MODS.md#the-importer): counts, what stays ours, every clash and the
- * number it will get against the registries as committed (a copy of each, never saved), the opcodes dropped, and the
- * bytes. `dataDir` holds the registries.
+ * The report printed before anything is written (docs/MODS.md#the-importer): counts, what stays ours, how many new
+ * keys the registries as committed will number (a copy of each, never saved), the opcodes dropped, and the bytes.
+ * `dataDir` holds the registries.
  */
 export const reportImport = (result: ImportResult, dataDir: string): ImportReport => {
     const load = <T>(path: string, make: (data: any) => T): T => make(JSON.parse(readFileSync(path, 'utf8')));
-    const configRegistries: Record<'npcs' | 'objects' | 'items', [KeyRegistry<string>, number]> = {
-        npcs: [load(`${dataDir}/config/npc-registry.json`, data => new NpcRegistry(data)), NATIVE_NPC_COUNT],
-        objects: [load(`${dataDir}/config/object-registry.json`, data => new ObjectRegistry(data)), NATIVE_OBJECT_COUNT],
-        items: [load(`${dataDir}/config/item-registry.json`, data => new ItemRegistry(data)), NATIVE_ITEM_COUNT],
+    const configRegistries: Record<'npcs' | 'objects' | 'items', KeyRegistry<string>> = {
+        npcs: load(`${dataDir}/config/npc-registry.json`, data => new NpcRegistry(data)),
+        objects: load(`${dataDir}/config/object-registry.json`, data => new ObjectRegistry(data)),
+        items: load(`${dataDir}/config/item-registry.json`, data => new ItemRegistry(data)),
     };
     const kinds = new Map<CacheKind, KindRegistry>();
     const kindRegistry = (kind: CacheKind): KindRegistry => {
@@ -47,28 +47,20 @@ export const reportImport = (result: ImportResult, dataDir: string): ImportRepor
         }
         return registry;
     };
-    const clashes: ImportReport['clashes'] = [];
+    const numbered: ImportReport['numbered'] = [];
     const given = new Map<string, number>();
     for (const kind of IMPORT_KINDS) {
         const things = result.things[kind];
         if (!things.length) continue;
         // The boot numbers raw kinds in file-name order and configs in file order; the report does the same
         const ordered = kind in configRegistries ? things : [...things].sort((a, b) => a.slug.localeCompare(b.slug));
-        const entries = ordered.map(({ source, slug }) => ({ key: `${result.namespace}:${slug}`, proposed: source }));
-        if (kind in configRegistries) {
-            const [registry, nativeEnd] = configRegistries[kind as 'npcs'];
-            registry.assignAllKeeping(entries, nativeEnd);
-        } else {
-            kindRegistry(kind as CacheKind).assignAllKeepingKind(entries);
-        }
+        const registry = kind in configRegistries ? configRegistries[kind as 'npcs'] : kindRegistry(kind as CacheKind);
         for (const { source, slug } of ordered) {
             const key = `${result.namespace}:${slug}`;
-            const ours =
-                kind in configRegistries
-                    ? configRegistries[kind as 'npcs'][0].assignKeeping(key, source, configRegistries[kind as 'npcs'][1])
-                    : kindRegistry(kind as CacheKind).assignKeeping(key, source);
+            const known = registry.has(key);
+            const ours = registry.assign(key);
             given.set(`${kind} ${source}`, ours);
-            if (ours !== source) clashes.push({ kind, key, source, ours });
+            if (!known) numbered.push({ kind, key, source, ours });
         }
     }
 
@@ -102,13 +94,15 @@ export const reportImport = (result: ImportResult, dataDir: string): ImportRepor
                 `  ${kind.padEnd(10)} ${String(result.things[kind].length).padStart(5)} imported, ${String(result.shared[kind].length).padStart(4)} the 435's own`,
         ),
         `  map squares ${[...result.squares.keys()].join(', ') || 'none'}`,
-        `Renumbered (their source number is ours or taken): ${clashes.length || 'none'}`,
-        ...clashes.map(clash => `  ${clash.kind} ${clash.key}: ${clash.source} -> ${clash.ours}`),
+        `New keys the registries will number: ${numbered.length || 'none'}`,
+        ...IMPORT_KINDS.filter(kind => numbered.some(each => each.kind === kind)).map(
+            kind => `  ${kind}: ${numbered.filter(each => each.kind === kind).length}`,
+        ),
         `Opcodes the 435 lacks, dropped: ${Object.keys(result.dropped).length} definitions`,
         ...summariseDropped(result.dropped),
         `Bytes: ${rawBytes} raw; about ${storedBytes} in the data file (${(storedBytes / 1048576).toFixed(2)} MB of the ${(DATA_FILE_LIMIT / 1048576).toFixed(0)} MB the clients in use allow, all mods and the game together)`,
     ];
-    return { lines, clashes, storedBytes, rawBytes };
+    return { lines, numbered, storedBytes, rawBytes };
 };
 
 const summariseDropped = (dropped: ImportResult['dropped']): string[] => {

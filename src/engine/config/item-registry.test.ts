@@ -1,19 +1,25 @@
-import { ItemRegistry, STATIC_ITEM_ID_LIMIT, shuffleIds } from './item-registry';
+import { ITEM_ID_END, ItemRegistry, NATIVE_ITEM_COUNT, shuffleIds } from './item-registry';
 
 describe('the item registry', () => {
     const data = (next_id: number, ids: Record<string, number> = {}) => ({ next_id, versions: { items: 131 }, hash: {}, ids });
 
-    it('gives a new key the next free id and never reuses one', () => {
-        const registry = new ItemRegistry(data(10, { 'rs:a': 3 }));
+    it("gives a new key the lowest id past the game's own that no key holds, and never reuses one", () => {
+        const registry = new ItemRegistry(data(10, { 'rs:a': 3, 'rs:held': NATIVE_ITEM_COUNT + 1 }));
         expect(registry.assign('rs:a')).toBe(3);
-        expect(registry.assign('rs:b')).toBe(10);
-        expect(registry.assign('rs:c')).toBe(11);
+        expect(registry.assign('rs:b')).toBe(NATIVE_ITEM_COUNT);
+        expect(registry.assign('rs:c')).toBe(NATIVE_ITEM_COUNT + 2);
         expect(registry.dirty).toBe(true);
     });
 
-    it('refuses a static id at or above the limit, where quest items live', () => {
+    it('skips the numbers held outside its file, as items a running server added', () => {
         const registry = new ItemRegistry(data(10));
-        expect(() => registry.seed('rs:seeded', STATIC_ITEM_ID_LIMIT)).toThrow(/static item ids end/);
+        registry.holdElsewhere(id => id === NATIVE_ITEM_COUNT);
+        expect(registry.assign('rs:b')).toBe(NATIVE_ITEM_COUNT + 1);
+    });
+
+    it('refuses an id past what the wire carries', () => {
+        const registry = new ItemRegistry(data(10));
+        expect(() => registry.seed('rs:seeded', ITEM_ID_END)).toThrow(/16 bits/);
     });
 
     it('refuses to assign when read-only, as on the deployed server', () => {

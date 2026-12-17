@@ -4,7 +4,7 @@ import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-c
 import { type CacheRef, type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import type { DefensiveBonuses } from '@engine/config/item-config';
 import { type NpcCacheBlock, npcDefinitionFromBlock } from '@engine/config/npc-cache-config';
-import { NATIVE_NPC_COUNT, type NpcRegistry } from '@engine/config/npc-registry';
+import type { NpcRegistry } from '@engine/config/npc-registry';
 import {
     PROJECTILE_ORIGINS,
     type ProjectileOrigin,
@@ -492,8 +492,6 @@ export async function loadNpcConfigurations(
     registry: NpcRegistry,
     mods: ModSource[] = [],
     ref: RefResolver = nativeRefsOnly,
-    /** A mod's NPC's source number, kept where free (docs/MODS.md#numbering). */
-    sourceNumber: (key: string) => number | undefined = () => undefined,
 ): Promise<{
     npcs: { [key: string]: NpcDetails };
     npcIds: { [key: number]: string };
@@ -566,10 +564,9 @@ export async function loadNpcConfigurations(
     }
 
     // Ids first, for every NPC that owns one, so a transform may name an NPC defined later.
-    registry.assignAllKeeping(
-        entries.filter(({ config }) => config.cache).map(({ key }) => ({ key, proposed: sourceNumber(key) })),
-        NATIVE_NPC_COUNT,
-    );
+    for (const { key } of entries.filter(({ config }) => config.cache)) {
+        registry.assign(key);
+    }
     const owners = new Map(entries.filter(entry => entry.config.cache).map(entry => [entry.key, entry]));
     const definitions = new Map<number, NpcDefinition>();
     // Where each NPC's projectiles leave from and how they fly, native and mod NPCs alike

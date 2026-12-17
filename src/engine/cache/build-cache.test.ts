@@ -1,3 +1,4 @@
+import { LiveRegistry } from '@engine/config/live-registry';
 import { randomBytes } from 'crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'fs';
 import { tmpdir } from 'os';
@@ -89,6 +90,44 @@ describeWithCache('buildCache', () => {
 
             items['rs:bronze_dagger'].definition.name = 'Bronze dagger (unrecorded)';
             expect(() => buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: readonly })).toThrow(/read-only/);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('with a read-only registry whose committed items moved on this server, builds them and records it beside the canon', () => {
+        const recorded = registry.toJSON();
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-moved-'));
+        try {
+            const readonly = new ItemRegistry(recorded, { readonly: true });
+            const layer = LiveRegistry.inMemory({ moves: { 'rs:moved': 1 }, builds: {} });
+            readonly.attachLive(layer);
+            // The group comes out other than the committed registry records, as a moved item makes it
+            const dagger = items['rs:bronze_dagger'];
+            const moved = {
+                ...items,
+                'rs:bronze_dagger': Object.assign(Object.create(Object.getPrototypeOf(dagger)), dagger, {
+                    definition: { ...dagger.definition, name: 'Bronze dagger (moved)' },
+                }),
+            };
+            const built = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items: moved, registry: readonly });
+            expect(built.version).toBe(recorded.versions.items + 1);
+            expect(layer.build('items')).toEqual({ version: built.version, hash: built.hash });
+            expect(readonly.dirty).toBe(false);
+            // Built again the same: the version the live layer records, nothing rebuilt
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items: moved, registry: readonly }).changed).toBe(false);
+            // A writable build after a pull versions past both
+            const writable = new ItemRegistry(recorded);
+            writable.attachLive(layer);
+            const other = {
+                ...moved,
+                'rs:bronze_dagger': Object.assign(Object.create(Object.getPrototypeOf(dagger)), dagger, {
+                    definition: { ...dagger.definition, name: 'Bronze dagger (changed again)' },
+                }),
+            };
+            expect(
+                buildCache({ sourceCacheDir: cacheDir, builtCacheDir: join(dir, 'next'), items: other, registry: writable }).version,
+            ).toBe(built.version + 1);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

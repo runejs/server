@@ -120,7 +120,8 @@ registerAdminOp('item_add', request =>
         if (!addition || !key) {
             return { errors };
         }
-        const ids = itemAdditions.peek(key, Boolean(addition.config.cache?.noted), id => itemRegistry.keyOf(id) !== undefined);
+        // Numbers from the one item allocator: the lowest no item holds, committed, live or a quest's
+        const ids = itemAdditions.peek(key, Boolean(addition.config.cache?.noted), skip => itemRegistry.lowestFree(undefined, skip));
         let loaded: Awaited<ReturnType<typeof loadLiveItems>>;
         try {
             loaded = await loadLiveItems({ add: { key, addition, ids } });
