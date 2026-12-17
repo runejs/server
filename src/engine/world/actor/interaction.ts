@@ -26,6 +26,12 @@ export interface InteractionRequest {
      */
     run: () => InteractionOutcome | Promise<InteractionOutcome>;
     /**
+     * Whether the actor still has the target, asked every turn it is not delayed, before reach and before any
+     * step (2004Scape's validateTarget): an NPC's leash from its spawn, which lets go of a target out of its range
+     * whether or not it can get at it. False ends the interaction.
+     */
+    holds?: () => boolean;
+    /**
      * How many tiles away still counts as reached. Defaults to one, adjacent.
      */
     distance?: number;
@@ -219,7 +225,7 @@ export class Interaction {
             return;
         }
 
-        if (!this.targetPresent(current.target)) {
+        if (!this.targetPresent(current.target) || (current.holds && !current.holds())) {
             this.cancel();
             this.actor.walkingQueue.process();
             return;

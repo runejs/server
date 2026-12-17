@@ -26,6 +26,11 @@ export interface AttackStrategy {
      */
     check?(attacker: Actor, target: Actor): 'attack' | 'wait' | 'end';
     /**
+     * Whether the attacker still has the target at all, asked every tick in reach or not (2004Scape's
+     * validateTarget): an NPC's leash from its spawn. False ends the fight. Defaults to holding.
+     */
+    holds?(attacker: Actor, target: Actor): boolean;
+    /**
      * Ticks between swings.
      */
     speed(attacker: Actor): number;
