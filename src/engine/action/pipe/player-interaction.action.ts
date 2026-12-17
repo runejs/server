@@ -3,6 +3,7 @@ import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
 import { reportUnhandled } from '@engine/action/unhandled';
+import { settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 
@@ -73,11 +74,7 @@ const playerInteractionActionPipe = (
     if (walkToPlugins.length > 0) {
         player.interact({
             target: { kind: 'actor', actor: otherPlayer },
-            run: () => {
-                for (const plugin of walkToPlugins) {
-                    plugin.handler?.({ player, otherPlayer, position: otherPlayer.position });
-                }
-            },
+            run: () => settled(walkToPlugins.map(plugin => plugin.handler?.({ player, otherPlayer, position: otherPlayer.position }))),
         });
 
         return null;
