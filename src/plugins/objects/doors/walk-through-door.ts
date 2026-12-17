@@ -51,14 +51,29 @@ export const doorOpenOffset = (door: LandscapeObject): [number, number] =>
 export const onDoorAxis = (player: Player, door: LandscapeObject): boolean =>
     (door.orientation & 1) === 1 ? player.position.y === door.y : player.position.x === door.x;
 
+/** Where the other leaf of a double door stands, by the left leaf's orientation: 2004Scape's `~door_close`. */
+const STRAIGHT_CLOSE_OFFSETS: [number, number][] = [
+    [0, 1],
+    [1, 0],
+    [0, -1],
+    [-1, 0],
+];
+
+export const doorCloseOffset = (door: LandscapeObject): [number, number] => STRAIGHT_CLOSE_OFFSETS[door.orientation & 3];
+
 /**
  * Swings the door for {@link DOOR_SWING_TICKS}: an invisible wall in its place, and `leafId` swung onto the next
- * tile, turned a quarter.
+ * tile, turned a quarter (or as `leafOrientation` says, for a double door's leaves, which turn opposite ways).
  */
-export const swingDoor = async (instance: WorldInstance, door: LandscapeObject, leafId: number): Promise<void> => {
+export const swingDoor = async (
+    instance: WorldInstance,
+    door: LandscapeObject,
+    leafId: number,
+    leafOrientation = (door.orientation + 1) & 3,
+): Promise<void> => {
     const [dx, dy] = doorOpenOffset(door);
     const wall = { ...door, objectId: INVISIBLE_WALL };
-    const leaf = { ...door, objectId: leafId, x: door.x + dx, y: door.y + dy, orientation: (door.orientation + 1) & 3 };
+    const leaf = { ...door, objectId: leafId, x: door.x + dx, y: door.y + dy, orientation: leafOrientation };
     instance.hideGameObject(door);
     instance.spawnGameObject(wall);
     instance.spawnGameObject(leaf);

@@ -104,6 +104,19 @@ describe('the guild doors', () => {
     let ladderDown: Used;
     let ladderFrom: Tile;
 
+    // The Ranging Guild, south-east of its diagonal door
+    const RANGING_DOOR = { x: 2658, y: 3438 };
+    const RANGING_INSIDE = { x: 2659, y: 3437 };
+    let rangingShort: Used;
+    let rangingIn: Used;
+
+    // The Magic Guild's west doors, the guild east of them
+    const MAGIC_RIGHT = { x: 2584, y: 3087 };
+    const MAGIC_INSIDE = { x: 2585, y: 3087 };
+    let magicShort: Used;
+    let magicIn: Used;
+    let magicSwungOnServer: number[][];
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 44 });
         scene.placePlayer({ at: { x: 2933, y: 3292 } });
@@ -174,7 +187,26 @@ describe('the guild doors', () => {
             return look.self.position.y > 6400;
         });
         ladderFrom = from;
-    }, 240_000);
+
+        await standAt({ x: 2655, y: 3438 });
+        skills.setLevel('ranged', 1);
+        rangingShort = await use(2514, RANGING_DOOR, 'Open', look => talking(look) || isTile(look, RANGING_INSIDE));
+        await standAt({ x: 2655, y: 3438 });
+        skills.setLevel('ranged', 40);
+        rangingIn = await use(2514, RANGING_DOOR, 'Open', look => isTile(look, RANGING_INSIDE));
+
+        await standAt({ x: 2582, y: 3087 });
+        skills.setLevel('magic', 1);
+        magicShort = await use(1601, MAGIC_RIGHT, 'Open', look => talking(look) || isTile(look, MAGIC_INSIDE));
+        await standAt({ x: 2582, y: 3087 });
+        skills.setLevel('magic', 66);
+        magicIn = await use(1601, MAGIC_RIGHT, 'Open', look => isTile(look, MAGIC_INSIDE));
+        const leaves = (x: number, y: number) =>
+            self()
+                .instance.getTileModifications(new Position(x, y, 0))
+                .mods.spawnedObjects.map(o => [o.objectId, o.x, o.y, o.orientation]);
+        magicSwungOnServer = [...leaves(2585, 3087), ...leaves(2585, 3088)];
+    }, 300_000);
 
     afterAll(async () => {
         await scene.destroy();
@@ -238,6 +270,30 @@ describe('the guild doors', () => {
             expect(championsShort.shownBeside).toBe(1);
             expect(championsShort.text).toContain('You have not proved yourself worthy to enter here yet.');
             expect(championsShort.look.chat.map(line => line.text)).toContain("The door won't open - you need at least 32 Quest Points.");
+        });
+    });
+
+    describe('the Ranging Guild', () => {
+        it('keeps out a ranger under level 40', () => {
+            expect(isTile(rangingShort.look, RANGING_INSIDE)).toBe(false);
+        });
+
+        it('takes a ranger of 40 across its diagonal door the tick after they walk up', () => {
+            expect(rangingIn.shownBeside).toBe(1);
+        });
+    });
+
+    describe('the Magic Guild', () => {
+        it('keeps out a mage under level 66', () => {
+            expect(isTile(magicShort.look, MAGIC_INSIDE)).toBe(false);
+        });
+
+        it('lets a mage of 66 through the tick after they walk up, both leaves swinging open', () => {
+            expect(magicIn.shownBeside).toBe(1);
+            expect(magicSwungOnServer).toEqual([
+                [1523, 2585, 3087, 3],
+                [1522, 2585, 3088, 1],
+            ]);
         });
     });
 

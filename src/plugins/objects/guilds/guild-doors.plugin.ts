@@ -5,12 +5,13 @@ import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { soundIds } from '@engine/world/config/sound-ids';
 import { Position } from '@engine/world/position';
-import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { doorCloseOffset, doorOpenOffset, onDoorAxis, swingDoor, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 
 /**
  * The guilds' doors, as 2004Scape's scripts have them (crafting_guild.rs2, cooking_guild.rs2, fishing_guild.rs2,
- * champions_guild.rs2, mining_guild.rs2): each lets a player through who meets the guild's requirement, and has its
+ * champions_guild.rs2, mining_guild.rs2, ranging_guild_door.rs2, magic_guild.rs2): each lets a player through who meets the guild's requirement, and has its
  * guild's keeper say why not otherwise. None waits the arrive delay, so each answers the tick after the player's last
  * step, as live OSRS's walk-through guild doors do (+1, rune-js-research's ARRIVE-TIMING.md).
  */
@@ -25,12 +26,27 @@ const FISHING_GUILD_DOOR = 2025;
 const CHAMPIONS_GUILD_DOOR = 1805;
 const MINING_GUILD_DOOR = 2112;
 const MINING_GUILD_LADDER = 2113;
+const RANGING_GUILD_DOOR = 2514;
+/** The Magic Guild's double doors, and the leaves they swing open to (opencastledoubledoorl, doubledoorhingel). */
+const MAGIC_GUILD_LEFT = 1600;
+const MAGIC_GUILD_RIGHT = 1601;
+const MAGIC_GUILD_LEAVES: Record<number, number> = { [MAGIC_GUILD_LEFT]: 1522, [MAGIC_GUILD_RIGHT]: 1523 };
 
 const MASTER_CRAFTER = 805;
 const HEAD_CHEF = 847;
 const MASTER_FISHER = 308;
 const GUILD_MASTER = 198;
 const MINING_GUILD_DWARF = 382;
+const RANGING_GUILD_DOORMAN = 679;
+const GUILD_WIZARD = 462;
+
+/** How far away a guild wizard still answers for the Magic Guild's doors (2004Scape's npc_find, 14). */
+const GUILD_WIZARD_REACH = 14;
+/** A player entering from off the doorway is put in it and held there p_delay(1), two ticks, first. */
+const ONTO_DOOR_TICKS = 2;
+
+/** How far away the doorman still answers for his door (2004Scape's npc_find, 5). */
+const DOORMAN_REACH = 5;
 
 /** How far away the Master Fisher still answers for his door (2004Scape's npc_find, 10). */
 const MASTER_FISHER_REACH = 10;
@@ -182,6 +198,90 @@ const miningGuildLadder: objectInteractionActionHandler = async details => {
     player.teleport(new Position(x, y + UNDERGROUND_OFFSET, level));
 };
 
+/**
+ * 2004Scape's ~forcemove: the player stepped a tile a tick, straight or diagonally, until they stand on `to`.
+ */
+const stepTo = async (player: Player, to: Position): Promise<void> => {
+    while (!player.position.equals(to)) {
+        const { x, y, level } = player.position;
+        player.teleport(new Position(x + Math.sign(to.x - x), y + Math.sign(to.y - y), level));
+        await player.delayManager.applyDelay(1);
+    }
+};
+
+/**
+ * The Ranging Guild's diagonal door (2004Scape's loc_2514): the player is stepped to the door's corner on their
+ * side, and goes two tiles across as it swings, leaving to the north-west, entering to the south-east. Only a ranger
+ * of 40 goes in; the doorman says so when he is near.
+ */
+const rangingGuild: objectInteractionActionHandler = async ({ player, object }) => {
+    const leaving = player.position.x > object.x || player.position.y < object.y;
+    if (!leaving && player.skills.getLevel(Skill.RANGED) < 40) {
+        const doorman = nearby(player, RANGING_GUILD_DOORMAN, DOORMAN_REACH);
+        if (doorman) {
+            await dialogue(
+                [player, { npc: doorman, key: 'doorman' }],
+                [doorman => [Emote.GENERIC, "Hey you can't come in here. You must be a level 40 ranger to enter."]],
+            );
+        }
+        return;
+    }
+    const across = leaving ? -2 : 2;
+    player.playSound(soundIds.openDoor, 7);
+    await stepTo(player, new Position(object.x - across / 2, object.y + across / 2, object.level));
+    void swingDoor(player.instance, object, DESERT_DOOR_LEAF);
+    const { x, y, level } = player.position;
+    player.teleport(new Position(x + across, y - across, level));
+};
+
+/**
+ * The Magic Guild's double doors (2004Scape's open_mageguild_door and ~open_and_close_double_door2): only a mage of
+ * 66 goes in, a guild wizard saying so when one is near, and both leaves swing as the player goes through.
+ */
+const magicGuild: objectInteractionActionHandler = async ({ player, object }) => {
+    const entering = onDoorAxis(player, object);
+    if (entering && player.skills.getLevel(Skill.MAGIC) < 66) {
+        const wizard = nearby(player, GUILD_WIZARD, GUILD_WIZARD_REACH);
+        if (wizard) {
+            await dialogue(
+                [player, { npc: wizard, key: 'wizard' }],
+                [
+                    wizard => [
+                        Emote.GENERIC,
+                        'You need a magic level of 66. The magical energy in here is unsafe for those below that level.',
+                    ],
+                ],
+            );
+        }
+        return;
+    }
+    const left = object.objectId === MAGIC_GUILD_LEFT;
+    const [cx, cy] = doorCloseOffset(object);
+    const otherAt = new Position(object.x + (left ? cx : -cx), object.y + (left ? cy : -cy), object.level);
+    const otherId = left ? MAGIC_GUILD_RIGHT : MAGIC_GUILD_LEFT;
+    const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
+    const doorway = new Position(object.x, object.y, object.level);
+
+    player.playSound(soundIds.openDoor, 7);
+    let destination = doorway;
+    if (entering) {
+        if (!player.position.equals(doorway) && !player.position.equals(otherAt)) {
+            player.teleport(doorway);
+            await player.delayManager.applyDelay(ONTO_DOOR_TICKS);
+        }
+        const [dx, dy] = doorOpenOffset(object);
+        destination = new Position(object.x + dx, object.y + dy, object.level);
+    }
+    player.teleport(destination);
+
+    // The left leaf turns back a quarter and the right on a quarter, each the other way for the other leaf
+    const turn = (door: { orientation: number }, quarters: number) => (door.orientation + quarters) & 3;
+    void swingDoor(player.instance, object, MAGIC_GUILD_LEAVES[object.objectId], turn(object, left ? 3 : 1));
+    if (other) {
+        void swingDoor(player.instance, other, MAGIC_GUILD_LEAVES[otherId], turn(object, left ? 1 : 3));
+    }
+};
+
 const hook = (objectIds: number, options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
     type: 'object_interaction',
     objectIds,
@@ -199,5 +299,8 @@ export default {
         hook(CHAMPIONS_GUILD_DOOR, 'open', championsGuild),
         hook(MINING_GUILD_DOOR, 'open', miningGuildDoor),
         hook(MINING_GUILD_LADDER, 'climb-down', miningGuildLadder),
+        hook(RANGING_GUILD_DOOR, 'open', rangingGuild),
+        hook(MAGIC_GUILD_LEFT, 'open', magicGuild),
+        hook(MAGIC_GUILD_RIGHT, 'open', magicGuild),
     ],
 };
