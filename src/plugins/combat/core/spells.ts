@@ -39,6 +39,10 @@ export interface CombatSpell {
     staff?: { items: string[]; message: string };
     // Only the undead can be struck by it (Crumble Undead)
     undeadOnly?: boolean;
+    // Cast on other players only, never on an NPC (Tele Block)
+    playersOnly?: boolean;
+    // A landed cast blocks the target's teleports (teleblock.ts)
+    teleblock?: boolean;
     // An Ancient burst or barrage: in a multi-way area it strikes everything within a tile of the target too
     area?: boolean;
     // The poison severity a hit leaves (Smoke spells)

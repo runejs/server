@@ -35,6 +35,8 @@ const SPELL_PROFILES: Record<string, ProjectileProfile> = {
     'rs:snare': { ...SPELL, startHeight: 45, endHeight: 0 },
     'rs:entangle': { ...SPELL, startHeight: 45, endHeight: 0 },
     'rs:crumble_undead': { startHeight: 31, endHeight: 31, delay: 46, slope: 16, length: 0, offset: 64, step: 5 },
+    // Tele Block (2005, not in 2004scape), from five live OSRS casts: the same 85 cycles at one, five and six tiles
+    'rs:tele_block': { startHeight: 43, endHeight: 31, delay: 46, slope: 16, length: 39, offset: 64, step: 0 },
 };
 
 export const spellProfile = (spellKey: string | undefined): ProjectileProfile => (spellKey && SPELL_PROFILES[spellKey]) || SPELL;

@@ -18,6 +18,7 @@ import { npcSoundsOf, playFightSound } from '../sounds';
 import { spellbookOf } from '../spellbook';
 import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellDamages, spellMaxHit } from '../spells';
 import type { AttackStrategy } from '../strategy';
+import { teleblock } from '../teleblock';
 
 /**
  * How far a spell reaches: the approach range of the game's spell triggers.
@@ -100,6 +101,9 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
             playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
         }
         applySpellEffects(target, spell);
+        if (spell.teleblock && isPlayer(target)) {
+            teleblock(target, caster);
+        }
         if (spell.freezeOnHit && !target.isFrozen() && !isImmuneToFreeze(target)) {
             target.walkingQueue.clear();
             target.freeze(isNpc(target) ? spell.freezeOnHit + 1 : spell.freezeOnHit);
