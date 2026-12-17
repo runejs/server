@@ -78,7 +78,7 @@ export const applyItemEdit = <T>(config: T, edit: ItemEdit): T => {
 
 /** The slots an item can be worn in, and the equipment types each one asks for. */
 const SLOT_TYPES: Record<string, string[]> = {
-    head: ['hat', 'helmet'],
+    head: ['hat', 'medium_helmet', 'helmet', 'mask'],
     back: [],
     neck: [],
     main_hand: ['one_handed', 'two_handed'],

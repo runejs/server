@@ -83,6 +83,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -490,7 +491,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "hat"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "Decorative_helm_(white)"
@@ -968,7 +969,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "hat"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "Decorative_helm_(gold)"
@@ -1127,6 +1128,9 @@
         "weight": 0.453,
         "metadata": {
             "wikiId": "Castlewars_hood_(Saradomin)"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:castlewars_cloak": {
@@ -1257,6 +1261,9 @@
         "weight": 0.453,
         "metadata": {
             "wikiId": "Castlewars_hood_(Zamorak)"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:castlewars_cloak:4516": {
@@ -1670,6 +1677,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 5
@@ -2198,6 +2206,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "defence": 30
@@ -3219,6 +3228,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5011,6 +5021,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "magic": 70,
@@ -5389,6 +5400,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -5670,6 +5682,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "ranged": 70,
@@ -6290,6 +6303,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -6568,6 +6582,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -9480,6 +9495,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "magic": 70,
@@ -9567,6 +9583,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "magic": 70,
@@ -9654,6 +9671,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "magic": 70,
@@ -9741,6 +9759,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "magic": 70,
@@ -10809,7 +10828,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "helmet"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "Dharok's_helm"
@@ -10903,7 +10922,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "helmet"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "Dharok's_helm"
@@ -10997,7 +11016,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "helmet"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "Dharok's_helm"
@@ -11091,7 +11110,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "helmet"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "Dharok's_helm"
@@ -11645,6 +11664,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -11737,6 +11757,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -11829,6 +11850,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -11921,6 +11943,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -12804,6 +12827,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "ranged": 70,
@@ -12909,6 +12933,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "ranged": 70,
@@ -13014,6 +13039,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "ranged": 70,
@@ -13119,6 +13145,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "ranged": 70,
@@ -14097,6 +14124,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -14188,6 +14216,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -14279,6 +14308,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -14370,6 +14400,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -15107,6 +15138,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -15216,6 +15248,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -15325,6 +15358,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70
@@ -15434,6 +15468,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 70

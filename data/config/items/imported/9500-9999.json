@@ -2474,6 +2474,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "defence": 5
@@ -5326,6 +5327,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5497,6 +5499,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -7524,6 +7527,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -7883,6 +7887,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,

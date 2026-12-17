@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { loadItemConfigurations } from './item-config';
+import { headShows, loadItemConfigurations } from './item-config';
 import { ItemRegistry } from './item-registry';
 
 describe('loadItemConfigurations', () => {
@@ -173,5 +173,19 @@ describe('loadItemConfigurations', () => {
             rmSync(base, { recursive: true, force: true });
             rmSync(modDir, { recursive: true, force: true });
         }
+    });
+});
+
+describe('what of the head shows under a head item', () => {
+    it('is everything with nothing worn, and decided by the type', () => {
+        expect(headShows(false, undefined)).toEqual({ hair: true, beard: true });
+        expect(headShows(true, 'hat')).toEqual({ hair: true, beard: true });
+        expect(headShows(true, 'medium_helmet')).toEqual({ hair: false, beard: true });
+        expect(headShows(true, 'helmet')).toEqual({ hair: false, beard: false });
+        expect(headShows(true, 'mask')).toEqual({ hair: true, beard: false });
+    });
+
+    it('reads an item of no type as a medium helmet, as before types were set', () => {
+        expect(headShows(true, undefined)).toEqual(headShows(true, 'medium_helmet'));
     });
 });
