@@ -59,10 +59,12 @@ describe('mining a copper rock', () => {
         expect(ofType(ore.observations, 'message.ReceiveChatboxMessage').map(o => o.message)).toContain('You swing your pick at the rock.');
     });
 
-    it('swings the pick the tick after arriving', () => {
+    // Two ticks, not one: the op runs the tick after the last step (scenery waits a tick in 2004Scape's engine) and
+    // mining_firstswing queues itself again before the first swing (p_oploc(1)), as woodcutting does
+    it('swings the pick two ticks after arriving', () => {
         const arrival = tickOf(ofType(ore.observations, 'self.moved')[0]);
         const firstSwing = tickOf(ofType(ore.observations, 'message.PlaySound').find(o => Number(o.soundId) === soundIds.pickaxeSwing));
-        expect(firstSwing).toBe(arrival + 1);
+        expect(firstSwing).toBe(arrival + 2);
     });
 
     it('swings every three ticks until the ore comes', () => {
