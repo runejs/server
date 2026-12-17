@@ -9,6 +9,8 @@ export interface ClientConfig {
     password: string;
     /** Whether the client plays music (unmuted): only for a client that records its music. Muted otherwise. */
     music?: boolean;
+    /** Whether the client draws its scene with its GPU renderer (macOS, a client that has one): software otherwise. */
+    gpu?: boolean;
 }
 
 /**
@@ -38,6 +40,7 @@ export const writeClientConfig = (dir: string, config: ClientConfig): string => 
         '  resizable: false',
         '  shiftClickModifier: true',
         `  soundMuted: ${config.music ? 'false' : 'true'}`,
+        ...(config.gpu ? ['gpu:', '  enabled: true'] : []),
         'serverDisplayName: Harness',
         '',
     ];

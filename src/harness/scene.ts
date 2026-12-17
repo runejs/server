@@ -272,6 +272,8 @@ export class Scene {
             username,
             password: HARNESS_PASSWORD,
             music: musicRecording !== undefined,
+            // RUNEJS_CLIENT_GPU=1 draws every scene's client with its GPU renderer, to compare it with the software one
+            gpu: process.env.RUNEJS_CLIENT_GPU === '1',
         });
         return ClientProcess.launch({
             configPath,
