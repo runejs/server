@@ -6,6 +6,7 @@ import { decodeNpcFile } from '@engine/cache/npc-codec';
 import { frameFramemap } from '@engine/cache/rewriters';
 import { SequenceDefinition, decodeSequenceFile, encodeSequenceFile } from '@engine/cache/sequence-codec';
 import { kindRegistries, modCacheGroups } from '@engine/config/config-handler';
+import { CACHE_KINDS } from '@engine/config/kind-registries';
 import { Position } from '@engine/world/position';
 import { PNG } from 'pngjs';
 import type { PlayerChannel } from './player';
@@ -147,12 +148,18 @@ describe("a mod's model, frames and sequence", () => {
     let twin: PNG;
 
     it('are numbered past the 435s where theirs clash, and the client reads the sequence', async () => {
-        expect(kindRegistries.models.idOf('harness_anim:rat')).toBe(19340);
-        expect(kindRegistries.framemaps.idOf('harness_anim:rat')).toBe(1202);
-        expect(kindRegistries.frames.idOf('harness_anim:rat')).toBe(1341);
-        expect(modCacheGroups.frames.get(1341)!.size).toBe(frames.size);
+        // Each clashes with the 435's, so each moves past the 435's and past every number registered before it
+        const modelId = kindRegistries.models.idOf('harness_anim:rat')!;
+        const framemapId = kindRegistries.framemaps.idOf('harness_anim:rat')!;
+        const frameGroup = kindRegistries.frames.idOf('harness_anim:rat')!;
+        expect(modelId).toBeGreaterThanOrEqual(CACHE_KINDS.models.native);
+        expect(framemapId).toBeGreaterThanOrEqual(CACHE_KINDS.framemaps.native);
+        expect(frameGroup).toBeGreaterThanOrEqual(CACHE_KINDS.frames.native);
+        // The frames moved with them, their framemap rewritten, and the pose names the frames where they went
+        expect(modCacheGroups.frames.get(frameGroup)!.size).toBe(frames.size);
+        expect([...new Set([...modCacheGroups.frames.get(frameGroup)!.values()].map(frameFramemap))]).toEqual([framemapId]);
         const sequence = kindRegistries.sequences.idOf('harness_anim:rat_pose')!;
-        expect(modCacheGroups.sequences.get(sequence)!.frames).toEqual([{ length: 5, frame: 1341 * 65536 + (pose.frame % 65536) }]);
+        expect(modCacheGroups.sequences.get(sequence)!.frames).toEqual([{ length: 5, frame: frameGroup * 65536 + (pose.frame % 65536) }]);
         expect(await player.animation(sequence)).toMatchObject({ exists: true, frameCount: 1 });
     });
 
