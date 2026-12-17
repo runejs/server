@@ -6,7 +6,7 @@ import { reportImport } from './report';
 import { SourceCache } from './source';
 
 /**
- * `npm run mods:import -- --source <dir> --namespace gwd --select selection.json [--write]` (MODS-PLAN.md 5, M6):
+ * `npm run mods:import -- --source <dir> --namespace gwd --select selection.json [--write]` (docs/MODS.md#the-importer):
  * imports a selection from another cache into a mod folder. Without `--write` it only prints the report; with
  * `--check` it says whether the mod's files are what a re-import writes, byte for byte (decision 6). `<dir>` holds
  * the source as OpenRS2 gives it, `disk/cache/` (disk.zip unpacked) and `keys.json`; `--source-name` says what it is

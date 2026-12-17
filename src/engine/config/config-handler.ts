@@ -292,13 +292,13 @@ export let modScenery: LandscapeObject[] = [];
 /** The mods' overlays on the game's bosses, by boss key: what plays through the fight and as it falls. */
 export let bossOverlays = new Map<string, BossOverlay>();
 
-/** The registries of models, frame groups, framemaps, sequences, songs and jingles (MODS-PLAN.md 4.1). */
+/** The registries of models, frame groups, framemaps, sequences, songs and jingles (docs/MODS.md#numbering). */
 export let kindRegistries: Record<CacheKind, KindRegistry>;
 /** Every mod's raw cache files, numbered and their references rewritten: what the build writes for them. */
 export let modCacheGroups: ModCacheGroups = emptyModCacheGroups();
 /**
  * The source number a mod's numbers.json gives one of its NPCs, objects or items: the registries keep it where it is
- * free (MODS-PLAN.md 4.1), as they do for the raw kinds.
+ * free (docs/MODS.md#numbering), as they do for the raw kinds.
  */
 /** Resolves a config's model, sequence, varbit or varp references (cache-refs), once the kinds are numbered. */
 let cacheRef: RefResolver = nativeRefsOnly;
@@ -381,7 +381,7 @@ export function saveItemRegistryIfDirty(): void {
 export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
-    // The mods first: which load and in what order, or why the server refuses to start (MODS-PLAN.md).
+    // The mods first: which load and in what order, or why the server refuses to start (docs/MODS.md#loading).
     activeMods = loadMods(
         serverConfig?.modsDir || DEFAULT_MODS_DIR,
         serverConfig?.mods,
@@ -392,7 +392,7 @@ export async function loadGameConfigurations(): Promise<void> {
         logger.info(`Mods, in load order: ${activeMods.map(mod => `${mod.namespace} ${mod.manifest.version}`).join(', ')}.`);
     }
 
-    // Mods' raw cache files, numbered by the kinds' registries (MODS-PLAN.md 4.1 - 4.5)
+    // Mods' raw cache files, numbered by the kinds' registries (docs/MODS.md#cache)
     kindRegistries = Object.fromEntries(
         (Object.keys(CACHE_KINDS) as CacheKind[]).map(kind => [
             kind,
@@ -539,7 +539,7 @@ export async function loadGameConfigurations(): Promise<void> {
         throw new ModError(areaProblems);
     }
 
-    // The mods' map squares (MODS-PLAN.md 4.4, M5): owned by one mod each, a 435 one only by an override, their
+    // The mods' map squares (docs/MODS.md#map-squares): owned by one mod each, a 435 one only by an override, their
     // objects renumbered now the objects have ids. The client is sent zero keys for them: they are not encrypted.
     const nativeSquares = new Set(
         [

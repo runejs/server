@@ -14,7 +14,7 @@ interface Examine {
  * key: a file's 435 id is the key the committed registry gives it, and a thing examined is the key its id has now.
  * So the text stays the thing's whatever numbers the registry hands out (the id shuffle tests), and an item or NPC a
  * mod or a quest adds never takes the text of a 435 one that once had its number. Objects are still by id until they
- * have a registry (MODS-PLAN.md, M3).
+ * have a registry (docs/MODS.md#config).
  */
 export class ExamineCache {
     private readonly items: Map<string, string>;

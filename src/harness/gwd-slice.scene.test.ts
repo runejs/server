@@ -14,7 +14,7 @@ import { cacheStale } from '@plugins/player/client-cache';
 import type { Lockstep } from './time';
 
 /**
- * The God Wars slice (MODS-PLAN.md section 6, M7's exit), on a server with the newer sequence format and the client
+ * The God Wars slice (mods/gwd), on a server with the newer sequence format and the client
  * that reads it: these run with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise. In by the hole on
  * Trollheim with a rope; through the stronghold's door with a hammer; Bandos followers fought, the first by hand and
  * the rest killed as a killing blow would, to 40 kill count; through Graardor's door, which takes it; a fight with

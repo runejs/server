@@ -8,7 +8,7 @@ import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods
 import { ModError } from '@engine/mods/manifest';
 
 /**
- * Objects content defines (MODS-PLAN.md, M3): an entry with a `cache` block is an object of its own, with an id from
+ * Objects content defines (docs/MODS.md#config): an entry with a `cache` block is an object of its own, with an id from
  * the object registry. The 435's objects are not here: they stay named by number, their definitions read from the
  * source cache.
  */
@@ -35,7 +35,7 @@ export async function loadObjectConfigurations(
     registry: ObjectRegistry,
     mods: ModSource[] = [],
     ref: RefResolver = nativeRefsOnly,
-    /** A mod's object's source number, kept where free (MODS-PLAN.md 4.1). */
+    /** A mod's object's source number, kept where free (docs/MODS.md#numbering). */
     sourceNumber: (key: string) => number | undefined = () => undefined,
 ): Promise<LoadedObjects> {
     const problems: string[] = [];

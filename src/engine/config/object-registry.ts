@@ -1,6 +1,6 @@
 import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRules, readRegistryData } from '@engine/config/key-registry';
 
-/** The 435 cache's objects: 0 - 19121, named by number (MODS-PLAN.md, M3); the registry holds no keys for them. */
+/** The 435 cache's objects: 0 - 19121, named by number (docs/MODS.md#numbering); the registry holds no keys for them. */
 export const NATIVE_OBJECT_COUNT = 19122;
 
 /** Ids below this are static objects (the 435's, and mods' after them); from it up, objects a running server adds. */

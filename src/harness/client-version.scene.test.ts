@@ -44,7 +44,7 @@ describe('a server that needs a newer client', () => {
 });
 
 /**
- * A server whose group 12 is built in the newer sequence format (MODS-PLAN.md 4.6) turns away a client that cannot
+ * A server whose group 12 is built in the newer sequence format (docs/MODS.md#sequences-and-the-client) turns away a client that cannot
  * read it: the development client reports definitions but not sequences, as every client before that release does.
  */
 describe('a server with its sequences in the newer format', () => {

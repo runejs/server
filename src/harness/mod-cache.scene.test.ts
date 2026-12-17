@@ -14,7 +14,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * A mod's model, frames and sequence on an NPC (MODS-PLAN.md M4's exit). The mods are made here from the 435's rat
+ * A mod's model, frames and sequence on an NPC (docs/MODS.md#cache). The mods are made here from the 435's rat
  * (NPC 47): harness_anim brings a copy of its model, its stand's frame group and that group's framemap, under their
  * 435 numbers as their source numbers, so every one clashes and is renumbered, the frames' framemap rewritten with
  * them, and a sequence holding one pose. harness_twin brings no raw files: its sequence holds the same pose from the
