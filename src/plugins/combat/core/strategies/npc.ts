@@ -2,12 +2,13 @@ import type { NpcAttackAction, NpcAttackReplacement } from '@engine/action/pipe/
 import { findItem } from '@engine/config/config-handler';
 import type { NpcAttackConfig } from '@engine/config/npc-config';
 import { random, randomBetween } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import { isPlayer } from '@engine/world/actor/util';
 import type { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
-import { IN_COMBAT_TICKS, combatStateOf, underAttackBy } from '../combat-state';
+import { IN_COMBAT_TICKS, combatStateOf, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, isDrained } from '../effects';
 import { magicHitDelay, rangedHitDelay } from '../formulas';
@@ -16,7 +17,7 @@ import { chooseAttack, farthestReach, npcAttacksOf } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import { npcSoundsOf, playFightSound } from '../sounds';
 import { fireProjectile } from '../projectiles';
-import { distanceToFootprint, meleeApproachTiles, withinMeleeReach } from '../reach';
+import { distanceToFootprint, footprintOf, meleeApproachTiles, withinMeleeReach } from '../reach';
 import { isRetreating, retreat, shouldRetreat } from '../retreat';
 import { npcMagicRoll, npcMeleeRoll, npcRangedRoll, resolveMelee, resolveSwing } from '../rolls';
 import { CAST_ANIMATION, SPLASH_GRAPHIC, spellByKey } from '../spells';
@@ -122,6 +123,27 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
  * An NPC's attack from its config: its speed and attack animations, its levels plus nine, its offensive stats.
  * A ranged or magic NPC attacks from its attack range with a line of sight, and closes in directly otherwise.
  */
+/**
+ * Who an attack lands on: its target, or for an area attack every player within its radius of the NPC, on its level
+ * and in its instance, not dying (Graardor's smash on everyone in his room), its target among them.
+ */
+export const areaTargets = (npc: Npc, target: Actor, attack: NpcAttackConfig): Actor[] => {
+    if (!attack.area) {
+        return [target];
+    }
+    const radius = attack.area;
+    const around = activeWorld
+        .findNearbyPlayers(npc.position, radius * 2 + footprintOf(npc) + 1, npc.instance.instanceId)
+        .filter(
+            player =>
+                player !== target &&
+                player.position.level === npc.position.level &&
+                !isDying(player) &&
+                distanceToFootprint(player, npc) <= radius,
+        );
+    return [target, ...around];
+};
+
 export const npcStrategy = (npc: Npc): AttackStrategy => {
     const details = npcDetailsOf(npc);
     const attacks = npcAttacksOf(npc);
@@ -205,7 +227,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             const attack = chooseAttack(npc, target, attacks) ?? attacks[0];
             if (attack.type === 'magic') {
                 attacker.playAnimation(attack.animation ?? (animations.length > 0 ? animations[0] : CAST_ANIMATION));
-                await castSpell(npc, target, attack);
+                await Promise.all(areaTargets(npc, target, attack).map(each => castSpell(npc, each, attack)));
                 return;
             }
             // A dragon that keeps its distance breathes, and may close in for the next turn; up close it may back
@@ -234,7 +256,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             }
             playFightSound([target], npcSoundsOf(npc).attack);
             if (attack.type === 'ranged') {
-                await shoot(npc, target, attack);
+                await Promise.all(areaTargets(npc, target, attack).map(each => shoot(npc, each, attack)));
                 return;
             }
             const hit = await resolveMelee(attacker, target, npcMeleeRoll(npc, attack.attackType));

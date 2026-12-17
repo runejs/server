@@ -367,6 +367,7 @@ export async function loadItemConfigurations(
         });
     });
 
+    const modItemOwner = new Map<string, string>();
     // Each mod's items, in load order: its own keys only, never one the game or another mod already defines, and its
     // presets named only from the namespaces it may see.
     const problems: string[] = [];
@@ -383,9 +384,18 @@ export async function loadItemConfigurations(
                     }
                     continue;
                 }
+                // A mod's own config adds server facts to an item its import defines: the key twice in one mod, exactly
+                // one of the two with the cache block, is one item (MODS-PLAN.md, M7)
+                const before = itemConfigurations[key];
+                const incoming = config as ItemConfiguration;
+                if (before && modItemOwner.get(key) === source.namespace && !!before.cache !== !!incoming.cache) {
+                    const [cached, server] = before.cache ? [before, incoming] : [incoming, before];
+                    itemConfigurations[key] = { ...cached, ...server, cache: cached.cache };
+                    continue;
+                }
                 const problem =
                     definedKeyProblem(source, key, 'its items') ??
-                    (itemConfigurations[key] ? `${source.namespace} defines ${key}, which is already an item` : null);
+                    (before ? `${source.namespace} defines ${key}, which is already an item` : null);
                 if (problem) {
                     problems.push(problem);
                     continue;
@@ -411,6 +421,7 @@ export async function loadItemConfigurations(
                     }
                 }
                 itemConfigurations[key] = config as ItemConfiguration;
+                modItemOwner.set(key, source.namespace);
             }
         }
     }

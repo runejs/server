@@ -229,4 +229,26 @@ describe('loadNpcConfigurations', () => {
             rmSync(modDir, { recursive: true, force: true });
         }
     });
+
+    it("lets a mod's own config add server facts to an NPC its import defines, and still refuses a real duplicate", async () => {
+        const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-merge-'));
+        try {
+            writeFileSync(join(modDir, 'imported.json'), JSON.stringify({ 'gwd:ork': { cache: { name: 'Ork', combat_level: 107 } } }));
+            writeFileSync(
+                join(modDir, 'bandos.json'),
+                JSON.stringify({
+                    'gwd:ork': { skills: { hitpoints: 110 }, combat: { aggressive: true, peaceful_to_wearers: ['gwd:bandos_boots'] } },
+                }),
+            );
+            const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
+            const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry(), [mod]);
+            expect(npcs['gwd:ork'].name).toBe('Ork');
+            expect(npcs['gwd:ork'].skills?.hitpoints).toBe(110);
+            expect(npcs['gwd:ork'].combat?.peacefulToWearers).toEqual(['gwd:bandos_boots']);
+            writeFileSync(join(modDir, 'bandos.json'), JSON.stringify({ 'gwd:ork': { cache: { name: 'Another ork' } } }));
+            await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod])).rejects.toThrow(/gwd:ork is defined twice/);
+        } finally {
+            rmSync(modDir, { recursive: true, force: true });
+        }
+    });
 });

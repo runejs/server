@@ -45,6 +45,11 @@ export interface DropTable {
     amount?: number;
     amountMax?: number;
     questRequirement?: QuestRequirement;
+    /**
+     * Drops sharing a group are one roll among them, at most one dropping (a main table, as OSRS's 1 in 127 parts);
+     * a drop without one is rolled on its own, as always and tertiary drops are.
+     */
+    group?: string;
 }
 
 export interface NpcPresetConfiguration {
@@ -79,6 +84,8 @@ export interface NpcAttackServerConfig {
     ammunition?: string;
     animation?: number;
     weight?: number;
+    /** A ranged or magic attack that lands on every player within this many tiles of the NPC, as Graardor's smash. */
+    area?: number;
 }
 
 export interface NpcAttackConfig {
@@ -90,6 +97,7 @@ export interface NpcAttackConfig {
     ammunition?: string;
     animation?: number;
     weight: number;
+    area?: number;
 }
 
 export interface NpcCombatServerConfig {
@@ -135,6 +143,8 @@ export interface NpcCombatServerConfig {
     dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg'; range?: number };
     // The ways it attacks when there is more than one: each turn it picks, by weight, among those that reach
     attacks?: NpcAttackServerConfig[];
+    // Item keys: an aggressive NPC leaves alone a player wearing any of them (a god's followers and his items)
+    peaceful_to_wearers?: string[];
 }
 
 export interface NpcCombatConfig {
@@ -159,6 +169,7 @@ export interface NpcCombatConfig {
     dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg'; range?: number };
     // Every way it attacks, its one way included when the config names no list
     attacks: NpcAttackConfig[];
+    peacefulToWearers?: string[];
 }
 
 export interface NpcServerConfig {
@@ -236,6 +247,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig): NpcAttackConfig[] =
         ammunition: attack.ammunition ?? base.ammunition,
         animation: attack.animation,
         weight: attack.weight ?? 1,
+        area: attack.area,
     }));
 };
 
@@ -308,6 +320,7 @@ export function translateNpcServerConfig(
                   undead: config.combat.undead ?? false,
                   dragonfire: config.combat.dragonfire,
                   attacks: translateNpcAttacks(config.combat),
+                  peacefulToWearers: config.combat.peaceful_to_wearers,
               }
             : undefined,
         offensiveStats: config.offensive_stats
@@ -414,7 +427,21 @@ export async function loadNpcConfigurations(
                     continue;
                 }
                 const definedProblem = mod ? definedKeyProblem(mod, key, 'its NPCs') : null;
-                if (definedProblem || entries.some(entry => entry.key === key)) {
+                // A mod's own config adds server facts to an NPC its import defines: the key twice in one mod, exactly
+                // one of the two with the cache block, is one NPC (MODS-PLAN.md, M7)
+                const existing = entries.find(entry => entry.key === key);
+                const incoming = npcConfigs[key] as NpcServerConfig;
+                if (!definedProblem && existing && mod && existing.mod === mod && !!existing.config.cache !== !!incoming.cache) {
+                    if (incoming.variations?.length || existing.config.variations?.length) {
+                        problems.push(`${key} is defined twice in ${mod.namespace}, and one of the two has variations`);
+                        continue;
+                    }
+                    const added = resolveNpcExtends(incoming, npcPresets);
+                    const [cached, server] = existing.config.cache ? [existing.config, added] : [added, existing.config];
+                    existing.config = { ...(mergeRaw(cached, server) as NpcServerConfig), cache: cached.cache };
+                    continue;
+                }
+                if (definedProblem || existing) {
                     problems.push(definedProblem ?? `${key} is defined twice`);
                     continue;
                 }

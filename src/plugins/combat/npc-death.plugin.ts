@@ -28,14 +28,44 @@ const chanceOf = (frequency: string): number => {
     return numerator / denominator;
 };
 
-const rolled = (drop: DropTable, killer: Player): boolean => {
+const eligible = (drop: DropTable, killer: Player): boolean => {
     if (drop.questRequirement) {
         const quest = killer.getQuest(drop.questRequirement.questId);
         if (quest.progress !== drop.questRequirement.stage) {
             return false;
         }
     }
-    return random() < chanceOf(drop.frequency);
+    return true;
+};
+
+/**
+ * The drops a kill gives: each ungrouped drop rolled on its own, and one roll per group, landing on the drop whose
+ * share of the roll it falls in (nothing when it falls past the group's chances added up).
+ */
+export const rollDrops = (table: DropTable[], killer: Player, roll: () => number = random): DropTable[] => {
+    const dropped: DropTable[] = [];
+    const groups = new Map<string, DropTable[]>();
+    for (const drop of table) {
+        if (!eligible(drop, killer)) {
+            continue;
+        }
+        if (drop.group === undefined) {
+            if (roll() < chanceOf(drop.frequency)) dropped.push(drop);
+        } else {
+            groups.set(drop.group, [...(groups.get(drop.group) ?? []), drop]);
+        }
+    }
+    for (const drops of groups.values()) {
+        let at = roll();
+        for (const drop of drops) {
+            at -= chanceOf(drop.frequency);
+            if (at < 0) {
+                dropped.push(drop);
+                break;
+            }
+        }
+    }
+    return dropped;
 };
 
 /**
@@ -48,10 +78,7 @@ const dropLoot: npcDeathActionHandler = ({ npc, killer }) => {
     const table = npcDetailsOf(npc)?.dropTable ?? [];
     const where = npc.position.clone();
 
-    for (const drop of table) {
-        if (!rolled(drop, killer)) {
-            continue;
-        }
+    for (const drop of rollDrops(table, killer)) {
         const item = findItem(drop.itemKey);
         if (!item) {
             logger.error(`Drop table of ${npc.key} names an unknown item ${drop.itemKey}`);

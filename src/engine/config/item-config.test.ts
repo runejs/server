@@ -152,4 +152,26 @@ describe('loadItemConfigurations', () => {
         );
         await expect(loadItemConfigurations(dir, new ItemRegistry())).rejects.toThrow(/rs:bad refers to rs:nothing/);
     });
+
+    it("lets a mod's own config add server facts to an item its import defines", async () => {
+        const base = mkdtempSync(join(tmpdir(), 'items-base-'));
+        const modDir = mkdtempSync(join(tmpdir(), 'items-mod-merge-'));
+        try {
+            writeFileSync(
+                join(modDir, 'imported.json'),
+                JSON.stringify({ 'gwd:bandos_boots': { cache: { name: 'Bandos boots', value: 24000 } } }),
+            );
+            writeFileSync(
+                join(modDir, 'bandos.json'),
+                JSON.stringify({ 'gwd:bandos_boots': { tradable: true, equippable: true, equipment_data: { equipment_slot: 'feet' } } }),
+            );
+            const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
+            const { items } = await loadItemConfigurations(base, new ItemRegistry(), {}, {}, [mod]);
+            expect(items['gwd:bandos_boots'].name).toBe('Bandos boots');
+            expect(items['gwd:bandos_boots'].equipmentData?.equipmentSlot).toBe('feet');
+        } finally {
+            rmSync(base, { recursive: true, force: true });
+            rmSync(modDir, { recursive: true, force: true });
+        }
+    });
 });
