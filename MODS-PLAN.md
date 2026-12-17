@@ -336,7 +336,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M1 (built) | Packages: mod.json, enable list, order, collisions, namespaced configs for items, spawns, shops; hooks per mod | two small mods, one depending on the other; every refusal in section 3 with its message; a scene with a mod's item and hook |
 | M2 = CACHE-DATA 10 (built) | NPCs as data: config with a cache block, codec, built group 9, the NPC registry | round trip over all 5046 NPCs; id shuffle test; a boss with its own name |
 | M3 = CACHE-DATA 11 (built) | Objects as data, and varbits/varps for transforms | round trip over all 19122 objects; a quest prop with its own options |
-| M4 | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
+| M4 (built) | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
 | M5 | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
 | M6 | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
 | M7 | The GWD slice | section 6's scene |
@@ -456,6 +456,35 @@ needs them.
   byte, `build-cache.test`). No object content exists outside the harness yet, so the deployed group 6 is unchanged.
 - Scene `mods`: the fixture pack's own object, a runed stone with Read and Touch, drawn by the client from the built
   group 6.
+
+### As built: M4 (raw files, sequences, songs)
+
+- **Registries** for models, frame groups, framemaps, sequences, songs and jingles (`data/config/registry/*.json`,
+  `KindRegistry`): the 435's are implicit (`rs:model/1234`), a mod's keep their source number where it is free and
+  past the 435's, else take the counter's next. Song 700 (`promises:mars_bringer_of_war`) is the first entry.
+- **A mod's cache/**: `models/<slug>.dat`, `framemaps/<slug>.dat`, `frames/<slug>/<file>.dat` (files keep their ids),
+  `sequences/<slug>.dat` in the newer format, `music/<slug>.mid` listed in `music/songs.json`, and `numbers.json`, the
+  source numbers. The boot numbers them, then rewrites only what moved: a frame's framemap (its first two bytes) and a
+  sequence's frame groups, by the mod's own source numbers; a number the mod does not bring stays the 435's.
+- **Configs name models and sequences by key** (NPC and object cache blocks, NPC combat animations): a number is a
+  435 one, a key a mod's, `rs:model/<n>` a 435 one by name. A number past the 435's, or a key nothing brings, refuses
+  the boot, and a mod names only keys it can see.
+- **The build** writes a mod's models, framemaps and frame groups as groups of their own (one reference-table write
+  per archive) and logs each mod's raw bytes. compressjs's bzip2 corrupts some inputs (index 0's table with one more
+  group): a bzip2 container that does not round-trip is written in gzip, which the client reads too.
+- **Sequences**: `sequenceFormat` in the server config. `'435'` (default): group 12 keeps the 435 files byte for byte,
+  and a mod's sequence goes in only where the 435 format holds it whole (no frame sounds, at most 255 frames; nothing
+  converted down). `'newer'`: every 435 sequence re-encoded (lossless over all 5108) and the mods' as they are, and a
+  client without feature bit 2 is told it cannot read the server's animations and logged out. The client step went to
+  rune-js-gpu-render on 2026-12-16 (u16 frame count, opcode 13 as u8 count × u24, FEATURE_SEQUENCES = 2, the dat2 cap
+  raised to 256 MiB in the same forced-update release); the host switches to `'newer'` with that release.
+- **Songs** are a kind, and a mod binds its music to a native boss by an overlay in its `config/bosses`
+  (`music`, `victoryJingle`), checked at boot; two mods setting one field collide. The Mordred theme moved to
+  `mods/promises` (its generator under `sources/`), the boss config lost its music line, and `mods/*/cache/` is no
+  longer git-ignored (decision 6).
+- Scenes: `mod-cache` (a mod's copy of the 435 rat's model, frames and framemap, all three clashing and renumbered,
+  posed by its own sequence, drawn pixel for pixel as the 435 rat in the same pose, an unposed rat drawn otherwise);
+  `client-version` (an old client turned away from a `'newer'` server); `music` (the theme from the mod).
 
 ## 8. Open questions
 

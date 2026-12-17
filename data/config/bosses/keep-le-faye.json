@@ -2,7 +2,6 @@
     "boss:sir_mordred": {
         "npc": "rs:sir_mordred",
         "name": "Sir Mordred",
-        "music": "promises:mars_bringer_of_war",
         "spawn": {
             "dx": -3,
             "dy": 0

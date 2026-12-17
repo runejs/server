@@ -5,6 +5,7 @@ import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 import { NpcConfig } from '@runejs/filestore';
 import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
+import { type CacheRef, type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import { type NpcCacheBlock, npcDefinitionFromBlock } from '@engine/config/npc-cache-config';
 import type { NpcRegistry } from '@engine/config/npc-registry';
 import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
@@ -29,6 +30,13 @@ export interface NpcCombatAnimations {
     attack?: number | number[];
     defend?: number;
     death?: number;
+}
+
+/** Combat animations as a config writes them: a 435 sequence's number or a key (cache-refs). */
+export interface NpcCombatAnimationRefs {
+    attack?: CacheRef | CacheRef[];
+    defend?: CacheRef;
+    death?: CacheRef;
 }
 
 export interface DropTable {
@@ -179,7 +187,7 @@ export interface NpcServerConfig {
             suffix: string;
         } & NpcServerConfig,
     ];
-    animations?: NpcCombatAnimations;
+    animations?: NpcCombatAnimationRefs;
     drop_table?: DropTable[];
     metadata: { [key: string]: unknown };
 }
@@ -231,7 +239,45 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig): NpcAttackConfig[] =
     }));
 };
 
-export function translateNpcServerConfig(npcKey: string | undefined, config: NpcServerConfig): NpcDetails {
+/** Combat animations with their references resolved. */
+const resolveCombatAnimations = (
+    key: string | undefined,
+    animations: NpcCombatAnimationRefs | undefined,
+    ref: RefResolver,
+): NpcCombatAnimations => {
+    const sequence = (animation: CacheRef, name: string) => ref('sequences', animation, `${key ?? 'An NPC'}'s ${name} animation`);
+    const { attack, defend, death } = animations ?? {};
+    return Object.fromEntries(
+        Object.entries({
+            attack: Array.isArray(attack)
+                ? attack.map(each => sequence(each, 'attack'))
+                : attack === undefined
+                  ? undefined
+                  : sequence(attack, 'attack'),
+            defend: defend === undefined ? undefined : sequence(defend, 'defend'),
+            death: death === undefined ? undefined : sequence(death, 'death'),
+        }).filter(([, value]) => value !== undefined),
+    );
+};
+
+/** The keys a config names among its models and animations, for the namespace check. */
+const namedRefKeys = (config: NpcServerConfig): string[] => {
+    const animations = config.animations ?? {};
+    return refKeys([
+        ...(config.cache?.models ?? []),
+        ...(config.cache?.head_models ?? []),
+        ...Object.values(config.cache?.animations ?? {}),
+        ...[animations.attack ?? []].flat(),
+        animations.defend,
+        animations.death,
+    ]);
+};
+
+export function translateNpcServerConfig(
+    npcKey: string | undefined,
+    config: NpcServerConfig,
+    ref: RefResolver = nativeRefsOnly,
+): NpcDetails {
     return new NpcDetails({
         key: npcKey,
         extends: config.extends || undefined,
@@ -274,7 +320,7 @@ export function translateNpcServerConfig(npcKey: string | undefined, config: Npc
               }
             : undefined,
         defensiveStats: config.defensive_stats || undefined,
-        combatAnimations: config.animations || {},
+        combatAnimations: resolveCombatAnimations(npcKey, config.animations, ref),
         dropTable: config.drop_table || undefined,
         metadata: config.metadata || {},
     });
@@ -327,6 +373,7 @@ export async function loadNpcConfigurations(
     path: string,
     registry: NpcRegistry,
     mods: ModSource[] = [],
+    ref: RefResolver = nativeRefsOnly,
 ): Promise<{
     npcs: { [key: string]: NpcDetails };
     npcIds: { [key: number]: string };
@@ -392,6 +439,15 @@ export async function loadNpcConfigurations(
     }
     const owners = new Map(entries.filter(entry => entry.config.cache).map(entry => [entry.key, entry]));
     const definitions = new Map<number, NpcDefinition>();
+    // A mod names only models and sequences it can see: its own, rs and its dependencies'.
+    for (const { key, config, mod } of entries) {
+        for (const named of mod ? namedRefKeys(config) : []) {
+            const problem = namedKeyProblem(mod!, named, `${key}'s models and animations`);
+            if (problem) {
+                problems.push(problem);
+            }
+        }
+    }
     for (const { key, config, mod } of entries) {
         if (config.cache) {
             const id = registry.idOf(key)!;
@@ -404,7 +460,7 @@ export async function loadNpcConfigurations(
                 }
                 definitions.set(
                     id,
-                    npcDefinitionFromBlock(id, config.cache, child => (owners.has(child) ? registry.idOf(child) : undefined)),
+                    npcDefinitionFromBlock(id, config.cache, child => (owners.has(child) ? registry.idOf(child) : undefined), ref),
                 );
             } catch (error) {
                 problems.push((error as Error).message);
@@ -432,7 +488,11 @@ export async function loadNpcConfigurations(
         if (!definition) {
             continue;
         }
-        npcs[key] = { ...translateNpcServerConfig(key, config), ...npcConfigFromDefinition(definition) } as NpcDetails;
+        try {
+            npcs[key] = { ...translateNpcServerConfig(key, config, ref), ...npcConfigFromDefinition(definition) } as NpcDetails;
+        } catch (error) {
+            problems.push((error as Error).message);
+        }
     }
 
     if (problems.length) {

@@ -30,7 +30,7 @@ const useMusicClient = (): void => {
 
 /**
  * Sir Mordred's theme, end to end, as the client hears it: at Keep Le Faye the client plays Lightwalk; the fight
- * starts and the client loads the theme from its cache (song 700, the bytes of data/music) and plays it; the fight is
+ * starts and the client loads the theme from its cache (song 700, the bytes of the promises mod) and plays it; the fight is
  * won and Lightwalk comes back. A jingle plays over the music for its own length and the song resumes after it.
  *
  * The client runs its real MIDI player on Java's software synthesizer, headless, recording what it plays to a WAV

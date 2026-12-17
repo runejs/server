@@ -15,16 +15,33 @@ export interface Container {
     version?: number;
 }
 
+const bzip2RoundTrips = (payload: Buffer, data: Buffer): boolean => {
+    try {
+        return Buffer.from(Bzip2.decompress(ByteBuffer.fromNodeBuffer(Buffer.from(payload)))).equals(data);
+    } catch {
+        return false;
+    }
+};
+
 /**
  * Wraps file data the way it is stored on disk and served to the client: a compression byte, the compressed
  * length, the uncompressed length when compressed, the payload, and the optional version trailer.
  */
-export const encodeContainer = (data: Buffer, compression: Compression, version?: number): Buffer => {
+export const encodeContainer = (data: Buffer, wanted: Compression, version?: number): Buffer => {
     let payload: Buffer;
+    let compression = wanted;
+    if (compression === 1) {
+        payload = Buffer.from(Bzip2.compress(ByteBuffer.fromNodeBuffer(data)));
+        // compressjs's bzip2 encoder writes a corrupt stream for some inputs (it fails its own selector assert; the
+        // 435's index 0 reference table with one more group is one). The client reads gzip as well, so such data goes in gzip instead.
+        if (!bzip2RoundTrips(payload, data)) {
+            compression = 2;
+        }
+    }
     if (compression === 0) {
         payload = data;
     } else if (compression === 1) {
-        payload = Buffer.from(Bzip2.compress(ByteBuffer.fromNodeBuffer(data)));
+        payload = payload!;
     } else if (compression === 2) {
         payload = Buffer.from(Gzip.compress(ByteBuffer.fromNodeBuffer(data)));
     } else {

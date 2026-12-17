@@ -15,6 +15,16 @@ import { ItemRegistry, LIVE_STATIC_ITEM_IDS, registryOptionsFromEnv } from '@eng
 import { NpcRegistry, npcRegistryOptionsFromEnv } from '@engine/config/npc-registry';
 import { ObjectRegistry, objectRegistryOptionsFromEnv } from '@engine/config/object-registry';
 import { loadObjectConfigurations } from '@engine/config/object-config';
+import { kindRefResolver } from '@engine/config/cache-refs';
+import { type BossOverlay, loadBossOverlays } from '@engine/mods/boss-overlays';
+import { CACHE_KINDS, type CacheKind, KindRegistry, kindRegistryOptionsFromEnv, kindRegistryPath } from '@engine/config/kind-registries';
+import {
+    type ModCacheFiles,
+    type ModCacheGroups,
+    emptyModCacheGroups,
+    numberModCacheFiles,
+    readModCacheFiles,
+} from '@engine/mods/cache-files';
 import { NATIVE_OBJECT_PREFIX } from '@engine/config/object-cache-config';
 import { type ObjectDefinition, decodeObjectFile, objectConfigFromDefinition } from '@engine/cache/object-codec';
 import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
@@ -256,6 +266,23 @@ let nativeObjectFiles = new Map<number, Buffer>();
 const NATIVE_OBJECT_GROUP = 6;
 const objectRegistryPath = (): string => dataPath('config', 'object-registry.json');
 
+/** The mods' overlays on the game's bosses, by boss key: what plays through the fight and as it falls. */
+export let bossOverlays = new Map<string, BossOverlay>();
+
+/** The registries of models, frame groups, framemaps, sequences, songs and jingles (MODS-PLAN.md 4.1). */
+export let kindRegistries: Record<CacheKind, KindRegistry>;
+/** Every mod's raw cache files, numbered and their references rewritten: what the build writes for them. */
+export let modCacheGroups: ModCacheGroups = emptyModCacheGroups();
+
+export function saveKindRegistriesIfDirty(): void {
+    for (const registry of Object.values(kindRegistries ?? {})) {
+        if (registry.dirty && !registry.shuffled) {
+            registry.save(kindRegistryPath(dataPath(), registry.cacheKind));
+            logger.info(`Saved ${kindRegistryPath(dataPath(), registry.cacheKind)}.`);
+        }
+    }
+}
+
 export function saveObjectRegistryIfDirty(): void {
     if (objectRegistry?.dirty && !objectRegistry.shuffled) {
         objectRegistry.save(objectRegistryPath());
@@ -350,11 +377,29 @@ export async function loadGameConfigurations(): Promise<void> {
         },
     });
 
+    // Mods' raw cache files, numbered by the kinds' registries (MODS-PLAN.md 4.1 - 4.5)
+    kindRegistries = Object.fromEntries(
+        (Object.keys(CACHE_KINDS) as CacheKind[]).map(kind => [
+            kind,
+            KindRegistry.load(kindRegistryPath(dataPath(), kind), kind, kindRegistryOptionsFromEnv()),
+        ]),
+    ) as Record<CacheKind, KindRegistry>;
+    modCacheGroups = numberModCacheFiles(
+        activeMods
+            .filter(mod => mod.manifest.includes.cache)
+            .map(readModCacheFiles)
+            .filter((files): files is ModCacheFiles => files !== null),
+        kindRegistries,
+    );
+    saveKindRegistriesIfDirty();
+    const cacheRef = kindRefResolver(kindRegistries);
+
     npcRegistry = NpcRegistry.load(npcRegistryPath(), npcRegistryOptionsFromEnv());
     const { npcs, npcIds, npcPresets, definitions } = await loadNpcConfigurations(
         dataPath('config', 'npcs'),
         npcRegistry,
         modSources(activeMods, 'npcs'),
+        cacheRef,
     );
     saveNpcRegistryIfDirty();
     npcMap = npcs;
@@ -365,7 +410,12 @@ export async function loadGameConfigurations(): Promise<void> {
     npcSpawns = await loadNpcSpawnConfigurations(dataPath('config', 'npc-spawns'));
     musicRegions = await loadMusicRegionConfigurations();
     musicRegions.forEach(song => song.regionIds.forEach(region => musicRegionMap.set(region, song.songId)));
-    songRegistry = new SongRegistry(musicRegions, loadAddedSongs(dataPath('music')), dataPath('music'), serverConfig?.cacheDir || 'cache');
+    songRegistry = new SongRegistry(
+        musicRegions,
+        [...loadAddedSongs(dataPath('music')), ...modCacheGroups.songs],
+        dataPath('music'),
+        serverConfig?.cacheDir || 'cache',
+    );
     itemSpawns = await loadItemSpawnConfigurations(dataPath('config', 'item-spawns'));
 
     shopMap = await loadShopConfigurations(dataPath('config', 'shops'));
@@ -394,13 +444,22 @@ export async function loadGameConfigurations(): Promise<void> {
             shopProblems.length ? problems.push(...shopProblems) : (shopMap[key] = shop);
         }
     }
+    // The mods' bindings of their music to the game's bosses, applied when the bosses load
+    const overlays = loadBossOverlays(modSources(activeMods, 'bosses'), key => songRegistry.find(key));
+    bossOverlays = overlays.overlays;
+    problems.push(...overlays.problems);
     if (problems.length) {
         throw new ModError(problems);
     }
 
     objectMap = {};
     objectRegistry = ObjectRegistry.load(objectRegistryPath(), objectRegistryOptionsFromEnv());
-    const objects = await loadObjectConfigurations(dataPath('config', 'objects'), objectRegistry, modSources(activeMods, 'objects'));
+    const objects = await loadObjectConfigurations(
+        dataPath('config', 'objects'),
+        objectRegistry,
+        modSources(activeMods, 'objects'),
+        cacheRef,
+    );
     saveObjectRegistryIfDirty();
     objectDefinitions = objects.definitions;
     objectIds = objects.ids;

@@ -12,6 +12,15 @@ const CACHE_FILE = /^main_file_cache\.(dat2|idx(\d+))$/;
  * A JS5 cache held in memory as its raw files, which can read any stored file, replace one group, and be written
  * out again. Everything it does not replace stays byte for byte what was read.
  */
+/** One group for {@link Js5Store.replaceGroups} to write. */
+export interface GroupWrite {
+    groupId: number;
+    files: Buffer[] | Map<number, Buffer>;
+    version: number;
+    compression: Compression;
+    nameHash?: number;
+}
+
 export class Js5Store {
     private constructor(
         private data: Buffer,
@@ -88,36 +97,50 @@ export class Js5Store {
     }
 
     /**
-     * Replaces (or adds) a group with files 0 to n-1, wrapped and compressed as given, and rewrites the index's reference
-     * table (same compression as before) with the group's new CRC, version and child list.
+     * Replaces (or adds) a group with files 0 to n-1 (or a map's, at their own ids), wrapped and compressed as given, and
+     * rewrites the index's reference table (same compression as before) with the group's new CRC, version and children.
      * @returns The CRC the reference table now holds for the group.
      */
     public replaceGroup(
         indexId: number,
         groupId: number,
-        files: Buffer[],
+        files: Buffer[] | Map<number, Buffer>,
         version: number,
         compression: Compression,
         options: { nameHash?: number } = {},
     ): number {
-        const container = encodeContainer(encodeGroupFiles(files), compression, version);
-        const crc = containerCrc(container, true);
-        this.writeFile(indexId, groupId, container);
+        return this.replaceGroups(indexId, [{ groupId, files, version, compression, nameHash: options.nameHash }])[0];
+    }
 
+    /**
+     * Replaces (or adds) several groups of one index, rewriting its reference table once: a mod's many models would
+     * otherwise each re-encode the model index's whole table.
+     * @returns The CRC the reference table now holds for each group, in order.
+     */
+    public replaceGroups(indexId: number, groups: GroupWrite[]): number[] {
         const tableStored = this.read(META_INDEX, indexId)!;
         const { compression: tableCompression, data: tableData } = decodeContainer(tableStored);
         const table = decodeReferenceTable(tableData);
-        const old = table.groups.get(groupId);
-        table.groups.set(groupId, {
-            ...old,
-            // A group added to a named index needs a name of its own; a replaced one keeps its old name otherwise
-            nameHash: options.nameHash ?? old?.nameHash,
-            crc,
-            version,
-            children: files.map((_, id) => ({ id, nameHash: old?.children[id]?.nameHash })),
+        const crcs = groups.map(({ groupId, files, version, compression, nameHash }) => {
+            // A list is files 0 to n-1; a map keeps each file's own id (a frame group's frames), in id order.
+            const ids = Array.isArray(files) ? files.map((_, id) => id) : [...files.keys()].sort((a, b) => a - b);
+            const contents = Array.isArray(files) ? files : ids.map(id => (files as Map<number, Buffer>).get(id)!);
+            const container = encodeContainer(encodeGroupFiles(contents), compression, version);
+            const crc = containerCrc(container, true);
+            this.writeFile(indexId, groupId, container);
+            const old = table.groups.get(groupId);
+            table.groups.set(groupId, {
+                ...old,
+                // A group added to a named index needs a name of its own; a replaced one keeps its old name otherwise
+                nameHash: nameHash ?? old?.nameHash,
+                crc,
+                version,
+                children: ids.map(id => ({ id, nameHash: old?.children.find(child => child.id === id)?.nameHash })),
+            });
+            return crc;
         });
         this.writeFile(META_INDEX, indexId, encodeContainer(encodeReferenceTable(table), tableCompression));
-        return crc;
+        return crcs;
     }
 
     /** Writes the cache files to `dir`; other files there are left alone. */

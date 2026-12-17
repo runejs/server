@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
-import { findItem, findSong, npcMap } from '@engine/config/config-handler';
+import { bossOverlays, findItem, findSong, npcMap } from '@engine/config/config-handler';
 import { logger } from '@runejs/common';
 import { type BossDefinition, BossSchema } from './boss-schema';
 
@@ -8,7 +8,8 @@ export const BOSS_DIRECTORY = join('data', 'config', 'bosses');
 
 /**
  * Reads every boss in `data/config/bosses`: each file an object of bosses keyed `boss:<name>`. A boss whose shape
- * is wrong, or that names an NPC or item the server does not know, is left out with the reasons logged.
+ * is wrong, or that names an NPC or item the server does not know, is left out with the reasons logged. The mods'
+ * overlays (their music and victory jingle, checked at boot) are laid over the bosses they name.
  */
 export const loadBosses = (directory: string = BOSS_DIRECTORY): Map<string, BossDefinition> => {
     const bosses = new Map<string, BossDefinition>();
@@ -26,7 +27,12 @@ export const loadBosses = (directory: string = BOSS_DIRECTORY): Map<string, Boss
                 logger.error(`[bosses] ${id} in ${file} was not loaded:\n  ${problems.join('\n  ')}`);
                 continue;
             }
-            bosses.set(id, BossSchema.parse(raw));
+            bosses.set(id, { ...BossSchema.parse(raw), ...bossOverlays.get(id) });
+        }
+    }
+    for (const id of bossOverlays.keys()) {
+        if (!bosses.has(id)) {
+            logger.error(`[bosses] a mod's overlay names ${id}, which is no boss: it is left out`);
         }
     }
     return bosses;

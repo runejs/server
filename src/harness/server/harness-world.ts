@@ -44,7 +44,7 @@ export interface HarnessWorldOptions {
      */
     builtCacheDir?: string;
     /**
-     * The server config's `modsDir`: a folder of mods to load. Unset: the checkout's `mods/`, which has none. A world
+     * The server config's `modsDir`: a folder of mods to load. Unset: the checkout's `mods/` (promises, the Mordred theme). A world
      * with mods that add items should also have a `dataDir` and a `builtCacheDir` of its own.
      */
     modsDir?: string;
@@ -53,6 +53,11 @@ export interface HarnessWorldOptions {
      * such a world a `builtCacheDir` of its own, so the shared build keeps no soundbank.
      */
     soundbankPath?: string;
+    /**
+     * The format the server builds the sequences' group in (its config's `sequenceFormat`): 'newer' needs a client
+     * whose release reads it (feature bit 2), and a `builtCacheDir` of the scene's own.
+     */
+    sequenceFormat?: '435' | 'newer';
 }
 
 export interface HarnessWorld {
@@ -173,6 +178,7 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         tutorialEnabled: false,
         ...(options.modsDir ? { modsDir: resolve(options.modsDir) } : {}),
         ...(options.soundbankPath ? { soundbankPath: resolve(options.soundbankPath) } : {}),
+        ...(options.sequenceFormat ? { sequenceFormat: options.sequenceFormat } : {}),
     };
     writeFileSync(join(configDir, 'server-config.json'), JSON.stringify(config, null, 4));
     copyFileSync(join(SERVER_ROOT, 'config', 'file-names.properties'), join(configDir, 'file-names.properties'));
