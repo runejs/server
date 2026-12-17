@@ -8,7 +8,8 @@ import {
     findMusicTrack,
     findNpc,
     findQuest,
-    findSongIdByRegionId,
+    findSongById,
+    findSongIdAt,
     itemFamilies,
     itemIdentity,
     itemMap,
@@ -852,8 +853,8 @@ export class Player extends Actor {
      * @param songId The id of the song to play.
      */
     public playSong(songId: number): void {
-        const musicTrack = findMusicTrack(songId);
-        if (!musicTrack) {
+        const songName = findMusicTrack(songId)?.songName ?? findSongById(songId)?.name;
+        if (!songName) {
             logger.warn(`Music track not found for id ${songId}`);
             return;
         }
@@ -862,7 +863,7 @@ export class Player extends Actor {
         if (this.music.held) {
             return;
         }
-        this.showNowPlaying(musicTrack.songName);
+        this.showNowPlaying(songName);
         this.outgoingPackets.playSong(songId);
     }
 
@@ -1565,9 +1566,7 @@ export class Player extends Actor {
      */
     private updateMusicTab(): void {
         if (!this.savedMetadata['currentSongIdPlaying']) {
-            this.savedMetadata['currentSongIdPlaying'] = findSongIdByRegionId(
-                activeWorld.chunkManager.getRegionIdForWorldPosition(this.position),
-            );
+            this.savedMetadata['currentSongIdPlaying'] = findSongIdAt(this.position);
         }
 
         if (this.settings.musicPlayerMode === MusicPlayerMode.MANUAL) {

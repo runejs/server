@@ -10,6 +10,12 @@ importer takes out of a Jagex cache (the operator's decision 6, MODS-PLAN.md). T
 re-import reproduces the committed bytes. The `.gitignore` lines for the importer's `imported/` and `imported.json`
 go at M6, with the importer. The soundbank is never committed.
 
+A mod plays its songs in places of its own with `config/music-areas/*.json`, in the shape of the game's
+`data/config/music/musicAreas.json` (`src/engine/world/sound/music-places.ts`): `planes`, a song for one floor of a map
+region, and `areas`, a song in a box or a polygon on one floor or all. A music area plays over a floor's song, and that
+over the region's; of two overlapping areas the smaller plays, and of two the same size the later declared (a mod's
+over the game's). Songs are named by key: the mod's own, the game's (`rs:<name>`) or a dependency's.
+
 A mod's `mod.json` may say what a server must offer it: `"requires": { "sequence_format": "newer" }` for sequences
 only the newer format holds. A server without it leaves the mod out, saying why in its log, or refuses to start when
 its config's `mods` names the mod.
