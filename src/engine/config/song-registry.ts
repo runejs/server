@@ -61,12 +61,45 @@ export const SongsFileSchema = z.object({ songs: z.array(AddedSongSchema) });
 
 export type AddedSong = z.infer<typeof AddedSongSchema>;
 
-/** `rs:` plus the song's name in lower case, its words joined by underscores: "Ice Melody" is rs:ice_melody. */
-export const gameSongKey = (name: string): string =>
-    `rs:${name
+/** A name in lower case, its words joined by underscores: "Ice Melody" is ice_melody. */
+export const songSlug = (name: string): string =>
+    name
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '_')
-        .replace(/^_+|_+$/g, '')}`;
+        .replace(/^_+|_+$/g, '');
+
+/** `rs:` plus the song's name as a slug: "Ice Melody" is rs:ice_melody. */
+export const gameSongKey = (name: string): string => `rs:${songSlug(name)}`;
+
+/** What a bare name finds: one song, or the songs it could mean (none when nothing matches). */
+export type SongLookup = { song: Song } | { candidates: Song[] };
+
+/**
+ * A song by a bare name, as a player types it (::song mars), in this order:
+ * - the game's own song of that name (rs:<name>, its jingles as rs:jingle_<id> included);
+ * - else the one song, in any namespace, whose key's local part is the name (mars_bringer_of_war);
+ * - else the one song whose local part starts with it (mars finds promises:mars_bringer_of_war). A game song's local
+ *   part is its name as a slug, so a game song's name is matched by its start too.
+ * Several at either step are returned as candidates, never guessed between.
+ */
+export const lookupSongName = (name: string, find: (key: string) => Song | null, songs: Song[]): SongLookup => {
+    const wanted = songSlug(name);
+    const game = wanted ? find(`rs:${wanted}`) : null;
+    if (game) {
+        return { song: game };
+    }
+    const local = (song: Song) => song.key.slice(song.key.indexOf(':') + 1);
+    for (const matches of [(song: Song) => local(song) === wanted, (song: Song) => local(song).startsWith(wanted)]) {
+        const found = wanted ? songs.filter(matches) : [];
+        if (found.length === 1) {
+            return { song: found[0] };
+        }
+        if (found.length > 1) {
+            return { candidates: found };
+        }
+    }
+    return { candidates: [] };
+};
 
 export class SongRegistry {
     private readonly byKey = new Map<string, Song>();
@@ -121,6 +154,11 @@ export class SongRegistry {
             }
         }
         return null;
+    }
+
+    /** Every song and jingle the server knows by key, the game's and those added (the game's jingles not listed). */
+    public songs(): Song[] {
+        return [...this.byKey.values()];
     }
 
     /** The songs added to the cache, for the cache build. */
