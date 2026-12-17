@@ -89,6 +89,8 @@ export interface NpcAttackServerConfig {
     projectile?: NpcProjectileRef;
     /** The graphic on the target as the attack lands (a spot anim by number or key). */
     impact?: CacheRef;
+    /** How high over the target's feet the impact plays: 0 for one on the ground (Graardor's ice), a body's height by default. */
+    impact_height?: number;
     ammunition?: string;
     animation?: number;
     weight?: number;
@@ -108,6 +110,7 @@ export interface NpcAttackConfig {
     spell?: string;
     projectile?: { launch?: number; travel: number };
     impact?: number;
+    impactHeight?: number;
     ammunition?: string;
     animation?: number;
     weight: number;
@@ -271,6 +274,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         spell: attack.spell ?? base.spell,
         projectile: resolveProjectile(attack.projectile ?? base.projectile, ref, where),
         impact: attack.impact === undefined ? undefined : ref('spotanims', attack.impact, `${where}'s impact graphic`),
+        impactHeight: attack.impact_height,
         ammunition: attack.ammunition ?? base.ammunition,
         animation: attack.animation,
         weight: attack.weight ?? 1,
