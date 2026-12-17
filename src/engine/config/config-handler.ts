@@ -51,6 +51,8 @@ import { logger } from '@runejs/common';
 import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
 import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
+import { MusicPlaces, MusicPlacesFileSchema, loadMusicPlaces } from '@engine/world/sound/music-places';
+import type { Position } from '@engine/world/position';
 import type { LandscapeObject, NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { serverConfig } from '@server/game/game-server';
@@ -338,6 +340,8 @@ export let xteaRegions: { [key: number]: XteaRegion };
 export let newPlayerKit: NewPlayerKit = emptyKit();
 
 export const musicRegionMap = new Map<number, number>();
+/** What plays where: music areas, a region's floors, then regions. */
+export let musicPlaces = new MusicPlaces(musicRegionMap, [], []);
 export const widgets: { [key: string]: any } = require('../../../data/config/widgets.json');
 
 export async function loadCoreConfigurations(): Promise<void> {
@@ -490,6 +494,15 @@ export async function loadGameConfigurations(): Promise<void> {
     const overlays = loadBossOverlays(modSources(activeMods, 'bosses'), key => songRegistry.find(key));
     bossOverlays = overlays.overlays;
     problems.push(...overlays.problems);
+    // Songs for a region's floors and for areas inside regions, the game's then the mods'
+    const places = loadMusicPlaces(
+        MusicPlacesFileSchema.parse(JSON.parse(readFileSync(dataPath('config', 'music', 'musicAreas.json'), 'utf8'))),
+        modSources(activeMods, 'music-areas'),
+        key => songRegistry.find(key),
+        musicRegionMap,
+    );
+    musicPlaces = places.places;
+    problems.push(...places.problems);
     if (problems.length) {
         throw new ModError(problems);
     }
@@ -678,6 +691,9 @@ export const findMusicTrackByButtonId = (buttonId: number): MusicTrack | null =>
     return musicRegions.find(track => track.musicTabButtonId === buttonId) || null;
 };
 
-export const findSongIdByRegionId = (regionId: number): number | null => {
-    return musicRegionMap.get(regionId) || null;
-};
+/** The song that plays on a tile: its music area's, its region's floor's or its region's. */
+export const findSongIdAt = (position: Position): number | null => musicPlaces.songIdAt(position);
+
+/** A song by id: the game's, or one added to the cache. */
+export const findSongById = (id: number): Song | null =>
+    songRegistry.songs().find(song => song.archive === 'song' && song.id === id) ?? null;
