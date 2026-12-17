@@ -1,0 +1,14 @@
+[
+    {
+        "npc": "rs:gundai",
+        "spawn_x": 2534,
+        "spawn_y": 4714,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:lundail",
+        "spawn_x": 2534,
+        "spawn_y": 4719,
+        "movement_radius": 5
+    }
+]
