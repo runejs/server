@@ -46,4 +46,14 @@ describe('the item registry', () => {
         expect(registry.shuffled).toBe(true);
         expect(() => registry.save('/dev/null')).toThrow(/read-only/);
     });
+
+    it('reads a file from before builds as a one-build map, and writes the map, every build kept', () => {
+        const registry = new ItemRegistry({ next_id: 10, versions: { items: 131 }, hash: { items: 'host' }, ids: {} });
+        expect(registry.versionOf('items', 'host')).toBe(131);
+        expect(registry.latestVersion('items')).toBe(131);
+        registry.setBuild('items', 132, 'developer');
+        expect(registry.toJSON()).toEqual({ next_id: 10, builds: { items: { host: 131, developer: 132 } }, ids: {} });
+        // A registry seeded from the cache has a version and no build: a first build goes past it
+        expect(new ItemRegistry({ next_id: 0, versions: { items: 40 }, ids: {} }).latestVersion('items')).toBe(40);
+    });
 });

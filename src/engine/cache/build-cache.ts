@@ -28,6 +28,8 @@ export interface BuildCacheOptions {
     builtCacheDir: string;
     items: { [key: string]: ItemDetails };
     registry: ItemRegistry;
+    /** The server settings that shape the build (its mods, its sequence format): named when a read-only build refuses. */
+    settings?: string;
     /** Songs and jingles added to the cache (data/music/songs.json and mods' cache/music), each a MIDI file at its own id. */
     songs?: BuiltSong[];
     /**
@@ -210,31 +212,47 @@ export const encodeObjectGroup = (
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
 };
 
-/** Whether a group's bytes are the ones its registry, or the registry's live layer, records. */
+/** Whether a group's bytes are a build its registry, or the registry's live layer, records. */
 const recordedBuild = <G extends string>(registry: KeyRegistry<G>, group: G, hash: string): boolean =>
-    registry.hash[group] === hash || registry.liveLayer?.build(group)?.hash === hash;
+    registry.versionOf(group, hash) !== undefined || registry.liveLayer?.build(group)?.hash === hash;
+
+/** Records a build in its registry when it is new there. */
+const recordBuild = <G extends string>(registry: KeyRegistry<G>, group: G, version: number, hash: string): void => {
+    if (registry.versionOf(group, hash) === undefined) {
+        registry.setBuild(group, version, hash);
+    }
+};
 
 /**
- * The version a group built from a registry's content gets: the recorded one while its bytes are the recorded ones
- * (the committed registry's, or its live layer's), past both when they change. Only a writable registry (a
- * developer's machine) may record a change, except one that committed keys moving on the deployed server made
- * (live-registry): its live layer records that build.
+ * The version a group built from a registry's content gets: the one its registry records for these bytes (every
+ * configuration a server runs records its own build), or the one the registry's live layer records; a new build's is
+ * past every version either has, so no version is given to two contents. Only a writable registry (a developer's
+ * machine) may record a new build, except one that committed keys moving on the deployed server made
+ * (live-registry): its live layer records that one. `settings` says which server settings to build with.
  */
-const groupVersion = <G extends string>(what: string, registry: KeyRegistry<G>, group: G, hash: string, registryFile: string): number => {
-    const live = registry.liveLayer?.build(group);
-    if (registry.hash[group] === hash) {
-        return registry.versions[group];
+const groupVersion = <G extends string>(
+    what: string,
+    registry: KeyRegistry<G>,
+    group: G,
+    hash: string,
+    registryFile: string,
+    settings = 'these settings',
+): number => {
+    const recorded = registry.versionOf(group, hash);
+    if (recorded !== undefined) {
+        return recorded;
     }
+    const live = registry.liveLayer?.build(group);
     if (live?.hash === hash) {
         return live.version;
     }
-    const version = Math.max(registry.versions[group], live?.version ?? 0) + 1;
+    const version = Math.max(registry.latestVersion(group), live?.version ?? 0) + 1;
     const moved = Object.keys(registry.liveLayer?.moves ?? {}).length > 0;
     if (registry.readonly && !registry.shuffled) {
         if (!moved) {
             throw new Error(
-                `The ${what} built from config is not the one the registry records, and the registry is read-only here. ` +
-                    `Run 'npm run cache:build' where the registry is writable and commit ${registryFile}.`,
+                `The ${what} built from config is not a build the registry records, and the registry is read-only here. ` +
+                    `Run 'npm run cache:build' where the registry is writable, with ${settings}, and commit ${registryFile}.`,
             );
         }
         registry.liveLayer!.setBuild(group, version, hash);
@@ -456,25 +474,33 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         stamp.music === music &&
         stamp.soundbank === soundbank &&
         stamp.npcs === npcGroup?.hash &&
-        (!npcGroup || options.npcs!.registry.hash.npcs === npcGroup.hash) &&
+        (!npcGroup || recordedBuild(options.npcs!.registry, 'npcs', npcGroup.hash)) &&
         stamp.objects === objectGroup?.hash &&
         stamp.modCache === modCacheHash &&
-        (!sequenceGroup || options.modCache!.sequences.hash.sequences === sequenceGroup.hash) &&
-        varGroups.every(({ kind, registry, hash: groupHash }) => registry.hash[kind] === groupHash) &&
-        (!objectGroup || options.objects!.registry.hash.objects === objectGroup.hash)
+        (!sequenceGroup || recordedBuild(options.modCache!.sequences, 'sequences', sequenceGroup.hash)) &&
+        varGroups.every(({ kind, registry, hash: groupHash }) => recordedBuild(registry, kind, groupHash)) &&
+        (!objectGroup || recordedBuild(options.objects!.registry, 'objects', objectGroup.hash))
     ) {
         return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
     }
 
-    const version = groupVersion('item group', registry, 'items', hash, 'data/config/item-registry.json');
+    const settings = options.settings;
+    const version = groupVersion('item group', registry, 'items', hash, 'data/config/item-registry.json', settings);
     const npcVersion =
-        npcGroup && groupVersion('NPC group', options.npcs!.registry, 'npcs', npcGroup.hash, 'data/config/npc-registry.json');
+        npcGroup && groupVersion('NPC group', options.npcs!.registry, 'npcs', npcGroup.hash, 'data/config/npc-registry.json', settings);
     const sequenceVersion =
         sequenceGroup &&
-        groupVersion('sequence group', options.modCache!.sequences, 'sequences', sequenceGroup.hash, 'data/config/registry/sequences.json');
+        groupVersion(
+            'sequence group',
+            options.modCache!.sequences,
+            'sequences',
+            sequenceGroup.hash,
+            'data/config/registry/sequences.json',
+            settings,
+        );
     const objectVersion =
         objectGroup &&
-        groupVersion('object group', options.objects!.registry, 'objects', objectGroup.hash, 'data/config/object-registry.json');
+        groupVersion('object group', options.objects!.registry, 'objects', objectGroup.hash, 'data/config/object-registry.json', settings);
 
     const store = Js5Store.open(options.sourceCacheDir);
     refuseSongClashes(store, options.songs ?? []);
@@ -490,11 +516,9 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     }
     for (const varGroup of varGroups) {
         const { kind, group, registry: varRegistry, files: groupFiles, hash: groupHash } = varGroup;
-        const varVersion = groupVersion(`${kind} group`, varRegistry, kind, groupHash, `data/config/registry/${kind}.json`);
+        const varVersion = groupVersion(`${kind} group`, varRegistry, kind, groupHash, `data/config/registry/${kind}.json`, settings);
         store.replaceGroup(NPC_INDEX, group, groupFiles, varVersion, 1);
-        if (varRegistry.hash[kind] !== groupHash) {
-            varRegistry.setBuild(kind, varVersion, groupHash);
-        }
+        recordBuild(varRegistry, kind, varVersion, groupHash);
     }
     // A mod's models, framemaps and frame groups are groups of their own; the CRC tells a client one changed.
     const modGroups = options.modCache?.groups;
@@ -554,17 +578,15 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     };
     writeFileSync(join(builtCacheDir, BUILD_STAMP_FILE), `${JSON.stringify(written, null, 4)}\n`);
 
-    if (registry.hash.items !== hash) {
-        registry.setBuild('items', version, hash);
+    recordBuild(registry, 'items', version, hash);
+    if (npcGroup) {
+        recordBuild(options.npcs!.registry, 'npcs', npcVersion!, npcGroup.hash);
     }
-    if (npcGroup && options.npcs!.registry.hash.npcs !== npcGroup.hash) {
-        options.npcs!.registry.setBuild('npcs', npcVersion!, npcGroup.hash);
+    if (objectGroup) {
+        recordBuild(options.objects!.registry, 'objects', objectVersion!, objectGroup.hash);
     }
-    if (objectGroup && options.objects!.registry.hash.objects !== objectGroup.hash) {
-        options.objects!.registry.setBuild('objects', objectVersion!, objectGroup.hash);
-    }
-    if (sequenceGroup && options.modCache!.sequences.hash.sequences !== sequenceGroup.hash) {
-        options.modCache!.sequences.setBuild('sequences', sequenceVersion!, sequenceGroup.hash);
+    if (sequenceGroup) {
+        recordBuild(options.modCache!.sequences, 'sequences', sequenceVersion!, sequenceGroup.hash);
     }
     for (const [namespace, bytes] of Object.entries(options.modCache?.groups.bytes ?? {})) {
         logger.info(`The mod ${namespace}'s raw cache files: ${bytes} bytes before compression.`);

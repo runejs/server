@@ -26,6 +26,7 @@ import {
     saveKindRegistriesIfDirty,
     saveObjectRegistryIfDirty,
     xteaRegions,
+    activeMods,
 } from '@engine/config/config-handler';
 import { setDataDir } from '@engine/config/data-dir';
 import type { GameServerConfig } from '@server/game/game-server-config';
@@ -93,6 +94,7 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         builtCacheDir,
         items: itemMap,
         registry: itemRegistry,
+        settings: `mods ${activeMods.map(mod => mod.namespace).join(', ') || '(none)'} and sequenceFormat '${serverConfig.sequenceFormat ?? '435'}'`,
         songs: songRegistry
             .added()
             .map(song => ({ key: song.key, archive: song.archive, id: song.id, name: song.name, midi: songRegistry.midi(song)! })),

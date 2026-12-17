@@ -16,12 +16,19 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 export interface RegistryData<G extends string> {
     /** One past the highest id ever given here. Never decreases. */
     next_id: number;
-    /** The version of each built cache group, bumped by the build when the group's bytes change. */
-    versions: Record<G, number>;
-    /** A digest of each built group's bytes, so an unchanged config produces an unchanged cache. */
-    hash: Partial<Record<G, string>>;
+    /**
+     * Each built cache group's builds: the digest of a build's bytes to its version. Every configuration a server runs
+     * (the deployed one's mods, a developer's) finds its own build here; a new build's version is past every one.
+     */
+    builds?: Partial<Record<G, Record<string, number>>>;
+    /** Before `builds`: one version and digest per group, read as a one-build map and never written again. */
+    versions?: Partial<Record<G, number>>;
+    hash?: Partial<Record<G, string>>;
     ids: Record<string, number>;
 }
+
+/** What a version given without a build stands under (a registry seeded from the cache): no digest is this. */
+export const SEEDED_BUILD = 'seeded';
 
 export interface RegistryOptions {
     /** Refuse to assign ids; an unregistered key throws. */
@@ -68,7 +75,7 @@ export const shuffleIds = <G extends string>(data: RegistryData<G>, seed: number
         [order[i], order[j]] = [order[j], order[i]];
     }
     const moved = (id: number) => (id >= 1 && id < data.next_id ? order[id - 1] : id);
-    return { ...data, hash: {}, ids: Object.fromEntries(Object.entries(data.ids).map(([key, id]) => [key, moved(id)])) };
+    return { ...data, builds: {}, hash: {}, ids: Object.fromEntries(Object.entries(data.ids).map(([key, id]) => [key, moved(id)])) };
 };
 
 /** A registry file's contents; a missing file is an error, since a registry without one would hand out ids from zero. */
@@ -88,8 +95,8 @@ export class KeyRegistry<G extends string> {
     private heldElsewhere: (id: number) => boolean = () => false;
     /** The live layer beside the canon, where the deployed server records moves and the builds they make. */
     public liveLayer: LiveRegistry | null = null;
-    public versions: Record<G, number>;
-    public hash: Partial<Record<G, string>>;
+    /** Each group's builds: digest to version. */
+    private readonly builds = new Map<G, Map<string, number>>();
 
     public constructor(
         protected readonly rules: RegistryRules<G>,
@@ -100,8 +107,15 @@ export class KeyRegistry<G extends string> {
             data = shuffleIds(data, options.shuffleSeed);
         }
         this.nextId = data.next_id;
-        this.versions = { ...data.versions };
-        this.hash = { ...data.hash };
+        for (const [group, builds] of Object.entries(data.builds ?? {}) as [G, Record<string, number>][]) {
+            this.builds.set(group, new Map(Object.entries(builds)));
+        }
+        // A file from before builds: its one version, under its digest, or seeded when it has none
+        for (const [group, version] of Object.entries(data.versions ?? {}) as [G, number][]) {
+            if (!this.builds.has(group)) {
+                this.builds.set(group, new Map([[data.hash?.[group] ?? SEEDED_BUILD, version]]));
+            }
+        }
         for (const [key, id] of Object.entries(data.ids)) {
             const other = this.byId.get(id);
             if (other !== undefined) {
@@ -250,9 +264,22 @@ export class KeyRegistry<G extends string> {
         }
     }
 
+    /** The version a build with these bytes has, when it was recorded. */
+    public versionOf(group: G, hash: string): number | undefined {
+        return this.builds.get(group)?.get(hash);
+    }
+
+    /** The highest version the group has had: a new build's is past it. */
+    public latestVersion(group: G): number {
+        return Math.max(0, ...(this.builds.get(group)?.values() ?? []));
+    }
+
+    /** Records a build: its digest and its version. */
     public setBuild(group: G, version: number, hash: string): void {
-        this.versions[group] = version;
-        this.hash[group] = hash;
+        if (!this.builds.has(group)) {
+            this.builds.set(group, new Map());
+        }
+        this.builds.get(group)!.set(hash, version);
         // A read-only registry holds it for this run; its live layer records it (build-cache)
         if (!this.readonly) {
             this.changed = true;
@@ -261,7 +288,10 @@ export class KeyRegistry<G extends string> {
 
     public toJSON(): RegistryData<G> {
         const ids = Object.fromEntries([...this.byKey.entries()].sort((a, b) => a[1] - b[1]));
-        return { next_id: this.nextId, versions: { ...this.versions }, hash: { ...this.hash }, ids };
+        const builds = Object.fromEntries(
+            [...this.builds].map(([group, recorded]) => [group, Object.fromEntries([...recorded].sort((a, b) => a[1] - b[1]))]),
+        ) as Partial<Record<G, Record<string, number>>>;
+        return { next_id: this.nextId, builds, ids };
     }
 
     public save(path: string): void {

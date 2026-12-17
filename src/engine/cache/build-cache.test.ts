@@ -41,13 +41,14 @@ describeWithCache('buildCache', () => {
     afterAll(() => rmSync(builtDir, { recursive: true, force: true }));
 
     it('writes a cache whose item group decodes to the configured definitions, and bumps the version once', () => {
-        // The committed registry records the version of the committed config; adding an item moves it, not this test
-        const recorded = registry.versions.items;
+        // The committed registry records the builds the configurations servers run make (the deployed one's mods, a
+        // developer's); this one loads data/config/items alone: recorded, or one past the latest
+        const latest = registry.latestVersion('items');
         const first = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: builtDir, items, registry });
         expect(first.changed).toBe(true);
-        expect(first.version).toBe(recorded);
-        expect(registry.versions.items).toBe(recorded);
-        expect(registry.hash.items).toBe(first.hash);
+        expect([registry.versionOf('items', first.hash), latest + 1]).toContain(first.version);
+        expect(registry.versionOf('items', first.hash)).toBe(first.version);
+        const recorded = first.version;
 
         const built = Js5Store.open(builtDir);
         const decoded = [...built.groupFiles(2, 10)].map(([id, file]) => decodeItemFile(id, file));
@@ -78,6 +79,34 @@ describeWithCache('buildCache', () => {
         expect(decodeItemFile(1205, Js5Store.open(builtDir).groupFiles(2, 10).get(1205)!).name).toBe('Bronze dagger (built)');
     });
 
+    it("records each configuration's build, and finds it again by its bytes: two servers, one registry", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-two-'));
+        try {
+            const two = new ItemRegistry(registry.toJSON());
+            const dagger = items['rs:bronze_dagger'];
+            const other = {
+                ...items,
+                'rs:bronze_dagger': Object.assign(Object.create(Object.getPrototypeOf(dagger)), dagger, {
+                    definition: { ...dagger.definition, name: 'Bronze dagger (the other server)' },
+                }),
+            };
+            const a = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: join(dir, 'a'), items, registry: two });
+            const b = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: join(dir, 'b'), items: other, registry: two });
+            expect(b.version).toBe(two.latestVersion('items'));
+            expect(b.version).toBeGreaterThan(a.version);
+            // Each finds its own again, read-only too: neither bumps the other
+            const readonly = new ItemRegistry(two.toJSON(), { readonly: true });
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: join(dir, 'a2'), items, registry: readonly }).version).toBe(
+                a.version,
+            );
+            expect(buildCache({ sourceCacheDir: cacheDir, builtCacheDir: join(dir, 'b2'), items: other, registry: readonly }).version).toBe(
+                b.version,
+            );
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     it('with a read-only registry, builds only the group the registry records', () => {
         const recorded = registry.toJSON();
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-readonly-'));
@@ -85,7 +114,7 @@ describeWithCache('buildCache', () => {
             const readonly = new ItemRegistry(recorded, { readonly: true });
             const built = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: readonly });
             expect(built.changed).toBe(true);
-            expect(built.version).toBe(recorded.versions.items);
+            expect(built.version).toBe(readonly.versionOf('items', built.hash));
             expect(readonly.dirty).toBe(false);
 
             items['rs:bronze_dagger'].definition.name = 'Bronze dagger (unrecorded)';
@@ -111,7 +140,7 @@ describeWithCache('buildCache', () => {
                 }),
             };
             const built = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items: moved, registry: readonly });
-            expect(built.version).toBe(recorded.versions.items + 1);
+            expect(built.version).toBe(new ItemRegistry(recorded).latestVersion('items') + 1);
             expect(layer.build('items')).toEqual({ version: built.version, hash: built.hash });
             expect(readonly.dirty).toBe(false);
             // Built again the same: the version the live layer records, nothing rebuilt
@@ -315,7 +344,7 @@ describeWithCache('buildCache', () => {
             const source = Js5Store.open(cacheDir).groupFiles(2, 6);
             expect([...source].filter(([id, file]) => !built.get(id)!.equals(file)).map(([id]) => id)).toEqual([]);
             expect(decodeObjectFile(stoneId, built.get(stoneId)!)).toEqual(stone);
-            expect(objectRegistry.versions.objects).toBe(189);
+            expect(objectRegistry.latestVersion('objects')).toBe(189);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
@@ -387,7 +416,7 @@ describeWithCache('buildCache', () => {
                 )
                 .map(([id]) => id);
             expect(differing).toEqual([]);
-            expect(sequences.versions.sequences).toBe(130);
+            expect(sequences.latestVersion('sequences')).toBe(130);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
@@ -515,7 +544,9 @@ describeWithCache('buildCache', () => {
                 expect([...source.groupFiles(2, group)].filter(([id, file]) => !file.equals(files.get(id)!))).toEqual([]);
             }
             expect(decodeVarbitFile(2866, built.groupFiles(2, 14).get(2866)!)).toMatchObject({ varp: 911, highBit: 7 });
-            expect([varbits.versions.varbits, varps.versions.varps, spotanims.versions.spotanims]).toEqual([57, 37, 37]);
+            expect([varbits.latestVersion('varbits'), varps.latestVersion('varps'), spotanims.latestVersion('spotanims')]).toEqual([
+                57, 37, 37,
+            ]);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
