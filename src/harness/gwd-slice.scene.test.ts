@@ -209,8 +209,29 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         // What the server sends the player as they fight back: the projectiles, and each graphic on whom it plays
         const spot = (key: string) => kindRegistries.spotanims.idOf(key)!;
         const seen = new Set<string>();
+        const rocks: {
+            from: { x: number; y: number };
+            to: { x: number; y: number };
+            heights: number[];
+            delay: number;
+            end: number;
+            slope?: number;
+            offset?: number;
+        }[] = [];
         jest.spyOn(me().outgoingPackets, 'sendProjectile').mockImplementation(function (this: unknown, ...args) {
             seen.add(`projectile ${args[3]}`);
+            if (args[3] === spot('gwd:general_graardor_projectile')) {
+                const [from, dx, dy, , start, end, speed, , delay, slope, offset] = args;
+                rocks.push({
+                    from: { x: from.x, y: from.y },
+                    to: { x: from.x + dx, y: from.y + dy },
+                    heights: [start, end],
+                    delay,
+                    end: speed,
+                    slope,
+                    offset,
+                });
+            }
             return OutboundPacketHandler.prototype.sendProjectile.apply(this, args);
         });
         for (const actor of [me(), graardor, ...sergeants.map(key => scene.world.npcList.find(npc => npc?.key === key)!)]) {
@@ -244,6 +265,19 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         expect(allSeen).toBe(true);
         // Strongstack's swing sounds as live: the goblins' attack, 469
         expect(heard).toContain(469);
+        // Graardor's rock flies as captured: from his south-west tile and one each way, from the ground to the ground,
+        // launched at cycle 31 and down at 60 and five a tile, at a slope from 8 to 23, 200 along its line
+        expect(rocks.length).toBeGreaterThan(0);
+        for (const rock of rocks) {
+            expect(rock.from).toEqual({ x: graardor.position.x + 1, y: graardor.position.y + 1 });
+            expect(rock.heights).toEqual([0, 0]);
+            expect(rock.delay).toBe(31);
+            const tiles = Math.max(Math.abs(rock.to.x - rock.from.x), Math.abs(rock.to.y - rock.from.y));
+            expect(rock.end).toBe(60 + 5 * tiles);
+            expect(rock.slope).toBeGreaterThanOrEqual(8);
+            expect(rock.slope).toBeLessThanOrEqual(23);
+            expect(rock.offset).toBe(200);
+        }
         jest.restoreAllMocks();
         void die(graardor, me());
         const bones = findItem('rs:bones_big')!.gameId;
