@@ -1,6 +1,7 @@
 import { existsSync, statSync } from 'fs';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 import type { ObjectDefinition } from '@engine/cache/object-codec';
+import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import { type ObjectCacheBlock, objectDefinitionFromBlock } from '@engine/config/object-cache-config';
 import type { ObjectRegistry } from '@engine/config/object-registry';
 import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
@@ -29,7 +30,12 @@ const isDirectory = (path: string): boolean => existsSync(path) && statSync(path
  * objects are keyed in its namespace, and a transform names only what the mod may see; a 435 object is named by
  * number (`rs:object/<id>`).
  */
-export async function loadObjectConfigurations(path: string, registry: ObjectRegistry, mods: ModSource[] = []): Promise<LoadedObjects> {
+export async function loadObjectConfigurations(
+    path: string,
+    registry: ObjectRegistry,
+    mods: ModSource[] = [],
+    ref: RefResolver = nativeRefsOnly,
+): Promise<LoadedObjects> {
     const problems: string[] = [];
     const entries: { key: string; config: ObjectServerConfig; mod?: ModSource }[] = [];
     const sources: { dir: string; mod?: ModSource }[] = [
@@ -62,11 +68,21 @@ export async function loadObjectConfigurations(path: string, registry: ObjectReg
                 problems.push(named);
             }
         }
+        const { models, typed_models, animation } = config.cache;
+        for (const named of mod ? refKeys([...(models ?? []), ...(typed_models ?? []).map(([model]) => model), animation]) : []) {
+            const problem = namedKeyProblem(mod!, named, `${key}'s models and animation`);
+            if (problem) {
+                problems.push(problem);
+            }
+        }
         try {
             definitions.set(
                 id,
-                objectDefinitionFromBlock(id, config.cache, child =>
-                    entries.some(entry => entry.key === child) ? registry.idOf(child) : undefined,
+                objectDefinitionFromBlock(
+                    id,
+                    config.cache,
+                    child => (entries.some(entry => entry.key === child) ? registry.idOf(child) : undefined),
+                    ref,
                 ),
             );
         } catch (error) {

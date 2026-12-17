@@ -1,4 +1,4 @@
-import { clientOutdated, updateLines } from './client-version';
+import { clientOutdated, missingClientFeatures, requiredClientFeatures, updateLines } from './client-version';
 
 describe('client versions', () => {
     test('with no minimum, every client plays', () => {
@@ -20,5 +20,19 @@ describe('client versions', () => {
             'You will be logged out in a few seconds.',
         ]);
         expect(updateLines(3, undefined)[0]).toBe('This server needs the RuneJS release client, version 3 or newer.');
+    });
+
+    test('a server with group 12 in the newer format needs the sequences feature, and says so', () => {
+        expect(requiredClientFeatures({})).toBe(0);
+        expect(requiredClientFeatures({ sequenceFormat: '435' })).toBe(0);
+        expect(requiredClientFeatures({ sequenceFormat: 'newer' })).toBe(2);
+        // The development client reports definitions (1) only; a release with the newer decoder reports 3
+        expect(missingClientFeatures(2, 1)).toBe(2);
+        expect(missingClientFeatures(2, undefined)).toBe(2);
+        expect(missingClientFeatures(2, 3)).toBe(0);
+        expect(updateLines(undefined, 4, undefined, 2)[0]).toBe(
+            "Your client cannot read this server's animations: it needs a RuneJS release client that reads the newer format.",
+        );
+        expect(updateLines(5, 4, undefined, 2)[0]).toBe('Your client is out of date: version 4, and this server needs version 5.');
     });
 });

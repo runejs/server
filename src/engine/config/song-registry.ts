@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'fs';
-import { join } from 'path';
+import { join, resolve } from 'path';
 import { Js5Store } from '@engine/cache/js5';
 import { isModNamespace } from '@engine/config/item-additions';
 import { midiDurationMs } from '@engine/world/sound/midi';
@@ -11,8 +11,9 @@ import { z } from 'zod';
  *
  * The client plays music by cache id: songs from archive 6, jingles from archive 11, each a standard MIDI file. The
  * game's own songs are keyed `rs:<name>` from the music regions (`rs:lightwalk` is song 74), its jingles, which the
- * cache leaves unnamed, `rs:jingle_<id>`. Songs added to the cache (`data/music/songs.json`, the .mid files beside it)
- * are keyed `<namespace>:<slug>` like live items, and carry the ids the cache build puts them at.
+ * cache leaves unnamed, `rs:jingle_<id>`. Songs added to the cache are keyed `<namespace>:<slug>` like live items and
+ * carry the ids the cache build puts them at: a mod's (its cache/music, numbered by the songs' and jingles' registries,
+ * MODS-PLAN.md M4), or one listed in `data/music/songs.json` with its .mid beside it and its id written out.
  */
 
 export const SONG_ARCHIVE = 6;
@@ -25,7 +26,7 @@ export interface Song {
     id: number;
     name: string;
     archive: SongArchive;
-    /** The MIDI file of a song added to the cache, relative to data/music. */
+    /** The MIDI file of a song added to the cache: relative to data/music, or a mod's, absolute. */
     file?: string;
 }
 
@@ -73,7 +74,7 @@ export class SongRegistry {
 
     public constructor(
         gameSongs: Array<{ songId: number; songName: string }>,
-        added: AddedSong[],
+        added: Array<Omit<AddedSong, 'file'> & { file: string }>,
         private readonly musicDir: string,
         private readonly cacheDir: string,
     ) {
@@ -130,7 +131,8 @@ export class SongRegistry {
     /** The MIDI bytes of a song or jingle: an added song's file, or the game's own from the cache. */
     public midi(song: Song): Buffer | null {
         if (song.file) {
-            return readFileSync(join(this.musicDir, song.file));
+            // An added song's file is relative to data/music; a mod's is absolute
+            return readFileSync(resolve(this.musicDir, song.file));
         }
         const files = Js5Store.open(this.cacheDir).groupFiles(song.archive === 'song' ? SONG_ARCHIVE : JINGLE_ARCHIVE, song.id);
         return files.get(0) ?? null;

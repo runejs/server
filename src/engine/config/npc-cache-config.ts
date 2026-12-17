@@ -1,25 +1,26 @@
 import { NpcDefinition } from '@engine/cache/npc-codec';
+import { type CacheRef, type RefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 
 /**
  * An NPC config's `cache` block: what the client is told of the NPC, as data (MODS-PLAN.md, M2), in place of the 435
  * cache's file. Every field is optional, as in the file: one the block leaves out is one the client defaults.
- * Transforms name the NPCs they turn into by key.
+ * Transforms name the NPCs they turn into by key; models and animations are a 435 one's number or a key (cache-refs).
  */
 export interface NpcCacheBlock {
     name?: string;
-    models?: number[];
-    head_models?: number[];
+    models?: CacheRef[];
+    head_models?: CacheRef[];
     /** Tiles across. */
     size?: number;
     combat_level?: number;
     animations?: {
-        stand?: number;
-        walk?: number;
-        turn_left?: number;
-        turn_right?: number;
-        turn_around?: number;
-        turn_right_quarter?: number;
-        turn_left_quarter?: number;
+        stand?: CacheRef;
+        walk?: CacheRef;
+        turn_left?: CacheRef;
+        turn_right?: CacheRef;
+        turn_around?: CacheRef;
+        turn_right_quarter?: CacheRef;
+        turn_left_quarter?: CacheRef;
     };
     /** Five right-click options, null for none ("Hidden" kept as written: the client reads it as none). */
     options?: (string | null)[];
@@ -91,24 +92,35 @@ export const npcBlockFromDefinition = (npc: NpcDefinition, keyOf: (id: number) =
     });
 };
 
-/** The definition a block makes at `gameId`; `idOf` gives a transform child's id (undefined for an unknown key: an error). */
-export const npcDefinitionFromBlock = (gameId: number, block: NpcCacheBlock, idOf: (key: string) => number | undefined): NpcDefinition => {
+/**
+ * The definition a block makes at `gameId`; `idOf` gives a transform child's id (undefined for an unknown key: an
+ * error), `ref` a model's or an animation's.
+ */
+export const npcDefinitionFromBlock = (
+    gameId: number,
+    block: NpcCacheBlock,
+    idOf: (key: string) => number | undefined,
+    ref: RefResolver = nativeRefsOnly,
+): NpcDefinition => {
     const npc = new NpcDefinition();
     npc.gameId = gameId;
     const animations = block.animations ?? {};
+    const where = `NPC ${gameId}`;
+    const sequence = (animation: CacheRef | undefined, name: string) =>
+        animation === undefined ? undefined : ref('sequences', animation, `${where}'s ${name} animation`);
     const fields: Partial<NpcDefinition> = {
         name: block.name,
-        models: block.models && [...block.models],
-        headModels: block.head_models && [...block.head_models],
+        models: block.models?.map(model => ref('models', model, `${where}'s models`)),
+        headModels: block.head_models?.map(model => ref('models', model, `${where}'s head models`)),
         size: block.size,
         combatLevel: block.combat_level,
-        standAnimation: animations.stand,
-        walkAnimation: animations.walk,
-        turnLeftAnimation: animations.turn_left,
-        turnRightAnimation: animations.turn_right,
-        turnAroundAnimation: animations.turn_around,
-        turnRightQuarterAnimation: animations.turn_right_quarter,
-        turnLeftQuarterAnimation: animations.turn_left_quarter,
+        standAnimation: sequence(animations.stand, 'stand'),
+        walkAnimation: sequence(animations.walk, 'walk'),
+        turnLeftAnimation: sequence(animations.turn_left, 'turn left'),
+        turnRightAnimation: sequence(animations.turn_right, 'turn right'),
+        turnAroundAnimation: sequence(animations.turn_around, 'turn around'),
+        turnRightQuarterAnimation: sequence(animations.turn_right_quarter, 'quarter turn right'),
+        turnLeftQuarterAnimation: sequence(animations.turn_left_quarter, 'quarter turn left'),
         options: block.options && [...block.options],
         colours: block.colours?.map(([from, to]) => [from, to] as [number, number]),
         scaleX: block.scale_x,

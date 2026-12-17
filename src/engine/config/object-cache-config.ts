@@ -1,16 +1,17 @@
 import { ObjectDefinition } from '@engine/cache/object-codec';
+import { type CacheRef, type RefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 
 /**
  * An object config's `cache` block: what the client is told of an object a mod or the game adds (MODS-PLAN.md, M3),
  * every field optional as in the file. A transform names each object it turns into by key, or a 435 object by number
- * as `rs:object/<id>`.
+ * as `rs:object/<id>`; models and the animation are a 435 one's number or a key (cache-refs).
  */
 export interface ObjectCacheBlock {
     name?: string;
     /** Models with the location type each is for, [model, type]. */
-    typed_models?: [number, number][];
+    typed_models?: [CacheRef, number][];
     /** Models for every location type. */
-    models?: number[];
+    models?: CacheRef[];
     size_x?: number;
     size_y?: number;
     /** False: projectiles pass and nothing is stopped by it (opcode 17). */
@@ -23,7 +24,7 @@ export interface ObjectCacheBlock {
     non_flat_shading?: true;
     wall?: true;
     /** Its idle animation, 65535 for none. */
-    animation?: number;
+    animation?: CacheRef;
     decor_displacement?: number;
     ambient?: number;
     contrast?: number;
@@ -105,6 +106,9 @@ export const objectBlockFromDefinition = (object: ObjectDefinition, keyOf: (id: 
         },
     });
 
+/** An object's animation when it has none. */
+const NO_ANIMATION = 65535;
+
 /**
  * The definition a block makes at `gameId`; `idOf` gives a transform child's id for a key (`rs:object/<n>` is n), and
  * undefined for one that is not an object: an error.
@@ -113,7 +117,9 @@ export const objectDefinitionFromBlock = (
     gameId: number,
     block: ObjectCacheBlock,
     idOf: (key: string) => number | undefined,
+    ref: RefResolver = nativeRefsOnly,
 ): ObjectDefinition => {
+    const where = `Object ${gameId}`;
     const childId = (child: string): number => {
         const id = child.startsWith(NATIVE_OBJECT_PREFIX) ? Number(child.slice(NATIVE_OBJECT_PREFIX.length)) : idOf(child);
         if (id === undefined || !Number.isInteger(id)) {
@@ -123,8 +129,8 @@ export const objectDefinitionFromBlock = (
     };
     const fields: Partial<ObjectDefinition> = {
         name: block.name,
-        typedModels: block.typed_models?.map(([model, type]) => [model, type] as [number, number]),
-        models: block.models && [...block.models],
+        typedModels: block.typed_models?.map(([model, type]) => [ref('models', model, `${where}'s models`), type] as [number, number]),
+        models: block.models?.map(model => ref('models', model, `${where}'s models`)),
         sizeX: block.size_x,
         sizeY: block.size_y,
         notSolid: block.solid === false ? true : undefined,
@@ -133,7 +139,10 @@ export const objectDefinitionFromBlock = (
         adjustToTerrain: block.adjust_to_terrain,
         nonFlatShading: block.non_flat_shading,
         wall: block.wall,
-        animation: block.animation,
+        animation:
+            block.animation === undefined || block.animation === NO_ANIMATION
+                ? block.animation
+                : ref('sequences', block.animation, `${where}'s animation`),
         decorDisplacement: block.decor_displacement,
         ambient: block.ambient,
         contrast: block.contrast,

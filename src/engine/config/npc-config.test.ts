@@ -4,6 +4,8 @@ import { join } from 'path';
 import { ModError } from '@engine/mods/manifest';
 import { type NpcPresetConfiguration, type NpcServerConfig, loadNpcConfigurations, resolveNpcExtends } from './npc-config';
 import { NpcRegistry } from './npc-registry';
+import { kindRefResolver } from './cache-refs';
+import { KindRegistry } from './kind-registries';
 
 const presets: NpcPresetConfiguration = {
     'rs:knight_base': {
@@ -154,6 +156,55 @@ describe('loadNpcConfigurations', () => {
             expect(npcs['pack:false_knight'].name).toBe('Knight');
             writeFileSync(join(modDir, 'npcs.json'), JSON.stringify({ 'rs:false_knight': { cache: { name: 'The False Knight' } } }));
             await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod])).rejects.toThrow(/pack defines rs:false_knight in its NPCs/);
+        } finally {
+            rmSync(modDir, { recursive: true, force: true });
+        }
+    });
+
+    it("resolves a mod's model and animations by key, and refuses keys it cannot see or that name nothing", async () => {
+        const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-refs-'));
+        try {
+            const models = new KindRegistry('models');
+            const sequences = new KindRegistry('sequences');
+            models.assignKeeping('gwd:general_graardor', 27660);
+            sequences.assignKeeping('gwd:general_graardor_walk', 7016);
+            sequences.assignKeeping('gwd:general_graardor_attack', 7018);
+            const ref = kindRefResolver({ models, sequences });
+            const write = (config: object) => writeFileSync(join(modDir, 'npcs.json'), JSON.stringify({ 'gwd:general_graardor': config }));
+            const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
+
+            write({
+                cache: {
+                    name: 'General Graardor',
+                    models: ['gwd:general_graardor', 'rs:model/100', 101],
+                    animations: { walk: 'gwd:general_graardor_walk', stand: 808 },
+                },
+                animations: { attack: ['gwd:general_graardor_attack', 390], death: 'rs:sequence/836' },
+            });
+            const { npcs, definitions } = await loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref);
+            const graardor = [...definitions.values()].find(definition => definition.name === 'General Graardor')!;
+            expect(graardor.models).toEqual([27660, 100, 101]);
+            expect(graardor.walkAnimation).toBe(7016);
+            expect(graardor.standAnimation).toBe(808);
+            expect(npcs['gwd:general_graardor'].combatAnimations).toEqual({ attack: [7018, 390], death: 836 });
+
+            write({ cache: { name: 'Graardor', models: ['other:graardor'] } });
+            const failure = await loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref).catch(error => error);
+            expect(failure).toBeInstanceOf(ModError);
+            expect(failure.reasons.join(' | ')).toMatch(
+                /gwd names other:graardor in gwd:general_graardor's models and animations, but does not depend on other/,
+            );
+            write({ cache: { name: 'Graardor', models: ['gwd:nothing'] } });
+            await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref)).rejects.toThrow(/names gwd:nothing, which is no model/);
+
+            write({ cache: { name: 'Graardor', models: [27660] } });
+            await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref)).rejects.toThrow(
+                /names model 27660, which the 435 cache does not have: name a mod's by its key/,
+            );
+            write({ cache: { name: 'Graardor', animations: { walk: 'rs:sequence/9999' } } });
+            await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref)).rejects.toThrow(
+                /names rs:sequence\/9999, which is no sequence/,
+            );
         } finally {
             rmSync(modDir, { recursive: true, force: true });
         }

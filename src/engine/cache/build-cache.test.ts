@@ -10,6 +10,8 @@ import { decodeItemFile } from './item-codec';
 import { Js5Store } from './js5';
 import { decodeNpcFile } from './npc-codec';
 import { ObjectDefinition, decodeObjectFile } from './object-codec';
+import { SequenceDefinition, decodeSequenceFile } from './sequence-codec';
+import { KindRegistry } from '@engine/config/kind-registries';
 import { ObjectRegistry } from '@engine/config/object-registry';
 import { loadNpcConfigurations } from '@engine/config/npc-config';
 import { NpcRegistry } from '@engine/config/npc-registry';
@@ -112,7 +114,7 @@ describeWithCache('buildCache', () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-music-'));
         try {
             const fresh = new ItemRegistry(registry.toJSON());
-            const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
+            const midi = readFileSync(resolve('mods/promises/cache/music/mars_bringer_of_war.mid'));
             const jingle = Js5Store.open(cacheDir).groupFiles(11, 12).get(0)!;
             const songs = [
                 { key: 'test:song', archive: 'song' as const, id: 700, name: 'Bringer of War', midi },
@@ -152,7 +154,7 @@ describeWithCache('buildCache', () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-clash-'));
         try {
             const fresh = new ItemRegistry(registry.toJSON());
-            const midi = readFileSync(resolve('data/music/promises/mars_bringer_of_war.mid'));
+            const midi = readFileSync(resolve('mods/promises/cache/music/mars_bringer_of_war.mid'));
             const build = (song: { archive: 'song' | 'jingle'; id: number; name: string }) => () =>
                 buildCache({
                     sourceCacheDir: cacheDir,
@@ -271,6 +273,107 @@ describeWithCache('buildCache', () => {
             expect([...source].filter(([id, file]) => !built.get(id)!.equals(file)).map(([id]) => id)).toEqual([]);
             expect(decodeObjectFile(stoneId, built.get(stoneId)!)).toEqual(stone);
             expect(objectRegistry.versions.objects).toBe(189);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("writes a mod's raw files at their numbers, and a sequence with frame sounds only into a group 12 in the newer format", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-mod-cache-'));
+        try {
+            const sequences = new KindRegistry(
+                'sequences',
+                JSON.parse(readFileSync(resolve('data/config/registry/sequences.json'), 'utf8')),
+            );
+            const walk = Object.assign(new SequenceDefinition(), {
+                gameId: 7016,
+                frames: [{ length: 4, frame: 1341 * 65536 }],
+                frameSounds: [1],
+            });
+            const groups = {
+                models: new Map([[27660, Buffer.from([1, 2, 3])]]),
+                framemaps: new Map([[1202, Buffer.from([9, 9])]]),
+                frames: new Map([
+                    [
+                        1341,
+                        new Map([
+                            [0, Buffer.from([0x04, 0xb2, 7])],
+                            [3, Buffer.from([0x04, 0xb2, 8])],
+                        ]),
+                    ],
+                ]),
+                sequences: new Map([[7016, walk]]),
+                songs: [],
+                bytes: { gwd: 10 },
+            };
+            const fresh = () => new ItemRegistry(registry.toJSON());
+            expect(() =>
+                buildCache({
+                    sourceCacheDir: cacheDir,
+                    builtCacheDir: dir,
+                    items,
+                    registry: fresh(),
+                    modCache: { groups, sequences, sequenceFormat: '435' },
+                }),
+            ).toThrow(/has frame sounds, which the 435 format cannot hold. Set the server config's sequenceFormat to 'newer'/);
+
+            const built = buildCache({
+                sourceCacheDir: cacheDir,
+                builtCacheDir: dir,
+                items,
+                registry: fresh(),
+                modCache: { groups, sequences, sequenceFormat: 'newer' },
+            });
+            expect(built.archives).toEqual([0, 1, 2, 7]);
+            const store = Js5Store.open(dir);
+            expect(store.groupFiles(7, 27660).get(0)).toEqual(Buffer.from([1, 2, 3]));
+            expect(store.groupFiles(1, 1202).get(0)).toEqual(Buffer.from([9, 9]));
+            expect([...store.groupFiles(0, 1341).keys()]).toEqual([0, 3]);
+            const group12 = store.groupFiles(2, 12);
+            expect(decodeSequenceFile(7016, group12.get(7016)!, 'newer')).toEqual(walk);
+            // Every 435 sequence is in the newer format now, and the same sequence
+            const source = Js5Store.open(cacheDir).groupFiles(2, 12);
+            const differing = [...source]
+                .filter(
+                    ([id, file]) =>
+                        !isDeepStrictEqual(decodeSequenceFile(id, group12.get(id)!, 'newer'), decodeSequenceFile(id, file, '435')),
+                )
+                .map(([id]) => id);
+            expect(differing).toEqual([]);
+            expect(sequences.versions.sequences).toBe(130);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("adds a mod's sequence to the 435 group 12 where the format holds it whole, the 435's files byte for byte", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-435-sequences-'));
+        try {
+            const sequences = new KindRegistry(
+                'sequences',
+                JSON.parse(readFileSync(resolve('data/config/registry/sequences.json'), 'utf8')),
+            );
+            const walk = Object.assign(new SequenceDefinition(), { gameId: 5108, frames: [{ length: 4, frame: 1341 * 65536 + 3 }] });
+            const groups = {
+                models: new Map(),
+                framemaps: new Map(),
+                frames: new Map(),
+                sequences: new Map([[5108, walk]]),
+                songs: [],
+                bytes: {},
+            };
+            buildCache({
+                sourceCacheDir: cacheDir,
+                builtCacheDir: dir,
+                items,
+                registry: new ItemRegistry(registry.toJSON()),
+                modCache: { groups, sequences, sequenceFormat: '435' },
+            });
+            const group12 = Js5Store.open(dir).groupFiles(2, 12);
+            const source = Js5Store.open(cacheDir).groupFiles(2, 12);
+            expect(group12.size).toBe(5109);
+            expect([...source].filter(([id, file]) => !file.equals(group12.get(id)!)).map(([id]) => id)).toEqual([]);
+            expect(decodeSequenceFile(5108, group12.get(5108)!, '435')).toEqual(walk);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

@@ -43,6 +43,11 @@ export interface SceneOptions {
      */
     soundbankPath?: string;
     /**
+     * The format the server builds the sequences' group in (its config's `sequenceFormat`): 'newer' needs a client
+     * whose release reads it (feature bit 2), and a `builtCacheDir` of the scene's own.
+     */
+    sequenceFormat?: '435' | 'newer';
+    /**
      * Which cache the client starts with. `built` (the default) copies the cache the server built, so the client
      * downloads nothing. `source` gives it the unbuilt source cache, so it has to notice the rebuilt item group
      * through the update server and download it, the way a player's client would after a change.
@@ -123,6 +128,7 @@ export class Scene {
             builtCacheDir: options.builtCacheDir,
             modsDir: options.modsDir,
             soundbankPath: options.soundbankPath,
+            sequenceFormat: options.sequenceFormat,
         });
         if (options.hour !== undefined) {
             worldClock.setHour(options.hour);

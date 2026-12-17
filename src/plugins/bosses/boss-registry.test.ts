@@ -1,6 +1,8 @@
 import { bossProblems, loadBosses } from './boss-registry';
 
 jest.mock('@engine/config/config-handler', () => ({
+    // The promises mod's overlay, as the boot lays it: the boss's own config names no mod's song
+    bossOverlays: new Map([['boss:sir_mordred', { music: 'promises:mars_bringer_of_war' }]]),
     npcMap: { 'rs:sir_mordred': {}, 'rs:renegade_knight': {}, 'rs:sir_kay': {}, 'rs:white_knight': {}, 'rs:black_knight': {} },
     findItem: (key: string) => (key === 'rs:lit_black_candle' ? { gameId: 32 } : null),
     findSong: (key: string) =>
@@ -19,6 +21,7 @@ describe('boss definitions', () => {
         expect(bosses.get('boss:sir_mordred')?.phases.map(phase => phase.from)).toEqual([100, 66, 33]);
         expect(bosses.get('boss:false_knight')?.phases[1].as).toBe('rs:black_knight');
         expect(bosses.get('boss:sir_mordred')?.music).toBe('promises:mars_bringer_of_war');
+        expect(bosses.get('boss:false_knight')?.music).toBeUndefined();
     });
 
     it('takes a boss with one phase from full hitpoints', () => {

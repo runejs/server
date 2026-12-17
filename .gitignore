@@ -38,9 +38,8 @@ deploy/host/host.env
 data/quests/dynamic/item-additions.json
 data/quests/dynamic/item-edits.json
 
-# Mods: what the importer takes out of a Jagex cache stays out of git until the operator decides (MODS-PLAN.md);
-# it is reproduced from the OpenRS2 source. A mod's own hooks, configs and spawns are committed.
-mods/*/cache/
+# Mods: a mod's cache files are committed (the operator's decision 6, MODS-PLAN.md); the importer's provenance joins
+# them at M6, when these two lines go.
 mods/*/imported/
 mods/*/imported.json
 
