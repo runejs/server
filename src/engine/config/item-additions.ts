@@ -5,7 +5,7 @@ import { type ItemEdit, NOT_LIVE_CACHE, editProblems, modelProblems, overlayConf
 import { LIVE_STATIC_ITEM_IDS } from '@engine/config/item-registry';
 
 /**
- * Static (`rs:`) items added on a running server (`item_add`, CACHE-DATA-PLAN.md phase 9b), kept beside the quest
+ * Static (`rs:`) items added on a running server (`item_add`, docs/LIVE-ITEMS.md#items-added-live), kept beside the quest
  * canon (`item-additions.json`) and nowhere else: they are live-only, never committed item data, until someone runs
  * `items fold-additions` on a pulled copy, which nothing does by itself (a deploy never does).
  *

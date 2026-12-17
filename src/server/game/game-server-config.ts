@@ -22,7 +22,7 @@ export interface GameServerConfig {
     cacheDir?: string;
     /** Where the cache built from config is written and served from. Defaults to `.cache/build`. */
     builtCacheDir?: string;
-    /** Where mods are (MODS-PLAN.md): one folder per mod, named by its namespace. Defaults to `mods`. */
+    /** Where mods are (docs/MODS.md): one folder per mod, named by its namespace. Defaults to `mods`. */
     modsDir?: string;
     /** Where mods' hooks are compiled to (`npm run build` puts them in `dist/mods`). */
     modsBuildDir?: string;
@@ -39,7 +39,7 @@ export interface GameServerConfig {
      * The format the cache build writes the sequences' group (config group 12) in: '435' (the default) keeps the 435
      * cache's, which every 435 client reads, and takes a mod's sequence only where that format holds it whole; 'newer'
      * re-encodes them in the format OSRS's take, frame sounds and all, and turns away a client whose release cannot
-     * read it (MODS-PLAN.md 4.6).
+     * read it (docs/MODS.md#sequences-and-the-client).
      */
     sequenceFormat?: '435' | 'newer';
     /**

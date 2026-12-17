@@ -109,7 +109,7 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         },
     });
     builtArchives = built.archives;
-    // From here the server reads what it serves: the built cache, a mod's map squares in it (MODS-PLAN.md M5), and the
+    // From here the server reads what it serves: the built cache, a mod's map squares in it (docs/MODS.md#map-squares), and the
     // keys of the squares a mod owns gone, as they are stored unencrypted.
     filestore = new Filestore(builtCacheDir, { xteas: xteaRegions });
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);

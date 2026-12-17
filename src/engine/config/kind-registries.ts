@@ -2,7 +2,7 @@ import { join } from 'path';
 import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRules, readRegistryData } from '@engine/config/key-registry';
 
 /**
- * The registries of the cache kinds a mod brings as raw files (MODS-PLAN.md 4.1): models, frame groups, framemaps,
+ * The registries of the cache kinds a mod brings as raw files (docs/MODS.md#numbering): models, frame groups, framemaps,
  * sequences, songs and jingles (archives 6 and 11), and varbits and varps (config groups 14 and 16). The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its
  * namespace and numbered from the source's number where it is free, else the counter's next above the 435's.
  */

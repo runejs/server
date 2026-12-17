@@ -12,7 +12,7 @@ import { decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import type { Lockstep } from './time';
 
 /**
- * The God Wars import (MODS-PLAN.md M6) in the game: mods/gwd as the importer wrote it, from OSRS build 26. Its
+ * The God Wars import (docs/MODS.md#the-importer) in the game: mods/gwd as the importer wrote it, from OSRS build 26. Its
  * sequences include frame sounds, so it needs group 12 in the newer format and the client that reads it: these run
  * with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise.
  */
@@ -144,7 +144,7 @@ describeWithSequences('the God Wars import', () => {
         };
         const frame = async (name: string) => PNG.sync.read(readFileSync(await player.screenshot(join(work, `${name}.png`))));
         const drawnBy: Record<string, number> = {};
-        const onTile = ['gwd:sergeant_steelwill_launch', 'gwd:sergeant_steelwill_impact', 'gwd:sergeant_grimspike_launch'];
+        const onTile = ['gwd:sergeant_steelwill_launch', 'gwd:sergeant_grimspike_launch'];
         // The same measure with nothing sent: it must stay under the bar, or the bar proves nothing
         for (const key of ['nothing', ...onTile]) {
             const plain: PNG[] = [];

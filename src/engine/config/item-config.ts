@@ -343,7 +343,7 @@ export async function loadItemConfigurations(
     overlay: Record<string, ItemEdit> = {},
     additions: Record<string, ItemConfiguration> = {},
     mods: ModSource[] = [],
-    /** A mod's item's source number, kept where free (MODS-PLAN.md 4.1). */
+    /** A mod's item's source number, kept where free (docs/MODS.md#numbering). */
     sourceNumber: (key: string) => number | undefined = () => undefined,
     /** Resolves the models a cache block names by key (cache-refs). */
     ref: RefResolver = nativeRefsOnly,
@@ -385,7 +385,7 @@ export async function loadItemConfigurations(
                     continue;
                 }
                 // A mod's own config adds server facts to an item its import defines: the key twice in one mod, exactly
-                // one of the two with the cache block, is one item (MODS-PLAN.md, M7)
+                // one of the two with the cache block, is one item (docs/MODS.md#config)
                 const before = itemConfigurations[key];
                 const incoming = config as ItemConfiguration;
                 if (before && modItemOwner.get(key) === source.namespace && !!before.cache !== !!incoming.cache) {

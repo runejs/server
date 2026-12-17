@@ -5,7 +5,7 @@ import { isVersion, isVersionRange, satisfies } from '@engine/mods/version';
 import { z } from 'zod';
 
 /**
- * A mod (MODS-PLAN.md): a folder `mods/<namespace>/` with a `mod.json`, its content keyed `<namespace>:…` beside the
+ * A mod (docs/MODS.md): a folder `mods/<namespace>/` with a `mod.json`, its content keyed `<namespace>:…` beside the
  * game's own `rs:` content. This file reads and checks the manifests and settles which mods load, in what order, or
  * why the server refuses to start.
  */
@@ -28,7 +28,7 @@ export const ModManifestSchema = z
         overrides: z.array(z.string().regex(TAG_PATTERN, 'a tag is <kind>:<name>, as map:m45_58')).default([]),
         includes: z.object({ configs: z.boolean(), hooks: z.boolean(), cache: z.boolean() }).strict(),
         /**
-         * What the server must offer for the mod to load (MODS-PLAN.md, M6): `sequence_format: "newer"` for a mod whose
+         * What the server must offer for the mod to load (docs/MODS.md#the-manifest): `sequence_format: "newer"` for a mod whose
          * sequences only the newer format holds (frame sounds, more than 255 frames). A server without it leaves the
          * mod out, saying why, or refuses to start when its config names the mod. Later needs join this map.
          */

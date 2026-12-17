@@ -17,7 +17,7 @@ import { liveItemProblems } from './live-item-checks';
 const registryData = () => JSON.parse(readFileSync('data/config/item-registry.json', 'utf8'));
 const MODEL_COUNT = Js5Store.open('cache').referenceTable(7).groups.size;
 
-/** The operator's whip (CACHE-DATA-PLAN.md phase 9b): an abyssal whip recoloured purple and gold, with its own stats. */
+/** The operator's whip (docs/LIVE-ITEMS.md#items-added-live): an abyssal whip recoloured purple and gold, with its own stats. */
 const PURPLE = (51 << 10) | (6 << 7) | 30;
 const GOLD = (8 << 10) | (7 << 7) | 70;
 const WHIP_EDIT: ItemEdit = {
