@@ -3989,6 +3989,7 @@
         }
     },
     "rs:addy_javelin_p_plus": {
+        "extends": "rs:addy_javelin_base",
         "cache": {
             "name": "Addy javelin(p+)",
             "value": 160,
@@ -4029,6 +4030,15 @@
                     21662
                 ]
             ]
+        },
+        "examine": "An adamant tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Adamant_javelin",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:rune_javelin_p_plus": {
@@ -4281,6 +4291,7 @@
         }
     },
     "rs:addy_javelin_p_plus_plus": {
+        "extends": "rs:addy_javelin_base",
         "cache": {
             "name": "Addy javelin(p++)",
             "value": 160,
@@ -4321,6 +4332,15 @@
                     21662
                 ]
             ]
+        },
+        "examine": "An adamant tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Adamant_javelin",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:rune_javelin_p_plus_plus": {
@@ -5477,6 +5497,7 @@
         "___animations": "not yet watched"
     },
     "rs:adam_dagger_p_plus": {
+        "extends": "rs:adam_dagger_base",
         "cache": {
             "name": "Adam dagger(p+)",
             "value": 800,
@@ -5532,7 +5553,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A very dangerous poisoned dagger.",
+        "tradable": true,
+        "weight": 0.51,
+        "metadata": {
+            "wikiId": "Adamant_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_dagger_p_plus": {
         "extends": "rs:rune_dagger_base",
@@ -5958,6 +5989,7 @@
         "___animations": "not yet watched"
     },
     "rs:adam_dagger_p_plus_plus": {
+        "extends": "rs:adam_dagger_base",
         "cache": {
             "name": "Adam dagger(p++)",
             "value": 800,
@@ -6013,7 +6045,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A very dangerous poisoned dagger.",
+        "tradable": true,
+        "weight": 0.51,
+        "metadata": {
+            "wikiId": "Adamant_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_dagger_p_plus_plus": {
         "extends": "rs:rune_dagger_base",

@@ -12900,6 +12900,7 @@
         }
     },
     "rs:cape:6959": {
+        "extends": "rs:cape_base",
         "cache": {
             "name": "Cape",
             "members": true,
@@ -12951,6 +12952,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "It's a bit pink.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Pink_cape"
         }
     },
     "rs:baguette": {

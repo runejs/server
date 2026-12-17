@@ -6706,6 +6706,7 @@
         }
     },
     "rs:d_hide_body_g": {
+        "extends": "rs:d_hide_body_base",
         "cache": {
             "name": "D'hide body(g)",
             "value": 7800,
@@ -6743,9 +6744,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 6.803,
+        "metadata": {
+            "wikiId": "Green_d'hide_body_(g)"
         }
     },
     "rs:d_hide_body_t": {
+        "extends": "rs:d_hide_body_base",
         "cache": {
             "name": "D'hide body (t)",
             "value": 7800,
@@ -6783,9 +6791,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 6.803,
+        "metadata": {
+            "wikiId": "Green_d'hide_body_(t)"
         }
     },
     "rs:d_hide_body_g:7374": {
+        "extends": "rs:d_hide_body_trimmed_base",
         "cache": {
             "name": "D'hide body (g)",
             "value": 9360,
@@ -6832,9 +6847,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 6.803,
+        "metadata": {
+            "wikiId": "Blue_d'hide_body_(g)"
         }
     },
     "rs:d_hide_body_t:7376": {
+        "extends": "rs:d_hide_body_trimmed_base",
         "cache": {
             "name": "D'hide body (t)",
             "value": 9360,
@@ -6881,9 +6903,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 6.803,
+        "metadata": {
+            "wikiId": "Blue_d'hide_body_(t)"
         }
     },
     "rs:d_hide_chaps_g": {
+        "extends": "rs:d_hide_chaps_base",
         "cache": {
             "name": "D'hide chaps (g)",
             "value": 3900,
@@ -6927,9 +6956,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Green_d'hide_chaps_(g)"
         }
     },
     "rs:d_hide_chaps_t": {
+        "extends": "rs:d_hide_chaps_base",
         "cache": {
             "name": "D'hide chaps (t)",
             "value": 3900,
@@ -6969,9 +7005,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Green_d'hide_chaps_(t)"
         }
     },
     "rs:d_hide_chaps_g:7382": {
+        "extends": "rs:d_hide_chaps_trimmed_base",
         "cache": {
             "name": "D'hide chaps (g)",
             "value": 4320,
@@ -7024,9 +7067,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Blue_d'hide_chaps_(g)"
         }
     },
     "rs:d_hide_chaps_t:7384": {
+        "extends": "rs:d_hide_chaps_trimmed_base",
         "cache": {
             "name": "D'hide chaps (t)",
             "value": 4320,
@@ -7075,6 +7125,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Blue_d'hide_chaps_(t)"
         }
     },
     "rs:blue_skirt_g": {
@@ -7180,6 +7236,7 @@
         }
     },
     "rs:wizard_robe_g": {
+        "extends": "rs:wizard_robe_base",
         "cache": {
             "name": "Wizard robe (g)",
             "value": 15,
@@ -7221,9 +7278,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I can do magic better in this.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_wizard_robe_(g)"
         }
     },
     "rs:wizard_robe_t": {
+        "extends": "rs:wizard_robe_base",
         "cache": {
             "name": "Wizard robe (t)",
             "value": 15,
@@ -7265,9 +7329,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I can do magic better in this.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_wizard_robe_(t)"
         }
     },
     "rs:wizard_hat_g": {
+        "extends": "rs:wizard_hat_base",
         "cache": {
             "name": "Wizard hat (g)",
             "value": 2,
@@ -7315,9 +7386,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat, with colourful trim.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Blue_wizard_hat_(g)"
         }
     },
     "rs:wizard_hat_t": {
+        "extends": "rs:wizard_hat_base",
         "cache": {
             "name": "Wizard hat (t)",
             "value": 2,
@@ -7365,6 +7443,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat, with colourful trim.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Blue_wizard_hat_(t)"
         }
     },
     "rs:enchanted_robe": {

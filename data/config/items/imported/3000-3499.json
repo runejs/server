@@ -1,4 +1,130 @@
 {
+    "presets": {
+        "rs:myre_snelm_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "snelm"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -3,
+                    "ranged": -1
+                },
+                "defensive_bonuses": {
+                    "stab": 7,
+                    "slash": 8,
+                    "crush": 6,
+                    "magic": -1,
+                    "ranged": 7
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:blood_n_tar_snelm_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "snelm"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -3,
+                    "ranged": -1
+                },
+                "defensive_bonuses": {
+                    "stab": 7,
+                    "slash": 8,
+                    "crush": 6,
+                    "magic": -1,
+                    "ranged": 7
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:ochre_snelm_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "snelm"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -3,
+                    "ranged": -1
+                },
+                "defensive_bonuses": {
+                    "stab": 7,
+                    "slash": 8,
+                    "crush": 6,
+                    "magic": -1,
+                    "ranged": 7
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:bruise_blue_snelm_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "snelm"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -3,
+                    "ranged": -1
+                },
+                "defensive_bonuses": {
+                    "stab": 7,
+                    "slash": 8,
+                    "crush": 6,
+                    "magic": -1,
+                    "ranged": 7
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        }
+    },
     "rs:unfinished_potion:3002": {
         "cache": {
             "name": "Unfinished potion",
@@ -5243,6 +5369,7 @@
         }
     },
     "rs:myre_snelm": {
+        "extends": "rs:myre_snelm_base",
         "cache": {
             "name": "Myre snelm",
             "value": 300,
@@ -5307,40 +5434,12 @@
         "examine": "A marshy coloured snail shell helmet.",
         "tradable": true,
         "weight": 2,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "head",
-            "snelm"
-        ],
-        "equipment_data": {
-            "equipment_slot": "head",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -3,
-                "ranged": -1
-            },
-            "defensive_bonuses": {
-                "stab": 7,
-                "slash": 8,
-                "crush": 6,
-                "magic": -1,
-                "ranged": 7
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Myre_snelm"
         }
     },
     "rs:blood_n_tar_snelm": {
+        "extends": "rs:blood_n_tar_snelm_base",
         "cache": {
             "name": "Blood'n'tar snelm",
             "value": 300,
@@ -5405,40 +5504,12 @@
         "examine": "A red and black Snail shell helmet.",
         "tradable": true,
         "weight": 2,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "head",
-            "snelm"
-        ],
-        "equipment_data": {
-            "equipment_slot": "head",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -3,
-                "ranged": -1
-            },
-            "defensive_bonuses": {
-                "stab": 7,
-                "slash": 8,
-                "crush": 6,
-                "magic": -1,
-                "ranged": 7
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Blood'n'tar_snelm"
         }
     },
     "rs:ochre_snelm": {
+        "extends": "rs:ochre_snelm_base",
         "cache": {
             "name": "Ochre snelm",
             "value": 300,
@@ -5503,40 +5574,12 @@
         "examine": "A muddy yellow snail shell helmet.",
         "tradable": true,
         "weight": 2,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "head",
-            "snelm"
-        ],
-        "equipment_data": {
-            "equipment_slot": "head",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -3,
-                "ranged": -1
-            },
-            "defensive_bonuses": {
-                "stab": 7,
-                "slash": 8,
-                "crush": 6,
-                "magic": -1,
-                "ranged": 7
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Ochre_snelm"
         }
     },
     "rs:bruise_blue_snelm": {
+        "extends": "rs:bruise_blue_snelm_base",
         "cache": {
             "name": "Bruise blue snelm",
             "value": 300,
@@ -5601,35 +5644,6 @@
         "examine": "A moody blue snail shell helmet.",
         "tradable": true,
         "weight": 2,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "head",
-            "snelm"
-        ],
-        "equipment_data": {
-            "equipment_slot": "head",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -3,
-                "ranged": -1
-            },
-            "defensive_bonuses": {
-                "stab": 7,
-                "slash": 8,
-                "crush": 6,
-                "magic": -1,
-                "ranged": 7
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Bruise_blue_snelm"
         }
@@ -5733,6 +5747,7 @@
         }
     },
     "rs:myre_snelm:3337": {
+        "extends": "rs:myre_snelm_base",
         "cache": {
             "name": "Myre snelm",
             "value": 300,
@@ -5775,9 +5790,16 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A swamp coloured pointed snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Pointed_myre_snelm"
         }
     },
     "rs:blood_n_tar_snelm:3339": {
+        "extends": "rs:blood_n_tar_snelm_base",
         "cache": {
             "name": "Blood'n'tar snelm",
             "value": 300,
@@ -5830,9 +5852,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A red and black pointed snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Pointed_blood'n'tar_snelm"
         }
     },
     "rs:ochre_snelm:3341": {
+        "extends": "rs:ochre_snelm_base",
         "cache": {
             "name": "Ochre snelm",
             "value": 300,
@@ -5885,9 +5914,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A muddy yellow coloured pointed snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Pointed_ochre_snelm"
         }
     },
     "rs:bruise_blue_snelm:3343": {
+        "extends": "rs:bruise_blue_snelm_base",
         "cache": {
             "name": "Bruise blue snelm",
             "value": 300,
@@ -5940,6 +5976,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A moody blue pointed snail shell helmet.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Pointed_bruise_blue_snelm"
         }
     },
     "rs:blamish_myre_shell": {
@@ -8304,6 +8346,7 @@
         }
     },
     "rs:adam_plateskirt_t": {
+        "extends": "rs:adam_plateskirt_base",
         "cache": {
             "name": "Adam plateskirt (t)",
             "value": 6400,
@@ -8354,9 +8397,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant plateskirt with trim.",
+        "tradable": true,
+        "weight": 10.432,
+        "metadata": {
+            "wikiId": "Adamant_plateskirt_(t)"
         }
     },
     "rs:adam_plateskirt_g": {
+        "extends": "rs:adam_plateskirt_base",
         "cache": {
             "name": "Adam plateskirt (g)",
             "value": 6400,
@@ -8407,6 +8457,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant plateskirt with gold trim.",
+        "tradable": true,
+        "weight": 10.432,
+        "metadata": {
+            "wikiId": "Adamant_plateskirt_(g)"
         }
     },
     "rs:rune_plateskirt_g": {

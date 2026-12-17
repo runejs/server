@@ -134,6 +134,7 @@
         }
     },
     "rs:cape": {
+        "extends": "rs:cape_base",
         "cache": {
             "name": "Cape",
             "value": 2,
@@ -177,6 +178,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A bright red cape.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Red_cape"
         }
     },
     "rs:brass_necklace": {
@@ -454,6 +461,7 @@
         }
     },
     "rs:cape:1019": {
+        "extends": "rs:cape_base",
         "cache": {
             "name": "Cape",
             "value": 7,
@@ -501,9 +509,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A warm black cape.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Black_cape"
         }
     },
     "rs:cape:1021": {
+        "extends": "rs:cape_base",
         "cache": {
             "name": "Cape",
             "value": 32,
@@ -551,9 +566,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A thick blue cape.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Blue_cape"
         }
     },
     "rs:cape:1023": {
+        "extends": "rs:cape_base",
         "cache": {
             "name": "Cape",
             "value": 32,
@@ -601,6 +623,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A thick yellow cape.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Yellow_cape"
         }
     },
     "rs:eye_patch": {
@@ -647,6 +675,7 @@
         }
     },
     "rs:cape:1027": {
+        "extends": "rs:cape_base",
         "cache": {
             "name": "Cape",
             "value": 32,
@@ -694,9 +723,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A thick green cape.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Green_cape"
         }
     },
     "rs:cape:1029": {
+        "extends": "rs:cape_base",
         "cache": {
             "name": "Cape",
             "value": 32,
@@ -744,9 +780,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A thick purple cape.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Purple_cape"
         }
     },
     "rs:cape:1031": {
+        "extends": "rs:cape_base",
         "cache": {
             "name": "Cape",
             "value": 32,
@@ -794,6 +837,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A thick orange cape.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Orange_cape"
         }
     },
     "rs:zamorak_robe": {

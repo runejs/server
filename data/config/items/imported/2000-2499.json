@@ -5679,6 +5679,7 @@
         }
     },
     "rs:flowers": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -5712,9 +5713,17 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Assorted_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:flowers:2462": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -5762,9 +5771,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Red_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:flowers:2464": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -5812,9 +5829,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Blue_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:flowers:2466": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -5862,9 +5887,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Yellow_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:flowers:2468": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -5912,9 +5945,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Purple_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:flowers:2470": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -5962,9 +6003,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Orange_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:flowers:2472": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -6012,9 +6061,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Mixed_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:flowers:2474": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -6062,9 +6119,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "White_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:flowers:2476": {
+        "extends": "rs:flowers_base",
         "cache": {
             "name": "Flowers",
             "value": 100,
@@ -6112,7 +6177,14 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A posy of flowers.",
+        "tradable": true,
+        "weight": 0.028,
+        "metadata": {
+            "wikiId": "Black_flowers"
+        },
+        "___animations": "not yet watched"
     },
     "rs:firestarter": {
         "cache": {

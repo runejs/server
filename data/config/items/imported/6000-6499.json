@@ -544,6 +544,7 @@
         }
     },
     "rs:emerald_amulet:6041": {
+        "extends": "rs:emerald_amulet_base",
         "cache": {
             "name": "Emerald amulet",
             "members": true,
@@ -590,6 +591,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Strung with the root of a Magic Tree; needs enchanting.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "Pre-nature_amulet"
         }
     },
     "rs:oak_roots": {
@@ -9832,6 +9839,7 @@
         }
     },
     "rs:menaphite_top": {
+        "extends": "rs:menaphite_top_base",
         "cache": {
             "name": "Menaphite top",
             "value": 20,
@@ -9871,9 +9879,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Colourful.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_purple_top"
         }
     },
     "rs:menaphite_robe": {
+        "extends": "rs:menaphite_robe_base",
         "cache": {
             "name": "Menaphite robe",
             "value": 40,
@@ -9907,6 +9922,12 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A cool light Menaphite robe.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_purple_robe"
         }
     },
     "rs:menap_action_kilt": {
@@ -10009,6 +10030,7 @@
         }
     },
     "rs:menaphite_top:6402": {
+        "extends": "rs:menaphite_top_base",
         "cache": {
             "name": "Menaphite top",
             "value": 20,
@@ -10048,9 +10070,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Colourful.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_red_top"
         }
     },
     "rs:menaphite_robe:6404": {
+        "extends": "rs:menaphite_robe_base",
         "cache": {
             "name": "Menaphite robe",
             "value": 40,
@@ -10106,6 +10135,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A cool light Menaphite robe.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_red_robe"
         }
     },
     "rs:menap_action_kilt:6406": {
