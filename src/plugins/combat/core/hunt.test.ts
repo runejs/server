@@ -8,7 +8,11 @@ import { huntTargets, startHunting } from './hunt';
 
 const nearby: Player[] = [];
 
-jest.mock('@engine/config/config-handler', () => ({ findItem: jest.fn(), findNpc: jest.fn(() => ({ combat: { type: 'melee' } })) }));
+jest.mock('@engine/config/config-handler', () => ({
+    findItem: jest.fn(),
+    findNpc: jest.fn(() => ({ combat: { type: 'melee' } })),
+    modMultiway: new Set(),
+}));
 jest.mock('@engine/world', () => ({ activeWorld: { findNearbyPlayers: () => nearby } }));
 jest.mock('@engine/util/rng', () => ({ random: () => 0, randomBetween: (min: number) => min }));
 

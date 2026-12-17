@@ -1,5 +1,7 @@
 import type { Position } from '@engine/world/position';
 import * as table from '../../../../data/config/combat-areas.json';
+import { modMultiway } from '@engine/config/config-handler';
+import { COMBAT_ZONE_SIZE, combatZoneKey } from '@engine/world/config/combat-areas';
 
 /**
  * The areas that change the rules of a fight: the Wilderness, where players may attack each other and the
@@ -17,7 +19,7 @@ interface Coord {
  * How many tiles a wilderness level spans northwards, and how many tiles a zone is on a side.
  */
 const TILES_PER_LEVEL = 8;
-const ZONE_SIZE = 8;
+const ZONE_SIZE = COMBAT_ZONE_SIZE;
 const SQUARE_SIZE = 64;
 
 export const decodeCoord = (coord: string): Coord => {
@@ -27,7 +29,7 @@ export const decodeCoord = (coord: string): Coord => {
 
 const wildernessZones = table.wilderness.map(zone => ({ from: decodeCoord(zone.from), to: decodeCoord(zone.to) }));
 
-const zoneKey = (level: number, x: number, y: number): string => `${level}_${x >> 3}_${y >> 3}`;
+const zoneKey = combatZoneKey;
 
 const multiwayZones = new Set<string>();
 for (const area of table.multiway) {
@@ -60,9 +62,12 @@ export const wildernessLevel = (position: Position): number => {
 export const inWilderness = (position: Position): boolean => wildernessLevel(position) > 0;
 
 /**
- * Whether the position lies in a multi-way area, where the single-way rules do not apply. Zones are eight
- * tiles on a side, as the game's are.
+ * Whether the position lies in a multi-way area, the game's or a mod's, where the single-way rules do not apply.
+ * Zones are eight tiles on a side, as the game's are.
  */
-export const inMultiwayArea = (position: Position): boolean => multiwayZones.has(zoneKey(position.level, position.x, position.y));
+export const inMultiwayArea = (position: Position): boolean => {
+    const zone = zoneKey(position.level, position.x, position.y);
+    return multiwayZones.has(zone) || modMultiway.has(zone);
+};
 
 export const MULTIWAY_ZONE_SIZE = ZONE_SIZE;
