@@ -59,8 +59,18 @@ export default {
     pluginId: 'rs:pickables',
     hooks: [
         {
+            // Wheat, cabbage, onion and potato wait the arrive delay themselves, as 2004Scape's scripts do
             type: 'object_interaction',
-            objectIds: [313, 5583, 5584, 5585, 1161, 3366, 312, 2646],
+            objectIds: [313, 1161, 3366, 312],
+            options: ['pick'],
+            walkTo: true,
+            scriptArriveDelay: true,
+            handler: action,
+        },
+        {
+            // Flax does not (2004Scape's flax_ground); 5583 to 5585 came after 2004Scape's maps and are left so
+            type: 'object_interaction',
+            objectIds: [5583, 5584, 5585, 2646],
             options: ['pick'],
             walkTo: true,
             handler: action,

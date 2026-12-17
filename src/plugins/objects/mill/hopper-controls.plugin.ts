@@ -14,18 +14,25 @@ const OPERATE_TICKS = 1;
 export const FLOUR_BIN_CONFIG = 695;
 
 /**
- * Whatever grain the player had in the hopper becomes flour waiting in the bin below.
+ * Whatever grain the player had in the hopper becomes flour waiting in the bin below. An empty hopper says so at
+ * once, before the arrive delay, as 2004Scape's script does; the lever is pulled after it.
  */
 export const action: objectInteractionActionHandler = async details => {
     const { player } = details;
+    const grain = player.savedMetadata[MILL_GRAIN] || 0;
+    if (grain < 1) {
+        player.sendMessage('You operate the empty hopper. Nothing interesting happens.');
+    }
+    if (details.arriveDelay) {
+        await details.arriveDelay();
+    }
+
     player.playAnimation(OPERATE_ANIMATION);
     player.playSound(OPERATE_SOUND, 5);
     player.personalInstance.replaceGameObject(LEVER_PULLED_OBJECT, details.object, 1);
     await player.delayManager.applyDelay(OPERATE_TICKS);
 
-    const grain = player.savedMetadata[MILL_GRAIN] || 0;
     if (grain < 1) {
-        player.sendMessage(`You operate the hopper. Nothing interesting happens.`);
         return;
     }
     player.sendMessage(`You operate the hopper. The grain slide down the chute.`);
