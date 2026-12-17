@@ -7256,6 +7256,53 @@
                     4550
                 ]
             ]
+        },
+        "examine": "Torso armour from the order of the Void Knights.",
+        "tradable": false,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "attack": 42,
+                    "strength": 42,
+                    "hitpoints": 42,
+                    "ranged": 42,
+                    "magic": 42,
+                    "defence": 42,
+                    "prayer": 22
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 45,
+                "slash": 45,
+                "crush": 45,
+                "magic": 45,
+                "ranged": 45
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Void_knight_top"
         }
     },
     "rs:void_knight_robe": {
@@ -7289,6 +7336,52 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Leg armour from the order of the Void Knights.",
+        "tradable": false,
+        "weight": 8.164,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "attack": 42,
+                    "strength": 42,
+                    "hitpoints": 42,
+                    "ranged": 42,
+                    "magic": 42,
+                    "defence": 42,
+                    "prayer": 22
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 30,
+                "slash": 30,
+                "crush": 30,
+                "magic": 30,
+                "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Void_knight_robe"
         }
     },
     "rs:void_knight_mace": {
@@ -7325,7 +7418,67 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A mace used by the order of the Void Knights.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "mace"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 42,
+                    "strength": 42,
+                    "hitpoints": 42,
+                    "ranged": 42,
+                    "magic": 42,
+                    "defence": 42,
+                    "prayer": 22
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 22,
+                "slash": 0,
+                "crush": 41,
+                "magic": 8,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 2,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 38,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Void_knight_mace"
+        },
+        "___animations": "not yet watched"
     },
     "rs:void_knight_gloves": {
         "cache": {
@@ -7366,6 +7519,52 @@
                     43528
                 ]
             ]
+        },
+        "examine": "Gloves as used by the order of the Void Knights.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "attack": 42,
+                    "strength": 42,
+                    "hitpoints": 42,
+                    "ranged": 42,
+                    "magic": 42,
+                    "defence": 42,
+                    "prayer": 22
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 6,
+                "crush": 6,
+                "magic": 4,
+                "ranged": 6
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Void_knight_gloves"
         }
     },
     "rs:unnamed_8843": {
@@ -7423,6 +7622,47 @@
                     5652
                 ]
             ]
+        },
+        "examine": "A defensive weapon.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "defender"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "attack": 1,
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 3,
+                "slash": 2,
+                "crush": 1,
+                "magic": -3,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 2,
+                "crush": 1,
+                "magic": -3,
+                "ranged": -2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_defender"
         }
     },
     "rs:iron_defender": {
@@ -7468,6 +7708,47 @@
                     33
                 ]
             ]
+        },
+        "examine": "A defensive weapon.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "defender"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "attack": 1,
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 5,
+                "slash": 4,
+                "crush": 3,
+                "magic": -3,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 4,
+                "crush": 3,
+                "magic": -3,
+                "ranged": -2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_defender"
         }
     },
     "rs:steel_defender": {
@@ -7513,6 +7794,47 @@
                     61
                 ]
             ]
+        },
+        "examine": "A defensive weapon.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "defender"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "attack": 5,
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 7,
+                "slash": 6,
+                "crush": 5,
+                "magic": -3,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 6,
+                "crush": 5,
+                "magic": -3,
+                "ranged": -2
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_defender"
         }
     },
     "rs:black_defender": {
@@ -7558,6 +7880,47 @@
                     0
                 ]
             ]
+        },
+        "examine": "A defensive weapon.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "defender"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "attack": 10,
+                    "defence": 10
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 9,
+                "slash": 8,
+                "crush": 7,
+                "magic": -3,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 8,
+                "crush": 7,
+                "magic": -3,
+                "ranged": -2
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_defender"
         }
     },
     "rs:mithril_defender": {
@@ -7603,6 +7966,47 @@
                     43297
                 ]
             ]
+        },
+        "examine": "A defensive weapon.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "defender"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "attack": 20,
+                    "defence": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 10,
+                "slash": 9,
+                "crush": 8,
+                "magic": -3,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 9,
+                "crush": 8,
+                "magic": -3,
+                "ranged": -2
+            },
+            "skill_bonuses": {
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_defender"
         }
     },
     "rs:adamant_defender": {
@@ -7648,6 +8052,47 @@
                     21662
                 ]
             ]
+        },
+        "examine": "A defensive weapon.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "defender"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "attack": 30,
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 13,
+                "slash": 12,
+                "crush": 11,
+                "magic": -3,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 13,
+                "slash": 12,
+                "crush": 11,
+                "magic": -3,
+                "ranged": -2
+            },
+            "skill_bonuses": {
+                "strength": 4,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_defender"
         }
     },
     "rs:warrior_guild_token": {
@@ -8407,6 +8852,46 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Good if you have a bone crossbow!",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 28
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 49,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bone_bolts"
         }
     },
     "rs:bone_bolts:stack_2": {
@@ -8947,6 +9432,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Essential pirate wear.",
+        "tradable": true,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "eyepatch"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Hat_eyepatch"
         }
     },
     "rs:crabclaw_hook": {
@@ -8983,6 +9503,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Tied together so they don't come apart.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "hook"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 5,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crabclaw_hook"
         }
     },
     "rs:pipe_section": {
@@ -9437,6 +9992,41 @@
                 ]
             ],
             "team": 2
+        },
+        "examine": "A red pirate hat.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Pirate_hat"
         }
     },
     "rs:pieces_of_eight": {
@@ -9496,6 +10086,42 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "...You can sail the seven seas...",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Blue_naval_shirt"
         }
     },
     "rs:green_naval_shirt": {
@@ -9544,6 +10170,42 @@
                     22942
                 ]
             ]
+        },
+        "examine": "...You can sail the seven seas...",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Green_naval_shirt"
         }
     },
     "rs:red_naval_shirt": {
@@ -9592,6 +10254,42 @@
                     910
                 ]
             ]
+        },
+        "examine": "...You can sail the seven seas...",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Red_naval_shirt"
         }
     },
     "rs:brown_naval_shirt": {
@@ -9640,6 +10338,42 @@
                     6024
                 ]
             ]
+        },
+        "examine": "...You can sail the seven seas...",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Brown_naval_shirt"
         }
     },
     "rs:black_naval_shirt": {
@@ -9684,6 +10418,42 @@
                     43030
                 ]
             ]
+        },
+        "examine": "...You can sail the seven seas...",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Black_naval_shirt"
         }
     },
     "rs:purple_naval_shirt": {
@@ -9732,6 +10502,42 @@
                     57228
                 ]
             ]
+        },
+        "examine": "...You can sail the seven seas...",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Purple_naval_shirt"
         }
     },
     "rs:grey_naval_shirt": {
@@ -9780,6 +10586,42 @@
                     12
                 ]
             ]
+        },
+        "examine": "...You can sail the seven seas...",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Grey_naval_shirt"
         }
     },
     "rs:blue_tricorn_hat": {
@@ -9824,6 +10666,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "I could never look square in this.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Blue_tricorn_hat"
         }
     },
     "rs:green_tricorn_hat": {
@@ -9878,6 +10755,41 @@
                     22823
                 ]
             ]
+        },
+        "examine": "I could never look square in this.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Green_tricorn_hat"
         }
     },
     "rs:red_tricorn_hat": {
@@ -9932,6 +10844,41 @@
                     662
                 ]
             ]
+        },
+        "examine": "I could never look square in this.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Red_tricorn_hat"
         }
     },
     "rs:brown_tricorn_hat": {
@@ -9986,6 +10933,41 @@
                     5648
                 ]
             ]
+        },
+        "examine": "I could never look square in this.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Brown_tricorn_hat"
         }
     },
     "rs:black_tricorn_hat": {
@@ -10040,6 +11022,41 @@
                     0
                 ]
             ]
+        },
+        "examine": "I could never look square in this.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_tricorn_hat"
         }
     },
     "rs:purple_tricorn_hat": {
@@ -10094,6 +11111,41 @@
                     57106
                 ]
             ]
+        },
+        "examine": "I could never look square in this.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Purple_tricorn_hat"
         }
     },
     "rs:grey_tricorn_hat": {
@@ -10148,6 +11200,41 @@
                     20
                 ]
             ]
+        },
+        "examine": "I could never look square in this.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Grey_tricorn_hat"
         }
     },
     "rs:cutthroat_flag": {
@@ -10182,6 +11269,44 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "The flag of The Cutthroat.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "flag"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Cutthroat_flag"
         }
     },
     "rs:guilded_smile_flag": {
@@ -10250,6 +11375,44 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "The flag of The Bronze Fist.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "flag"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_fist_flag"
         }
     },
     "rs:lucky_shot_flag": {
@@ -10284,6 +11447,44 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "The flag of The Lucky Shot.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "flag"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lucky_shot_flag"
         }
     },
     "rs:treasure_flag": {
@@ -10318,6 +11519,44 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "The flag of The Treasure Trove.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "flag"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Treasure_flag"
         }
     },
     "rs:phasmatys_flag": {
@@ -10352,6 +11591,44 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "The flag of The Phasmatys Pride.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "flag"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Phasmatys_flag"
         }
     },
     "rs:bowl_of_red_water": {
@@ -10646,6 +11923,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Not for slackers.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "slacks"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Blue_navy_slacks"
         }
     },
     "rs:green_navy_slacks": {
@@ -10696,6 +12008,41 @@
                     22942
                 ]
             ]
+        },
+        "examine": "Not for slackers.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "slacks"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Green_navy_slacks"
         }
     },
     "rs:red_navy_slacks": {
@@ -10746,6 +12093,41 @@
                     910
                 ]
             ]
+        },
+        "examine": "Not for slackers.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "slacks"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Red_navy_slacks"
         }
     },
     "rs:brown_navy_slacks": {
@@ -10796,6 +12178,41 @@
                     6024
                 ]
             ]
+        },
+        "examine": "Not for slackers.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "slacks"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Brown_navy_slacks"
         }
     },
     "rs:black_navy_slacks": {
@@ -10842,6 +12259,41 @@
                     43030
                 ]
             ]
+        },
+        "examine": "Not for slackers.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "slacks"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_navy_slacks"
         }
     },
     "rs:purple_navy_slacks": {
@@ -10892,6 +12344,41 @@
                     57228
                 ]
             ]
+        },
+        "examine": "Not for slackers.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "slacks"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Purple_navy_slacks"
         }
     },
     "rs:grey_navy_slacks": {
@@ -10942,6 +12429,41 @@
                     12
                 ]
             ]
+        },
+        "examine": "Not for slackers.",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "slacks"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Grey_navy_slacks"
         }
     }
 }
