@@ -92,6 +92,13 @@ type ActiveInteraction = InteractionRequest & {
  */
 const STALLED_TICKS = 10;
 
+/**
+ * How far a route to an object may stray from the player, each way: rsmod's pathfinder, which 2004Scape's engine
+ * routes with, searches a 128-tile square around the player, and the client a 104-tile scene. The Magic Guild's door
+ * is 53 steps from the far side of its garden fence, 21 tiles out at the farthest.
+ */
+const OBJECT_SEARCH_RADIUS = 64;
+
 const CARDINAL_STEPS: [number, number][] = [
     [-1, 0],
     [1, 0],
@@ -440,7 +447,7 @@ export class Interaction {
             const { object } = target;
             this.actor.pathfinding.walkToReach(
                 (x, y) => reachesObject((fromX, fromY) => this.actor.pathfinding.tileFlags(fromX, fromY, object.level), { x, y }, object),
-                searchRadius,
+                Math.max(OBJECT_SEARCH_RADIUS, searchRadius),
             );
             return;
         }
