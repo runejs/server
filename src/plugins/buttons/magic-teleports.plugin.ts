@@ -11,6 +11,7 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import type { TravelLocation } from '@engine/world/config/travel-locations';
 import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
+import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
 import { serverConfig } from '@server/game/game-server';
 
@@ -256,7 +257,7 @@ const heldHere = (player: Player, destination: Position): boolean => {
  * Casts the home teleport spell (not their player owned home).
  */
 const homeTeleport = async (player: Player): Promise<void> => {
-    if (heldHere(player, TeleportLocations[Teleports.Home])) {
+    if (teleportBlocked(player) || heldHere(player, TeleportLocations[Teleports.Home])) {
         return;
     }
     if (homeTeleporting.has(player)) {
@@ -293,6 +294,10 @@ const homeTeleport = async (player: Player): Promise<void> => {
  * Casts a teleport spell: the runes go, the player is held for the cast, then arrives with the experience.
  */
 const castTeleport = async (player: Player, spell: Teleports): Promise<void> => {
+    // A Tele Block stops the spell before the runes go
+    if (teleportBlocked(player)) {
+        return;
+    }
     if (player.delayManager.isDelayed()) {
         player.sendMessage(alreadyTeleporting);
         return;
