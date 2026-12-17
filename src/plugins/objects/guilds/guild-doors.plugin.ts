@@ -1,0 +1,203 @@
+import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
+import { activeWorld } from '@engine/world';
+import { Emote, dialogue } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { Skill } from '@engine/world/actor/skills';
+import { Position } from '@engine/world/position';
+import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+
+/**
+ * The guilds' doors, as 2004Scape's scripts have them (crafting_guild.rs2, cooking_guild.rs2, fishing_guild.rs2,
+ * champions_guild.rs2, mining_guild.rs2): each lets a player through who meets the guild's requirement, and has its
+ * guild's keeper say why not otherwise. None waits the arrive delay, so each answers the tick after the player's last
+ * step, as live OSRS's walk-through guild doors do (+1, rune-js-research's ARRIVE-TIMING.md).
+ */
+
+/** The leaves the doors swing open to (2004Scape's next_loc_stage): desertdoor_inactive and poordoor. */
+const DESERT_DOOR_LEAF = 1532;
+const POOR_DOOR_LEAF = 1535;
+
+const CRAFTING_GUILD_DOOR = 2647;
+const COOKS_GUILD_DOOR = 2712;
+const FISHING_GUILD_DOOR = 2025;
+const CHAMPIONS_GUILD_DOOR = 1805;
+const MINING_GUILD_DOOR = 2112;
+const MINING_GUILD_LADDER = 2113;
+
+const MASTER_CRAFTER = 805;
+const HEAD_CHEF = 847;
+const MASTER_FISHER = 308;
+const GUILD_MASTER = 198;
+const MINING_GUILD_DWARF = 382;
+
+/** How far away the Master Fisher still answers for his door (2004Scape's npc_find, 10). */
+const MASTER_FISHER_REACH = 10;
+
+/** The climb down the Mining Guild's ladder: the reach for it, held a tick (2004Scape's ~climb_ladder). */
+const REACH_FOR_LADDER = 828;
+const CLIMB_TICKS = 1;
+/** The guild lies 6400 tiles north of the ladder down to it. */
+const UNDERGROUND_OFFSET = 6400;
+
+/** A keeper's line with their face, named as the script names them, wherever they stand (chatnpc_specific). */
+const keeperSays = (player: Player, npc: number, name: string | undefined, emote: Emote, text: string) =>
+    dialogue([player, { npc, key: 'keeper', name }], [keeper => [emote, text]]);
+
+const nearby = (player: Player, npcId: number, distance: number): Npc | undefined =>
+    activeWorld.npcList.find(
+        npc =>
+            npc?.id === npcId &&
+            npc.instance === player.instance &&
+            npc.position.level === player.position.level &&
+            Math.max(Math.abs(npc.position.x - player.position.x), Math.abs(npc.position.y - player.position.y)) <= distance,
+    );
+
+const craftingGuild: objectInteractionActionHandler = async ({ player, object }) => {
+    if (!onDoorAxis(player, object)) {
+        await walkThroughDoor(player, object, DESERT_DOOR_LEAF, false);
+        return;
+    }
+    if (player.skills.getLevel(Skill.CRAFTING) < 40) {
+        await keeperSays(
+            player,
+            MASTER_CRAFTER,
+            undefined,
+            Emote.GENERIC,
+            'Sorry only experienced craftsmen are allowed in here. You must be level 40 or above to enter.',
+        );
+        return;
+    }
+    const apron = gameId('rs:brown_apron');
+    if (!player.isItemEquipped(apron)) {
+        await dialogue(
+            [player, { npc: MASTER_CRAFTER, key: 'keeper' }],
+            [
+                keeper => [Emote.GENERIC, "Where's your brown apron? You can't come in here unless you're wearing one."],
+                ...(player.inventory.has(apron) ? [] : [(player: Player) => [Emote.GENERIC, "Err... I haven't got one."]]),
+            ],
+        );
+        return;
+    }
+    await walkThroughDoor(player, object, DESERT_DOOR_LEAF, true);
+    await keeperSays(player, MASTER_CRAFTER, undefined, Emote.GENERIC, 'Welcome to the Guild of Master Craftsmen.');
+};
+
+const cooksGuild: objectInteractionActionHandler = async ({ player, object }) => {
+    const inside = onDoorAxis(player, object);
+    if (!inside) {
+        const hat = player.isItemEquipped(gameId('rs:chef_s_hat'));
+        if (player.skills.getLevel(Skill.COOKING) < 32) {
+            player.sendMessage("You need a cooking level of 32 to enter the Chef's Guild.");
+            const comeBack = hat ? '' : " and come back wearing a chef's hat";
+            await keeperSays(
+                player,
+                HEAD_CHEF,
+                'Head chef',
+                Emote.GENERIC,
+                `Sorry. Only the finest chefs are allowed in here. Get your cooking level up to 32${comeBack}.`,
+            );
+            return;
+        }
+        if (!hat) {
+            await keeperSays(
+                player,
+                HEAD_CHEF,
+                'Head chef',
+                Emote.GENERIC,
+                "You can't come in here unless you're wearing a chef's hat, or something like that.",
+            );
+            return;
+        }
+    }
+    await walkThroughDoor(player, object, POOR_DOOR_LEAF, inside);
+};
+
+const fishingGuild: objectInteractionActionHandler = async ({ player, object }) => {
+    const inside = onDoorAxis(player, object);
+    if (!inside && player.skills.getLevel(Skill.FISHING) < 68) {
+        const fisher = nearby(player, MASTER_FISHER, MASTER_FISHER_REACH);
+        if (fisher) {
+            await dialogue(
+                [player, { npc: fisher, key: 'fisher' }],
+                [fisher => [Emote.HAPPY, 'Hello, only the top fishers are allowed in here, you need a fishing level of 68 to enter.']],
+            );
+        }
+        return;
+    }
+    await walkThroughDoor(player, object, POOR_DOOR_LEAF, inside);
+};
+
+const championsGuild: objectInteractionActionHandler = async ({ player, object }) => {
+    if (player.getQuestPoints() < 32) {
+        player.sendMessage("The door won't open - you need at least 32 Quest Points.");
+        await keeperSays(player, GUILD_MASTER, 'Guild master', Emote.ANGRY, 'You have not proved yourself worthy to enter here yet.');
+        return;
+    }
+    const entering = onDoorAxis(player, object);
+    await walkThroughDoor(player, object, POOR_DOOR_LEAF, entering);
+    if (entering) {
+        await keeperSays(
+            player,
+            GUILD_MASTER,
+            'Guild master',
+            Emote.HAPPY,
+            'Greetings bold adventurer. Welcome to the guild of Champions.',
+        );
+    }
+};
+
+/** Whether the player may go into the Mining Guild, the dwarf saying why not if they may not. */
+const mayMine = async (player: Player): Promise<boolean> => {
+    if (player.skills.getLevel(Skill.MINING) >= 60) {
+        return true;
+    }
+    await dialogue(
+        [player, { npc: MINING_GUILD_DWARF, key: 'dwarf', name: 'Dwarf' }],
+        [
+            dwarf => [Emote.GENERIC, "Sorry, but you're not experienced enough to go in there."],
+            text => 'You need a Mining level of 60 to access the Mining Guild.',
+        ],
+    );
+    return false;
+};
+
+const miningGuildDoor: objectInteractionActionHandler = async ({ player, object }) => {
+    if (await mayMine(player)) {
+        await walkThroughDoor(player, object, DESERT_DOOR_LEAF, onDoorAxis(player, object));
+    }
+};
+
+/** The level is checked before the arrive delay, the climb after it (2004Scape's loc_2113). */
+const miningGuildLadder: objectInteractionActionHandler = async details => {
+    const { player } = details;
+    if (!(await mayMine(player))) {
+        return;
+    }
+    await details.arriveDelay?.();
+    player.playAnimation(REACH_FOR_LADDER);
+    await player.delayManager.applyDelay(CLIMB_TICKS);
+    const { x, y, level } = player.position;
+    player.teleport(new Position(x, y + UNDERGROUND_OFFSET, level));
+};
+
+const hook = (objectIds: number, options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
+    type: 'object_interaction',
+    objectIds,
+    options,
+    walkTo: true,
+    handler,
+});
+
+export default {
+    pluginId: 'rs:guild_doors',
+    hooks: [
+        hook(CRAFTING_GUILD_DOOR, 'open', craftingGuild),
+        hook(COOKS_GUILD_DOOR, 'open', cooksGuild),
+        hook(FISHING_GUILD_DOOR, 'open', fishingGuild),
+        hook(CHAMPIONS_GUILD_DOOR, 'open', championsGuild),
+        hook(MINING_GUILD_DOOR, 'open', miningGuildDoor),
+        hook(MINING_GUILD_LADDER, 'climb-down', miningGuildLadder),
+    ],
+};
