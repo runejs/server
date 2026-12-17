@@ -25,6 +25,8 @@ const describeWithSequences = sequenceClient ? describe : describe.skip;
 
 describeWithSequences('the God Wars Dungeon, Bandos', () => {
     const KILL_COUNT = 'gwd:bandos_kill_count';
+    /** Barrows' walkable overlay, its brothers' heads hidden: where the hook shows the count. */
+    const KILL_COUNT_OVERLAY = 24;
     const clientDir = process.env.RUNEJS_CLIENT_DIR;
     let work: string;
     let scene: Scene;
@@ -33,7 +35,8 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
 
     const me = () => scene.world.findPlayer(scene.username)!;
     const at = () => ({ x: me().position.x, y: me().position.y, level: me().position.level });
-    const killCount = () => (me().metadata[KILL_COUNT] as number | undefined) ?? 0;
+    const killCount = () => (me().savedMetadata[KILL_COUNT] as number | undefined) ?? 0;
+    const npcOf = (key: string) => scene.world.npcList.find(npc => npc?.key === key && !isDying(npc));
     const until = async (done: () => boolean, ticks: number) => {
         for (let tick = 0; tick < ticks && !done(); tick++) {
             await time.advance(1);
@@ -128,7 +131,25 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         wearBoots();
     });
 
-    it("lets them through Graardor's door for 40 kill count", async () => {
+    it('keeps the kill count through a logout inside the dungeon, and shows it again on logging in', async () => {
+        const before = killCount();
+        await scene.relog(time);
+        expect(killCount()).toBe(before);
+        // Logging in is no step into the dungeon: the overlay comes back all the same, with the kept count
+        await time.advance(2);
+        const shown = await player.interfaces();
+        expect(shown.interfaces.walkable).toBe(KILL_COUNT_OVERLAY);
+        expect((shown.widgets.walkable ?? []).map(widget => widget.text)).toContain(`Bandos kill count: ${before}`);
+        wearBoots();
+    });
+
+    it("lets them through Graardor's door for 40 kill count, Graardor himself again while his room was empty", async () => {
+        const graardor = npcOf('gwd:general_graardor')!;
+        const hitpoints = findNpc('gwd:general_graardor')!.skills!.hitpoints!;
+        // No one in his room: hurt, he is whole again the next tick
+        graardor.skills.setLevel('hitpoints', 100);
+        await time.advance(2);
+        expect(graardor.skills.hitpoints.level).toBe(hitpoints);
         const outside = { x: 2862, y: 5354 };
         expect((await player.walkTo(outside.x, outside.y)).targetReachable).toBe(true);
         expect(await until(() => at().x === outside.x && at().y === outside.y, 80)).toBe(true);
@@ -136,6 +157,11 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         await player.click(`object:${objectId('gwd:big_door_3')}@2863,5354`, 'Open');
         expect(await until(() => at().x === 2864, 10)).toBe(true);
         expect(killCount()).toBe(before - 40);
+        // With someone in his room, a wound stays
+        graardor.skills.setLevel('hitpoints', 200);
+        await time.advance(2);
+        expect(graardor.skills.hitpoints.level).toBe(200);
+        graardor.skills.setLevel('hitpoints', hitpoints);
     });
 
     it('fights General Graardor and his sergeants, and picks up what he drops', async () => {
@@ -159,12 +185,14 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
                 play(graphic);
             });
         }
-        const expected = [
+        // As the captures have them (GWD-RESEARCH.md): Graardor's smash, his ice on himself, the rock, and on the
+        // player the wind wave's impact on a hit or the splash on a miss; the sergeants' launches and projectiles
+        const expected: (string | string[])[] = [
+            `gwd:general_graardor ${spot('gwd:general_graardor_spot')}`,
             `projectile ${spot('gwd:general_graardor_projectile')}`,
-            `player ${spot('gwd:general_graardor_impact')}`,
+            ['player 160', 'player 85'],
             `gwd:sergeant_steelwill ${spot('gwd:sergeant_steelwill_launch')}`,
             `projectile ${spot('gwd:sergeant_steelwill_projectile')}`,
-            `player ${spot('gwd:sergeant_steelwill_impact')}`,
             `gwd:sergeant_grimspike ${spot('gwd:sergeant_grimspike_launch')}`,
             `projectile ${spot('gwd:sergeant_grimspike_projectile')}`,
         ];
@@ -173,11 +201,10 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         // He and his sergeants fight back
         expect(await until(() => me().skills.hitpoints.level < hitpoints, 20)).toBe(true);
         // Kept standing until every one of their graphics has played: Graardor smashes one time in three
-        const allSeen =
-            await until(() => {
-                me().skills.setLevel('hitpoints', 99);
-                return expected.every(graphic => seen.has(graphic));
-            }, 100);
+        const allSeen = await until(() => {
+            me().skills.setLevel('hitpoints', 99);
+            return expected.every(graphic => (Array.isArray(graphic) ? graphic.some(one => seen.has(one)) : seen.has(graphic)));
+        }, 100);
         expect(allSeen).toBe(true);
         jest.restoreAllMocks();
         void die(graardor, me());
@@ -191,6 +218,21 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         expect(drop).toBeDefined();
         await player.click(drop!.ref, 'Take');
         expect(await until(() => me().inventory.has(bones), 20)).toBe(true);
+        expect(me().savedMetadata['gwd:general_graardor_kills']).toBe(1);
+    });
+
+    it('brings a bodyguard that is dead when Graardor respawns back with him, before its own time', async () => {
+        const steelwill = npcOf('gwd:sergeant_steelwill')!;
+        const diedAt = scene.world.currentTick;
+        void die(steelwill, me());
+        // Graardor died a little before Steelwill: his respawn comes first, and Steelwill with it
+        const back = await until(() => {
+            me().skills.setLevel('hitpoints', 99);
+            return npcOf('gwd:general_graardor') !== undefined;
+        }, 200);
+        expect(back).toBe(true);
+        expect(await until(() => npcOf('gwd:sergeant_steelwill') !== undefined, 3)).toBe(true);
+        expect(scene.world.currentTick - diedAt).toBeLessThan(findNpc('gwd:sergeant_steelwill')!.respawnTime!);
     });
 });
 

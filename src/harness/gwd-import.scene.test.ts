@@ -144,7 +144,7 @@ describeWithSequences('the God Wars import', () => {
         };
         const frame = async (name: string) => PNG.sync.read(readFileSync(await player.screenshot(join(work, `${name}.png`))));
         const drawnBy: Record<string, number> = {};
-        const onTile = ['gwd:sergeant_steelwill_launch', 'gwd:sergeant_steelwill_impact', 'gwd:sergeant_grimspike_launch'];
+        const onTile = ['gwd:sergeant_steelwill_launch', 'gwd:sergeant_grimspike_launch'];
         // The same measure with nothing sent: it must stay under the bar, or the bar proves nothing
         for (const key of ['nothing', ...onTile]) {
             const plain: PNG[] = [];
