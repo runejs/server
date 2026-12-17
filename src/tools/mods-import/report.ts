@@ -32,7 +32,6 @@ const storedSize = (data: Buffer): number => Math.ceil((gzipSync(data).length + 
  * bytes. `dataDir` holds the registries.
  */
 export const reportImport = (result: ImportResult, dataDir: string): ImportReport => {
-    // biome-ignore lint/suspicious/noExplicitAny: each registry checks the shape of its own data
     const load = <T>(path: string, make: (data: any) => T): T => make(JSON.parse(readFileSync(path, 'utf8')));
     const configRegistries: Record<'npcs' | 'objects' | 'items', [KeyRegistry<string>, number]> = {
         npcs: [load(`${dataDir}/config/npc-registry.json`, data => new NpcRegistry(data)), NATIVE_NPC_COUNT],
