@@ -176,6 +176,13 @@ export class Interaction {
     }
 
     /**
+     * Whether the actor has taken a step on the given tick or since.
+     */
+    public movedSince(tick: number): boolean {
+        return this.lastMovedTick >= tick;
+    }
+
+    /**
      * The actor's turn, movement included, in the game's order: within reach already, the actor acts and does
      * not move; otherwise it plans its way from where the target stands now, takes its step, and acts if that
      * step brought it within reach. Planning and moving in the same turn is what stops two actors squaring up

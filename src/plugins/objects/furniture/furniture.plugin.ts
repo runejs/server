@@ -74,18 +74,31 @@ const shut =
         player.instance.showGameObject({ ...object, objectId: closedId });
     };
 
-const hook = (objectIds: number[], options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
+/**
+ * Whether the furniture's script waits the arrive delay itself (2004Scape's p_arrivedelay), holding a player who
+ * walked up a second tick: bookcases, opening and shutting chests and drawers, and every wardrobe option do;
+ * crates, boxes, sacks and searching an open chest or drawers do not.
+ */
+type Waits = 'arrive-delay' | 'no-arrive-delay';
+
+const hook = (
+    objectIds: number[],
+    options: string,
+    handler: objectInteractionActionHandler,
+    waits: Waits = 'no-arrive-delay',
+): ObjectInteractionActionHook => ({
     type: 'object_interaction',
     objectIds,
     options,
     walkTo: true,
+    scriptArriveDelay: waits === 'arrive-delay',
     handler,
 });
 
 export default {
     pluginId: 'rs:furniture',
     hooks: [
-        hook(BOOKCASES, 'search', searchBookcase),
+        hook(BOOKCASES, 'search', searchBookcase, 'arrive-delay'),
         hook(CRATES, 'search', say('You search the crate but find nothing.')),
         hook(BOXES, 'search', say('There is nothing interesting in these boxes.')),
         hook(SACKS, 'search', say("There's nothing interesting in these sacks.")),
@@ -94,18 +107,20 @@ export default {
             [CHEST.closed],
             'open',
             open(() => CHEST.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CHEST_OPEN_SOUND),
+            'arrive-delay',
         ),
         hook([CHEST.open], 'search', say('You find nothing.')),
-        hook([CHEST.open], 'shut', shut(CHEST.closed, CHEST_CLOSE_SOUND)),
+        hook([CHEST.open], 'shut', shut(CHEST.closed, CHEST_CLOSE_SOUND), 'arrive-delay'),
 
         ...DRAWERS.flatMap(drawers => [
             hook(
                 [drawers.closed],
                 'open',
                 open(() => drawers.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS),
+                'arrive-delay',
             ),
             hook([drawers.open], 'search', say('The drawers are empty.')),
-            hook([drawers.open], 'shut', shut(drawers.closed)),
+            hook([drawers.open], 'shut', shut(drawers.closed), 'arrive-delay'),
         ]),
 
         hook(
@@ -116,9 +131,10 @@ export default {
                 OPEN_WARDROBE_ANIMATION,
                 WARDROBE_STAYS_OPEN_TICKS,
             ),
+            'arrive-delay',
         ),
-        hook([WARDROBE.open], 'search', say('The wardrobe is empty.')),
-        hook([WARDROBE.skeleton], 'search', say("Eek! There's a skeleton in there.")),
-        hook([WARDROBE.open, WARDROBE.skeleton], 'close', shut(WARDROBE.closed)),
+        hook([WARDROBE.open], 'search', say('The wardrobe is empty.'), 'arrive-delay'),
+        hook([WARDROBE.skeleton], 'search', say("Eek! There's a skeleton in there."), 'arrive-delay'),
+        hook([WARDROBE.open, WARDROBE.skeleton], 'close', shut(WARDROBE.closed), 'arrive-delay'),
     ],
 };

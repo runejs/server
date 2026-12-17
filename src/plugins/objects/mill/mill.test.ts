@@ -1,9 +1,9 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
-import { action as pullLever, FLOUR_BIN_CONFIG } from './hopper-controls.plugin';
-import { action as fillHopper, MILL_FLOUR, MILL_GRAIN } from './hopper.plugin';
 import { gameId } from '@engine/config/item-keys';
+import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { FLOUR_BIN_CONFIG, action as pullLever } from './hopper-controls.plugin';
+import { MILL_FLOUR, MILL_GRAIN, action as fillHopper } from './hopper.plugin';
 
 /**
  * The mill in the order a player uses it: grain into the hopper upstairs, pull the lever, flour waits in the bin.
@@ -106,7 +106,7 @@ describe('the mill', () => {
         });
 
         it('does nothing interesting', () => {
-            expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the hopper. Nothing interesting happens.');
+            expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the empty hopper. Nothing interesting happens.');
             expect(harness.player.savedMetadata[MILL_FLOUR]).toBeUndefined();
         });
     });
