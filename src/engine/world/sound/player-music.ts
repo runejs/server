@@ -1,4 +1,4 @@
-import { findSong, findSongIdByRegionId, songRegistry } from '@engine/config/config-handler';
+import { findSong, findSongIdAt, songRegistry } from '@engine/config/config-handler';
 import type { Song } from '@engine/config/song-registry';
 import { activeWorld } from '@engine/world';
 import { World } from '@engine/world/world';
@@ -114,10 +114,9 @@ export class PlayerMusic {
     public areaSongId(): number | null {
         const player = this.player;
         if (player.settings.musicPlayerMode === MusicPlayerMode.AUTO) {
-            const regionId = activeWorld.chunkManager.getRegionIdForWorldPosition(player.position);
-            const regionSong = findSongIdByRegionId(regionId);
-            if (regionSong !== null) {
-                return regionSong;
+            const placeSong = findSongIdAt(player.position);
+            if (placeSong !== null) {
+                return placeSong;
             }
         }
         const chosen = player.savedMetadata['currentSongIdPlaying'];

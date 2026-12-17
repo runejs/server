@@ -7,7 +7,7 @@ import { z } from 'zod';
  * during play. Everything here is data that the interpreter plays; nothing in it is code. The same schemas check
  * hand-written files at load and, later, what a game-master seat stages.
  *
- * See RuneJS/DYNAMIC-QUESTS-PLAN.md sections 2 and 3.
+ * See docs/DYNAMIC-QUESTS.md#content-format.
  */
 
 /** A name local to one quest: a cast role, a place, a saga item, a flag, an ending, a beat, an option. */

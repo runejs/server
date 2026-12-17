@@ -544,6 +544,7 @@
         }
     },
     "rs:emerald_amulet:6041": {
+        "extends": "rs:emerald_amulet_base",
         "cache": {
             "name": "Emerald amulet",
             "members": true,
@@ -590,6 +591,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Strung with the root of a Magic Tree; needs enchanting.",
+        "tradable": true,
+        "weight": 0.007,
+        "metadata": {
+            "wikiId": "Pre-nature_amulet"
         }
     },
     "rs:oak_roots": {
@@ -4418,6 +4425,42 @@
                     48039
                 ]
             ]
+        },
+        "examine": "Very posh!",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "tunic"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Royal_frog_tunic"
         }
     },
     "rs:prince_leggings": {
@@ -4463,6 +4506,41 @@
                     127
                 ]
             ]
+        },
+        "examine": "Very posh!",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "leggings"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Royal_frog_leggings"
         }
     },
     "rs:princess_blouse": {
@@ -4502,6 +4580,42 @@
                     127
                 ]
             ]
+        },
+        "examine": "Very posh!",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "blouse"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Royal_frog_blouse"
         }
     },
     "rs:princess_skirt": {
@@ -4545,6 +4659,41 @@
                     127
                 ]
             ]
+        },
+        "examine": "Very posh!",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "skirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Royal_frog_skirt"
         }
     },
     "rs:frog_mask": {
@@ -8185,6 +8334,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Made from 100% real snake.",
+        "tradable": true,
+        "weight": 0.283,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "vambraces"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "ranged": 30,
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -5,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Snakeskin_vambraces"
         }
     },
     "rs:tribal_mask": {
@@ -9832,6 +10022,7 @@
         }
     },
     "rs:menaphite_top": {
+        "extends": "rs:menaphite_top_base",
         "cache": {
             "name": "Menaphite top",
             "value": 20,
@@ -9871,9 +10062,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Colourful.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_purple_top"
         }
     },
     "rs:menaphite_robe": {
+        "extends": "rs:menaphite_robe_base",
         "cache": {
             "name": "Menaphite robe",
             "value": 40,
@@ -9907,6 +10105,12 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A cool light Menaphite robe.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_purple_robe"
         }
     },
     "rs:menap_action_kilt": {
@@ -10009,6 +10213,7 @@
         }
     },
     "rs:menaphite_top:6402": {
+        "extends": "rs:menaphite_top_base",
         "cache": {
             "name": "Menaphite top",
             "value": 20,
@@ -10048,9 +10253,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Colourful.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_red_top"
         }
     },
     "rs:menaphite_robe:6404": {
+        "extends": "rs:menaphite_robe_base",
         "cache": {
             "name": "Menaphite robe",
             "value": 40,
@@ -10106,6 +10318,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A cool light Menaphite robe.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Menaphite_red_robe"
         }
     },
     "rs:menap_action_kilt:6406": {

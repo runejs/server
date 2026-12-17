@@ -8,10 +8,10 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * Mods as packages (MODS-PLAN.md, M1), with the two mods in src/harness/mods: harness_pack brings an item, a spawn
+ * Mods as packages (docs/MODS.md#a-mod), with the two mods in src/harness/mods: harness_pack brings an item, a spawn
  * and a hook; harness_addon depends on it, sells its item in a shop of its own and hooks it too. The server loads
  * them in dependency order, the client draws the pack's item from the cache the server built, the spawn lies on the
- * ground, both mods' hooks answer the item's options, and the pack's NPC (MODS-PLAN.md, M2) stands where it spawns
+ * ground, both mods' hooks answer the item's options, and the pack's NPC (docs/MODS.md#config) stands where it spawns
  * with a name and options of its own, as does its own object (M3), placed beside them.
  */
 describe('mods', () => {

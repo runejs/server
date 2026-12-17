@@ -1,5 +1,5 @@
 /*
- * A map square's l-file (archive 5, `l<x>_<y>`): the objects placed on it (MODS-PLAN.md 4.5). Object ids rise in
+ * A map square's l-file (archive 5, `l<x>_<y>`): the objects placed on it (docs/MODS.md#map-squares). Object ids rise in
  * smart-short deltas from -1; under each id its positions rise in smart-short deltas (stored plus one) from 0, a
  * position being level << 12 | x << 6 | y on the square, each followed by a byte, type << 2 | orientation. A zero
  * delta ends a list. A square's file is decrypted before it gets here: the cache stores the 435's under XTEA keys.

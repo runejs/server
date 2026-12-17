@@ -1,3 +1,4 @@
+import { jingleEvents } from '@engine/config/config-handler';
 import { startsWithVowel } from '@engine/util/strings';
 import type { Player } from '@engine/world/actor/player/player';
 import { gfxIds } from '@engine/world/config/gfx-ids';
@@ -299,9 +300,13 @@ export class Skills extends SkillShortcuts {
                  */
                 this.actor.tickQueue.requestTicks({ ticks: 1 }).then(
                     () => {
-                        (this.actor as Player).sendMessage(
-                            `Congratulations, you just advanced a ${achievementDetails.name.toLowerCase()} level.`,
-                        );
+                        const player = this.actor as Player;
+                        player.sendMessage(`Congratulations, you just advanced a ${achievementDetails.name.toLowerCase()} level.`);
+                        // The skill's jingle, or its other one on a level that unlocks something
+                        const jingle = jingleEvents.levelUp(Skill[this.getSkillId(skill)]?.toLowerCase() ?? '', finalLevel);
+                        if (jingle) {
+                            player.music.jingle(jingle);
+                        }
                         this.showLevelUpDialogue(skill, finalLevel);
                     },
                     () => undefined,

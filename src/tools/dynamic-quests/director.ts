@@ -10,7 +10,7 @@ import { type LastWake, shouldWake } from './wake-policy';
  * The dynamic quests' director: keeps a game-master seat for every player with open frontiers and a keeper seat
  * for every quest with staged beats, through Claudiverse, and wakes them when there is work. It is a loop, not a
  * Claude instance, and it holds no quest state: the game server's quest service is the only truth. See
- * RuneJS/DYNAMIC-QUESTS-PLAN.md section 4.5.
+ * docs/DYNAMIC-QUESTS.md#the-director.
  *
  * Run from the server folder, with the Claudiverse credentials in the environment (a Claudiverse seat has them):
  *

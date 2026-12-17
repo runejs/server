@@ -6706,6 +6706,7 @@
         }
     },
     "rs:d_hide_body_g": {
+        "extends": "rs:d_hide_body_base",
         "cache": {
             "name": "D'hide body(g)",
             "value": 7800,
@@ -6743,9 +6744,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 6.803,
+        "metadata": {
+            "wikiId": "Green_d'hide_body_(g)"
         }
     },
     "rs:d_hide_body_t": {
+        "extends": "rs:d_hide_body_base",
         "cache": {
             "name": "D'hide body (t)",
             "value": 7800,
@@ -6783,9 +6791,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 6.803,
+        "metadata": {
+            "wikiId": "Green_d'hide_body_(t)"
         }
     },
     "rs:d_hide_body_g:7374": {
+        "extends": "rs:d_hide_body_trimmed_base",
         "cache": {
             "name": "D'hide body (g)",
             "value": 9360,
@@ -6832,9 +6847,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 6.803,
+        "metadata": {
+            "wikiId": "Blue_d'hide_body_(g)"
         }
     },
     "rs:d_hide_body_t:7376": {
+        "extends": "rs:d_hide_body_trimmed_base",
         "cache": {
             "name": "D'hide body (t)",
             "value": 9360,
@@ -6881,9 +6903,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 6.803,
+        "metadata": {
+            "wikiId": "Blue_d'hide_body_(t)"
         }
     },
     "rs:d_hide_chaps_g": {
+        "extends": "rs:d_hide_chaps_base",
         "cache": {
             "name": "D'hide chaps (g)",
             "value": 3900,
@@ -6927,9 +6956,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Green_d'hide_chaps_(g)"
         }
     },
     "rs:d_hide_chaps_t": {
+        "extends": "rs:d_hide_chaps_base",
         "cache": {
             "name": "D'hide chaps (t)",
             "value": 3900,
@@ -6969,9 +7005,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Green_d'hide_chaps_(t)"
         }
     },
     "rs:d_hide_chaps_g:7382": {
+        "extends": "rs:d_hide_chaps_trimmed_base",
         "cache": {
             "name": "D'hide chaps (g)",
             "value": 4320,
@@ -7024,9 +7067,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Blue_d'hide_chaps_(g)"
         }
     },
     "rs:d_hide_chaps_t:7384": {
+        "extends": "rs:d_hide_chaps_trimmed_base",
         "cache": {
             "name": "D'hide chaps (t)",
             "value": 4320,
@@ -7075,6 +7125,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide. With colourful trim!",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Blue_d'hide_chaps_(t)"
         }
     },
     "rs:blue_skirt_g": {
@@ -7180,6 +7236,7 @@
         }
     },
     "rs:wizard_robe_g": {
+        "extends": "rs:wizard_robe_base",
         "cache": {
             "name": "Wizard robe (g)",
             "value": 15,
@@ -7221,9 +7278,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I can do magic better in this.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_wizard_robe_(g)"
         }
     },
     "rs:wizard_robe_t": {
+        "extends": "rs:wizard_robe_base",
         "cache": {
             "name": "Wizard robe (t)",
             "value": 15,
@@ -7265,9 +7329,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I can do magic better in this.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_wizard_robe_(t)"
         }
     },
     "rs:wizard_hat_g": {
+        "extends": "rs:wizard_hat_base",
         "cache": {
             "name": "Wizard hat (g)",
             "value": 2,
@@ -7315,9 +7386,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat, with colourful trim.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Blue_wizard_hat_(g)"
         }
     },
     "rs:wizard_hat_t": {
+        "extends": "rs:wizard_hat_base",
         "cache": {
             "name": "Wizard hat (t)",
             "value": 2,
@@ -7365,6 +7443,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat, with colourful trim.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Blue_wizard_hat_(t)"
         }
     },
     "rs:enchanted_robe": {
@@ -9361,6 +9445,41 @@
                     7566
                 ]
             ]
+        },
+        "examine": "A pair of gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 1,
+                "magic": 1,
+                "ranged": 1
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 1,
+                "magic": 1,
+                "ranged": 1
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Hardleather_gloves"
         }
     },
     "rs:gloves:7454": {
@@ -9406,6 +9525,41 @@
                     7050
                 ]
             ]
+        },
+        "examine": "A pair of gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 1,
+                "ranged": 2
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 1,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_gloves"
         }
     },
     "rs:gloves:7455": {
@@ -9451,6 +9605,41 @@
                     24
                 ]
             ]
+        },
+        "examine": "A pair of gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 3,
+                "slash": 3,
+                "crush": 3,
+                "magic": 2,
+                "ranged": 3
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 3,
+                "crush": 3,
+                "magic": 2,
+                "ranged": 3
+            },
+            "skill_bonuses": {
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_gloves"
         }
     },
     "rs:gloves:7456": {
@@ -9496,6 +9685,41 @@
                     24
                 ]
             ]
+        },
+        "examine": "A pair of gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 4,
+                "slash": 4,
+                "crush": 4,
+                "magic": 2,
+                "ranged": 4
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 4,
+                "crush": 4,
+                "magic": 2,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 4,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_gloves"
         }
     },
     "rs:gloves:7457": {
@@ -9541,6 +9765,41 @@
                     15238
                 ]
             ]
+        },
+        "examine": "A pair of nice gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 5,
+                "slash": 5,
+                "crush": 5,
+                "magic": 3,
+                "ranged": 5
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 5,
+                "crush": 5,
+                "magic": 3,
+                "ranged": 5
+            },
+            "skill_bonuses": {
+                "strength": 5,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_gloves"
         }
     },
     "rs:gloves:7458": {
@@ -9586,6 +9845,41 @@
                     43282
                 ]
             ]
+        },
+        "examine": "A pair of nice gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 6,
+                "slash": 6,
+                "crush": 6,
+                "magic": 3,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 6,
+                "crush": 6,
+                "magic": 3,
+                "ranged": 6
+            },
+            "skill_bonuses": {
+                "strength": 6,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_gloves"
         }
     },
     "rs:gloves:7459": {
@@ -9631,6 +9925,41 @@
                     21776
                 ]
             ]
+        },
+        "examine": "A pair of nice gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 7,
+                "slash": 7,
+                "crush": 7,
+                "magic": 4,
+                "ranged": 7
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 7,
+                "crush": 7,
+                "magic": 4,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 7,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_gloves"
         }
     },
     "rs:gloves:7461": {
@@ -9676,6 +10005,41 @@
                     926
                 ]
             ]
+        },
+        "examine": "A pair of very nice gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 5,
+                "ranged": 9
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 9,
+                "crush": 9,
+                "magic": 5,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 9,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragon_gloves"
         }
     },
     "rs:gloves:7462": {
@@ -9711,6 +10075,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A pair of very nice gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 12,
+                "slash": 12,
+                "crush": 12,
+                "magic": 6,
+                "ranged": 12
+            },
+            "defensive_bonuses": {
+                "stab": 12,
+                "slash": 12,
+                "crush": 12,
+                "magic": 6,
+                "ranged": 12
+            },
+            "skill_bonuses": {
+                "strength": 12,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Barrows_gloves"
         }
     },
     "rs:cornflour": {

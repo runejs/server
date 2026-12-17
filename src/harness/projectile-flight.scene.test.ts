@@ -36,6 +36,12 @@ const WIND_STRIKE_TRAVEL = 91;
 const SHORTBOW = 841;
 const BRONZE_ARROW = 882;
 const ORIGINS = ['south_west', 'centre', 'centre_toward_target'] as const;
+
+/** A ranged NPC config that is the given NPC, shooting a bronze arrow from the given origin. */
+const shooterAs = (npc: string, origin: string) => ({
+    as: npc,
+    combat: { type: 'ranged', attack_range: 8, projectile: { travel: BRONZE_ARROW_TRAVEL }, projectile_origin: origin },
+});
 const AIR_RUNE = 556;
 const MIND_RUNE = 558;
 
@@ -81,22 +87,11 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
         // Five-tile shooters, one for each place a projectile may leave from
         writeFileSync(
             join(work, 'data', 'config', 'npcs', 'harness-origins.json'),
-            JSON.stringify(
-                Object.fromEntries(
-                    ORIGINS.map(origin => [
-                        `rs:harness_shooter_${origin}`,
-                        {
-                            as: 'rs:king_black_dragon',
-                            combat: {
-                                type: 'ranged',
-                                attack_range: 8,
-                                projectile: { travel: BRONZE_ARROW_TRAVEL },
-                                projectile_origin: origin,
-                            },
-                        },
-                    ]),
-                ),
-            ),
+            JSON.stringify({
+                ...Object.fromEntries(ORIGINS.map(origin => [`rs:harness_shooter_${origin}`, shooterAs('rs:king_black_dragon', origin)])),
+                // Four tiles: its centre falls between tiles, and it leaves from the one south-west of it
+                'rs:harness_shooter_centre_4': shooterAs('rs:red_dragon', 'centre'),
+            }),
         );
         scene = await Scene.create({ seed: 91, dataDir: join(work, 'data'), builtCacheDir: join(work, 'build'), sequenceFormat: 'newer' });
         scene.placePlayer({
@@ -242,12 +237,14 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
     // Six tiles east and two south of the player, a five-tile NPC spans x+6 to x+10 and y-2 to y+2: its centre is
     // two tiles in, and the tile toward the player one west of that
     it.each([
-        ['south_west', 0, 0],
-        ['centre', 2, 2],
-        ['centre_toward_target', 1, 2],
-    ] as const)("launches a five-tile NPC's projectile from its %s tile", async (origin, inX, inY) => {
+        ['south_west', 'south_west', 0, 0],
+        ['centre', 'centre', 2, 2],
+        ['centre_toward_target', 'centre_toward_target', 1, 2],
+        // A four-tile NPC there spans x+6 to x+9 and y-2 to y+1, and leaves from +(1, 1), as captures put Graardor's
+        ['centre, four tiles wide,', 'centre_4', 1, 1],
+    ] as const)("launches a big NPC's projectile from its %s tile", async (_origin, shooterKey, inX, inY) => {
         const shooter = await scene.world.spawnNpc(
-            `rs:harness_shooter_${origin}`,
+            `rs:harness_shooter_${shooterKey}`,
             new Position(PLAYER.x + 6, PLAYER.y - 2, 0),
             'WEST',
             0,

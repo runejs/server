@@ -2,7 +2,7 @@ import { NpcDefinition } from '@engine/cache/npc-codec';
 import { type CacheRef, type RefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 
 /**
- * An NPC config's `cache` block: what the client is told of the NPC, as data (MODS-PLAN.md, M2), in place of the 435
+ * An NPC config's `cache` block: what the client is told of the NPC, as data (docs/MODS.md#config), in place of the 435
  * cache's file. Every field is optional, as in the file: one the block leaves out is one the client defaults.
  * Transforms name the NPCs they turn into by key; models and animations are a 435 one's number or a key (cache-refs).
  */

@@ -51,6 +51,9 @@ import { logger } from '@runejs/common';
 import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
 import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
+import { MusicPlaces, MusicPlacesFileSchema, loadMusicPlaces } from '@engine/world/sound/music-places';
+import { JingleEvents, JinglesFileSchema, namedGameJingles } from '@engine/world/sound/jingles';
+import type { Position } from '@engine/world/position';
 import type { LandscapeObject, NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { serverConfig } from '@server/game/game-server';
@@ -289,13 +292,13 @@ export let modScenery: LandscapeObject[] = [];
 /** The mods' overlays on the game's bosses, by boss key: what plays through the fight and as it falls. */
 export let bossOverlays = new Map<string, BossOverlay>();
 
-/** The registries of models, frame groups, framemaps, sequences, songs and jingles (MODS-PLAN.md 4.1). */
+/** The registries of models, frame groups, framemaps, sequences, songs and jingles (docs/MODS.md#numbering). */
 export let kindRegistries: Record<CacheKind, KindRegistry>;
 /** Every mod's raw cache files, numbered and their references rewritten: what the build writes for them. */
 export let modCacheGroups: ModCacheGroups = emptyModCacheGroups();
 /**
  * The source number a mod's numbers.json gives one of its NPCs, objects or items: the registries keep it where it is
- * free (MODS-PLAN.md 4.1), as they do for the raw kinds.
+ * free (docs/MODS.md#numbering), as they do for the raw kinds.
  */
 /** Resolves a config's model, sequence, varbit or varp references (cache-refs), once the kinds are numbered. */
 let cacheRef: RefResolver = nativeRefsOnly;
@@ -338,6 +341,10 @@ export let xteaRegions: { [key: number]: XteaRegion };
 export let newPlayerKit: NewPlayerKit = emptyKit();
 
 export const musicRegionMap = new Map<number, number>();
+/** Which jingle plays when: a level gained, a quest completed, a death. */
+export let jingleEvents = JingleEvents.none();
+/** What plays where: music areas, a region's floors, then regions. */
+export let musicPlaces = new MusicPlaces(musicRegionMap, [], []);
 export const widgets: { [key: string]: any } = require('../../../data/config/widgets.json');
 
 export async function loadCoreConfigurations(): Promise<void> {
@@ -374,7 +381,7 @@ export function saveItemRegistryIfDirty(): void {
 export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
-    // The mods first: which load and in what order, or why the server refuses to start (MODS-PLAN.md).
+    // The mods first: which load and in what order, or why the server refuses to start (docs/MODS.md#loading).
     activeMods = loadMods(
         serverConfig?.modsDir || DEFAULT_MODS_DIR,
         serverConfig?.mods,
@@ -385,7 +392,7 @@ export async function loadGameConfigurations(): Promise<void> {
         logger.info(`Mods, in load order: ${activeMods.map(mod => `${mod.namespace} ${mod.manifest.version}`).join(', ')}.`);
     }
 
-    // Mods' raw cache files, numbered by the kinds' registries (MODS-PLAN.md 4.1 - 4.5)
+    // Mods' raw cache files, numbered by the kinds' registries (docs/MODS.md#cache)
     kindRegistries = Object.fromEntries(
         (Object.keys(CACHE_KINDS) as CacheKind[]).map(kind => [
             kind,
@@ -452,12 +459,15 @@ export async function loadGameConfigurations(): Promise<void> {
     npcSpawns = await loadNpcSpawnConfigurations(dataPath('config', 'npc-spawns'));
     musicRegions = await loadMusicRegionConfigurations();
     musicRegions.forEach(song => song.regionIds.forEach(region => musicRegionMap.set(region, song.songId)));
+    const jingles = JinglesFileSchema.parse(JSON.parse(readFileSync(dataPath('config', 'music', 'jingles.json'), 'utf8')));
     songRegistry = new SongRegistry(
         musicRegions,
         [...loadAddedSongs(dataPath('music')), ...modCacheGroups.songs],
         dataPath('music'),
         serverConfig?.cacheDir || 'cache',
+        namedGameJingles(jingles),
     );
+    jingleEvents = JingleEvents.load(jingles, key => songRegistry.find(key));
     itemSpawns = await loadItemSpawnConfigurations(dataPath('config', 'item-spawns'));
 
     shopMap = await loadShopConfigurations(dataPath('config', 'shops'));
@@ -490,6 +500,15 @@ export async function loadGameConfigurations(): Promise<void> {
     const overlays = loadBossOverlays(modSources(activeMods, 'bosses'), key => songRegistry.find(key));
     bossOverlays = overlays.overlays;
     problems.push(...overlays.problems);
+    // Songs for a region's floors and for areas inside regions, the game's then the mods'
+    const places = loadMusicPlaces(
+        MusicPlacesFileSchema.parse(JSON.parse(readFileSync(dataPath('config', 'music', 'musicAreas.json'), 'utf8'))),
+        modSources(activeMods, 'music-areas'),
+        key => songRegistry.find(key),
+        musicRegionMap,
+    );
+    musicPlaces = places.places;
+    problems.push(...places.problems);
     if (problems.length) {
         throw new ModError(problems);
     }
@@ -520,7 +539,7 @@ export async function loadGameConfigurations(): Promise<void> {
         throw new ModError(areaProblems);
     }
 
-    // The mods' map squares (MODS-PLAN.md 4.4, M5): owned by one mod each, a 435 one only by an override, their
+    // The mods' map squares (docs/MODS.md#map-squares): owned by one mod each, a 435 one only by an override, their
     // objects renumbered now the objects have ids. The client is sent zero keys for them: they are not encrypted.
     const nativeSquares = new Set(
         [
@@ -678,6 +697,9 @@ export const findMusicTrackByButtonId = (buttonId: number): MusicTrack | null =>
     return musicRegions.find(track => track.musicTabButtonId === buttonId) || null;
 };
 
-export const findSongIdByRegionId = (regionId: number): number | null => {
-    return musicRegionMap.get(regionId) || null;
-};
+/** The song that plays on a tile: its music area's, its region's floor's or its region's. */
+export const findSongIdAt = (position: Position): number | null => musicPlaces.songIdAt(position);
+
+/** A song by id: the game's, or one added to the cache. */
+export const findSongById = (id: number): Song | null =>
+    songRegistry.songs().find(song => song.archive === 'song' && song.id === id) ?? null;

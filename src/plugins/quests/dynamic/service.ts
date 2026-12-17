@@ -11,7 +11,7 @@ import { type Finding, type QuestCatalog, validateQuest, validateWorld } from '.
 
 /**
  * The quest service: the frontiers players have reached, the beats game masters stage for them, and the keeper's
- * merges into canon. See RuneJS/DYNAMIC-QUESTS-PLAN.md section 4.
+ * merges into canon. See docs/DYNAMIC-QUESTS.md#the-quest-service.
  *
  * Canon is the quest directory under `data/quests/dynamic`. Staged beats live under the staging root, one folder
  * per quest and player: a staged beat plays for the player it was written for at once, and for everyone else once

@@ -86,12 +86,21 @@ export interface NpcWeaponRequirement {
 /** A shot's graphics: the one over the NPC as it shoots and the one that flies, spot anims by number or key. */
 export interface NpcProjectileRef {
     launch?: CacheRef;
-    travel: CacheRef;
+    /** The graphic that flies; a spell's own when the attack casts one. */
+    travel?: CacheRef;
     /**
      * How it flies: a profile's key (`arrow`, `thrown`, `spell`, `dragonfire`) or every value of one
      * (projectile-profiles.ts, which also says how each maps onto the 435 packet). The attack's default when unset.
      */
     profile?: string | ProjectileProfileConfig;
+}
+
+/** A rectangle of tiles on the NPC's level: an area attack's room. */
+export interface NpcAttackArea {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
 }
 
 export interface NpcAttackServerConfig {
@@ -104,16 +113,25 @@ export interface NpcAttackServerConfig {
     impact?: CacheRef;
     /** How high over the target's feet the impact plays: 0 for one on the ground (Graardor's ice), a body's height by default. */
     impact_height?: number;
+    /** The graphic on the target when the attack misses (85, the splash), where `impact` plays on a hit. */
+    miss_impact?: CacheRef;
+    /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock). */
+    miss_sound?: number;
     ammunition?: string;
     animation?: number;
     weight?: number;
-    /** A ranged or magic attack that lands on every player within this many tiles of the NPC, as Graardor's smash. */
-    area?: number;
     /**
-     * The attack's own max hit: a ranged attack's replaces what its ranged level and bonus make; a magic attack
-     * without a spell (its graphics not in the cache yet) hits up to it, with no graphics.
+     * A ranged or magic attack that lands on every player within this many tiles of the NPC, or within a rectangle
+     * of tiles on its level (Graardor's smash, on everyone in his room).
+     */
+    area?: number | NpcAttackArea;
+    /**
+     * The attack's own max hit: a ranged attack's replaces what its ranged level and bonus make, a spell's what the
+     * spell's is; a magic attack without a spell hits up to it.
      */
     max_hit?: number;
+    /** The least a successful hit does (Graardor's smash, 15 to 35): damage is rolled evenly between the two. */
+    min_hit?: number;
 }
 
 export interface NpcAttackConfig {
@@ -121,14 +139,17 @@ export interface NpcAttackConfig {
     attackType: AttackType;
     attackRange: number;
     spell?: string;
-    projectile?: { launch?: number; travel: number; profile?: ProjectileProfile };
+    projectile?: { launch?: number; travel?: number; profile?: ProjectileProfile };
     impact?: number;
     impactHeight?: number;
+    missImpact?: number;
+    missSound?: number;
     ammunition?: string;
     animation?: number;
     weight: number;
-    area?: number;
+    area?: number | NpcAttackArea;
     maxHit?: number;
+    minHit?: number;
 }
 
 export interface NpcCombatServerConfig {
@@ -193,7 +214,7 @@ export interface NpcCombatConfig {
     maxRange?: number;
     retaliates: boolean;
     deathTicks?: number;
-    projectile?: { launch?: number; travel: number; profile?: ProjectileProfile };
+    projectile?: { launch?: number; travel?: number; profile?: ProjectileProfile };
     projectileOrigin: ProjectileOrigin;
     ammunition?: string;
     spell?: string;
@@ -213,7 +234,7 @@ export interface NpcCombatConfig {
 
 export interface NpcServerConfig {
     extends?: string | string[];
-    /** What the client is told of this NPC (MODS-PLAN.md, M2): it owns an id, from the NPC registry. */
+    /** What the client is told of this NPC (docs/MODS.md#config): it owns an id, from the NPC registry. */
     cache?: NpcCacheBlock;
     /** Instead of a cache block: this NPC *is* the one with that key (same id, same look), with server facts of its own. */
     as?: string;
@@ -272,10 +293,10 @@ const resolveProjectile = (
     projectile: NpcProjectileRef | undefined,
     ref: RefResolver,
     where: string,
-): { launch?: number; travel: number; profile?: ProjectileProfile } | undefined =>
+): { launch?: number; travel?: number; profile?: ProjectileProfile } | undefined =>
     projectile && {
         ...(projectile.launch !== undefined ? { launch: ref('spotanims', projectile.launch, `${where}'s launch graphic`) } : {}),
-        travel: ref('spotanims', projectile.travel, `${where}'s projectile`),
+        ...(projectile.travel !== undefined ? { travel: ref('spotanims', projectile.travel, `${where}'s projectile`) } : {}),
         ...(projectile.profile !== undefined ? { profile: translateProjectileProfile(projectile.profile) } : {}),
     };
 
@@ -290,10 +311,17 @@ export const npcProjectileProblems = (key: string, combat: NpcCombatServerConfig
     if (combat.projectile_origin !== undefined && !PROJECTILE_ORIGINS.includes(combat.projectile_origin)) {
         problems.push(`${key}'s projectile_origin is "${combat.projectile_origin}"; known: ${PROJECTILE_ORIGINS.join(', ')}`);
     }
-    const projectiles = [combat.projectile, ...(combat.attacks ?? []).map(attack => attack.projectile)];
-    for (const projectile of projectiles) {
+    const projectiles = [
+        { projectile: combat.projectile, spell: combat.spell },
+        ...(combat.attacks ?? []).map(attack => ({ projectile: attack.projectile, spell: attack.spell ?? combat.spell })),
+    ];
+    for (const { projectile, spell } of projectiles) {
         if (projectile?.profile !== undefined) {
             problems.push(...projectileProfileProblems(projectile.profile, key));
+        }
+        // Only a spell brings its own graphic to fly
+        if (projectile && projectile.travel === undefined && !spell) {
+            problems.push(`${key}'s projectile names no travel graphic, and casts no spell that has one`);
         }
     }
     return problems;
@@ -317,11 +345,14 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         projectile: resolveProjectile(attack.projectile ?? base.projectile, ref, where),
         impact: attack.impact === undefined ? undefined : ref('spotanims', attack.impact, `${where}'s impact graphic`),
         impactHeight: attack.impact_height,
+        missImpact: attack.miss_impact === undefined ? undefined : ref('spotanims', attack.miss_impact, `${where}'s miss graphic`),
         ammunition: attack.ammunition ?? base.ammunition,
         animation: attack.animation,
         weight: attack.weight ?? 1,
         area: attack.area,
         maxHit: attack.max_hit,
+        minHit: attack.min_hit,
+        missSound: attack.miss_sound,
     }));
 };
 
@@ -465,7 +496,7 @@ export async function loadNpcConfigurations(
     registry: NpcRegistry,
     mods: ModSource[] = [],
     ref: RefResolver = nativeRefsOnly,
-    /** A mod's NPC's source number, kept where free (MODS-PLAN.md 4.1). */
+    /** A mod's NPC's source number, kept where free (docs/MODS.md#numbering). */
     sourceNumber: (key: string) => number | undefined = () => undefined,
 ): Promise<{
     npcs: { [key: string]: NpcDetails };
@@ -504,7 +535,7 @@ export async function loadNpcConfigurations(
                 }
                 const definedProblem = mod ? definedKeyProblem(mod, key, 'its NPCs') : null;
                 // A mod's own config adds server facts to an NPC its import defines: the key twice in one mod, exactly
-                // one of the two with the cache block, is one NPC (MODS-PLAN.md, M7)
+                // one of the two with the cache block, is one NPC (docs/MODS.md#config)
                 const existing = entries.find(entry => entry.key === key);
                 const incoming = npcConfigs[key] as NpcServerConfig;
                 if (!definedProblem && existing && mod && existing.mod === mod && !!existing.config.cache !== !!incoming.cache) {

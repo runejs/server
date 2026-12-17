@@ -216,7 +216,7 @@ describe('loadNpcConfigurations', () => {
         }
     });
 
-    it("resolves an attack's graphics by key, and keeps its impact's height", async () => {
+    it("resolves an attack's graphics by key, and keeps its impact's height, its room and its hits", async () => {
         const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-graphics-'));
         try {
             const spotanims = new KindRegistry('spotanims');
@@ -242,6 +242,10 @@ describe('loadNpcConfigurations', () => {
                                     projectile: { launch: 'rs:spotanim/24', travel: 'gwd:general_graardor_projectile' },
                                     impact: 'gwd:general_graardor_impact',
                                     impact_height: 0,
+                                    miss_impact: 85,
+                                    area: { x: 2864, y: 5351, width: 14, height: 23 },
+                                    min_hit: 15,
+                                    max_hit: 35,
                                 },
                             ],
                         },
@@ -252,7 +256,15 @@ describe('loadNpcConfigurations', () => {
             const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref);
             const [melee, smash] = npcs['gwd:general_graardor'].combat!.attacks;
             expect(melee.impactHeight).toBeUndefined();
-            expect(smash).toMatchObject({ projectile: { launch: 24, travel: 1202 }, impact: 1203, impactHeight: 0 });
+            expect(smash).toMatchObject({
+                projectile: { launch: 24, travel: 1202 },
+                impact: 1203,
+                impactHeight: 0,
+                missImpact: 85,
+                area: { x: 2864, y: 5351, width: 14, height: 23 },
+                minHit: 15,
+                maxHit: 35,
+            });
         } finally {
             rmSync(modDir, { recursive: true, force: true });
         }
