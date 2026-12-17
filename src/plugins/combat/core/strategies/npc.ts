@@ -75,6 +75,9 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
             }
         };
     }
+    if (attack.impact !== undefined) {
+        target.playGraphics({ id: attack.impact, delay: delay * 30, height: IMPACT_HEIGHT });
+    }
     queueHit(target, hit);
     showBlock(target, delay * 30 + BLOCK_DELAY);
 };
@@ -93,10 +96,26 @@ const IMPACT_HEIGHT = 124;
 const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const spell = attack.spell ? spellByKey(attack.spell) : undefined;
     if (!spell) {
-        // A caster whose spell's graphics the cache does not have yet: a plain magic hit of up to its max hit
+        // A caster of its own, no spell of the player's book (Steelwill's sonic blast): its own graphics, if it has
+        // them, and a magic hit of up to its max hit, splashing when it misses
         if (attack.maxHit !== undefined) {
-            const delay = magicHitDelay(distanceToFootprint(npc, target));
-            queueHit(target, await resolveSwing(npc, target, npcMagicRoll(npc, attack.maxHit), 'magic', delay));
+            const distance = distanceToFootprint(npc, target);
+            const delay = magicHitDelay(distance);
+            if (attack.projectile?.launch !== undefined) {
+                npc.playGraphics({ id: attack.projectile.launch, delay: 0, height: CAST_HEIGHT });
+            }
+            if (attack.projectile) {
+                fireProjectile(npc, target, attack.projectile.travel, distance);
+            }
+            const hit = await resolveSwing(npc, target, npcMagicRoll(npc, attack.maxHit), 'magic', delay);
+            const graphic = hit.accurate ? attack.impact : SPLASH_GRAPHIC;
+            if (graphic !== undefined) {
+                target.playGraphics({ id: graphic, delay: delay * 30, height: hit.accurate ? IMPACT_HEIGHT : CAST_HEIGHT });
+            }
+            if (!hit.accurate) {
+                hit.splat = false;
+            }
+            queueHit(target, hit);
         }
         return;
     }

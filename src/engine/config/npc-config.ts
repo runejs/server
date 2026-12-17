@@ -75,12 +75,20 @@ export interface NpcWeaponRequirement {
  * `attack_range`, `spell`, `projectile` and `ammunition` say for an NPC with one way, an `animation` of its own
  * (the NPC's attack animations otherwise), and a `weight` among the others that can reach (1 when unset).
  */
+/** A shot's graphics: the one over the NPC as it shoots and the one that flies, spot anims by number or key. */
+export interface NpcProjectileRef {
+    launch?: CacheRef;
+    travel: CacheRef;
+}
+
 export interface NpcAttackServerConfig {
     type: CombatType;
     attack_type?: AttackType;
     attack_range?: number;
     spell?: string;
-    projectile?: { launch?: number; travel: number };
+    projectile?: NpcProjectileRef;
+    /** The graphic on the target as the attack lands (a spot anim by number or key). */
+    impact?: CacheRef;
     ammunition?: string;
     animation?: number;
     weight?: number;
@@ -99,6 +107,7 @@ export interface NpcAttackConfig {
     attackRange: number;
     spell?: string;
     projectile?: { launch?: number; travel: number };
+    impact?: number;
     ammunition?: string;
     animation?: number;
     weight: number;
@@ -123,7 +132,7 @@ export interface NpcCombatServerConfig {
     // How many ticks the death animation is given before the NPC is removed
     death_ticks?: number;
     // A ranged NPC's graphics: the one over its head as it shoots, and the one that flies
-    projectile?: { launch?: number; travel: number };
+    projectile?: NpcProjectileRef;
     // The item key of what a ranged NPC shoots, for the odd one to fall at its target's feet
     ammunition?: string;
     // The key of the combat spell a magic NPC casts, from data/config/combat-spells.json
@@ -234,7 +243,18 @@ export class NpcDetails extends NpcConfig {
 /**
  * The ways an NPC attacks: its list, each entry filled from the combat block where it says nothing, or its one way.
  */
-const translateNpcAttacks = (combat: NpcCombatServerConfig): NpcAttackConfig[] => {
+/** A projectile's spot anims resolved (cache-refs). */
+const resolveProjectile = (
+    projectile: NpcProjectileRef | undefined,
+    ref: RefResolver,
+    where: string,
+): { launch?: number; travel: number } | undefined =>
+    projectile && {
+        ...(projectile.launch !== undefined ? { launch: ref('spotanims', projectile.launch, `${where}'s launch graphic`) } : {}),
+        travel: ref('spotanims', projectile.travel, `${where}'s projectile`),
+    };
+
+const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, where: string): NpcAttackConfig[] => {
     const base: NpcAttackServerConfig = {
         type: combat.type ?? 'melee',
         attack_type: combat.attack_type,
@@ -249,7 +269,8 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig): NpcAttackConfig[] =
             attack.attack_type ?? (attack.type === 'magic' ? 'magic' : attack.type === 'ranged' ? 'ranged' : (base.attack_type ?? 'crush')),
         attackRange: attack.attack_range ?? (attack.type === base.type ? (base.attack_range ?? 1) : 1),
         spell: attack.spell ?? base.spell,
-        projectile: attack.projectile ?? base.projectile,
+        projectile: resolveProjectile(attack.projectile ?? base.projectile, ref, where),
+        impact: attack.impact === undefined ? undefined : ref('spotanims', attack.impact, `${where}'s impact graphic`),
         ammunition: attack.ammunition ?? base.ammunition,
         animation: attack.animation,
         weight: attack.weight ?? 1,
@@ -315,7 +336,7 @@ export function translateNpcServerConfig(
                   maxRange: config.combat.max_range,
                   retaliates: config.combat.retaliates ?? true,
                   deathTicks: config.combat.death_ticks,
-                  projectile: config.combat.projectile,
+                  projectile: resolveProjectile(config.combat.projectile, ref, npcKey ?? 'An NPC'),
                   ammunition: config.combat.ammunition,
                   spell: config.combat.spell,
                   retreatHitpoints: config.combat.retreat_hitpoints,
@@ -326,7 +347,7 @@ export function translateNpcServerConfig(
                   demon: config.combat.demon ?? false,
                   undead: config.combat.undead ?? false,
                   dragonfire: config.combat.dragonfire,
-                  attacks: translateNpcAttacks(config.combat),
+                  attacks: translateNpcAttacks(config.combat, ref, npcKey ?? 'An NPC'),
                   peacefulToWearers: config.combat.peaceful_to_wearers,
               }
             : undefined,
