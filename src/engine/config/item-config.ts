@@ -65,7 +65,21 @@ export const equipmentIndex = (equipmentSlot: EquipmentSlot): number => equipmen
 export const getEquipmentSlot = (index: number): EquipmentSlot =>
     Object.keys(equipmentIndices).find(key => equipmentIndices[key] === index) as EquipmentSlot;
 
-export type EquipmentType = 'hat' | 'helmet' | 'torso' | 'full_top' | 'one_handed' | 'two_handed';
+/**
+ * How an item is worn, where its slot has more than one way. Head items hide some of the wearer's own head: a `hat`
+ * nothing, a `medium_helmet` the hair, a `helmet` hair and beard, a `mask` the beard (the cache says which, as the
+ * hair and jaw slots an item takes). Torso: a `full_top` hides the arms. Main hand: a `two_handed` weapon takes the shield.
+ */
+export type EquipmentType = 'hat' | 'medium_helmet' | 'helmet' | 'mask' | 'torso' | 'full_top' | 'one_handed' | 'two_handed';
+
+/** What of the wearer's own head shows under a head item of `type` (none: nothing worn). */
+export const headShows = (worn: boolean, type: EquipmentType | undefined): { hair: boolean; beard: boolean } => {
+    if (!worn) {
+        return { hair: true, beard: true };
+    }
+    // An item of no type is read as a medium helmet, as it always was: hair hidden, beard shown
+    return { hair: type === 'hat' || type === 'mask', beard: type !== 'helmet' && type !== 'mask' };
+};
 
 export interface ItemRequirements {
     skills?: { [key: string]: number };

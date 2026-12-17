@@ -919,6 +919,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "mask",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5436,6 +5437,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Myre_snelm"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:blood_n_tar_snelm": {
@@ -5506,6 +5510,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Blood'n'tar_snelm"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:ochre_snelm": {
@@ -5576,6 +5583,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Ochre_snelm"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:bruise_blue_snelm": {
@@ -5646,6 +5656,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Bruise_blue_snelm"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:broken_bark_snelm": {
@@ -5721,6 +5734,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5796,6 +5810,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Pointed_myre_snelm"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:blood_n_tar_snelm:3339": {
@@ -5858,6 +5875,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Pointed_blood'n'tar_snelm"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:ochre_snelm:3341": {
@@ -5920,6 +5940,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Pointed_ochre_snelm"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:bruise_blue_snelm:3343": {
@@ -5982,6 +6005,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Pointed_bruise_blue_snelm"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:blamish_myre_shell": {
@@ -6558,6 +6584,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "magic": 40,

@@ -1926,7 +1926,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "hat"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "Decorative_helm_(red)"
@@ -2594,6 +2594,9 @@
         "weight": 0.453,
         "metadata": {
             "wikiId": "Mystic_hat"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:mystic_robe_top": {
@@ -2841,6 +2844,9 @@
         ],
         "metadata": {
             "wikiId": "Mystic_hat_(dark)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:mystic_robe_top:4101": {
@@ -3152,6 +3158,9 @@
         ],
         "metadata": {
             "wikiId": "Mystic_hat_(light)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:mystic_robe_top:4111": {
@@ -8277,6 +8286,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,

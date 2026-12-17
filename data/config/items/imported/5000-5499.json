@@ -194,6 +194,9 @@
         "weight": 0.907,
         "metadata": {
             "wikiId": "Mining_helmet"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:mining_helmet:5014": {
@@ -246,6 +249,9 @@
         "weight": 0.907,
         "metadata": {
             "wikiId": "Mining_helmet"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:bone_spear": {

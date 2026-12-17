@@ -185,7 +185,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
