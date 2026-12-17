@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, relative } from 'path';
 import { decodeSequenceFile } from '@engine/cache/sequence-codec';
@@ -96,6 +96,22 @@ describeWithSource('the importer, from OSRS 26', () => {
             ]);
         } finally {
             rmSync(dir, { recursive: true, force: true });
+        }
+    }, 120_000);
+
+    it('writes and checks a mod in a folder of its own, wherever it is (a clone of its repository)', () => {
+        const parent = mkdtempSync(join(tmpdir(), 'import-e-'));
+        const clone = join(parent, 'runejs-godwars-dungeon-plugin');
+        try {
+            const { files } = runImport({ ...options(join(parent, 'unused')), modDir: clone }, true);
+            expect(existsSync(join(clone, 'imported.json'))).toBe(true);
+            expect(existsSync(join(parent, 'unused'))).toBe(false);
+            expect(checkImport(clone, files)).toEqual([]);
+            // A second import there keeps its keys and its bytes
+            const again = runImport({ ...options(join(parent, 'unused')), modDir: clone }, true);
+            expect(checkImport(clone, again.files)).toEqual([]);
+        } finally {
+            rmSync(parent, { recursive: true, force: true });
         }
     }, 120_000);
 
