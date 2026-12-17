@@ -38,11 +38,9 @@ export const maxHit = (effectiveStrength: number, strengthBonus: number): number
     Math.floor(0.5 + (effectiveStrength * (strengthBonus + 64)) / 640);
 
 /**
- * How many ticks after the swing a hit lands. Melee is immediate; a projectile takes longer the further it flies.
+ * How many ticks after the swing a melee hit lands: none. A projectile's hit lands as it flies (projectiles.ts).
  */
 export const meleeHitDelay = (): number => 0;
-export const rangedHitDelay = (distance: number): number => 1 + Math.floor((3 + distance) / 6);
-export const magicHitDelay = (distance: number): number => 1 + Math.floor((1 + distance) / 3);
 
 /**
  * Multiplies a list of modifiers together; an empty list changes nothing.

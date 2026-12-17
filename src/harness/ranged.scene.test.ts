@@ -1,4 +1,4 @@
-import { rangedHitDelay } from '@plugins/combat/core/formulas';
+import { ARROW, flightCycles, flightTicks } from '@plugins/combat/core/projectiles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -77,7 +77,7 @@ describe('shooting a goblin with a shortbow', () => {
         const firstShot = Number(shots()[0].tick);
         const firstHit = of('npc.hit')[0];
         expect(firstHit).toBeDefined();
-        expect(Number(firstHit.tick)).toBe(firstShot + rangedHitDelay(DISTANCE));
+        expect(Number(firstHit.tick)).toBe(firstShot + flightTicks(flightCycles(ARROW, DISTANCE)));
     });
 
     it('shoots at the bow speed', () => {
@@ -154,10 +154,11 @@ describe.each([
  * Thrown: darts are their own ammunition, thrown one a turn at their own speed until the last, which ends the
  * fight with a word.
  */
-describe('throwing darts at a goblin', () => {
+describe('throwing darts at a guard', () => {
     const SEED = 23;
     const PLAYER = { x: 3222, y: 3218 };
-    const GOBLIN_TILE = { x: 3222, y: 3221 };
+    // A guard: twenty-two hitpoints outlast four darts, where a goblin's five fall to the third
+    const GUARD_TILE = { x: 3222, y: 3221 };
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -169,14 +170,14 @@ describe('throwing darts at a goblin', () => {
             at: PLAYER,
             skills: { ranged: 30 },
             equipment: { main_hand: { itemId: BRONZE_DART, amount: DARTS } },
-            // Or the goblin's blows would have the empty-handed player punching it, and the fight would go on
+            // Or the guard's blows would have the empty-handed player punching it, and the fight would go on
             settings: { autoRetaliateEnabled: false },
         });
-        await scene.spawnNpc('rs:goblin', GOBLIN_TILE);
+        await scene.spawnNpc('rs:guard', GUARD_TILE);
         const begun = await scene.begin();
         player = begun.player;
-        const goblin = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin');
-        await player.click(goblin!.ref, 'Attack');
+        const guard = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === 'Guard');
+        await player.click(guard!.ref, 'Attack');
         fight = (await begun.time.advance(20)).observations;
     }, 180_000);
 

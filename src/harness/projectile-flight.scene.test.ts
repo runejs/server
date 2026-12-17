@@ -5,7 +5,9 @@ import type { Npc } from '@engine/world/actor/npc';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import { Position } from '@engine/world/position';
-import { fireProjectile } from '@plugins/combat/core/projectiles';
+import { ARROW, type ProjectileProfile, SPELL, THROWN, fireProjectile, spellProfile } from '@plugins/combat/core/projectiles';
+import { spellByKey } from '@plugins/combat/core/spells';
+import { magic } from '@plugins/combat/core/strategies/magic';
 import type { PlayerChannel, ProjectileView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -25,6 +27,8 @@ const BRONZE_ARROW_TRAVEL = 10;
 const WIND_STRIKE_TRAVEL = 91;
 const SHORTBOW = 841;
 const BRONZE_ARROW = 882;
+const AIR_RUNE = 556;
+const MIND_RUNE = 558;
 
 describeWithProjectiles('a projectile, as the client flies it', () => {
     const PLAYER = { x: 3222, y: 3218 };
@@ -100,7 +104,7 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
         ['north-west', -3, 5],
     ])("lands an NPC's projectile on the player from the %s", async (_direction, dx, dy) => {
         const npc = await spawn(dx, dy);
-        fireProjectile(npc, me(), BRONZE_ARROW_TRAVEL, Math.max(Math.abs(dx), Math.abs(dy)));
+        fireProjectile(npc, me(), BRONZE_ARROW_TRAVEL, Math.max(Math.abs(dx), Math.abs(dy)), THROWN);
         const flights = await follow(4);
         npc.despawn();
         expect(flights).toHaveLength(1);
@@ -113,7 +117,8 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
 
     it('follows a player who steps aside while it flies', async () => {
         const npc = await spawn(5, 2);
-        fireProjectile(npc, me(), BRONZE_ARROW_TRAVEL, 5);
+        // An arrow's flight (71 cycles at five tiles), long enough to still be flying when the player moves
+        fireProjectile(npc, me(), BRONZE_ARROW_TRAVEL, 5, ARROW);
         // The flight's first tick: launched, then the player moves a tile west before it lands
         const early = await follow(2);
         me().teleport(new Position(PLAYER.x - 1, PLAYER.y, 0));
@@ -144,6 +149,65 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
         }
         target.despawn();
         await time.advance(2);
+    });
+
+    /** A man four tiles east shoots at the player with the profile; the flight as the client draws it. */
+    const flightOf = async (profile: ProjectileProfile): Promise<{ flight: ProjectileView[]; from: { x: number; y: number } }> => {
+        const npc = await spawn(4, 0);
+        const from = { x: npc.position.x + 0.5, y: npc.position.y + 0.5 };
+        fireProjectile(npc, me(), BRONZE_ARROW_TRAVEL, 4, profile);
+        const [flight] = await follow(4);
+        npc.despawn();
+        await time.advance(1);
+        return { flight, from };
+    };
+
+    it('flies each kind of attack as its own profile says', async () => {
+        const arrow = await flightOf(ARROW);
+        const thrown = await flightOf(THROWN);
+        const strike = await flightOf(SPELL);
+        const bind = await flightOf(spellProfile('rs:bind'));
+        // Each comes down when its profile says: length and five or ten cycles a tile after it leaves
+        for (const [shot, profile] of [
+            [arrow, ARROW],
+            [thrown, THROWN],
+            [strike, SPELL],
+            [bind, spellProfile('rs:bind')],
+        ] as const) {
+            expect(Math.abs(shot.flight.length - (profile.length + 4 * profile.step))).toBeLessThanOrEqual(2);
+        }
+        // An arrow leaves from its shooter, a spell half a tile out along its line
+        const leftFrom = (shot: typeof arrow) => Math.hypot(shot.flight[0].x - shot.from.x, shot.flight[0].y - shot.from.y);
+        expect(leftFrom(arrow)).toBeLessThan(0.35);
+        expect(leftFrom(strike)).toBeGreaterThan(0.45);
+        // A binding spell comes down to the ground, a strike at the body: 31 × 4 client units apart
+        const landedAt = (shot: typeof arrow) => shot.flight[shot.flight.length - 1].height;
+        expect(Math.abs(Math.abs(landedAt(bind) - landedAt(strike)) - 31 * 4)).toBeLessThanOrEqual(16);
+    });
+
+    it("shows a spell's impact as its projectile lands", async () => {
+        const target = await spawn(4, 0);
+        const caster = me();
+        caster.skills.setLevel('magic', 50);
+        caster.inventory.add({ itemId: AIR_RUNE, amount: 10 });
+        caster.inventory.add({ itemId: MIND_RUNE, amount: 10 });
+        // What the server tells the client to play on the target, and how many cycles from now
+        const impacts: number[] = [];
+        const play = target.playGraphics.bind(target);
+        target.playGraphics = graphic => {
+            impacts.push(typeof graphic === 'number' ? 0 : (graphic.delay ?? 0));
+            play(graphic);
+        };
+        void magic(spellByKey('rs:wind_strike')!).perform(caster, target);
+        const flights = await follow(5);
+        target.despawn();
+        await time.advance(2);
+        const strike = flights.find(flight => flight[0].graphic === WIND_STRIKE_TRAVEL);
+        expect(strike).toBeDefined();
+        // The impact, a hit or a splash, starts on the cycle the projectile comes down: after the spell's launch
+        // delay and the flight the client drew
+        expect(impacts).toHaveLength(1);
+        expect(Math.abs(impacts[0] - (SPELL.delay + strike!.length))).toBeLessThanOrEqual(2);
     });
 
     it("lands a cutscene's projectile on the player it names, and on the tile it names", async () => {
