@@ -10,10 +10,6 @@ export const objectIds = {
         stile: 12982,
         fenceNearKharidCows: 9300,
     },
-    ladders: {
-        taverlyDungeonOverworld: 1759,
-        taverlyDungeonUnderground: 1755,
-    },
     brokenCart: 306,
     brokenCartWheel: 327,
     burntChest: 6420,
