@@ -180,5 +180,100 @@
                 ]
             }
         }
+    },
+    "skillChoice": {
+        "widgetId": 134,
+        "selectionVarp": 261,
+        "confirm": 25,
+        "skills": [
+            {
+                "skill": "attack",
+                "button": 3
+            },
+            {
+                "skill": "strength",
+                "button": 4
+            },
+            {
+                "skill": "ranged",
+                "button": 5
+            },
+            {
+                "skill": "magic",
+                "button": 6
+            },
+            {
+                "skill": "defence",
+                "button": 7
+            },
+            {
+                "skill": "hitpoints",
+                "button": 8
+            },
+            {
+                "skill": "prayer",
+                "button": 9
+            },
+            {
+                "skill": "agility",
+                "button": 10
+            },
+            {
+                "skill": "herblore",
+                "button": 11
+            },
+            {
+                "skill": "thieving",
+                "button": 12
+            },
+            {
+                "skill": "crafting",
+                "button": 13
+            },
+            {
+                "skill": "runecrafting",
+                "button": 14
+            },
+            {
+                "skill": "mining",
+                "button": 15
+            },
+            {
+                "skill": "smithing",
+                "button": 16
+            },
+            {
+                "skill": "fishing",
+                "button": 17
+            },
+            {
+                "skill": "cooking",
+                "button": 18
+            },
+            {
+                "skill": "firemaking",
+                "button": 19
+            },
+            {
+                "skill": "woodcutting",
+                "button": 20
+            },
+            {
+                "skill": "fletching",
+                "button": 21
+            },
+            {
+                "skill": "slayer",
+                "button": 22
+            },
+            {
+                "skill": "farming",
+                "button": 23
+            },
+            {
+                "skill": "construction",
+                "button": 24
+            }
+        ]
     }
 }
