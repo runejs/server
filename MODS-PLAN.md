@@ -341,7 +341,6 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M5 (built) | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
 | M6 (built) | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
 | M7 (built) | The GWD slice | section 6's scene |
-| M8 (backlog) | New sound effects as a mod kind: sounds the 435 cache lacks (GWD's own, 3838-3889). Sounds it has play by id already: OSRS's old ids are the 435's, byte for byte (checked for every GWD capture) | first: whether OSRS's synth format is 435's (so the import is a copy) or not (a conversion); then a mod's new sound played in a scene |
 
 **The data file budget** (coordinator, 2026-12-16): the client refuses a main_file_cache.dat2 over 52,428,800 bytes
 (Signlink), and the build refuses to write one (since the soundbank). With the operator's soundbank (35 groups) the
@@ -588,19 +587,9 @@ ones, everything else period.
   stronghold's hammer door; the dungeon multi-way, Graardor and his sergeants aggressive across his room (a radius of
   15). `mods/gwd/README.md` says what is ours.
 - **Not as OSRS has it, and why**: the hole stands nine tiles west of OSRS's spot, where the 435's map is rock; the
-  followers stand on tiles chosen from the map (the 2007 spawn list is not in the cache); the two level-12 goblins
-  both have the ordinary stats; sergeants respawn on their own after 150 ticks (ours).
-- **From live captures** (rune-js-research's GWD-RESEARCH.md, after the slice): the sergeants' and followers'
-  animations as captured (7071 and 7073 are Steelwill's and Grimspike's own attacks, not only graphics'); Graardor's
-  smash only in melee range, on everyone in his room (an attack `area` may be a rectangle), 15 to 35 (`min_hit`), his
-  ice on himself, 160 or 85 on the player, two ticks to land (`hit_delay`), `miss_impact`; the spiritual mage's Earth
-  Wave, its max hit its own (an attack's `max_hit` over its spell's); kill count with the bosses, to 4,000, kept
-  through a logout (saved metadata); Graardor's kill count and the doors' captured texts; bodyguards back with him
-  (`World.respawnNow`); his room's reset when empty. Still stand-ins: projectile profiles and launch heights
-  (rune-js-combat's per-attack profiles, then the captured values) and GWD's own sounds (M8); the captured sounds
-  the 435 cache shares play by id (NPC spells now play their spell's sounds; an attack's `miss_sound`). Area sounds
-  had reached only half their distance (`playLocationSound` passed a radius where a square's side is taken). The live stronghold door's gong
-  animation (7214) is not in OSRS 26.
+  followers stand on tiles chosen from the map (the 2007 spawn list is not in the cache); the spiritual mage casts
+  without graphics (none of the named spot anims is its); the two level-12 goblins both have the ordinary stats (which one carries the banner is not told apart);
+  respawns the wiki does not give are 25 ticks for followers and 150 for the sergeants, as Graardor's.
 - **Opcode 27** (clip type 1, dropped from 60 objects): it changes collision only for floor decorations, and none of
   them is placed as one; nothing to do.
 - Scenes: `gwd-slice` (section 6's exit, all of it; every projectile, launch and impact of Graardor's and his
@@ -618,8 +607,7 @@ ones, everything else period.
 3. NPC numbers: native and mod NPCs share 0 - 6999 below the dynamic range, and OSRS's later NPC numbers run far past
    8191, the 13-bit limit of NPC sync, so most later imports will renumber. Enough for GWD; wider NPC ids in sync are a
    client release.
-4. Decided in M7: the kill count reuses a 435 interface (Barrows' overlay, its heads hidden); OSRS's would need
-   interfaces as a kind, not planned.
+4. Kill count overlay: reuse a 435 interface, or import OSRS's (interfaces as a kind, M8)?
 5. Mods overriding native map squares at all: allowed with `overrides` (4.4), or only additions?
 6. Decided (operator, 2026-12-16): imported Jagex content is committed with its mod, imported.json (provenance)
    too; at M6 the .gitignore entries for mods/*/cache, mods/*/imported and mods/*/imported.json go. The importer
