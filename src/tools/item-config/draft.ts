@@ -45,6 +45,7 @@ const SLOT_BY_WIKI_SLOT: Record<WikiEquipmentSlot, EquipmentSlot> = {
 const STYLE_BY_WIKI_TYPE: Partial<Record<WikiWeaponType, WeaponStyle>> = {
     '2h_sword': '2h_sword',
     axe: 'axe',
+    banner: 'banner',
     blunt: 'hammer',
     bow: 'bow',
     claw: 'claws',

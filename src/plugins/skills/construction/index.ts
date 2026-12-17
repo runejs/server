@@ -19,6 +19,9 @@ export default {
             objectIds: [15313, 15314],
             options: 'build',
             walkTo: true,
+            // The house is February 2006 content, after 2004Scape, so OSRS is the reference: its build options answer two
+            // ticks after the player walks up (96 of 96 recordings), the arrive delay on top of scenery's tick
+            scriptArriveDelay: true,
             handler: doorHotspotHandler,
         },
         {

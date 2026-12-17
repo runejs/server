@@ -124,6 +124,11 @@ const chop = async (player: Player, tree: LandscapeObject, treeData: Tree, axe: 
 /**
  * Clicking "Chop down" and using an axe on the tree both start here.
  */
+/**
+ * The tick between deciding to cut and the first swing (2004Scape's p_oploc(1) in attempt_cut_tree).
+ */
+const FIRST_SWING_DELAY_TICKS = 1;
+
 const startWoodcutting = async ({ player, object: tree }: { player: Player; object: LandscapeObject }): Promise<void> => {
     const treeData = treeFor(tree.objectId);
     if (!treeData) {
@@ -149,6 +154,17 @@ const startWoodcutting = async ({ player, object: tree }: { player: Player; obje
         return;
     }
 
+    // The first swing comes a tick after the checks: 2004Scape's attempt_cut_tree sets the skill clock and queues the
+    // op again (p_oploc(1), "gets delayed by a tick"), so the swing is two ticks after a walk ends and one when the
+    // player already stands at the tree. Live OSRS agrees: +2 after the last step in 77 of 77 recordings
+    try {
+        await player.tickQueue.requestTicks({ ticks: FIRST_SWING_DELAY_TICKS, type: QueueType.WEAK });
+    } catch {
+        return;
+    }
+    if (!stillStanding(player, tree)) {
+        return;
+    }
     player.sendMessage(treeData.tool === 'machete' ? 'You swing your machete at the jungle.' : 'You swing your axe at the tree.');
     await chop(player, tree, treeData, axe);
 };
