@@ -1,15 +1,15 @@
+import type { ItemConfig } from '@engine/cache/item-codec';
+import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import type { ItemCacheConfiguration } from '@engine/config/item-cache-config';
 import { NOTED_SUFFIX, NOTE_TEMPLATE_KEY, definitionFromCacheBlock, noteDefinition } from '@engine/config/item-cache-config';
-import { NATIVE_ITEM_COUNT, type ItemRegistry } from '@engine/config/item-registry';
-import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
-import { type ItemEdit, overlayConfig } from '@engine/config/item-edits';
+import { type ItemEdit, applyItemEdit } from '@engine/config/item-edits';
+import { type ItemRegistry, NATIVE_ITEM_COUNT } from '@engine/config/item-registry';
+import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
+import { ModError } from '@engine/mods/manifest';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
-import type { ItemConfig } from '@engine/cache/item-codec';
 import { loadConfigurationFiles } from '@runejs/common/fs';
-import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
-import { ModError } from '@engine/mods/manifest';
 import _ from 'lodash';
 
 export type WeaponStyle =
@@ -437,7 +437,7 @@ export async function loadItemConfigurations(
         if (!itemConfigurations[key]) {
             throw new Error(`An edit names ${key}, which is not an item's own entry in the configs.`);
         }
-        itemConfigurations[key] = overlayConfig(itemConfigurations[key], edit);
+        itemConfigurations[key] = applyItemEdit(itemConfigurations[key], edit);
     }
 
     const entries: ResolvedEntry[] = [];

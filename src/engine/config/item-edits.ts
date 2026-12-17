@@ -60,6 +60,69 @@ export const overlayConfig = <T>(base: T, patch: unknown): T => {
     return out as T;
 };
 
+/**
+ * An edit laid over an item's config, as the loader and `items fold-edits` lay it: the overlay, and for an edit that
+ * gives an item with no slot its first one, what equipping needs and an edit cannot name: `equippable`, and the
+ * `equipment` and slot groups.
+ */
+export const applyItemEdit = <T>(config: T, edit: ItemEdit): T => {
+    const out = overlayConfig(config, edit) as Record<string, unknown>;
+    const slot = (edit.equipment_data as { equipment_slot?: unknown } | undefined)?.equipment_slot;
+    const had = ((config as { equipment_data?: { equipment_slot?: unknown } } | undefined)?.equipment_data ?? {}).equipment_slot;
+    if (typeof slot === 'string' && had === undefined) {
+        out.equippable = true;
+        out.groups = [...new Set([...((out.groups as string[] | undefined) ?? []), 'equipment', slot])];
+    }
+    return out as T;
+};
+
+/** The slots an item can be worn in, and the equipment types each one asks for. */
+const SLOT_TYPES: Record<string, string[]> = {
+    head: ['hat', 'helmet'],
+    back: [],
+    neck: [],
+    main_hand: ['one_handed', 'two_handed'],
+    off_hand: [],
+    torso: ['torso', 'full_top'],
+    legs: [],
+    hands: [],
+    feet: [],
+    ring: [],
+    quiver: [],
+};
+/** Slots the client never draws: a ring or arrows in the quiver has no worn models to show. */
+const UNDRAWN_SLOTS = ['ring', 'quiver'];
+
+/**
+ * What is wrong with giving an item with no slot its first one. The worn models must already be in its cache block,
+ * since a live item uses existing models only and they decide where it can be worn; the type the slot asks for must be
+ * given; and it must offer Wear or Wield, or nobody could put it on.
+ */
+const firstSlotProblems = (slot: string, edit: ItemEdit, item: ItemDetails | undefined): string[] => {
+    const problems: string[] = [];
+    const types = SLOT_TYPES[slot];
+    if (!types) {
+        return [`"${slot}" is not an equipment slot (${Object.keys(SLOT_TYPES).join(', ')})`];
+    }
+    const type = (edit.equipment_data as { equipment_type?: unknown }).equipment_type;
+    if (types.length && !types.includes(type as string)) {
+        problems.push(`a ${slot} item needs an equipment_type: ${types.join(' or ')}`);
+    }
+    const wear = (edit.cache?.wear ?? {}) as { male?: number[]; female?: number[] };
+    const drawn = [
+        ...(wear.male ?? item?.definition?.model3d?.maleModels ?? []),
+        ...(wear.female ?? item?.definition?.model3d?.femaleModels ?? []),
+    ].some(model => model >= 0);
+    if (!drawn && !UNDRAWN_SLOTS.includes(slot)) {
+        problems.push(`it has no worn models in its cache block, so it cannot be worn in the ${slot} slot`);
+    }
+    const options = edit.cache?.inventory_options ?? item?.inventoryOptions ?? [];
+    if (!options.some(option => typeof option === 'string' && /^(wear|wield|equip)$/i.test(option))) {
+        problems.push('it offers no Wear or Wield option: give it one with cache.inventory_options');
+    }
+    return problems;
+};
+
 /** The models a cache block names that the cache does not have: a live item uses existing models only. */
 export const modelProblems = (cache: { model?: object; wear?: object } | undefined, modelCount: number): string[] => {
     const models = [
@@ -104,7 +167,10 @@ export const editProblems = (key: string, edit: ItemEdit, items: Record<string, 
     }
     problems.push(...modelProblems(edit.cache, modelCount));
     const slot = (edit.equipment_data as { equipment_slot?: string } | undefined)?.equipment_slot;
-    if (slot !== undefined && slot !== items[key]?.equipmentData?.equipmentSlot) {
+    const current = items[key]?.equipmentData?.equipmentSlot;
+    if (slot !== undefined && current === undefined) {
+        problems.push(...firstSlotProblems(slot, edit, items[key]));
+    } else if (slot !== undefined && slot !== current) {
         problems.push("the equipment slot cannot change: the item's worn models belong to it");
     }
     if (edit.weight !== undefined && (typeof edit.weight !== 'number' || edit.weight < 0)) {
