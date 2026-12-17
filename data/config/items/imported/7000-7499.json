@@ -131,6 +131,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -1297,6 +1298,9 @@
         "weight": 1,
         "metadata": {
             "wikiId": "Pirate_bandana_(white)"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:pirate_boots": {
@@ -1634,6 +1638,9 @@
         "weight": 1,
         "metadata": {
             "wikiId": "Pirate_bandana_(red)"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:pirate_leggings:7126": {
@@ -1787,6 +1794,9 @@
         "weight": 1,
         "metadata": {
             "wikiId": "Pirate_bandana_(blue)"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:pirate_leggings:7132": {
@@ -1944,6 +1954,9 @@
         "weight": 1,
         "metadata": {
             "wikiId": "Pirate_bandana_(brown)"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:pirate_leggings:7138": {
@@ -5203,6 +5216,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5289,6 +5303,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5375,6 +5390,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5461,6 +5477,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5547,6 +5564,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -7659,6 +7677,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "defence": 20,

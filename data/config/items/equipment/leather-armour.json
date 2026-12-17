@@ -90,7 +90,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "ranged": 1,
@@ -557,7 +557,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "ranged": 20,

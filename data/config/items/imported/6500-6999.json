@@ -1241,6 +1241,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -1317,6 +1318,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -3903,7 +3905,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "hat"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "White_med_helm"
@@ -4974,6 +4976,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -5223,6 +5226,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -9945,6 +9949,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -10091,6 +10096,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -10237,6 +10243,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -10383,6 +10390,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -12180,6 +12188,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "requirements": {
                 "skills": {
                     "magic": 50,

@@ -2224,6 +2224,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -2824,6 +2825,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "defence": 40
@@ -3058,6 +3060,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "defence": 40,
@@ -3303,6 +3306,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "defence": 40,
@@ -4351,6 +4355,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -4747,6 +4752,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -8192,6 +8198,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "requirements": {
                 "skills": {
                     "ranged": 30,
@@ -8448,6 +8455,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Tribal_mask_(poison)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:tribal_mask:6337": {
@@ -8525,6 +8535,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Tribal_mask_(disease)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:tribal_mask:6339": {
@@ -8576,6 +8589,9 @@
         "weight": 2,
         "metadata": {
             "wikiId": "Tribal_mask_(combat)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:tribal_top": {
@@ -8714,6 +8730,9 @@
         "weight": 0.907,
         "metadata": {
             "wikiId": "Villager_hat_(brown)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:villager_armband": {
@@ -8969,6 +8988,9 @@
         "weight": 0.907,
         "metadata": {
             "wikiId": "Villager_hat_(blue)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:villager_sandals:6357": {
@@ -9244,6 +9266,9 @@
         "weight": 0.907,
         "metadata": {
             "wikiId": "Villager_hat_(yellow)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:villager_sandals:6367": {
@@ -9519,6 +9544,9 @@
         "weight": 0.907,
         "metadata": {
             "wikiId": "Villager_hat_(pink)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:villager_sandals:6377": {
@@ -9708,6 +9736,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
