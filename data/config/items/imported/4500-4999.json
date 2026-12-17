@@ -2012,7 +2012,55 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A holiday gift from the Easter Bunny.",
+        "tradable": false,
+        "weight": 0.1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "basket"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": -100,
+                "slash": -100,
+                "crush": -50,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": -10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Easter_basket"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rubber_chicken": {
         "cache": {
@@ -4951,6 +4999,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Ahrim the Blighted's leather hood.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 15,
+                "slash": 13,
+                "crush": 16,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_hood"
         }
     },
     "rs:ahrims_staff": {
@@ -5006,7 +5095,62 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "Ahrim the Blighted's quarterstaff.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 12,
+                "slash": -1,
+                "crush": 65,
+                "magic": 15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 5,
+                "crush": 2,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 68,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 5
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_staff"
+        },
+        "___animations": "not yet watched"
     },
     "rs:ahrims_robetop": {
         "cache": {
@@ -5051,6 +5195,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Ahrim the Blighted's armoured robe top.",
+        "tradable": true,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "robetop"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 52,
+                "slash": 37,
+                "crush": 63,
+                "magic": 30,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robetop"
         }
     },
     "rs:ahrims_robeskirt": {
@@ -5096,6 +5282,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Ahrim the Blighted's armoured robe skirt.",
+        "tradable": true,
+        "weight": 11.339,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "robeskirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 22,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 30,
+                "crush": 36,
+                "magic": 22,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robeskirt"
         }
     },
     "rs:guthans_helm": {
@@ -5150,6 +5377,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Guthan the Infested's helm.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Guthan's_helm"
         }
     },
     "rs:guthans_platebody": {
@@ -5195,6 +5462,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Guthan the Infested's platebody armour.",
+        "tradable": true,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "platebody"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Guthan's_platebody"
         }
     },
     "rs:guthans_chainskirt": {
@@ -5244,6 +5552,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Guthan the Infested's chainskirt.",
+        "tradable": true,
+        "weight": 8.164,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "chainskirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -14,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 75,
+                "slash": 72,
+                "crush": 73,
+                "magic": -4,
+                "ranged": 82
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Guthan's_chainskirt"
         }
     },
     "rs:karils_coif": {
@@ -5310,6 +5658,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Karil the Tainted's coif.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "coif"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -1,
+                "ranged": 7
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 9,
+                "crush": 12,
+                "magic": 6,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_coif"
         }
     },
     "rs:karils_crossbow": {
@@ -5365,7 +5754,60 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "Karil the Tainted's repeating crossbow.",
+        "tradable": true,
+        "weight": 3.628,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "crossbow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 84
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_crossbow"
+        },
+        "___animations": "not yet watched"
     },
     "rs:karils_leathertop": {
         "cache": {
@@ -5422,6 +5864,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Karil the Tainted's leather body armour.",
+        "tradable": true,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "leathertop"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 30
+            },
+            "defensive_bonuses": {
+                "stab": 47,
+                "slash": 42,
+                "crush": 50,
+                "magic": 65,
+                "ranged": 57
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Karil's_leathertop"
         }
     },
     "rs:karils_leatherskirt": {
@@ -5482,6 +5966,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Karil the Tainted's leather skirt.",
+        "tradable": true,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "leatherskirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 17
+            },
+            "defensive_bonuses": {
+                "stab": 26,
+                "slash": 20,
+                "crush": 28,
+                "magic": 35,
+                "ranged": 33
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_leatherskirt"
         }
     },
     "rs:bolt_rack": {
@@ -5753,6 +6278,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Torag the Corrupted's helm.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_helm"
         }
     },
     "rs:torags_platebody": {
@@ -5798,6 +6363,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Torag the Corrupted's platebody armour.",
+        "tradable": true,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "platebody"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Torag's_platebody"
         }
     },
     "rs:torags_platelegs": {
@@ -5839,6 +6445,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Torag the Corrupted's plate leg armour.",
+        "tradable": true,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "platelegs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_platelegs"
         }
     },
     "rs:veracs_helm": {
@@ -5910,6 +6556,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Verac the Defiled's helm.",
+        "tradable": true,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": 0,
+                "ranged": 56
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_helm"
         }
     },
     "rs:veracs_brassard": {
@@ -5969,6 +6655,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Verac the Defiled's brassard.",
+        "tradable": true,
+        "weight": 4.989,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "brassard"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 81,
+                "slash": 95,
+                "crush": 85,
+                "magic": 0,
+                "ranged": 81
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Verac's_brassard"
         }
     },
     "rs:veracs_plateskirt": {
@@ -6019,6 +6746,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Verac the Defiled's plate skirt.",
+        "tradable": true,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "plateskirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": 0,
+                "ranged": 84
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_plateskirt"
         }
     },
     "rs:unnamed_4761": {
@@ -8702,6 +9469,46 @@
                     10512
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's leather hood.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 15,
+                "slash": 13,
+                "crush": 16,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_hood"
         }
     },
     "rs:ahrims_hood_75": {
@@ -8749,6 +9556,46 @@
                     10512
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's leather hood.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 15,
+                "slash": 13,
+                "crush": 16,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_hood"
         }
     },
     "rs:ahrims_hood_50": {
@@ -8796,6 +9643,46 @@
                     10512
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's leather hood.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 15,
+                "slash": 13,
+                "crush": 16,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_hood"
         }
     },
     "rs:ahrims_hood_25": {
@@ -8843,6 +9730,46 @@
                     10512
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's leather hood.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 15,
+                "slash": 13,
+                "crush": 16,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_hood"
         }
     },
     "rs:ahrims_hood_0": {
@@ -8938,7 +9865,61 @@
                     11140
                 ]
             ]
-        }
+        },
+        "examine": "Ahrim the Blighted's quarterstaff.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 12,
+                "slash": -1,
+                "crush": 65,
+                "magic": 15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 5,
+                "crush": 2,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 68,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 5
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_staff"
+        },
+        "___animations": "not yet watched"
     },
     "rs:ahrims_staff_75": {
         "cache": {
@@ -8992,7 +9973,61 @@
                     11140
                 ]
             ]
-        }
+        },
+        "examine": "Ahrim the Blighted's quarterstaff.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 12,
+                "slash": -1,
+                "crush": 65,
+                "magic": 15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 5,
+                "crush": 2,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 68,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 5
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_staff"
+        },
+        "___animations": "not yet watched"
     },
     "rs:ahrims_staff_50": {
         "cache": {
@@ -9046,7 +10081,61 @@
                     11140
                 ]
             ]
-        }
+        },
+        "examine": "Ahrim the Blighted's quarterstaff.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 12,
+                "slash": -1,
+                "crush": 65,
+                "magic": 15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 5,
+                "crush": 2,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 68,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 5
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_staff"
+        },
+        "___animations": "not yet watched"
     },
     "rs:ahrims_staff_25": {
         "cache": {
@@ -9100,7 +10189,61 @@
                     11140
                 ]
             ]
-        }
+        },
+        "examine": "Ahrim the Blighted's quarterstaff.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 12,
+                "slash": -1,
+                "crush": 65,
+                "magic": 15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 5,
+                "crush": 2,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 68,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 5
+            },
+            "weapon_info": {
+                "style": "magical_staff",
+                "animations": {
+                    "attack": {
+                        "crush": 419
+                    },
+                    "block": 420,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_staff"
+        },
+        "___animations": "not yet watched"
     },
     "rs:ahrims_staff_0": {
         "cache": {
@@ -9630,6 +10773,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's helm.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 45,
+                "slash": 48,
+                "crush": 44,
+                "magic": -1,
+                "ranged": 51
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "helmet"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_helm"
         }
     },
     "rs:dharoks_helm_75": {
@@ -9684,6 +10867,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's helm.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 45,
+                "slash": 48,
+                "crush": 44,
+                "magic": -1,
+                "ranged": 51
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "helmet"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_helm"
         }
     },
     "rs:dharoks_helm_50": {
@@ -9738,6 +10961,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's helm.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 45,
+                "slash": 48,
+                "crush": 44,
+                "magic": -1,
+                "ranged": 51
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "helmet"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_helm"
         }
     },
     "rs:dharoks_helm_25": {
@@ -9792,6 +11055,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's helm.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 45,
+                "slash": 48,
+                "crush": 44,
+                "magic": -1,
+                "ranged": 51
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "helmet"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_helm"
         }
     },
     "rs:dharoks_helm_0": {
@@ -10331,6 +11634,45 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Guthan the Infested's helm.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Guthan's_helm"
         }
     },
     "rs:guthans_helm_75": {
@@ -10384,6 +11726,45 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Guthan the Infested's helm.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Guthan's_helm"
         }
     },
     "rs:guthans_helm_50": {
@@ -10437,6 +11818,45 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Guthan the Infested's helm.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Guthan's_helm"
         }
     },
     "rs:guthans_helm_25": {
@@ -10490,6 +11910,45 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Guthan the Infested's helm.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Guthan's_helm"
         }
     },
     "rs:guthans_helm_0": {
@@ -11334,6 +12793,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's coif.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -1,
+                "ranged": 7
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 9,
+                "crush": 12,
+                "magic": 6,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_coif"
         }
     },
     "rs:karils_coif_75": {
@@ -11399,6 +12898,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's coif.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -1,
+                "ranged": 7
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 9,
+                "crush": 12,
+                "magic": 6,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_coif"
         }
     },
     "rs:karils_coif_50": {
@@ -11464,6 +13003,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's coif.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -1,
+                "ranged": 7
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 9,
+                "crush": 12,
+                "magic": 6,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_coif"
         }
     },
     "rs:karils_coif_25": {
@@ -11529,6 +13108,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's coif.",
+        "tradable": false,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -1,
+                "ranged": 7
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 9,
+                "crush": 12,
+                "magic": 6,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_coif"
         }
     },
     "rs:karils_coif_0": {
@@ -12467,6 +14086,45 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's helm.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_helm"
         }
     },
     "rs:torags_helm_75": {
@@ -12519,6 +14177,45 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's helm.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_helm"
         }
     },
     "rs:torags_helm_50": {
@@ -12571,6 +14268,45 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's helm.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_helm"
         }
     },
     "rs:torags_helm_25": {
@@ -12623,6 +14359,45 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's helm.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": -1,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_helm"
         }
     },
     "rs:torags_helm_0": {
@@ -13321,6 +15096,45 @@
                     11138
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's helm.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": 0,
+                "ranged": 56
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_helm"
         }
     },
     "rs:veracs_helm_75": {
@@ -13391,6 +15205,45 @@
                     11138
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's helm.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": 0,
+                "ranged": 56
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_helm"
         }
     },
     "rs:veracs_helm_50": {
@@ -13461,6 +15314,45 @@
                     11138
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's helm.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": 0,
+                "ranged": 56
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_helm"
         }
     },
     "rs:veracs_helm_25": {
@@ -13531,6 +15423,45 @@
                     11138
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's helm.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 55,
+                "slash": 58,
+                "crush": 54,
+                "magic": 0,
+                "ranged": 56
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_helm"
         }
     },
     "rs:veracs_helm_0": {
@@ -13630,7 +15561,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "Verac the Defiled's flail.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 68,
+                "slash": -2,
+                "crush": 82,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 72,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 400
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_flail"
+        },
+        "___animations": "not yet watched"
     },
     "rs:veracs_flail_75": {
         "cache": {
@@ -13665,7 +15649,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "Verac the Defiled's flail.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 68,
+                "slash": -2,
+                "crush": 82,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 72,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 400
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_flail"
+        },
+        "___animations": "not yet watched"
     },
     "rs:veracs_flail_50": {
         "cache": {
@@ -13700,7 +15737,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "Verac the Defiled's flail.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 68,
+                "slash": -2,
+                "crush": 82,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 72,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 400
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_flail"
+        },
+        "___animations": "not yet watched"
     },
     "rs:veracs_flail_25": {
         "cache": {
@@ -13735,7 +15825,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "Verac the Defiled's flail.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 68,
+                "slash": -2,
+                "crush": 82,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 72,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "mace",
+                "animations": {
+                    "attack": {
+                        "crush": 401,
+                        "stab": 400
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_flail"
+        },
+        "___animations": "not yet watched"
     },
     "rs:veracs_flail_0": {
         "cache": {

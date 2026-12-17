@@ -3149,6 +3149,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I wonder if I can get this enchanted.",
+        "tradable": true,
+        "weight": 0.007,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragonstone_amulet"
         }
     },
     "rs:unblessed_symbol": {

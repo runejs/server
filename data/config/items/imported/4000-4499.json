@@ -8417,6 +8417,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A badge for the HAM cult.",
+        "tradable": true,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "logo"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ham_logo"
         }
     },
     "rs:gloves:4308": {

@@ -1229,6 +1229,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A mirror helps reflect light on the subject.",
+        "tradable": false,
+        "weight": 0.3,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Doctor's_hat"
         }
     },
     "rs:nurse_hat": {

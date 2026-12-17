@@ -6288,6 +6288,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Vambraces made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 0.283,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "vambraces"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "ranged": 50
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 9
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 3,
+                "magic": 4,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Blue_d'hide_vambraces"
         }
     },
     "rs:red_d_hide_vamb": {
@@ -6339,6 +6379,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Vambraces made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 0.283,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "vambraces"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "ranged": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 10
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 4,
+                "crush": 4,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Red_d'hide_vambraces"
         }
     },
     "rs:black_d_hide_vamb": {
@@ -6390,6 +6470,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Vambraces made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 0.283,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "vambraces"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 11
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 5,
+                "crush": 5,
+                "magic": 8,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_d'hide_vambraces"
         }
     },
     "rs:blue_d_hide_chaps": {
