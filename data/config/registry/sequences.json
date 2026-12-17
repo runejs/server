@@ -1,5 +1,5 @@
 {
-    "next_id": 7026,
+    "next_id": 7077,
     "versions": {
         "sequences": 129
     },
@@ -11,15 +11,33 @@
         "gwd:goblin_3_stand": 6139,
         "gwd:sergeant_strongstack_walk": 6152,
         "gwd:sergeant_strongstack_stand": 6153,
+        "gwd:sergeant_attack": 6154,
+        "gwd:sergeant_block": 6155,
+        "gwd:sergeant_death": 6156,
         "gwd:goblin_walk": 6180,
         "gwd:goblin_stand": 6181,
+        "gwd:goblin_death": 6182,
+        "gwd:goblin_attack": 6184,
         "gwd:goblin_4_stand": 6186,
         "gwd:goblin_4_walk": 6187,
+        "gwd:goblin_block": 6189,
+        "gwd:cyclops_death": 6369,
+        "gwd:cyclops_attack": 6370,
+        "gwd:cyclops_block": 6371,
         "gwd:big_hole_idle": 6987,
         "gwd:snowfall_idle": 7001,
         "gwd:general_graardor_walk": 7016,
         "gwd:general_graardor_stand": 7017,
+        "gwd:general_graardor_attack": 7018,
+        "gwd:general_graardor_block": 7019,
+        "gwd:general_graardor_death": 7020,
+        "gwd:general_graardor_smash": 7021,
         "gwd:waterfall_idle": 7024,
-        "gwd:object_26487_idle": 7025
+        "gwd:object_26487_idle": 7025,
+        "gwd:sergeant_steelwill_cast": 7071,
+        "gwd:sergeant_grimspike_shot": 7073,
+        "gwd:ork_attack": 7074,
+        "gwd:ork_block": 7075,
+        "gwd:ork_death": 7076
     }
 }

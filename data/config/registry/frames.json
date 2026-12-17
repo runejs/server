@@ -1,5 +1,5 @@
 {
-    "next_id": 1755,
+    "next_id": 1756,
     "versions": {
         "frames": 0
     },
@@ -13,6 +13,7 @@
         "gwd:waterfall_idle": 1746,
         "gwd:big_hole_idle": 1747,
         "gwd:snowfall_idle": 1753,
-        "gwd:general_graardor_stand": 1754
+        "gwd:general_graardor_stand": 1754,
+        "gwd:cyclops_attack": 1755
     }
 }
