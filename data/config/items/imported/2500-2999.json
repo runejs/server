@@ -45,6 +45,9 @@
         }
     },
     "rs:black_d_hide_body": {
+        "examine": "Made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 6.803,
         "cache": {
             "name": "Black d'hide body",
             "value": 13480,
@@ -87,6 +90,46 @@
                 ]
             ],
             "noted": true
+        },
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "black_metal",
+            "body"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 30
+            },
+            "defensive_bonuses": {
+                "stab": 30,
+                "slash": 38,
+                "crush": 45,
+                "magic": 45,
+                "ranged": 50
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Black_d'hide_body"
         }
     },
     "rs:blue_d_leather": {

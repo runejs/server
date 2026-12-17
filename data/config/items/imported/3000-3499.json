@@ -1671,6 +1671,9 @@
         }
     },
     "rs:climbing_boots": {
+        "examine": "Boots made for climbing.",
+        "tradable": true,
+        "weight": 0.34,
         "cache": {
             "name": "Climbing boots",
             "value": 12,
@@ -1711,6 +1714,38 @@
                 ]
             ],
             "noted": true
+        },
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Climbing_boots"
         }
     },
     "rs:spiked_boots": {
