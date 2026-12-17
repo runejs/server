@@ -1,0 +1,206 @@
+import { cpSync, mkdtempSync, rmSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
+import { findItem, findNpc, objectId } from '@engine/config/config-handler';
+import { equipmentIndex } from '@engine/config/item-config';
+import type { Npc } from '@engine/world/actor/npc';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
+import { die } from '@plugins/combat/core/death';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import { builtArchives, builtCacheCrcs } from '@server/game/game-server';
+import { cacheStale } from '@plugins/player/client-cache';
+import type { Lockstep } from './time';
+
+/**
+ * The God Wars slice (MODS-PLAN.md section 6, M7's exit), on a server with the newer sequence format and the client
+ * that reads it: these run with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise. In by the hole on
+ * Trollheim with a rope; through the stronghold's door with a hammer; Bandos followers fought, the first by hand and
+ * the rest killed as a killing blow would, to 40 kill count; through Graardor's door, which takes it; a fight with
+ * Graardor and his sergeants; his drop picked up.
+ */
+const sequenceClient = process.env.RUNEJS_SEQUENCE_CLIENT_DIR;
+const describeWithSequences = sequenceClient ? describe : describe.skip;
+
+describeWithSequences('the God Wars Dungeon, Bandos', () => {
+    const KILL_COUNT = 'gwd:bandos_kill_count';
+    const clientDir = process.env.RUNEJS_CLIENT_DIR;
+    let work: string;
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    const me = () => scene.world.findPlayer(scene.username)!;
+    const at = () => ({ x: me().position.x, y: me().position.y, level: me().position.level });
+    const killCount = () => (me().metadata[KILL_COUNT] as number | undefined) ?? 0;
+    const until = async (done: () => boolean, ticks: number) => {
+        for (let tick = 0; tick < ticks && !done(); tick++) {
+            await time.advance(1);
+        }
+        return done();
+    };
+    const followers = (): Npc[] =>
+        scene.world.npcList.filter((npc): npc is Npc => !!npc && !isDying(npc) && !!findNpc(npc.key)?.metadata?.bandos_follower);
+
+    beforeAll(async () => {
+        process.env.RUNEJS_CLIENT_DIR = sequenceClient;
+        work = mkdtempSync(join(tmpdir(), 'runejs-gwd-slice-'));
+        cpSync('data', join(work, 'data'), { recursive: true });
+        scene = await Scene.create({ seed: 67, dataDir: join(work, 'data'), builtCacheDir: join(work, 'build'), sequenceFormat: 'newer' });
+        scene.placePlayer({
+            at: { x: 2906, y: 3740 },
+            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99, prayer: 99 },
+            inventory: [findItem('rs:rope')!.gameId, findItem('rs:hammer')!.gameId],
+            equipment: { main_hand: findItem('rs:abyssal_whip')!.gameId },
+        });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 300_000);
+
+    afterAll(async () => {
+        process.env.RUNEJS_CLIENT_DIR = clientDir;
+        await scene?.destroy();
+        rmSync(work, { recursive: true, force: true });
+    });
+
+    it('lets a player tie a rope to the hole on Trollheim and climb down into the dungeon', async () => {
+        const hole = `object:${objectId('gwd:hole')}@2908,3740`;
+        expect((await player.menuFor(hole)).options).toContain('Tie-rope');
+        await player.click(hole, 'Tie-rope');
+        expect(await until(() => !me().inventory.has(findItem('rs:rope')!.gameId), 10)).toBe(true);
+        // Their rope is in the hole now, for them: it offers Climb-down
+        const roped = `object:${objectId('gwd:hole_2')}@2908,3740`;
+        await time.advance(2);
+        await player.click(roped, 'Climb-down');
+        expect(await until(() => at().y > 5000, 10)).toBe(true);
+        expect(at()).toEqual({ x: 2882, y: 5311, level: 2 });
+        await time.advance(2);
+        expect((await player.look()).interfaces.walkable).toBe(24);
+        expect(killCount()).toBe(0);
+    });
+
+    it('opens the stronghold with a hammer', async () => {
+        // The main cavern, east of the stronghold's door; the stronghold is west of it
+        const outside = { x: 2852, y: 5333 };
+        expect((await player.walkTo(outside.x, outside.y)).targetReachable).toBe(true);
+        expect(await until(() => at().x === outside.x && at().y === outside.y, 80)).toBe(true);
+        await player.click(`object:${objectId('gwd:big_door_2')}@2851,5333`, 'Bang');
+        expect(await until(() => at().x === 2850, 10)).toBe(true);
+    });
+
+    const targetingMe = () => followers().filter(npc => combatStateOf(npc).target === me());
+
+    const wearBoots = () => me().equipment.set(equipmentIndex('feet'), { itemId: findItem('gwd:bandos_boots')!.gameId, amount: 1 }, false);
+
+    it('leaves a player wearing a Bandos item alone, among the followers', async () => {
+        wearBoots();
+        const middle = { x: 2842, y: 5345 };
+        expect((await player.walkTo(middle.x, middle.y)).targetReachable).toBe(true);
+        expect(await until(() => at().x === middle.x && at().y === middle.y, 60)).toBe(true);
+        await time.advance(20);
+        const near = followers().filter(npc => Math.max(Math.abs(npc.position.x - middle.x), Math.abs(npc.position.y - middle.y)) <= 6);
+        expect(near.length).toBeGreaterThan(0);
+        expect(targetingMe()).toEqual([]);
+        me().equipment.remove(equipmentIndex('feet'), false);
+    });
+
+    it('counts a follower that comes for a player without one, fought to death', async () => {
+        expect(await until(() => targetingMe().length > 0, 40)).toBe(true);
+        const follower = targetingMe()[0];
+        await player.click(`npc:${follower.worldIndex}`, 'Attack');
+        expect(await until(() => killCount() === 1, 150)).toBe(true);
+    });
+
+    it('takes kill count to 40', async () => {
+        while (killCount() < 40) {
+            const next = followers()[0];
+            if (!next) {
+                await time.advance(5);
+                continue;
+            }
+            // As a killing blow would: the death runs over ticks of its own
+            void die(next, me());
+            await time.advance(1);
+        }
+        expect(killCount()).toBeGreaterThanOrEqual(40);
+        // The followers leave them be on the way to Graardor's door
+        wearBoots();
+    });
+
+    it("lets them through Graardor's door for 40 kill count", async () => {
+        const outside = { x: 2862, y: 5354 };
+        expect((await player.walkTo(outside.x, outside.y)).targetReachable).toBe(true);
+        expect(await until(() => at().x === outside.x && at().y === outside.y, 80)).toBe(true);
+        const before = killCount();
+        await player.click(`object:${objectId('gwd:big_door_3')}@2863,5354`, 'Open');
+        expect(await until(() => at().x === 2864, 10)).toBe(true);
+        expect(killCount()).toBe(before - 40);
+    });
+
+    it('fights General Graardor and his sergeants, and picks up what he drops', async () => {
+        await player.camera('up', 60);
+        await time.advance(2);
+        const graardor = scene.world.npcList.find(npc => npc?.key === 'gwd:general_graardor')!;
+        expect(graardor).toBeDefined();
+        const sergeants = ['gwd:sergeant_strongstack', 'gwd:sergeant_steelwill', 'gwd:sergeant_grimspike'];
+        expect(sergeants.every(key => scene.world.npcList.some(npc => npc?.key === key))).toBe(true);
+        await player.click(`npc:${graardor.worldIndex}`, 'Fight');
+        const hitpoints = me().skills.hitpoints.level;
+        // He and his sergeants fight back
+        expect(await until(() => me().skills.hitpoints.level < hitpoints, 20)).toBe(true);
+        void die(graardor, me());
+        const bones = findItem('rs:bones_big')!.gameId;
+        // His death runs its ticks, then the big bones he always drops lie where he fell
+        let drop: { ref: string } | undefined;
+        for (let tick = 0; tick < 15 && !drop; tick++) {
+            await time.advance(1);
+            drop = (await player.look()).groundItems.find(item => item.id === bones);
+        }
+        expect(drop).toBeDefined();
+        await player.click(drop!.ref, 'Take');
+        expect(await until(() => me().inventory.has(bones), 20)).toBe(true);
+    });
+});
+
+/**
+ * A client started before the mod was deployed holds the cache built without it; logging in to the server that
+ * builds it, it is told once to restart, and the restarted client, holding the new build, never again. Two real
+ * builds: one without gwd (the 435 sequence format leaves it out, as every server does until the release) and one
+ * with it.
+ */
+describeWithSequences('the stale notice when gwd is deployed', () => {
+    const clientDir = process.env.RUNEJS_CLIENT_DIR;
+    let work: string;
+
+    beforeAll(() => {
+        process.env.RUNEJS_CLIENT_DIR = sequenceClient;
+        work = mkdtempSync(join(tmpdir(), 'runejs-gwd-stale-'));
+        cpSync('data', join(work, 'data'), { recursive: true });
+    });
+
+    afterAll(() => {
+        process.env.RUNEJS_CLIENT_DIR = clientDir;
+        rmSync(work, { recursive: true, force: true });
+    });
+
+    const build = async (sequenceFormat: '435' | 'newer') => {
+        const scene = await Scene.create({
+            seed: 68,
+            dataDir: join(work, 'data'),
+            builtCacheDir: join(work, `build-${sequenceFormat}`),
+            sequenceFormat,
+        });
+        const crcs = [...builtCacheCrcs];
+        const archives = [...builtArchives];
+        await scene.destroy();
+        return { crcs, archives };
+    };
+
+    it('fires once for a client from before the mod, and never for one from after', async () => {
+        const before = await build('435');
+        const after = await build('newer');
+        expect(after.archives).toEqual(expect.arrayContaining([0, 1, 2, 5, 7]));
+        expect(cacheStale(after.crcs, before.crcs, after.archives)).toBe(true);
+        expect(cacheStale(after.crcs, after.crcs, after.archives)).toBe(false);
+    }, 600_000);
+});

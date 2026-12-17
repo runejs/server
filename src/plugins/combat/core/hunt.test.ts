@@ -96,4 +96,16 @@ describe('a scorpion hunting', () => {
             expect(npc.actor.interact).toHaveBeenCalledTimes(1);
         });
     });
+
+    it('should pass over a player wearing an item it is peaceful to', async () => {
+        const { findItem, findNpc } = jest.requireMock('@engine/config/config-handler');
+        findNpc.mockReturnValueOnce({ combat: { type: 'melee', peacefulToWearers: ['gwd:bandos_boots'] } });
+        findItem.mockImplementation((key: string) => (key === 'gwd:bandos_boots' ? { gameId: 11836 } : null));
+        const wearer = player(3203, 3201).actor as unknown as Player;
+        Object.assign(wearer, { equipment: { items: [null, { itemId: 11836, amount: 1 }] } });
+        const bare = player(3202, 3201).actor as unknown as Player;
+        Object.assign(bare, { equipment: { items: [null, null] } });
+        nearby.push(wearer, bare);
+        expect(huntTargets(npc.actor as unknown as Npc, 3)).toEqual([bare]);
+    });
 });

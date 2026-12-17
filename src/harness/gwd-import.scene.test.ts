@@ -30,7 +30,17 @@ describeWithSequences('the God Wars import', () => {
         work = mkdtempSync(join(tmpdir(), 'runejs-gwd-'));
         // The boot registers gwd's keys: a copy of the data, so the committed registries are not written here
         cpSync('data', join(work, 'data'), { recursive: true });
-        scene = await Scene.create({ seed: 66, dataDir: join(work, 'data'), builtCacheDir: join(work, 'build'), sequenceFormat: 'newer' });
+        // The import as the importer wrote it: without the slice's combat config and spawns (gwd-slice fights them)
+        cpSync('mods', join(work, 'mods'), { recursive: true });
+        rmSync(join(work, 'mods', 'gwd', 'config', 'npcs', 'bandos.json'));
+        rmSync(join(work, 'mods', 'gwd', 'config', 'npc-spawns'), { recursive: true });
+        scene = await Scene.create({
+            seed: 66,
+            dataDir: join(work, 'data'),
+            builtCacheDir: join(work, 'build'),
+            modsDir: join(work, 'mods'),
+            sequenceFormat: 'newer',
+        });
         scene.placePlayer({ at: AT });
         ({ player, time } = await scene.begin());
         await time.advance(3);
@@ -45,7 +55,9 @@ describeWithSequences('the God Wars import', () => {
     it("reads every one of the import's sequences as the source has them, frame sounds and all", async () => {
         const dir = join('mods', 'gwd', 'cache', 'sequences');
         const files = readdirSync(dir).sort();
-        expect(files.length).toBe(16);
+        expect(files.length).toBe(
+            Object.keys(JSON.parse(readFileSync(join('mods', 'gwd', 'imported.json'), 'utf8')).imported.sequences).length,
+        );
         const differing: string[] = [];
         for (const file of files) {
             const slug = file.replace(/\.dat$/, '');
