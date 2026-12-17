@@ -1,11 +1,15 @@
 import type { commandActionHandler } from '@engine/action/pipe/player-command.action';
-import { findSong } from '@engine/config/config-handler';
-import { gameSongKey } from '@engine/config/song-registry';
+import { allSongs, findSong } from '@engine/config/config-handler';
+import { type Song, lookupSongName } from '@engine/config/song-registry';
+
+/** How many songs a name that could mean several lists. */
+const MAX_CANDIDATES = 8;
 
 /**
- * ::song 74, ::song lightwalk, ::song al_kharid or ::song promises:mars_bringer_of_war. A number is played as given; a
- * name is the game's own song (rs:<name>, words joined by underscores), a key with a namespace any song the server
- * knows, added ones included. A jingle's key plays as a jingle.
+ * ::song 74, ::song lightwalk, ::song mars or ::song promises:mars_bringer_of_war. A number is played as given; a key
+ * with a namespace is that song; a bare name is the game's own song of that name, else the one song in any namespace
+ * it names or begins (lookupSongName). A name that could mean several lists them rather than guessing. A jingle plays
+ * as a jingle.
  */
 const songAction: commandActionHandler = details => {
     const { player, args } = details;
@@ -14,11 +18,27 @@ const songAction: commandActionHandler = details => {
         player.outgoingPackets.playSong(Number(wanted));
         return;
     }
-    const key = wanted.includes(':') ? wanted : gameSongKey(wanted);
-    const song = findSong(key);
-    if (!song) {
-        player.sendMessage(`No song ${key}.`);
-        return;
+    let song: Song | null;
+    if (wanted.includes(':')) {
+        song = findSong(wanted);
+        if (!song) {
+            player.sendMessage(`No song ${wanted}.`);
+            return;
+        }
+    } else {
+        const found = lookupSongName(wanted, findSong, allSongs());
+        if ('candidates' in found) {
+            const { candidates } = found;
+            if (candidates.length === 0) {
+                player.sendMessage(`No song matches ${wanted}.`);
+                return;
+            }
+            const listed = candidates.slice(0, MAX_CANDIDATES).map(candidate => `${candidate.name} (${candidate.key})`);
+            const more = candidates.length > MAX_CANDIDATES ? `, and ${candidates.length - MAX_CANDIDATES} more` : '';
+            player.sendMessage(`${wanted} could be: ${listed.join(', ')}${more}.`);
+            return;
+        }
+        song = found.song;
     }
     if (song.archive === 'jingle') {
         player.music.jingle(song.key);
