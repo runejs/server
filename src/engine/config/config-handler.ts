@@ -1,25 +1,27 @@
 import { readFileSync } from 'fs';
 import 'json5/lib/register';
-import { nameHash } from '@engine/cache/build-cache';
-import { Js5Store } from '@engine/cache/js5';
-import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
-import { type ObjectDefinition, decodeObjectFile, objectConfigFromDefinition } from '@engine/cache/object-codec';
-import { type RefResolver, kindRefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
-import { dataPath } from '@engine/config/data-dir';
-import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
-import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
-import { type ItemAddition, ItemAdditions } from '@engine/config/item-additions';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, type LoadedItems, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
+import { dataPath } from '@engine/config/data-dir';
+import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
+import type { Item } from '@engine/world/items/item';
+import { ItemFamilies, loadItemFamilies } from '@engine/world/items/item-families';
 import { type ItemEdit, ItemEdits, overlayConfig } from '@engine/config/item-edits';
+import { type ItemAddition, ItemAdditions } from '@engine/config/item-additions';
+import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
+import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
 import { ItemRegistry, LIVE_STATIC_ITEM_IDS, registryOptionsFromEnv } from '@engine/config/item-registry';
-import { CACHE_KINDS, type CacheKind, KindRegistry, kindRegistryOptionsFromEnv, kindRegistryPath } from '@engine/config/kind-registries';
 import { NpcRegistry, npcRegistryOptionsFromEnv } from '@engine/config/npc-registry';
-import { NATIVE_OBJECT_PREFIX } from '@engine/config/object-cache-config';
-import { loadObjectConfigurations } from '@engine/config/object-config';
 import { ObjectRegistry, objectRegistryOptionsFromEnv } from '@engine/config/object-registry';
+import { loadObjectConfigurations } from '@engine/config/object-config';
+import { type RefResolver, kindRefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 import { type BossOverlay, loadBossOverlays } from '@engine/mods/boss-overlays';
+import { placeModSquares, squareClaimProblems } from '@engine/mods/map-squares';
+import { modScenerySpawns } from '@engine/world/config/scenery-spawns';
+import { modMultiwayZones } from '@engine/world/config/combat-areas';
+import { nameHash } from '@engine/cache/build-cache';
+import { CACHE_KINDS, type CacheKind, KindRegistry, kindRegistryOptionsFromEnv, kindRegistryPath } from '@engine/config/kind-registries';
 import {
     type ModCacheFiles,
     type ModCacheGroups,
@@ -27,11 +29,9 @@ import {
     numberModCacheFiles,
     readModCacheFiles,
 } from '@engine/mods/cache-files';
-import { placeModSquares, squareClaimProblems } from '@engine/mods/map-squares';
-import { modMultiwayZones } from '@engine/world/config/combat-areas';
-import { modScenerySpawns } from '@engine/world/config/scenery-spawns';
-import type { Item } from '@engine/world/items/item';
-import { ItemFamilies, loadItemFamilies } from '@engine/world/items/item-families';
+import { NATIVE_OBJECT_PREFIX } from '@engine/config/object-cache-config';
+import { type ObjectDefinition, decodeObjectFile, objectConfigFromDefinition } from '@engine/cache/object-codec';
+import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
 
 export { gameId } from '@engine/config/item-keys';
 import type { ItemSpawn } from '@engine/config/item-spawn-config';
@@ -45,17 +45,20 @@ import type { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { loadNpcSpawnConfigurations } from '@engine/config/npc-spawn-config';
 import type { Shop } from '@engine/config/shop-config';
 import { loadShopConfigurations } from '@engine/config/shop-config';
-import { definedKeyProblem, modSources, namedKeyProblem } from '@engine/mods/content';
-import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
-import { DEFAULT_MODS_CACHE_DIR, locateMods, parseModsConfig } from '@engine/mods/sources';
 import { questMap } from '@engine/plugins/loader';
 import type { Quest } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
+import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
+import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
+import { DEFAULT_MODS_CACHE_DIR, locateMods, parseModsConfig } from '@engine/mods/sources';
+import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
+import { MusicPlaces, MusicPlacesFileSchema, loadMusicPlaces } from '@engine/world/sound/music-places';
+import { JingleEvents, JinglesFileSchema, namedGameJingles } from '@engine/world/sound/jingles';
+import type { Position } from '@engine/world/position';
 import type { LandscapeObject, NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
 import { serverConfig } from '@server/game/game-server';
 import _ from 'lodash';
-import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
 
 export let itemMap: { [key: string]: ItemDetails };
 export let itemGroupMap: Record<string, Record<string, boolean>>;
@@ -339,6 +342,10 @@ export let xteaRegions: { [key: number]: XteaRegion };
 export let newPlayerKit: NewPlayerKit = emptyKit();
 
 export const musicRegionMap = new Map<number, number>();
+/** Which jingle plays when: a level gained, a quest completed, a death. */
+export let jingleEvents = JingleEvents.none();
+/** What plays where: music areas, a region's floors, then regions. */
+export let musicPlaces = new MusicPlaces(musicRegionMap, [], []);
 export const widgets: { [key: string]: any } = require('../../../data/config/widgets.json');
 
 export async function loadCoreConfigurations(): Promise<void> {
@@ -460,12 +467,15 @@ export async function loadGameConfigurations(): Promise<void> {
     npcSpawns = await loadNpcSpawnConfigurations(dataPath('config', 'npc-spawns'));
     musicRegions = await loadMusicRegionConfigurations();
     musicRegions.forEach(song => song.regionIds.forEach(region => musicRegionMap.set(region, song.songId)));
+    const jingles = JinglesFileSchema.parse(JSON.parse(readFileSync(dataPath('config', 'music', 'jingles.json'), 'utf8')));
     songRegistry = new SongRegistry(
         musicRegions,
         [...loadAddedSongs(dataPath('music')), ...modCacheGroups.songs],
         dataPath('music'),
         serverConfig?.cacheDir || 'cache',
+        namedGameJingles(jingles),
     );
+    jingleEvents = JingleEvents.load(jingles, key => songRegistry.find(key));
     itemSpawns = await loadItemSpawnConfigurations(dataPath('config', 'item-spawns'));
 
     shopMap = await loadShopConfigurations(dataPath('config', 'shops'));
@@ -498,6 +508,15 @@ export async function loadGameConfigurations(): Promise<void> {
     const overlays = loadBossOverlays(modSources(activeMods, 'bosses'), key => songRegistry.find(key));
     bossOverlays = overlays.overlays;
     problems.push(...overlays.problems);
+    // Songs for a region's floors and for areas inside regions, the game's then the mods'
+    const places = loadMusicPlaces(
+        MusicPlacesFileSchema.parse(JSON.parse(readFileSync(dataPath('config', 'music', 'musicAreas.json'), 'utf8'))),
+        modSources(activeMods, 'music-areas'),
+        key => songRegistry.find(key),
+        musicRegionMap,
+    );
+    musicPlaces = places.places;
+    problems.push(...places.problems);
     if (problems.length) {
         throw new ModError(problems);
     }
@@ -686,6 +705,9 @@ export const findMusicTrackByButtonId = (buttonId: number): MusicTrack | null =>
     return musicRegions.find(track => track.musicTabButtonId === buttonId) || null;
 };
 
-export const findSongIdByRegionId = (regionId: number): number | null => {
-    return musicRegionMap.get(regionId) || null;
-};
+/** The song that plays on a tile: its music area's, its region's floor's or its region's. */
+export const findSongIdAt = (position: Position): number | null => musicPlaces.songIdAt(position);
+
+/** A song by id: the game's, or one added to the cache. */
+export const findSongById = (id: number): Song | null =>
+    songRegistry.songs().find(song => song.archive === 'song' && song.id === id) ?? null;

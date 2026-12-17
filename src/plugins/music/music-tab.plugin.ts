@@ -1,6 +1,5 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
-import { findMusicTrackByButtonId, findSongIdByRegionId, widgets } from '@engine/config/config-handler';
-import { activeWorld } from '@engine/world';
+import { findMusicTrackByButtonId, findSongIdAt, widgets } from '@engine/config/config-handler';
 import { widgetScripts } from '@engine/world/config/widget';
 import { MusicPlayerMode, MusicTabButtonIds } from '@engine/world/sound/music';
 import { logger } from '@runejs/common';
@@ -10,15 +9,15 @@ export const handler: buttonActionHandler = details => {
 
     if (buttonId === MusicTabButtonIds.AUTO_BUTTON_ID) {
         player.settings.musicPlayerMode = MusicPlayerMode.AUTO;
-        const songIdForCurrentRegion = findSongIdByRegionId(activeWorld.chunkManager.getRegionIdForWorldPosition(player.position));
+        const songIdHere = findSongIdAt(player.position);
 
-        if (!songIdForCurrentRegion) {
-            logger.warn(`No song found for current region`);
+        if (songIdHere === null) {
+            logger.warn(`No song found for ${player.position}`);
             return;
         }
 
-        if (player.savedMetadata['currentSongIdPlaying'] !== songIdForCurrentRegion) {
-            player.playSong(songIdForCurrentRegion);
+        if (player.savedMetadata['currentSongIdPlaying'] !== songIdHere) {
+            player.playSong(songIdHere);
         }
     } else if (buttonId === MusicTabButtonIds.MANUAL_BUTTON_ID) {
         player.settings.musicPlayerMode = MusicPlayerMode.MANUAL;
