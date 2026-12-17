@@ -566,24 +566,37 @@ ones, everything else period.
 - **Engine**: an NPC attack's `area` (the same shot or spell on every player within it, on the NPC's level), its own
   `max_hit` (Graardor's smash is 35, not what his 350 Ranged would make; a magic attack without a spell lands a plain
   magic hit), `peaceful_to_wearers` in the hunt, drop `group`s (one roll among them, OSRS's main table), "Fight"
-  starting combat, and a mod's own config adding server facts to an NPC or item its import defines.
-- **Import additions**: the Trollheim holes, the godsword shards, and 27 combat animations as selection `sequences`,
-  each picked by playing it in a scene and looking (the sergeants' 7071 cast and 7073 shot are the least certain). A
-  re-import keeps every key it gave before, and a selection naming a sequence otherwise is refused.
+  starting combat, and a mod's own config adding server facts to an NPC or item its import defines. An attack's
+  `projectile` (launch and travel) and `impact` name spot anims by number or key; a magic attack of its own plays
+  them, or the splash, with a hit up to its `max_hit`. A mod's `config/combat-areas` declares multi-way rectangles of
+  whole zones. Projectiles had reached only players within seven tiles (`findNearbyPlayers` takes a square's side):
+  they now reach fifteen.
+- **Spot anims, a mod kind** (config group 13): a codec whose round trip over all 877 of the 435's gives back every
+  field (19 store their opcodes in another order, so the bytes are compared by field, never longer); a registry
+  (`rs:spotanim/`, 877 up); a mod's `cache/spotanims`, renumbered only on a clash, their model and sequence moved with
+  their own; the importer's `spotanims` roots.
+- **Import additions**: the Trollheim holes, the godsword shards, 32 combat animations as selection `sequences`
+  and 8 spot anims, by their Jagex names as RuneLite's game values give them (`AnimationID`, `SpotanimID`). Picking
+  by look had got five wrong: 7071 and 7073 are spot anims' sequences, the jogre's were a champion's, the cyclops'
+  and hobgoblin's were off by one. A re-import keeps every key it gave before, and a selection naming a sequence
+  otherwise is refused (to rename one, its entry comes out of imported.json first).
 - **Content** (mods/gwd/config, hooks): stats from the OSRS wiki, the 2007 game, without 2025's elemental
   weaknesses (the 2008 RS wiki was not reachable); Graardor's drop table with today's rates, its source and read
   date in its metadata, items this game lacks left out (key halves, later content); the armour's stats; spawns;
   the hole; the rope, the climb, the kill count on Barrows' overlay with its heads hidden, the 40-count door, the
-  stronghold's hammer door.
+  stronghold's hammer door; the dungeon multi-way, Graardor and his sergeants aggressive across his room (a radius of
+  15). `mods/gwd/README.md` says what is ours.
 - **Not as OSRS has it, and why**: the hole stands nine tiles west of OSRS's spot, where the 435's map is rock; the
-  followers stand on tiles chosen from the map (the 2007 spawn list is not in the cache); Steelwill, Grimspike and
-  the spiritual ranger and mage attack without graphics, and Graardor's smash without its own, until spot anims are a
-  mod kind; the two level-12 goblins both have the ordinary stats (which one carries the banner is not told apart);
+  followers stand on tiles chosen from the map (the 2007 spawn list is not in the cache); the spiritual mage casts
+  without graphics (none of the named spot anims is its); the two level-12 goblins both have the ordinary stats (which one carries the banner is not told apart);
   respawns the wiki does not give are 25 ticks for followers and 150 for the sergeants, as Graardor's.
 - **Opcode 27** (clip type 1, dropped from 60 objects): it changes collision only for floor decorations, and none of
   them is placed as one; nothing to do.
-- Scenes: `gwd-slice` (section 6's exit, all of it; the stale notice proved across two real builds) and
-  `gwd-import` (every imported sequence, the NPCs drawn, the stronghold walked).
+- Scenes: `gwd-slice` (section 6's exit, all of it; every projectile, launch and impact of Graardor's and his
+  sergeants' sent in the fight; the stale notice proved across two real builds) and `gwd-import` (every imported
+  sequence, the NPCs drawn, the stronghold walked, every spot anim built with its model and sequence, the launch and
+  cast graphics drawn on a tile). Projectiles in flight and Graardor's pale dust on the snow are not measured by
+  pixels; frames of the fight are in `review/m7-fight` for a look.
 
 ## 8. Open questions
 
