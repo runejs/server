@@ -4,7 +4,7 @@ import { dirname } from 'path';
 import { COMMIT_PATTERN, type RemoteMod, fetchedModDir } from '@engine/mods/sources';
 
 /**
- * Remote mods at build time (MODS-PLAN.md, M9): fetching a locked commit into `.cache/mods/<namespace>/<commit>/`,
+ * Remote mods at build time (mods/README.md, Remote mods): fetching a locked commit into `.cache/mods/<namespace>/<commit>/`,
  * and moving a lock to what its ref names now. Git runs with the machine's own credentials (ssh keys, a credential
  * helper) and never prompts.
  */

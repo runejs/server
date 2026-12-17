@@ -376,7 +376,7 @@ export async function loadGameConfigurations(): Promise<void> {
     logger.info(`Loading server configurations...`);
 
     // The mods first: which load and in what order, or why the server refuses to start (MODS-PLAN.md).
-    // Remote mods (M9) are fetched at build time; here their checkouts are only found and checked against the lock
+    // Remote mods (mods/README.md) are fetched at build time; here their checkouts are only found and checked against the lock
     const modsDir = serverConfig?.modsDir || DEFAULT_MODS_DIR;
     const located = locateMods(parseModsConfig(serverConfig?.mods), modsDir, serverConfig?.modsCacheDir || DEFAULT_MODS_CACHE_DIR);
     if (located.problems.length) {

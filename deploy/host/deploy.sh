@@ -17,7 +17,7 @@ if [ -n "$dirty" ] && [ "${DEPLOY_DIRTY:-}" != 1 ]; then
 fi
 npm run -s build
 
-# Git mods (MODS-PLAN.md M9): the host's own config names them, each pinned to a full commit. They are fetched here,
+# Git mods (mods/README.md, Remote mods): the host's own config names them, each pinned to a full commit. They are fetched here,
 # where git has the operator's credentials (ssh keys, a credential helper), their hooks compiled into dist, and the
 # checkouts shipped in the image: the host never runs git and never reaches the network for a mod. The host's config
 # holds the server's private key, so it is read into memory and piped to the fetch, never written here. A commit the

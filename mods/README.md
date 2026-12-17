@@ -18,10 +18,55 @@ its config's `mods` names the mod.
 --select mods/gwd/selection.json --write`; `--check` instead of `--write` says whether the folder is what a re-import
 writes, byte for byte. `imported.json` records the source's SHA-256s and every key's source number.
 
-A mod can also come from git instead of this folder (MODS-PLAN.md, M9): the server config's `mods` maps its namespace
-to `{ "git": "<url>", "ref": "<branch or tag>", "commit": "<full 40-character sha>" }`, with `"path"` when the mod is a
-folder inside the repository rather than its root. The commit is the lock;
-`npm run mods:fetch` fetches it into `.cache/mods/<namespace>/<commit>/` and `npm run mods:update -- <namespace>` moves
-it to what the ref names now. A git mod's hooks are code that runs in the server: pinning a full sha is the trust
-boundary, and moving the pin is the decision to trust new code. A folder here with a git mod's namespace is refused
-unless the entry says `"local-override": true`, for working on the mod.
+## Remote mods
+
+A mod can live in its own git repository instead of this folder, and be pinned to one commit of it, as a
+`package.json` and its lockfile pin a package. The server config's `mods` then maps each namespace to where it comes
+from:
+
+```json
+"mods": {
+    "promises": "local",
+    "gwd": {
+        "git": "https://github.com/Promises/runejs-godwars-dungeon-plugin.git",
+        "ref": "main",
+        "commit": "5fded5c30980a84580d74b1fa112ecd895c9d6a9"
+    }
+}
+```
+
+- `"local"` is a folder here, `mods/<namespace>/`. Today's form, a list of namespaces, still works and means every
+  one is local; with no `mods` at all, every folder here loads.
+- `git` is the repository: an ssh URL, an https URL, or `file://` for one on disk.
+- `commit` is the lock: a full 40-character sha. What loads is exactly that commit, whatever the branch holds now. A
+  short sha, a branch or a tag in `commit` is refused.
+- `ref` is the branch or tag the commit was taken from, which `npm run mods:update` follows. Otherwise it is only a
+  note.
+- `path` names the mod's folder inside the repository when the mod is not the repository's root (`"path":
+  "mods/gwd"`). The root is the default.
+- The mod's `mod.json` must name the same namespace as its key in `mods`.
+
+**Fetching is part of the build, never of the boot.** `npm run mods:fetch` fetches every git mod the config names, at
+its locked commit, into `.cache/mods/<namespace>/<commit>/`, and checks the checkout is exactly that commit with no
+changes. A commit already fetched is checked, not fetched again, so a build without network works from `.cache`;
+`--offline` makes sure nothing is fetched. `npm run build` compiles the fetched mods' hooks with the rest. At boot the
+server only finds each checkout and compares its HEAD with the lock; a mod that is not fetched, or a checkout at
+another commit, stops the server with the command to run. `deploy/host/deploy.sh` fetches the mods the host's own
+config locks, on the machine that deploys, and ships them in the image, so the host runs no git and needs no
+network for a mod (leave `modsCacheDir` unset on the host).
+
+**Updating is a decision, never automatic.** `npm run mods:update -- <namespace>` resolves the entry's `ref` to the
+commit it names now and rewrites `commit` in `config/server-config.json` (`--config <file>` for another), then
+`npm run mods:fetch` fetches it.
+
+**Trust.** A mod's hooks are code that runs inside the server, with its rights. Pinning a full sha is the trust
+boundary: the code that runs is the code someone read at that commit, and moving the pin is the decision to trust new
+code. Read what changed between the old commit and the new before you update.
+
+**Private repositories** use git's own credentials: an ssh URL with the machine's keys, or an https URL with a
+credential helper. A user name or token in the URL is refused, so secrets never sit in the config, and git is never
+left waiting at a password prompt.
+
+**Working on a git mod locally.** A folder here with a git mod's namespace is refused, so the two can never be
+confused. Add `"local-override": true` to the entry to load the folder instead while you work on it; the lock stays
+as it is.

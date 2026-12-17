@@ -4,7 +4,7 @@ import { isModNamespace } from '@engine/config/item-additions';
 import { z } from 'zod';
 
 /**
- * Where each enabled mod comes from (MODS-PLAN.md, M9): a folder under `mods/`, or a git repository pinned to one
+ * Where each enabled mod comes from (mods/README.md, Remote mods): a folder under `mods/`, or a git repository pinned to one
  * commit, fetched at build time into `.cache/mods/<namespace>/<commit>/` and loaded from there as an ordinary mod.
  *
  * The server config's `mods` is either today's list of namespaces (every one a local folder) or a map from namespace

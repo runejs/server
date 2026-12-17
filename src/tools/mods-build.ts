@@ -66,7 +66,7 @@ export const buildModHooks = (modsDir: string, distDir: string, remote: Record<s
 };
 
 /**
- * The fetched folders of the remote mods a server config names (MODS-PLAN.md M9), for their hooks; none when there
+ * The fetched folders of the remote mods a server config names (mods/README.md, Remote mods), for their hooks; none when there
  * is no config. A remote mod that is not fetched stops the build, saying how to fetch it.
  */
 const remoteModsOf = (configPath: string, modsDir: string): Record<string, string> => {

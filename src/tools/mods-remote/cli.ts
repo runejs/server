@@ -5,7 +5,7 @@ import { buildHooksOf } from '../mods-build';
 import { RemoteModError, fetchMod, updateLock } from './remote';
 
 /**
- * Remote mods (MODS-PLAN.md, M9), at build time:
+ * Remote mods (mods/README.md, Remote mods), at build time:
  *
  *   npm run mods:fetch [-- --config <file or -> --cache <dir> --offline --compile]
  *       fetches every git mod the server config names, at its locked commit, into the cache (`.cache/mods`), and with

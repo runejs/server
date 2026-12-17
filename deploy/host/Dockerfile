@@ -23,8 +23,8 @@ COPY package.json package-lock.json ./
 COPY dist ./dist
 COPY data ./data
 COPY cache ./cache
-# Mods: their manifests, configs and imported cache data (their hooks are compiled into dist). Git mods (MODS-PLAN.md
-# M9) are fetched by the deploy, where the credentials are, and copied in at their locked commits: the image never
+# Mods: their manifests, configs and imported cache data (their hooks are compiled into dist). Git mods (mods/README.md,
+# Remote mods) are fetched by the deploy, where the credentials are, and copied in at their locked commits: the image never
 # runs git, and the server only checks each checkout's HEAD against its lock.
 COPY mods ./mods
 COPY .cache/mods ./.cache/mods

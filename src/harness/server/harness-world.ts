@@ -50,8 +50,8 @@ export interface HarnessWorldOptions {
      */
     modsDir?: string;
     /**
-     * The server config's `mods`: which mods load and where from, git mods pinned to a commit included (MODS-PLAN.md
-     * M9). A git mod must be fetched to `modsCacheDir` before the world boots, as the build would.
+     * The server config's `mods`: which mods load and where from, git mods pinned to a commit included (mods/README.md,
+     * Remote mods). A git mod must be fetched to `modsCacheDir` before the world boots, as the build would.
      */
     mods?: ModsConfig;
     /** The server config's `modsCacheDir`: where git mods are fetched to. */
