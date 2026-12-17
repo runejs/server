@@ -6,6 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { isPlayer } from '@engine/world/actor/util';
 import type { Player } from '../player';
 import { SyncTask, registerNewActors, syncTrackedActors } from './actor-sync';
+import { putHit } from './hit-block';
 
 /**
  * Handles the chonky npc synchronization packet for a specific player.
@@ -134,11 +135,7 @@ export class NpcSyncTask extends SyncTask<void> {
         };
 
         if (updateFlags.damage !== null) {
-            const damage = updateFlags.damage;
-            updateMaskData.put(damage.damageDealt);
-            updateMaskData.put(damage.damageType.valueOf());
-            updateMaskData.put(damage.remainingHitpoints);
-            updateMaskData.put(damage.maxHitpoints);
+            putHit(updateMaskData, updateFlags.damage);
 
             putWorldIndex();
         }
