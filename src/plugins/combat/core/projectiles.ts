@@ -21,7 +21,7 @@ export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, 
     const from = attacker.position;
     const lockon = isNpc(target) ? target.worldIndex + 1 : -(target.worldIndex + 1);
     const duration = ARROW.delay + ARROW.length + distance * ARROW.cyclesPerTile;
-    for (const viewer of activeWorld.findNearbyPlayers(from, VIEW_DISTANCE, attacker.instance.instanceId)) {
+    for (const viewer of activeWorld.findNearbyPlayers(from, VIEW_DISTANCE * 2 + 1, attacker.instance.instanceId)) {
         viewer.outgoingPackets.sendProjectile(
             from,
             target.position.x - from.x,

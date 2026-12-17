@@ -420,9 +420,9 @@ export class World {
     }
 
     /**
-     * Finds all Players within the given distance from the given position.
+     * Finds all Players in a square centred on the given position.
      * @param position The center position to search from.
-     * @param distance The maximum distance to search for Players.
+     * @param distance The square's side, in tiles: twice the farthest distance searched, plus one.
      * @param instanceId The player's active instance.
      */
     public findNearbyPlayers(position: Position, distance: number, instanceId: string): Player[] {
