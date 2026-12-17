@@ -366,7 +366,9 @@ export class Interaction {
             this.walkTowards();
             return;
         }
-        if (chasing && this.targetMovedSincePlanned(current.target)) {
+        // A target that has moved is planned for again only once the actor is on the last leg of its route, as
+        // 2004Scape's engine re-plans a player's chase (isLastOrNoWaypoint): until then the old route is walked on
+        if (chasing && this.targetMovedSincePlanned(current.target) && this.actor.walkingQueue.onLastLeg()) {
             this.walkTowards();
             if (!movedThisTick && !this.actor.walkingQueue.moving() && ++this.stalledTicks >= STALLED_TICKS) {
                 this.giveUp();
