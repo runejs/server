@@ -169,7 +169,13 @@ describe('loadNpcConfigurations', () => {
             models.assignKeeping('gwd:general_graardor', 27660);
             sequences.assignKeeping('gwd:general_graardor_walk', 7016);
             sequences.assignKeeping('gwd:general_graardor_attack', 7018);
-            const ref = kindRefResolver({ models, sequences, varbits: new KindRegistry('varbits'), varps: new KindRegistry('varps') });
+            const ref = kindRefResolver({
+                models,
+                sequences,
+                varbits: new KindRegistry('varbits'),
+                varps: new KindRegistry('varps'),
+                spotanims: new KindRegistry('spotanims'),
+            });
             const write = (config: object) => writeFileSync(join(modDir, 'npcs.json'), JSON.stringify({ 'gwd:general_graardor': config }));
             const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
 

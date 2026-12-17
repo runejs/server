@@ -7,7 +7,7 @@ import { CACHE_KINDS, type KindRegistry } from '@engine/config/kind-registries';
  */
 export type CacheRef = number | string;
 
-export type RefKind = 'models' | 'sequences' | 'varbits' | 'varps';
+export type RefKind = 'models' | 'sequences' | 'varbits' | 'varps' | 'spotanims';
 
 /** The id a reference names, or an error saying why it names none; `where` says what names it. */
 export type RefResolver = (kind: RefKind, ref: CacheRef, where: string) => number;

@@ -6,7 +6,7 @@ import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRule
  * sequences, songs and jingles (archives 6 and 11), and varbits and varps (config groups 14 and 16). The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its
  * namespace and numbered from the source's number where it is free, else the counter's next above the 435's.
  */
-export type CacheKind = 'models' | 'frames' | 'framemaps' | 'sequences' | 'songs' | 'jingles' | 'varbits' | 'varps';
+export type CacheKind = 'models' | 'frames' | 'framemaps' | 'sequences' | 'songs' | 'jingles' | 'varbits' | 'varps' | 'spotanims';
 
 interface KindRules {
     /** What the 435 cache has: 0 to this, less one. */
@@ -28,6 +28,8 @@ export const CACHE_KINDS: Record<CacheKind, KindRules> = {
     // Config groups 14 and 16 (M6); the 435 client keeps 2000 varps
     varbits: { native: 2866, end: 65536, prefix: 'rs:varbit/' },
     varps: { native: 911, end: 2000, prefix: 'rs:varp/' },
+    // Config group 13, the graphics played at a tile, on an actor or in flight (M7)
+    spotanims: { native: 877, end: 65536, prefix: 'rs:spotanim/' },
 };
 
 const rules = (kind: CacheKind): RegistryRules<CacheKind> => ({

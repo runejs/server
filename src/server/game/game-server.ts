@@ -105,6 +105,7 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
             sequenceFormat: serverConfig.sequenceFormat ?? '435',
             varbits: kindRegistries.varbits,
             varps: kindRegistries.varps,
+            spotanims: kindRegistries.spotanims,
         },
     });
     builtArchives = built.archives;

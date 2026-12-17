@@ -56,9 +56,10 @@ export interface BuildCacheOptions {
         groups: ModCacheGroups;
         sequences: KindRegistry;
         sequenceFormat: SequenceFormat;
-        /** Config groups 14 and 16's versions, needed when a mod brings varbits or varps. */
+        /** Config groups 14, 16 and 13's versions, needed when a mod brings varbits, varps or spot anims. */
         varbits?: KindRegistry;
         varps?: KindRegistry;
+        spotanims?: KindRegistry;
     };
 }
 
@@ -108,6 +109,7 @@ const OBJECT_GROUP = 6;
 const SEQUENCE_GROUP = 12;
 const VARBIT_GROUP = 14;
 const VARP_GROUP = 16;
+const SPOTANIM_GROUP = 13;
 const FRAME_INDEX = 0;
 const FRAMEMAP_INDEX = 1;
 const MODEL_INDEX = 7;
@@ -336,6 +338,7 @@ const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefin
         !groups.squares.size &&
         !groups.varbits.size &&
         !groups.varps.size &&
+        !groups.spotanims.size &&
         sequenceFormat === '435'
     ) {
         return undefined;
@@ -349,6 +352,7 @@ const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefin
     for (const [id, sequence] of ordered(groups.sequences)) digest.update(`s${id}:`).update(encodeSequenceFile(sequence, 'newer'));
     for (const [id, varbit] of ordered(groups.varbits)) digest.update(`vb${id}:`).update(varbit);
     for (const [id, varp] of ordered(groups.varps)) digest.update(`vp${id}:`).update(varp);
+    for (const [id, spot] of ordered(groups.spotanims)) digest.update(`sa${id}:`).update(spot);
     for (const [square, { map, locs }] of [...groups.squares].sort(([a], [b]) => a.localeCompare(b))) {
         digest.update(`m${square}:`).update(map).update(`l${square}:`).update(locs);
     }
@@ -415,8 +419,8 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
                   options.modCache.sequenceFormat,
               )
             : undefined;
-    // Config groups 14 and 16 when a mod brings varbits or varps, each with its version in its kind's registry
-    const varGroups = (['varbits', 'varps'] as const).flatMap(kind => {
+    // Config groups 14, 16 and 13 when a mod brings varbits, varps or spot anims, each versioned in its kind's registry
+    const varGroups = (['varbits', 'varps', 'spotanims'] as const).flatMap(kind => {
         const modFiles = options.modCache?.groups[kind];
         if (!modFiles?.size) {
             return [];
@@ -425,7 +429,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         if (!registry) {
             throw new Error(`A mod brings ${kind}, but the build was given no ${kind} registry for the group's version.`);
         }
-        const group = kind === 'varbits' ? VARBIT_GROUP : VARP_GROUP;
+        const group = { varbits: VARBIT_GROUP, varps: VARP_GROUP, spotanims: SPOTANIM_GROUP }[kind];
         return [{ kind, group, registry, ...encodeAppendedGroup(Js5Store.open(options.sourceCacheDir).groupFiles(2, group), modFiles) }];
     });
     const stamp = readBuildStamp(builtCacheDir);

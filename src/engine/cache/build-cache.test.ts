@@ -14,6 +14,7 @@ import { SequenceDefinition, decodeSequenceFile } from './sequence-codec';
 import { KindRegistry } from '@engine/config/kind-registries';
 import { emptyModCacheGroups } from '@engine/mods/cache-files';
 import { decodeVarbitFile, encodeVarbitFile, encodeVarpFile } from './var-codec';
+import { encodeSpotAnimFile } from './spotanim-codec';
 import { ObjectRegistry } from '@engine/config/object-registry';
 import { loadNpcConfigurations } from '@engine/config/npc-config';
 import { NpcRegistry } from '@engine/config/npc-registry';
@@ -308,6 +309,7 @@ describeWithCache('buildCache', () => {
                 sequences: new Map([[7016, walk]]),
                 varbits: new Map(),
                 varps: new Map(),
+                spotanims: new Map(),
                 songs: [],
                 squares: new Map(),
                 bytes: { gwd: 10 },
@@ -367,6 +369,7 @@ describeWithCache('buildCache', () => {
                 sequences: new Map([[5108, walk]]),
                 varbits: new Map(),
                 varps: new Map(),
+                spotanims: new Map(),
                 songs: [],
                 squares: new Map(),
                 bytes: {},
@@ -406,6 +409,7 @@ describeWithCache('buildCache', () => {
                 sequences: new Map(),
                 varbits: new Map(),
                 varps: new Map(),
+                spotanims: new Map(),
                 songs: [],
                 squares,
                 bytes: {},
@@ -443,30 +447,36 @@ describeWithCache('buildCache', () => {
             );
             const varbits = new KindRegistry('varbits', JSON.parse(readFileSync(resolve('data/config/registry/varbits.json'), 'utf8')));
             const varps = new KindRegistry('varps', JSON.parse(readFileSync(resolve('data/config/registry/varps.json'), 'utf8')));
+            const spotanims = new KindRegistry(
+                'spotanims',
+                JSON.parse(readFileSync(resolve('data/config/registry/spotanims.json'), 'utf8')),
+            );
             const groups = {
                 ...emptyModCacheGroups(),
                 varbits: new Map([[2866, encodeVarbitFile({ gameId: 2866, varp: 911, lowBit: 0, highBit: 7 })]]),
                 varps: new Map([[911, encodeVarpFile({ gameId: 911 })]]),
+                spotanims: new Map([[877, encodeSpotAnimFile({ gameId: 877, model: 27660, sequence: 7022 })]]),
             };
             buildCache({
                 sourceCacheDir: cacheDir,
                 builtCacheDir: dir,
                 items,
                 registry: new ItemRegistry(registry.toJSON()),
-                modCache: { groups, sequences, sequenceFormat: '435', varbits, varps },
+                modCache: { groups, sequences, sequenceFormat: '435', varbits, varps, spotanims },
             });
             const built = Js5Store.open(dir);
             const source = Js5Store.open(cacheDir);
             for (const [group, added] of [
                 [14, 2866],
                 [16, 911],
+                [13, 877],
             ]) {
                 const files = built.groupFiles(2, group);
                 expect(files.size).toBe(added + 1);
                 expect([...source.groupFiles(2, group)].filter(([id, file]) => !file.equals(files.get(id)!))).toEqual([]);
             }
             expect(decodeVarbitFile(2866, built.groupFiles(2, 14).get(2866)!)).toMatchObject({ varp: 911, highBit: 7 });
-            expect([varbits.versions.varbits, varps.versions.varps]).toEqual([57, 37]);
+            expect([varbits.versions.varbits, varps.versions.varps, spotanims.versions.spotanims]).toEqual([57, 37, 37]);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

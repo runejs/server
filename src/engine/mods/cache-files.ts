@@ -3,6 +3,7 @@ import { basename, join, resolve } from 'path';
 import { z } from 'zod';
 import { rewriteFrameFramemap, rewriteSequenceFrames } from '@engine/cache/rewriters';
 import { type SequenceDefinition, decodeSequenceFile } from '@engine/cache/sequence-codec';
+import { rewriteSpotAnim } from '@engine/cache/spotanim-codec';
 import { rewriteVarbitVarp } from '@engine/cache/var-codec';
 import type { CacheKind, KindRegistry } from '@engine/config/kind-registries';
 import { type Mod, ModError } from '@engine/mods/manifest';
@@ -19,6 +20,7 @@ import { type ModSquareFiles, type SquareName, readModSquares } from '@engine/mo
  *   `{ <slug>: { name, archive: 'song' | 'jingle' } }`;
  * - `maps/m<x>_<y>.dat` and `l<x>_<y>.dat`, a map square, unencrypted (map-squares);
  * - `varbits/<slug>.dat` and `varps/<slug>.dat`, config groups 14 and 16's definitions (var-codec);
+ * - `spotanims/<slug>.dat`, config group 13's graphics (spotanim-codec);
  * - `numbers.json`, `{ <kind>: { <slug>: <source number> } }`, the numbers its source gave them (the importer writes
  *   it): the registry keeps one where it is free, and the frames, sequences and squares name each other by them.
  */
@@ -31,6 +33,8 @@ export interface ModCacheFiles {
     /** Varbits and varps (config groups 14 and 16) in the 435's layout; a varbit names its varp by source number. */
     varbits: Map<string, Buffer>;
     varps: Map<string, Buffer>;
+    /** Spot anims in the 435's layout, naming their model and sequence by source number. */
+    spotanims: Map<string, Buffer>;
     music: Map<string, ModMusicFile>;
     /** Its map squares (map-squares), by `<x>_<y>`. */
     squares: Map<SquareName, ModSquareFiles>;
@@ -129,6 +133,7 @@ export const readModCacheFiles = (mod: Mod): ModCacheFiles | null => {
         sequences: datFiles(join(dir, 'sequences')),
         varbits: datFiles(join(dir, 'varbits')),
         varps: datFiles(join(dir, 'varps')),
+        spotanims: datFiles(join(dir, 'spotanims')),
         music: readMusic(join(dir, 'music'), mod.namespace),
         squares,
         overrides: mod.manifest.overrides ?? [],
@@ -145,6 +150,8 @@ export interface ModCacheGroups {
     /** Varbit and varp files at their registered ids, each varbit's varp renumbered with the varps. */
     varbits: Map<number, Buffer>;
     varps: Map<number, Buffer>;
+    /** Spot anim files at their registered ids, model and sequence renumbered where they moved. */
+    spotanims: Map<number, Buffer>;
     /** Every mod's map squares, their objects renumbered: placed after the objects load (config-handler). */
     squares: Map<SquareName, ModSquareFiles>;
     /** Every mod's songs and jingles, numbered in their archives' registries; the song registry carries them to the build. */
@@ -160,6 +167,7 @@ export const emptyModCacheGroups = (): ModCacheGroups => ({
     sequences: new Map(),
     varbits: new Map(),
     varps: new Map(),
+    spotanims: new Map(),
     squares: new Map(),
     songs: [],
     bytes: {},
@@ -181,6 +189,7 @@ export const numberModCacheFiles = (mods: ModCacheFiles[], registries: Record<Ca
             ['sequences', mod.sequences.keys()],
             ['varps', mod.varps.keys()],
             ['varbits', mod.varbits.keys()],
+            ['spotanims', mod.spotanims.keys()],
             ['songs', [...mod.music].filter(([, music]) => music.archive === 'song').map(([slug]) => slug)],
             ['jingles', [...mod.music].filter(([, music]) => music.archive === 'jingle').map(([slug]) => slug)],
         ];
@@ -204,6 +213,7 @@ export const numberModCacheFiles = (mods: ModCacheFiles[], registries: Record<Ca
             return (number: number) => map.get(number) ?? number;
         };
         let bytes = 0;
+        const modelId = moved('models', mod.models.keys());
         for (const [slug, model] of mod.models) {
             out.models.set(assign('models', slug), model);
             bytes += model.length;
@@ -219,6 +229,7 @@ export const numberModCacheFiles = (mods: ModCacheFiles[], registries: Record<Ca
             out.frames.set(assign('frames', slug), rewritten);
             bytes += [...files.values()].reduce((sum, file) => sum + file.length, 0);
         }
+        const sequenceId = moved('sequences', mod.sequences.keys());
         for (const [slug, file] of mod.sequences) {
             const id = assign('sequences', slug);
             out.sequences.set(id, { ...rewriteSequenceFrames(decodeSequenceFile(id, file, 'newer'), frameGroup), gameId: id });
@@ -232,6 +243,11 @@ export const numberModCacheFiles = (mods: ModCacheFiles[], registries: Record<Ca
         for (const [slug, file] of mod.varbits) {
             const id = assign('varbits', slug);
             out.varbits.set(id, rewriteVarbitVarp(file, id, varp));
+            bytes += file.length;
+        }
+        for (const [slug, file] of mod.spotanims) {
+            const id = assign('spotanims', slug);
+            out.spotanims.set(id, rewriteSpotAnim(file, id, modelId, sequenceId));
             bytes += file.length;
         }
         for (const [slug, { name, archive, path }] of mod.music) {

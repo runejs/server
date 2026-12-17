@@ -3,6 +3,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { frameFramemap } from '@engine/cache/rewriters';
 import { decodeVarbitFile, encodeVarbitFile, encodeVarpFile } from '@engine/cache/var-codec';
+import { decodeSpotAnimFile, encodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import { SequenceDefinition, encodeSequenceFile } from '@engine/cache/sequence-codec';
 import { type CacheKind, KindRegistry } from '@engine/config/kind-registries';
 import { numberModCacheFiles, readModCacheFiles } from './cache-files';
@@ -20,6 +21,7 @@ describe("a mod's raw cache files", () => {
         jingles: new KindRegistry('jingles'),
         varbits: new KindRegistry('varbits'),
         varps: new KindRegistry('varps'),
+        spotanims: new KindRegistry('spotanims'),
     });
 
     beforeEach(() => {
@@ -123,5 +125,24 @@ describe("a mod's raw cache files", () => {
         // A varbit on a varp the mod does not bring keeps it: that varp is the 435's
         const ours = kinds.varbits.idOf('gwd:ours')!;
         expect(decodeVarbitFile(ours, numbered.varbits.get(ours)!)).toMatchObject({ varp: 12 });
+    });
+
+    it('number its spot anims, their model and sequence following them where they moved', () => {
+        const cache = join(dir, 'gwd', 'cache');
+        mkdirSync(join(cache, 'spotanims'), { recursive: true });
+        // On the mod's model (27660, kept) and on a 435 model, with a sequence the mod does not bring
+        writeFileSync(join(cache, 'spotanims', 'smash.dat'), encodeSpotAnimFile({ gameId: 0, model: 27660, sequence: 7016 }));
+        writeFileSync(join(cache, 'spotanims', 'dust.dat'), encodeSpotAnimFile({ gameId: 0, model: 100, sequence: 808 }));
+        const numbers = JSON.parse(readFileSync(join(cache, 'numbers.json'), 'utf8'));
+        writeFileSync(join(cache, 'numbers.json'), JSON.stringify({ ...numbers, spotanims: { smash: 1202, dust: 50 } }));
+        const kinds = registries();
+        const numbered = numberModCacheFiles([readModCacheFiles(mod())!], kinds);
+        expect(kinds.spotanims.idOf('gwd:smash')).toBe(1202);
+        // 50 is one of the 435's: the dust moves past them
+        expect(kinds.spotanims.idOf('gwd:dust')).toBeGreaterThanOrEqual(877);
+        // The walk sequence is the mod's (7016, kept); the model stays 27660
+        expect(decodeSpotAnimFile(1202, numbered.spotanims.get(1202)!)).toMatchObject({ model: 27660, sequence: 7016 });
+        const dust = kinds.spotanims.idOf('gwd:dust')!;
+        expect(decodeSpotAnimFile(dust, numbered.spotanims.get(dust)!)).toMatchObject({ model: 100, sequence: 808 });
     });
 });
