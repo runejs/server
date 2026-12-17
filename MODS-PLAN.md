@@ -340,7 +340,7 @@ in a scene); the stale notice fires once for a client started before the mod, an
 | M4 (built) | Registries per kind (keys first); raw files: models, frames, framemaps; sequences as a built part in the new format (with rune-js-gpu-render's client step and its gate); per-part build and versions; the rewriters | the round trip over all 5108 sequences; rewriter round trips over the 435 cache; a mod's model, frames and sequence on an NPC in a scene; an old client turned away |
 | M5 (built) | Maps: named groups, keys, region serving, square ownership | a mod's square walked in a scene; two owning mods refused |
 | M6 (built) | The importer | GWD's closure from OSRS 26 imported with keys; only the clashes renumbered (frames 1124, framemap 1003, object 85, and any others it finds); every file decodes; provenance written |
-| M7 | The GWD slice | section 6's scene |
+| M7 (built) | The GWD slice | section 6's scene |
 
 **The data file budget** (coordinator, 2026-12-16): the client refuses a main_file_cache.dat2 over 52,428,800 bytes
 (Signlink), and the build refuses to write one (since the soundbank). With the operator's soundbank (35 groups) the
@@ -556,6 +556,34 @@ needs them.
   frame sounds, so gwd requires the newer sequence format and loads with the client release.
 - Scenes: `gwd-import` (with the sequence client): every imported sequence read as the source has it, Graardor and
   the sergeants drawn with their options, the stronghold walked.
+
+### As built: M7 (the God Wars slice)
+
+The operator's choices: followers leave a player wearing a Bandos item alone; kill count resets on leaving; Graardor
+and his sergeants are shared open-world NPCs, not the encounter system; Graardor's drop rates are today's Old School
+ones, everything else period.
+
+- **Engine**: an NPC attack's `area` (the same shot or spell on every player within it, on the NPC's level), its own
+  `max_hit` (Graardor's smash is 35, not what his 350 Ranged would make; a magic attack without a spell lands a plain
+  magic hit), `peaceful_to_wearers` in the hunt, drop `group`s (one roll among them, OSRS's main table), "Fight"
+  starting combat, and a mod's own config adding server facts to an NPC or item its import defines.
+- **Import additions**: the Trollheim holes, the godsword shards, and 27 combat animations as selection `sequences`,
+  each picked by playing it in a scene and looking (the sergeants' 7071 cast and 7073 shot are the least certain). A
+  re-import keeps every key it gave before, and a selection naming a sequence otherwise is refused.
+- **Content** (mods/gwd/config, hooks): stats from the OSRS wiki, the 2007 game, without 2025's elemental
+  weaknesses (the 2008 RS wiki was not reachable); Graardor's drop table with today's rates, its source and read
+  date in its metadata, items this game lacks left out (key halves, later content); the armour's stats; spawns;
+  the hole; the rope, the climb, the kill count on Barrows' overlay with its heads hidden, the 40-count door, the
+  stronghold's hammer door.
+- **Not as OSRS has it, and why**: the hole stands nine tiles west of OSRS's spot, where the 435's map is rock; the
+  followers stand on tiles chosen from the map (the 2007 spawn list is not in the cache); Steelwill, Grimspike and
+  the spiritual ranger and mage attack without graphics, and Graardor's smash without its own, until spot anims are a
+  mod kind; the two level-12 goblins both have the ordinary stats (which one carries the banner is not told apart);
+  respawns the wiki does not give are 25 ticks for followers and 150 for the sergeants, as Graardor's.
+- **Opcode 27** (clip type 1, dropped from 60 objects): it changes collision only for floor decorations, and none of
+  them is placed as one; nothing to do.
+- Scenes: `gwd-slice` (section 6's exit, all of it; the stale notice proved across two real builds) and
+  `gwd-import` (every imported sequence, the NPCs drawn, the stronghold walked).
 
 ## 8. Open questions
 
