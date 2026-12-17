@@ -1,7 +1,7 @@
 {
     "namespace": "promises",
-    "description": "Sir Mordred's boss theme: Holst's Mars, the Bringer of War (public domain), arranged dark and slow by Claude (rune-js-music) from the 1921 score; generator mordred_dark.py",
-    "version": "1.0.0",
+    "description": "Sir Mordred's boss theme: Holst's Mars, the Bringer of War (public domain), arranged dark and slow by Claude (rune-js-music) from the 1921 score; generator mordred_dark.py. Oppi fjellet: traditional Norwegian folk melody (public domain), arranged by Claude (rune-js-music); melody from the Anamnese ABC transcription; generators oppi_fjellet_dark.py and oppi_fjellet_black.py",
+    "version": "1.1.0",
     "author": "promises",
     "includes": { "configs": true, "hooks": false, "cache": true }
 }
