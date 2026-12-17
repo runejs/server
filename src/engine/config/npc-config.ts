@@ -399,7 +399,7 @@ export async function loadNpcConfigurations(
 }> {
     const npcIds: { [key: number]: string } = {};
     const npcs: { [key: string]: NpcDetails } = {};
-    let npcPresets: NpcPresetConfiguration = {};
+    const npcPresets: NpcPresetConfiguration = {};
     const problems: string[] = [];
 
     type Files = ({ presets?: NpcPresetConfiguration } & { [key: string]: NpcServerConfig })[];
