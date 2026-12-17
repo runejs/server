@@ -1,0 +1,2631 @@
+{
+    "presets": {
+        "rs:boots_of_lightness_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "feet",
+                "lightness"
+            ],
+            "equipment_data": {
+                "equipment_slot": "feet",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 1,
+                    "slash": 1,
+                    "crush": 1,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:ghostspeak_amulet_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "neck",
+                "amulet"
+            ],
+            "equipment_data": {
+                "equipment_slot": "neck",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:pearl_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 48,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:blue_skirt_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "legs",
+                "skirt"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:silver_necklace_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "neck",
+                "necklace"
+            ],
+            "equipment_data": {
+                "equipment_slot": "neck",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:ring_of_dueling_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "ring",
+                "dueling"
+            ],
+            "equipment_data": {
+                "equipment_slot": "ring",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:rune_kiteshield_trimmed_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "off_hand",
+                "rune_metal",
+                "kiteshield"
+            ],
+            "equipment_data": {
+                "equipment_slot": "off_hand",
+                "requirements": {
+                    "skills": {
+                        "defence": 40
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -8,
+                    "ranged": -2
+                },
+                "defensive_bonuses": {
+                    "stab": 44,
+                    "slash": 48,
+                    "crush": 46,
+                    "magic": -1,
+                    "ranged": 46
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:chompy_bird_hat_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "hat"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:black_dart_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "black_metal",
+                "dart"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "requirements": {
+                    "skills": {
+                        "ranged": 10
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 3,
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 6,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "darts",
+                    "animations": {
+                        "attack": {
+                            "shoot": 929
+                        },
+                        "block": 424
+                    }
+                }
+            }
+        },
+        "rs:bronze_spear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "bronze_metal",
+                "spear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 5,
+                    "slash": 5,
+                    "crush": 5,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 1,
+                    "slash": 1,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 6,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "spear",
+                    "animations": {
+                        "attack": {
+                            "stab": 428,
+                            "slash": 440,
+                            "crush": 429
+                        },
+                        "block": 430,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:iron_spear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "iron_metal",
+                "spear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 8,
+                    "slash": 8,
+                    "crush": 8,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 1,
+                    "slash": 1,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 10,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "spear",
+                    "animations": {
+                        "attack": {
+                            "stab": 428,
+                            "slash": 440,
+                            "crush": 429
+                        },
+                        "block": 430,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:steel_spear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "steel_metal",
+                "spear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 5
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 12,
+                    "slash": 12,
+                    "crush": 12,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 1,
+                    "slash": 1,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 12,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "spear",
+                    "animations": {
+                        "attack": {
+                            "stab": 428,
+                            "slash": 440,
+                            "crush": 429
+                        },
+                        "block": 430,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:mithril_spear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "mithril_metal",
+                "spear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 17,
+                    "slash": 17,
+                    "crush": 17,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 1,
+                    "slash": 1,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 18,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "spear",
+                    "animations": {
+                        "attack": {
+                            "stab": 428,
+                            "slash": 440,
+                            "crush": 429
+                        },
+                        "block": 430,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:adamant_spear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "adamant_metal",
+                "spear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 30
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 24,
+                    "slash": 24,
+                    "crush": 24,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 1,
+                    "slash": 1,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 28,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "spear",
+                    "animations": {
+                        "attack": {
+                            "stab": 428,
+                            "slash": 440,
+                            "crush": 429
+                        },
+                        "block": 430,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:rune_spear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "rune_metal",
+                "spear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 40
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 36,
+                    "slash": 36,
+                    "crush": 36,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 1,
+                    "slash": 1,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 42,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "spear",
+                    "animations": {
+                        "attack": {
+                            "stab": 428,
+                            "slash": 440,
+                            "crush": 429
+                        },
+                        "block": 430,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:dragon_spear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "dragon_metal",
+                "spear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 60
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 55,
+                    "slash": 55,
+                    "crush": 55,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 5,
+                    "slash": 5,
+                    "crush": 5,
+                    "magic": 5,
+                    "ranged": 5
+                },
+                "skill_bonuses": {
+                    "strength": 60,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "spear",
+                    "animations": {
+                        "attack": {
+                            "stab": 428,
+                            "slash": 440,
+                            "crush": 429
+                        },
+                        "block": 430,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:damaged_book_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "off_hand",
+                "book"
+            ],
+            "equipment_data": {
+                "equipment_slot": "off_hand",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 5,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:games_necklace_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "neck",
+                "necklace"
+            ],
+            "equipment_data": {
+                "equipment_slot": "neck",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:hooded_cloak_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "back",
+                "cloak"
+            ],
+            "equipment_data": {
+                "equipment_slot": "back",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:bedsheet_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "bedsheet"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:castlewars_hood_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "hood"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 1,
+                    "crush": 2,
+                    "magic": 0,
+                    "ranged": 1
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:castlewars_cloak_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "back",
+                "cloak"
+            ],
+            "equipment_data": {
+                "equipment_slot": "back",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 1,
+                    "crush": 1,
+                    "magic": 0,
+                    "ranged": 2
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:black_spear_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "black_metal",
+                "spear"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 10
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 15,
+                    "slash": 15,
+                    "crush": 15,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 1,
+                    "slash": 1,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 16,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "spear",
+                    "animations": {
+                        "attack": {
+                            "stab": 428,
+                            "slash": 440,
+                            "crush": 429
+                        },
+                        "block": 430,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:catspeak_amulet_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "neck",
+                "amulet"
+            ],
+            "equipment_data": {
+                "equipment_slot": "neck",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:mining_helmet_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "helmet"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -3,
+                    "ranged": -1
+                },
+                "defensive_bonuses": {
+                    "stab": 4,
+                    "slash": 5,
+                    "crush": 3,
+                    "magic": -1,
+                    "ranged": 4
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:woven_top_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "torso",
+                "top"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "full_top"
+            }
+        },
+        "rs:shirt_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "torso",
+                "shirt"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "full_top"
+            }
+        },
+        "rs:trousers_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "legs",
+                "trousers"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:shorts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "legs",
+                "shorts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:skirt_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "legs",
+                "skirt"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:bronze_arrow_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bronze_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 7,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:iron_arrow_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "iron_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 10,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:steel_arrow_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "steel_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 5
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 16,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:mithril_arrow_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "mithril_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 22,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:rune_arrow_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "rune_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 40
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 49,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:iron_javelin_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "iron_metal",
+                "javelin"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 42,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:steel_javelin_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "steel_metal",
+                "javelin"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 5
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 64,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:mithril_javelin_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "mithril_metal",
+                "javelin"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 85,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:rune_javelin_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "rune_metal",
+                "javelin"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 40
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 124,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:iron_dagger_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "iron_metal",
+                "dagger"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 5,
+                    "slash": 3,
+                    "crush": -4,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 4,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "dagger",
+                    "animations": {
+                        "attack": {
+                            "stab": 400,
+                            "slash": 451
+                        },
+                        "block": 388
+                    }
+                }
+            }
+        },
+        "rs:steel_dagger_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "steel_metal",
+                "dagger"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 5
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 8,
+                    "slash": 4,
+                    "crush": -4,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 7,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "dagger",
+                    "animations": {
+                        "attack": {
+                            "stab": 400,
+                            "slash": 451
+                        },
+                        "block": 388
+                    }
+                }
+            }
+        },
+        "rs:mithril_dagger_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "mithril_metal",
+                "dagger"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 11,
+                    "slash": 5,
+                    "crush": -4,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 10,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "dagger",
+                    "animations": {
+                        "attack": {
+                            "stab": 400,
+                            "slash": 451
+                        },
+                        "block": 388
+                    }
+                }
+            }
+        },
+        "rs:rune_dagger_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "rune_metal",
+                "dagger"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 40
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 25,
+                    "slash": 12,
+                    "crush": -4,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 24,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "dagger",
+                    "animations": {
+                        "attack": {
+                            "stab": 400,
+                            "slash": 451
+                        },
+                        "block": 388
+                    }
+                }
+            }
+        },
+        "rs:black_dagger_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "black_metal",
+                "dagger"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 10
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 10,
+                    "slash": 5,
+                    "crush": -4,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 7,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "dagger",
+                    "animations": {
+                        "attack": {
+                            "stab": 400,
+                            "slash": 451
+                        },
+                        "block": 388
+                    }
+                }
+            }
+        },
+        "rs:broodoo_shield_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "off_hand",
+                "shield"
+            ],
+            "equipment_data": {
+                "equipment_slot": "off_hand",
+                "requirements": {
+                    "skills": {
+                        "defence": 25
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 3,
+                    "ranged": -7
+                },
+                "defensive_bonuses": {
+                    "stab": 10,
+                    "slash": 10,
+                    "crush": 15,
+                    "magic": 5,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 5,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:tribal_mask_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "mask"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:tribal_top_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "torso",
+                "top"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "full_top"
+            }
+        },
+        "rs:villager_robe_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "legs",
+                "robe"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:villager_hat_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "hat"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:villager_armband_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "hands",
+                "armband"
+            ],
+            "equipment_data": {
+                "equipment_slot": "hands",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:villager_sandals_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "feet",
+                "sandals"
+            ],
+            "equipment_data": {
+                "equipment_slot": "feet",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:desert_top_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "torso",
+                "top"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "full_top"
+            }
+        },
+        "rs:rat_pole_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "pole"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "offensive_bonuses": {
+                    "speed": 5,
+                    "stab": 0,
+                    "slash": -1,
+                    "crush": 7,
+                    "magic": 4,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 2,
+                    "slash": 3,
+                    "crush": 1,
+                    "magic": 4,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 3,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "hammer",
+                    "animations": {
+                        "attack": {
+                            "crush": 401
+                        },
+                        "block": 403
+                    }
+                }
+            }
+        },
+        "rs:progress_hat_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "hat"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:stripy_pirate_shirt_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "torso",
+                "shirt"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "torso"
+            }
+        },
+        "rs:pirate_bandana_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "bandana"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:pirate_leggings_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "legs",
+                "leggings"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:black_shield_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "off_hand",
+                "black_metal",
+                "shield"
+            ],
+            "equipment_data": {
+                "equipment_slot": "off_hand",
+                "requirements": {
+                    "skills": {
+                        "defence": 10
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -8,
+                    "ranged": -3
+                },
+                "defensive_bonuses": {
+                    "stab": 17,
+                    "slash": 19,
+                    "crush": 18,
+                    "magic": -1,
+                    "ranged": 18
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:adamant_shield_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "off_hand",
+                "adamant_metal",
+                "shield"
+            ],
+            "equipment_data": {
+                "equipment_slot": "off_hand",
+                "requirements": {
+                    "skills": {
+                        "defence": 30
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -8,
+                    "ranged": -3
+                },
+                "defensive_bonuses": {
+                    "stab": 27,
+                    "slash": 31,
+                    "crush": 29,
+                    "magic": -1,
+                    "ranged": 29
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:rune_shield_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "off_hand",
+                "rune_metal",
+                "shield"
+            ],
+            "equipment_data": {
+                "equipment_slot": "off_hand",
+                "requirements": {
+                    "skills": {
+                        "defence": 40
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -8,
+                    "ranged": -3
+                },
+                "defensive_bonuses": {
+                    "stab": 44,
+                    "slash": 48,
+                    "crush": 46,
+                    "magic": -1,
+                    "ranged": 46
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:rod_of_ivandis_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "ivandis"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "offensive_bonuses": {
+                    "speed": 5,
+                    "stab": 0,
+                    "slash": -1,
+                    "crush": 7,
+                    "magic": 4,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 2,
+                    "slash": 3,
+                    "crush": 1,
+                    "magic": 4,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 3,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "magical_staff",
+                    "animations": {
+                        "attack": {
+                            "crush": 419
+                        },
+                        "block": 420,
+                        "stand": 813
+                    }
+                }
+            }
+        },
+        "rs:boxing_gloves_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "gloves"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "two_handed",
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 1,
+                    "crush": 2,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "claws",
+                    "animations": {
+                        "attack": {
+                            "slash": 393,
+                            "stab": 1067
+                        },
+                        "block": 424
+                    }
+                }
+            }
+        },
+        "rs:rune_heraldic_helm_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "rune_metal",
+                "helm"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "requirements": {
+                    "skills": {
+                        "defence": 40
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -6,
+                    "ranged": -3
+                },
+                "defensive_bonuses": {
+                    "stab": 30,
+                    "slash": 32,
+                    "crush": 27,
+                    "magic": -1,
+                    "ranged": 30
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "helmet"
+            }
+        },
+        "rs:banner_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "banner"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:steel_heraldic_helm_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "steel_metal",
+                "helm"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "requirements": {
+                    "skills": {
+                        "defence": 5
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -6,
+                    "ranged": -3
+                },
+                "defensive_bonuses": {
+                    "stab": 9,
+                    "slash": 10,
+                    "crush": 7,
+                    "magic": -1,
+                    "ranged": 9
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "helmet"
+            }
+        },
+        "rs:bone_dagger_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "dagger"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 5,
+                    "slash": 3,
+                    "crush": -4,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 4,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "dagger",
+                    "animations": {
+                        "attack": {
+                            "stab": 400,
+                            "slash": 451
+                        },
+                        "block": 388
+                    }
+                }
+            }
+        },
+        "rs:bandana_eyepatch_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "eyepatch"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:topaz_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 31
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 66,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:ruby_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 46
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 103,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:diamond_bolts_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bolts"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 61
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 105,
+                    "magic_damage": 0
+                }
+            }
+        }
+    }
+}

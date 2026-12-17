@@ -4961,6 +4961,46 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A sturdy helm worn only by Fremennik clan members.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 19,
+                "slash": 21,
+                "crush": 16,
+                "magic": -1,
+                "ranged": 19
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fremennik_helm"
         }
     },
     "rs:archer_helm": {
@@ -5005,6 +5045,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "This helmet is worn by archers.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 45
+                }
+            },
+            "offensive_bonuses": {
+                "stab": -5,
+                "slash": -5,
+                "crush": -5,
+                "magic": -5,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 8,
+                "crush": 10,
+                "magic": 6,
+                "ranged": 6
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Archer_helm"
         }
     },
     "rs:berserker_helm": {
@@ -5049,6 +5129,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "This helmet is worn by berserkers.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 45
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -5,
+                "ranged": -5
+            },
+            "defensive_bonuses": {
+                "stab": 31,
+                "slash": 29,
+                "crush": 33,
+                "magic": 0,
+                "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Berserker_helm"
         }
     },
     "rs:warrior_helm": {
@@ -5093,6 +5213,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "This helmet is worn by warriors.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 45
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 5,
+                "crush": 0,
+                "magic": -5,
+                "ranged": -5
+            },
+            "defensive_bonuses": {
+                "stab": 31,
+                "slash": 33,
+                "crush": 29,
+                "magic": 0,
+                "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Warrior_helm"
         }
     },
     "rs:farseer_helm": {
@@ -5137,6 +5297,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "This helmet is worn by farseers.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 45
+                }
+            },
+            "offensive_bonuses": {
+                "stab": -5,
+                "slash": -5,
+                "crush": -5,
+                "magic": 6,
+                "ranged": -5
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 10,
+                "crush": 12,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Farseer_helm"
         }
     },
     "rs:fremennik_blade": {
@@ -5173,7 +5373,61 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A sword used only by Fremennik warriors.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "blade"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 6,
+                "slash": 29,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 28,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Fremennik_blade"
+        },
+        "___animations": "not yet watched"
     },
     "rs:fremennik_shield": {
         "cache": {
@@ -5209,6 +5463,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A shield worn by Fremennik warriors.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 27,
+                "slash": 31,
+                "crush": 29,
+                "magic": -1,
+                "ranged": 29
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fremennik_shield"
         }
     },
     "rs:fremennik_cloak": {
@@ -5970,6 +6264,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Very stylish!",
+        "tradable": true,
+        "weight": 0.34,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fremennik_boots"
         }
     },
     "rs:fremennik_robe": {
@@ -6011,6 +6340,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Fremennik_robe"
         }
     },
     "rs:fremennik_skirt": {
@@ -6052,6 +6417,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "skirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fremennik_skirt"
         }
     },
     "rs:fremennik_hat": {
@@ -6103,6 +6503,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "hat"
+        },
+        "metadata": {
+            "wikiId": "Fremennik_hat"
         }
     },
     "rs:gloves:3799": {
@@ -7318,6 +7754,7 @@
         }
     },
     "rs:damaged_book": {
+        "extends": "rs:damaged_book_base",
         "cache": {
             "name": "Damaged book",
             "value": 200,
@@ -7365,6 +7802,12 @@
                     61
                 ]
             ]
+        },
+        "examine": "An incomplete book of Saradomin.",
+        "tradable": false,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Damaged_book_(Saradomin)"
         }
     },
     "rs:holy_book": {
@@ -7415,9 +7858,45 @@
                     61
                 ]
             ]
+        },
+        "examine": "The holy book of Saradomin.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "book"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 8,
+                "crush": 8,
+                "magic": 8,
+                "ranged": 8
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Holy_book"
         }
     },
     "rs:damaged_book:3841": {
+        "extends": "rs:damaged_book_base",
         "cache": {
             "name": "Damaged book",
             "value": 200,
@@ -7465,6 +7944,12 @@
                     61
                 ]
             ]
+        },
+        "examine": "An incomplete book of Zamorak.",
+        "tradable": false,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Damaged_book_(Zamorak)"
         }
     },
     "rs:unholy_book": {
@@ -7515,9 +8000,45 @@
                     61
                 ]
             ]
+        },
+        "examine": "The unholy book of Zamorak.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "book"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 8,
+                "slash": 8,
+                "crush": 8,
+                "magic": 8,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Unholy_book"
         }
     },
     "rs:damaged_book:3843": {
+        "extends": "rs:damaged_book_base",
         "cache": {
             "name": "Damaged book",
             "value": 200,
@@ -7565,6 +8086,12 @@
                     61
                 ]
             ]
+        },
+        "examine": "An incomplete book of Guthix.",
+        "tradable": false,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Damaged_book_(Guthix)"
         }
     },
     "rs:book_of_balance": {
@@ -7615,6 +8142,41 @@
                     61
                 ]
             ]
+        },
+        "examine": "The holy book of Guthix.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "balance"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 4,
+                "slash": 4,
+                "crush": 4,
+                "magic": 4,
+                "ranged": 4
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 4,
+                "crush": 4,
+                "magic": 4,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Book_of_balance"
         }
     },
     "rs:journal:3845": {
@@ -7816,6 +8378,7 @@
         }
     },
     "rs:games_necklace_8": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(8)",
             "value": 1050,
@@ -7856,9 +8419,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_7": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(7)",
             "value": 1050,
@@ -7899,9 +8469,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_6": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(6)",
             "value": 1050,
@@ -7942,9 +8519,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_5": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(5)",
             "value": 1050,
@@ -7985,9 +8569,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_4": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(4)",
             "value": 1050,
@@ -8028,9 +8619,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_3": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(3)",
             "value": 1050,
@@ -8071,9 +8669,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_2": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(2)",
             "value": 1050,
@@ -8114,9 +8719,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_1": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(1)",
             "value": 1050,
@@ -8157,6 +8769,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:board_game_piece": {
@@ -8780,7 +9398,57 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "Not as good as a pet frog.",
+        "tradable": true,
+        "weight": 1.587,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "iron_metal",
+            "sickle"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 1,
+                "ranged": 1
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_sickle"
+        },
+        "___animations": "not yet watched"
     },
     "rs:ghrim_s_book": {
         "cache": {

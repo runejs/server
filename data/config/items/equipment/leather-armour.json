@@ -7,6 +7,77 @@
                 "leather",
                 "equipment"
             ]
+        },
+        "rs:studded_body_base": {
+            "groups": [
+                "torso",
+                "body"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "equipment_type": "torso",
+                "requirements": {
+                    "skills": {
+                        "ranged": 20,
+                        "defence": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -4,
+                    "ranged": 8
+                },
+                "defensive_bonuses": {
+                    "stab": 18,
+                    "slash": 25,
+                    "crush": 22,
+                    "magic": 8,
+                    "ranged": 25
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:studded_chaps_base": {
+            "groups": [
+                "legs",
+                "chaps"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "requirements": {
+                    "skills": {
+                        "ranged": 20,
+                        "defence": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -5,
+                    "ranged": 6
+                },
+                "defensive_bonuses": {
+                    "stab": 15,
+                    "slash": 16,
+                    "crush": 17,
+                    "magic": 6,
+                    "ranged": 16
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
         }
     },
     "rs:leather_cowl": {
@@ -634,43 +705,12 @@
         }
     },
     "rs:studded_body": {
-        "extends": "rs:leather_armour_base",
+        "extends": [
+            "rs:leather_armour_base",
+            "rs:studded_body_base"
+        ],
         "examine": "Those studs should provide a bit more protection.",
         "weight": 5.443,
-        "groups": [
-            "torso",
-            "body"
-        ],
-        "equipment_data": {
-            "equipment_slot": "torso",
-            "equipment_type": "torso",
-            "requirements": {
-                "skills": {
-                    "ranged": 20,
-                    "defence": 20
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -4,
-                "ranged": 8
-            },
-            "defensive_bonuses": {
-                "stab": 18,
-                "slash": 25,
-                "crush": 22,
-                "magic": 8,
-                "ranged": 25
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Studded_body"
         },
@@ -707,42 +747,12 @@
         }
     },
     "rs:studded_chaps": {
-        "extends": "rs:leather_armour_base",
+        "extends": [
+            "rs:leather_armour_base",
+            "rs:studded_chaps_base"
+        ],
         "examine": "Those studs should provide a bit more protection.",
         "weight": 4.535,
-        "groups": [
-            "legs",
-            "chaps"
-        ],
-        "equipment_data": {
-            "equipment_slot": "legs",
-            "requirements": {
-                "skills": {
-                    "ranged": 20,
-                    "defence": 1
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -5,
-                "ranged": 6
-            },
-            "defensive_bonuses": {
-                "stab": 15,
-                "slash": 16,
-                "crush": 17,
-                "magic": 6,
-                "ranged": 16
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Studded_chaps"
         },
