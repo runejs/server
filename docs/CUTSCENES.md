@@ -1,0 +1,555 @@
+# Cutscenes
+
+A cutscene is data: who is on stage, where the camera is, and what happens on which tick. The server plays it for
+one player, who watches while it plays. Quest content writes cutscenes as JSON files. This page describes the
+format and how the server plays it, as built. The code it describes is `src/engine/world/actor/player/cutscene/`:
+`schema.ts` (the format), `problems.ts` (the checks) and `runner.ts` (the player).
+
+- [What a cutscene is](#what-a-cutscene-is)
+- [How a cutscene plays](#how-a-cutscene-plays)
+  - [Before the first tick](#before-the-first-tick)
+  - [Timing](#timing)
+  - [The end](#the-end)
+  - [Cut short](#cut-short)
+  - [While the player is held](#while-the-player-is-held)
+- [The format](#the-format)
+  - [Top-level fields](#top-level-fields)
+  - [Names, keys and tiles](#names-keys-and-tiles)
+  - [Stages](#stages)
+  - [Actors](#actors)
+- [Steps](#steps)
+  - [Actor steps](#actor-steps)
+  - [World steps](#world-steps)
+  - [Camera](#camera)
+  - [Shake](#shake)
+  - [Fade and darkness](#fade-and-darkness)
+  - [Dialogue](#dialogue)
+  - [Objects](#objects)
+  - [Ground items](#ground-items)
+  - [Spot animations](#spot-animations)
+  - [Projectiles](#projectiles)
+  - [Sound and music](#sound-and-music)
+  - [Messages, minimap and tabs](#messages-minimap-and-tabs)
+- [Validation](#validation)
+  - [Problems](#problems)
+  - [Checks against the game](#checks-against-the-game)
+- [Cutscenes in quests](#cutscenes-in-quests)
+  - [The cutscene effect](#the-cutscene-effect)
+  - [Cast members as actors](#cast-members-as-actors)
+  - [Staging a cutscene](#staging-a-cutscene)
+- [Example](#example)
+
+## What a cutscene is
+
+A cutscene is a timeline of steps on the ticks of its own clock: camera moves, actors walking, turning, animating
+and speaking, dialogue in the chatbox, objects and ground items put down or taken away, spot animations,
+projectiles, sounds, music, fades, and changes to the minimap and side tabs.
+
+It plays for one player at a time. Everything it puts on stage is that player's alone: nobody else sees its
+actors, objects, items or effects. The stage is either the shared world in place, or a private copy of a place that
+only the player is in (see [Stages](#stages)). The player is held for the whole cutscene: their own clicks do
+nothing, the logout button does nothing and nothing attacks them. When it is over, however it ended, they have their own
+camera, minimap and tabs back, and every actor, object and item it put down is gone.
+
+A player can watch only one cutscene at a time: starting a second while one plays is an error.
+
+## How a cutscene plays
+
+### Before the first tick
+
+1. The player stops: what they were doing is cancelled, their walk is cleared and their interfaces close.
+2. If the cutscene fades (`fade` is on unless set to `false`), the screen goes to black over 4 world ticks.
+3. The stage is set. A private stage opens: the player is moved into the copy, onto the stage's `around` tile.
+   Then the player is put on `player.at` and turned to `player.face`, when given, and every actor without an
+   `enters` tick (or with `enters: 0`) is spawned on its tile, facing its `face`.
+4. The clock starts at tick 0. If the cutscene fades, the screen lightens back over the first 4 ticks of the clock,
+   one darkness level a tick, while the steps play.
+
+The fade hides the player's move onto the stage.
+
+### Timing
+
+A cutscene's clock counts ticks from 0. A tick of the clock is a world tick (600 ms) unless a dialogue holds it.
+Each tick of the clock, in this order:
+
+1. Actors whose `enters` is this tick (above 0) are spawned.
+2. The steps whose `at` is this tick play, in the order they are listed. A [dialogue](#dialogue) step waits until
+   the player has clicked through its lines: the clock stands still meanwhile, and nothing on stage moves on to
+   the next tick's steps until the dialogue is done.
+3. Walks whose time is up are settled (see [Actor steps](#actor-steps)).
+4. A fade under way goes one darkness level further.
+5. The cutscene waits for the next world tick.
+
+The cutscene runs for `length` ticks: ticks 0 to `length - 1`. Without `length` it is one past the last step's
+`at`. No cutscene runs longer than 200 ticks of its clock (two minutes, not counting time a dialogue holds it).
+
+Several steps may share a tick; list them in the order they should happen. Steps must be listed in order of `at`.
+
+### The end
+
+When the last tick has played:
+
+1. If the cutscene fades, the screen goes to black over 4 ticks.
+2. The camera is given back to the player (which also stops any shake), the music a `song` step took is given back
+   after 2 more ticks, the minimap goes back to normal and the side tabs come back, if a step changed them. The
+   player's walk is cleared, their animation stopped and their facing cleared, and the chatbox closes.
+3. Every actor is despawned, every object the cutscene added is removed, every map object it took away is put
+   back, and every ground item it added is removed.
+4. A private stage closes, which puts the player back in the shared world where they stood when the cutscene
+   started.
+5. The player is put where `end` says:
+
+   | `end`              | Where the player is afterwards                                                                 |
+   | ------------------ | ---------------------------------------------------------------------------------------------- |
+   | `"return"` (default) | Where they stood when the cutscene started.                                                  |
+   | `"stay"`           | Where the cutscene left them, in the shared world.                                             |
+   | `{ "at": Tile }`   | On that tile (its `level` defaults to the stage's floor).                                      |
+
+6. If the cutscene fades, the screen lightens over 4 ticks; then the player is free.
+
+### Cut short
+
+A cutscene stops early, at the next chance, when:
+
+- the player dies (nothing attacks a player in a cutscene, but a death can still happen): the respawn takes them
+  where it takes them; after a death on a private stage that is where they stood when the cutscene started;
+- the player is logged out anyway (the logout button itself is refused): they are saved where they stood before the
+  cutscene, unless the stage is shared and `end` is `"stay"`, when they are saved where they are;
+- on a private stage, something other than the cutscene teleports the player, or the stage is closed by anything
+  but the cutscene: a teleport leaves them where it took them.
+
+A cut-short cutscene cleans up as in [The end](#the-end), steps 2 and 3 and the private stage's closing, but does
+not fade back in: any darkness is cleared at once. Only if the stage was closed by something other than a death,
+logout or teleport is the player put where `end` says.
+
+Code that plays a cutscene (`playCutscene` in `runner.ts`) gets `"finished"` or `"aborted"` back.
+
+### While the player is held
+
+While a cutscene holds the player, the server drops every packet from their client except: keepalives, focus and
+mouse reports and camera turns; the client's release check; private messages, friends and ignore lists and chat settings; examining an item,
+NPC or object; clicking a flashing tab; clicks on the dialogue open in the chatbox and closing it; and, for admins,
+commands. The logout button answers "You can't log out during a cutscene." Combat refuses the player as a target
+and hunting NPCs do not pick them.
+
+## The format
+
+A cutscene is one JSON object. Every object in the format is strict: a field not listed here is an error.
+
+### Top-level fields
+
+| Field    | Type                                    | Required | Default                 | Limits and meaning |
+| -------- | --------------------------------------- | -------- | ----------------------- | ------------------ |
+| `id`     | name                                    | yes      |                         | Lower case letters, digits and underscores. In a quest, the file is `cutscenes/<id>.json`. |
+| `stage`  | `"shared"` or `{ around, radiusChunks }` | yes      |                         | Where it plays: see [Stages](#stages). |
+| `player` | `{ at?: Tile, face?: Direction }`       | no       |                         | Where the player stands when it starts, and which way they face. `at` is required on a shared stage. Without `at` on a private stage the player stands on `around`. |
+| `actors` | object of name to actor                 | no       | none                    | The NPCs on stage, by the name steps use: see [Actors](#actors). |
+| `fade`   | boolean                                 | no       | `true`                  | Fade to black on the way in and out. |
+| `steps`  | array of steps                          | yes      |                         | 1 to 400 steps, in order of `at`: see [Steps](#steps). |
+| `length` | integer                                 | no       | last step's `at` + 1    | 1 to 200: how many ticks the cutscene runs. Every step's `at` must be below it. |
+| `end`    | `"return"`, `"stay"` or `{ at: Tile }`  | no       | `"return"`              | Where the player is afterwards: see [The end](#the-end). |
+
+### Names, keys and tiles
+
+- A **name** (cutscene ids, actor names) is lower case letters, digits and underscores: `^[a-z0-9_]+$`. The name
+  `player` always means the player watching; no actor may be called that.
+- A **config key** (NPCs, items) is an `rs:` key: `^rs:[A-Za-z0-9_:]+$`, such as `rs:white_knight`.
+- A **tile** is `{ "x": int, "y": int, "level"?: int }` in world coordinates. `x` and `y` are 0 or more; `level`
+  is 0 to 3 and defaults to the stage's floor: `around.level` (0 when absent) on a private stage, the floor the
+  player is on when the cutscene starts on a shared stage.
+- A **direction** is one of `NORTH`, `SOUTH`, `EAST`, `WEST`, `NORTHEAST`, `NORTHWEST`, `SOUTHEAST`,
+  `SOUTHWEST`.
+- An **actor reference** is an actor's name or `player`.
+- A **tick** is an integer from 0 to 200.
+
+### Stages
+
+| `stage`                                   | Meaning |
+| ----------------------------------------- | ------- |
+| `"shared"`                                | In place, in the shared world. Actors, objects, items and effects are the player's alone; everyone else is still about, and the player still sees them. `player.at` is required. |
+| `{ "around": Tile, "radiusChunks"?: int }` | A private copy of the place around the tile, for the player alone: the same tiles, objects and collision, but nobody else is in it and nobody else sees it. `radiusChunks` (0 to 3, default 1) is how many 8-tile chunks it reaches past the middle chunk each way; 1 makes a 24 by 24 tile square. The copy is sealed: the player cannot walk out of it. |
+
+A private stage covers whole chunks: from `((around.x >> 3) - radiusChunks) * 8` to
+`((around.x >> 3) + radiusChunks) * 8 + 7`, and the same for `y`, on `around`'s floor. Every tile a cutscene on a
+private stage stands something on must be inside it (see [Problems](#problems)).
+
+The stage's middle is `around` on a private stage and `player.at` on a shared one. Camera targets must be within 32
+tiles of it (the client loads 104 tiles around the player).
+
+### Actors
+
+`actors` maps a name to an actor:
+
+| Field    | Type       | Required | Default        | Meaning |
+| -------- | ---------- | -------- | -------------- | ------- |
+| `npc`    | config key | yes      |                | The NPC to spawn: a fresh copy, which does not respawn. |
+| `at`     | Tile       | yes      |                | Where it appears. |
+| `face`   | Direction  | no       | `SOUTH`        | Which way it faces when it appears. |
+| `enters` | tick       | no       | on from the start | The tick it steps onto the stage. Steps may not use the actor before it. |
+
+In a quest's cutscene an actor may be a cast member instead of an NPC: see
+[Cast members as actors](#cast-members-as-actors).
+
+## Steps
+
+Every step has `at`, the tick it plays on (0 to 200). A step is either an actor step, which has an `actor` field, or
+one world step, which has exactly one of the world fields beside `at`.
+
+### Actor steps
+
+What an actor (or the player) does on a tick. Several things may happen in one step: a knight can draw his sword,
+shout and turn at once. A step must do at least one thing, and may only use one of `walk`, `run`, `teleport` and
+`exactMove`.
+
+| Field       | Type                                        | Limits | Meaning |
+| ----------- | ------------------------------------------- | ------ | ------- |
+| `at`        | tick                                        | 0 to 200 | When. |
+| `actor`     | actor reference                             | a declared actor or `player` | Who. |
+| `walk`      | array of Tile                               | 1 to 16 tiles | Walk through these tiles in turn, in straight lines between them, one tile a tick. |
+| `run`       | array of Tile                               | 1 to 16 tiles | The same, running two tiles a tick. |
+| `ticks`     | integer                                     | 1 to 200; only with `walk` or `run` | The walk's budget: when it runs out the actor is put on the last tile if they have not reached it. |
+| `face`      | Tile or actor reference                     |        | Turn to a tile, or to an actor or the player. |
+| `anim`      | integer or `null`                           | 0 to 65534 | Play an animation (sequence) id; `null` stops the one playing. |
+| `gfx`       | `{ id, height?, delay? }`                   | `id` 0 to 65534; `height` and `delay` 0 to 65535, default 0 | A spot animation on the actor. |
+| `say`       | string                                      | 1 to 80 characters | Words over the actor's head. The player's own line also shows in their chatbox. |
+| `transform` | config key                                  | NPC actors only | The NPC becomes another NPC where it stands. |
+| `teleport`  | Tile                                        |        | Put the actor on the tile at once. |
+| `exactMove` | `{ to: Tile, ticks: int, direction }`       | the player only; `ticks` 1 to 10; `direction` `NORTH`, `EAST`, `SOUTH` or `WEST` | Move the player along a straight line to `to` over `ticks` ticks, facing `direction`, as a jump or a knockback moves them. NPCs have no such move in this client: they walk, run or teleport. |
+| `despawn`   | `true`                                      | NPC actors only | Take the actor off the stage. Later steps may not use it. |
+
+The parts of one step play in this order: `teleport`, `exactMove`, `walk` or `run`, `face`, `anim`, `gfx`, `say`,
+`transform`, `despawn`.
+
+Walks: the distance of a walk is counted tile by tile from where the actor stands, a diagonal step counting as one
+(the largest of the x and y differences, summed over the legs). Walking needs that many ticks, running half of it
+rounded up. With `ticks`, the walk is settled at the end of tick `at + ticks`; without it, at the end of tick
+`at + needed + 2`. Settling puts an actor who has not arrived straight onto the last tile. A walk must finish
+within the cutscene: `at + (ticks or the ticks it needs)` may not be past `length`, and `ticks` may not be fewer
+than the walk needs.
+
+Moving the player (by `player.at`, `teleport`, `exactMove` or a settled walk) reloads the client's map region only
+when the tile is not comfortably inside the region it has loaded, or is on another floor. A region reload drops the
+stage's objects and spot animations from the client and ends its cutscene camera (the server sends the camera back
+afterwards), so keep the player's moves short and on one floor. `exactMove` has the server put the player on the end
+tile at once while the client glides them there.
+
+A step about an actor who is not on stage at that moment does nothing.
+
+### World steps
+
+Each world step is `{ "at": tick, "<kind>": ... }` with exactly one kind:
+
+| Kind          | Value | Section |
+| ------------- | ----- | ------- |
+| `camera`      | `"reset"` or `{ moveTo?, lookAt?, speed? }` | [Camera](#camera) |
+| `shake`       | `{ axis, jitter, amplitude, frequency }` | [Shake](#shake) |
+| `fade`        | `"in"` or `"out"` | [Fade and darkness](#fade-and-darkness) |
+| `darkness`    | integer 0 to 4 | [Fade and darkness](#fade-and-darkness) |
+| `dialogue`    | array of 1 to 12 lines | [Dialogue](#dialogue) |
+| `object`      | `{ add }`, `{ remove }` or `{ animate }` | [Objects](#objects) |
+| `groundItem`  | `{ add }` or `{ remove }` | [Ground items](#ground-items) |
+| `spotAnim`    | `{ id, at, height?, delay? }` | [Spot animations](#spot-animations) |
+| `projectile`  | `{ from, to, gfx, ticks?, startHeight?, endHeight? }` | [Projectiles](#projectiles) |
+| `sound`       | `{ id, volume? }` | [Sound and music](#sound-and-music) |
+| `jingle`      | song key or integer 0 to 65535 | [Sound and music](#sound-and-music) |
+| `song`        | song key | [Sound and music](#sound-and-music) |
+| `message`     | string, 1 to 80 characters | [Messages, minimap and tabs](#messages-minimap-and-tabs) |
+| `minimap`     | `"normal"`, `"locked"` or `"black"` | [Messages, minimap and tabs](#messages-minimap-and-tabs) |
+| `tabs`        | `"shown"` or `"hidden"` | [Messages, minimap and tabs](#messages-minimap-and-tabs) |
+
+### Camera
+
+`camera` takes the player's view away from them: the camera stands at one point and looks at another.
+
+| Field    | Type                          | Meaning |
+| -------- | ----------------------------- | ------- |
+| `moveTo` | `{ x, y, height }`            | Where the camera stands. |
+| `lookAt` | `{ x, y, height }`            | What it looks at. |
+| `speed`  | `{ base, scale }`             | How it gets there; absent, it is there at once. |
+
+A camera step has `moveTo`, `lookAt` or both. A target's `x` and `y` are a world tile (0 or more), and `height`
+(0 to 4000) is world units above the ground at that tile, 128 to a tile; the ground is taken on the player's own
+floor. Each target must be within 32 tiles (in x and in y) of the stage's middle.
+
+`speed`: every 20 ms (30 times a tick) the client moves the camera `base` units (0 to 255) plus `scale`
+thousandths (0 to 99) of the distance left. The client divides in whole units, so `base` 0 stops 1000/`scale`
+units short of the target and a small move never starts: the slowest move that arrives is `base` 1 (thirty units a
+tick), and `base` 1 with a `scale` of 20 to 50 eases out and arrives. Larger bases are fast: `base` 2 turns about ten
+degrees a tick.
+
+`"reset"` gives the player their own camera back at once and stops every shake. The camera is always given back
+when the cutscene ends.
+
+### Shake
+
+`shake` shakes the camera along one axis until the camera is reset (by a `"reset"` camera step or the end).
+
+| Field       | Type    | Limits | Meaning |
+| ----------- | ------- | ------ | ------- |
+| `axis`      | string  | `x`, `height`, `y`, `yaw` or `pitch` | What moves. |
+| `jitter`    | integer | 0 to 255 | Random noise either way. |
+| `amplitude` | integer | 0 to 255 | The size of the swing. |
+| `frequency` | integer | 0 to 255 | How fast it swings. |
+
+### Fade and darkness
+
+The game view can be darkened in 4 levels: 0 is none, 1 to 3 the fade's steps from lightest, 4 black.
+
+- `fade: "out"` darkens the view one level a tick, from the end of this tick, until it is black; `fade: "in"`
+  lightens it one level a tick until it is clear. A `fade` step replaces a fade under way, including the opening
+  fade-in.
+- `darkness: n` (0 to 4) sets the level at once and stops a fade under way.
+
+Darkness left at the end is cleared: by the closing fade-in, or at once when the cutscene does not fade or was cut
+short.
+
+### Dialogue
+
+`dialogue` shows 1 to 12 lines in the chatbox, one after another, each waiting for the player to click to continue.
+The cutscene's clock stands still until the last line is clicked through. If the player closes the chatbox, the rest
+of the lines are skipped and the cutscene goes on.
+
+| Field   | Type            | Required | Meaning |
+| ------- | --------------- | -------- | ------- |
+| `who`   | string          | yes      | `npc` (spoken by `actor`, with their head), `player` (the player's head) or `text` (narration). |
+| `actor` | actor name      | for `npc` only | The actor speaking: a declared actor, not `player`. Only `npc` lines have it. |
+| `emote` | string          | no       | The speaker's head animation, default `GENERIC`: one of `POMPOUS`, `UNKOWN_CREATURE`, `VERY_SAD`, `HAPPY`, `SHOCKED`, `WONDERING`, `GOBLIN`, `TREE`, `GENERIC`, `SKEPTICAL`, `WORRIED`, `DROWZY`, `LAUGH`, `SAD`, `ANGRY`, `EASTER_BUNNY`, `BLANK_STARE`, `SINGLE_WORD`, `EVIL_STARE`, `LAUGH_EVIL` (spelled as listed). Ignored for `text`. |
+| `text`  | string          | yes      | 1 to 400 characters. |
+
+The validator checks that an `npc` line's actor is declared, not that it is on stage at that tick: make sure it has
+entered and not left.
+
+### Objects
+
+`object` is one of three changes, all on the stage only and undone when the cutscene ends:
+
+| Change    | Fields | Meaning |
+| --------- | ------ | ------- |
+| `add`     | `id` (0 or more), `at` (Tile), `type` (0 to 22, default 10), `rotation` (0 to 3, default 0) | Puts an object (loc) down. `type` is its shape: 10 a free-standing object, 0 a straight wall, 22 a floor decoration. |
+| `remove`  | `id`, `at`  | Takes away an object the cutscene added on that tile, or else the map's own object with that id there. |
+| `animate` | `id`, `at`, `anim` (0 to 65534) | Plays an animation on an object standing on that tile, the map's or one the cutscene added: a door swinging open. |
+
+### Ground items
+
+`groundItem` is one of:
+
+| Change   | Fields | Meaning |
+| -------- | ------ | ------- |
+| `add`    | `item` (config key), `at` (Tile), `amount` (1 or more, default 1) | Puts an item on the ground. |
+| `remove` | `item`, `at` | Takes away an item this cutscene put on that tile. Items it did not put down are not touched. |
+
+Items the cutscene put down are gone when it ends; the player cannot keep them.
+
+### Spot animations
+
+`spotAnim` plays a spot animation on a tile.
+
+| Field    | Type    | Required | Limits |
+| -------- | ------- | -------- | ------ |
+| `id`     | integer | yes      | 0 to 65534 |
+| `at`     | Tile    | yes      | |
+| `height` | integer | no       | 0 to 255, default 0 |
+| `delay`  | integer | no       | 0 to 65535, default 0 |
+
+### Projectiles
+
+`projectile` flies a spell, an arrow or a thrown thing from one end to the other. It is sent to the watching player
+only.
+
+| Field         | Type                       | Required | Limits and meaning |
+| ------------- | -------------------------- | -------- | ------------------ |
+| `from`        | Tile or actor reference    | yes      | Where it starts: a tile, or where the actor stands. |
+| `to`          | Tile or actor reference    | yes      | Where it lands. Aimed at an actor, it locks on and follows them if they move. |
+| `gfx`         | integer                    | yes      | 0 to 65534: the projectile's spot animation. |
+| `ticks`       | integer                    | no       | 1 to 10, default 1: how long it flies. |
+| `startHeight` | integer                    | no       | 0 to 255, default 43: height above the ground at the start, in units of 4 (43 is about chest height). |
+| `endHeight`   | integer                    | no       | 0 to 255, default 43: the same at the end. |
+
+A projectile from or to an actor who is not on stage at that moment is not sent.
+
+### Sound and music
+
+| Kind     | Value | Meaning |
+| -------- | ----- | ------- |
+| `sound`  | `{ id: 0 to 65535, volume?: 1 to 10 }` | A sound effect for the player; `volume` defaults to 10. |
+| `jingle` | song key, or the jingle archive's id (0 to 65535) | A jingle over the music. An id `n` means `rs:jingle_<n>`. A key that names no jingle plays nothing. |
+| `song`   | song key | Takes the music over with a song from this tick until the cutscene is over and 2 ticks after, so a fight that follows can carry it on; then the area's song comes back unless something else takes the music. A second `song` step changes the song. A key that names no song plays nothing. |
+
+A song key is `<namespace>:<slug>`, the slug lower case letters, digits and underscores, and the namespace `rs` for
+the game's own (`rs:lightwalk`, `rs:jingle_12`) or a mod's namespace.
+
+### Messages, minimap and tabs
+
+| Kind      | Value | Meaning |
+| --------- | ----- | ------- |
+| `message` | string, 1 to 80 characters | A line in the player's chatbox. |
+| `minimap` | `"normal"`, `"locked"` or `"black"` | The minimap as usual, drawn but not clickable, or blacked out. Put back to normal at the end if changed. |
+| `tabs`    | `"shown"` or `"hidden"` | Hides every side tab, or shows them again. Shown again at the end if hidden. |
+
+## Validation
+
+A cutscene is checked in three layers. The schema (the field types and limits above) refuses a file that does not
+match. The [problems](#problems) check refuses one whose parts do not hang together; the server refuses to play a
+cutscene with any, and quest validation reports each as an error. For a quest, [the game itself](#checks-against-the-game)
+is checked too.
+
+Besides field types and limits, the schema refuses:
+
+- an actor step that does nothing;
+- an actor step with more than one of `walk`, `run`, `teleport` and `exactMove`;
+- `ticks` on an actor step without `walk` or `run`;
+- a camera step with neither `moveTo` nor `lookAt`;
+- a dialogue line whose `actor` is present on a line that is not `npc`, or missing on an `npc` line;
+- any field the format does not have.
+
+### Problems
+
+Each problem is reported as `"<where>: <what>"`, `where` a path such as `steps.3.walk.0`.
+
+| Problem | Where |
+| ------- | ----- |
+| An actor is named `player`. | `actors.player` |
+| A shared-stage cutscene has no `player.at`. | `player.at` |
+| A tile is off a private stage: `player.at`, an actor's `at`, a step's `teleport`, `exactMove.to`, any `walk` or `run` tile, an `object`'s tile, a `groundItem`'s tile, a `spotAnim`'s tile, a `projectile`'s tile end. A tile on another floor than the stage's is off it. | the field |
+| A step's `at` is below the step before it: steps are listed in the order they play. | `steps.<n>` |
+| A step's `at` is not below the cutscene's length. | `steps.<n>` |
+| A camera target is more than 32 tiles from the stage's middle. | `steps.<n>.camera` |
+| A dialogue line's `actor` is not a declared actor (or is `player`). | `steps.<n>.dialogue.<line>` |
+| A projectile end names an actor that is not declared. | `steps.<n>.projectile` |
+| An actor step names an actor that is not declared. | `steps.<n>` |
+| An actor step comes before the actor's `enters` tick. | `steps.<n>` |
+| An actor step comes after the actor was despawned. | `steps.<n>` |
+| The player is transformed or despawned. | `steps.<n>` |
+| An NPC is given an `exactMove`. | `steps.<n>.exactMove` |
+| A `face` names an actor that is not declared. | `steps.<n>.face` |
+| A walk or run's `ticks` is fewer than its distance needs. | `steps.<n>.ticks` |
+| A walk or run is still going when the cutscene ends. | `steps.<n>` |
+
+Walks are measured from where the actor stands at that point in the steps: its `at`, then each `teleport`,
+`exactMove` and walk in turn. The player's walks are measured only when `player.at` is given.
+
+### Checks against the game
+
+When a quest loads, and when a game master stages a cutscene, each of the quest's cutscenes is also checked against
+the game's config and cache. Each of these is an error, at `cutscenes.<id>.<path>`:
+
+- an actor whose `npc` is not a configured NPC, or whose `cast` is not one of the saga's cast roles;
+- a tile that is not open floor: `player.at`, every actor's `at`, `end.at`, the last tile of each walk or run, each
+  `teleport`, each `exactMove.to`;
+- an animation not in the cache: an actor step's `anim`, an object's `animate.anim`;
+- a spot animation not in the cache: an actor step's `gfx.id`, a `spotAnim`'s `id`, a `projectile`'s `gfx`;
+- a `transform` that is not a configured NPC;
+- an object `add` whose id is not in the cache;
+- an object `remove` or `animate` with no such object on that tile, unless an earlier step of the cutscene added it
+  there;
+- a `groundItem` whose item is not a configured item;
+- two cutscenes with the same id, and a file not named `<id>.json`.
+
+A cutscene that no beat plays is a warning, not an error.
+
+The offline validate command has no world loaded: it skips the open-floor checks and trusts that removed and
+animated objects stand where the cutscene says. Without the cache it also skips the object, animation and spot
+animation ids. On a shared stage these checks take a tile without `level` to be on floor 0.
+
+## Cutscenes in quests
+
+A dynamic quest keeps its cutscenes beside its saga, one per file: `cutscenes/<id>.json` in the quest's folder
+(`data/quests/dynamic/<quest>/`). The file is the format above, except that actors may be
+[cast members](#cast-members-as-actors).
+
+### The cutscene effect
+
+A beat plays a cutscene with the effect `{ "cutscene": "<id>" }`, `id` one of the quest's cutscenes. The beat's
+lines are shown first. Then everything the quest remembers changes at once (flags, items, the act, the ending), so a
+cutscene cut short loses no progress. Then the cutscenes and fights among the effects play in the order they are
+written, each after the one before has ended.
+
+A beat that plays a cutscene:
+
+- cannot offer options: the cutscene takes over the screen;
+- must list the cutscene before any `fight` effect: a cutscene after a fight would play over it. A cutscene before a
+  fight introduces it.
+
+A cutscene that cannot play (it names a role the saga does not cast, or the player is already watching one) is
+logged and skipped; the beat's other effects stand.
+
+### Cast members as actors
+
+In a quest's cutscene an actor has exactly one of:
+
+| Field  | Type       | Meaning |
+| ------ | ---------- | ------- |
+| `npc`  | config key | Any NPC by its key. |
+| `cast` | name       | A cast member by role: a copy of the cast member's NPC, on the cutscene's stage alone. |
+
+The other actor fields (`at`, `face`, `enters`) are as in [Actors](#actors).
+
+### Staging a cutscene
+
+A game master stages a cutscene for the player they write for with the `dq_cutscene` tool, action `stage`, giving
+the quest, the player and the cutscene JSON. It is checked against the schema and then with the whole quest (the
+[problems](#problems) and the [checks against the game](#checks-against-the-game)); any error refuses it. An id that
+a canon cutscene already has is refused; staging again with the id of one already staged for the same player replaces
+it.
+
+A staged cutscene is available to that player's quest at once: a beat staged for them that names it plays it. It
+does not play when it is staged. The keeper then rules on it:
+
+- `merge` makes it canon, written to `cutscenes/<id>.json` in the quest's folder, if the quest still validates with
+  it. A beat that names it can only be merged once it is.
+- `reject` takes it out of play, with a reason the game master sees in `list`.
+- `list` shows the quest's canon cutscenes and those staged.
+
+`dq_context` gives a game master the ids of the cutscenes their player's beats may play (canon's and those staged
+for that player) and the cutscene file's JSON schema. Its guidance: use a cutscene for a moment that matters to the
+story (an arrival, a reveal, the start of a boss fight), not for ordinary talk, and keep it to 10 to 40 ticks.
+
+## Example
+
+A white knight walks out of the hall into a private copy of Camelot's courtyard, shouts and swings, and speaks;
+Merlin appears, turns on him and throws a wind strike, and the knight vanishes in a flash. Something glints where he
+stood, and the player walks up to it. Afterwards the player is back where they started.
+
+```json
+{
+    "id": "knight_at_the_hall",
+    "stage": { "around": { "x": 2758, "y": 3500 }, "radiusChunks": 1 },
+    "player": { "at": { "x": 2758, "y": 3496 }, "face": "NORTH" },
+    "actors": {
+        "knight": { "npc": "rs:white_knight", "at": { "x": 2758, "y": 3506 }, "face": "SOUTH" },
+        "merlin": { "npc": "rs:merlin", "at": { "x": 2762, "y": 3497 }, "face": "WEST", "enters": 6 }
+    },
+    "steps": [
+        { "at": 0, "camera": { "moveTo": { "x": 2753, "y": 3493, "height": 720 }, "lookAt": { "x": 2758, "y": 3502, "height": 150 } } },
+        { "at": 0, "minimap": "black" },
+        { "at": 0, "tabs": "hidden" },
+        { "at": 0, "object": { "remove": { "id": 1519, "at": { "x": 2758, "y": 3503 } } } },
+        { "at": 1, "actor": "knight", "walk": [{ "x": 2758, "y": 3501 }], "ticks": 6 },
+        { "at": 4, "camera": { "lookAt": { "x": 2758, "y": 3500, "height": 120 }, "speed": { "base": 1, "scale": 30 } } },
+        { "at": 7, "actor": "knight", "say": "The Grail. Now.", "anim": 422 },
+        { "at": 7, "actor": "player", "face": "knight" },
+        {
+            "at": 8,
+            "dialogue": [
+                { "who": "npc", "actor": "knight", "emote": "ANGRY", "text": "You heard me. Hand it over, or I take it." },
+                { "who": "player", "emote": "WORRIED", "text": "I don't have it." }
+            ]
+        },
+        { "at": 9, "actor": "merlin", "face": "knight", "say": "Begone!" },
+        { "at": 10, "projectile": { "from": "merlin", "to": "knight", "gfx": 91, "ticks": 2 } },
+        { "at": 12, "spotAnim": { "id": 111, "at": { "x": 2758, "y": 3501 } } },
+        { "at": 12, "actor": "knight", "despawn": true },
+        { "at": 12, "shake": { "axis": "height", "jitter": 2, "amplitude": 10, "frequency": 40 } },
+        { "at": 13, "camera": "reset" },
+        { "at": 13, "groundItem": { "add": { "item": "rs:holy_grail", "at": { "x": 2758, "y": 3501 } } } },
+        { "at": 14, "actor": "player", "walk": [{ "x": 2758, "y": 3500 }], "ticks": 4 },
+        { "at": 18, "message": "Something glints where the knight stood." }
+    ],
+    "length": 20,
+    "end": "return"
+}
+```
+
+It plays for 20 ticks of its clock, plus the time the player spends reading the two dialogue lines on tick 8, plus
+the fades on the way in and out. The hall door (object 1519) is gone for the cutscene so the knight can walk out
+through the doorway, and back afterwards; the grail on the ground goes with the cutscene.

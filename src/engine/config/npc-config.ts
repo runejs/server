@@ -201,6 +201,8 @@ export interface NpcCombatServerConfig {
     attacks?: NpcAttackServerConfig[];
     // Item keys: an aggressive NPC leaves alone a player wearing any of them (a god's followers and his items)
     peaceful_to_wearers?: string[];
+    // Never gets used to a player: stays aggressive however long they stay (bosses, dark beasts, as OSRS)
+    ignores_tolerance?: boolean;
 }
 
 export interface NpcCombatConfig {
@@ -227,6 +229,7 @@ export interface NpcCombatConfig {
     // Every way it attacks, its one way included when the config names no list
     attacks: NpcAttackConfig[];
     peacefulToWearers?: string[];
+    ignoresTolerance: boolean;
 }
 
 export interface NpcServerConfig {
@@ -424,6 +427,7 @@ export function translateNpcServerConfig(
                   dragonfire: config.combat.dragonfire,
                   attacks: translateNpcAttacks(config.combat, ref, npcKey ?? 'An NPC'),
                   peacefulToWearers: config.combat.peaceful_to_wearers,
+                  ignoresTolerance: config.combat.ignores_tolerance ?? false,
               }
             : undefined,
         offensiveStats: config.offensive_stats

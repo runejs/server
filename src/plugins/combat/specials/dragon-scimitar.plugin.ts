@@ -7,7 +7,7 @@ import { registerSpecialAttack } from '../core/specials';
 
 /**
  * Sever: for 55% of the bar, a blow a quarter more accurate. Its hold on a struck player's protection prayers
- * matters only between players and is not built (COMBAT-GAPS.md).
+ * matters only between players and is not built.
  */
 const ANIMATION = 1872;
 const GRAPHIC = 347;

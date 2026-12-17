@@ -1,4 +1,154 @@
 {
+    "presets": {
+        "rs:iron_fire_arrows_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "iron_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 10,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:steel_fire_arrows_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "steel_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 5
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 16,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:mithril_fire_arrows_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "mithril_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 22,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:rune_fire_arrows_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "rune_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 40
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 49,
+                    "magic_damage": 0
+                }
+            }
+        }
+    },
     "rs:red_d_hide_body": {
         "cache": {
             "name": "Red d'hide body",
@@ -600,6 +750,7 @@
         }
     },
     "rs:iron_fire_arrows": {
+        "extends": "rs:iron_fire_arrows_base",
         "cache": {
             "name": "Iron fire arrows",
             "value": 3,
@@ -640,46 +791,12 @@
         "examine": "Arrows with iron heads wrapped in oily cloth.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "iron_metal",
-            "arrow"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 1
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 10,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Iron_fire_arrow"
         }
     },
     "rs:steel_fire_arrows": {
+        "extends": "rs:steel_fire_arrows_base",
         "cache": {
             "name": "Steel fire arrows",
             "value": 3,
@@ -720,46 +837,12 @@
         "examine": "Arrows with steel heads wrapped in oily cloth.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "steel_metal",
-            "arrow"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 5
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 16,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Steel_fire_arrow"
         }
     },
     "rs:mithril_fire_arrows": {
+        "extends": "rs:mithril_fire_arrows_base",
         "cache": {
             "name": "Mithril fire arrows",
             "value": 3,
@@ -800,41 +883,6 @@
         "examine": "Arrows with mithril heads wrapped in oily cloth.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "mithril_metal",
-            "arrow"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 20
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 22,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Mithril_fire_arrow"
         }
@@ -879,6 +927,7 @@
         }
     },
     "rs:rune_fire_arrows": {
+        "extends": "rs:rune_fire_arrows_base",
         "cache": {
             "name": "Rune fire arrows",
             "value": 3,
@@ -919,41 +968,6 @@
         "examine": "Arrows with rune heads wrapped in oily cloth.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "rune_metal",
-            "arrow"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 40
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 49,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Rune_fire_arrow"
         }
@@ -2377,6 +2391,7 @@
         }
     },
     "rs:adam_platelegs_t": {
+        "extends": "rs:adam_platelegs_base",
         "cache": {
             "name": "Adam platelegs (t)",
             "value": 6400,
@@ -2422,9 +2437,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant platelegs with trim.",
+        "tradable": true,
+        "weight": 10.432,
+        "metadata": {
+            "wikiId": "Adamant_platelegs_(t)"
         }
     },
     "rs:adam_kiteshield_t": {
+        "extends": "rs:adam_kiteshield_base",
         "cache": {
             "name": "Adam kiteshield (t)",
             "value": 5440,
@@ -2472,9 +2494,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant kiteshield with trim.",
+        "tradable": true,
+        "weight": 5.896,
+        "metadata": {
+            "wikiId": "Adamant_kiteshield_(t)"
         }
     },
     "rs:adam_full_helm_t": {
+        "extends": "rs:adam_full_helm_base",
         "cache": {
             "name": "Adam full helm (t)",
             "value": 3520,
@@ -2526,6 +2555,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant full helmet with trim.",
+        "tradable": true,
+        "weight": 3.175,
+        "metadata": {
+            "wikiId": "Adamant_full_helm_(t)"
         }
     },
     "rs:adam_platebody_g": {
@@ -2578,6 +2613,7 @@
         }
     },
     "rs:adam_platelegs_g": {
+        "extends": "rs:adam_platelegs_base",
         "cache": {
             "name": "Adam platelegs (g)",
             "value": 6400,
@@ -2623,9 +2659,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant platelegs with gold trim.",
+        "tradable": true,
+        "weight": 10.432,
+        "metadata": {
+            "wikiId": "Adamant_platelegs_(g)"
         }
     },
     "rs:adam_kiteshield_g": {
+        "extends": "rs:adam_kiteshield_base",
         "cache": {
             "name": "Adam kiteshield (g)",
             "value": 5440,
@@ -2673,9 +2716,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant kiteshield with gold trim.",
+        "tradable": true,
+        "weight": 5.896,
+        "metadata": {
+            "wikiId": "Adamant_kiteshield_(g)"
         }
     },
     "rs:adam_full_helm_g": {
+        "extends": "rs:adam_full_helm_base",
         "cache": {
             "name": "Adam full helm (g)",
             "value": 3520,
@@ -2727,6 +2777,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant full helmet with gold trim.",
+        "tradable": true,
+        "weight": 3.175,
+        "metadata": {
+            "wikiId": "Adamant_full_helm_(g)"
         }
     },
     "rs:rune_platebody_g": {
@@ -8622,6 +8678,7 @@
         }
     },
     "rs:boots:2894": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 500,
@@ -8662,9 +8719,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Very stylish!",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Grey_boots"
         }
     },
     "rs:robe_top:2896": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 500,
@@ -8703,9 +8767,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Some fine werewolf clothing.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Grey_robe_top"
         }
     },
     "rs:robe_bottoms:2898": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 500,
@@ -8744,9 +8815,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by werewolves for werewolves.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Grey_robe_bottoms"
         }
     },
     "rs:hat:2900": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 500,
@@ -8795,9 +8873,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Grey_hat"
         }
     },
     "rs:gloves": {
+        "extends": "rs:gloves_base",
         "cache": {
             "name": "Gloves",
             "value": 500,
@@ -8841,9 +8926,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will keep my hands warm!",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Grey_gloves"
         }
     },
     "rs:boots:2904": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 500,
@@ -8884,9 +8976,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Very stylish!",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Red_boots"
         }
     },
     "rs:robe_top:2906": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 500,
@@ -8925,9 +9024,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Some fine werewolf clothing.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Red_robe_top"
         }
     },
     "rs:robe_bottoms:2908": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 500,
@@ -8966,9 +9072,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by werewolves for werewolves.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Red_robe_bottoms"
         }
     },
     "rs:hat:2910": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 500,
@@ -9017,9 +9130,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Red_hat"
         }
     },
     "rs:gloves:2912": {
+        "extends": "rs:gloves_base",
         "cache": {
             "name": "Gloves",
             "value": 500,
@@ -9063,9 +9183,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will keep my hands warm!",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Red_gloves"
         }
     },
     "rs:boots:2914": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 500,
@@ -9106,9 +9233,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Very stylish!",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Yellow_boots"
         }
     },
     "rs:robe_top:2916": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 500,
@@ -9147,9 +9281,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Some fine werewolf clothing.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Yellow_robe_top"
         }
     },
     "rs:robe_bottoms:2918": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 500,
@@ -9188,9 +9329,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by werewolves for werewolves.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Yellow_robe_bottoms"
         }
     },
     "rs:hat:2920": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 500,
@@ -9239,9 +9387,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Yellow_hat"
         }
     },
     "rs:gloves:2922": {
+        "extends": "rs:gloves_base",
         "cache": {
             "name": "Gloves",
             "value": 500,
@@ -9285,9 +9440,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will keep my hands warm!",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Yellow_gloves"
         }
     },
     "rs:boots:2924": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 500,
@@ -9328,9 +9490,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Very stylish!",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Teal_boots"
         }
     },
     "rs:robe_top:2926": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 500,
@@ -9369,9 +9538,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Some fine werewolf clothing.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Teal_robe_top"
         }
     },
     "rs:robe_bottoms:2928": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 500,
@@ -9410,9 +9586,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by werewolves for werewolves.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Teal_robe_bottoms"
         }
     },
     "rs:hat:2930": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 500,
@@ -9461,9 +9644,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Teal_hat"
         }
     },
     "rs:gloves:2932": {
+        "extends": "rs:gloves_base",
         "cache": {
             "name": "Gloves",
             "value": 500,
@@ -9507,9 +9697,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will keep my hands warm!",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Teal_gloves"
         }
     },
     "rs:boots:2934": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 500,
@@ -9550,9 +9747,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Very stylish!",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Purple_boots"
         }
     },
     "rs:robe_top:2936": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 500,
@@ -9591,9 +9795,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Some fine werewolf clothing.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Purple_robe_top"
         }
     },
     "rs:robe_bottoms:2938": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 500,
@@ -9632,9 +9843,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by werewolves for werewolves.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Purple_robe_bottoms"
         }
     },
     "rs:hat:2940": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 500,
@@ -9683,9 +9901,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Purple_hat"
         }
     },
     "rs:gloves:2942": {
+        "extends": "rs:gloves_base",
         "cache": {
             "name": "Gloves",
             "value": 500,
@@ -9729,6 +9954,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will keep my hands warm!",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Purple_gloves"
         }
     },
     "rs:golden_key": {
@@ -11799,6 +12030,7 @@
         }
     },
     "rs:iron_fire_arrows_lit": {
+        "extends": "rs:iron_fire_arrows_base",
         "cache": {
             "name": "Iron fire arrows",
             "value": 10,
@@ -11835,9 +12067,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "These iron-headed arrows are ablaze with fire.",
+        "tradable": true,
+        "weight": 0,
+        "groups": [
+            "lit"
+        ],
+        "metadata": {
+            "wikiId": "Iron_fire_arrow"
         }
     },
     "rs:steel_fire_arrows_lit": {
+        "extends": "rs:steel_fire_arrows_base",
         "cache": {
             "name": "Steel fire arrows",
             "value": 10,
@@ -11874,9 +12116,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "These steel-headed arrows are ablaze with fire.",
+        "tradable": true,
+        "weight": 0,
+        "groups": [
+            "lit"
+        ],
+        "metadata": {
+            "wikiId": "Steel_fire_arrow"
         }
     },
     "rs:mithril_fire_arrows_lit": {
+        "extends": "rs:mithril_fire_arrows_base",
         "cache": {
             "name": "Mithril fire arrows",
             "value": 10,
@@ -11913,6 +12165,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "These mithril-headed arrows are ablaze with fire.",
+        "tradable": true,
+        "weight": 0,
+        "groups": [
+            "lit"
+        ],
+        "metadata": {
+            "wikiId": "Mithril_fire_arrow"
         }
     },
     "rs:addy_fire_arrows_lit": {
@@ -11955,6 +12216,7 @@
         }
     },
     "rs:rune_fire_arrows_lit": {
+        "extends": "rs:rune_fire_arrows_base",
         "cache": {
             "name": "Rune fire arrows",
             "value": 10,
@@ -11991,6 +12253,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "These rune-headed arrows are ablaze with fire.",
+        "tradable": true,
+        "weight": 0,
+        "groups": [
+            "lit"
+        ],
+        "metadata": {
+            "wikiId": "Rune_fire_arrow"
         }
     }
 }

@@ -14,6 +14,10 @@ import type { ItemEdit } from './item-edits';
 import { LIVE_STATIC_ITEM_IDS, ItemRegistry } from './item-registry';
 import { liveItemProblems } from './live-item-checks';
 
+// Several tests load every item config, some of them more than once: seconds on a machine that is busy, past the
+// default five
+jest.setTimeout(30_000);
+
 const registryData = () => JSON.parse(readFileSync('data/config/item-registry.json', 'utf8'));
 const MODEL_COUNT = Js5Store.open('cache').referenceTable(7).groups.size;
 
@@ -150,6 +154,8 @@ describe('an item added live', () => {
     let items: Record<string, ItemDetails>;
     let limits: EquipmentLimits;
     const isSpecial = (key: string) => key === 'rs:abyssal_whip' || key === 'rs:dragon_longsword';
+    // Most tests here load every item again, several times over: a second or more a load while the whole suite runs
+    jest.setTimeout(60_000);
 
     beforeAll(async () => {
         const registry = new ItemRegistry(registryData(), { readonly: true });

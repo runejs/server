@@ -2866,6 +2866,49 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "adamant_metal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 31,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_arrow",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:rune_arrow_p_plus_plus": {
@@ -3989,6 +4032,7 @@
         }
     },
     "rs:addy_javelin_p_plus": {
+        "extends": "rs:addy_javelin_base",
         "cache": {
             "name": "Addy javelin(p+)",
             "value": 160,
@@ -4029,6 +4073,15 @@
                     21662
                 ]
             ]
+        },
+        "examine": "An adamant tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Adamant_javelin",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:rune_javelin_p_plus": {
@@ -4125,6 +4178,49 @@
                     5652
                 ]
             ]
+        },
+        "examine": "A bronze tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "bronze_metal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 25,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_javelin",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:iron_javelin_p_plus_plus": {
@@ -4281,6 +4377,7 @@
         }
     },
     "rs:addy_javelin_p_plus_plus": {
+        "extends": "rs:addy_javelin_base",
         "cache": {
             "name": "Addy javelin(p++)",
             "value": 160,
@@ -4321,6 +4418,15 @@
                     21662
                 ]
             ]
+        },
+        "examine": "An adamant tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Adamant_javelin",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:rune_javelin_p_plus_plus": {
@@ -5122,7 +5228,63 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 3,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 15
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 14,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "animations": {
+                    "attack": {
+                        "shoot": 929
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_knife",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_knife_p_plus_plus": {
         "extends": "rs:rune_knife_base",
@@ -5477,6 +5639,7 @@
         "___animations": "not yet watched"
     },
     "rs:adam_dagger_p_plus": {
+        "extends": "rs:adam_dagger_base",
         "cache": {
             "name": "Adam dagger(p+)",
             "value": 800,
@@ -5532,7 +5695,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A very dangerous poisoned dagger.",
+        "tradable": true,
+        "weight": 0.51,
+        "metadata": {
+            "wikiId": "Adamant_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_dagger_p_plus": {
         "extends": "rs:rune_dagger_base",
@@ -5833,7 +6006,64 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "This dagger is poisoned.",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bronze_metal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 4,
+                "slash": 2,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_dagger_p_plus_plus": {
         "extends": "rs:steel_dagger_base",
@@ -5958,6 +6188,7 @@
         "___animations": "not yet watched"
     },
     "rs:adam_dagger_p_plus_plus": {
+        "extends": "rs:adam_dagger_base",
         "cache": {
             "name": "Adam dagger(p++)",
             "value": 800,
@@ -6013,7 +6244,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A very dangerous poisoned dagger.",
+        "tradable": true,
+        "weight": 0.51,
+        "metadata": {
+            "wikiId": "Adamant_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_dagger_p_plus_plus": {
         "extends": "rs:rune_dagger_base",
@@ -6880,7 +7121,66 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned adamantite tipped spear.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "adamant_metal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 24,
+                "slash": 24,
+                "crush": 24,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 28,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_spear",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_spear_p_plus_plus": {
         "extends": "rs:rune_spear_base",
