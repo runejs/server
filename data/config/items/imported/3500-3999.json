@@ -7318,6 +7318,7 @@
         }
     },
     "rs:damaged_book": {
+        "extends": "rs:damaged_book_base",
         "cache": {
             "name": "Damaged book",
             "value": 200,
@@ -7365,6 +7366,12 @@
                     61
                 ]
             ]
+        },
+        "examine": "An incomplete book of Saradomin.",
+        "tradable": false,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Damaged_book_(Saradomin)"
         }
     },
     "rs:holy_book": {
@@ -7418,6 +7425,7 @@
         }
     },
     "rs:damaged_book:3841": {
+        "extends": "rs:damaged_book_base",
         "cache": {
             "name": "Damaged book",
             "value": 200,
@@ -7465,6 +7473,12 @@
                     61
                 ]
             ]
+        },
+        "examine": "An incomplete book of Zamorak.",
+        "tradable": false,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Damaged_book_(Zamorak)"
         }
     },
     "rs:unholy_book": {
@@ -7518,6 +7532,7 @@
         }
     },
     "rs:damaged_book:3843": {
+        "extends": "rs:damaged_book_base",
         "cache": {
             "name": "Damaged book",
             "value": 200,
@@ -7565,6 +7580,12 @@
                     61
                 ]
             ]
+        },
+        "examine": "An incomplete book of Guthix.",
+        "tradable": false,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Damaged_book_(Guthix)"
         }
     },
     "rs:book_of_balance": {
@@ -7816,6 +7837,7 @@
         }
     },
     "rs:games_necklace_8": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(8)",
             "value": 1050,
@@ -7856,9 +7878,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_7": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(7)",
             "value": 1050,
@@ -7899,9 +7928,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_6": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(6)",
             "value": 1050,
@@ -7942,9 +7978,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_5": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(5)",
             "value": 1050,
@@ -7985,9 +8028,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_4": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(4)",
             "value": 1050,
@@ -8028,9 +8078,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_3": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(3)",
             "value": 1050,
@@ -8071,9 +8128,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_2": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(2)",
             "value": 1050,
@@ -8114,9 +8178,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:games_necklace_1": {
+        "extends": "rs:games_necklace_base",
         "cache": {
             "name": "Games necklace(1)",
             "value": 1050,
@@ -8157,6 +8228,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted necklace.",
+        "tradable": true,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Games_necklace"
         }
     },
     "rs:board_game_piece": {

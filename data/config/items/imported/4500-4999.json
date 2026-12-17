@@ -598,6 +598,7 @@
         }
     },
     "rs:castlewars_hood": {
+        "extends": "rs:castlewars_hood_base",
         "cache": {
             "name": "Castlewars hood",
             "members": true,
@@ -653,9 +654,16 @@
                     10473
                 ]
             ]
+        },
+        "examine": "The colours of Saradomin.",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Castlewars_hood_(Saradomin)"
         }
     },
     "rs:castlewars_cloak": {
+        "extends": "rs:castlewars_cloak_base",
         "cache": {
             "name": "Castlewars cloak",
             "value": 100,
@@ -711,9 +719,16 @@
                     10473
                 ]
             ]
+        },
+        "examine": "A fine castlewars Cape.",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Castlewars_cloak_(Saradomin)"
         }
     },
     "rs:castlewars_hood:4515": {
+        "extends": "rs:castlewars_hood_base",
         "cache": {
             "name": "Castlewars hood",
             "members": true,
@@ -769,9 +784,16 @@
                     2578
                 ]
             ]
+        },
+        "examine": "The colours of Zamorak.",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Castlewars_hood_(Zamorak)"
         }
     },
     "rs:castlewars_cloak:4516": {
+        "extends": "rs:castlewars_cloak_base",
         "cache": {
             "name": "Castlewars cloak",
             "value": 100,
@@ -823,6 +845,12 @@
                     2578
                 ]
             ]
+        },
+        "examine": "A fine castlewars Cape.",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Castlewars_cloak_(Zamorak)"
         }
     },
     "rs:giant_frog_legs": {
@@ -1759,6 +1787,7 @@
         }
     },
     "rs:black_spear": {
+        "extends": "rs:black_spear_base",
         "cache": {
             "name": "Black spear",
             "value": 650,
@@ -1804,9 +1833,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A black tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Black_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_spear_p": {
+        "extends": "rs:black_spear_base",
         "cache": {
             "name": "Black spear(p)",
             "value": 750,
@@ -1852,9 +1889,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned black tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Black_spear",
+            "poison": {
+                "damage": 4
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_spear_kp": {
+        "extends": "rs:black_spear_base",
         "cache": {
             "name": "Black spear(kp)",
             "value": 750,
@@ -1899,7 +1947,14 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned black tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Black_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:dragon_plateskirt": {
         "cache": {
@@ -3522,6 +3577,7 @@
         }
     },
     "rs:catspeak_amulet": {
+        "extends": "rs:catspeak_amulet_base",
         "cache": {
             "name": "Catspeak amulet",
             "members": true,
@@ -3552,6 +3608,12 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "It's an amulet of cat speak. It makes vague purring noises.",
+        "tradable": false,
+        "weight": 1.36,
+        "metadata": {
+            "wikiId": "Catspeak_amulet"
         }
     },
     "rs:canopic_jar": {

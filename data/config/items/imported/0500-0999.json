@@ -633,6 +633,7 @@
         }
     },
     "rs:ghostspeak_amulet": {
+        "extends": "rs:ghostspeak_amulet_base",
         "cache": {
             "name": "Ghostspeak amulet",
             "value": 35,
@@ -663,6 +664,12 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "It lets me talk to ghosts.",
+        "tradable": false,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Ghostspeak_amulet"
         }
     },
     "rs:unpowered_orb": {
@@ -5449,6 +5456,7 @@
         }
     },
     "rs:pearl_bolts": {
+        "extends": "rs:pearl_bolts_base",
         "cache": {
             "name": "Pearl bolts",
             "value": 110,
@@ -5509,6 +5517,12 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Pearl tipped Iron crossbow bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Pearl_bolts"
         }
     },
     "rs:barbed_bolts": {

@@ -738,6 +738,7 @@
         }
     },
     "rs:catspeak_amulet_e": {
+        "extends": "rs:catspeak_amulet_base",
         "cache": {
             "name": "Catspeak amulet(e)",
             "value": 1,
@@ -769,6 +770,12 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "It's an amulet of cat speak. It makes vague purring noises.",
+        "tradable": false,
+        "weight": 1.36,
+        "metadata": {
+            "wikiId": "Catspeak_amulet(e)"
         }
     },
     "rs:chores": {
@@ -1784,6 +1791,7 @@
         }
     },
     "rs:white_dagger_p": {
+        "extends": "rs:white_dagger_base",
         "cache": {
             "name": "White dagger(p)",
             "value": 240,
@@ -1839,9 +1847,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "This dagger is poisoned.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "White_dagger",
+            "poison": {
+                "damage": 4
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:white_dagger_p_plus": {
+        "extends": "rs:white_dagger_base",
         "cache": {
             "name": "White dagger(p+)",
             "value": 240,
@@ -1897,9 +1916,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "This dagger is poisoned.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "White_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:white_dagger_p_plus_plus": {
+        "extends": "rs:white_dagger_base",
         "cache": {
             "name": "White dagger(p++)",
             "value": 240,
@@ -1955,7 +1985,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "This dagger is poisoned.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "White_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:white_mace": {
         "cache": {
@@ -4664,6 +4704,7 @@
         }
     },
     "rs:silverlight:6745": {
+        "extends": "rs:silverlight_base",
         "cache": {
             "name": "Silverlight",
             "value": 50,
@@ -4708,7 +4749,17 @@
                     33
                 ]
             ]
-        }
+        },
+        "examine": "The magical sword 'Silverlight', stained black.",
+        "tradable": false,
+        "weight": 1.814,
+        "groups": [
+            "silverlight"
+        ],
+        "metadata": {
+            "wikiId": "Silverlight"
+        },
+        "___animations": "not yet watched"
     },
     "rs:darklight": {
         "cache": {
@@ -5359,6 +5410,7 @@
         }
     },
     "rs:rat_pole": {
+        "extends": "rs:rat_pole_base",
         "cache": {
             "name": "Rat pole",
             "members": true,
@@ -5389,9 +5441,17 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A pole for putting rats on.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rat_pole"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rat_pole:6774": {
+        "extends": "rs:rat_pole_base",
         "cache": {
             "name": "Rat pole",
             "members": true,
@@ -5422,9 +5482,17 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A pole with one rat on it.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rat_pole"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rat_pole:6775": {
+        "extends": "rs:rat_pole_base",
         "cache": {
             "name": "Rat pole",
             "members": true,
@@ -5455,9 +5523,17 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A pole with two rats on it.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rat_pole"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rat_pole:6776": {
+        "extends": "rs:rat_pole_base",
         "cache": {
             "name": "Rat pole",
             "members": true,
@@ -5488,9 +5564,17 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A pole with three rats on it.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rat_pole"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rat_pole:6777": {
+        "extends": "rs:rat_pole_base",
         "cache": {
             "name": "Rat pole",
             "members": true,
@@ -5521,9 +5605,17 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A pole with four rats on it.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rat_pole"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rat_pole:6778": {
+        "extends": "rs:rat_pole_base",
         "cache": {
             "name": "Rat pole",
             "members": true,
@@ -5554,9 +5646,17 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A pole with five rats on it.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rat_pole"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rat_pole:6779": {
+        "extends": "rs:rat_pole_base",
         "cache": {
             "name": "Rat pole",
             "members": true,
@@ -5587,7 +5687,14 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A pole with six rats on it.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rat_pole"
+        },
+        "___animations": "not yet watched"
     },
     "rs:menaphite_thug": {
         "cache": {
@@ -8295,6 +8402,7 @@
         }
     },
     "rs:progress_hat": {
+        "extends": "rs:progress_hat_base",
         "cache": {
             "name": "Progress hat",
             "members": true,
@@ -8335,9 +8443,16 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A magic training arena progress hat.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Progress_hat"
         }
     },
     "rs:progress_hat:6886": {
+        "extends": "rs:progress_hat_base",
         "cache": {
             "name": "Progress hat",
             "members": true,
@@ -8396,9 +8511,16 @@
                     9789
                 ]
             ]
+        },
+        "examine": "A magic training arena progress hat.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Progress_hat"
         }
     },
     "rs:progress_hat:6887": {
+        "extends": "rs:progress_hat_base",
         "cache": {
             "name": "Progress hat",
             "members": true,
@@ -8465,6 +8587,12 @@
                     8008
                 ]
             ]
+        },
+        "examine": "A magic training arena progress hat.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Progress_hat"
         }
     },
     "rs:guardian_statue": {

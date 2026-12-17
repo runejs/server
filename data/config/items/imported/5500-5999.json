@@ -1700,6 +1700,7 @@
         }
     },
     "rs:bronze_arrow_p_plus": {
+        "extends": "rs:bronze_arrow_base",
         "cache": {
             "name": "Bronze arrow(p+)",
             "value": 1,
@@ -1748,9 +1749,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Bronze_arrow",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:iron_arrow_p_plus": {
+        "extends": "rs:iron_arrow_base",
         "cache": {
             "name": "Iron arrow(p+)",
             "value": 3,
@@ -1799,9 +1810,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_arrow",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:steel_arrow_p_plus": {
+        "extends": "rs:steel_arrow_base",
         "cache": {
             "name": "Steel arrow(p+)",
             "value": 12,
@@ -1846,9 +1867,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_arrow",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:mithril_arrow_p_plus": {
+        "extends": "rs:mithril_arrow_base",
         "cache": {
             "name": "Mithril arrow(p+)",
             "value": 32,
@@ -1897,6 +1928,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_arrow",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:adamant_arrow_p_plus": {
@@ -1951,6 +1991,7 @@
         }
     },
     "rs:rune_arrow_p_plus": {
+        "extends": "rs:rune_arrow_base",
         "cache": {
             "name": "Rune arrow(p+)",
             "value": 400,
@@ -1999,9 +2040,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Rune_arrow",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:bronze_arrow_p_plus_plus": {
+        "extends": "rs:bronze_arrow_base",
         "cache": {
             "name": "Bronze arrow(p++)",
             "value": 1,
@@ -2050,9 +2101,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Bronze_arrow",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:iron_arrow_p_plus_plus": {
+        "extends": "rs:iron_arrow_base",
         "cache": {
             "name": "Iron arrow(p++)",
             "value": 3,
@@ -2101,9 +2162,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_arrow",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:steel_arrow_p_plus_plus": {
+        "extends": "rs:steel_arrow_base",
         "cache": {
             "name": "Steel arrow(p++)",
             "value": 12,
@@ -2148,9 +2219,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_arrow",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:mithril_arrow_p_plus_plus": {
+        "extends": "rs:mithril_arrow_base",
         "cache": {
             "name": "Mithril arrow(p++)",
             "value": 32,
@@ -2199,6 +2280,22 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_arrow",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:adam_arrow_p_plus_plus": {
@@ -2253,6 +2350,7 @@
         }
     },
     "rs:rune_arrow_p_plus_plus": {
+        "extends": "rs:rune_arrow_base",
         "cache": {
             "name": "Rune arrow(p++)",
             "value": 400,
@@ -2301,9 +2399,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Rune_arrow",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:bronze_dart_p_plus": {
+        "extends": "rs:bronze_dart_base",
         "cache": {
             "name": "Bronze dart(p+)",
             "value": 1,
@@ -2352,9 +2460,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a bronze tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Bronze_dart",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_dart_p_plus": {
+        "extends": "rs:iron_dart_base",
         "cache": {
             "name": "Iron dart(p+)",
             "value": 2,
@@ -2399,9 +2518,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with an iron tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_dart",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_dart_p_plus": {
+        "extends": "rs:steel_dart_base",
         "cache": {
             "name": "Steel dart(p+)",
             "value": 10,
@@ -2446,9 +2576,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a steel tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_dart",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_dart_p_plus": {
+        "extends": "rs:black_dart_base",
         "cache": {
             "name": "Black dart(p+)",
             "value": 18,
@@ -2493,9 +2634,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a black tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Black_dart",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_dart_p_plus": {
+        "extends": "rs:mithril_dart_base",
         "cache": {
             "name": "Mithril dart(p+)",
             "value": 25,
@@ -2540,9 +2692,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a mithril tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_dart",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:adamant_dart_p_plus": {
+        "extends": "rs:adamant_dart_base",
         "cache": {
             "name": "Adamant dart(p+)",
             "value": 65,
@@ -2587,9 +2750,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with an adamant tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Adamant_dart",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_dart_p_plus": {
+        "extends": "rs:rune_dart_base",
         "cache": {
             "name": "Rune dart(p+)",
             "value": 350,
@@ -2634,9 +2808,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a rune tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Rune_dart",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:bronze_dart_p_plus_plus": {
+        "extends": "rs:bronze_dart_base",
         "cache": {
             "name": "Bronze dart(p++)",
             "value": 1,
@@ -2685,9 +2870,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a bronze tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Bronze_dart",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_dart_p_plus_plus": {
+        "extends": "rs:iron_dart_base",
         "cache": {
             "name": "Iron dart(p++)",
             "value": 2,
@@ -2732,9 +2928,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with an iron tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_dart",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_dart_p_plus_plus": {
+        "extends": "rs:steel_dart_base",
         "cache": {
             "name": "Steel dart(p++)",
             "value": 10,
@@ -2779,9 +2986,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a steel tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_dart",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_dart_p_plus_plus": {
+        "extends": "rs:black_dart_base",
         "cache": {
             "name": "Black dart(p++)",
             "value": 18,
@@ -2826,9 +3044,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a black tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Black_dart",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_dart_p_plus_plus": {
+        "extends": "rs:mithril_dart_base",
         "cache": {
             "name": "Mithril dart(p++)",
             "value": 25,
@@ -2873,9 +3102,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a mithril tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_dart",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:adamant_dart_p_plus_plus": {
+        "extends": "rs:adamant_dart_base",
         "cache": {
             "name": "Adamant dart(p++)",
             "value": 65,
@@ -2920,9 +3160,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with an adamant tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Adamant_dart",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_dart_p_plus_plus": {
+        "extends": "rs:rune_dart_base",
         "cache": {
             "name": "Rune dart(p++)",
             "value": 350,
@@ -2967,7 +3218,17 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a rune tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Rune_dart",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:bronze_javelin_p_plus": {
         "cache": {
@@ -3013,6 +3274,7 @@
         }
     },
     "rs:iron_javelin_p_plus": {
+        "extends": "rs:iron_javelin_base",
         "cache": {
             "name": "Iron javelin(p+)",
             "value": 6,
@@ -3053,9 +3315,19 @@
                     33
                 ]
             ]
+        },
+        "examine": "An iron tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_javelin",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:steel_javelin_p_plus": {
+        "extends": "rs:steel_javelin_base",
         "cache": {
             "name": "Steel javelin(p+)",
             "value": 24,
@@ -3090,9 +3362,19 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A steel tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_javelin",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:mithril_javelin_p_plus": {
+        "extends": "rs:mithril_javelin_base",
         "cache": {
             "name": "Mithril javelin(p+)",
             "value": 64,
@@ -3133,6 +3415,15 @@
                     43297
                 ]
             ]
+        },
+        "examine": "A mithril tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_javelin",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:addy_javelin_p_plus": {
@@ -3179,6 +3470,7 @@
         }
     },
     "rs:rune_javelin_p_plus": {
+        "extends": "rs:rune_javelin_base",
         "cache": {
             "name": "Rune javelin(p+)",
             "value": 400,
@@ -3219,6 +3511,15 @@
                     36133
                 ]
             ]
+        },
+        "examine": "A rune tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Rune_javelin",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:bronze_jav_n_p_plus_plus": {
@@ -3265,6 +3566,7 @@
         }
     },
     "rs:iron_javelin_p_plus_plus": {
+        "extends": "rs:iron_javelin_base",
         "cache": {
             "name": "Iron javelin(p++)",
             "value": 6,
@@ -3305,9 +3607,19 @@
                     33
                 ]
             ]
+        },
+        "examine": "An iron tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_javelin",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:steel_javelin_p_plus_plus": {
+        "extends": "rs:steel_javelin_base",
         "cache": {
             "name": "Steel javelin(p++)",
             "value": 24,
@@ -3342,9 +3654,19 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A steel tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_javelin",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:mithril_javelin_p_plus_plus": {
+        "extends": "rs:mithril_javelin_base",
         "cache": {
             "name": "Mithril javelin(p++)",
             "value": 64,
@@ -3385,6 +3707,15 @@
                     43297
                 ]
             ]
+        },
+        "examine": "A mithril tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_javelin",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:addy_javelin_p_plus_plus": {
@@ -3431,6 +3762,7 @@
         }
     },
     "rs:rune_javelin_p_plus_plus": {
+        "extends": "rs:rune_javelin_base",
         "cache": {
             "name": "Rune javelin(p++)",
             "value": 400,
@@ -3471,9 +3803,19 @@
                     36133
                 ]
             ]
+        },
+        "examine": "A rune tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Rune_javelin",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:bronze_knife_p_plus": {
+        "extends": "rs:bronze_knife_base",
         "cache": {
             "name": "Bronze knife(p+)",
             "value": 1,
@@ -3519,9 +3861,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Bronze_knife",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_knife_p_plus": {
+        "extends": "rs:iron_knife_base",
         "cache": {
             "name": "Iron knife(p+)",
             "value": 3,
@@ -3567,9 +3920,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_knife",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_knife_p_plus": {
+        "extends": "rs:steel_knife_base",
         "cache": {
             "name": "Steel knife(p+)",
             "value": 10,
@@ -3611,9 +3975,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_knife",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_knife_p_plus": {
+        "extends": "rs:mithril_knife_base",
         "cache": {
             "name": "Mithril knife(p+)",
             "value": 27,
@@ -3659,9 +4034,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_knife",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_knife_p_plus": {
+        "extends": "rs:black_knife_base",
         "cache": {
             "name": "Black knife(p+)",
             "value": 18,
@@ -3707,9 +4093,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Black_knife",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:adamant_knife_p_plus": {
+        "extends": "rs:adamant_knife_base",
         "cache": {
             "name": "Adamant knife(p+)",
             "value": 66,
@@ -3755,9 +4152,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Adamant_knife",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_knife_p_plus": {
+        "extends": "rs:rune_knife_base",
         "cache": {
             "name": "Rune knife(p+)",
             "value": 166,
@@ -3803,9 +4211,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Rune_knife",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:bronze_knife_p_plus_plus": {
+        "extends": "rs:bronze_knife_base",
         "cache": {
             "name": "Bronze knife(p++)",
             "value": 1,
@@ -3851,9 +4270,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Bronze_knife",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_knife_p_plus_plus": {
+        "extends": "rs:iron_knife_base",
         "cache": {
             "name": "Iron knife(p++)",
             "value": 3,
@@ -3899,9 +4329,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_knife",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_knife_p_plus_plus": {
+        "extends": "rs:steel_knife_base",
         "cache": {
             "name": "Steel knife(p++)",
             "value": 10,
@@ -3943,9 +4384,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_knife",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_knife_p_plus_plus": {
+        "extends": "rs:mithril_knife_base",
         "cache": {
             "name": "Mithril knife(p++)",
             "value": 27,
@@ -3991,9 +4443,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_knife",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_knife_p_plus_plus": {
+        "extends": "rs:black_knife_base",
         "cache": {
             "name": "Black knife(p++)",
             "value": 18,
@@ -4039,7 +4502,17 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Black_knife",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:addy_knife_p_plus_plus": {
         "cache": {
@@ -4090,6 +4563,7 @@
         }
     },
     "rs:rune_knife_p_plus_plus": {
+        "extends": "rs:rune_knife_base",
         "cache": {
             "name": "Rune knife(p++)",
             "value": 166,
@@ -4135,9 +4609,20 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A finely balanced throwing knife.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Rune_knife",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_dagger_p_plus": {
+        "extends": "rs:iron_dagger_base",
         "cache": {
             "name": "Iron dagger(p+)",
             "value": 35,
@@ -4193,7 +4678,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "The blade is covered with poison.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Iron_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:bronze_dagger_p_plus": {
         "cache": {
@@ -4254,6 +4749,7 @@
         }
     },
     "rs:steel_dagger_p_plus": {
+        "extends": "rs:steel_dagger_base",
         "cache": {
             "name": "Steel dagger(p+)",
             "value": 125,
@@ -4293,9 +4789,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "The blade has been poisoned.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Steel_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_dagger_p_plus": {
+        "extends": "rs:mithril_dagger_base",
         "cache": {
             "name": "Mithril dagger(p+)",
             "value": 325,
@@ -4351,7 +4858,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned Mithril dagger.",
+        "tradable": true,
+        "weight": 0.396,
+        "metadata": {
+            "wikiId": "Mithril_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:adam_dagger_p_plus": {
         "cache": {
@@ -4412,6 +4929,7 @@
         }
     },
     "rs:rune_dagger_p_plus": {
+        "extends": "rs:rune_dagger_base",
         "cache": {
             "name": "Rune dagger(p+)",
             "value": 8000,
@@ -4467,9 +4985,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "The blade is covered with a nasty poison.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Rune_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_dagger_p_plus": {
+        "extends": "rs:black_dagger_base",
         "cache": {
             "name": "Black dagger(p+)",
             "value": 240,
@@ -4525,7 +5054,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "This dagger is poisoned.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Black_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:poison_dagger_p_plus": {
         "cache": {
@@ -4564,6 +5103,7 @@
         }
     },
     "rs:iron_dagger_p_plus_plus": {
+        "extends": "rs:iron_dagger_base",
         "cache": {
             "name": "Iron dagger(p++)",
             "value": 35,
@@ -4619,7 +5159,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "The blade is covered with poison.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Iron_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:br_ze_dagger_p_plus_plus": {
         "cache": {
@@ -4680,6 +5230,7 @@
         }
     },
     "rs:steel_dagger_p_plus_plus": {
+        "extends": "rs:steel_dagger_base",
         "cache": {
             "name": "Steel dagger(p++)",
             "value": 125,
@@ -4719,9 +5270,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "The blade has been poisoned.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Steel_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_dagger_p_plus_plus": {
+        "extends": "rs:mithril_dagger_base",
         "cache": {
             "name": "Mithril dagger(p++)",
             "value": 325,
@@ -4777,7 +5339,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned Mithril dagger.",
+        "tradable": true,
+        "weight": 0.396,
+        "metadata": {
+            "wikiId": "Mithril_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:adam_dagger_p_plus_plus": {
         "cache": {
@@ -4838,6 +5410,7 @@
         }
     },
     "rs:rune_dagger_p_plus_plus": {
+        "extends": "rs:rune_dagger_base",
         "cache": {
             "name": "Rune dagger(p++)",
             "value": 8000,
@@ -4893,9 +5466,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "The blade is covered with a nasty poison.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Rune_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_dagger_p_plus_plus": {
+        "extends": "rs:black_dagger_base",
         "cache": {
             "name": "Black dagger(p++)",
             "value": 240,
@@ -4951,7 +5535,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "This dagger is poisoned.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Black_dagger",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:poison_dagger_p_plus_plus": {
         "cache": {
@@ -4990,6 +5584,7 @@
         }
     },
     "rs:bronze_spear_p_plus": {
+        "extends": "rs:bronze_spear_base",
         "cache": {
             "name": "Bronze spear(p+)",
             "value": 26,
@@ -5035,9 +5630,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned bronze tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Bronze_spear",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_spear_p_plus": {
+        "extends": "rs:iron_spear_base",
         "cache": {
             "name": "Iron spear(p+)",
             "value": 91,
@@ -5083,9 +5689,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned iron tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Iron_spear",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_spear_p_plus": {
+        "extends": "rs:steel_spear_base",
         "cache": {
             "name": "Steel spear(p+)",
             "value": 325,
@@ -5131,9 +5748,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned steel tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Steel_spear",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_spear_p_plus": {
+        "extends": "rs:mithril_spear_base",
         "cache": {
             "name": "Mithril spear(p+)",
             "value": 845,
@@ -5179,9 +5807,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned mithril tipped spear.",
+        "tradable": true,
+        "weight": 1.814,
+        "metadata": {
+            "wikiId": "Mithril_spear",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:adamant_spear_p_plus": {
+        "extends": "rs:adamant_spear_base",
         "cache": {
             "name": "Adamant spear(p+)",
             "value": 2080,
@@ -5227,9 +5866,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned adamantite tipped spear.",
+        "tradable": true,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Adamant_spear",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_spear_p_plus": {
+        "extends": "rs:rune_spear_base",
         "cache": {
             "name": "Rune spear(p+)",
             "value": 20800,
@@ -5275,9 +5925,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned rune tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rune_spear",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:dragon_spear_p_plus": {
+        "extends": "rs:dragon_spear_base",
         "cache": {
             "name": "Dragon spear(p+)",
             "value": 62400,
@@ -5319,9 +5980,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned dragon tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Dragon_spear",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:bronze_spear_p_plus_plus": {
+        "extends": "rs:bronze_spear_base",
         "cache": {
             "name": "Bronze spear(p++)",
             "value": 26,
@@ -5367,9 +6039,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned bronze tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Bronze_spear",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_spear_p_plus_plus": {
+        "extends": "rs:iron_spear_base",
         "cache": {
             "name": "Iron spear(p++)",
             "value": 91,
@@ -5415,9 +6098,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned iron tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Iron_spear",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_spear_p_plus_plus": {
+        "extends": "rs:steel_spear_base",
         "cache": {
             "name": "Steel spear(p++)",
             "value": 325,
@@ -5463,9 +6157,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned steel tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Steel_spear",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_spear_p_plus_plus": {
+        "extends": "rs:mithril_spear_base",
         "cache": {
             "name": "Mithril spear(p++)",
             "value": 845,
@@ -5511,7 +6216,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned mithril tipped spear.",
+        "tradable": true,
+        "weight": 1.814,
+        "metadata": {
+            "wikiId": "Mithril_spear",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:adam_spear_p_plus_plus": {
         "cache": {
@@ -5562,6 +6277,7 @@
         }
     },
     "rs:rune_spear_p_plus_plus": {
+        "extends": "rs:rune_spear_base",
         "cache": {
             "name": "Rune spear(p++)",
             "value": 20800,
@@ -5607,9 +6323,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned rune tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rune_spear",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:dragon_spear_p_plus_plus": {
+        "extends": "rs:dragon_spear_base",
         "cache": {
             "name": "Dragon spear(p++)",
             "value": 62400,
@@ -5651,7 +6378,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned dragon tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Dragon_spear",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:stool:5732": {
         "cache": {
@@ -5679,6 +6416,7 @@
         }
     },
     "rs:black_spear_p_plus": {
+        "extends": "rs:black_spear_base",
         "cache": {
             "name": "Black spear(p+)",
             "value": 750,
@@ -5724,9 +6462,20 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned black tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Black_spear",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_spear_p_plus_plus": {
+        "extends": "rs:black_spear_base",
         "cache": {
             "name": "Black spear(p++)",
             "value": 750,
@@ -5772,7 +6521,17 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A poisoned black tipped spear.",
+        "tradable": true,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Black_spear",
+            "poison": {
+                "damage": 6
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:woad_leaf:5738": {
         "cache": {

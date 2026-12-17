@@ -1136,6 +1136,7 @@
         }
     },
     "rs:boots_of_lightness": {
+        "extends": "rs:boots_of_lightness_base",
         "cache": {
             "name": "Boots of lightness",
             "value": 6,
@@ -1175,9 +1176,16 @@
                     43189
                 ]
             ]
+        },
+        "examine": "Magic boots that make you lighter than normal.",
+        "tradable": false,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Boots_of_lightness"
         }
     },
     "rs:boots_of_lightness:89": {
+        "extends": "rs:boots_of_lightness_base",
         "cache": {
             "name": "Boots of lightness",
             "value": 6,
@@ -1217,6 +1225,12 @@
                     43189
                 ]
             ]
+        },
+        "examine": "Magic boots that make you lighter than normal.",
+        "tradable": false,
+        "weight": -4.5,
+        "metadata": {
+            "wikiId": "Boots_of_lightness"
         }
     },
     "rs:child_s_blanket": {

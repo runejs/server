@@ -3414,6 +3414,7 @@
         }
     },
     "rs:silver_necklace": {
+        "extends": "rs:silver_necklace_base",
         "cache": {
             "name": "Silver necklace",
             "members": true,
@@ -3452,9 +3453,16 @@
                     82
                 ]
             ]
+        },
+        "examine": "Anna's shiny silver coated necklace.",
+        "tradable": false,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Silver_necklace"
         }
     },
     "rs:silver_necklace:1797": {
+        "extends": "rs:silver_necklace_base",
         "cache": {
             "name": "Silver necklace",
             "members": true,
@@ -3493,6 +3501,12 @@
                     82
                 ]
             ]
+        },
+        "examine": "Anna's shiny silver coated necklace coated with a thin layer of flour.",
+        "tradable": false,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Silver_necklace"
         }
     },
     "rs:silver_cup": {

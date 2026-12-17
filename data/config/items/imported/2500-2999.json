@@ -850,6 +850,7 @@
         }
     },
     "rs:ring_of_dueling_8": {
+        "extends": "rs:ring_of_dueling_base",
         "cache": {
             "name": "Ring of dueling(8)",
             "value": 1275,
@@ -877,9 +878,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "metadata": {
+            "wikiId": "Ring_of_dueling"
         }
     },
     "rs:ring_of_dueling_7": {
+        "extends": "rs:ring_of_dueling_base",
         "cache": {
             "name": "Ring of dueling(7)",
             "value": 1275,
@@ -907,9 +915,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "metadata": {
+            "wikiId": "Ring_of_dueling"
         }
     },
     "rs:ring_of_dueling_6": {
+        "extends": "rs:ring_of_dueling_base",
         "cache": {
             "name": "Ring of dueling(6)",
             "value": 1275,
@@ -937,9 +952,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "metadata": {
+            "wikiId": "Ring_of_dueling"
         }
     },
     "rs:ring_of_dueling_5": {
+        "extends": "rs:ring_of_dueling_base",
         "cache": {
             "name": "Ring of dueling(5)",
             "value": 1275,
@@ -967,9 +989,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "metadata": {
+            "wikiId": "Ring_of_dueling"
         }
     },
     "rs:ring_of_dueling_4": {
+        "extends": "rs:ring_of_dueling_base",
         "cache": {
             "name": "Ring of dueling(4)",
             "value": 1275,
@@ -997,9 +1026,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "metadata": {
+            "wikiId": "Ring_of_dueling"
         }
     },
     "rs:ring_of_dueling_3": {
+        "extends": "rs:ring_of_dueling_base",
         "cache": {
             "name": "Ring of dueling(3)",
             "value": 1275,
@@ -1027,9 +1063,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "metadata": {
+            "wikiId": "Ring_of_dueling"
         }
     },
     "rs:ring_of_dueling_2": {
+        "extends": "rs:ring_of_dueling_base",
         "cache": {
             "name": "Ring of dueling(2)",
             "value": 1275,
@@ -1057,9 +1100,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "metadata": {
+            "wikiId": "Ring_of_dueling"
         }
     },
     "rs:ring_of_dueling_1": {
+        "extends": "rs:ring_of_dueling_base",
         "cache": {
             "name": "Ring of dueling(1)",
             "value": 1275,
@@ -1087,6 +1137,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "metadata": {
+            "wikiId": "Ring_of_dueling"
         }
     },
     "rs:ring_of_forging": {
@@ -1364,6 +1420,10 @@
         }
     },
     "rs:black_platebody_t": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_platebody_base"
+        ],
         "cache": {
             "name": "Black platebody (t)",
             "value": 3840,
@@ -1410,9 +1470,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black platebody with trim.",
+        "weight": 9.979,
+        "metadata": {
+            "wikiId": "Black_platebody_(t)"
         }
     },
     "rs:black_platelegs_t": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_platelegs_base"
+        ],
         "cache": {
             "name": "Black platelegs (t)",
             "value": 1920,
@@ -1458,9 +1527,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black platelegs with trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Black_platelegs_(t)"
         }
     },
     "rs:black_full_helm_t": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_full_helm_base"
+        ],
         "cache": {
             "name": "Black full helm (t)",
             "value": 1056,
@@ -1512,9 +1590,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black full helmet with trim.",
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Black_full_helm_(t)"
         }
     },
     "rs:black_kiteshield_t": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_kiteshield_base"
+        ],
         "cache": {
             "name": "Black kiteshield (t)",
             "value": 1632,
@@ -1562,9 +1649,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black kiteshield with trim.",
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Black_kiteshield_(t)"
         }
     },
     "rs:black_platebody_g": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_platebody_base"
+        ],
         "cache": {
             "name": "Black platebody (g)",
             "value": 3840,
@@ -1611,9 +1707,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black platebody with gold trim.",
+        "weight": 9.979,
+        "metadata": {
+            "wikiId": "Black_platebody_(g)"
         }
     },
     "rs:black_platelegs_g": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_platelegs_base"
+        ],
         "cache": {
             "name": "Black platelegs (g)",
             "value": 1920,
@@ -1659,9 +1764,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black platelegs with gold trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Black_platelegs_(g)"
         }
     },
     "rs:black_full_helm_g": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_full_helm_base"
+        ],
         "cache": {
             "name": "Black full helm (g)",
             "value": 1056,
@@ -1713,9 +1827,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black full helmet with gold trim.",
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Black_full_helm_(g)"
         }
     },
     "rs:black_kiteshield_g": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_kiteshield_base"
+        ],
         "cache": {
             "name": "Black kiteshield (g)",
             "value": 1632,
@@ -1763,6 +1886,11 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black kiteshield with gold trim.",
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Black_kiteshield_(g)"
         }
     },
     "rs:adam_platebody_t": {
@@ -2168,6 +2296,10 @@
         }
     },
     "rs:rune_platebody_g": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_platebody_base"
+        ],
         "cache": {
             "name": "Rune platebody (g)",
             "value": 65000,
@@ -2214,9 +2346,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune platebody with gold trim.",
+        "weight": 9.979,
+        "metadata": {
+            "wikiId": "Rune_platebody_(g)"
         }
     },
     "rs:rune_platelegs_g": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_platelegs_base"
+        ],
         "cache": {
             "name": "Rune platelegs (g)",
             "value": 64000,
@@ -2262,9 +2403,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune platelegs with gold trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Rune_platelegs_(g)"
         }
     },
     "rs:rune_full_helm_g": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_full_helm_base"
+        ],
         "cache": {
             "name": "Rune full helm (g)",
             "value": 35200,
@@ -2316,9 +2466,15 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune full helmet with gold trim.",
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_full_helm_(g)"
         }
     },
     "rs:rune_kiteshield_g": {
+        "extends": "rs:rune_kiteshield_trimmed_base",
         "cache": {
             "name": "Rune kiteshield (g)",
             "value": 54400,
@@ -2366,9 +2522,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune kiteshield with gold trim.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Rune_kiteshield_(g)"
         }
     },
     "rs:rune_platebody_t": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_platebody_base"
+        ],
         "cache": {
             "name": "Rune platebody (t)",
             "value": 65000,
@@ -2415,9 +2581,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune platebody with trim.",
+        "weight": 9.979,
+        "metadata": {
+            "wikiId": "Rune_platebody_(t)"
         }
     },
     "rs:rune_platelegs_t": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_platelegs_base"
+        ],
         "cache": {
             "name": "Rune platelegs (t)",
             "value": 64000,
@@ -2463,9 +2638,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune platelegs with trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Rune_platelegs_(t)"
         }
     },
     "rs:rune_full_helm_t": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_full_helm_base"
+        ],
         "cache": {
             "name": "Rune full helm (t)",
             "value": 35200,
@@ -2517,9 +2701,15 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune full helmet with trim.",
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Rune_full_helm_(t)"
         }
     },
     "rs:rune_kiteshield_t": {
+        "extends": "rs:rune_kiteshield_trimmed_base",
         "cache": {
             "name": "Rune kiteshield (t)",
             "value": 54400,
@@ -2567,6 +2757,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune kiteshield with trim.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Rune_kiteshield_(t)"
         }
     },
     "rs:highwayman_mask": {
@@ -9328,6 +9524,7 @@
         }
     },
     "rs:chompy_bird_hat": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9368,9 +9565,16 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Ogre Bowman",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(ogre_bowman)"
         }
     },
     "rs:chompy_bird_hat:2979": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9433,9 +9637,16 @@
                     22464
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Bowman",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(bowman)"
         }
     },
     "rs:chompy_bird_hat:2980": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9494,9 +9705,16 @@
                     937
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Ogre Yeoman",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(ogre_yeoman)"
         }
     },
     "rs:chompy_bird_hat:2981": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9555,9 +9773,16 @@
                     8
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Yeoman",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(yeoman)"
         }
     },
     "rs:chompy_bird_hat:2982": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9616,9 +9841,16 @@
                     38848
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Ogre Marksman",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(ogre_marksman)"
         }
     },
     "rs:chompy_bird_hat:2983": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9677,9 +9909,16 @@
                     11181
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Marksman",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(marksman)"
         }
     },
     "rs:chompy_bird_hat:2984": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9720,9 +9959,16 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Ogre Woodsman",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(ogre_woodsman)"
         }
     },
     "rs:chompy_bird_hat:2985": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9785,9 +10031,16 @@
                     22464
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Woodsman",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(woodsman)"
         }
     },
     "rs:chompy_bird_hat:2986": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9846,9 +10099,16 @@
                     937
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Ogre Forester",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(ogre_forester)"
         }
     },
     "rs:chompy_bird_hat:2987": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9907,9 +10167,16 @@
                     8
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Forester",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(forester)"
         }
     },
     "rs:chompy_bird_hat:2988": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -9968,9 +10235,16 @@
                     38848
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Ogre Bowmaster",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(ogre_bowmaster)"
         }
     },
     "rs:chompy_bird_hat:2989": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -10029,9 +10303,16 @@
                     11181
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Bowmaster",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(bowmaster)"
         }
     },
     "rs:chompy_bird_hat:2990": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -10072,9 +10353,16 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Ogre Expert",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(ogre_expert)"
         }
     },
     "rs:chompy_bird_hat:2991": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -10137,9 +10425,16 @@
                     22464
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Expert",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(expert)"
         }
     },
     "rs:chompy_bird_hat:2992": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -10198,9 +10493,16 @@
                     937
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Ogre Dragon Archer",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(ogre_dragon_archer)"
         }
     },
     "rs:chompy_bird_hat:2993": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -10259,9 +10561,16 @@
                     8
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Dragon Archer",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(dragon_archer)"
         }
     },
     "rs:chompy_bird_hat:2994": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -10320,9 +10629,16 @@
                     38848
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Expert Ogre Dragon Archer",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(expert_ogre_dragon_archer)"
         }
     },
     "rs:chompy_bird_hat:2995": {
+        "extends": "rs:chompy_bird_hat_base",
         "cache": {
             "name": "Chompy bird hat",
             "members": true,
@@ -10381,6 +10697,12 @@
                     11181
                 ]
             ]
+        },
+        "examine": "A symbol of your chompy bird hunting prowess: Expert Dragon Archer",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Chompy_bird_hat_(expert_dragon_archer)"
         }
     },
     "rs:agility_arena_ticket": {

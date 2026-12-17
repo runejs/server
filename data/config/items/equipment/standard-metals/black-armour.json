@@ -14,39 +14,162 @@
                     }
                 }
             }
+        },
+        "rs:black_platebody_base": {
+            "groups": [
+                "torso",
+                "platebody"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "equipment_type": "full_top",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -30,
+                    "ranged": -15
+                },
+                "defensive_bonuses": {
+                    "stab": 41,
+                    "slash": 40,
+                    "crush": 30,
+                    "magic": -6,
+                    "ranged": 40
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:black_platelegs_base": {
+            "groups": [
+                "legs",
+                "platelegs"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -21,
+                    "ranged": -11
+                },
+                "defensive_bonuses": {
+                    "stab": 21,
+                    "slash": 20,
+                    "crush": 19,
+                    "magic": -4,
+                    "ranged": 20
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:black_full_helm_base": {
+            "groups": [
+                "head",
+                "full_helm"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "equipment_type": "helmet",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -6,
+                    "ranged": -3
+                },
+                "defensive_bonuses": {
+                    "stab": 12,
+                    "slash": 13,
+                    "crush": 10,
+                    "magic": -1,
+                    "ranged": 12
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:black_kiteshield_base": {
+            "groups": [
+                "off_hand",
+                "kiteshield"
+            ],
+            "equipment_data": {
+                "equipment_slot": "off_hand",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -8,
+                    "ranged": -3
+                },
+                "defensive_bonuses": {
+                    "stab": 17,
+                    "slash": 19,
+                    "crush": 18,
+                    "magic": -1,
+                    "ranged": 18
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:black_plateskirt_base": {
+            "groups": [
+                "legs",
+                "plateskirt"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -21,
+                    "ranged": -11
+                },
+                "defensive_bonuses": {
+                    "stab": 21,
+                    "slash": 20,
+                    "crush": 19,
+                    "magic": -4,
+                    "ranged": 20
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
         }
     },
     "rs:black_platelegs": {
-        "extends": "rs:black_armour_base",
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_platelegs_base"
+        ],
         "examine": "Big, black and heavy looking.",
         "weight": 9.071,
-        "groups": [
-            "legs",
-            "platelegs"
-        ],
-        "equipment_data": {
-            "equipment_slot": "legs",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -21,
-                "ranged": -11
-            },
-            "defensive_bonuses": {
-                "stab": 21,
-                "slash": 20,
-                "crush": 19,
-                "magic": -4,
-                "ranged": 20
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Black_platelegs"
         },
@@ -98,36 +221,12 @@
         }
     },
     "rs:black_plateskirt": {
-        "extends": "rs:black_armour_base",
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_plateskirt_base"
+        ],
         "examine": "Big, black and heavy looking.",
         "weight": 8.164,
-        "groups": [
-            "legs",
-            "plateskirt"
-        ],
-        "equipment_data": {
-            "equipment_slot": "legs",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -21,
-                "ranged": -11
-            },
-            "defensive_bonuses": {
-                "stab": 21,
-                "slash": 20,
-                "crush": 19,
-                "magic": -4,
-                "ranged": 20
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Black_plateskirt"
         },
@@ -260,37 +359,12 @@
         }
     },
     "rs:black_full_helm": {
-        "extends": "rs:black_armour_base",
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_full_helm_base"
+        ],
         "examine": "A full face helmet.",
         "weight": 2.721,
-        "groups": [
-            "head",
-            "full_helm"
-        ],
-        "equipment_data": {
-            "equipment_slot": "head",
-            "equipment_type": "helmet",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -6,
-                "ranged": -3
-            },
-            "defensive_bonuses": {
-                "stab": 12,
-                "slash": 13,
-                "crush": 10,
-                "magic": -1,
-                "ranged": 12
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Black_full_helm"
         },
@@ -429,37 +503,12 @@
         }
     },
     "rs:black_platebody": {
-        "extends": "rs:black_armour_base",
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_platebody_base"
+        ],
         "examine": "Provides excellent protection.",
         "weight": 9.979,
-        "groups": [
-            "torso",
-            "platebody"
-        ],
-        "equipment_data": {
-            "equipment_slot": "torso",
-            "equipment_type": "full_top",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -30,
-                "ranged": -15
-            },
-            "defensive_bonuses": {
-                "stab": 41,
-                "slash": 40,
-                "crush": 30,
-                "magic": -6,
-                "ranged": 40
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Black_platebody"
         },
@@ -586,36 +635,12 @@
         }
     },
     "rs:black_kiteshield": {
-        "extends": "rs:black_armour_base",
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_kiteshield_base"
+        ],
         "examine": "A large metal shield.",
         "weight": 5.443,
-        "groups": [
-            "off_hand",
-            "kiteshield"
-        ],
-        "equipment_data": {
-            "equipment_slot": "off_hand",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": -8,
-                "ranged": -3
-            },
-            "defensive_bonuses": {
-                "stab": 17,
-                "slash": 19,
-                "crush": 18,
-                "magic": -1,
-                "ranged": 18
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Black_kiteshield"
         },

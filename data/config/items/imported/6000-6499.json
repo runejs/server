@@ -700,6 +700,7 @@
         }
     },
     "rs:bronze_bolts_p_plus": {
+        "extends": "rs:bronze_bolts_base",
         "cache": {
             "name": "Bronze bolts(p+)",
             "value": 3,
@@ -756,9 +757,22 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned bronze bolts.",
+        "tradable": true,
+        "weight": 0,
+        "groups": [
+            "bronze_metal"
+        ],
+        "metadata": {
+            "wikiId": "Bronze_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:bronze_bolts_p_plus_plus": {
+        "extends": "rs:bronze_bolts_base",
         "cache": {
             "name": "Bronze bolts(p++)",
             "value": 3,
@@ -815,6 +829,18 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned bronze bolts.",
+        "tradable": true,
+        "weight": 0,
+        "groups": [
+            "bronze_metal"
+        ],
+        "metadata": {
+            "wikiId": "Bronze_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:spirit_tree": {
@@ -3906,6 +3932,7 @@
         }
     },
     "rs:broodoo_shield_10": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (10)",
             "value": 3000,
@@ -3961,9 +3988,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_9": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (9)",
             "value": 2750,
@@ -4019,9 +4053,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_8": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (8)",
             "value": 3000,
@@ -4077,9 +4118,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_7": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (7)",
             "value": 3000,
@@ -4135,9 +4183,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_6": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (6)",
             "value": 3000,
@@ -4193,9 +4248,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_5": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (5)",
             "value": 3000,
@@ -4251,9 +4313,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_4": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (4)",
             "value": 3000,
@@ -4309,9 +4378,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_3": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (3)",
             "value": 3000,
@@ -4367,9 +4443,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_2": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (2)",
             "value": 3000,
@@ -4425,9 +4508,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_1": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (1)",
             "value": 3000,
@@ -4483,9 +4573,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield",
             "value": 3000,
@@ -4541,9 +4638,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(poison)"
         }
     },
     "rs:broodoo_shield_10:6237": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (10)",
             "value": 3000,
@@ -4599,9 +4703,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_9:6239": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (9)",
             "value": 3000,
@@ -4657,9 +4768,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_8:6241": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (8)",
             "value": 3000,
@@ -4715,9 +4833,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_7:6243": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (7)",
             "value": 3000,
@@ -4773,9 +4898,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_6:6245": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (6)",
             "value": 3000,
@@ -4831,9 +4963,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_5:6247": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (5)",
             "value": 3000,
@@ -4889,9 +5028,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_4:6249": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (4)",
             "value": 3000,
@@ -4947,9 +5093,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_3:6251": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (3)",
             "value": 3000,
@@ -5005,9 +5158,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_2:6253": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (2)",
             "value": 3000,
@@ -5063,9 +5223,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_1:6255": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (1)",
             "value": 3000,
@@ -5121,9 +5288,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield:6257": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield",
             "value": 3000,
@@ -5179,9 +5353,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(disease)"
         }
     },
     "rs:broodoo_shield_10:6259": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (10)",
             "value": 3000,
@@ -5215,9 +5396,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_9:6261": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (9)",
             "value": 3000,
@@ -5251,9 +5439,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_8:6263": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (8)",
             "value": 3000,
@@ -5287,9 +5482,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_7:6265": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (7)",
             "value": 3000,
@@ -5323,9 +5525,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_6:6267": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (6)",
             "value": 3000,
@@ -5359,9 +5568,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_5:6269": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (5)",
             "value": 3000,
@@ -5395,9 +5611,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_4:6271": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (4)",
             "value": 3000,
@@ -5431,9 +5654,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_3:6273": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (3)",
             "value": 3000,
@@ -5467,9 +5697,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_2:6275": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (2)",
             "value": 3000,
@@ -5503,9 +5740,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield_1:6277": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield (1)",
             "value": 3000,
@@ -5539,9 +5783,16 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:broodoo_shield:6279": {
+        "extends": "rs:broodoo_shield_base",
         "cache": {
             "name": "Broodoo shield",
             "value": 3000,
@@ -5575,6 +5826,12 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A scary broodoo shield.",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Broodoo_shield_(combat)"
         }
     },
     "rs:thatch_spar_light": {
@@ -6431,6 +6688,7 @@
         }
     },
     "rs:tribal_mask": {
+        "extends": "rs:tribal_mask_base",
         "cache": {
             "name": "Tribal mask",
             "value": 500,
@@ -6494,9 +6752,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A ceremonial wooden mask.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Tribal_mask_(poison)"
         }
     },
     "rs:tribal_mask:6337": {
+        "extends": "rs:tribal_mask_base",
         "cache": {
             "name": "Tribal mask",
             "value": 500,
@@ -6564,9 +6829,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A ceremonial wooden mask.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Tribal_mask_(disease)"
         }
     },
     "rs:tribal_mask:6339": {
+        "extends": "rs:tribal_mask_base",
         "cache": {
             "name": "Tribal mask",
             "value": 500,
@@ -6608,9 +6880,16 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A ceremonial wooden mask.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Tribal_mask_(combat)"
         }
     },
     "rs:tribal_top": {
+        "extends": "rs:tribal_top_base",
         "cache": {
             "name": "Tribal top",
             "value": 300,
@@ -6645,9 +6924,16 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Local dress.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Tribal_top_(brown)"
         }
     },
     "rs:villager_robe": {
+        "extends": "rs:villager_robe_base",
         "cache": {
             "name": "Villager robe",
             "value": 250,
@@ -6680,9 +6966,16 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A brightly coloured robe prized by the Tai Bwo Wannai peoples.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Villager_robe_(brown)"
         }
     },
     "rs:villager_hat": {
+        "extends": "rs:villager_hat_base",
         "cache": {
             "name": "Villager hat",
             "value": 200,
@@ -6725,9 +7018,16 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A brightly coloured hat prized by the Tai Bwo Wannai peoples.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Villager_hat_(brown)"
         }
     },
     "rs:villager_armband": {
+        "extends": "rs:villager_armband_base",
         "cache": {
             "name": "Villager armband",
             "value": 150,
@@ -6761,9 +7061,16 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A brown armband, as worn by the Tai Bwo Wannai locals.",
+        "tradable": true,
+        "weight": 0.68,
+        "metadata": {
+            "wikiId": "Villager_armband_(brown)"
         }
     },
     "rs:villager_sandals": {
+        "extends": "rs:villager_sandals_base",
         "cache": {
             "name": "Villager sandals",
             "value": 100,
@@ -6798,9 +7105,16 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A brightly coloured pair of local sandals.",
+        "tradable": true,
+        "weight": 0.68,
+        "metadata": {
+            "wikiId": "Villager_sandals_(brown)"
         }
     },
     "rs:tribal_top:6351": {
+        "extends": "rs:tribal_top_base",
         "cache": {
             "name": "Tribal top",
             "value": 300,
@@ -6845,9 +7159,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Local dress.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Tribal_top_(blue)"
         }
     },
     "rs:villager_robe:6353": {
+        "extends": "rs:villager_robe_base",
         "cache": {
             "name": "Villager robe",
             "value": 250,
@@ -6890,9 +7211,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured robe prized by the Tai Bwo Wannai peoples.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Villager_robe_(blue)"
         }
     },
     "rs:villager_hat:6355": {
+        "extends": "rs:villager_hat_base",
         "cache": {
             "name": "Villager hat",
             "value": 200,
@@ -6945,9 +7273,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured hat prized by the Tai Bwo Wannai peoples.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Villager_hat_(blue)"
         }
     },
     "rs:villager_sandals:6357": {
+        "extends": "rs:villager_sandals_base",
         "cache": {
             "name": "Villager sandals",
             "value": 100,
@@ -6992,9 +7327,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured pair of local sandals.",
+        "tradable": true,
+        "weight": 0.68,
+        "metadata": {
+            "wikiId": "Villager_sandals_(blue)"
         }
     },
     "rs:villager_armband:6359": {
+        "extends": "rs:villager_armband_base",
         "cache": {
             "name": "Villager armband",
             "value": 150,
@@ -7038,9 +7380,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A light blue armband, as worn by the Tai Bwo Wannai locals.",
+        "tradable": true,
+        "weight": 0.68,
+        "metadata": {
+            "wikiId": "Villager_armband_(blue)"
         }
     },
     "rs:tribal_top:6361": {
+        "extends": "rs:tribal_top_base",
         "cache": {
             "name": "Tribal top",
             "value": 300,
@@ -7085,9 +7434,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Local dress.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Tribal_top_(yellow)"
         }
     },
     "rs:villager_robe:6363": {
+        "extends": "rs:villager_robe_base",
         "cache": {
             "name": "Villager robe",
             "value": 250,
@@ -7130,9 +7486,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured robe prized by the Tai Bwo Wannai peoples.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Villager_robe_(yellow)"
         }
     },
     "rs:villager_hat:6365": {
+        "extends": "rs:villager_hat_base",
         "cache": {
             "name": "Villager hat",
             "value": 200,
@@ -7185,9 +7548,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured hat prized by the Tai Bwo Wannai peoples.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Villager_hat_(yellow)"
         }
     },
     "rs:villager_sandals:6367": {
+        "extends": "rs:villager_sandals_base",
         "cache": {
             "name": "Villager sandals",
             "value": 100,
@@ -7232,9 +7602,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured pair of local sandals.",
+        "tradable": true,
+        "weight": 0.68,
+        "metadata": {
+            "wikiId": "Villager_sandals_(yellow)"
         }
     },
     "rs:villager_armband:6369": {
+        "extends": "rs:villager_armband_base",
         "cache": {
             "name": "Villager armband",
             "value": 150,
@@ -7278,9 +7655,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A dark blue armband, as worn by the Tai Bwo Wannai locals.",
+        "tradable": true,
+        "weight": 0.68,
+        "metadata": {
+            "wikiId": "Villager_armband_(yellow)"
         }
     },
     "rs:tribal_top:6371": {
+        "extends": "rs:tribal_top_base",
         "cache": {
             "name": "Tribal top",
             "value": 300,
@@ -7325,9 +7709,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Local dress.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Tribal_top_(pink)"
         }
     },
     "rs:villager_robe:6373": {
+        "extends": "rs:villager_robe_base",
         "cache": {
             "name": "Villager robe",
             "value": 250,
@@ -7370,9 +7761,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured robe prized by the Tai Bwo Wannai peoples.",
+        "tradable": true,
+        "weight": 2,
+        "metadata": {
+            "wikiId": "Villager_robe_(pink)"
         }
     },
     "rs:villager_hat:6375": {
+        "extends": "rs:villager_hat_base",
         "cache": {
             "name": "Villager hat",
             "value": 200,
@@ -7425,9 +7823,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured hat prized by the Tai Bwo Wannai peoples.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Villager_hat_(pink)"
         }
     },
     "rs:villager_sandals:6377": {
+        "extends": "rs:villager_sandals_base",
         "cache": {
             "name": "Villager sandals",
             "value": 100,
@@ -7472,9 +7877,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brightly coloured pair of local sandals.",
+        "tradable": true,
+        "weight": 0.68,
+        "metadata": {
+            "wikiId": "Villager_sandals_(pink)"
         }
     },
     "rs:villager_armband:6379": {
+        "extends": "rs:villager_armband_base",
         "cache": {
             "name": "Villager armband",
             "value": 150,
@@ -7518,6 +7930,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A white armband, as worn by the Tai Bwo Wannai locals.",
+        "tradable": true,
+        "weight": 0.68,
+        "metadata": {
+            "wikiId": "Villager_armband_(pink)"
         }
     },
     "rs:tax_relief": {
@@ -7591,6 +8009,7 @@
         }
     },
     "rs:desert_top": {
+        "extends": "rs:desert_top_base",
         "cache": {
             "name": "Desert top",
             "value": 15,
@@ -7630,6 +8049,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A bit itchy.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Desert_top"
         }
     },
     "rs:desert_robes": {
@@ -7676,6 +8101,7 @@
         }
     },
     "rs:desert_top:6388": {
+        "extends": "rs:desert_top_base",
         "cache": {
             "name": "Desert top",
             "value": 35,
@@ -7715,6 +8141,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Good for those cold desert nights.",
+        "tradable": true,
+        "weight": 0.005,
+        "metadata": {
+            "wikiId": "Desert_top_(overcoat)"
         }
     },
     "rs:desert_legs": {

@@ -5079,6 +5079,7 @@
         }
     },
     "rs:opal_bolts_e": {
+        "extends": "rs:opal_bolts_base",
         "cache": {
             "name": "Opal bolts (e)",
             "stackable": true,
@@ -5142,9 +5143,21 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Opal tipped Bronze Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "equipment_data": {
+            "skill_bonuses": {
+                "ranged_strength": 14
+            }
+        },
+        "metadata": {
+            "wikiId": "Opal_bolts_(e)"
         }
     },
     "rs:pearl_bolts_e": {
+        "extends": "rs:pearl_bolts_base",
         "cache": {
             "name": "Pearl bolts (e)",
             "stackable": true,
@@ -5204,9 +5217,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Pearl tipped Iron Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Pearl_bolts_(e)"
         }
     },
     "rs:topaz_bolts_e": {
+        "extends": "rs:topaz_bolts_base",
         "cache": {
             "name": "Topaz bolts (e)",
             "stackable": true,
@@ -5270,9 +5290,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Red Topaz tipped Steel Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Topaz_bolts_(e)"
         }
     },
     "rs:sapphire_bolts_e": {
+        "extends": "rs:sapphire_bolts_base",
         "cache": {
             "name": "Sapphire bolts (e)",
             "stackable": true,
@@ -5336,9 +5363,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Sapphire tipped Mithril Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Sapphire_bolts_(e)"
         }
     },
     "rs:emerald_bolts_e": {
+        "extends": "rs:emerald_bolts_base",
         "cache": {
             "name": "Emerald bolts (e)",
             "stackable": true,
@@ -5402,9 +5436,23 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Emerald tipped Mithril Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "equipment_data": {
+            "requirements": {
+                "skills": {
+                    "ranged": 36
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Emerald_bolts_(e)"
         }
     },
     "rs:ruby_bolts_e": {
+        "extends": "rs:ruby_bolts_base",
         "cache": {
             "name": "Ruby bolts (e)",
             "stackable": true,
@@ -5468,9 +5516,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Ruby tipped Adamantite Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Ruby_bolts_(e)"
         }
     },
     "rs:diamond_bolts_e": {
+        "extends": "rs:diamond_bolts_base",
         "cache": {
             "name": "Diamond bolts (e)",
             "stackable": true,
@@ -5534,6 +5589,12 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Diamond tipped Adamantite Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Diamond_bolts_(e)"
         }
     },
     "rs:dragon_bolts_e": {
@@ -5606,6 +5667,7 @@
         }
     },
     "rs:onyx_bolts_e": {
+        "extends": "rs:onyx_bolts_base",
         "cache": {
             "name": "Onyx bolts (e)",
             "stackable": true,
@@ -5672,6 +5734,12 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Enchanted Onyx tipped Runite Crossbow Bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Onyx_bolts_(e)"
         }
     },
     "rs:opal_bolts_e:stack_2": {
@@ -7339,6 +7407,7 @@
         }
     },
     "rs:blurite_bolts_p": {
+        "extends": "rs:blurite_bolts_base",
         "cache": {
             "name": "Blurite bolts(p)",
             "stackable": true,
@@ -7394,9 +7463,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned blurite bolts.",
+        "tradable": false,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Blurite_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:iron_bolts_p": {
+        "extends": "rs:iron_bolts_base",
         "cache": {
             "name": "Iron bolts (p)",
             "stackable": true,
@@ -7452,9 +7531,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned iron bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:steel_bolts_p": {
+        "extends": "rs:steel_bolts_base",
         "cache": {
             "name": "Steel bolts (p)",
             "stackable": true,
@@ -7510,9 +7599,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned steel bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:mithril_bolts_p": {
+        "extends": "rs:mithril_bolts_base",
         "cache": {
             "name": "Mithril bolts (p)",
             "stackable": true,
@@ -7568,6 +7667,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned mithril bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:addy_bolts_p": {
@@ -7629,6 +7737,7 @@
         }
     },
     "rs:runite_bolts_p": {
+        "extends": "rs:runite_bolts_base",
         "cache": {
             "name": "Runite bolts (p)",
             "stackable": true,
@@ -7684,9 +7793,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned runite bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Runite_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:silver_bolts_p": {
+        "extends": "rs:silver_bolts_base",
         "cache": {
             "name": "Silver bolts (p)",
             "stackable": true,
@@ -7742,9 +7861,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned silver bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Silver_bolts",
+            "poison": {
+                "damage": 4
+            }
         }
     },
     "rs:blurite_bolts_p_plus": {
+        "extends": "rs:blurite_bolts_base",
         "cache": {
             "name": "Blurite bolts(p+)",
             "stackable": true,
@@ -7800,9 +7929,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned blurite bolts.",
+        "tradable": false,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Blurite_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:iron_bolts_p_plus": {
+        "extends": "rs:iron_bolts_base",
         "cache": {
             "name": "Iron bolts(p+)",
             "stackable": true,
@@ -7858,9 +7997,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned iron bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:steel_bolts_p_plus": {
+        "extends": "rs:steel_bolts_base",
         "cache": {
             "name": "Steel bolts(p+)",
             "stackable": true,
@@ -7916,9 +8065,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned steel bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:mithril_bolts_p_plus": {
+        "extends": "rs:mithril_bolts_base",
         "cache": {
             "name": "Mithril bolts(p+)",
             "stackable": true,
@@ -7974,6 +8133,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned mithril bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:addy_bolts_p_plus": {
@@ -8035,6 +8203,7 @@
         }
     },
     "rs:runite_bolts_p_plus": {
+        "extends": "rs:runite_bolts_base",
         "cache": {
             "name": "Runite bolts(p+)",
             "stackable": true,
@@ -8090,9 +8259,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned runite bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Runite_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:silver_bolts_p_plus": {
+        "extends": "rs:silver_bolts_base",
         "cache": {
             "name": "Silver bolts(p+)",
             "stackable": true,
@@ -8148,9 +8327,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned silver bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Silver_bolts",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:blurite_bolts_p_plus_plus": {
+        "extends": "rs:blurite_bolts_base",
         "cache": {
             "name": "Blurite bolts(p++)",
             "stackable": true,
@@ -8206,9 +8395,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned blurite bolts.",
+        "tradable": false,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Blurite_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:iron_bolts_p_plus_plus": {
+        "extends": "rs:iron_bolts_base",
         "cache": {
             "name": "Iron bolts(p++)",
             "stackable": true,
@@ -8264,9 +8463,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned iron bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Iron_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:steel_bolts_p_plus_plus": {
+        "extends": "rs:steel_bolts_base",
         "cache": {
             "name": "Steel bolts(p++)",
             "stackable": true,
@@ -8322,9 +8531,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned steel bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Steel_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:mithril_bolts_p_plus_plus": {
+        "extends": "rs:mithril_bolts_base",
         "cache": {
             "name": "Mithril bolts(p++)",
             "stackable": true,
@@ -8380,6 +8599,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned mithril bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:addy_bolts_p_plus_plus": {
@@ -8441,6 +8669,7 @@
         }
     },
     "rs:runite_bolts_p_plus_plus": {
+        "extends": "rs:runite_bolts_base",
         "cache": {
             "name": "Runite bolts(p++)",
             "stackable": true,
@@ -8496,9 +8725,19 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Super poisoned runite bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Runite_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:silver_bolts_p_plus_plus": {
+        "extends": "rs:silver_bolts_base",
         "cache": {
             "name": "Silver bolts(p++)",
             "stackable": true,
@@ -8554,6 +8793,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Some poisoned silver bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Silver_bolts",
+            "poison": {
+                "damage": 6
+            }
         }
     },
     "rs:blurite_bolts_p:stack_2": {
@@ -9425,6 +9673,7 @@
         }
     },
     "rs:jade_bolts": {
+        "extends": "rs:jade_bolts_base",
         "cache": {
             "name": "Jade bolts",
             "stackable": true,
@@ -9488,9 +9737,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Jade tipped Blurite crossbow bolts.",
+        "tradable": false,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Jade_bolts"
         }
     },
     "rs:topaz_bolts": {
+        "extends": "rs:topaz_bolts_base",
         "cache": {
             "name": "Topaz bolts",
             "stackable": true,
@@ -9554,9 +9810,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Topaz tipped Steel crossbow bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Topaz_bolts"
         }
     },
     "rs:ruby_bolts": {
+        "extends": "rs:ruby_bolts_base",
         "cache": {
             "name": "Ruby bolts",
             "stackable": true,
@@ -9620,9 +9883,16 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Ruby tipped Adamantite crossbow bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Ruby_bolts"
         }
     },
     "rs:diamond_bolts": {
+        "extends": "rs:diamond_bolts_base",
         "cache": {
             "name": "Diamond bolts",
             "stackable": true,
@@ -9686,6 +9956,12 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Diamond tipped Adamantite crossbow bolts.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Diamond_bolts"
         }
     },
     "rs:dragon_bolts": {

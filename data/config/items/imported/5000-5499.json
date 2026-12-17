@@ -146,6 +146,7 @@
         }
     },
     "rs:mining_helmet": {
+        "extends": "rs:mining_helmet_base",
         "cache": {
             "name": "Mining helmet",
             "value": 600,
@@ -187,9 +188,16 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A helmet with a lamp on it.",
+        "tradable": false,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Mining_helmet"
         }
     },
     "rs:mining_helmet:5014": {
+        "extends": "rs:mining_helmet_base",
         "cache": {
             "name": "Mining helmet",
             "value": 600,
@@ -232,6 +240,12 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A helmet with an unlit lamp on it.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Mining_helmet"
         }
     },
     "rs:bone_spear": {
@@ -373,6 +387,7 @@
         }
     },
     "rs:woven_top": {
+        "extends": "rs:woven_top_base",
         "cache": {
             "name": "Woven top",
             "value": 500,
@@ -410,9 +425,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Far too small to wear.",
+        "tradable": true,
+        "weight": 0.07,
+        "metadata": {
+            "wikiId": "Woven_top_(brown)"
         }
     },
     "rs:woven_top:5026": {
+        "extends": "rs:woven_top_base",
         "cache": {
             "name": "Woven top",
             "value": 625,
@@ -450,9 +472,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Yellow top, too small for me.",
+        "tradable": true,
+        "weight": 0.07,
+        "metadata": {
+            "wikiId": "Woven_top_(yellow)"
         }
     },
     "rs:woven_top:5028": {
+        "extends": "rs:woven_top_base",
         "cache": {
             "name": "Woven top",
             "value": 650,
@@ -490,9 +519,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Blue top, very tiny.",
+        "tradable": true,
+        "weight": 0.07,
+        "metadata": {
+            "wikiId": "Woven_top_(blue)"
         }
     },
     "rs:shirt": {
+        "extends": "rs:shirt_base",
         "cache": {
             "name": "Shirt",
             "value": 450,
@@ -531,9 +567,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Tiny!",
+        "tradable": true,
+        "weight": 0.07,
+        "metadata": {
+            "wikiId": "Shirt_(brown)"
         }
     },
     "rs:shirt:5032": {
+        "extends": "rs:shirt_base",
         "cache": {
             "name": "Shirt",
             "value": 600,
@@ -572,9 +615,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Tiny!",
+        "tradable": true,
+        "weight": 0.07,
+        "metadata": {
+            "wikiId": "Shirt_(yellow)"
         }
     },
     "rs:shirt:5034": {
+        "extends": "rs:shirt_base",
         "cache": {
             "name": "Shirt",
             "value": 625,
@@ -613,9 +663,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Tiny!",
+        "tradable": true,
+        "weight": 0.07,
+        "metadata": {
+            "wikiId": "Shirt_(lilac)"
         }
     },
     "rs:trousers": {
+        "extends": "rs:trousers_base",
         "cache": {
             "name": "Trousers",
             "value": 550,
@@ -654,9 +711,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A pair of long dwarven trousers... long for dwarves, of course.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Trousers_(brown)"
         }
     },
     "rs:trousers:5038": {
+        "extends": "rs:trousers_base",
         "cache": {
             "name": "Trousers",
             "value": 700,
@@ -695,9 +759,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A pair of long dwarven trousers... long for dwarves, of course.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Trousers_(lilac)"
         }
     },
     "rs:trousers:5040": {
+        "extends": "rs:trousers_base",
         "cache": {
             "name": "Trousers",
             "value": 750,
@@ -736,9 +807,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A pair of long dwarven trousers... long for dwarves, of course.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Trousers_(blue)"
         }
     },
     "rs:shorts": {
+        "extends": "rs:shorts_base",
         "cache": {
             "name": "Shorts",
             "value": 280,
@@ -778,9 +856,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These look great, on dwarves!",
+        "tradable": true,
+        "weight": 0.1,
+        "metadata": {
+            "wikiId": "Shorts_(brown)"
         }
     },
     "rs:shorts:5044": {
+        "extends": "rs:shorts_base",
         "cache": {
             "name": "Shorts",
             "value": 360,
@@ -820,9 +905,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Yellow shorts. Far too small for you.",
+        "tradable": true,
+        "weight": 0.1,
+        "metadata": {
+            "wikiId": "Shorts_(yellow)"
         }
     },
     "rs:shorts:5046": {
+        "extends": "rs:shorts_base",
         "cache": {
             "name": "Shorts",
             "value": 390,
@@ -862,9 +954,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Blue shorts, these would look great on dwarves!",
+        "tradable": true,
+        "weight": 0.1,
+        "metadata": {
+            "wikiId": "Shorts_(blue)"
         }
     },
     "rs:skirt": {
+        "extends": "rs:skirt_base",
         "cache": {
             "name": "Skirt",
             "value": 350,
@@ -903,9 +1002,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A brown skirt. Size small!",
+        "tradable": true,
+        "weight": 0.08,
+        "metadata": {
+            "wikiId": "Skirt_(brown)"
         }
     },
     "rs:skirt:5050": {
+        "extends": "rs:skirt_base",
         "cache": {
             "name": "Skirt",
             "value": 550,
@@ -948,9 +1054,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Lilac skirt.",
+        "tradable": true,
+        "weight": 0.08,
+        "metadata": {
+            "wikiId": "Skirt_(lilac)"
         }
     },
     "rs:skirt:5052": {
+        "extends": "rs:skirt_base",
         "cache": {
             "name": "Skirt",
             "value": 625,
@@ -993,6 +1106,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A blue skirt.",
+        "tradable": true,
+        "weight": 0.08,
+        "metadata": {
+            "wikiId": "Skirt_(blue)"
         }
     },
     "rs:dwarf": {

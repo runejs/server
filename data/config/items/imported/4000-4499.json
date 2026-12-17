@@ -769,6 +769,7 @@
         }
     },
     "rs:hooded_cloak": {
+        "extends": "rs:hooded_cloak_base",
         "cache": {
             "name": "Hooded cloak",
             "members": true,
@@ -828,9 +829,16 @@
                 ]
             ],
             "team": 1
+        },
+        "examine": "The colours of Saradomin.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Hooded_cloak"
         }
     },
     "rs:hooded_cloak:4042": {
+        "extends": "rs:hooded_cloak_base",
         "cache": {
             "name": "Hooded cloak",
             "members": true,
@@ -890,6 +898,12 @@
                 ]
             ],
             "team": 2
+        },
+        "examine": "The colours of Zamorak.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Hooded_cloak"
         }
     },
     "rs:rock:4043": {
@@ -4835,6 +4849,7 @@
         }
     },
     "rs:ghostspeak_amulet:4250": {
+        "extends": "rs:ghostspeak_amulet_base",
         "cache": {
             "name": "Ghostspeak amulet",
             "value": 35,
@@ -4876,6 +4891,12 @@
                     25032
                 ]
             ]
+        },
+        "examine": "The amulet of ghostspeak glows green from the crone's enchantment.",
+        "tradable": false,
+        "weight": 0.01,
+        "metadata": {
+            "wikiId": "Ghostspeak_amulet"
         }
     },
     "rs:ectophial": {
@@ -5643,6 +5664,7 @@
         }
     },
     "rs:bedsheet": {
+        "extends": "rs:bedsheet_base",
         "cache": {
             "name": "Bedsheet",
             "members": true,
@@ -5665,9 +5687,16 @@
                     7599
                 ]
             ]
+        },
+        "examine": "It's a bedsheet.",
+        "tradable": false,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Bedsheet"
         }
     },
     "rs:bedsheet:4285": {
+        "extends": "rs:bedsheet_base",
         "cache": {
             "name": "Bedsheet",
             "members": true,
@@ -5690,6 +5719,12 @@
                     27088
                 ]
             ]
+        },
+        "examine": "It's an ectoplasm-covered bedsheet.",
+        "tradable": false,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Bedsheet"
         }
     },
     "rs:bucket_of_slime": {

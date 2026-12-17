@@ -186,6 +186,7 @@
         }
     },
     "rs:blue_skirt": {
+        "extends": "rs:blue_skirt_base",
         "cache": {
             "name": "Blue skirt",
             "value": 2,
@@ -223,6 +224,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Leg covering favoured by women and wizards.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_skirt"
         }
     },
     "rs:pink_skirt": {

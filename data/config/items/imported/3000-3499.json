@@ -1498,6 +1498,7 @@
         }
     },
     "rs:black_dart": {
+        "extends": "rs:black_dart_base",
         "cache": {
             "name": "Black dart",
             "value": 18,
@@ -1538,9 +1539,17 @@
                     0
                 ]
             ]
-        }
+        },
+        "examine": "A deadly throwing dart with a black tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Black_dart"
+        },
+        "___animations": "not yet watched"
     },
     "rs:black_dart_p": {
+        "extends": "rs:black_dart_base",
         "cache": {
             "name": "Black dart(p)",
             "value": 18,
@@ -1585,7 +1594,17 @@
                     13221
                 ]
             ]
-        }
+        },
+        "examine": "A deadly poisoned dart with a black tip.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Black_dart",
+            "poison": {
+                "damage": 4
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:combination": {
         "cache": {
@@ -2656,6 +2675,7 @@
         }
     },
     "rs:bronze_spear_kp": {
+        "extends": "rs:bronze_spear_base",
         "cache": {
             "name": "Bronze spear(kp)",
             "value": 26,
@@ -2700,9 +2720,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned bronze tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Bronze_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:iron_spear_kp": {
+        "extends": "rs:iron_spear_base",
         "cache": {
             "name": "Iron spear(kp)",
             "value": 91,
@@ -2747,9 +2775,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned iron tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Iron_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_spear_kp": {
+        "extends": "rs:steel_spear_base",
         "cache": {
             "name": "Steel spear(kp)",
             "value": 325,
@@ -2794,9 +2830,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned steel tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Steel_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:mithril_spear_kp": {
+        "extends": "rs:mithril_spear_base",
         "cache": {
             "name": "Mithril spear(kp)",
             "value": 845,
@@ -2841,9 +2885,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned mithril tipped spear.",
+        "tradable": false,
+        "weight": 1.814,
+        "metadata": {
+            "wikiId": "Mithril_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:adamant_spear_kp": {
+        "extends": "rs:adamant_spear_base",
         "cache": {
             "name": "Adamant spear(kp)",
             "value": 2080,
@@ -2888,9 +2940,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned adamantite tipped spear.",
+        "tradable": false,
+        "weight": 2.721,
+        "metadata": {
+            "wikiId": "Adamant_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rune_spear_kp": {
+        "extends": "rs:rune_spear_base",
         "cache": {
             "name": "Rune spear(kp)",
             "value": 20800,
@@ -2935,9 +2995,17 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned rune tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Rune_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:dragon_spear_kp": {
+        "extends": "rs:dragon_spear_base",
         "cache": {
             "name": "Dragon spear(kp)",
             "value": 62400,
@@ -2978,7 +3046,14 @@
                     25048
                 ]
             ]
-        }
+        },
+        "examine": "A Karambwan poisoned dragon tipped spear.",
+        "tradable": false,
+        "weight": 2.267,
+        "metadata": {
+            "wikiId": "Dragon_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:banana_left": {
         "cache": {
@@ -7339,6 +7414,10 @@
         }
     },
     "rs:black_plateskirt_t": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_plateskirt_base"
+        ],
         "cache": {
             "name": "Black plateskirt (t)",
             "value": 1920,
@@ -7389,9 +7468,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black plateskirt with trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Black_plateskirt_(t)"
         }
     },
     "rs:black_plateskirt_g": {
+        "extends": [
+            "rs:black_armour_base",
+            "rs:black_plateskirt_base"
+        ],
         "cache": {
             "name": "Black plateskirt (g)",
             "value": 1920,
@@ -7442,6 +7530,11 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Black plateskirt with gold trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Black_plateskirt_(g)"
         }
     },
     "rs:adam_plateskirt_t": {
@@ -7551,6 +7644,10 @@
         }
     },
     "rs:rune_plateskirt_g": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_plateskirt_base"
+        ],
         "cache": {
             "name": "Rune plateskirt (g)",
             "value": 64000,
@@ -7601,9 +7698,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune plateskirt with gold trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Rune_plateskirt_(g)"
         }
     },
     "rs:rune_plateskirt_t": {
+        "extends": [
+            "rs:rune_armour_base",
+            "rs:rune_plateskirt_base"
+        ],
         "cache": {
             "name": "Rune plateskirt (t)",
             "value": 64000,
@@ -7654,6 +7760,11 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Rune plateskirt with trim.",
+        "weight": 9.071,
+        "metadata": {
+            "wikiId": "Rune_plateskirt_(t)"
         }
     },
     "rs:gilded_platebody": {

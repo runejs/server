@@ -1132,6 +1132,7 @@
         }
     },
     "rs:stripy_pirate_shirt": {
+        "extends": "rs:stripy_pirate_shirt_base",
         "cache": {
             "name": "Stripy pirate shirt",
             "value": 300,
@@ -1164,9 +1165,16 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A sea worthy shirt.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Stripy_pirate_shirt_(beige)"
         }
     },
     "rs:pirate_bandana": {
+        "extends": "rs:pirate_bandana_base",
         "cache": {
             "name": "Pirate bandana",
             "value": 100,
@@ -1208,6 +1216,12 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Essential pirate wear.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Pirate_bandana_(white)"
         }
     },
     "rs:pirate_boots": {
@@ -1248,6 +1262,7 @@
         }
     },
     "rs:pirate_leggings": {
+        "extends": "rs:pirate_leggings_base",
         "cache": {
             "name": "Pirate leggings",
             "value": 350,
@@ -1280,6 +1295,12 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A sea worthy pair of trousers.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Pirate_leggings_(beige)"
         }
     },
     "rs:canister": {
@@ -1401,6 +1422,7 @@
         }
     },
     "rs:stripy_pirate_shirt:7122": {
+        "extends": "rs:stripy_pirate_shirt_base",
         "cache": {
             "name": "Stripy pirate shirt",
             "value": 300,
@@ -1439,9 +1461,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A sea worthy shirt.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Stripy_pirate_shirt_(red)"
         }
     },
     "rs:pirate_bandana:7124": {
+        "extends": "rs:pirate_bandana_base",
         "cache": {
             "name": "Pirate bandana",
             "value": 100,
@@ -1489,9 +1518,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Essential pirate wear.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Pirate_bandana_(red)"
         }
     },
     "rs:pirate_leggings:7126": {
+        "extends": "rs:pirate_leggings_base",
         "cache": {
             "name": "Pirate leggings",
             "value": 350,
@@ -1530,9 +1566,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A sea worthy pair of trousers.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Pirate_leggings_(red)"
         }
     },
     "rs:stripy_pirate_shirt:7128": {
+        "extends": "rs:stripy_pirate_shirt_base",
         "cache": {
             "name": "Stripy pirate shirt",
             "value": 300,
@@ -1571,9 +1614,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A sea worthy shirt.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Stripy_pirate_shirt_(blue)"
         }
     },
     "rs:pirate_bandana:7130": {
+        "extends": "rs:pirate_bandana_base",
         "cache": {
             "name": "Pirate bandana",
             "value": 100,
@@ -1621,9 +1671,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Essential pirate wear.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Pirate_bandana_(blue)"
         }
     },
     "rs:pirate_leggings:7132": {
+        "extends": "rs:pirate_leggings_base",
         "cache": {
             "name": "Pirate leggings",
             "value": 350,
@@ -1662,9 +1719,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A sea worthy pair of trousers.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Pirate_leggings_(blue)"
         }
     },
     "rs:stripy_pirate_shirt:7134": {
+        "extends": "rs:stripy_pirate_shirt_base",
         "cache": {
             "name": "Stripy pirate shirt",
             "value": 300,
@@ -1707,9 +1771,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A sea worthy shirt.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Stripy_pirate_shirt_(brown)"
         }
     },
     "rs:pirate_bandana:7136": {
+        "extends": "rs:pirate_bandana_base",
         "cache": {
             "name": "Pirate bandana",
             "value": 100,
@@ -1757,9 +1828,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Essential pirate wear.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Pirate_bandana_(brown)"
         }
     },
     "rs:pirate_leggings:7138": {
+        "extends": "rs:pirate_leggings_base",
         "cache": {
             "name": "Pirate leggings",
             "value": 350,
@@ -1798,6 +1876,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A sea worthy pair of trousers.",
+        "tradable": true,
+        "weight": 1,
+        "metadata": {
+            "wikiId": "Pirate_leggings_(brown)"
         }
     },
     "rs:lucky_cutlass": {
@@ -5014,6 +5098,7 @@
         }
     },
     "rs:black_shield_h1": {
+        "extends": "rs:black_shield_base",
         "cache": {
             "name": "Black shield(h1)",
             "value": 1632,
@@ -5057,9 +5142,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Black_shield_(h1)"
         }
     },
     "rs:adamant_shield_h1": {
+        "extends": "rs:adamant_shield_base",
         "cache": {
             "name": "Adamant shield(h1)",
             "value": 5440,
@@ -5111,9 +5203,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.896,
+        "metadata": {
+            "wikiId": "Adamant_shield_(h1)"
         }
     },
     "rs:rune_shield_h1": {
+        "extends": "rs:rune_shield_base",
         "cache": {
             "name": "Rune shield(h1)",
             "value": 54400,
@@ -5165,9 +5264,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Rune_shield_(h1)"
         }
     },
     "rs:black_shield_h2": {
+        "extends": "rs:black_shield_base",
         "cache": {
             "name": "Black shield(h2)",
             "value": 16325,
@@ -5211,9 +5317,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Black_shield_(h2)"
         }
     },
     "rs:adamant_shield_h2": {
+        "extends": "rs:adamant_shield_base",
         "cache": {
             "name": "Adamant shield(h2)",
             "value": 5440,
@@ -5265,9 +5378,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.896,
+        "metadata": {
+            "wikiId": "Adamant_shield_(h2)"
         }
     },
     "rs:rune_shield_h2": {
+        "extends": "rs:rune_shield_base",
         "cache": {
             "name": "Rune shield(h2)",
             "value": 54400,
@@ -5319,9 +5439,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Rune_shield_(h2)"
         }
     },
     "rs:black_shield_h3": {
+        "extends": "rs:black_shield_base",
         "cache": {
             "name": "Black shield(h3)",
             "value": 1632,
@@ -5365,9 +5492,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Black_shield_(h3)"
         }
     },
     "rs:adamant_shield_h3": {
+        "extends": "rs:adamant_shield_base",
         "cache": {
             "name": "Adamant shield(h3)",
             "value": 5440,
@@ -5419,9 +5553,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.896,
+        "metadata": {
+            "wikiId": "Adamant_shield_(h3)"
         }
     },
     "rs:rune_shield_h3": {
+        "extends": "rs:rune_shield_base",
         "cache": {
             "name": "Rune shield(h3)",
             "value": 54400,
@@ -5473,9 +5614,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Rune_shield_(h3)"
         }
     },
     "rs:black_shield_h4": {
+        "extends": "rs:black_shield_base",
         "cache": {
             "name": "Black shield(h4)",
             "value": 1632,
@@ -5519,9 +5667,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Black_shield_(h4)"
         }
     },
     "rs:adamant_shield_h4": {
+        "extends": "rs:adamant_shield_base",
         "cache": {
             "name": "Adamant shield(h4)",
             "value": 5440,
@@ -5573,9 +5728,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.896,
+        "metadata": {
+            "wikiId": "Adamant_shield_(h4)"
         }
     },
     "rs:rune_shield_h4": {
+        "extends": "rs:rune_shield_base",
         "cache": {
             "name": "Rune shield(h4)",
             "value": 54400,
@@ -5627,9 +5789,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Rune_shield_(h4)"
         }
     },
     "rs:black_shield_h5": {
+        "extends": "rs:black_shield_base",
         "cache": {
             "name": "Black shield(h5)",
             "value": 1632,
@@ -5673,9 +5842,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Black_shield_(h5)"
         }
     },
     "rs:adamant_shield_h5": {
+        "extends": "rs:adamant_shield_base",
         "cache": {
             "name": "Adamant shield(h5)",
             "value": 5440,
@@ -5727,9 +5903,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.896,
+        "metadata": {
+            "wikiId": "Adamant_shield_(h5)"
         }
     },
     "rs:rune_shield_h5": {
+        "extends": "rs:rune_shield_base",
         "cache": {
             "name": "Rune shield(h5)",
             "value": 54400,
@@ -5781,9 +5964,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A shield with a heraldic design",
+        "tradable": true,
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Rune_shield_(h5)"
         }
     },
     "rs:studded_body_g": {
+        "extends": [
+            "rs:leather_armour_base",
+            "rs:studded_body_base"
+        ],
         "cache": {
             "name": "Studded body (g)",
             "value": 850,
@@ -5820,9 +6013,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Those studs should provide a bit more protection. Nice trim too!",
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Studded_body_(g)"
         }
     },
     "rs:studded_body_t": {
+        "extends": [
+            "rs:leather_armour_base",
+            "rs:studded_body_base"
+        ],
         "cache": {
             "name": "Studded body (t)",
             "value": 850,
@@ -5859,9 +6061,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Those studs should provide a bit more protection. Nice trim too!",
+        "weight": 5.443,
+        "metadata": {
+            "wikiId": "Studded_body_(t)"
         }
     },
     "rs:studded_chaps_g": {
+        "extends": [
+            "rs:leather_armour_base",
+            "rs:studded_chaps_base"
+        ],
         "cache": {
             "name": "Studded chaps (g)",
             "value": 750,
@@ -5901,9 +6112,18 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Those studs should provide a bit more protection. Nice trim too!",
+        "weight": 4.535,
+        "metadata": {
+            "wikiId": "Studded_chaps_(g)"
         }
     },
     "rs:studded_chaps_t": {
+        "extends": [
+            "rs:leather_armour_base",
+            "rs:studded_chaps_base"
+        ],
         "cache": {
             "name": "Studded chaps (t)",
             "value": 750,
@@ -5943,6 +6163,11 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Those studs should provide a bit more protection. Nice trim too!",
+        "weight": 4.535,
+        "metadata": {
+            "wikiId": "Studded_chaps_(t)"
         }
     },
     "rs:d_hide_body_g": {
@@ -6318,6 +6543,7 @@
         }
     },
     "rs:blue_skirt_g": {
+        "extends": "rs:blue_skirt_base",
         "cache": {
             "name": "Blue skirt (g)",
             "value": 2,
@@ -6359,9 +6585,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Leg covering favoured by women and wizards. With a colourful trim!",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_skirt_(g)"
         }
     },
     "rs:blue_skirt_t": {
+        "extends": "rs:blue_skirt_base",
         "cache": {
             "name": "Blue skirt (t)",
             "value": 2,
@@ -6403,6 +6636,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Leg covering favoured by women and wizards. With a colourful trim!",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_skirt_(t)"
         }
     },
     "rs:wizard_robe_g": {

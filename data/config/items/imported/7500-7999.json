@@ -2542,6 +2542,7 @@
         }
     },
     "rs:rod_of_ivandis_10": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(10)",
             "value": 1000,
@@ -2588,9 +2589,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A fully charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_9": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(9)",
             "value": 1000,
@@ -2637,9 +2646,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_8": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(8)",
             "value": 1000,
@@ -2686,9 +2703,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_7": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(7)",
             "value": 1000,
@@ -2735,9 +2760,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_6": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(6)",
             "value": 1000,
@@ -2784,9 +2817,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_5": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(5)",
             "value": 1000,
@@ -2833,9 +2874,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_4": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(4)",
             "value": 1000,
@@ -2882,9 +2931,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_3": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(3)",
             "value": 1000,
@@ -2931,9 +2988,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_2": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(2)",
             "value": 1000,
@@ -2980,9 +3045,17 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "2! 2 charges left! Ha Ha Ha.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_of_ivandis_1": {
+        "extends": "rs:rod_of_ivandis_base",
         "cache": {
             "name": "Rod of ivandis(1)",
             "value": 1000,
@@ -3029,7 +3102,14 @@
                     24640
                 ]
             ]
-        }
+        },
+        "examine": "A partially charged rod.",
+        "tradable": false,
+        "weight": 0.001,
+        "metadata": {
+            "wikiId": "Rod_of_ivandis"
+        },
+        "___animations": "not yet watched"
     },
     "rs:rod_clay_mould": {
         "cache": {
@@ -3377,6 +3457,7 @@
         }
     },
     "rs:boxing_gloves": {
+        "extends": "rs:boxing_gloves_base",
         "cache": {
             "name": "Boxing gloves",
             "value": 0,
@@ -3411,7 +3492,14 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
-        }
+        },
+        "examine": "I think they look a bit silly.",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Boxing_gloves"
+        },
+        "___animations": "not yet watched"
     },
     "rs:whoopsie:7672": {
         "cache": {
@@ -3439,6 +3527,7 @@
         }
     },
     "rs:boxing_gloves:7673": {
+        "extends": "rs:boxing_gloves_base",
         "cache": {
             "name": "Boxing gloves",
             "value": 0,
@@ -3479,7 +3568,14 @@
                     43955
                 ]
             ]
-        }
+        },
+        "examine": "I think they look a bit silly.",
+        "tradable": false,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Boxing_gloves"
+        },
+        "___animations": "not yet watched"
     },
     "rs:whoopsie:7674": {
         "cache": {
