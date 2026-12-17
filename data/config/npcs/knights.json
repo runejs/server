@@ -18,6 +18,11 @@
         },
         "rs:black_knight_base": {
             "extends": "rs:knight_base",
+            "combat": {
+                "sounds": {
+                    "defend": 15
+                }
+            },
             "respawn_time": 50,
             "skills": {
                 "hitpoints": 42,
@@ -169,6 +174,7 @@
             "aggressive": true,
             "aggression_radius": 5,
             "sounds": {
+                "defend": 15,
                 "attack": 2503,
                 "death": 512
             }
@@ -212,6 +218,7 @@
         },
         "combat": {
             "sounds": {
+                "defend": 23,
                 "attack": 2502,
                 "death": 512
             }
@@ -347,6 +354,7 @@
         "combat": {
             "max_range": 3,
             "sounds": {
+                "defend": 25,
                 "attack": 2503,
                 "death": 512
             }
@@ -409,6 +417,7 @@
                 "message": "Maybe you need something more to beat the titan?"
             },
             "sounds": {
+                "defend": 1972,
                 "attack": 2566,
                 "death": 512
             }

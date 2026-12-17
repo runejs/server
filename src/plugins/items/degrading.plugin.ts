@@ -7,7 +7,7 @@ import { onCombatTick } from '@plugins/combat/core/combat-state';
 /**
  * Worn degrading items (Barrows pieces) lose a point when their wearer enters combat, and one more every 90 ticks
  * they stay in it, attacking or attacked, hit or not: 1000 points are 15 hours of combat. A piece shows the stage its
- * points are in, so the client sees it change at each quarter. Late 2006 rules; see CACHE-DATA-PLAN.md phase 8.
+ * points are in, so the client sees it change at each quarter. Late 2006 rules.
  */
 export const DEGRADE_EVERY_TICKS = 90;
 

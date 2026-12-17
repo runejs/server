@@ -13,7 +13,8 @@ describe('fighting a goblin with a bronze dagger', () => {
     const SEED = 11;
     const BRONZE_DAGGER = 1205;
     const BONES = 526;
-    const STAB = 400;
+    // The sword stab, as 2004scape and live captures of OSRS give daggers
+    const STAB = 386;
     const GOBLIN_ATTACKS = [310, 309];
     const GOBLIN_DEATH = 313;
     const PLAYER = { x: 3222, y: 3218 };

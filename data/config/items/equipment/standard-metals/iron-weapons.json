@@ -139,8 +139,8 @@
                 "style": "dagger",
                 "animations": {
                     "attack": {
-                        "stab": 400,
-                        "slash": 451
+                        "stab": 386,
+                        "slash": 390
                     },
                     "block": 388
                 }

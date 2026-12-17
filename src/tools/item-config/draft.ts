@@ -45,6 +45,7 @@ const SLOT_BY_WIKI_SLOT: Record<WikiEquipmentSlot, EquipmentSlot> = {
 const STYLE_BY_WIKI_TYPE: Partial<Record<WikiWeaponType, WeaponStyle>> = {
     '2h_sword': '2h_sword',
     axe: 'axe',
+    banner: 'banner',
     blunt: 'hammer',
     bow: 'bow',
     claw: 'claws',
@@ -225,7 +226,9 @@ const equipmentType = (slot: WikiEquipmentSlot, notes: string[]): EquipmentType 
         case 'weapon':
             return 'one_handed';
         case 'head':
-            notes.push('Set equipment_type: "helmet" if it hides hair and beard (full helms), "hat" if not (med helms, hats).');
+            notes.push(
+                'Set equipment_type by what it hides of the head: "hat" nothing, "medium_helmet" the hair (med helms, coifs), "helmet" hair and beard (full helms), "mask" the beard.',
+            );
             return undefined;
         case 'body':
             notes.push('Set equipment_type: "full_top" if it hides the arms (platebodies), "torso" if not (chainbodies, leather).');

@@ -9,7 +9,7 @@ import type { Lockstep } from './time';
  * The weapon parity matrix: one weapon of every category, wielded at login and fought with through the client
  * in its first style. Each must show its own combat tab, swing with its own animation at its own speed, make its
  * swing sound on the swing's tick, and land hits. The expectations are the 2006 game's, from 2004scape's objs
- * (speeds, animations, tabs) and the plan's sound table; `COMBAT-GAPS.md` section 5 is this table in prose.
+ * (speeds, animations, tabs) and the weapon styles' sound table.
  *
  * The rows are spread over three scene files (`weapon-parity-*.scene.test.ts`), each its own process: every row is
  * a world of its own, and a destroyed scene's world is not released, so one file of every row ran out of heap.
@@ -31,7 +31,7 @@ const BRONZE_ARROWS = { itemId: 882, amount: 50 };
 
 export const weaponCases: Array<[string, WeaponCase]> = [
     ['fists', { weapon: null, tab: 92, animation: 422, speed: 4, sound: 2566 }],
-    ['bronze dagger', { weapon: 1205, tab: 89, animation: 400, speed: 4, sound: 2549 }],
+    ['bronze dagger', { weapon: 1205, tab: 89, animation: 386, speed: 4, sound: 2549 }],
     ['dragon dagger', { weapon: 1215, tab: 89, animation: 376, speed: 4, sound: 2549 }],
     ['rune sword', { weapon: 1289, tab: 89, animation: 386, speed: 4, sound: 2549 }],
     ['rune scimitar', { weapon: 1333, tab: 81, animation: 390, speed: 4, sound: 2500 }],
@@ -47,7 +47,7 @@ export const weaponCases: Array<[string, WeaponCase]> = [
     ['granite maul', { weapon: 4153, tab: 76, animation: 1665, speed: 7, sound: 2567 }],
     ['rune 2h sword', { weapon: 1319, tab: 82, animation: 407, speed: 7, sound: 2503 }],
     ['dragon 2h sword', { weapon: 7158, tab: 82, animation: 407, speed: 7, sound: 2503 }],
-    ['rune halberd', { weapon: 3202, tab: 84, animation: 440, speed: 7, sound: 2562 }],
+    ['rune halberd', { weapon: 3202, tab: 84, animation: 428, speed: 7, sound: 2562 }],
     ['rune pickaxe', { weapon: 1275, tab: 83, animation: 401, speed: 5, sound: 2498 }],
     ['leaf-bladed spear', { weapon: 4158, tab: 87, animation: 2080, speed: 5, sound: 2562 }],
     ['rune spear', { weapon: 1247, tab: 87, animation: 428, speed: 6, sound: 2562 }],

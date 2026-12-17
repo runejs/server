@@ -38,7 +38,7 @@ import { turnedCastMember } from './turned';
 /**
  * Dynamic quests: every quest under `data/quests/dynamic` that loads and validates is registered as a quest, and
  * its cast members answer talk, use and kill through the quest's beats. Frontiers go to the quest service, which
- * game-master seats drain through the `dq_*` admin ops. See RuneJS/DYNAMIC-QUESTS-PLAN.md.
+ * game-master seats drain through the `dq_*` admin ops. See docs/DYNAMIC-QUESTS.md.
  */
 
 /** Where staged beats and the frontier queue are kept: `RUNEJS_DQ_STAGING`, else `.dq-staging` in the server folder. */

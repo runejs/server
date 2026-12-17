@@ -31,8 +31,8 @@ drives the real client. What the old plugin got wrong, and what is fixed:
   farming patches left to the Farming skill, and the dramen tree kept though it has no stump. The global list is
   left as-is.
 
-- **Timing sits on the pipelines `TIMING-PIPELINES-PROPOSAL.md` keeps.** The swing loops use
-  `TickQueue.requestTicks` without the `useGlobalTimer` option the proposal retires; regrowth and drop expiry
+- **Timing sits on the actor's tick queue.** The swing loops use
+  `TickQueue.requestTicks` without the retired `useGlobalTimer` option; regrowth and drop expiry
   use `schedule()` through the instance, which is world state.
 
 - **Bird nests.** A nest now falls one swing in 256, rolled through the seeded RNG with the real odds (seeds most
@@ -47,7 +47,7 @@ drives the real client. What the old plugin got wrong, and what is fixed:
   check; the sync encoder still marked the movement as a region change, but the client was never sent the
   region, and `reset()` cleared the flag before the next tick. The server moved the player and the client kept
   its old region and position. The region is now sent at the start of `update()`, ahead of the sync packets.
-  Found by the canoe scene test; written up in `TIMING-PIPELINES-PROPOSAL.md` as defect 6.
+  Found by the canoe scene test.
 
 - **`updateClientConfig` chose the one-byte packet for any value not above 128, negatives included.** A config
   packs several varbits into one signed 32-bit word, so a varbit in the top lane (bits 24-31, as Edgeville's canoe

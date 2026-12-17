@@ -1,5 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
-import { Interaction, type InteractionRequest } from '@engine/world/actor/interaction';
+import { Interaction, type InteractionRequest, settled } from '@engine/world/actor/interaction';
 import { createActorHarness, flushPromises } from '@engine/world/actor/utils/_testing';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
@@ -564,5 +564,19 @@ describe('an interaction', () => {
 
             expect(run).not.toHaveBeenCalled();
         });
+    });
+});
+
+describe("an action's handlers, settled", () => {
+    it('leave nothing to watch when none works on over ticks', () => {
+        expect(settled([undefined, undefined])).toBeUndefined();
+    });
+
+    it('hand the interaction a rejection from a handler still waiting, rather than leave it unhandled', async () => {
+        await expect(settled([undefined, Promise.reject('Actor destroyed')])).rejects.toBe('Actor destroyed');
+    });
+
+    it('resolve once every handler that works on over ticks has finished', async () => {
+        await expect(settled([Promise.resolve(1), undefined, Promise.resolve(2)])).resolves.toBeUndefined();
     });
 });

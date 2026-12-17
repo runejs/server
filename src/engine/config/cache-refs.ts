@@ -1,7 +1,7 @@
 import { CACHE_KINDS, type KindRegistry } from '@engine/config/kind-registries';
 
 /**
- * A config's reference to a model or a sequence (MODS-PLAN.md 4.1, 4.5): a number names one of the 435's, a key one
+ * A config's reference to a model or a sequence (docs/MODS.md#config): a number names one of the 435's, a key one
  * a mod brings (`gwd:general_graardor`), or a 435 one by its number (`rs:model/1234`). Content never spells the number
  * of a mod's: that is the registry's to give.
  */

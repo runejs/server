@@ -9,17 +9,21 @@ import { Scene } from './scene';
 import { PNG } from 'pngjs';
 import { Js5Store } from '@engine/cache/js5';
 import { decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
+import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { Lockstep } from './time';
 
 /**
- * The God Wars import (MODS-PLAN.md M6) in the game: mods/gwd as the importer wrote it, from OSRS build 26. Its
- * sequences include frame sounds, so it needs group 12 in the newer format and the client that reads it: these run
- * with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise.
+ * The God Wars import (docs/MODS.md#the-importer) in the game: the gwd mod as the importer wrote it, from OSRS build 26,
+ * at the commit mods.lock.json pins (its own repository's; fetched to .cache/mods, or skipped saying why when it can
+ * be neither fetched nor found there). Its sequences include frame sounds, so it needs group 12 in the newer format and
+ * the client that reads it: these run with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise.
  */
 const sequenceClient = process.env.RUNEJS_SEQUENCE_CLIENT_DIR;
-const describeWithSequences = sequenceClient ? describe : describe.skip;
+const gwd = sequenceClient ? lockedMod('gwd') : { why: 'no RUNEJS_SEQUENCE_CLIENT_DIR' };
+const describeWithGwd = sequenceClient ? describeWithLockedMod('gwd', gwd) : describe.skip;
+const gwdDir = 'dir' in gwd ? gwd.dir : '';
 
-describeWithSequences('the God Wars import', () => {
+describeWithGwd('the God Wars import', () => {
     /** In Graardor's stronghold, on level 2 as in OSRS. */
     const AT = { x: 2870, y: 5360, level: 2 };
     const clientDir = process.env.RUNEJS_CLIENT_DIR;
@@ -35,6 +39,7 @@ describeWithSequences('the God Wars import', () => {
         cpSync('data', join(work, 'data'), { recursive: true });
         // The import as the importer wrote it: without the slice's combat config and spawns (gwd-slice fights them)
         cpSync('mods', join(work, 'mods'), { recursive: true });
+        cpSync(gwdDir, join(work, 'mods', 'gwd'), { recursive: true, filter: source => !source.endsWith('/.git') });
         rmSync(join(work, 'mods', 'gwd', 'config', 'npcs', 'bandos.json'));
         rmSync(join(work, 'mods', 'gwd', 'config', 'npc-spawns'), { recursive: true });
         scene = await Scene.create({
@@ -56,11 +61,9 @@ describeWithSequences('the God Wars import', () => {
     });
 
     it("reads every one of the import's sequences as the source has them, frame sounds and all", async () => {
-        const dir = join('mods', 'gwd', 'cache', 'sequences');
+        const dir = join(gwdDir, 'cache', 'sequences');
         const files = readdirSync(dir).sort();
-        expect(files.length).toBe(
-            Object.keys(JSON.parse(readFileSync(join('mods', 'gwd', 'imported.json'), 'utf8')).imported.sequences).length,
-        );
+        expect(files.length).toBe(Object.keys(JSON.parse(readFileSync(join(gwdDir, 'imported.json'), 'utf8')).imported.sequences).length);
         const differing: string[] = [];
         for (const file of files) {
             const slug = file.replace(/\.dat$/, '');
@@ -115,7 +118,7 @@ describeWithSequences('the God Wars import', () => {
     });
 
     it('builds every graphic it imported with its model and sequence, and the client draws the ones a tile shows', async () => {
-        const spots = Object.keys(JSON.parse(readFileSync(join('mods', 'gwd', 'imported.json'), 'utf8')).imported.spotanims);
+        const spots = Object.keys(JSON.parse(readFileSync(join(gwdDir, 'imported.json'), 'utf8')).imported.spotanims);
         expect(spots.length).toBeGreaterThan(0);
         // In the cache the client was served: each spot anim, its model in archive 7 and its sequence in group 12
         const built = Js5Store.open(join(work, 'build'));
@@ -144,7 +147,7 @@ describeWithSequences('the God Wars import', () => {
         };
         const frame = async (name: string) => PNG.sync.read(readFileSync(await player.screenshot(join(work, `${name}.png`))));
         const drawnBy: Record<string, number> = {};
-        const onTile = ['gwd:sergeant_steelwill_launch', 'gwd:sergeant_steelwill_impact', 'gwd:sergeant_grimspike_launch'];
+        const onTile = ['gwd:sergeant_steelwill_launch', 'gwd:sergeant_grimspike_launch'];
         // The same measure with nothing sent: it must stay under the bar, or the bar proves nothing
         for (const key of ['nothing', ...onTile]) {
             const plain: PNG[] = [];

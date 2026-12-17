@@ -11,20 +11,24 @@ import { Scene } from './scene';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { builtArchives, builtCacheCrcs } from '@server/game/game-server';
 import { cacheStale } from '@plugins/player/client-cache';
+import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { Lockstep } from './time';
 
 /**
- * The God Wars slice (MODS-PLAN.md section 6, M7's exit), on a server with the newer sequence format and the client
+ * The God Wars slice (the gwd mod mods.lock.json pins), on a server with the newer sequence format and the client
  * that reads it: these run with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise. In by the hole on
  * Trollheim with a rope; through the stronghold's door with a hammer; Bandos followers fought, the first by hand and
  * the rest killed as a killing blow would, to 40 kill count; through Graardor's door, which takes it; a fight with
  * Graardor and his sergeants; his drop picked up.
  */
 const sequenceClient = process.env.RUNEJS_SEQUENCE_CLIENT_DIR;
-const describeWithSequences = sequenceClient ? describe : describe.skip;
+// The mod is the one mods.lock.json pins, loaded from .cache/mods as a server with no mods list loads it
+const describeWithSequences = sequenceClient ? describeWithLockedMod('gwd', lockedMod('gwd')) : describe.skip;
 
 describeWithSequences('the God Wars Dungeon, Bandos', () => {
     const KILL_COUNT = 'gwd:bandos_kill_count';
+    /** Barrows' walkable overlay, its brothers' heads hidden: where the hook shows the count. */
+    const KILL_COUNT_OVERLAY = 24;
     const clientDir = process.env.RUNEJS_CLIENT_DIR;
     let work: string;
     let scene: Scene;
@@ -33,7 +37,24 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
 
     const me = () => scene.world.findPlayer(scene.username)!;
     const at = () => ({ x: me().position.x, y: me().position.y, level: me().position.level });
-    const killCount = () => (me().metadata[KILL_COUNT] as number | undefined) ?? 0;
+    const killCount = () => (me().savedMetadata[KILL_COUNT] as number | undefined) ?? 0;
+    /** Every sound the server sends the player from now on, its own and those at a place, by id: until jest.restoreAllMocks. */
+    const listen = (): number[] => {
+        const heard: number[] = [];
+        const packets = me().outgoingPackets;
+        const send = packets.playSound.bind(packets);
+        jest.spyOn(packets, 'playSound').mockImplementation((id, ...rest) => {
+            heard.push(id);
+            send(id, ...rest);
+        });
+        const sendAt = packets.playSoundAtPosition.bind(packets);
+        jest.spyOn(packets, 'playSoundAtPosition').mockImplementation((id, ...rest) => {
+            heard.push(id);
+            sendAt(id, ...rest);
+        });
+        return heard;
+    };
+    const npcOf = (key: string) => scene.world.npcList.find(npc => npc?.key === key && !isDying(npc));
     const until = async (done: () => boolean, ticks: number) => {
         for (let tick = 0; tick < ticks && !done(); tick++) {
             await time.advance(1);
@@ -85,8 +106,19 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         const outside = { x: 2852, y: 5333 };
         expect((await player.walkTo(outside.x, outside.y)).targetReachable).toBe(true);
         expect(await until(() => at().x === outside.x && at().y === outside.y, 80)).toBe(true);
+        // Without a hammer it stays shut, wherever beside it the player stands (walking up puts them on its tile)
+        const hammer = findItem('rs:hammer')!.gameId;
+        me().inventory.remove(me().inventory.findIndex(hammer));
+        await player.click(`object:${objectId('gwd:big_door_2')}@2851,5333`, 'Bang');
+        await time.advance(4);
+        expect(at().x).toBeGreaterThanOrEqual(2851);
+        me().inventory.add(hammer);
+        const heard = listen();
         await player.click(`object:${objectId('gwd:big_door_2')}@2851,5333`, 'Bang');
         expect(await until(() => at().x === 2850, 10)).toBe(true);
+        // The gong, sound 71: the same in the 435 cache as live
+        expect(heard).toContain(71);
+        jest.restoreAllMocks();
     });
 
     const targetingMe = () => followers().filter(npc => combatStateOf(npc).target === me());
@@ -128,7 +160,25 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         wearBoots();
     });
 
-    it("lets them through Graardor's door for 40 kill count", async () => {
+    it('keeps the kill count through a logout inside the dungeon, and shows it again on logging in', async () => {
+        const before = killCount();
+        await scene.relog(time);
+        expect(killCount()).toBe(before);
+        // Logging in is no step into the dungeon: the overlay comes back all the same, with the kept count
+        await time.advance(2);
+        const shown = await player.interfaces();
+        expect(shown.interfaces.walkable).toBe(KILL_COUNT_OVERLAY);
+        expect((shown.widgets.walkable ?? []).map(widget => widget.text)).toContain(`Bandos kill count: ${before}`);
+        wearBoots();
+    });
+
+    it("lets them through Graardor's door for 40 kill count, Graardor himself again while his room was empty", async () => {
+        const graardor = npcOf('gwd:general_graardor')!;
+        const hitpoints = findNpc('gwd:general_graardor')!.skills!.hitpoints!;
+        // No one in his room: hurt, he is whole again the next tick
+        graardor.skills.setLevel('hitpoints', 100);
+        await time.advance(2);
+        expect(graardor.skills.hitpoints.level).toBe(hitpoints);
         const outside = { x: 2862, y: 5354 };
         expect((await player.walkTo(outside.x, outside.y)).targetReachable).toBe(true);
         expect(await until(() => at().x === outside.x && at().y === outside.y, 80)).toBe(true);
@@ -136,11 +186,24 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         await player.click(`object:${objectId('gwd:big_door_3')}@2863,5354`, 'Open');
         expect(await until(() => at().x === 2864, 10)).toBe(true);
         expect(killCount()).toBe(before - 40);
+        // With someone in his room, a wound stays (and the player, set on by all four in a multi-way room, is kept
+        // standing between the tests)
+        graardor.skills.setLevel('hitpoints', 200);
+        await until(() => {
+            me().skills.setLevel('hitpoints', 99);
+            return false;
+        }, 2);
+        expect(graardor.skills.hitpoints.level).toBe(200);
+        graardor.skills.setLevel('hitpoints', hitpoints);
     });
 
     it('fights General Graardor and his sergeants, and picks up what he drops', async () => {
+        me().skills.setLevel('hitpoints', 99);
         await player.camera('up', 60);
-        await time.advance(2);
+        await until(() => {
+            me().skills.setLevel('hitpoints', 99);
+            return false;
+        }, 2);
         const graardor = scene.world.npcList.find(npc => npc?.key === 'gwd:general_graardor')!;
         expect(graardor).toBeDefined();
         const sergeants = ['gwd:sergeant_strongstack', 'gwd:sergeant_steelwill', 'gwd:sergeant_grimspike'];
@@ -148,8 +211,29 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         // What the server sends the player as they fight back: the projectiles, and each graphic on whom it plays
         const spot = (key: string) => kindRegistries.spotanims.idOf(key)!;
         const seen = new Set<string>();
+        const rocks: {
+            from: { x: number; y: number };
+            to: { x: number; y: number };
+            heights: number[];
+            delay: number;
+            end: number;
+            slope?: number;
+            offset?: number;
+        }[] = [];
         jest.spyOn(me().outgoingPackets, 'sendProjectile').mockImplementation(function (this: unknown, ...args) {
             seen.add(`projectile ${args[3]}`);
+            if (args[3] === spot('gwd:general_graardor_projectile')) {
+                const [from, dx, dy, , start, end, speed, , delay, slope, offset] = args;
+                rocks.push({
+                    from: { x: from.x, y: from.y },
+                    to: { x: from.x + dx, y: from.y + dy },
+                    heights: [start, end],
+                    delay,
+                    end: speed,
+                    slope,
+                    offset,
+                });
+            }
             return OutboundPacketHandler.prototype.sendProjectile.apply(this, args);
         });
         for (const actor of [me(), graardor, ...sergeants.map(key => scene.world.npcList.find(npc => npc?.key === key)!)]) {
@@ -159,26 +243,43 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
                 play(graphic);
             });
         }
-        const expected = [
+        // As the captures have them (GWD-RESEARCH.md): Graardor's smash, his ice on himself, the rock, and on the
+        // player the wind wave's impact on a hit or the splash on a miss; the sergeants' launches and projectiles
+        const expected: (string | string[])[] = [
+            `gwd:general_graardor ${spot('gwd:general_graardor_spot')}`,
             `projectile ${spot('gwd:general_graardor_projectile')}`,
-            `player ${spot('gwd:general_graardor_impact')}`,
+            ['player 160', 'player 85'],
             `gwd:sergeant_steelwill ${spot('gwd:sergeant_steelwill_launch')}`,
             `projectile ${spot('gwd:sergeant_steelwill_projectile')}`,
-            `player ${spot('gwd:sergeant_steelwill_impact')}`,
             `gwd:sergeant_grimspike ${spot('gwd:sergeant_grimspike_launch')}`,
             `projectile ${spot('gwd:sergeant_grimspike_projectile')}`,
         ];
+        const heard = listen();
         await player.click(`npc:${graardor.worldIndex}`, 'Fight');
         const hitpoints = me().skills.hitpoints.level;
         // He and his sergeants fight back
         expect(await until(() => me().skills.hitpoints.level < hitpoints, 20)).toBe(true);
         // Kept standing until every one of their graphics has played: Graardor smashes one time in three
-        const allSeen =
-            await until(() => {
-                me().skills.setLevel('hitpoints', 99);
-                return expected.every(graphic => seen.has(graphic));
-            }, 100);
+        const allSeen = await until(() => {
+            me().skills.setLevel('hitpoints', 99);
+            return expected.every(graphic => (Array.isArray(graphic) ? graphic.some(one => seen.has(one)) : seen.has(graphic)));
+        }, 100);
         expect(allSeen).toBe(true);
+        // Strongstack's swing sounds as live: the goblins' attack, 469
+        expect(heard).toContain(469);
+        // Graardor's rock flies as captured: from his south-west tile and one each way, from the ground to the ground,
+        // launched at cycle 31 and down at 60 and five a tile, at a slope from 8 to 23, 200 along its line
+        expect(rocks.length).toBeGreaterThan(0);
+        for (const rock of rocks) {
+            expect(rock.from).toEqual({ x: graardor.position.x + 1, y: graardor.position.y + 1 });
+            expect(rock.heights).toEqual([0, 0]);
+            expect(rock.delay).toBe(31);
+            const tiles = Math.max(Math.abs(rock.to.x - rock.from.x), Math.abs(rock.to.y - rock.from.y));
+            expect(rock.end).toBe(60 + 5 * tiles);
+            expect(rock.slope).toBeGreaterThanOrEqual(8);
+            expect(rock.slope).toBeLessThanOrEqual(23);
+            expect(rock.offset).toBe(200);
+        }
         jest.restoreAllMocks();
         void die(graardor, me());
         const bones = findItem('rs:bones_big')!.gameId;
@@ -191,6 +292,25 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         expect(drop).toBeDefined();
         await player.click(drop!.ref, 'Take');
         expect(await until(() => me().inventory.has(bones), 20)).toBe(true);
+        expect(me().savedMetadata['gwd:general_graardor_kills']).toBe(1);
+    });
+
+    it('brings a bodyguard that is dead when Graardor respawns back with him, before its own time', async () => {
+        const steelwill = npcOf('gwd:sergeant_steelwill')!;
+        const diedAt = scene.world.currentTick;
+        const heard = listen();
+        void die(steelwill, me());
+        // Graardor died a little before Steelwill: his respawn comes first, and Steelwill with it
+        const back = await until(() => {
+            me().skills.setLevel('hitpoints', 99);
+            return npcOf('gwd:general_graardor') !== undefined;
+        }, 200);
+        expect(back).toBe(true);
+        // A sergeant dies with the goblins' death, 471
+        expect(heard).toContain(471);
+        jest.restoreAllMocks();
+        expect(await until(() => npcOf('gwd:sergeant_steelwill') !== undefined, 3)).toBe(true);
+        expect(scene.world.currentTick - diedAt).toBeLessThan(findNpc('gwd:sergeant_steelwill')!.respawnTime!);
     });
 });
 

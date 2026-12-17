@@ -9,7 +9,7 @@ export const clientOutdated = (minimum: number | undefined, reported: number | u
 
 /**
  * The client features a server needs to be played at all: with group 12 built in the newer sequence format
- * (MODS-PLAN.md 4.6), a client that reads only the 435's would draw every animated thing wrong.
+ * (docs/MODS.md#sequences-and-the-client), a client that reads only the 435's would draw every animated thing wrong.
  */
 export const requiredClientFeatures = (config: { sequenceFormat?: '435' | 'newer' }): number =>
     config.sequenceFormat === 'newer' ? CLIENT_FEATURE_SEQUENCES : 0;

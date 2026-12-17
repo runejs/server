@@ -1,0 +1,9 @@
+{
+    "mods": {
+        "gwd": {
+            "git": "https://github.com/Promises/runejs-godwars-dungeon-plugin.git",
+            "ref": "main",
+            "commit": "5f290eddc0321505cc741993438a97b30462c366"
+        }
+    }
+}

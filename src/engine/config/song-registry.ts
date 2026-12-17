@@ -14,7 +14,7 @@ import { z } from 'zod';
  * cache leaves unnamed, `rs:jingle_<id>`, and those named in data/config/music/jingles.json by that name as well
  * (`rs:advance_attack` is jingle 29). Songs added to the cache are keyed `<namespace>:<slug>` like live items and
  * carry the ids the cache build puts them at: a mod's (its cache/music, numbered by the songs' and jingles' registries,
- * MODS-PLAN.md M4), or one listed in `data/music/songs.json` with its .mid beside it and its id written out.
+ * docs/MODS.md#music), or one listed in `data/music/songs.json` with its .mid beside it and its id written out.
  */
 
 export const SONG_ARCHIVE = 6;

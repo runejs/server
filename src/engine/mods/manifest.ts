@@ -1,11 +1,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
-import { z } from 'zod';
 import { isModNamespace } from '@engine/config/item-additions';
 import { isVersion, isVersionRange, satisfies } from '@engine/mods/version';
+import { z } from 'zod';
 
 /**
- * A mod (MODS-PLAN.md): a folder `mods/<namespace>/` with a `mod.json`, its content keyed `<namespace>:…` beside the
+ * A mod (docs/MODS.md): a folder `mods/<namespace>/` with a `mod.json`, its content keyed `<namespace>:…` beside the
  * game's own `rs:` content. This file reads and checks the manifests and settles which mods load, in what order, or
  * why the server refuses to start.
  */
@@ -28,7 +28,7 @@ export const ModManifestSchema = z
         overrides: z.array(z.string().regex(TAG_PATTERN, 'a tag is <kind>:<name>, as map:m45_58')).default([]),
         includes: z.object({ configs: z.boolean(), hooks: z.boolean(), cache: z.boolean() }).strict(),
         /**
-         * What the server must offer for the mod to load (MODS-PLAN.md, M6): `sequence_format: "newer"` for a mod whose
+         * What the server must offer for the mod to load (docs/MODS.md#the-manifest): `sequence_format: "newer"` for a mod whose
          * sequences only the newer format holds (frame sounds, more than 255 frames). A server without it leaves the
          * mod out, saying why, or refuses to start when its config names the mod. Later needs join this map.
          */
@@ -71,9 +71,11 @@ export class ModError extends Error {
 
 const isDirectory = (path: string): boolean => existsSync(path) && statSync(path).isDirectory();
 
-/** Reads and checks one mod's manifest, adding what is wrong with it to `reasons`. */
-const readMod = (modsDir: string, folder: string, reasons: string[]): Mod | null => {
-    const dir = join(modsDir, folder);
+/**
+ * Reads and checks one mod's manifest, adding what is wrong with it to `reasons`. `folder` is the namespace the mod
+ * is enabled under: its folder's name for a local mod, its key in the server config for a remote one.
+ */
+const readMod = (dir: string, folder: string, reasons: string[], remote: boolean): Mod | null => {
     const path = join(dir, 'mod.json');
     if (!existsSync(path)) {
         reasons.push(`${folder}: no mod.json`);
@@ -95,7 +97,11 @@ const readMod = (modsDir: string, folder: string, reasons: string[]): Mod | null
     }
     const manifest = parsed.data;
     if (manifest.namespace !== folder) {
-        reasons.push(`${folder}/mod.json names namespace ${manifest.namespace}; a mod's folder is its namespace`);
+        reasons.push(
+            remote
+                ? `${folder}, fetched to ${dir}: its mod.json names namespace ${manifest.namespace}; a git mod's key in the server config is its namespace`
+                : `${folder}/mod.json names namespace ${manifest.namespace}; a mod's folder is its namespace`,
+        );
         return null;
     }
     for (const [flag, folderName] of Object.entries(INCLUDED_FOLDERS) as [keyof ModManifest['includes'], string][]) {
@@ -110,7 +116,9 @@ const readMod = (modsDir: string, folder: string, reasons: string[]): Mod | null
 };
 
 /**
- * The mods that load, in load order: every folder under `modsDir` with a mod.json, or only those `enabled` names.
+ * The mods that load, in load order: every folder under `modsDir` with a mod.json, or only those `enabled` names,
+ * with each of `remote`'s namespaces loaded from its folder there (a fetched checkout: docs/MODS.md#remote-mods) as though it
+ * were under `modsDir`.
  * A mod loads after every mod it depends on (ties by namespace, so the order is the same on every machine).
  * @throws ModError naming every reason the mods cannot load: a bad manifest, a missing or disabled dependency, a
  * version outside the range asked for, a cycle, two mods claiming the same tag.
@@ -121,13 +129,17 @@ export const loadMods = (
     offers: ServerOffers = { sequenceFormat: '435' },
     /** Told of each mod left out for a requirement the server does not meet. */
     leftOut: (namespace: string, why: string) => void = () => undefined,
+    /** Remote mods' folders, by namespace (docs/MODS.md#remote-mods). */
+    remote: Record<string, string> = {},
 ): Mod[] => {
     const reasons: string[] = [];
-    const folders = isDirectory(modsDir)
-        ? readdirSync(modsDir)
-              .filter(name => isDirectory(join(modsDir, name)))
-              .sort()
-        : [];
+    const folders = [
+        ...new Set([
+            ...(isDirectory(modsDir) ? readdirSync(modsDir).filter(name => isDirectory(join(modsDir, name))) : []),
+            ...Object.keys(remote),
+        ]),
+    ].sort();
+    const dirOf = (folder: string): string => remote[folder] ?? join(modsDir, folder);
     for (const name of enabled ?? []) {
         if (!folders.includes(name)) {
             reasons.push(`${name} is enabled in the server config, but there is no ${join(modsDir, name)}`);
@@ -137,7 +149,7 @@ export const loadMods = (
     // A mod whose requirements this server does not meet is left out, unless the config names it: then it refuses
     const unmetOut = new Set<string>();
     const mods = chosen
-        .map(folder => readMod(modsDir, folder, reasons))
+        .map(folder => readMod(dirOf(folder), folder, reasons, folder in remote))
         .filter((mod): mod is Mod => mod !== null)
         .filter(mod => {
             const unmet = unmetRequirement(mod.manifest, offers);

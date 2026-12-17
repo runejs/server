@@ -14,10 +14,11 @@ const RUNE_SCIMITAR = 1333;
 const HUMAN_DEATH = 836;
 
 describe.each([
-    ['rs:black_knight', 'Black Knight', { attack: 390, sound: 2500 }],
-    ['rs:white_knight', 'White Knight', { attack: 406, sound: 2502 }],
-    ['rs:renegade_knight', 'Renegade Knight', { attack: 390, sound: 2549 }],
-    ['rs:sir_mordred', 'Sir Mordred', { attack: 390, sound: 2503 }],
+    // Defend sounds: 2004scape's names (steel, blade3, steel2), their ids confirmed byte for byte against OSRS's cache
+    ['rs:black_knight', 'Black Knight', { attack: 390, sound: 2500, defend: 15 }],
+    ['rs:white_knight', 'White Knight', { attack: 406, sound: 2502, defend: 23 }],
+    ['rs:renegade_knight', 'Renegade Knight', { attack: 390, sound: 2549, defend: undefined }],
+    ['rs:sir_mordred', 'Sir Mordred', { attack: 390, sound: 2503, defend: 25 }],
 ])('%s', (key, name, expected) => {
     let scene: Scene;
     let player: PlayerChannel;
@@ -55,6 +56,12 @@ describe.each([
         const seen = fight.observations;
         expect(seen.some(observation => observation.type === 'npc.animation' && observation.animation === expected.attack)).toBe(true);
         expect(seen.some(observation => observation.type === 'message.PlaySound' && observation.soundId === expected.sound)).toBe(true);
+        // Struck, it sounds as its armour does (the renegade knight has no defend sound in 2004scape)
+        if (expected.defend !== undefined) {
+            expect(seen.some(observation => observation.type === 'message.PlaySound' && observation.soundId === expected.defend)).toBe(
+                true,
+            );
+        }
         expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
         expect(seen.some(observation => observation.type === 'npc.animation' && observation.animation === HUMAN_DEATH)).toBe(true);
         expect(scene.truth().npcs.find(found => found.index === npc.worldIndex)?.dying ?? true).toBe(true);
@@ -85,5 +92,40 @@ describe('an aggressive black knight', () => {
     it('comes over and attacks without being attacked first', () => {
         expect(hit).toBe(true);
         expect(scene.truth().npcs.find(npc => npc.index === knight.worldIndex)?.target).toBe('harness');
+    });
+});
+
+/**
+ * A guard, struck, sounds as live captures of OSRS have Varrock's: blade4 (1979), in every damaging hit recorded; its
+ * id matches OSRS's sound byte for byte.
+ */
+describe('a guard struck', () => {
+    const GUARD_STRUCK = 1979;
+    let scene: Scene;
+    let sounds: number[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 62 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { attack: 75, strength: 75, defence: 75, hitpoints: 80 },
+            equipment: { main_hand: RUNE_SCIMITAR },
+        });
+        await scene.spawnNpc('rs:guard', { x: PLAYER.x + 1, y: PLAYER.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const guard = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Guard')!;
+        await player.click(guard.ref, 'Attack');
+        const fight = await time.until({ observation: 'npc.animation', where: { animation: HUMAN_DEATH }, maxTicks: 150 });
+        sounds = fight.observations
+            .filter(observation => observation.type === 'message.PlaySound')
+            .map(observation => Number(observation.soundId));
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('sounds as metal struck', () => {
+        expect(sounds).toContain(GUARD_STRUCK);
     });
 });

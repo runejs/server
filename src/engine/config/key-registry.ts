@@ -198,7 +198,7 @@ export class KeyRegistry<G extends string> {
     }
 
     /**
-     * The key's id, keeping `proposed` (its source's number, MODS-PLAN.md 4.1) when it is past the native range
+     * The key's id, keeping `proposed` (its source's number, docs/MODS.md#numbering) when it is past the native range
      * (`nativeEnd`), below the counter's end and held by no key; else the counter's next, above every number given.
      */
     public assignKeeping(key: string, proposed: number | undefined, nativeEnd: number): number {

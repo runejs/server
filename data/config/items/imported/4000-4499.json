@@ -1,4 +1,192 @@
 {
+    "presets": {
+        "rs:mystic_hat_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "hat"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "requirements": {
+                    "skills": {
+                        "magic": 40,
+                        "defence": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 4,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 4,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:mystic_robe_top_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "torso",
+                "top"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "requirements": {
+                    "skills": {
+                        "magic": 40,
+                        "defence": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 20,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 20,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "full_top"
+            }
+        },
+        "rs:mystic_robe_bottom_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "legs",
+                "bottom"
+            ],
+            "equipment_data": {
+                "equipment_slot": "legs",
+                "requirements": {
+                    "skills": {
+                        "magic": 40,
+                        "defence": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 15,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 15,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:mystic_gloves_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "hands",
+                "gloves"
+            ],
+            "equipment_data": {
+                "equipment_slot": "hands",
+                "requirements": {
+                    "skills": {
+                        "magic": 40,
+                        "defence": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 3,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 3,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        },
+        "rs:mystic_boots_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "feet",
+                "boots"
+            ],
+            "equipment_data": {
+                "equipment_slot": "feet",
+                "requirements": {
+                    "skills": {
+                        "magic": 40,
+                        "defence": 20
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 3,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 3,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        }
+    },
     "rs:iodine": {
         "cache": {
             "name": "Iodine",
@@ -836,11 +1024,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Saradomin_banner"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:zamorak_banner": {
         "cache": {
@@ -908,11 +1111,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Zamorak_banner"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:hooded_cloak": {
         "extends": "rs:hooded_cloak_base",
@@ -1738,7 +1956,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "hat"
+            "equipment_type": "medium_helmet"
         },
         "metadata": {
             "wikiId": "Decorative_helm_(red)"
@@ -2358,6 +2576,7 @@
         }
     },
     "rs:mystic_hat": {
+        "extends": "rs:mystic_hat_base",
         "cache": {
             "name": "Mystic hat",
             "value": 15000,
@@ -2403,46 +2622,15 @@
         "examine": "A magical hat.",
         "tradable": true,
         "weight": 0.453,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "head",
-            "hat"
-        ],
-        "equipment_data": {
-            "equipment_slot": "head",
-            "requirements": {
-                "skills": {
-                    "magic": 40,
-                    "defence": 20
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 4,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 4,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Mystic_hat"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:mystic_robe_top": {
+        "extends": "rs:mystic_robe_top_base",
         "cache": {
             "name": "Mystic robe top",
             "value": 120000,
@@ -2479,47 +2667,12 @@
         "examine": "The upper half of a magical robe.",
         "tradable": true,
         "weight": 2.721,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "torso",
-            "top"
-        ],
-        "equipment_data": {
-            "equipment_slot": "torso",
-            "requirements": {
-                "skills": {
-                    "magic": 40,
-                    "defence": 20
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 20,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 20,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            },
-            "equipment_type": "full_top"
-        },
         "metadata": {
             "wikiId": "Mystic_robe_top"
         }
     },
     "rs:mystic_robe_bottom": {
+        "extends": "rs:mystic_robe_bottom_base",
         "cache": {
             "name": "Mystic robe bottom",
             "value": 80000,
@@ -2558,46 +2711,12 @@
         "examine": "The lower half of a magical robe.",
         "tradable": true,
         "weight": 1.814,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "legs",
-            "bottom"
-        ],
-        "equipment_data": {
-            "equipment_slot": "legs",
-            "requirements": {
-                "skills": {
-                    "magic": 40,
-                    "defence": 20
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 15,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 15,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Mystic_robe_bottom"
         }
     },
     "rs:mystic_gloves": {
+        "extends": "rs:mystic_gloves_base",
         "cache": {
             "name": "Mystic gloves",
             "value": 10000,
@@ -2634,46 +2753,12 @@
         "examine": "Magical gloves.",
         "tradable": true,
         "weight": 0.453,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "hands",
-            "gloves"
-        ],
-        "equipment_data": {
-            "equipment_slot": "hands",
-            "requirements": {
-                "skills": {
-                    "magic": 40,
-                    "defence": 20
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 3,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 3,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Mystic_gloves"
         }
     },
     "rs:mystic_boots": {
+        "extends": "rs:mystic_boots_base",
         "cache": {
             "name": "Mystic boots",
             "value": 10000,
@@ -2711,46 +2796,12 @@
         "examine": "Magical boots.",
         "tradable": true,
         "weight": 0.453,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "feet",
-            "boots"
-        ],
-        "equipment_data": {
-            "equipment_slot": "feet",
-            "requirements": {
-                "skills": {
-                    "magic": 40,
-                    "defence": 20
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 3,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 3,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Mystic_boots"
         }
     },
     "rs:mystic_hat:4099": {
+        "extends": "rs:mystic_hat_base",
         "cache": {
             "name": "Mystic hat",
             "value": 15000,
@@ -2814,9 +2865,22 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A dark magical hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "groups": [
+            "dark"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_hat_(dark)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:mystic_robe_top:4101": {
+        "extends": "rs:mystic_robe_top_base",
         "cache": {
             "name": "Mystic robe top",
             "value": 120000,
@@ -2863,9 +2927,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The upper half of a dark magical robe.",
+        "tradable": true,
+        "weight": 2.721,
+        "groups": [
+            "dark"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_robe_top_(dark)"
         }
     },
     "rs:mystic_robe_bottom:4103": {
+        "extends": "rs:mystic_robe_bottom_base",
         "cache": {
             "name": "Mystic robe bottom",
             "value": 80000,
@@ -2922,9 +2996,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The lower half of a dark magical robe.",
+        "tradable": true,
+        "weight": 1.814,
+        "groups": [
+            "dark"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_robe_bottom_(dark)"
         }
     },
     "rs:mystic_gloves:4105": {
+        "extends": "rs:mystic_gloves_base",
         "cache": {
             "name": "Mystic gloves",
             "value": 10000,
@@ -2967,9 +3051,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Dark magical gloves.",
+        "tradable": true,
+        "weight": 0.453,
+        "groups": [
+            "dark"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_gloves_(dark)"
         }
     },
     "rs:mystic_boots:4107": {
+        "extends": "rs:mystic_boots_base",
         "cache": {
             "name": "Mystic boots",
             "value": 10000,
@@ -3009,9 +3103,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Dark magical boots.",
+        "tradable": true,
+        "weight": 0.453,
+        "groups": [
+            "dark"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_boots_(dark)"
         }
     },
     "rs:mystic_hat:4109": {
+        "extends": "rs:mystic_hat_base",
         "cache": {
             "name": "Mystic hat",
             "value": 15000,
@@ -3075,9 +3179,22 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A bright magical hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "groups": [
+            "light"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_hat_(light)"
+        },
+        "equipment_data": {
+            "equipment_type": "hat"
         }
     },
     "rs:mystic_robe_top:4111": {
+        "extends": "rs:mystic_robe_top_base",
         "cache": {
             "name": "Mystic robe top",
             "value": 120000,
@@ -3124,9 +3241,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The upper half of a bright magical robe.",
+        "tradable": true,
+        "weight": 2.721,
+        "groups": [
+            "light"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_robe_top_(light)"
         }
     },
     "rs:mystic_robe_bottom:4113": {
+        "extends": "rs:mystic_robe_bottom_base",
         "cache": {
             "name": "Mystic robe bottom",
             "value": 80000,
@@ -3183,9 +3310,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The lower half of a bright magical robe.",
+        "tradable": true,
+        "weight": 1.814,
+        "groups": [
+            "light"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_robe_bottom_(light)"
         }
     },
     "rs:mystic_gloves:4115": {
+        "extends": "rs:mystic_gloves_base",
         "cache": {
             "name": "Mystic gloves",
             "value": 10000,
@@ -3228,9 +3365,19 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Bright magical gloves.",
+        "tradable": true,
+        "weight": 0.453,
+        "groups": [
+            "light"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_gloves_(light)"
         }
     },
     "rs:mystic_boots:4117": {
+        "extends": "rs:mystic_boots_base",
         "cache": {
             "name": "Mystic boots",
             "value": 10000,
@@ -3270,6 +3417,15 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Bright magical boots.",
+        "tradable": true,
+        "weight": 0.453,
+        "groups": [
+            "light"
+        ],
+        "metadata": {
+            "wikiId": "Mystic_boots_(light)"
         }
     },
     "rs:bronze_boots": {
@@ -5768,7 +5924,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -5844,7 +6001,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -5920,7 +6078,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -5996,7 +6155,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6072,7 +6232,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6148,7 +6309,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6224,7 +6386,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6300,7 +6463,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6376,7 +6540,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6452,7 +6617,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -8150,6 +8316,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -8300,9 +8467,45 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A badge for the HAM cult.",
+        "tradable": true,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "logo"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ham_logo"
         }
     },
     "rs:gloves:4308": {
+        "extends": "rs:gloves_base",
         "cache": {
             "name": "Gloves",
             "value": 75,
@@ -8347,9 +8550,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "HAM gloves as worn by the Humans Against Monsters group.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Ham_gloves"
         }
     },
     "rs:boots:4310": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 75,
@@ -8390,6 +8600,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "HAM boots as worn by the Humans Against Monsters group.",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Ham_boots"
         }
     },
     "rs:whoopsie:4312": {

@@ -1,4 +1,37 @@
 {
+    "presets": {
+        "rs:emerald_amulet_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "neck",
+                "amulet"
+            ],
+            "equipment_data": {
+                "equipment_slot": "neck",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        }
+    },
     "rs:iban_s_shadow": {
         "cache": {
             "name": "Iban's shadow",
@@ -162,6 +195,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -2845,6 +2879,7 @@
         }
     },
     "rs:emerald_amulet:1696": {
+        "extends": "rs:emerald_amulet_base",
         "cache": {
             "name": "Emerald amulet",
             "value": 1275,
@@ -2896,35 +2931,6 @@
         "examine": "I wonder if I can get this enchanted.",
         "tradable": true,
         "weight": 0.007,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "neck",
-            "amulet"
-        ],
-        "equipment_data": {
-            "equipment_slot": "neck",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Emerald_amulet"
         }
@@ -3144,6 +3150,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I wonder if I can get this enchanted.",
+        "tradable": true,
+        "weight": 0.007,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragonstone_amulet"
         }
     },
     "rs:unblessed_symbol": {
@@ -6212,6 +6253,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,

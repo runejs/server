@@ -22,6 +22,7 @@
         },
         "combat": {
             "sounds": {
+                "defend": 1979,
                 "attack": 2549
             },
             "type": "melee",

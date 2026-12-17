@@ -2,7 +2,7 @@ import { ObjectDefinition } from '@engine/cache/object-codec';
 import { type CacheRef, type RefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 
 /**
- * An object config's `cache` block: what the client is told of an object a mod or the game adds (MODS-PLAN.md, M3),
+ * An object config's `cache` block: what the client is told of an object a mod or the game adds (docs/MODS.md#config),
  * every field optional as in the file. A transform names each object it turns into by key, or a 435 object by number
  * as `rs:object/<id>`; models and the animation are a 435 one's number or a key (cache-refs).
  */

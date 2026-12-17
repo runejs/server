@@ -1,13 +1,14 @@
 import { findItem } from '@engine/config/config-handler';
 import { random } from '@engine/util/rng';
-import { npcDetailsOf } from './npc-details';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { inMultiwayArea } from './areas';
 import { startCombat } from './combat-loop';
 import { inCombat, isDying, underAttackBy } from './combat-state';
+import { npcDetailsOf } from './npc-details';
 import { npcStrategy } from './strategies/npc';
+import { isTolerated } from './tolerance';
 
 /** The items whose wearer the NPC's aggression passes over (its combat config's `peaceful_to_wearers`). */
 const peacefulItemIds = (npc: Npc): Set<number> =>
@@ -19,13 +20,14 @@ const peacefulItemIds = (npc: Npc): Set<number> =>
 
 /**
  * The players an aggressive NPC would go for: within its hunt range on its own level, not dying, no stronger
- * than twice its own level, not wearing an item it is peaceful to, and not fighting anyone else, since combat is
- * single-way. The game rolls the same
+ * than twice its own level, not yet tolerated (tolerance.ts), not wearing an item it is peaceful to, and not fighting
+ * anyone else, since combat is single-way. The game rolls the same
  * checks every tick for every NPC with a hunt mode.
  */
 export const huntTargets = (npc: Npc, radius: number): Player[] => {
     const box = radius * 2 + 1;
     const peaceful = peacefulItemIds(npc);
+    const ignoresTolerance = npcDetailsOf(npc)?.combat?.ignoresTolerance ?? false;
     return activeWorld.findNearbyPlayers(npc.position, box, npc.instance.instanceId).filter(player => {
         if (player.position.level !== npc.position.level || isDying(player) || player.lock.untouchable) {
             return false;
@@ -36,6 +38,10 @@ export const huntTargets = (npc: Npc, radius: number): Player[] => {
             return false;
         }
         if (player.skills.getCombatLevel() > npc.combatLevel * 2) {
+            return false;
+        }
+        // Ten minutes in the area and the NPCs there are used to the player, unless this one never is
+        if (!ignoresTolerance && isTolerated(player)) {
             return false;
         }
         // A god's followers leave alone one wearing his items

@@ -9,7 +9,7 @@ import { NATIVE_NPC_COUNT, NpcRegistry } from '@engine/config/npc-registry';
 import { NATIVE_OBJECT_COUNT, ObjectRegistry } from '@engine/config/object-registry';
 import { IMPORT_KINDS, type ImportKind, type ImportResult } from './importer';
 
-/** The data file's limit for the clients in use until the release that raises it (MODS-PLAN.md, the budget). */
+/** The data file's limit for the clients in use until the release that raises it (52,428,800 bytes, the clients' Signlink limit). */
 export const DATA_FILE_LIMIT = 52_428_800;
 const SECTOR = 520;
 const SECTOR_PAYLOAD = 512;
@@ -27,7 +27,7 @@ export interface ImportReport {
 const storedSize = (data: Buffer): number => Math.ceil((gzipSync(data).length + 11) / SECTOR_PAYLOAD) * SECTOR;
 
 /**
- * The report printed before anything is written (MODS-PLAN.md 5.3): counts, what stays ours, every clash and the
+ * The report printed before anything is written (docs/MODS.md#the-importer): counts, what stays ours, every clash and the
  * number it will get against the registries as committed (a copy of each, never saved), the opcodes dropped, and the
  * bytes. `dataDir` holds the registries.
  */

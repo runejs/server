@@ -5,7 +5,7 @@ import { type ModSource, namedKeyProblem } from '@engine/mods/content';
 import { z } from 'zod';
 
 /**
- * A mod's binding of its music to a boss the game already has (MODS-PLAN.md, songs at M4): an overlay on the boss's
+ * A mod's binding of its music to a boss the game already has (docs/MODS.md#music): an overlay on the boss's
  * key in the mod's `config/bosses/*.json`, `{ "boss:sir_mordred": { "music": "promises:mars_bringer_of_war" } }`.
  * Native content never names a mod's song (it would not load with the mod off), so the mod owns both the song and its
  * use; with the mod off, the boss fights to the area's music.

@@ -9,7 +9,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * A mod's map square walked (MODS-PLAN.md M5's exit). The mod is made here: Varrock's middle square, 50_53, copied to
+ * A mod's map square walked (docs/MODS.md#map-squares). The mod is made here: Varrock's middle square, 50_53, copied to
  * 30_30, which the 435 cache does not have, decrypted as the importer will leave a square. The server builds it into
  * archive 5 and reads it from there, the client fetches it by name with zero keys, and the copy is the castle again:
  * the client's collision map around the player is the original's, tile for tile, and the player walks it. The mod also

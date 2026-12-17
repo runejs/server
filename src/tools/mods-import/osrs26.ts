@@ -2,7 +2,7 @@ import { type SpotAnimDefinition, encodeSpotAnimFile } from '@engine/cache/spota
 
 /*
  * OSRS build 26's NPC, object and item definitions, translated into the 435's layout so that our own codecs decode
- * them (MODS-PLAN.md, M6 design). Each opcode is read with its payload's length, as the probe's walkers do: one the
+ * them (docs/MODS.md#the-importer). Each opcode is read with its payload's length, as the probe's walkers do: one the
  * 435 shares is copied as it is, the two transforms with a default child become the 435's without it, and one the 435
  * lacks is dropped and reported. An opcode neither knows refuses the import.
  */
