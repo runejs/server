@@ -209,4 +209,23 @@ describe('loadNpcConfigurations', () => {
             rmSync(modDir, { recursive: true, force: true });
         }
     });
+
+    it("keeps a mod's NPC's source number where it is free, and renumbers a clash", async () => {
+        const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-numbers-'));
+        try {
+            writeFileSync(
+                join(modDir, 'npcs.json'),
+                JSON.stringify({ 'gwd:general_graardor': { cache: { name: 'General Graardor' } }, 'gwd:ork': { cache: { name: 'Ork' } } }),
+            );
+            const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
+            const registry = new NpcRegistry();
+            // Graardor's 6458 is free; the ork's 100 is one of the 435's NPCs
+            const sources: Record<string, number> = { 'gwd:general_graardor': 6458, 'gwd:ork': 100 };
+            await loadNpcConfigurations(dir, registry, [mod], undefined, key => sources[key]);
+            expect(registry.idOf('gwd:general_graardor')).toBe(6458);
+            expect(registry.idOf('gwd:ork')).toBe(6459);
+        } finally {
+            rmSync(modDir, { recursive: true, force: true });
+        }
+    });
 });

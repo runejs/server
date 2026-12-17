@@ -185,7 +185,9 @@ export const loadLiveItems = async (change: LiveItemChange = {}): Promise<Loaded
     }
     const configs = Object.fromEntries(Object.entries(additions).map(([key, addition]) => [key, addition.config]));
     try {
-        return await loadItemConfigurations(dataPath('config', 'items'), registry, edits, configs, modSources(activeMods, 'items'));
+        return await loadItemConfigurations(dataPath('config', 'items'), registry, edits, configs, modSources(activeMods, 'items'), key =>
+            modSourceNumbers('items', key),
+        );
     } catch (error) {
         throw new Error(`The items could not be read again: ${(error as Error).message}`);
     }
@@ -277,6 +279,18 @@ export let bossOverlays = new Map<string, BossOverlay>();
 export let kindRegistries: Record<CacheKind, KindRegistry>;
 /** Every mod's raw cache files, numbered and their references rewritten: what the build writes for them. */
 export let modCacheGroups: ModCacheGroups = emptyModCacheGroups();
+/**
+ * The source number a mod's numbers.json gives one of its NPCs, objects or items: the registries keep it where it is
+ * free (MODS-PLAN.md 4.1), as they do for the raw kinds.
+ */
+export let modSourceNumbers: (kind: 'npcs' | 'objects' | 'items', key: string) => number | undefined = () => undefined;
+
+const sourceNumbersOf =
+    (files: ModCacheFiles[]): typeof modSourceNumbers =>
+    (kind, key) => {
+        const namespace = key.slice(0, key.indexOf(':'));
+        return files.find(file => file.namespace === namespace)?.numbers[kind]?.[key.slice(namespace.length + 1)];
+    };
 
 export function saveKindRegistriesIfDirty(): void {
     for (const registry of Object.values(kindRegistries ?? {})) {
@@ -349,6 +363,22 @@ export async function loadGameConfigurations(): Promise<void> {
         logger.info(`Mods, in load order: ${activeMods.map(mod => `${mod.namespace} ${mod.manifest.version}`).join(', ')}.`);
     }
 
+    // Mods' raw cache files, numbered by the kinds' registries (MODS-PLAN.md 4.1 - 4.5)
+    kindRegistries = Object.fromEntries(
+        (Object.keys(CACHE_KINDS) as CacheKind[]).map(kind => [
+            kind,
+            KindRegistry.load(kindRegistryPath(dataPath(), kind), kind, kindRegistryOptionsFromEnv()),
+        ]),
+    ) as Record<CacheKind, KindRegistry>;
+    const modCacheFiles = activeMods
+        .filter(mod => mod.manifest.includes.cache)
+        .map(readModCacheFiles)
+        .filter((files): files is ModCacheFiles => files !== null);
+    modCacheGroups = numberModCacheFiles(modCacheFiles, kindRegistries);
+    modSourceNumbers = sourceNumbersOf(modCacheFiles);
+    saveKindRegistriesIfDirty();
+    const cacheRef = kindRefResolver(kindRegistries);
+
     // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
     itemRegistry = ItemRegistry.load(itemRegistryPath(), registryOptionsFromEnv());
     useItemRegistry(itemRegistry);
@@ -359,6 +389,7 @@ export async function loadGameConfigurations(): Promise<void> {
         {},
         {},
         modSources(activeMods, 'items'),
+        key => modSourceNumbers('items', key),
     );
     if (itemRegistry.size !== registered) {
         logger.info(`Assigned ids to ${itemRegistry.size - registered} new items.`);
@@ -381,27 +412,13 @@ export async function loadGameConfigurations(): Promise<void> {
         },
     });
 
-    // Mods' raw cache files, numbered by the kinds' registries (MODS-PLAN.md 4.1 - 4.5)
-    kindRegistries = Object.fromEntries(
-        (Object.keys(CACHE_KINDS) as CacheKind[]).map(kind => [
-            kind,
-            KindRegistry.load(kindRegistryPath(dataPath(), kind), kind, kindRegistryOptionsFromEnv()),
-        ]),
-    ) as Record<CacheKind, KindRegistry>;
-    const modCacheFiles = activeMods
-        .filter(mod => mod.manifest.includes.cache)
-        .map(readModCacheFiles)
-        .filter((files): files is ModCacheFiles => files !== null);
-    modCacheGroups = numberModCacheFiles(modCacheFiles, kindRegistries);
-    saveKindRegistriesIfDirty();
-    const cacheRef = kindRefResolver(kindRegistries);
-
     npcRegistry = NpcRegistry.load(npcRegistryPath(), npcRegistryOptionsFromEnv());
     const { npcs, npcIds, npcPresets, definitions } = await loadNpcConfigurations(
         dataPath('config', 'npcs'),
         npcRegistry,
         modSources(activeMods, 'npcs'),
         cacheRef,
+        key => modSourceNumbers('npcs', key),
     );
     saveNpcRegistryIfDirty();
     npcMap = npcs;
@@ -461,6 +478,7 @@ export async function loadGameConfigurations(): Promise<void> {
         objectRegistry,
         modSources(activeMods, 'objects'),
         cacheRef,
+        key => modSourceNumbers('objects', key),
     );
     saveObjectRegistryIfDirty();
     objectDefinitions = objects.definitions;

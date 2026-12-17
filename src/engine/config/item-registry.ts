@@ -15,6 +15,9 @@ export type ItemRegistryData = RegistryData<'items'>;
  * items a running server adds (quest items, from their own ledger), so a static item added later can never take an
  * id a live server has already handed out.
  */
+/** The 435 cache's items, 0 to 9931, every one keyed in the registry. */
+export const NATIVE_ITEM_COUNT = 9932;
+
 export const STATIC_ITEM_ID_LIMIT = 30000;
 
 /**

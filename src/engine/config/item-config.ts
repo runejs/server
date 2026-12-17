@@ -1,6 +1,6 @@
 import type { ItemCacheConfiguration } from '@engine/config/item-cache-config';
 import { NOTED_SUFFIX, NOTE_TEMPLATE_KEY, definitionFromCacheBlock, noteDefinition } from '@engine/config/item-cache-config';
-import type { ItemRegistry } from '@engine/config/item-registry';
+import { NATIVE_ITEM_COUNT, type ItemRegistry } from '@engine/config/item-registry';
 import { type ItemEdit, overlayConfig } from '@engine/config/item-edits';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
@@ -342,6 +342,8 @@ export async function loadItemConfigurations(
     overlay: Record<string, ItemEdit> = {},
     additions: Record<string, ItemConfiguration> = {},
     mods: ModSource[] = [],
+    /** A mod's item's source number, kept where free (MODS-PLAN.md 4.1). */
+    sourceNumber: (key: string) => number | undefined = () => undefined,
 ): Promise<LoadedItems> {
     const itemIds: { [key: number]: string } = {};
     const items: { [key: string]: ItemDetails } = {};
@@ -446,7 +448,7 @@ export async function loadItemConfigurations(
 
     // Every key gets its id before any key is looked up, so a stack variant may name an item defined later.
     for (const entry of entries) {
-        registry.assign(entry.key);
+        registry.assignKeeping(entry.key, sourceNumber(entry.key), NATIVE_ITEM_COUNT);
         if (entry.cache.noted) {
             registry.assign(`${entry.key}${NOTED_SUFFIX}`);
         }

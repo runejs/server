@@ -7,7 +7,7 @@ import { NpcConfig } from '@runejs/filestore';
 import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
 import { type CacheRef, type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import { type NpcCacheBlock, npcDefinitionFromBlock } from '@engine/config/npc-cache-config';
-import type { NpcRegistry } from '@engine/config/npc-registry';
+import { NATIVE_NPC_COUNT, type NpcRegistry } from '@engine/config/npc-registry';
 import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { ModError } from '@engine/mods/manifest';
 import _ from 'lodash';
@@ -376,6 +376,8 @@ export async function loadNpcConfigurations(
     registry: NpcRegistry,
     mods: ModSource[] = [],
     ref: RefResolver = nativeRefsOnly,
+    /** A mod's NPC's source number, kept where free (MODS-PLAN.md 4.1). */
+    sourceNumber: (key: string) => number | undefined = () => undefined,
 ): Promise<{
     npcs: { [key: string]: NpcDetails };
     npcIds: { [key: number]: string };
@@ -436,7 +438,7 @@ export async function loadNpcConfigurations(
     // Ids first, for every NPC that owns one, so a transform may name an NPC defined later.
     for (const { key, config } of entries) {
         if (config.cache) {
-            registry.assign(key);
+            registry.assignKeeping(key, sourceNumber(key), NATIVE_NPC_COUNT);
         }
     }
     const owners = new Map(entries.filter(entry => entry.config.cache).map(entry => [entry.key, entry]));

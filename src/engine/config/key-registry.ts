@@ -179,6 +179,25 @@ export class KeyRegistry<G extends string> {
     }
 
     /**
+     * The key's id, keeping `proposed` (its source's number, MODS-PLAN.md 4.1) when it is past the native range
+     * (`nativeEnd`), below the counter's end and held by no key; else the counter's next, above every number given.
+     */
+    public assignKeeping(key: string, proposed: number | undefined, nativeEnd: number): number {
+        const existing = this.byKey.get(key);
+        if (existing !== undefined) {
+            return existing;
+        }
+        if (proposed !== undefined && proposed >= nativeEnd && proposed < this.rules.counterEnd && !this.byId.has(proposed)) {
+            if (this.options.readonly) {
+                return this.assign(key);
+            }
+            this.seed(key, proposed);
+            return proposed;
+        }
+        return this.assign(key);
+    }
+
+    /**
      * Gives a key a particular id, as an import does when seeding from a cache. The id must be free. One below the
      * counter's end moves the counter past it; one above (a live-born item, folded) leaves it where it is.
      */

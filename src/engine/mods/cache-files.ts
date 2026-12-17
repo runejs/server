@@ -37,7 +37,7 @@ export interface ModCacheFiles {
     /** The tags its mod.json overrides: a 435 square it may replace is one (`map:m50_50`). */
     overrides: string[];
     /** Source numbers by kind; `objects` numbers the objects its squares place. */
-    numbers: Partial<Record<CacheKind | 'objects', Record<string, number>>>;
+    numbers: Partial<Record<CacheKind | 'npcs' | 'objects' | 'items', Record<string, number>>>;
 }
 
 /** A song or jingle a mod brings: its name in the music tab, its archive, and its MIDI file's path. */

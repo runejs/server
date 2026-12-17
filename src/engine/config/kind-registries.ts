@@ -74,19 +74,8 @@ export class KindRegistry extends KeyRegistry<CacheKind> {
         return key.startsWith(prefix) ? Number(key.slice(prefix.length)) : this.idOf(key);
     }
 
-    /**
-     * The key's id, keeping `proposed` (its source's number) when no key holds it and it is beyond the 435's, else the
-     * counter's next.
-     */
+    /** The key's id, keeping its source's number where free (KeyRegistry.assignKeeping) past the 435's. */
     public assignKeeping(key: string, proposed: number | undefined): number {
-        const existing = this.idOf(key);
-        if (existing !== undefined) {
-            return existing;
-        }
-        if (proposed !== undefined && proposed >= CACHE_KINDS[this.cacheKind].native && this.keyOf(proposed) === undefined) {
-            this.seed(key, proposed);
-            return proposed;
-        }
-        return this.assign(key);
+        return super.assignKeeping(key, proposed, CACHE_KINDS[this.cacheKind].native);
     }
 }
