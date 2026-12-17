@@ -108,6 +108,18 @@ describe('draftItem', () => {
         expect(draft.config.equipment_data?.weapon_info?.style).toBe('2h_sword');
     });
 
+    it("tags metal only on metal equipment, not on a black d'hide body or a black robe", () => {
+        const body = (name: string) =>
+            draftItem({
+                wiki: { ...ironDagger, name, equipment: { ...ironDagger.equipment!, slot: 'body' }, weapon: null },
+                cache: cached,
+                existing: [],
+            }).config.groups;
+        expect(body("Black d'hide body")).toEqual(['equipment', 'torso', 'body']);
+        expect(body('Black robe')).toEqual(['equipment', 'torso', 'robe']);
+        expect(body('Black platebody')).toEqual(['equipment', 'torso', 'black_metal', 'platebody']);
+    });
+
     it('leaves the head and torso type to the author with a note', () => {
         const wiki: WikiItem = {
             ...ironDagger,

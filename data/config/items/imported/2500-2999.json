@@ -95,7 +95,6 @@
         "groups": [
             "equipment",
             "torso",
-            "black_metal",
             "body"
         ],
         "equipment_data": {
@@ -126,7 +125,7 @@
                 "ranged_strength": 0,
                 "magic_damage": 0
             },
-            "equipment_type": "full_top"
+            "equipment_type": "torso"
         },
         "metadata": {
             "wikiId": "Black_d'hide_body"
