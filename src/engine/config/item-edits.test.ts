@@ -12,6 +12,22 @@ import { ItemRegistry } from './item-registry';
 
 const registry = () => new ItemRegistry(JSON.parse(readFileSync('data/config/item-registry.json', 'utf8')), { readonly: true });
 
+/** An item that is not wearable though its cache could draw it on the body: worn models with sleeves, and Wear. */
+const unwearableTop = (items: Record<string, ItemDetails>): ItemDetails => {
+    const top = Object.values(items).find(
+        item =>
+            !item.equipmentData?.equipmentSlot &&
+            !item.stackable &&
+            !item.key.endsWith(':noted') &&
+            item.inventoryOptions?.includes('Wear') &&
+            item.definition.model3d.maleModels[1] >= 0,
+    );
+    if (!top) {
+        throw new Error('every item with worn models is wearable: this test needs another way to find one');
+    }
+    return top;
+};
+
 describe('live edits to static items', () => {
     let items: Record<string, ItemDetails>;
     const DAGGER_EDIT: ItemEdit = {
@@ -56,8 +72,12 @@ describe('live edits to static items', () => {
     });
 
     describe('giving an item with no slot its first one', () => {
-        // Druid's robe, the top: the cache has its worn models (with sleeves) and a Wear option, and no slot
-        const ROBE_TOP = 'rs:druid_s_robe:540';
+        // A top the configs never made wearable: worn models with sleeves and a Wear option in its cache, no slot.
+        // Found, not named, so the test outlives whatever fill makes today's such item wearable.
+        let TOP: string;
+        beforeAll(() => {
+            TOP = unwearableTop(items).key;
+        });
         const WEARABLE: ItemEdit = {
             equipment_data: {
                 equipment_slot: 'torso',
@@ -70,18 +90,18 @@ describe('live edits to static items', () => {
         const problems = (key: string, edit: ItemEdit) => editProblems(key, edit, items, 70000);
 
         it('is allowed for an item whose cache has worn models and a Wear option', () => {
-            expect(items[ROBE_TOP].equipmentData?.equipmentSlot).toBeUndefined();
-            expect(problems(ROBE_TOP, WEARABLE)).toEqual([]);
+            expect(items[TOP].equipmentData?.equipmentSlot).toBeUndefined();
+            expect(problems(TOP, WEARABLE)).toEqual([]);
         });
 
         it('makes it equippable with its slot group, as loaded', async () => {
-            const { items: edited } = await loadItemConfigurations('data/config/items', registry(), { [ROBE_TOP]: WEARABLE });
-            const robe = edited[ROBE_TOP];
-            expect(robe.equippable).toBe(true);
-            expect(robe.groups).toEqual(expect.arrayContaining(['equipment', 'torso']));
-            expect(robe.equipmentData.equipmentSlot).toBe('torso');
-            expect(robe.equipmentData.equipmentType).toBe('full_top');
-            expect(robe.equipmentData.skillBonuses?.prayer).toBe(4);
+            const { items: edited } = await loadItemConfigurations('data/config/items', registry(), { [TOP]: WEARABLE });
+            const top = edited[TOP];
+            expect(top.equippable).toBe(true);
+            expect(top.groups).toEqual(expect.arrayContaining(['equipment', 'torso']));
+            expect(top.equipmentData.equipmentSlot).toBe('torso');
+            expect(top.equipmentData.equipmentType).toBe('full_top');
+            expect(top.equipmentData.skillBonuses?.prayer).toBe(4);
         });
 
         it('derives the same when folded into the files', () => {
@@ -95,11 +115,9 @@ describe('live edits to static items', () => {
         });
 
         it('is refused without the type the slot asks for, for no slot, and without worn models or a Wear option', () => {
-            const torso = (edit: object) => problems(ROBE_TOP, { equipment_data: { equipment_slot: 'torso', ...edit } }).join(' | ');
+            const torso = (edit: object) => problems(TOP, { equipment_data: { equipment_slot: 'torso', ...edit } }).join(' | ');
             expect(torso({})).toMatch(/a torso item needs an equipment_type: torso or full_top/);
-            expect(problems(ROBE_TOP, { equipment_data: { equipment_slot: 'pocket' } }).join()).toMatch(
-                /"pocket" is not an equipment slot/,
-            );
+            expect(problems(TOP, { equipment_data: { equipment_slot: 'pocket' } }).join()).toMatch(/"pocket" is not an equipment slot/);
             const bones = problems('rs:bones', { equipment_data: { equipment_slot: 'feet' } }).join(' | ');
             expect(bones).toMatch(/no worn models/);
             expect(bones).toMatch(/no Wear or Wield option/);
