@@ -99,7 +99,13 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         soundbank: readSoundbank(serverConfig.soundbankPath),
         npcs: { definitions: npcDefinitions, registry: npcRegistry },
         objects: { definitions: objectDefinitions, registry: objectRegistry },
-        modCache: { groups: modCacheGroups, sequences: kindRegistries.sequences, sequenceFormat: serverConfig.sequenceFormat ?? '435' },
+        modCache: {
+            groups: modCacheGroups,
+            sequences: kindRegistries.sequences,
+            sequenceFormat: serverConfig.sequenceFormat ?? '435',
+            varbits: kindRegistries.varbits,
+            varps: kindRegistries.varps,
+        },
     });
     builtArchives = built.archives;
     // From here the server reads what it serves: the built cache, a mod's map squares in it (MODS-PLAN.md M5), and the

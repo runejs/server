@@ -169,7 +169,7 @@ describe('loadNpcConfigurations', () => {
             models.assignKeeping('gwd:general_graardor', 27660);
             sequences.assignKeeping('gwd:general_graardor_walk', 7016);
             sequences.assignKeeping('gwd:general_graardor_attack', 7018);
-            const ref = kindRefResolver({ models, sequences });
+            const ref = kindRefResolver({ models, sequences, varbits: new KindRegistry('varbits'), varps: new KindRegistry('varps') });
             const write = (config: object) => writeFileSync(join(modDir, 'npcs.json'), JSON.stringify({ 'gwd:general_graardor': config }));
             const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
 
@@ -192,7 +192,7 @@ describe('loadNpcConfigurations', () => {
             const failure = await loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref).catch(error => error);
             expect(failure).toBeInstanceOf(ModError);
             expect(failure.reasons.join(' | ')).toMatch(
-                /gwd names other:graardor in gwd:general_graardor's models and animations, but does not depend on other/,
+                /gwd names other:graardor in gwd:general_graardor's models, animations and transforms, but does not depend on other/,
             );
             write({ cache: { name: 'Graardor', models: ['gwd:nothing'] } });
             await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref)).rejects.toThrow(/names gwd:nothing, which is no model/);

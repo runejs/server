@@ -3,10 +3,10 @@ import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRule
 
 /**
  * The registries of the cache kinds a mod brings as raw files (MODS-PLAN.md 4.1): models, frame groups, framemaps,
- * sequences, and songs and jingles (archives 6 and 11). The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its
+ * sequences, songs and jingles (archives 6 and 11), and varbits and varps (config groups 14 and 16). The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its
  * namespace and numbered from the source's number where it is free, else the counter's next above the 435's.
  */
-export type CacheKind = 'models' | 'frames' | 'framemaps' | 'sequences' | 'songs' | 'jingles';
+export type CacheKind = 'models' | 'frames' | 'framemaps' | 'sequences' | 'songs' | 'jingles' | 'varbits' | 'varps';
 
 interface KindRules {
     /** What the 435 cache has: 0 to this, less one. */
@@ -25,6 +25,9 @@ export const CACHE_KINDS: Record<CacheKind, KindRules> = {
     // The game's songs and jingles are keyed by name (song-registry), so their prefixes name nothing a config uses
     songs: { native: 647, end: 65536, prefix: 'rs:song/' },
     jingles: { native: 234, end: 65536, prefix: 'rs:jingle/' },
+    // Config groups 14 and 16 (M6); the 435 client keeps 2000 varps
+    varbits: { native: 2866, end: 65536, prefix: 'rs:varbit/' },
+    varps: { native: 911, end: 2000, prefix: 'rs:varp/' },
 };
 
 const rules = (kind: CacheKind): RegistryRules<CacheKind> => ({

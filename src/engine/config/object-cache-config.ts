@@ -47,7 +47,8 @@ export interface ObjectCacheBlock {
     obstructs_ground?: true;
     hollow?: true;
     supports_items?: number;
-    transforms?: { varbit: number | null; varp: number | null; children: (string | null)[] };
+    /** The varbit or varp by number (a 435 one) or key (a mod's), null for neither. */
+    transforms?: { varbit: CacheRef | null; varp: CacheRef | null; children: (string | null)[] };
     ambient_sound?: { sound: number; distance: number };
     random_sounds?: { min_delay: number; max_delay: number; distance: number; sounds: number[] };
 }
@@ -163,8 +164,8 @@ export const objectDefinitionFromBlock = (
         hollow: block.hollow,
         supportsItems: block.supports_items,
         transforms: block.transforms && {
-            varbit: block.transforms.varbit ?? -1,
-            varp: block.transforms.varp ?? -1,
+            varbit: block.transforms.varbit === null ? -1 : ref('varbits', block.transforms.varbit, `${where}'s transforms`),
+            varp: block.transforms.varp === null ? -1 : ref('varps', block.transforms.varp, `${where}'s transforms`),
             children: block.transforms.children.map(child => (child === null ? -1 : childId(child))),
         },
         ambientSound: block.ambient_sound && { ...block.ambient_sound },

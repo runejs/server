@@ -3,6 +3,7 @@ import { basename, join, resolve } from 'path';
 import { z } from 'zod';
 import { rewriteFrameFramemap, rewriteSequenceFrames } from '@engine/cache/rewriters';
 import { type SequenceDefinition, decodeSequenceFile } from '@engine/cache/sequence-codec';
+import { rewriteVarbitVarp } from '@engine/cache/var-codec';
 import type { CacheKind, KindRegistry } from '@engine/config/kind-registries';
 import { type Mod, ModError } from '@engine/mods/manifest';
 import { type ModSquareFiles, type SquareName, readModSquares } from '@engine/mods/map-squares';
@@ -17,6 +18,7 @@ import { type ModSquareFiles, type SquareName, readModSquares } from '@engine/mo
  * - `music/<slug>.mid`, a song or jingle as a standard MIDI file, each listed in `music/songs.json` as
  *   `{ <slug>: { name, archive: 'song' | 'jingle' } }`;
  * - `maps/m<x>_<y>.dat` and `l<x>_<y>.dat`, a map square, unencrypted (map-squares);
+ * - `varbits/<slug>.dat` and `varps/<slug>.dat`, config groups 14 and 16's definitions (var-codec);
  * - `numbers.json`, `{ <kind>: { <slug>: <source number> } }`, the numbers its source gave them (the importer writes
  *   it): the registry keeps one where it is free, and the frames, sequences and squares name each other by them.
  */
@@ -26,6 +28,9 @@ export interface ModCacheFiles {
     framemaps: Map<string, Buffer>;
     frames: Map<string, Map<number, Buffer>>;
     sequences: Map<string, Buffer>;
+    /** Varbits and varps (config groups 14 and 16) in the 435's layout; a varbit names its varp by source number. */
+    varbits: Map<string, Buffer>;
+    varps: Map<string, Buffer>;
     music: Map<string, ModMusicFile>;
     /** Its map squares (map-squares), by `<x>_<y>`. */
     squares: Map<SquareName, ModSquareFiles>;
@@ -122,6 +127,8 @@ export const readModCacheFiles = (mod: Mod): ModCacheFiles | null => {
         framemaps: datFiles(join(dir, 'framemaps')),
         frames,
         sequences: datFiles(join(dir, 'sequences')),
+        varbits: datFiles(join(dir, 'varbits')),
+        varps: datFiles(join(dir, 'varps')),
         music: readMusic(join(dir, 'music'), mod.namespace),
         squares,
         overrides: mod.manifest.overrides ?? [],
@@ -135,6 +142,9 @@ export interface ModCacheGroups {
     framemaps: Map<number, Buffer>;
     frames: Map<number, Map<number, Buffer>>;
     sequences: Map<number, SequenceDefinition>;
+    /** Varbit and varp files at their registered ids, each varbit's varp renumbered with the varps. */
+    varbits: Map<number, Buffer>;
+    varps: Map<number, Buffer>;
     /** Every mod's map squares, their objects renumbered: placed after the objects load (config-handler). */
     squares: Map<SquareName, ModSquareFiles>;
     /** Every mod's songs and jingles, numbered in their archives' registries; the song registry carries them to the build. */
@@ -148,6 +158,8 @@ export const emptyModCacheGroups = (): ModCacheGroups => ({
     framemaps: new Map(),
     frames: new Map(),
     sequences: new Map(),
+    varbits: new Map(),
+    varps: new Map(),
     squares: new Map(),
     songs: [],
     bytes: {},
@@ -194,6 +206,16 @@ export const numberModCacheFiles = (mods: ModCacheFiles[], registries: Record<Ca
         for (const [slug, file] of mod.sequences) {
             const id = assign('sequences', slug);
             out.sequences.set(id, { ...rewriteSequenceFrames(decodeSequenceFile(id, file, 'newer'), frameGroup), gameId: id });
+            bytes += file.length;
+        }
+        const varp = moved('varps', mod.varps.keys());
+        for (const [slug, file] of mod.varps) {
+            out.varps.set(assign('varps', slug), file);
+            bytes += file.length;
+        }
+        for (const [slug, file] of mod.varbits) {
+            const id = assign('varbits', slug);
+            out.varbits.set(id, rewriteVarbitVarp(file, id, varp));
             bytes += file.length;
         }
         for (const [slug, { name, archive, path }] of mod.music) {

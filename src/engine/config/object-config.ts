@@ -68,9 +68,16 @@ export async function loadObjectConfigurations(
                 problems.push(named);
             }
         }
-        const { models, typed_models, animation } = config.cache;
-        for (const named of mod ? refKeys([...(models ?? []), ...(typed_models ?? []).map(([model]) => model), animation]) : []) {
-            const problem = namedKeyProblem(mod!, named, `${key}'s models and animation`);
+        const { models, typed_models, animation, transforms } = config.cache;
+        const refs = [
+            ...(models ?? []),
+            ...(typed_models ?? []).map(([model]) => model),
+            animation,
+            transforms?.varbit ?? undefined,
+            transforms?.varp ?? undefined,
+        ];
+        for (const named of mod ? refKeys(refs) : []) {
+            const problem = namedKeyProblem(mod!, named, `${key}'s models, animation and transforms`);
             if (problem) {
                 problems.push(problem);
             }

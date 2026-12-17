@@ -12,6 +12,8 @@ import { decodeNpcFile } from './npc-codec';
 import { ObjectDefinition, decodeObjectFile } from './object-codec';
 import { SequenceDefinition, decodeSequenceFile } from './sequence-codec';
 import { KindRegistry } from '@engine/config/kind-registries';
+import { emptyModCacheGroups } from '@engine/mods/cache-files';
+import { decodeVarbitFile, encodeVarbitFile, encodeVarpFile } from './var-codec';
 import { ObjectRegistry } from '@engine/config/object-registry';
 import { loadNpcConfigurations } from '@engine/config/npc-config';
 import { NpcRegistry } from '@engine/config/npc-registry';
@@ -303,6 +305,8 @@ describeWithCache('buildCache', () => {
                     ],
                 ]),
                 sequences: new Map([[7016, walk]]),
+                varbits: new Map(),
+                varps: new Map(),
                 songs: [],
                 squares: new Map(),
                 bytes: { gwd: 10 },
@@ -360,6 +364,8 @@ describeWithCache('buildCache', () => {
                 framemaps: new Map(),
                 frames: new Map(),
                 sequences: new Map([[5108, walk]]),
+                varbits: new Map(),
+                varps: new Map(),
                 songs: [],
                 squares: new Map(),
                 bytes: {},
@@ -397,6 +403,8 @@ describeWithCache('buildCache', () => {
                 framemaps: new Map(),
                 frames: new Map(),
                 sequences: new Map(),
+                varbits: new Map(),
+                varps: new Map(),
                 songs: [],
                 squares,
                 bytes: {},
@@ -420,6 +428,44 @@ describeWithCache('buildCache', () => {
             const store = Js5Store.open(dir);
             expect(store.groupFiles(5, idOf(after, 'm30_30')!).get(0)).toEqual(Buffer.from('new terrain'));
             expect(store.groupFiles(5, idOf(after, 'm50_50')!).get(0)).toEqual(Buffer.from('replaced terrain'));
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("adds a mod's varbits and varps to config groups 14 and 16, the 435's byte for byte, and moves their versions", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-vars-'));
+        try {
+            const sequences = new KindRegistry(
+                'sequences',
+                JSON.parse(readFileSync(resolve('data/config/registry/sequences.json'), 'utf8')),
+            );
+            const varbits = new KindRegistry('varbits', JSON.parse(readFileSync(resolve('data/config/registry/varbits.json'), 'utf8')));
+            const varps = new KindRegistry('varps', JSON.parse(readFileSync(resolve('data/config/registry/varps.json'), 'utf8')));
+            const groups = {
+                ...emptyModCacheGroups(),
+                varbits: new Map([[2866, encodeVarbitFile({ gameId: 2866, varp: 911, lowBit: 0, highBit: 7 })]]),
+                varps: new Map([[911, encodeVarpFile({ gameId: 911 })]]),
+            };
+            buildCache({
+                sourceCacheDir: cacheDir,
+                builtCacheDir: dir,
+                items,
+                registry: new ItemRegistry(registry.toJSON()),
+                modCache: { groups, sequences, sequenceFormat: '435', varbits, varps },
+            });
+            const built = Js5Store.open(dir);
+            const source = Js5Store.open(cacheDir);
+            for (const [group, added] of [
+                [14, 2866],
+                [16, 911],
+            ]) {
+                const files = built.groupFiles(2, group);
+                expect(files.size).toBe(added + 1);
+                expect([...source.groupFiles(2, group)].filter(([id, file]) => !file.equals(files.get(id)!))).toEqual([]);
+            }
+            expect(decodeVarbitFile(2866, built.groupFiles(2, 14).get(2866)!)).toMatchObject({ varp: 911, highBit: 7 });
+            expect([varbits.versions.varbits, varps.versions.varps]).toEqual([57, 37]);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

@@ -267,6 +267,8 @@ const namedRefKeys = (config: NpcServerConfig): string[] => {
         ...(config.cache?.models ?? []),
         ...(config.cache?.head_models ?? []),
         ...Object.values(config.cache?.animations ?? {}),
+        config.cache?.transforms?.varbit ?? undefined,
+        config.cache?.transforms?.varp ?? undefined,
         ...[animations.attack ?? []].flat(),
         animations.defend,
         animations.death,
@@ -442,7 +444,7 @@ export async function loadNpcConfigurations(
     // A mod names only models and sequences it can see: its own, rs and its dependencies'.
     for (const { key, config, mod } of entries) {
         for (const named of mod ? namedRefKeys(config) : []) {
-            const problem = namedKeyProblem(mod!, named, `${key}'s models and animations`);
+            const problem = namedKeyProblem(mod!, named, `${key}'s models, animations and transforms`);
             if (problem) {
                 problems.push(problem);
             }

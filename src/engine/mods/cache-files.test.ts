@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { frameFramemap } from '@engine/cache/rewriters';
+import { decodeVarbitFile, encodeVarbitFile, encodeVarpFile } from '@engine/cache/var-codec';
 import { SequenceDefinition, encodeSequenceFile } from '@engine/cache/sequence-codec';
 import { type CacheKind, KindRegistry } from '@engine/config/kind-registries';
 import { numberModCacheFiles, readModCacheFiles } from './cache-files';
@@ -17,6 +18,8 @@ describe("a mod's raw cache files", () => {
         sequences: new KindRegistry('sequences'),
         songs: new KindRegistry('songs'),
         jingles: new KindRegistry('jingles'),
+        varbits: new KindRegistry('varbits'),
+        varps: new KindRegistry('varps'),
     });
 
     beforeEach(() => {
@@ -98,5 +101,27 @@ describe("a mod's raw cache files", () => {
         ]);
         writeFileSync(join(music, 'stray.mid'), Buffer.from('MThd'));
         expect(() => readModCacheFiles(mod())).toThrow(ModError);
+    });
+
+    it('number its varps first, and its varbits after with their varp renumbered when it moved', () => {
+        const cache = join(dir, 'gwd', 'cache');
+        mkdirSync(join(cache, 'varps'), { recursive: true });
+        mkdirSync(join(cache, 'varbits'), { recursive: true });
+        writeFileSync(join(cache, 'varps', 'kill_count.dat'), encodeVarpFile({ gameId: 0 }));
+        // Source varp 900 is one of the 435's (it has 911), so it moves; the varbit names it by 900
+        writeFileSync(join(cache, 'varbits', 'bandos_kills.dat'), encodeVarbitFile({ gameId: 0, varp: 900, lowBit: 0, highBit: 7 }));
+        writeFileSync(join(cache, 'varbits', 'ours.dat'), encodeVarbitFile({ gameId: 0, varp: 12, lowBit: 0, highBit: 1 }));
+        const numbers = JSON.parse(readFileSync(join(cache, 'numbers.json'), 'utf8'));
+        writeFileSync(
+            join(cache, 'numbers.json'),
+            JSON.stringify({ ...numbers, varps: { kill_count: 900 }, varbits: { bandos_kills: 3500 } }),
+        );
+        const kinds = registries();
+        const numbered = numberModCacheFiles([readModCacheFiles(mod())!], kinds);
+        expect([...numbered.varps.keys()]).toEqual([911]);
+        expect(decodeVarbitFile(3500, numbered.varbits.get(3500)!)).toMatchObject({ varp: 911, lowBit: 0, highBit: 7 });
+        // A varbit on a varp the mod does not bring keeps it: that varp is the 435's
+        const ours = kinds.varbits.idOf('gwd:ours')!;
+        expect(decodeVarbitFile(ours, numbered.varbits.get(ours)!)).toMatchObject({ varp: 12 });
     });
 });

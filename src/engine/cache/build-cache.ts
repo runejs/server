@@ -52,7 +52,14 @@ export interface BuildCacheOptions {
      * holds it whole (no frame sounds, at most 255 frames: nothing is converted down); 'newer', with the client release
      * that reads it, re-encodes the 435's and adds the mods' as they are.
      */
-    modCache?: { groups: ModCacheGroups; sequences: KindRegistry; sequenceFormat: SequenceFormat };
+    modCache?: {
+        groups: ModCacheGroups;
+        sequences: KindRegistry;
+        sequenceFormat: SequenceFormat;
+        /** Config groups 14 and 16's versions, needed when a mod brings varbits or varps. */
+        varbits?: KindRegistry;
+        varps?: KindRegistry;
+    };
 }
 
 export interface BuiltSong {
@@ -99,6 +106,8 @@ const NPC_INDEX = 2;
 const NPC_GROUP = 9;
 const OBJECT_GROUP = 6;
 const SEQUENCE_GROUP = 12;
+const VARBIT_GROUP = 14;
+const VARP_GROUP = 16;
 const FRAME_INDEX = 0;
 const FRAMEMAP_INDEX = 1;
 const MODEL_INDEX = 7;
@@ -268,6 +277,16 @@ export const encodeSequenceGroup = (
 };
 
 /**
+ * A config group with mods' files added: the source cache's files byte for byte, each mod's at its registered id, an
+ * id neither has an empty definition (a lone 0, which the client reads as one with nothing set).
+ */
+export const encodeAppendedGroup = (nativeFiles: Map<number, Buffer>, modFiles: Map<number, Buffer>): { files: Buffer[]; hash: string } => {
+    const end = Math.max(nativeFiles.size, ...[...modFiles.keys()].map(id => id + 1));
+    const files = Array.from({ length: end }, (_, id) => modFiles.get(id) ?? nativeFiles.get(id) ?? Buffer.from([0]));
+    return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
+};
+
+/**
  * A mod's map squares into archive 5, which the client asks for by name: a 435 square's two groups are replaced where
  * they are, keeping their ids; a new square's take the next free ids, in the squares' order, so a build is repeatable.
  * Unencrypted: the server sends zero keys for a mod's square, and the client then reads it plain.
@@ -310,6 +329,8 @@ const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefin
         !groups.frames.size &&
         !groups.sequences.size &&
         !groups.squares.size &&
+        !groups.varbits.size &&
+        !groups.varps.size &&
         sequenceFormat === '435'
     ) {
         return undefined;
@@ -321,6 +342,8 @@ const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefin
     for (const [id, frames] of ordered(groups.frames))
         for (const [file, frame] of ordered(frames)) digest.update(`f${id}/${file}:`).update(frame);
     for (const [id, sequence] of ordered(groups.sequences)) digest.update(`s${id}:`).update(encodeSequenceFile(sequence, 'newer'));
+    for (const [id, varbit] of ordered(groups.varbits)) digest.update(`vb${id}:`).update(varbit);
+    for (const [id, varp] of ordered(groups.varps)) digest.update(`vp${id}:`).update(varp);
     for (const [square, { map, locs }] of [...groups.squares].sort(([a], [b]) => a.localeCompare(b))) {
         digest.update(`m${square}:`).update(map).update(`l${square}:`).update(locs);
     }
@@ -392,6 +415,19 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
                   options.modCache.sequenceFormat,
               )
             : undefined;
+    // Config groups 14 and 16 when a mod brings varbits or varps, each with its version in its kind's registry
+    const varGroups = (['varbits', 'varps'] as const).flatMap(kind => {
+        const modFiles = options.modCache?.groups[kind];
+        if (!modFiles?.size) {
+            return [];
+        }
+        const registry = options.modCache![kind];
+        if (!registry) {
+            throw new Error(`A mod brings ${kind}, but the build was given no ${kind} registry for the group's version.`);
+        }
+        const group = kind === 'varbits' ? VARBIT_GROUP : VARP_GROUP;
+        return [{ kind, group, registry, ...encodeAppendedGroup(Js5Store.open(options.sourceCacheDir).groupFiles(2, group), modFiles) }];
+    });
     const stamp = readBuildStamp(builtCacheDir);
     if (
         stamp &&
@@ -404,6 +440,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         stamp.objects === objectGroup?.hash &&
         stamp.modCache === modCacheHash &&
         (!sequenceGroup || options.modCache!.sequences.hash.sequences === sequenceGroup.hash) &&
+        varGroups.every(({ kind, registry, hash: groupHash }) => registry.hash[kind] === groupHash) &&
         (!objectGroup || options.objects!.registry.hash.objects === objectGroup.hash)
     ) {
         return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
@@ -430,6 +467,14 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     }
     if (sequenceGroup) {
         store.replaceGroup(NPC_INDEX, SEQUENCE_GROUP, sequenceGroup.files, sequenceVersion!, 1);
+    }
+    for (const varGroup of varGroups) {
+        const { kind, group, registry: varRegistry, files: groupFiles, hash: groupHash } = varGroup;
+        const varVersion = groupVersion(`${kind} group`, varRegistry, kind, groupHash, `data/config/registry/${kind}.json`);
+        store.replaceGroup(NPC_INDEX, group, groupFiles, varVersion, 1);
+        if (varRegistry.hash[kind] !== groupHash) {
+            varRegistry.setBuild(kind, varVersion, groupHash);
+        }
     }
     // A mod's models, framemaps and frame groups are groups of their own; the CRC tells a client one changed.
     const modGroups = options.modCache?.groups;

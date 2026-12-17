@@ -39,7 +39,8 @@ export interface NpcCacheBlock {
     /** False: cannot be clicked. */
     clickable?: false;
     /** What it turns into for a player: by a varbit or a varp (null for neither), the NPC by key at each value. */
-    transforms?: { varbit: number | null; varp: number | null; children: (string | null)[] };
+    /** The varbit or varp by number (a 435 one) or key (a mod's), null for neither. */
+    transforms?: { varbit: CacheRef | null; varp: CacheRef | null; children: (string | null)[] };
 }
 
 const definedEntries = <T extends object>(object: T): T =>
@@ -133,8 +134,8 @@ export const npcDefinitionFromBlock = (
         renderPriority: block.render_priority === true ? true : undefined,
         unclickable: block.clickable === false ? true : undefined,
         transforms: block.transforms && {
-            varbit: block.transforms.varbit ?? -1,
-            varp: block.transforms.varp ?? -1,
+            varbit: block.transforms.varbit === null ? -1 : ref('varbits', block.transforms.varbit, `${where}'s transforms`),
+            varp: block.transforms.varp === null ? -1 : ref('varps', block.transforms.varp, `${where}'s transforms`),
             children: block.transforms.children.map(child => {
                 if (child === null) {
                     return -1;
