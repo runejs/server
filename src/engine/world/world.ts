@@ -635,9 +635,30 @@ export class World {
         await lastValueFrom(this.tickComplete.asObservable().pipe(take(count)));
     }
 
+    /** The NPCs waiting out their respawn time, for respawnNow. */
+    private readonly pendingRespawns = new Set<Npc>();
+
     public async scheduleNpcRespawn(npc: Npc): Promise<boolean> {
+        this.pendingRespawns.add(npc);
         await schedule(findNpc(npc.id)?.respawnTime ?? DEFAULT_NPC_RESPAWN_TICKS);
+        // Brought back early by respawnNow: not a second time
+        if (!this.pendingRespawns.delete(npc)) {
+            return false;
+        }
         return await this.registerNpc(npc);
+    }
+
+    /**
+     * Brings back now every NPC waiting out its respawn time that `which` picks, as its respawn would (a boss's
+     * bodyguards, back with him); their own respawns then do nothing. Returns those brought back.
+     */
+    public async respawnNow(which: (npc: Npc) => boolean): Promise<Npc[]> {
+        const due = [...this.pendingRespawns].filter(which);
+        for (const npc of due) {
+            this.pendingRespawns.delete(npc);
+            await this.registerNpc(npc);
+        }
+        return due;
     }
 
     /**
