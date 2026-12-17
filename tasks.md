@@ -52,3 +52,11 @@ what a player notices first. Each task lists the evidence, the cause where known
       would replace it server-side only (no client release). Until then the client's kit fill (rune-js-music, next
       client release) borrows them from the same font's kit 9. Its guitars (29/30) sound like a frog; a real
       distorted guitar would come from a mod overlay (MUSIC-PLAN.md, Future). Keep the font out of git.
+
+## Mods
+
+- [ ] **Backlog: real file formats for mods' cache data.** Mods store Jagex's binary kinds as `.dat` (models,
+      framemaps, frames, sequences, maps later); songs are already standard `.mid`. Not a priority. Later, look at
+      each kind: some may map to an existing format (e.g. a model to a standard 3D format, with a converter in the
+      importer), some may be custom config files (JSON like item and NPC configs), and some may need their own tool to
+      convert to and from. Don't invent extensions in the meantime (the operator, 2026-12-17).
