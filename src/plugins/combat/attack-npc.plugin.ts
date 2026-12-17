@@ -3,6 +3,8 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
+import { attackRefused } from './core/attack-rules';
+import { isAutocasting } from './core/autocast';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
 import { npcDetailsOf } from './core/npc-details';
@@ -13,7 +15,7 @@ import { playerStrategy } from './core/strategies/player';
  * The Attack option on an NPC: the player fights it with whatever they wield.
  */
 const attack: npcInteractionActionHandler = ({ player, npc }) => {
-    if (mayAttackNpc(player, npc)) {
+    if (!attackRefused(player, npc, isAutocasting(player) ? 'magic' : 'other') && mayAttackNpc(player, npc)) {
         startCombat(player, npc, playerStrategy(player));
     }
 };
@@ -29,6 +31,9 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     // A creature that only one weapon can touch is not fought back without it
     const requirement = isNpc(source) ? npcDetailsOf(source)?.combat?.attackRequires : undefined;
     if (requirement && !wieldsRequiredWeapon(player, requirement)) {
+        return;
+    }
+    if (attackRefused(player, source, isAutocasting(player) ? 'magic' : 'other', true)) {
         return;
     }
     // The flinch: a player hit while their timer is up swings back after half their weapon's rate

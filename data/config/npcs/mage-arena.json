@@ -1,0 +1,77 @@
+{
+    "presets": {
+        "rs:kolodion_form": {
+            "killable": true,
+            "respawn_time": 0,
+            "combat": {
+                "type": "magic",
+                "attack_type": "magic",
+                "attack_range": 5,
+                "max_range": 10,
+                "ignores_tolerance": true,
+                "attacks": [
+                    { "type": "magic", "spell": "rs:saradomin_strike", "weight": 1 },
+                    { "type": "magic", "spell": "rs:claws_of_guthix", "weight": 1 },
+                    { "type": "magic", "spell": "rs:flames_of_zamorak", "weight": 1 }
+                ]
+            },
+            "offensive_stats": {
+                "speed": 5
+            }
+        }
+    },
+    "rs:kolodion_human": {
+        "as": "rs:kolodion:907",
+        "extends": "rs:kolodion_form",
+        "combat": {
+            "attack_range": 3,
+            "max_range": 7
+        },
+        "skills": { "hitpoints": 3, "attack": 15, "strength": 10, "defence": 20, "magic": 15 },
+        "animations": { "attack": 811, "defend": 425 }
+    },
+    "rs:kolodion_ogre": {
+        "as": "rs:kolodion:908",
+        "extends": "rs:kolodion_form",
+        "combat": {
+            "sounds": { "defend": 451 }
+        },
+        "skills": { "hitpoints": 65, "attack": 55, "strength": 70, "defence": 72, "magic": 50 },
+        "animations": { "attack": 132, "defend": 129 }
+    },
+    "rs:kolodion_spider": {
+        "as": "rs:kolodion:909",
+        "extends": "rs:kolodion_form",
+        "combat": {
+            "sounds": { "defend": 539 },
+            "attacks": [
+                { "type": "magic", "spell": "rs:claws_of_guthix", "weight": 1 },
+                { "type": "magic", "spell": "rs:flames_of_zamorak", "weight": 1 }
+            ]
+        },
+        "skills": { "hitpoints": 78, "attack": 69, "strength": 78, "defence": 47, "magic": 70 },
+        "animations": { "attack": 147, "defend": 144 }
+    },
+    "rs:kolodion_ethereal": {
+        "as": "rs:kolodion:910",
+        "extends": "rs:kolodion_form",
+        "combat": {
+            "sounds": { "defend": 664 },
+            "attacks": [
+                { "type": "magic", "spell": "rs:saradomin_strike", "weight": 1 },
+                { "type": "magic", "spell": "rs:claws_of_guthix", "weight": 1 }
+            ]
+        },
+        "skills": { "hitpoints": 78, "attack": 28, "strength": 23, "defence": 58, "magic": 30 },
+        "animations": { "attack": 812, "defend": 389 }
+    },
+    "rs:kolodion_demon": {
+        "as": "rs:kolodion:911",
+        "extends": "rs:kolodion_form",
+        "combat": {
+            "sounds": { "defend": 399 }
+        },
+        "skills": { "hitpoints": 107, "attack": 85, "strength": 98, "defence": 105, "magic": 80 },
+        "animations": { "attack": 69, "defend": 65 }
+    }
+}

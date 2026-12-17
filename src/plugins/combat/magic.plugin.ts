@@ -1,6 +1,7 @@
 import type { magiconnpcActionHandler } from '@engine/action/pipe/magic-on-npc.action';
 import type { magicOnPlayerActionHandler } from '@engine/action/pipe/magic-on-player.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { attackRefused } from './core/attack-rules';
 import { startCombat } from './core/combat-loop';
 import { npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc } from './core/npc-rules';
@@ -20,7 +21,7 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
         return;
     }
     // A spell for players alone is not cast on an NPC (what the game said to the attempt is not known)
-    if (spell.playersOnly || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
+    if (spell.playersOnly || attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
         return;
     }
     if (spell.undeadOnly && !npcDetailsOf(npc)?.combat?.undead) {
@@ -35,7 +36,13 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
  */
 const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetId, buttonId }) => {
     const spell = spellByButton(buttonId, widgetId);
-    if (!spell || (spell.book ?? 'standard') !== spellbookOf(player) || !canCast(player, spell) || !canAttackPlayer(player, otherPlayer)) {
+    if (
+        !spell ||
+        (spell.book ?? 'standard') !== spellbookOf(player) ||
+        attackRefused(player, otherPlayer, 'magic') ||
+        !canCast(player, spell) ||
+        !canAttackPlayer(player, otherPlayer)
+    ) {
         return;
     }
     // One already blocked takes no other block until theirs wears off, so none is cast (the game's words to the caster
