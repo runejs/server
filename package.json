@@ -17,7 +17,7 @@
         "update": "npm run start:update",
         "infra": "npm run start:infra",
         "standalone": "npm run start:standalone",
-        "build": "rimraf dist && swc ./src -d dist --strip-leading-paths && node dist/tools/mods-build.js",
+        "build": "rimraf dist && swc ./src -d dist --strip-leading-paths && node dist/tools/mods-remote/cli.js fetch && node dist/tools/mods-build.js",
         "build:mods": "node dist/tools/mods-build.js",
         "build:watch": "swc ./src -d dist -w --strip-leading-paths",
         "lint": "biome lint",

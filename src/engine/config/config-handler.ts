@@ -50,7 +50,13 @@ import type { Quest } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
 import { modSources, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { type Mod, ModError, loadMods } from '@engine/mods/manifest';
-import { DEFAULT_MODS_CACHE_DIR, locateMods, parseModsConfig } from '@engine/mods/sources';
+import {
+    DEFAULT_MODS_CACHE_DIR,
+    DEFAULT_MODS_LOCK_PATH,
+    locateMods,
+    parseModsConfig,
+    readModsLock,
+} from '@engine/mods/sources';
 import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
 import { MusicPlaces, MusicPlacesFileSchema, loadMusicPlaces } from '@engine/world/sound/music-places';
 import { JingleEvents, JinglesFileSchema, namedGameJingles } from '@engine/world/sound/jingles';
@@ -386,9 +392,17 @@ export async function loadGameConfigurations(): Promise<void> {
     // Remote mods (docs/MODS.md#remote-mods) are fetched at build time; here their checkouts are only found and
     // checked against the lock
     const modsDir = serverConfig?.modsDir || DEFAULT_MODS_DIR;
-    const located = locateMods(parseModsConfig(serverConfig?.mods), modsDir, serverConfig?.modsCacheDir || DEFAULT_MODS_CACHE_DIR);
-    if (located.problems.length) {
-        throw new ModError(located.problems);
+    const lock = readModsLock(serverConfig?.modsLockPath ?? DEFAULT_MODS_LOCK_PATH);
+    const located = locateMods(
+        parseModsConfig(serverConfig?.mods, lock.remote),
+        modsDir,
+        serverConfig?.modsCacheDir || DEFAULT_MODS_CACHE_DIR,
+    );
+    if (lock.problems.length || located.problems.length) {
+        throw new ModError([...lock.problems, ...located.problems]);
+    }
+    for (const { namespace, why } of located.leftOut) {
+        logger.warn(`The mod ${namespace} is left out: ${why}.`);
     }
     activeMods = loadMods(
         modsDir,

@@ -187,6 +187,8 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         ...(options.modsDir ? { modsDir: resolve(options.modsDir) } : {}),
         ...(options.mods ? { mods: options.mods } : {}),
         ...(options.modsCacheDir ? { modsCacheDir: resolve(options.modsCacheDir) } : {}),
+        // A world with mods of its own is another server: the checkout's committed lock of git mods is not its
+        modsLockPath: options.modsDir ? '' : join(SERVER_ROOT, 'mods.lock.json'),
         ...(options.soundbankPath ? { soundbankPath: resolve(options.soundbankPath) } : {}),
         ...(options.sequenceFormat ? { sequenceFormat: options.sequenceFormat } : {}),
     };

@@ -81,32 +81,78 @@ export type ModsConfig = z.infer<typeof ModsConfigSchema>;
 
 /** The mods the server config enables, and where each comes from, or why the config is wrong. */
 export interface ModSources {
-    /** The namespaces that load; unset when the config names none (every local folder loads). */
+    /** The namespaces that load; unset when the config names none (every local folder and every locked mod loads). */
     enabled?: string[];
     /** The remote mods, by namespace. */
     remote: Record<string, RemoteMod>;
+    /**
+     * Remote mods that load only because the committed lock names them and the config names no mods: one that is not
+     * fetched is left out, saying so, rather than stopping the server.
+     */
+    byDefault: string[];
     problems: string[];
 }
 
-/** Reads the server config's `mods`, every problem at once. */
-export const parseModsConfig = (raw: unknown): ModSources => {
-    if (raw === undefined) {
+/** Where the committed lock is when the server config names no `modsLockPath`: the repository's root. */
+export const DEFAULT_MODS_LOCK_PATH = 'mods.lock.json';
+
+export const ModsLockSchema = z
+    .object({
+        mods: z.record(
+            z.string().refine(isModNamespace, { message: 'a mod namespace' }),
+            RemoteModSchema.omit({ 'local-override': true }).strict(),
+        ),
+    })
+    .strict();
+
+/**
+ * The committed lock (`mods.lock.json`, as a package-lock is to a package.json): the git mods a server loads when its
+ * config names no mods, each pinned to a commit, and the ones a config's list of namespaces can pick by name. None
+ * when there is no file, or for an empty path.
+ */
+export const readModsLock = (path: string): { remote: Record<string, RemoteMod>; problems: string[] } => {
+    if (!path || !existsSync(path)) {
         return { remote: {}, problems: [] };
+    }
+    let raw: unknown;
+    try {
+        raw = JSON.parse(readFileSync(path, 'utf8'));
+    } catch (error) {
+        return { remote: {}, problems: [`${path} is not JSON: ${(error as Error).message}`] };
+    }
+    const parsed = ModsLockSchema.safeParse(raw);
+    if (!parsed.success) {
+        return { remote: {}, problems: parsed.error.issues.map(issue => `${path} ${issue.path.join('.') || '(root)'}: ${issue.message}`) };
+    }
+    return { remote: parsed.data.mods, problems: [] };
+};
+
+/**
+ * Reads the server config's `mods`, every problem at once, against the committed lock's mods:
+ * - no `mods`: every local folder, and every mod the lock pins;
+ * - a list of namespaces: those, each a local folder or, when the lock pins it, the lock's commit;
+ * - a map: exactly its entries, `"local"` or a git dependency; the lock is not read.
+ */
+export const parseModsConfig = (raw: unknown, lock: Record<string, RemoteMod> = {}): ModSources => {
+    if (raw === undefined) {
+        return { remote: { ...lock }, byDefault: Object.keys(lock), problems: [] };
     }
     // By shape first, so a problem names the entry it is in rather than the whole list
     const parsed = Array.isArray(raw) ? LocalModsSchema.safeParse(raw) : ModsMapSchema.safeParse(raw);
     if (!parsed.success) {
         return {
             remote: {},
+            byDefault: [],
             problems: parsed.error.issues.map(issue => `the server config's mods.${issue.path.join('.') || '(root)'}: ${issue.message}`),
         };
     }
     const mods = parsed.data;
     if (Array.isArray(mods)) {
-        return { enabled: mods, remote: {}, problems: [] };
+        const remote = Object.fromEntries(mods.filter(namespace => namespace in lock).map(namespace => [namespace, lock[namespace]]));
+        return { enabled: mods, remote, byDefault: [], problems: [] };
     }
     const remote = Object.fromEntries(Object.entries(mods).filter((entry): entry is [string, RemoteMod] => entry[1] !== 'local'));
-    return { enabled: Object.keys(mods), remote, problems: [] };
+    return { enabled: Object.keys(mods), remote, byDefault: [], problems: [] };
 };
 
 /** Where a remote mod's commit is fetched to. */
@@ -138,6 +184,8 @@ export interface LocatedMods {
     enabled?: string[];
     /** Remote mods' folders, by namespace: fetched checkouts, or the local folder of a development override. */
     dirs: Record<string, string>;
+    /** Mods the lock names by default that are not fetched: left out, and why. */
+    leftOut: { namespace: string; why: string }[];
     problems: string[];
 }
 
@@ -148,6 +196,7 @@ export interface LocatedMods {
 export const locateMods = (sources: ModSources, modsDir: string, modsCacheDir: string): LocatedMods => {
     const problems = [...sources.problems];
     const dirs: Record<string, string> = {};
+    const leftOut: LocatedMods['leftOut'] = [];
     for (const [namespace, remote] of Object.entries(sources.remote)) {
         const local = join(modsDir, namespace);
         if (remote['local-override']) {
@@ -165,7 +214,9 @@ export const locateMods = (sources: ModSources, modsDir: string, modsCacheDir: s
         }
         const dir = fetchedModDir(modsCacheDir, namespace, remote.commit);
         const head = checkoutHead(dir);
-        if (head === null) {
+        if (head === null && sources.byDefault.includes(namespace)) {
+            leftOut.push({ namespace, why: `${remote.commit} from ${remote.git} is not fetched to ${dir}: run npm run mods:fetch` });
+        } else if (head === null) {
             problems.push(`${namespace} ${remote.commit} from ${remote.git} is not fetched to ${dir}: run npm run mods:fetch`);
         } else if (head !== remote.commit) {
             problems.push(`${namespace}: ${dir} holds ${head}, not the locked ${remote.commit}: remove it and run npm run mods:fetch`);
@@ -178,5 +229,5 @@ export const locateMods = (sources: ModSources, modsDir: string, modsCacheDir: s
             }
         }
     }
-    return { enabled: sources.enabled, dirs, problems };
+    return { enabled: sources.enabled, dirs, leftOut, problems };
 };

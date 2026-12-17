@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { checkoutHead, fetchedModDir, isInsideRepository, locateMods, parseModsConfig, urlHasCredentials } from './sources';
+import { checkoutHead, fetchedModDir, isInsideRepository, locateMods, parseModsConfig, readModsLock, urlHasCredentials } from './sources';
 
 const COMMIT = 'a'.repeat(40);
 const OTHER = 'b'.repeat(40);
@@ -9,11 +9,11 @@ const OTHER = 'b'.repeat(40);
 describe('the server config’s mods', () => {
     describe('read', () => {
         it('takes no mods list as every local folder', () => {
-            expect(parseModsConfig(undefined)).toEqual({ remote: {}, problems: [] });
+            expect(parseModsConfig(undefined)).toEqual({ remote: {}, byDefault: [], problems: [] });
         });
 
         it('keeps today’s list of namespaces, every one local', () => {
-            expect(parseModsConfig(['promises', 'gwd'])).toEqual({ enabled: ['promises', 'gwd'], remote: {}, problems: [] });
+            expect(parseModsConfig(['promises', 'gwd'])).toEqual({ enabled: ['promises', 'gwd'], remote: {}, byDefault: [], problems: [] });
         });
 
         it('takes a map of namespaces to local folders and git dependencies', () => {
@@ -21,6 +21,7 @@ describe('the server config’s mods', () => {
             expect(parseModsConfig({ promises: 'local', pack: remote })).toEqual({
                 enabled: ['promises', 'pack'],
                 remote: { pack: remote },
+                byDefault: [],
                 problems: [],
             });
         });
@@ -113,7 +114,7 @@ describe('the server config’s mods', () => {
 
         it('finds a fetched checkout at its locked commit', () => {
             const dir = fetched('pack', COMMIT);
-            expect(locateMods(remote(), modsDir, cacheDir)).toEqual({ enabled: ['pack'], dirs: { pack: dir }, problems: [] });
+            expect(locateMods(remote(), modsDir, cacheDir)).toEqual({ enabled: ['pack'], dirs: { pack: dir }, leftOut: [], problems: [] });
         });
 
         it('loads a mod from its folder inside the checkout', () => {
@@ -157,12 +158,83 @@ describe('the server config’s mods', () => {
             expect(locateMods(remote({ 'local-override': true }), modsDir, cacheDir)).toEqual({
                 enabled: ['pack'],
                 dirs: {},
+                leftOut: [],
                 problems: [],
             });
         });
 
         it('refuses a development override with no folder to load', () => {
             expect(locateMods(remote({ 'local-override': true }), modsDir, cacheDir).problems.join(' ')).toMatch(/no .* to load instead/);
+        });
+    });
+
+    describe('with the committed lock', () => {
+        let root: string;
+        let modsDir: string;
+        let cacheDir: string;
+        const gwd = { git: 'https://example.com/gwd.git', ref: 'main', commit: COMMIT };
+
+        beforeEach(() => {
+            root = mkdtempSync(join(tmpdir(), 'runejs-mod-lock-'));
+            modsDir = join(root, 'mods');
+            cacheDir = join(root, 'cache');
+            mkdirSync(join(modsDir, 'promises'), { recursive: true });
+        });
+
+        afterEach(() => {
+            rmSync(root, { recursive: true, force: true });
+        });
+
+        it('reads the lock, and no file as no lock', () => {
+            const path = join(root, 'mods.lock.json');
+            writeFileSync(path, JSON.stringify({ mods: { gwd } }));
+            expect(readModsLock(path)).toEqual({ remote: { gwd }, problems: [] });
+            expect(readModsLock(join(root, 'none.json'))).toEqual({ remote: {}, problems: [] });
+            expect(readModsLock('')).toEqual({ remote: {}, problems: [] });
+        });
+
+        it('refuses a lock entry that is not a lock: a short sha, or a development override', () => {
+            const path = join(root, 'mods.lock.json');
+            writeFileSync(path, JSON.stringify({ mods: { gwd: { ...gwd, commit: 'abc1234' } } }));
+            expect(readModsLock(path).problems.join(' ')).toMatch(/mods\.gwd\.commit/);
+            writeFileSync(path, JSON.stringify({ mods: { gwd: { ...gwd, 'local-override': true } } }));
+            expect(readModsLock(path).problems).not.toEqual([]);
+        });
+
+        it('loads every locked mod when the config names no mods, beside every local folder', () => {
+            expect(parseModsConfig(undefined, { gwd })).toEqual({ remote: { gwd }, byDefault: ['gwd'], problems: [] });
+        });
+
+        it('lets a list of namespaces pick from the lock by name, and leaves the rest out', () => {
+            expect(parseModsConfig(['promises'], { gwd })).toEqual({ enabled: ['promises'], remote: {}, byDefault: [], problems: [] });
+            expect(parseModsConfig(['promises', 'gwd'], { gwd })).toEqual({
+                enabled: ['promises', 'gwd'],
+                remote: { gwd },
+                byDefault: [],
+                problems: [],
+            });
+        });
+
+        it('lets a map override the lock entirely', () => {
+            const other = { git: 'https://example.com/fork.git', commit: 'b'.repeat(40) };
+            expect(parseModsConfig({ promises: 'local', gwd: other }, { gwd }).remote).toEqual({ gwd: other });
+            expect(parseModsConfig({ promises: 'local' }, { gwd }).remote).toEqual({});
+        });
+
+        it('leaves out a locked mod the config does not name that is not fetched, rather than stop the server', () => {
+            const located = locateMods(parseModsConfig(undefined, { gwd }), modsDir, cacheDir);
+            expect(located.problems).toEqual([]);
+            expect(located.dirs).toEqual({});
+            expect(located.leftOut.map(({ namespace }) => namespace)).toEqual(['gwd']);
+        });
+
+        it('stops the server for a locked mod the config names that is not fetched', () => {
+            expect(locateMods(parseModsConfig(['gwd'], { gwd }), modsDir, cacheDir).problems.join(' ')).toMatch(/not fetched/);
+        });
+
+        it('refuses a local folder beside a locked mod of its name, by default too', () => {
+            mkdirSync(join(modsDir, 'gwd'));
+            expect(locateMods(parseModsConfig(undefined, { gwd }), modsDir, cacheDir).problems.join(' ')).toMatch(/also a folder/);
         });
     });
 });

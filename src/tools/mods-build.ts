@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'fs';
 import { dirname, join, relative, resolve } from 'path';
-import { DEFAULT_MODS_CACHE_DIR, locateMods, parseModsConfig } from '@engine/mods/sources';
+import { DEFAULT_MODS_CACHE_DIR, DEFAULT_MODS_LOCK_PATH, locateMods, parseModsConfig, readModsLock } from '@engine/mods/sources';
 import { transformSync } from '@swc/core';
 
 /**
@@ -70,13 +70,19 @@ export const buildModHooks = (modsDir: string, distDir: string, remote: Record<s
  * is no config. A remote mod that is not fetched stops the build, saying how to fetch it.
  */
 const remoteModsOf = (configPath: string, modsDir: string): Record<string, string> => {
-    if (!existsSync(configPath)) {
-        return {};
+    const config = existsSync(configPath) ? JSON.parse(readFileSync(configPath, 'utf8')) : {};
+    const lock = readModsLock(config.modsLockPath ?? join(ROOT, DEFAULT_MODS_LOCK_PATH));
+    const located = locateMods(
+        parseModsConfig(config.mods, lock.remote),
+        modsDir,
+        config.modsCacheDir || join(ROOT, DEFAULT_MODS_CACHE_DIR),
+    );
+    const problems = [...lock.problems, ...located.problems];
+    if (problems.length) {
+        throw new Error(`The mods' hooks cannot be built:\n- ${problems.join('\n- ')}`);
     }
-    const config = JSON.parse(readFileSync(configPath, 'utf8'));
-    const located = locateMods(parseModsConfig(config.mods), modsDir, config.modsCacheDir || join(ROOT, DEFAULT_MODS_CACHE_DIR));
-    if (located.problems.length) {
-        throw new Error(`The mods' hooks cannot be built:\n- ${located.problems.join('\n- ')}`);
+    for (const { namespace, why } of located.leftOut) {
+        process.stdout.write(`The mod ${namespace} is left out: ${why}.\n`);
     }
     return located.dirs;
 };

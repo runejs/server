@@ -36,6 +36,11 @@ export interface GameServerConfig {
     /** Where git mods are fetched to, one folder per namespace and commit. Defaults to `.cache/mods`. */
     modsCacheDir?: string;
     /**
+     * The committed lock of git mods (docs/MODS.md#remote-mods): loaded when `mods` is unset, and picked by name from a
+     * list. Defaults to `mods.lock.json`; an empty path reads none.
+     */
+    modsLockPath?: string;
+    /**
      * The format the cache build writes the sequences' group (config group 12) in: '435' (the default) keeps the 435
      * cache's, which every 435 client reads, and takes a mod's sequence only where that format holds it whole; 'newer'
      * re-encodes them in the format OSRS's take, frame sounds and all, and turns away a client whose release cannot
