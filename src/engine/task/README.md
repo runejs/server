@@ -5,8 +5,7 @@ world tick, before any actor is processed. Autosave is the one user.
 
 Anything an actor does over time belongs on the actor's tick queue (`src/engine/world/actor/tick-queue.ts`,
 specified in `src/engine/world/actor/docs/queue.md`), and walking to a target before acting on it belongs to the
-actor's interaction (`src/engine/world/actor/interaction.ts`). See `TIMING-PIPELINES-PROPOSAL.md` at the
-repository root for why.
+actor's interaction (`src/engine/world/actor/interaction.ts`).
 
 ## Scheduling a task
 

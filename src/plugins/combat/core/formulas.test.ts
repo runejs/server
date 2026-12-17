@@ -1,7 +1,7 @@
 import { effectiveLevel, hitChance, maxHit, npcEffectiveLevel, product, roll } from './formulas';
 
 /**
- * The worked example from COMBAT-PLAN.md, which is the OSRS wiki's: a new player with a bronze dagger (stab +4,
+ * The OSRS wiki's worked example: a new player with a bronze dagger (stab +4,
  * strength +3) on accurate, against a level-2 goblin (every level 1, defence bonuses −15, attack bonus −21).
  */
 describe('a level-1 player with a bronze dagger against a goblin', () => {

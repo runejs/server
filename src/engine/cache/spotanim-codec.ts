@@ -1,5 +1,5 @@
 /*
- * Spot anims (config group 13): the graphics the game plays at a tile, on an actor or in flight (MODS-PLAN.md, M7).
+ * Spot anims (config group 13): the graphics the game plays at a tile, on an actor or in flight (docs/MODS.md#cache).
  * A spot anim is a model, the sequence that animates it, its size, rotation and light, and its recolours. The 435
  * stores recolours as opcodes 40 to 49 (each a colour to find) and 50 to 59 (its replacement); OSRS 26 as opcode 40
  * with a count and pairs, which the import translates (osrs26.ts).

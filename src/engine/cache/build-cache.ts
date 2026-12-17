@@ -36,17 +36,17 @@ export interface BuildCacheOptions {
      */
     soundbank?: Buffer;
     /**
-     * The NPCs' definitions from config (MODS-PLAN.md, M2), with the registry that numbers them, for config group 9.
+     * The NPCs' definitions from config (docs/MODS.md#config), with the registry that numbers them, for config group 9.
      * Absent: group 9 stays the source cache's.
      */
     npcs?: { definitions: Map<number, NpcDefinition>; registry: NpcRegistry };
     /**
-     * The objects content defines (MODS-PLAN.md, M3: mods' own), with the registry that numbers them, for config group
+     * The objects content defines (docs/MODS.md#config: mods' own), with the registry that numbers them, for config group
      * 6. The 435 objects go in byte for byte; without any defined, group 6 stays the source cache's.
      */
     objects?: { definitions: Map<number, ObjectDefinition>; registry: ObjectRegistry };
     /**
-     * Mods' raw cache files, numbered (MODS-PLAN.md 4.3): models, framemaps and frame groups each a group of their own,
+     * Mods' raw cache files, numbered (docs/MODS.md#cache): models, framemaps and frame groups each a group of their own,
      * and sequences, which go into group 12. `sequenceFormat` is the format group 12 is built in: '435' (the default,
      * the 435 client's) keeps the source cache's files byte for byte and adds a mod's sequence only where the format
      * holds it whole (no frame sounds, at most 255 frames: nothing is converted down); 'newer', with the client release

@@ -1,5 +1,5 @@
 /*
- * Varbits (config group 14) and varps (group 16), the same in the 435 and OSRS 26 (MODS-PLAN.md, M6). A varbit is a
+ * Varbits (config group 14) and varps (group 16), the same in the 435 and OSRS 26 (docs/MODS.md#cache). A varbit is a
  * run of bits in a varp: opcode 1, the varp (u16) and its lowest and highest bit (u8 each). A varp is a player
  * variable, its only field the type (opcode 5, u16) that makes the client act on some of them (its settings); a
  * plain one has none.
