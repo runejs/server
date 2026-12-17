@@ -1,3 +1,4 @@
+import { encryptedEnd, isZeroKey, xteaDecrypt } from './xtea';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
 import { encodeGroupFiles, decodeGroupFiles } from './archive';
@@ -85,14 +86,15 @@ export class Js5Store {
         return this.data.length;
     }
 
-    /** A group's files by id, from the reference table's child list. */
-    public groupFiles(indexId: number, groupId: number): Map<number, Buffer> {
+    /** A group's files by id, from the reference table's child list; `key` decrypts a map square's l-file. */
+    public groupFiles(indexId: number, groupId: number, key?: readonly number[]): Map<number, Buffer> {
         const entry = this.referenceTable(indexId).groups.get(groupId);
         const stored = this.read(indexId, groupId);
         if (!entry || !stored) {
             throw new Error(`Index ${indexId} has no group ${groupId}.`);
         }
-        const files = decodeGroupFiles(decodeContainer(stored).data, entry.children.length);
+        const container = isZeroKey(key) ? stored : xteaDecrypt(stored, key!, 5, encryptedEnd(stored));
+        const files = decodeGroupFiles(decodeContainer(container).data, entry.children.length);
         return new Map(entry.children.map((child, i) => [child.id, files[i]]));
     }
 
