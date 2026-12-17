@@ -15,7 +15,7 @@ import { ItemRegistry, LIVE_STATIC_ITEM_IDS, registryOptionsFromEnv } from '@eng
 import { NpcRegistry, npcRegistryOptionsFromEnv } from '@engine/config/npc-registry';
 import { ObjectRegistry, objectRegistryOptionsFromEnv } from '@engine/config/object-registry';
 import { loadObjectConfigurations } from '@engine/config/object-config';
-import { kindRefResolver } from '@engine/config/cache-refs';
+import { type RefResolver, kindRefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 import { type BossOverlay, loadBossOverlays } from '@engine/mods/boss-overlays';
 import { placeModSquares, squareClaimProblems } from '@engine/mods/map-squares';
 import { nameHash } from '@engine/cache/build-cache';
@@ -185,8 +185,14 @@ export const loadLiveItems = async (change: LiveItemChange = {}): Promise<Loaded
     }
     const configs = Object.fromEntries(Object.entries(additions).map(([key, addition]) => [key, addition.config]));
     try {
-        return await loadItemConfigurations(dataPath('config', 'items'), registry, edits, configs, modSources(activeMods, 'items'), key =>
-            modSourceNumbers('items', key),
+        return await loadItemConfigurations(
+            dataPath('config', 'items'),
+            registry,
+            edits,
+            configs,
+            modSources(activeMods, 'items'),
+            key => modSourceNumbers('items', key),
+            cacheRef,
         );
     } catch (error) {
         throw new Error(`The items could not be read again: ${(error as Error).message}`);
@@ -283,6 +289,9 @@ export let modCacheGroups: ModCacheGroups = emptyModCacheGroups();
  * The source number a mod's numbers.json gives one of its NPCs, objects or items: the registries keep it where it is
  * free (MODS-PLAN.md 4.1), as they do for the raw kinds.
  */
+/** Resolves a config's model, sequence, varbit or varp references (cache-refs), once the kinds are numbered. */
+let cacheRef: RefResolver = nativeRefsOnly;
+
 export let modSourceNumbers: (kind: 'npcs' | 'objects' | 'items', key: string) => number | undefined = () => undefined;
 
 const sourceNumbersOf =
@@ -377,7 +386,7 @@ export async function loadGameConfigurations(): Promise<void> {
     modCacheGroups = numberModCacheFiles(modCacheFiles, kindRegistries);
     modSourceNumbers = sourceNumbersOf(modCacheFiles);
     saveKindRegistriesIfDirty();
-    const cacheRef = kindRefResolver(kindRegistries);
+    cacheRef = kindRefResolver(kindRegistries);
 
     // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
     itemRegistry = ItemRegistry.load(itemRegistryPath(), registryOptionsFromEnv());
@@ -390,6 +399,7 @@ export async function loadGameConfigurations(): Promise<void> {
         {},
         modSources(activeMods, 'items'),
         key => modSourceNumbers('items', key),
+        cacheRef,
     );
     if (itemRegistry.size !== registered) {
         logger.info(`Assigned ids to ${itemRegistry.size - registered} new items.`);

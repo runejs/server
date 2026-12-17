@@ -1,6 +1,7 @@
 import type { ItemCacheConfiguration } from '@engine/config/item-cache-config';
 import { NOTED_SUFFIX, NOTE_TEMPLATE_KEY, definitionFromCacheBlock, noteDefinition } from '@engine/config/item-cache-config';
 import { NATIVE_ITEM_COUNT, type ItemRegistry } from '@engine/config/item-registry';
+import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import { type ItemEdit, overlayConfig } from '@engine/config/item-edits';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
@@ -344,6 +345,8 @@ export async function loadItemConfigurations(
     mods: ModSource[] = [],
     /** A mod's item's source number, kept where free (MODS-PLAN.md 4.1). */
     sourceNumber: (key: string) => number | undefined = () => undefined,
+    /** Resolves the models a cache block names by key (cache-refs). */
+    ref: RefResolver = nativeRefsOnly,
 ): Promise<LoadedItems> {
     const itemIds: { [key: number]: string } = {};
     const items: { [key: string]: ItemDetails } = {};
@@ -386,6 +389,20 @@ export async function loadItemConfigurations(
                 if (problem) {
                     problems.push(problem);
                     continue;
+                }
+                const { model, wear } = (config as ItemConfiguration).cache ?? {};
+                const modelRefs = [
+                    model?.inventory,
+                    ...(wear?.male ?? []),
+                    ...(wear?.female ?? []),
+                    ...(wear?.male_head ?? []),
+                    ...(wear?.female_head ?? []),
+                ];
+                for (const named of refKeys(modelRefs)) {
+                    const modelProblem = namedKeyProblem(source, named, `${key}'s models`);
+                    if (modelProblem) {
+                        problems.push(modelProblem);
+                    }
                 }
                 for (const preset of [(config as ItemConfiguration).extends ?? []].flat()) {
                     const named = namedKeyProblem(source, preset, `${key}'s extends`);
@@ -468,7 +485,7 @@ export async function loadItemConfigurations(
 
     for (const entry of entries) {
         const gameId = registry.idOf(entry.key) as number;
-        const definition = definitionFromCacheBlock(gameId, entry.cache, resolveKey(entry.key));
+        const definition = definitionFromCacheBlock(gameId, entry.cache, resolveKey(entry.key), ref);
         const item: ItemDetails = Object.assign(new ItemDetails(), {
             ...entry.details,
             gameId,

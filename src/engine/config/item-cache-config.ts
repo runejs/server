@@ -1,4 +1,5 @@
 import { ItemConfig } from '@engine/cache/item-codec';
+import { type CacheRef, type RefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 
 /**
  * The client-facing half of an item: what the game cache says about it, written in the item's config as its
@@ -24,8 +25,8 @@ export interface ItemCacheConfiguration {
     ground_options?: (string | null)[];
     /** The 2D inventory model and its camera. */
     model?: {
-        /** Opcode 1: the model id. */
-        inventory?: number;
+        /** Opcode 1: the model, a 435 one's number or a key (cache-refs). */
+        inventory?: CacheRef;
         /** Opcode 4. */
         zoom?: number;
         /** Opcodes 5, 6, 95. */
@@ -36,16 +37,16 @@ export interface ItemCacheConfiguration {
         offset_x?: number;
         offset_y?: number;
     };
-    /** The worn models, -1 for none. */
+    /** The worn models, -1 for none, else a 435 one's number or a key (cache-refs). */
     wear?: {
         /** Opcodes 23, 24, 78. */
-        male?: [number, number, number];
+        male?: [CacheRef, CacheRef, CacheRef];
         /** Opcodes 25, 26, 79. */
-        female?: [number, number, number];
+        female?: [CacheRef, CacheRef, CacheRef];
         /** Opcodes 90, 92. */
-        male_head?: [number, number];
+        male_head?: [CacheRef, CacheRef];
         /** Opcodes 91, 93. */
-        female_head?: [number, number];
+        female_head?: [CacheRef, CacheRef];
         /** The byte opcode 23 carries after the first male model; only meaningful with one. */
         male_offset?: number;
         /** The byte opcode 25 carries after the first female model. */
@@ -181,9 +182,16 @@ export const cacheBlockFromDefinition = (definition: ItemConfig, keyOf: (id: num
  * The definition the client reads for an item, from its `cache` block. `resolve` turns a key into its id and
  * throws for one the registry does not know.
  */
-export const definitionFromCacheBlock = (gameId: number, block: ItemCacheConfiguration, resolve: (key: string) => number): ItemConfig => {
+export const definitionFromCacheBlock = (
+    gameId: number,
+    block: ItemCacheConfiguration,
+    resolve: (key: string) => number,
+    ref: RefResolver = nativeRefsOnly,
+): ItemConfig => {
     const definition = new ItemConfig();
     definition.gameId = gameId;
+    const where = `Item ${gameId}'s models`;
+    const models = (refs: CacheRef[]): number[] => refs.map(model => (model === -1 ? -1 : ref('models', model, where)));
 
     if (block.name !== undefined) {
         definition.name = block.name;
@@ -207,7 +215,7 @@ export const definitionFromCacheBlock = (gameId: number, block: ItemCacheConfigu
     const model = block.model ?? {};
     definition.model2d =
         dropUndefined({
-            widgetModel: model.inventory,
+            widgetModel: model.inventory === undefined ? undefined : ref('models', model.inventory, where),
             zoom: model.zoom,
             rotationX: model.rotation_x,
             rotationY: model.rotation_y,
@@ -218,10 +226,10 @@ export const definitionFromCacheBlock = (gameId: number, block: ItemCacheConfigu
 
     const wear = block.wear ?? {};
     definition.model3d = {
-        maleModels: wear.male ? [...wear.male] : [-1, -1, -1],
-        femaleModels: wear.female ? [...wear.female] : [-1, -1, -1],
-        maleHeadModels: wear.male_head ? [...wear.male_head] : [-1, -1],
-        femaleHeadModels: wear.female_head ? [...wear.female_head] : [-1, -1],
+        maleModels: (wear.male ? models(wear.male) : [-1, -1, -1]) as [number, number, number],
+        femaleModels: (wear.female ? models(wear.female) : [-1, -1, -1]) as [number, number, number],
+        maleHeadModels: (wear.male_head ? models(wear.male_head) : [-1, -1]) as [number, number],
+        femaleHeadModels: (wear.female_head ? models(wear.female_head) : [-1, -1]) as [number, number],
     };
     if (definition.model3d.maleModels[0] !== -1) {
         definition.model3d.maleModelOffset = wear.male_offset ?? 0;
