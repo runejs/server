@@ -19,6 +19,9 @@ export interface ItemOnObjectActionHook extends ActionHook<ItemOnObjectAction, i
     itemIds: number | number[];
     // Whether or not the player needs to walk to this object before performing the action.
     walkTo: boolean;
+    // Whether the object's own script waits the arrive delay on top of the tick after arrival that scenery is used
+    // on (2004Scape's p_arrivedelay): a player who walked up is held a second tick. Smelting ore at a furnace does.
+    scriptArriveDelay?: boolean;
 }
 
 /**
@@ -101,6 +104,7 @@ const itemOnObjectActionPipe = (
     if (walkToPlugins.length > 0) {
         player.interact({
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
+            arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
             run: () => {
                 for (const plugin of walkToPlugins) {
                     plugin.handler?.({

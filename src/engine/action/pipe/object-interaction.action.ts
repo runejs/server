@@ -64,7 +64,22 @@ export interface ObjectInteractionAction {
     cacheOriginal: boolean;
     // The option that the player used (ie "cut" tree, or "smelt" furnace).
     option: string;
+    // [optional] The arrive delay, for a script that waits it partway rather than before it begins (2004Scape's
+    // p_arrivedelay where it is not the first line): holds the player a tick when they took a step on the tick
+    // before, resolves at once otherwise. Hooks that wait it first say so with `scriptArriveDelay` instead.
+    arriveDelay?: () => Promise<void>;
 }
+
+/**
+ * 2004Scape's p_arrivedelay for a script run now: a tick's hold when the player stepped on the tick before.
+ */
+export const arriveDelayFor =
+    (player: Player): (() => Promise<void>) =>
+    async () => {
+        if (player.interaction.movedSince(player.tickQueue.currentTick - 1)) {
+            await player.delayManager.applyDelay(1);
+        }
+    };
 
 /**
  * The footprint of an object as its config draws it, for facing its middle on arrival.
@@ -134,7 +149,15 @@ const objectInteractionActionPipe = (
             arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
             run: () => {
                 for (const plugin of walkToPlugins) {
-                    plugin.handler?.({ player, object: landscapeObject, objectConfig, position, option, cacheOriginal });
+                    plugin.handler?.({
+                        player,
+                        object: landscapeObject,
+                        objectConfig,
+                        position,
+                        option,
+                        cacheOriginal,
+                        arriveDelay: arriveDelayFor(player),
+                    });
                 }
             },
         });
