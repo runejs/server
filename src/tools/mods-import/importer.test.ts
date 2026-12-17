@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync
 import { tmpdir } from 'os';
 import { join, relative } from 'path';
 import { decodeSequenceFile } from '@engine/cache/sequence-codec';
-import { runImport } from './cli';
+import { checkImport, runImport } from './cli';
 import { slugOf } from './importer';
 
 const sourceDir = process.env.RUNEJS_IMPORT_SOURCE;
@@ -76,6 +76,24 @@ describeWithSource('the importer, from OSRS 26', () => {
             writeFileSync(path, JSON.stringify({ ...provenance, source: { ...provenance.source, data_sha256: 'other' } }));
             expect(() => runImport(options(dir), true)).toThrow(/imported from other source bytes/);
             expect(() => runImport({ ...options(dir), force: true }, true)).not.toThrow();
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    }, 120_000);
+
+    it('checks a mod against a re-import, naming a changed file and one the import does not write', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'import-d-'));
+        try {
+            const { files } = runImport(options(dir), true);
+            const modDir = join(dir, 'gwd');
+            expect(checkImport(modDir, files)).toEqual([]);
+            const sequence = [...files.keys()].find(path => path.startsWith('cache/sequences/'))!;
+            writeFileSync(join(modDir, sequence), Buffer.from([0]));
+            writeFileSync(join(modDir, 'cache', 'models', 'stray.dat'), Buffer.from([1]));
+            expect(checkImport(modDir, files)).toEqual([
+                `differs or is missing: ${sequence}`,
+                'not from the import: cache/models/stray.dat',
+            ]);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

@@ -1,5 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
-import { dirname, join, resolve } from 'path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs';
+import { dirname, join, relative, resolve } from 'path';
 import { Js5Store } from '@engine/cache/js5';
 import { IMPORT_KINDS, type ImportResult, type Selection, importJson, importSelection } from './importer';
 import { reportImport } from './report';
@@ -7,7 +7,8 @@ import { SourceCache } from './source';
 
 /**
  * `npm run mods:import -- --source <dir> --namespace gwd --select selection.json [--write]` (MODS-PLAN.md 5, M6):
- * imports a selection from another cache into a mod folder. Without `--write` it only prints the report. `<dir>` holds
+ * imports a selection from another cache into a mod folder. Without `--write` it only prints the report; with
+ * `--check` it says whether the mod's files are what a re-import writes, byte for byte (decision 6). `<dir>` holds
  * the source as OpenRS2 gives it, `disk/cache/` (disk.zip unpacked) and `keys.json`; `--source-name` says what it is
  * for provenance (default `openrs2:<the folder's number>`).
  */
@@ -42,6 +43,30 @@ const provenance = (result: ImportResult, source: SourceCache, options: ImportOp
     shared: Object.fromEntries(IMPORT_KINDS.filter(kind => result.shared[kind].length).map(kind => [kind, result.shared[kind]])),
     dropped: Object.fromEntries(Object.entries(result.dropped).map(([key, opcodes]) => [key, opcodes.map(({ opcode }) => opcode)])),
 });
+
+/**
+ * What differs between a re-import and the mod as it is: files it would write differently or that are missing, and
+ * importer files the mod has that it would not write. Empty when the committed import is reproduced byte for byte.
+ */
+export const checkImport = (modDir: string, files: Map<string, Buffer>): string[] => {
+    const differing = [...files]
+        .filter(([path, bytes]) => !existsSync(join(modDir, path)) || !readFileSync(join(modDir, path)).equals(bytes))
+        .map(([path]) => `differs or is missing: ${path}`);
+    const extra: string[] = [];
+    const walk = (dir: string) => {
+        if (!existsSync(dir)) return;
+        for (const name of readdirSync(dir).sort()) {
+            const path = join(dir, name);
+            if (statSync(path).isDirectory()) {
+                walk(path);
+            } else if (!files.has(relative(modDir, path))) {
+                extra.push(`not from the import: ${relative(modDir, path)}`);
+            }
+        }
+    };
+    for (const dir of IMPORTED_CACHE_DIRS) walk(join(modDir, 'cache', dir));
+    return [...differing, ...extra];
+};
 
 /** Runs the import: the report always, the files only when `write`. */
 export const runImport = (
@@ -118,7 +143,7 @@ if (require.main === module) {
     }
     const root = resolve(__dirname, '..', '..', '..');
     try {
-        const { report } = runImport(
+        const { report, files } = runImport(
             {
                 sourceDir: resolve(sourceDir),
                 sourceName: argument(args, 'source-name') ?? `openrs2:${/(\d+)\/?$/.exec(sourceDir)?.[1] ?? 'unknown'}`,
@@ -132,6 +157,12 @@ if (require.main === module) {
             args.includes('--write'),
         );
         console.log(report.join('\n'));
+        if (args.includes('--check')) {
+            const modsDir = resolve(argument(args, 'mods') ?? join(root, 'mods'));
+            const problems = checkImport(join(modsDir, namespace), files);
+            console.log(problems.length ? problems.join('\n') : `mods/${namespace} is what the import writes, byte for byte.`);
+            process.exit(problems.length ? 1 : 0);
+        }
         console.log(args.includes('--write') ? `Written to mods/${namespace}.` : 'Nothing written: --write to write it.');
     } catch (error) {
         console.error((error as Error).message);
