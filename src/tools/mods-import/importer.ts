@@ -12,7 +12,8 @@ import { cacheBlockFromDefinition } from '@engine/config/item-cache-config';
 import { npcBlockFromDefinition } from '@engine/config/npc-cache-config';
 import { NATIVE_OBJECT_PREFIX, objectBlockFromDefinition } from '@engine/config/object-cache-config';
 import { floorIds } from './floors';
-import { DROPPED_MEANING, type DefinitionKind, translateDefinition } from './osrs26';
+import { DROPPED_MEANING, type DefinitionKind, translateDefinition, translateSpotAnim } from './osrs26';
+import { type SpotAnimDefinition, decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import { ARCHIVE, CONFIG, type SourceCache } from './source';
 
 /** What a mod imports from: map squares, NPC, object and item ids, in the source's numbers. */
@@ -26,12 +27,25 @@ export interface Selection {
      * slug its key gets: `{ "general_graardor_attack": 7018 }`.
      */
     sequences?: Record<string, number>;
+    /** Spot anims (graphics) no definition names, a fighter's projectile or impact, each with its key's slug. */
+    spotanims?: Record<string, number>;
 }
 
-export type ImportKind = 'npcs' | 'objects' | 'items' | 'models' | 'sequences' | 'frames' | 'framemaps' | 'varbits' | 'varps';
+export type ImportKind = 'npcs' | 'objects' | 'items' | 'models' | 'sequences' | 'frames' | 'framemaps' | 'varbits' | 'varps' | 'spotanims';
 
 /** The kinds in the order they are named and written. */
-export const IMPORT_KINDS: ImportKind[] = ['npcs', 'objects', 'items', 'models', 'sequences', 'frames', 'framemaps', 'varbits', 'varps'];
+export const IMPORT_KINDS: ImportKind[] = [
+    'npcs',
+    'objects',
+    'items',
+    'spotanims',
+    'models',
+    'sequences',
+    'frames',
+    'framemaps',
+    'varbits',
+    'varps',
+];
 
 /** One thing the closure reached that is not ours: its source number, its key's slug, and what made it. */
 export interface Imported {
@@ -71,6 +85,7 @@ const singular: Record<ImportKind, string> = {
     framemaps: 'framemap',
     varbits: 'varbit',
     varps: 'varp',
+    spotanims: 'spot anim',
 };
 
 const definitionKind: Partial<Record<ImportKind, DefinitionKind>> = { npcs: 'npc', objects: 'object', items: 'item' };
@@ -116,6 +131,7 @@ export const importSelection = (
         objects: new Map<number, ObjectDefinition>(),
         items: new Map<number, ItemConfig>(),
         sequences: new Map<number, SequenceDefinition>(),
+        spotanims: new Map<number, SpotAnimDefinition>(),
     };
     const ourConfig = (group: number) => ours.groupFiles(ARCHIVE.config, group);
     const ourFiles = {
@@ -123,6 +139,7 @@ export const importSelection = (
         objects: ourConfig(CONFIG.objects),
         items: ourConfig(CONFIG.items),
         sequences: ourConfig(CONFIG.sequences),
+        spotanims: ourConfig(CONFIG.spotanims),
     };
 
     const uniqueSlug = (kind: ImportKind, wanted: string): string => {
@@ -152,6 +169,10 @@ export const importSelection = (
                 const file = ourFiles[kind].get(id);
                 const decode = { npcs: decodeNpcFile, objects: decodeObjectFile, items: decodeItemFile }[kind];
                 return file !== undefined && isDeepStrictEqual(decode(id, file), definition);
+            }
+            case 'spotanims': {
+                const file = ourFiles.spotanims.get(id);
+                return file !== undefined && isDeepStrictEqual(decodeSpotAnimFile(id, file), definition);
             }
             case 'sequences': {
                 const file = ourFiles.sequences.get(id);
@@ -197,6 +218,12 @@ export const importSelection = (
                 throw new Error(`The source has no sequence ${id}.`);
             }
             definition = decodeSequenceFile(id, file, 'newer');
+        } else if (kind === 'spotanims') {
+            const file = source.config(CONFIG.spotanims).get(id);
+            if (!file) {
+                throw new Error(`The source has no spot anim ${id}.`);
+            }
+            definition = decodeSpotAnimFile(id, translateSpotAnim(id, file));
         } else if (kind === 'models' || kind === 'framemaps') {
             const file = source.single(kind === 'models' ? ARCHIVE.models : ARCHIVE.framemaps, id);
             if (!file) {
@@ -217,7 +244,7 @@ export const importSelection = (
         if (opcodes.length) {
             dropped[`${kind}:${slug}`] = opcodes.map(opcode => ({ opcode, meaning: DROPPED_MEANING[definitionKind[kind]!][opcode] }));
         }
-        if (kind === 'npcs' || kind === 'objects' || kind === 'items' || kind === 'sequences') {
+        if (kind === 'npcs' || kind === 'objects' || kind === 'items' || kind === 'sequences' || kind === 'spotanims') {
             definitions[kind].set(id, definition as never);
         }
         queue.push(() => follow(kind, id, slug, definition));
@@ -280,6 +307,10 @@ export const importSelection = (
             for (const framemap of [...new Set(framemaps)]) {
                 reach('framemaps', framemap, () => slug);
             }
+        } else if (kind === 'spotanims') {
+            const spot = definition as SpotAnimDefinition;
+            if (spot.model !== undefined) reach('models', spot.model, () => slug);
+            if (spot.sequence !== undefined) reach('sequences', spot.sequence, () => slug);
         } else if (kind === 'varbits') {
             const varbit = decodeVarbitFile(id, source.config(CONFIG.varbits).get(id)!);
             reach('varps', varbit.varp, () => slug);
@@ -309,6 +340,13 @@ export const importSelection = (
     for (const npc of [...(selection.npcs ?? [])].sort((a, b) => a - b)) reach('npcs', npc, () => npcSlug(npc));
     for (const object of [...(selection.objects ?? [])].sort((a, b) => a - b)) reach('objects', object, () => objectSlug(object));
     for (const item of [...(selection.items ?? [])].sort((a, b) => a - b)) reach('items', item, () => itemSlug(item));
+    for (const [slug, spot] of Object.entries(selection.spotanims ?? {}).sort(([a], [b]) => a.localeCompare(b))) {
+        reach('spotanims', spot, () => slug);
+        const named = imported.spotanims.get(spot);
+        if (named !== undefined && named !== slug) {
+            throw new Error(`The selection names spot anim ${spot} ${slug}, but it is already ${namespace}:${named}.`);
+        }
+    }
     for (const [slug, sequence] of Object.entries(selection.sequences ?? {}).sort(([a], [b]) => a.localeCompare(b))) {
         // One the 435 has the same of stays ours (content names it by number); one already imported keeps its key
         if (imported.sequences.has(sequence) && imported.sequences.get(sequence) !== slug) {
@@ -462,6 +500,9 @@ const writeFiles = (
     for (const [id, slug] of imported.sequences) files.set(`cache/sequences/${slug}.dat`, source.config(CONFIG.sequences).get(id)!);
     for (const [id, slug] of imported.varbits) files.set(`cache/varbits/${slug}.dat`, source.config(CONFIG.varbits).get(id)!);
     for (const [id, slug] of imported.varps) files.set(`cache/varps/${slug}.dat`, source.config(CONFIG.varps).get(id)!);
+    for (const [id, slug] of imported.spotanims) {
+        files.set(`cache/spotanims/${slug}.dat`, translateSpotAnim(id, source.config(CONFIG.spotanims).get(id)!));
+    }
     for (const [square, { map, locs }] of result.squares) {
         files.set(`cache/maps/m${square}.dat`, map);
         files.set(`cache/maps/l${square}.dat`, locs);

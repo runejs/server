@@ -3,7 +3,8 @@ import { decodeItemFile } from '@engine/cache/item-codec';
 import { decodeNpcFile } from '@engine/cache/npc-codec';
 import { modelProblem } from '@engine/cache/model-check';
 import { decodeObjectFile } from '@engine/cache/object-codec';
-import { type DefinitionKind, translateDefinition } from './osrs26';
+import { type DefinitionKind, translateDefinition, translateSpotAnim } from './osrs26';
+import { decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import { CONFIG, SourceCache } from './source';
 
 const sourceDir = process.env.RUNEJS_IMPORT_SOURCE;
@@ -56,5 +57,19 @@ describeWithSource('every OSRS 26 definition', () => {
         }
         // One of OSRS 26's models is already in the newer layout: importing it is refused, naming it
         expect(failing).toEqual(['28037: a newer model layout (it ends in FF FF), which the 435 client cannot read']);
+    });
+
+    it('translates every spot anim and decodes it with our codec', () => {
+        const cache = source();
+        const failing: string[] = [];
+        for (const [id, data] of cache.config(CONFIG.spotanims)) {
+            try {
+                decodeSpotAnimFile(id, translateSpotAnim(id, data));
+            } catch (error) {
+                failing.push(`${id}: ${(error as Error).message}`);
+            }
+        }
+        expect(cache.config(CONFIG.spotanims).size).toBe(1230);
+        expect(failing.slice(0, 5)).toEqual([]);
     });
 });

@@ -14,7 +14,7 @@ import { SourceCache } from './source';
  */
 
 /** What the importer writes in a mod, and so replaces on a re-import; anything else in the mod is left alone. */
-const IMPORTED_CACHE_DIRS = ['models', 'frames', 'framemaps', 'sequences', 'varbits', 'varps', 'maps'];
+const IMPORTED_CACHE_DIRS = ['models', 'frames', 'framemaps', 'sequences', 'varbits', 'varps', 'spotanims', 'maps'];
 const IMPORTED_CONFIGS = ['npcs', 'objects', 'items'];
 
 export interface ImportOptions {

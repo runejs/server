@@ -5,7 +5,7 @@ import { Js5Store } from '@engine/cache/js5';
 import { nameHash } from '@engine/cache/build-cache';
 
 /** Config archive 2's groups, the same in the 435 and OSRS 26. */
-export const CONFIG = { objects: 6, npcs: 9, items: 10, sequences: 12, varbits: 14, varps: 16 } as const;
+export const CONFIG = { objects: 6, npcs: 9, items: 10, sequences: 12, spotanims: 13, varbits: 14, varps: 16 } as const;
 export const ARCHIVE = { frames: 0, framemaps: 1, config: 2, maps: 5, models: 7 } as const;
 
 /**

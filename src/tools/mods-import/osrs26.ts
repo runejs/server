@@ -1,3 +1,5 @@
+import { type SpotAnimDefinition, encodeSpotAnimFile } from '@engine/cache/spotanim-codec';
+
 /*
  * OSRS build 26's NPC, object and item definitions, translated into the 435's layout so that our own codecs decode
  * them (MODS-PLAN.md, M6 design). Each opcode is read with its payload's length, as the probe's walkers do: one the
@@ -166,4 +168,34 @@ export const translateDefinition = (kind: DefinitionKind, id: number, data: Buff
     }
     out.push(Buffer.from([0]));
     return { file: Buffer.concat(out), dropped };
+};
+
+/**
+ * An OSRS 26 spot anim in the 435's layout: the same opcodes, except that OSRS writes its recolours as opcode 40 with
+ * a count and pairs, where the 435 writes each pair as opcodes 40 + i and 50 + i.
+ */
+export const translateSpotAnim = (id: number, data: Buffer): Buffer => {
+    const spot: SpotAnimDefinition = { gameId: id };
+    let at = 0;
+    const short = () => {
+        at += 2;
+        return data.readUInt16BE(at - 2);
+    };
+    for (;;) {
+        if (at >= data.length) {
+            throw new Error(`OSRS 26 spot anim ${id} ends without its closing opcode`);
+        }
+        const opcode = data[at++];
+        if (opcode === 0) break;
+        if (opcode === 1) spot.model = short();
+        else if (opcode === 2) spot.sequence = short();
+        else if (opcode === 4) spot.resizeX = short();
+        else if (opcode === 5) spot.resizeY = short();
+        else if (opcode === 6) spot.rotation = short();
+        else if (opcode === 7) spot.ambient = data[at++];
+        else if (opcode === 8) spot.contrast = data[at++];
+        else if (opcode === 40) spot.recolours = Array.from({ length: data[at++] }, () => [short(), short()] as [number, number]);
+        else throw new Error(`OSRS 26 spot anim ${id} has opcode ${opcode}, which neither the 435 nor the importer knows`);
+    }
+    return encodeSpotAnimFile(spot);
 };
