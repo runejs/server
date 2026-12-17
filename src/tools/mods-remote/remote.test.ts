@@ -70,6 +70,17 @@ describe('a mod fetched from git', () => {
         expect(mods.map(mod => [mod.namespace, mod.manifest.version, mod.dir])).toEqual([['pack', '1.0.0', dir]]);
     });
 
+    it('loads a mod from a folder inside its repository', () => {
+        mkdirSync(join(work, 'mods', 'pack'), { recursive: true });
+        const sha = commit({ 'README.md': 'Mods', 'mods/pack/mod.json': manifest('pack') }, 'A repository of mods');
+        const dir = fetchMod('pack', { git: url, commit: sha, path: 'mods/pack' }, cacheDir);
+
+        const { dirs, problems } = located({ pack: { git: url, commit: sha, path: 'mods/pack' } });
+        expect(problems).toEqual([]);
+        expect(dirs).toEqual({ pack: join(dir, 'mods', 'pack') });
+        expect(loadMods(modsDir, ['pack'], undefined, undefined, dirs).map(mod => mod.namespace)).toEqual(['pack']);
+    });
+
     it('fetches exactly the locked commit, not what the branch holds now', () => {
         const first = commit({ 'mod.json': manifest('pack', '1.0.0') }, 'The pack');
         commit({ 'mod.json': manifest('pack', '2.0.0') }, 'The pack, again');

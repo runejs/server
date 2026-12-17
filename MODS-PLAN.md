@@ -614,8 +614,10 @@ The operator's ask: a mod as a pinned git dependency, as package.json and its lo
   }
   ```
 
-  The map's keys are the mods that load. `src/engine/mods/sources.ts` reads it (zod, every problem at once, naming the
-  entry).
+  The map's keys are the mods that load. The repository's root is the mod by default; `"path": "mods/gwd"` names a
+  folder inside it instead (relative, no `..`). `src/engine/mods/sources.ts` reads it (zod, every problem at once,
+  naming the entry). The first real one is the God Wars Dungeon, split out of `mods/gwd` with its history into
+  github.com/Promises/runejs-godwars-dungeon-plugin, whose root is the mod.
 - **The commit is the lock.** Only a full 40-character lower-case sha is accepted; a short sha, a branch or a tag in
   `commit` is refused. `ref` is what `npm run mods:update` follows and is otherwise informational: what loads is the
   commit, whatever the branch holds now.
@@ -657,7 +659,10 @@ The operator's ask: a mod as a pinned git dependency, as package.json and its lo
   half-fetched, a namespace mismatch, a changed checkout, the lock moved along a branch and to an annotated tag's
   commit, a missing ref); `mods-build.test` (a fetched mod's hooks compiled from its checkout, not a local folder of
   its name). Scene `remote-mods`: the harness pack published to a bare repository, fetched by commit, loaded before
-  a local mod that depends on it; the client draws its item and its own hook answers.
+  a local mod that depends on it; the client draws its item and its own hook answers. All of these are offline; one
+  test reaches GitHub, only with `RUNEJS_REMOTE_MOD_TEST=1` (`godwars-plugin.test`): the God Wars plugin fetched at
+  its pinned commit, loaded as `gwd` on a server offering the newer sequences, its cache files read as the boot reads
+  them and its hooks compiled.
 
 ## 8. Open questions
 

@@ -51,7 +51,8 @@ const fetchAll = (args: string[]): void => {
     }
     if (args.includes('--compile')) {
         for (const [namespace, dir] of Object.entries(fetched)) {
-            buildHooksOf(namespace, dir, join(ROOT, 'dist'));
+            const remote = sources.remote[namespace];
+            buildHooksOf(namespace, remote.path ? join(dir, remote.path) : dir, join(ROOT, 'dist'));
         }
     }
 };

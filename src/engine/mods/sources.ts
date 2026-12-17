@@ -35,6 +35,13 @@ export const urlHasCredentials = (url: string): boolean => {
     return userinfo.includes(':') || /^https?$/i.test(protocol);
 };
 
+/** Whether a mod's `path` names a folder inside its repository: relative, forward slashes, no `.` or `..` steps. */
+export const isInsideRepository = (path: string): boolean =>
+    path.length > 0 &&
+    !path.startsWith('/') &&
+    !path.includes('\\') &&
+    path.split('/').every(step => step !== '' && step !== '.' && step !== '..');
+
 export const RemoteModSchema = z
     .object({
         git: z
@@ -47,6 +54,11 @@ export const RemoteModSchema = z
         ref: z.string().min(1).optional(),
         /** The lock: the full sha that loads, whatever the ref says now. */
         commit: z.string().regex(COMMIT_PATTERN, 'the commit is the lock: a full 40-character sha, as git rev-parse prints it'),
+        /** The mod's folder inside the repository, when it is not the repository's root: `mods/gwd`. */
+        path: z
+            .string()
+            .refine(isInsideRepository, { message: 'a folder inside the repository, as mods/gwd: relative, without ..' })
+            .optional(),
         /** Load the local `mods/<namespace>/` folder instead, for working on the mod; the lock stays as it is. */
         'local-override': z.boolean().optional(),
     })
@@ -158,7 +170,12 @@ export const locateMods = (sources: ModSources, modsDir: string, modsCacheDir: s
         } else if (head !== remote.commit) {
             problems.push(`${namespace}: ${dir} holds ${head}, not the locked ${remote.commit}: remove it and run npm run mods:fetch`);
         } else {
-            dirs[namespace] = dir;
+            const modDir = remote.path ? join(dir, remote.path) : dir;
+            if (isDirectory(modDir)) {
+                dirs[namespace] = modDir;
+            } else {
+                problems.push(`${namespace}: ${remote.commit} from ${remote.git} has no folder ${remote.path}`);
+            }
         }
     }
     return { enabled: sources.enabled, dirs, problems };

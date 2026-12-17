@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { checkoutHead, fetchedModDir, locateMods, parseModsConfig, urlHasCredentials } from './sources';
+import { checkoutHead, fetchedModDir, isInsideRepository, locateMods, parseModsConfig, urlHasCredentials } from './sources';
 
 const COMMIT = 'a'.repeat(40);
 const OTHER = 'b'.repeat(40);
@@ -45,6 +45,28 @@ describe('the server config’s mods', () => {
         it('refuses a key that is not a mod namespace', () => {
             expect(parseModsConfig({ rs: 'local' }).problems).not.toEqual([]);
             expect(parseModsConfig({ 'Bad Name': 'local' }).problems).not.toEqual([]);
+        });
+    });
+
+    describe('a folder inside the repository', () => {
+        it.each([
+            ['mods/gwd', true],
+            ['gwd', true],
+            ['../gwd', false],
+            ['mods/../../etc', false],
+            ['/srv/gwd', false],
+            ['./gwd', false],
+            ['mods//gwd', false],
+            ['mods\\gwd', false],
+            ['', false],
+        ])('%s: %s', (path, inside) => {
+            expect(isInsideRepository(path)).toBe(inside);
+        });
+
+        it('is refused in the config when it leaves the repository', () => {
+            expect(
+                parseModsConfig({ pack: { git: 'git@github.com:a/b.git', commit: COMMIT, path: '../elsewhere' } }).problems.join(' '),
+            ).toMatch(/mods\.pack\.path/);
         });
     });
 
@@ -92,6 +114,17 @@ describe('the server config’s mods', () => {
         it('finds a fetched checkout at its locked commit', () => {
             const dir = fetched('pack', COMMIT);
             expect(locateMods(remote(), modsDir, cacheDir)).toEqual({ enabled: ['pack'], dirs: { pack: dir }, problems: [] });
+        });
+
+        it('loads a mod from its folder inside the checkout', () => {
+            const dir = fetched('pack', COMMIT);
+            mkdirSync(join(dir, 'mods', 'pack'), { recursive: true });
+            expect(locateMods(remote({ path: 'mods/pack' }), modsDir, cacheDir).dirs).toEqual({ pack: join(dir, 'mods', 'pack') });
+        });
+
+        it('refuses a folder the commit does not have', () => {
+            fetched('pack', COMMIT);
+            expect(locateMods(remote({ path: 'mods/pack' }), modsDir, cacheDir).problems.join(' ')).toMatch(/has no folder mods\/pack/);
         });
 
         it('reads a checkout’s HEAD through a branch ref too', () => {
