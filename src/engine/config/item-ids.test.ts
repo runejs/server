@@ -1,6 +1,6 @@
-import { isThrownWeapon } from '@plugins/combat/core/weapons';
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
+import { isThrownWeapon } from '@plugins/combat/core/weapons';
 import { Filestore } from '@runejs/filestore';
 import { type ItemDetails, loadItemConfigurations, resolveItem } from './item-config';
 import { ItemRegistry } from './item-registry';
@@ -354,6 +354,23 @@ describe('items found by game id', () => {
             .filter(([, item]) => !(cacheItem(item.gameId)?.widgetOptions ?? []).some(option => /^(eat|drink)$/i.test(option ?? '')))
             .map(([key, item]) => `${key} heals, on ${item.gameId} "${cacheItem(item.gameId)?.name}"`);
         expect(misplaced).toEqual([]);
+    });
+
+    it('group every off-hand shield and defender as one, and nothing else in the off hand', () => {
+        // How a player blocks reads these groups: a shield blocks as a shield, a defender parries
+        const shieldGroups = ['shield', 'sq_shield', 'kiteshield'];
+        const misgrouped = Object.entries(items)
+            .filter(([, item]) => item.equipmentData?.equipmentSlot === 'off_hand' && item.gameId !== undefined)
+            .filter(([, item]) => {
+                const name = (cacheItem(item.gameId)?.name ?? '').toLowerCase();
+                const groups = item.groups ?? [];
+                // The cache shortens some ("Saradomin kite")
+                const shield = /shield|kite|toktz-ket-xil/.test(name);
+                const defender = /defender/.test(name);
+                return groups.some(group => shieldGroups.includes(group)) !== shield || groups.includes('defender') !== defender;
+            })
+            .map(([key, item]) => `${key} "${cacheItem(item.gameId)?.name}" ${JSON.stringify(item.groups ?? [])}`);
+        expect(misgrouped).toEqual([]);
     });
 
     it('stack when the cache stacks them', () => {

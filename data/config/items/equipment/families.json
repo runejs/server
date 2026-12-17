@@ -2852,7 +2852,7 @@
                     "style": "hammer",
                     "animations": {
                         "attack": {
-                            "crush": 401
+                            "crush": 400
                         },
                         "block": 403
                     }

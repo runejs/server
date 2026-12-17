@@ -4965,8 +4965,8 @@
                 "style": "dagger",
                 "animations": {
                     "attack": {
-                        "stab": 400,
-                        "slash": 451
+                        "stab": 386,
+                        "slash": 390
                     },
                     "block": 388
                 }
@@ -5048,8 +5048,8 @@
                 "style": "dagger",
                 "animations": {
                     "attack": {
-                        "stab": 400,
-                        "slash": 451
+                        "stab": 386,
+                        "slash": 390
                     },
                     "block": 388
                 }
@@ -5454,9 +5454,9 @@
                 "style": "hammer",
                 "animations": {
                     "attack": {
-                        "crush": 401
+                        "crush": 414
                     },
-                    "block": 403
+                    "block": 415
                 }
             }
         },

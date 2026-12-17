@@ -5885,7 +5885,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -5961,7 +5962,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6037,7 +6039,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6113,7 +6116,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6189,7 +6193,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6265,7 +6270,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6341,7 +6347,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6417,7 +6424,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6493,7 +6501,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",
@@ -6569,7 +6578,8 @@
         "equippable": true,
         "groups": [
             "equipment",
-            "off_hand"
+            "off_hand",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",

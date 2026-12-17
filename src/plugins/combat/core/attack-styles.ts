@@ -116,4 +116,25 @@ export const attackAnimationFor = (player: Player, style: AttackStyle): number =
     return animations.attack[style.animation] ?? Object.values(animations.attack)[0] ?? UNARMED_ANIMATIONS.attack.punch;
 };
 
-export const blockAnimationFor = (player: Player): number => weaponAnimationsOf(player).block ?? UNARMED_ANIMATIONS.block;
+/** A shield blocks with the shield block, a defender with the parry (live captures of OSRS; neither is in 2004scape). */
+const SHIELD_BLOCK = 1156;
+const DEFENDER_BLOCK = 4177;
+const SHIELD_GROUPS = ['shield', 'sq_shield', 'kiteshield'];
+
+/**
+ * How the player blocks: a shield in the off hand blocks with the shield (`human_shield_defence`), a defender parries
+ * (`warguild_parry_defend`), and otherwise the weapon's own block, or the unarmed one. What else an off hand holds (a
+ * book, a lantern) leaves the weapon's, as live captures of OSRS show; 2004scape, older than these animations, always
+ * blocks with the weapon.
+ */
+export const blockAnimationFor = (player: Player): number => {
+    const offHand = player.getEquippedItem('off_hand');
+    const groups = (offHand && findItem(offHand.itemId)?.groups) || [];
+    if (groups.includes('defender')) {
+        return DEFENDER_BLOCK;
+    }
+    if (groups.some(group => SHIELD_GROUPS.includes(group))) {
+        return SHIELD_BLOCK;
+    }
+    return weaponAnimationsOf(player).block ?? UNARMED_ANIMATIONS.block;
+};

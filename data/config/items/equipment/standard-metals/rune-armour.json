@@ -233,6 +233,7 @@
     },
     "rs:rune_defender": {
         "extends": "rs:rune_armour_base",
+        "groups": ["rune_metal", "equipment", "off_hand", "defender"],
         "examine": "A defensive weapon.",
         "weight": 0.453,
         "equipment_data": {

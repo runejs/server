@@ -444,7 +444,8 @@
         "groups": [
             "equipment",
             "off_hand",
-            "xil"
+            "xil",
+            "shield"
         ],
         "equipment_data": {
             "equipment_slot": "off_hand",

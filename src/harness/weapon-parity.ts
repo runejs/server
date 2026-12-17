@@ -31,7 +31,7 @@ const BRONZE_ARROWS = { itemId: 882, amount: 50 };
 
 export const weaponCases: Array<[string, WeaponCase]> = [
     ['fists', { weapon: null, tab: 92, animation: 422, speed: 4, sound: 2566 }],
-    ['bronze dagger', { weapon: 1205, tab: 89, animation: 400, speed: 4, sound: 2549 }],
+    ['bronze dagger', { weapon: 1205, tab: 89, animation: 386, speed: 4, sound: 2549 }],
     ['dragon dagger', { weapon: 1215, tab: 89, animation: 376, speed: 4, sound: 2549 }],
     ['rune sword', { weapon: 1289, tab: 89, animation: 386, speed: 4, sound: 2549 }],
     ['rune scimitar', { weapon: 1333, tab: 81, animation: 390, speed: 4, sound: 2500 }],
@@ -47,7 +47,7 @@ export const weaponCases: Array<[string, WeaponCase]> = [
     ['granite maul', { weapon: 4153, tab: 76, animation: 1665, speed: 7, sound: 2567 }],
     ['rune 2h sword', { weapon: 1319, tab: 82, animation: 407, speed: 7, sound: 2503 }],
     ['dragon 2h sword', { weapon: 7158, tab: 82, animation: 407, speed: 7, sound: 2503 }],
-    ['rune halberd', { weapon: 3202, tab: 84, animation: 440, speed: 7, sound: 2562 }],
+    ['rune halberd', { weapon: 3202, tab: 84, animation: 428, speed: 7, sound: 2562 }],
     ['rune pickaxe', { weapon: 1275, tab: 83, animation: 401, speed: 5, sound: 2498 }],
     ['leaf-bladed spear', { weapon: 4158, tab: 87, animation: 2080, speed: 5, sound: 2562 }],
     ['rune spear', { weapon: 1247, tab: 87, animation: 428, speed: 6, sound: 2562 }],
