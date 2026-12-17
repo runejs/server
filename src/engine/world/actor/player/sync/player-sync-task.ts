@@ -1,7 +1,7 @@
 import { ByteBuffer } from '@runejs/common';
 
 import { findItem, findNpc } from '@engine/config/config-handler';
-import type { EquipmentSlot, EquipmentType, ItemDetails } from '@engine/config/item-config';
+import { type EquipmentSlot, type ItemDetails, headShows } from '@engine/config/item-config';
 import { Packet, PacketType } from '@engine/net/packet';
 import { stringToLong } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
@@ -288,22 +288,9 @@ export class PlayerSyncTask extends SyncTask<void> {
                 this.appendBasicAppearanceItem(appearanceData, player, player.appearance.legs, 'legs');
 
                 const headItem = player.getEquippedItem('head');
-                let helmetType: EquipmentType | null = null;
-                let fullHelmet = false;
+                const shows = headShows(Boolean(headItem), headItem ? findItem(headItem.itemId)?.equipmentData?.equipmentType : undefined);
 
-                if (headItem) {
-                    const headItemData = findItem(headItem.itemId);
-
-                    if (headItemData && headItemData.equipmentData && headItemData.equipmentData.equipmentType) {
-                        helmetType = headItemData.equipmentData.equipmentType;
-
-                        if (helmetType === 'helmet') {
-                            fullHelmet = true;
-                        }
-                    }
-                }
-
-                if (!headItem || helmetType === 'hat') {
+                if (shows.hair) {
                     appearanceData.put(0x100 + player.appearance.head, 'SHORT');
                 } else {
                     appearanceData.put(0);
@@ -312,7 +299,7 @@ export class PlayerSyncTask extends SyncTask<void> {
                 this.appendBasicAppearanceItem(appearanceData, player, player.appearance.hands, 'hands');
                 this.appendBasicAppearanceItem(appearanceData, player, player.appearance.feet, 'feet');
 
-                if (player.appearance.gender === 1 || fullHelmet) {
+                if (player.appearance.gender === 1 || !shows.beard) {
                     appearanceData.put(0);
                 } else {
                     appearanceData.put(0x100 + player.appearance.facialHair, 'SHORT');
