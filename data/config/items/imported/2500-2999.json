@@ -888,6 +888,7 @@
         }
     },
     "rs:addy_fire_arrows": {
+        "extends": "rs:addy_fire_arrows_base",
         "cache": {
             "name": "Addy fire arrows",
             "value": 3,
@@ -924,6 +925,12 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Arrows with adamant heads wrapped in oily cloth.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Adamant_fire_arrow"
         }
     },
     "rs:rune_fire_arrows": {
@@ -12255,6 +12262,7 @@
         }
     },
     "rs:addy_fire_arrows_lit": {
+        "extends": "rs:addy_fire_arrows_base",
         "cache": {
             "name": "Addy fire arrows",
             "value": 10,
@@ -12291,6 +12299,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "These adamant-headed arrows are ablaze with fire.",
+        "tradable": true,
+        "weight": 0,
+        "groups": [
+            "lit"
+        ],
+        "metadata": {
+            "wikiId": "Adamant_fire_arrow"
         }
     },
     "rs:rune_fire_arrows_lit": {
