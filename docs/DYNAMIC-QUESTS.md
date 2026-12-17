@@ -737,12 +737,12 @@ brings in, and none that nothing declares any more (a rejected beat's items are 
 
 ### Item ids
 
-| Range | Ids | Given to |
-| --- | --- | --- |
-| Permanent | 30000 to 59999 | Own items in canon (the saga's, and merged beats'). |
-| Provisional | 60000 to 65534 | Own items only a staged beat brings in. |
+Every quest item's number comes from the item registry's one allocator: the lowest number no item holds, past the
+game's own (see [MODS.md](MODS.md#numbering)). An own item in canon (the saga's, and merged beats') gets a permanent
+one; an own item only a staged beat brings in gets a provisional one. Numbers given before there was one allocator
+(30000 and up) keep their keys.
 
-Permanent ids come from the ledger, `ids.json` in the canon root: `{ "next": { "item": n }, "items": { key: id } }`.
+Permanent ids are recorded in the ledger, `ids.json` in the canon root: `{ "next": { "item": n }, "items": { key: id } }`.
 It is append-only: an id once given is its key's forever, even after the declaration is gone, because saves and
 clients may hold it. The ledger is read again before every allocation and on `dq_reload`, and merged with what the
 server knows; a key with two ids, or an id with two keys, stops it with an error.

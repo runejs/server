@@ -152,14 +152,26 @@ reference to the numbers the registries gave.
 Content names things by key; the client and the protocol need numbers. A **registry** per kind says which number
 each key has: `data/config/item-registry.json`, `npc-registry.json` and `object-registry.json`, and
 `data/config/registry/<kind>.json` for models, frames, framemaps, sequences, songs, jingles, varbits, varps and spot
-anims. Each holds `ids` (key to number), `next_id`, and the `versions` and `hash` of the built cache group.
+anims. Each holds `ids` (key to number), `next_id` (one past the highest number given), and the `versions` and
+`hash` of the built cache group.
 
 - The game's own content keeps the 435 cache's numbers. Its items and NPCs have keys (`rs:abyssal_whip`), held in
   their registries at those numbers; its objects and raw cache content are named by number (`rs:model/1234`), and
   those registries hold only the keys added after it.
-- A new key gets a number when the server first loads it: its source number from `numbers.json` where that is free
-  and above the game's own, else the counter's next. A number, once given, stays with its key, even when the key is
-  no longer loaded, so a save or a client's cache never sees it mean something else.
+- Numbers are generated, and none is reserved. A new key, whatever adds it (a config, a mod, an import, a running
+  server), takes the lowest number no key holds, past the game's own, from its kind's registry; the only end is what
+  the wire carries (16-bit items and objects, 8191 NPCs, 2000 varps). A source's own numbers are not kept.
+- A number, once given, stays with its key, even when the key is no longer loaded, so a save or a client's cache
+  never sees it mean something else. Saves store each item's key with its number and resolve the key on load.
+- A running server gives numbers too: to items added live and to quest items (see [LIVE-ITEMS.md](LIVE-ITEMS.md)). It
+  keeps them beside the quest canon, and the registry holds them as its own. When a key committed in git holds a
+  number the server has already given another key (the commit was made without the server's latest numbers), the
+  live key keeps it; the committed key moves to the lowest number free, and the server records the move, and the
+  item group it built from it, beside the canon (`registry/<kind>.json`), so it starts though its committed
+  registry is read-only. The next writable build after `deploy/host/canon.sh pull` takes the move into the committed
+  registry. A writable build warns when the canon in its checkout was never pulled, or not in the last 12 hours.
+- Hook declarations name items and objects by key too (`rs:bucket`; `rs:object/1530` for one of the game's own
+  objects): a test fails on a number written into one.
 - The registries are generated and committed: the assignment is part of the content. A server started with
   `RUNEJS_REGISTRY_READONLY=1` (as in CI and on a deployed server) refuses a key that has no number yet, so new
   content is registered by a writable build and committed with the mod.
