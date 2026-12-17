@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { type ItemAdditionsData, NOTED_SUFFIX } from '@engine/config/item-additions';
-import { type ItemEdit, overlayConfig } from '@engine/config/item-edits';
+import { type ItemEdit, applyItemEdit } from '@engine/config/item-edits';
 import { ItemRegistry } from '@engine/config/item-registry';
 import type { ConfigFolder } from './sources';
 
@@ -30,7 +30,7 @@ export const foldEdits = (folder: ConfigFolder, editsPath: string): FoldResult =
             throw new Error(`${key} is not an item's own entry in any file; nothing was folded.`);
         }
         const source = folder.read(entry.file);
-        source[key] = overlayConfig(source[key], edit);
+        source[key] = applyItemEdit(source[key], edit);
         folder.writeText(entry.file, `${JSON.stringify(source, null, 4)}\n`);
         files.add(entry.file);
         folded.push(key);
