@@ -8,5 +8,6 @@
 data/saves
 !cache/**
 !mods/**
+!mods.lock.json
 !.cache/mods/**
 !deploy/host/start.sh

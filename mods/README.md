@@ -18,6 +18,9 @@ over the region's; of two overlapping areas the smaller plays, and of two the sa
 over the game's). Songs are named by key: the mod's own, the game's (`rs:<name>`) or a dependency's.
 
 - `promises/`: songs: Sir Mordred's boss theme, bound to the game's boss, and two arrangements of Oppi fjellet.
-- `gwd/`: the God Wars Dungeon's Bandos stronghold, imported from OSRS build 26 (OpenRS2 cache 352) by
-  `npm run mods:import -- --source <folder> --namespace gwd --select mods/gwd/selection.json --write`; it needs the
-  newer sequence format. Its own README says what is imported and what is the mod's.
+- The God Wars Dungeon (`gwd`) is not here: it lives in its own repository,
+  [Promises/runejs-godwars-dungeon-plugin](https://github.com/Promises/runejs-godwars-dungeon-plugin), pinned in
+  `mods.lock.json` at the repository's root ([Remote mods](../docs/MODS.md#remote-mods)). It was imported from OSRS
+  build 26 (OpenRS2 cache 352) and needs the newer sequence format; check it against a re-import with
+  `npm run mods:import -- --source <folder> --namespace gwd --select <checkout>/selection.json --mod-dir <checkout>
+  --check`, where the checkout is a clone of its repository or its fetched folder in `.cache/mods`.

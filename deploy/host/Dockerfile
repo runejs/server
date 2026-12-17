@@ -27,6 +27,7 @@ COPY cache ./cache
 # (docs/MODS.md#remote-mods) are fetched by the deploy, where the credentials are, and copied in at their locked commits: the image never
 # runs git, and the server only checks each checkout's HEAD against its lock.
 COPY mods ./mods
+COPY mods.lock.json ./
 COPY .cache/mods ./.cache/mods
 COPY deploy/host/start.sh ./start.sh
 # The volumes mounted here are seeded from the image on first use, so they start out owned by node too.
