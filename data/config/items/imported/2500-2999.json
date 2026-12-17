@@ -42,6 +42,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "body"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 60,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 25
+            },
+            "defensive_bonuses": {
+                "stab": 26,
+                "slash": 34,
+                "crush": 36,
+                "magic": 36,
+                "ranged": 45
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "Red_d'hide_body"
         }
     },
     "rs:black_d_hide_body": {
@@ -594,6 +636,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Arrows with iron heads wrapped in oily cloth.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "iron_metal",
+            "arrow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 10,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_fire_arrow"
         }
     },
     "rs:steel_fire_arrows": {
@@ -633,6 +716,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Arrows with steel heads wrapped in oily cloth.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "steel_metal",
+            "arrow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 16,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_fire_arrow"
         }
     },
     "rs:mithril_fire_arrows": {
@@ -672,6 +796,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Arrows with mithril heads wrapped in oily cloth.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "mithril_metal",
+            "arrow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 22,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_fire_arrow"
         }
     },
     "rs:addy_fire_arrows": {
@@ -750,6 +915,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Arrows with rune heads wrapped in oily cloth.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "rune_metal",
+            "arrow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 49,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_fire_arrow"
         }
     },
     "rs:bronze_fire_arrows:stack_2": {
@@ -1173,6 +1379,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring",
+            "forging"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ring_of_forging"
         }
     },
     "rs:ring_of_life": {
@@ -1197,6 +1438,41 @@
                 "offset_y": -35
             },
             "noted": true
+        },
+        "examine": "An enchanted ring.",
+        "tradable": true,
+        "weight": 0.006,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring",
+            "life"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ring_of_life"
         }
     },
     "rs:ring_of_wealth": {
@@ -1227,6 +1503,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "It can be charged at the Fountain of Rune.",
+        "tradable": true,
+        "weight": 0.006,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring",
+            "wealth"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ring_of_wealth"
         }
     },
     "rs:sextant": {
@@ -1329,6 +1640,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Lightweight boots ideal for rangers.",
+        "tradable": true,
+        "weight": 0.283,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "requirements": {
+                "skills": {
+                    "ranged": 40,
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 4,
+                "magic": 2,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ranger_boots"
         }
     },
     "rs:wizard_boots": {
@@ -1372,6 +1724,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Slightly magical boots.",
+        "tradable": true,
+        "weight": 0.283,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "requirements": {
+                "skills": {
+                    "magic": 20,
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 4,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Wizard_boots"
         }
     },
     "rs:robin_hood_hat": {
@@ -1417,6 +1810,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Endorsed by Robin Hood.",
+        "tradable": true,
+        "weight": 0.283,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "ranged": 40,
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 6,
+                "crush": 8,
+                "magic": 4,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Robin_hood_hat"
         }
     },
     "rs:black_platebody_t": {
@@ -2807,6 +3241,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Your money or your life!",
+        "tradable": true,
+        "weight": 0.02,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "mask"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Highwayman_mask"
         }
     },
     "rs:blue_beret": {
@@ -2858,6 +3327,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Parlez-vous francais?",
+        "tradable": true,
+        "weight": 0.04,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "beret"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Blue_beret"
         }
     },
     "rs:black_beret": {
@@ -2909,6 +3413,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Parlez-vous francais?",
+        "tradable": true,
+        "weight": 0.04,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "beret"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_beret"
         }
     },
     "rs:white_beret": {
@@ -2960,6 +3499,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Parlez-vous francais?",
+        "tradable": true,
+        "weight": 0.04,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "beret"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "White_beret"
         }
     },
     "rs:tan_cavalier": {
@@ -3005,6 +3579,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "All for one and one for all!",
+        "tradable": true,
+        "weight": 0.08,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "cavalier"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Tan_cavalier"
         }
     },
     "rs:dark_cavalier": {
@@ -3056,6 +3665,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "All for one and one for all!",
+        "tradable": true,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "cavalier"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dark_cavalier"
         }
     },
     "rs:black_cavalier": {
@@ -3107,6 +3751,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "All for one and one for all!",
+        "tradable": true,
+        "weight": 0.08,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "cavalier"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_cavalier"
         }
     },
     "rs:red_headband": {
@@ -3161,6 +3840,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A minimalist's hat.",
+        "tradable": true,
+        "weight": 0.04,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "headband"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Red_headband"
         }
     },
     "rs:black_headband": {
@@ -3215,6 +3929,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A minimalist's hat.",
+        "tradable": true,
+        "weight": 0.04,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "headband"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_headband"
         }
     },
     "rs:brown_headband": {
@@ -3269,6 +4018,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A minimalist's hat.",
+        "tradable": true,
+        "weight": 0.04,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "headband"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Brown_headband"
         }
     },
     "rs:pirate_s_hat": {
@@ -3313,6 +4097,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Shiver me timbers!",
+        "tradable": true,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Pirate's_hat"
         }
     },
     "rs:clue_scroll": {
@@ -7723,6 +8542,41 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A magic shield.",
+        "tradable": true,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Elemental_shield"
         }
     },
     "rs:elemental_ore": {
@@ -9125,7 +9979,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A silver dagger that can prevent werewolves changing form.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "wolfbane"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 11,
+                "slash": 5,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Wolfbane"
+        },
+        "___animations": "not yet watched"
     },
     "rs:bucket_of_water:2953": {
         "cache": {
@@ -9270,7 +10173,56 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "It's a silver sickle.",
+        "tradable": true,
+        "weight": 1.587,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sickle"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 1,
+                "ranged": 1
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Silver_sickle"
+        },
+        "___animations": "not yet watched"
     },
     "rs:silver_sickle_b": {
         "cache": {
@@ -9316,7 +10268,56 @@
                     43059
                 ]
             ]
-        }
+        },
+        "examine": "It's a blessed silver sickle.",
+        "tradable": false,
+        "weight": 1.587,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "b"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 1,
+                "ranged": 1
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Silver_sickle_(b)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:washing_bowl": {
         "cache": {
@@ -10760,6 +11761,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "You should see the shark...",
+        "tradable": true,
+        "weight": 0.3,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "hook"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 5,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Pirate's_hook"
         }
     },
     "rs:iron_fire_arrows_lit": {

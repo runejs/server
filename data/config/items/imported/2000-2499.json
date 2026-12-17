@@ -4541,6 +4541,47 @@
                     43945
                 ]
             ]
+        },
+        "examine": "An heirloom of the Carnillean family.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 20,
+                "slash": 14,
+                "crush": 8,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Carnillean_armour"
         }
     },
     "rs:hazeel_s_mark": {
@@ -4576,6 +4617,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A sign of commitment to Hazeel.",
+        "tradable": false,
+        "weight": 0.012,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "mark"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Hazeel's_mark"
         }
     },
     "rs:ball": {
@@ -4723,6 +4799,46 @@
                     127
                 ]
             ]
+        },
+        "examine": "A cape from the almighty god Saradomin.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "requirements": {
+                "skills": {
+                    "magic": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 2,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Saradomin_cape"
         }
     },
     "rs:guthix_cape": {
@@ -4777,6 +4893,46 @@
                     33690
                 ]
             ]
+        },
+        "examine": "A cape from the almighty god Guthix.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "requirements": {
+                "skills": {
+                    "magic": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 2,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Guthix_cape"
         }
     },
     "rs:zamorak_cape": {
@@ -4831,6 +4987,46 @@
                     926
                 ]
             ]
+        },
+        "examine": "A cape from the almighty god Zamorak.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "requirements": {
+                "skills": {
+                    "magic": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 2,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Zamorak_cape"
         }
     },
     "rs:bronze_key": {
@@ -6169,6 +6365,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "chaps"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 50
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 11
+            },
+            "defensive_bonuses": {
+                "stab": 13,
+                "slash": 16,
+                "crush": 20,
+                "magic": 14,
+                "ranged": 20
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Blue_d'hide_chaps"
         }
     },
     "rs:red_d_hide_chaps": {
@@ -6216,6 +6452,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "chaps"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 14
+            },
+            "defensive_bonuses": {
+                "stab": 15,
+                "slash": 18,
+                "crush": 22,
+                "magic": 18,
+                "ranged": 20
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Red_d'hide_chaps"
         }
     },
     "rs:black_d_hide_chaps": {
@@ -6263,6 +6539,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "chaps"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 17
+            },
+            "defensive_bonuses": {
+                "stab": 18,
+                "slash": 20,
+                "crush": 26,
+                "magic": 23,
+                "ranged": 26
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_d'hide_chaps"
         }
     },
     "rs:blue_d_hide_body": {
@@ -6308,6 +6624,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "body"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 50,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 20
+            },
+            "defensive_bonuses": {
+                "stab": 23,
+                "slash": 30,
+                "crush": 30,
+                "magic": 26,
+                "ranged": 40
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "Blue_d'hide_body"
         }
     }
 }

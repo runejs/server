@@ -407,6 +407,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Keeps a druid's knees nice and warm.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Druid's_robe"
         }
     },
     "rs:druid_s_robe:540": {
@@ -488,6 +523,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Keeps a monk's knees nice and warm.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Monk's_robe"
         }
     },
     "rs:monk_s_robe:544": {
@@ -608,6 +678,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "If a shade had knees, this would keep them nice and warm.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Shade_robe"
         }
     },
     "rs:newcomer_map": {
@@ -854,6 +959,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I can do magic better in this.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Black_robe"
         }
     },
     "rs:bailing_bucket": {
@@ -1002,6 +1143,41 @@
                     22464
                 ]
             ]
+        },
+        "examine": "It's an amulet of protection given to me by the gnomes.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 13,
+                "slash": 13,
+                "crush": 13,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gnome_amulet"
         }
     },
     "rs:lit_torch": {
@@ -1098,6 +1274,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Arrows with bronze heads wrapped in oily cloth.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "bronze_metal",
+            "arrow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 7,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_fire_arrow"
         }
     },
     "rs:double_helix": {
@@ -1479,6 +1696,41 @@
                     4032
                 ]
             ]
+        },
+        "examine": "A curious looking neck ornament.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "dead"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 1,
+                "magic": 1,
+                "ranged": 1
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 1,
+                "magic": 1,
+                "ranged": 1
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 1,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Beads_of_the_dead"
         }
     },
     "rs:coins:617": {
@@ -2521,7 +2773,61 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A Faladian Knight's sword.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sword"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 9,
+                "slash": 14,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Blurite_sword"
+        },
+        "___animations": "not yet watched"
     },
     "rs:specimen_jar": {
         "cache": {
@@ -4023,7 +4329,55 @@
                     43959
                 ]
             ]
-        }
+        },
+        "examine": "A vial of holy water, good against certain demons.",
+        "tradable": false,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "water"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 12,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "darts",
+                "animations": {
+                    "attack": {
+                        "shoot": 929
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Holy_water"
+        },
+        "___animations": "not yet watched"
     },
     "rs:smashed_glass": {
         "cache": {
@@ -4312,7 +4666,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A black obsidian dagger. It has a strange aura about it.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dagger"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 5,
+                "slash": 3,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Dark_dagger"
+        },
+        "___animations": "not yet watched"
     },
     "rs:glowing_dagger": {
         "cache": {
@@ -4346,7 +4749,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A black obsidian dagger. It has a strange aura about it - and it seems to be glowing!",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "dagger"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 5,
+                "slash": 3,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Glowing_dagger"
+        },
+        "___animations": "not yet watched"
     },
     "rs:holy_force": {
         "cache": {
@@ -4601,7 +5053,60 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "Former property of the Phoenix Gang.",
+        "tradable": true,
+        "weight": 3.628,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "crossbow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Phoenix_crossbow"
+        },
+        "___animations": "not yet watched"
     },
     "rs:certificate": {
         "cache": {
@@ -4650,7 +5155,55 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "Crafted from a Dramen tree branch.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "staff"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": -1,
+                "slash": -1,
+                "crush": 10,
+                "magic": 10,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 1,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Dramen_staff"
+        },
+        "___animations": "not yet watched"
     },
     "rs:perfect_ring": {
         "cache": {
@@ -4679,6 +5232,40 @@
                     960
                 ]
             ]
+        },
+        "examine": "A perfect ruby ring.",
+        "tradable": false,
+        "weight": 0.007,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "'perfect'_ring"
         }
     },
     "rs:perfect_necklace": {
@@ -4721,6 +5308,41 @@
                     960
                 ]
             ]
+        },
+        "examine": "A perfect ruby necklace.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "necklace"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "'perfect'_necklace"
         }
     },
     "rs:cooking_gauntlets": {
@@ -4766,6 +5388,41 @@
                     10299
                 ]
             ]
+        },
+        "examine": "These gauntlets empower with a greater ability to cook fish.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gauntlets"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 9,
+                "crush": 7,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Cooking_gauntlets"
         }
     },
     "rs:goldsmith_gauntlet": {
@@ -4807,6 +5464,41 @@
                     8666
                 ]
             ]
+        },
+        "examine": "These gauntlets empower the bearer whilst making gold.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gauntlets"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 9,
+                "crush": 7,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Goldsmith_gauntlets"
         }
     },
     "rs:chaos_gauntlets": {
@@ -4848,6 +5540,41 @@
                     1825
                 ]
             ]
+        },
+        "examine": "These gauntlets empower spell casters.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gauntlets"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 9,
+                "crush": 7,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Chaos_gauntlets"
         }
     },
     "rs:steel_gauntlets": {
@@ -4889,6 +5616,42 @@
                     43072
                 ]
             ]
+        },
+        "examine": "My reward for assisting the Fitzharmon family.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "steel_metal",
+            "gauntlets"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 9,
+                "crush": 7,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_gauntlets"
         }
     },
     "rs:crest_part": {
@@ -5570,6 +6333,46 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Great if you have a crossbow!",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "bolts"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 12,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Barbed_bolts"
         }
     },
     "rs:bronze_arrow:stack_4": {

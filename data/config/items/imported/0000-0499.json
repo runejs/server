@@ -718,6 +718,42 @@
                     3974
                 ]
             ]
+        },
+        "examine": "A helmet, as worn by the minions of General Khazard.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helmet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 5,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "hat"
+        },
+        "metadata": {
+            "wikiId": "Khazard_helmet"
         }
     },
     "rs:khazard_armour": {
@@ -762,6 +798,42 @@
                     3974
                 ]
             ]
+        },
+        "examine": "Armour, as worn by the minions of General Khazard.",
+        "tradable": false,
+        "weight": 0.566,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 11,
+                "crush": 10,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Khazard_armour"
         }
     },
     "rs:khazard_cell_keys": {
@@ -859,6 +931,41 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Can only be fired from yew, magic, dark or twisted bows.",
+        "tradable": false,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "arrows"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 16,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ice_arrows"
         }
     },
     "rs:ice_arrows:stack_4": {
@@ -1091,6 +1198,41 @@
                     22193
                 ]
             ]
+        },
+        "examine": "An amulet made by Lucien.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "lucien"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Pendant_of_lucien"
         }
     },
     "rs:armadyl_pendant": {
@@ -1133,6 +1275,41 @@
                     99
                 ]
             ]
+        },
+        "examine": "Worn by followers of Armadyl.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "pendant"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Armadyl_pendant"
         }
     },
     "rs:boots_of_lightness": {
@@ -2894,7 +3071,56 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A sharp cattleprod.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "cattleprod"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 4,
+                "slash": 2,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Cattleprod"
+        },
+        "___animations": "not yet watched"
     },
     "rs:sheep_feed": {
         "cache": {
@@ -2996,6 +3222,42 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "This should protect me from the plague, I hope!",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "jacket"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Plague_jacket"
         }
     },
     "rs:plague_trousers": {
@@ -3032,6 +3294,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "These should protect me from the plague, I hope!",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "trousers"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Plague_trousers"
         }
     },
     "rs:orange_goblin_mail": {
@@ -3232,6 +3529,41 @@
                     22464
                 ]
             ]
+        },
+        "examine": "A bright green gem set in a necklace.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Glarial's_amulet"
         }
     },
     "rs:glarial_s_urn": {
@@ -3877,6 +4209,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Yup. It's an amulet.",
+        "tradable": false,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lathas'_amulet"
         }
     },
     "rs:bird_feed": {
@@ -3982,6 +4349,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Top half of a priest suit.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "gown"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Priest_gown_(top)"
         }
     },
     "rs:priest_gown:428": {
@@ -4022,6 +4425,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Bottom half of a priest suit.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "gown"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Priest_gown_(bottom)"
         }
     },
     "rs:doctors_gown": {

@@ -95,6 +95,42 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A mostly clean apron.",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "apron"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "White_apron"
         }
     },
     "rs:cape": {
@@ -183,6 +219,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I'd prefer a gold one.",
+        "tradable": true,
+        "weight": 0.01,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "necklace"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Brass_necklace"
         }
     },
     "rs:blue_skirt": {
@@ -270,6 +341,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A ladies skirt.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "skirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Pink_skirt"
         }
     },
     "rs:black_skirt": {
@@ -310,6 +416,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Clothing favoured by women and dark wizards.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "skirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_skirt"
         }
     },
     "rs:cape:1019": {
@@ -775,6 +916,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A rabbit-like adornment.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "ears"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bunny_ears"
         }
     },
     "rs:santa_hat": {
@@ -818,6 +994,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "It's a Santa hat.",
+        "tradable": true,
+        "weight": 0.113,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Santa_hat"
         }
     },
     "rs:green_h_ween_mask": {
@@ -1038,6 +1249,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "chaps"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 12,
+                "slash": 15,
+                "crush": 18,
+                "magic": 8,
+                "ranged": 17
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Green_d'hide_chaps"
         }
     },
     "rs:green_d_hide_body": {
@@ -1072,6 +1323,48 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Made from 100% real dragonhide.",
+        "tradable": true,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "body"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 40,
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 15
+            },
+            "defensive_bonuses": {
+                "stab": 18,
+                "slash": 27,
+                "crush": 24,
+                "magic": 20,
+                "ranged": 35
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "Green_d'hide_body"
         }
     },
     "rs:dragon_med_helm": {
@@ -1123,6 +1416,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Makes the wearer pretty intimidating.",
+        "tradable": true,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "dragon_metal",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 35,
+                "crush": 32,
+                "magic": -1,
+                "ranged": 34
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "hat"
+        },
+        "metadata": {
+            "wikiId": "Dragon_med_helm"
         }
     },
     "rs:wooden_shield": {
@@ -1165,6 +1500,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A solid wooden shield.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 4,
+                "slash": 5,
+                "crush": 3,
+                "magic": 1,
+                "ranged": 4
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Wooden_shield"
         }
     },
     "rs:dragon_sq_shield": {
@@ -1202,6 +1572,47 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "An ancient and powerful looking Dragon Square shield.",
+        "tradable": true,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "dragon_metal",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 50,
+                "slash": 52,
+                "crush": 48,
+                "magic": 0,
+                "ranged": 50
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragon_sq_shield"
         }
     },
     "rs:poisoned_dagger_p": {
@@ -1342,6 +1753,47 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "It's a Scythe.",
+        "tradable": false,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "scythe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 7,
+                "stab": 3,
+                "slash": 8,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "scythe"
+            }
+        },
+        "metadata": {
+            "wikiId": "Scythe_(Halloween_event)"
         }
     },
     "rs:elven_sheep": {
@@ -1856,6 +2308,41 @@
                     30600
                 ]
             ]
+        },
+        "examine": "Strong dwarvish gloves.",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gauntlets"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 9,
+                "crush": 7,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Klank's_gauntlets"
         }
     },
     "rs:iban_s_dove": {
