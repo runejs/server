@@ -77,6 +77,8 @@ export const playerMagicRoll = (player: Player, maxHit: number): MeleeRoll => ({
 export interface MeleeRoll {
     attackRoll: number;
     maxHit: number;
+    /** The least a successful roll does, damage rolled evenly up to the max: none when unset. */
+    minHit?: number;
     attackType: AttackType;
     stance?: Stance;
 }
@@ -164,7 +166,10 @@ export const resolveSwing = async (
     // The game rolls both sides and compares, which is where the hit chance formula comes from
     const accurate = options.guaranteed || randomBetween(0, accuracy) > randomBetween(0, defence);
     if (accurate) {
-        damage = Math.floor(randomBetween(0, max) * (await modifier('damage', combatType, swing.attackType, attacker, defender)));
+        damage = Math.floor(
+            randomBetween(Math.min(swing.minHit ?? 0, max), max) *
+                (await modifier('damage', combatType, swing.attackType, attacker, defender)),
+        );
     }
 
     return {

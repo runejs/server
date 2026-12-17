@@ -6,7 +6,7 @@ import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import { isPlayer } from '@engine/world/actor/util';
-import type { Position } from '@engine/world/position';
+import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
@@ -19,7 +19,7 @@ import { npcSoundsOf, playFightSound } from '../sounds';
 import { fireProjectile } from '../projectiles';
 import { distanceToFootprint, footprintOf, meleeApproachTiles, withinMeleeReach } from '../reach';
 import { isRetreating, retreat, shouldRetreat } from '../retreat';
-import { npcMagicRoll, npcMeleeRoll, npcRangedRoll, resolveMelee, resolveSwing } from '../rolls';
+import { type MeleeRoll, npcMagicRoll, npcMeleeRoll, npcRangedRoll, resolveMelee, resolveSwing } from '../rolls';
 import { CAST_ANIMATION, SPLASH_GRAPHIC, spellByKey } from '../spells';
 import type { AttackStrategy } from '../strategy';
 
@@ -48,24 +48,48 @@ const SPENT_AMMUNITION_TICKS = 200;
 export const retaliationDelay = (npc: Npc): number => Math.floor((npcDetailsOf(npc)?.offensiveStats?.speed || DEFAULT_NPC_SPEED) / 2);
 
 /**
- * An NPC's shot: the launch graphic over it, the projectile to every player in view, the hit queued for the
- * flight with the block timed to its arrival, and now and then what it shot falling at the target's feet.
+ * The graphic over the NPC as it attacks: once a turn, however many its attack lands on.
+ */
+const playLaunch = (npc: Npc, attack: NpcAttackConfig, height: number): void => {
+    if (attack.projectile?.launch !== undefined) {
+        npc.playGraphics({ id: attack.projectile.launch, delay: 0, height });
+    }
+};
+
+/**
+ * The graphic on the target as the attack lands: its impact on a hit, its miss graphic on a miss, when it has them.
+ */
+const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, delay: number, fallback?: number): void => {
+    const graphic = accurate ? attack.impact : (attack.missImpact ?? fallback);
+    if (graphic !== undefined) {
+        target.playGraphics({
+            id: graphic,
+            delay: delay * 30,
+            height: accurate ? (attack.impactHeight ?? IMPACT_HEIGHT) : CAST_HEIGHT,
+        });
+    }
+};
+
+/** An attack's own max and min hit over the roll its levels make (Graardor's smash, 15 to 35). */
+const withOwnHits = (roll: MeleeRoll, attack: NpcAttackConfig): MeleeRoll => ({
+    ...roll,
+    maxHit: attack.maxHit ?? roll.maxHit,
+    minHit: attack.minHit,
+});
+
+/**
+ * An NPC's shot: the projectile to every player in view, the hit queued for the flight (or the attack's own
+ * delay) with the block timed to its arrival, and now and then what it shot falling at the target's feet.
  */
 const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const combat = npcDetailsOf(npc)?.combat;
     const distance = distanceToFootprint(npc, target);
-    const delay = rangedHitDelay(distance);
-    if (attack.projectile?.launch !== undefined) {
-        npc.playGraphics({ id: attack.projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
-    }
+    const delay = attack.hitDelay ?? rangedHitDelay(distance);
     if (attack.projectile) {
         fireProjectile(npc, target, attack.projectile.travel, distance);
     }
     const struck = target.position.copy();
-    // An attack with a max hit of its own (Graardor's smash, 35 where his ranged level would make 58) caps the roll's
-    const rangedRoll = npcRangedRoll(npc);
-    const capped = attack.maxHit === undefined ? rangedRoll : { ...rangedRoll, maxHit: attack.maxHit };
-    const hit = await resolveSwing(npc, target, capped, 'ranged', delay);
+    const hit = await resolveSwing(npc, target, withOwnHits(npcRangedRoll(npc), attack), 'ranged', delay);
     hit.poison = combat?.poisonSeverity;
     const ammunition = attack.ammunition ? findItem(attack.ammunition) : null;
     if (ammunition) {
@@ -75,9 +99,7 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
             }
         };
     }
-    if (attack.impact !== undefined) {
-        target.playGraphics({ id: attack.impact, delay: delay * 30, height: attack.impactHeight ?? IMPACT_HEIGHT });
-    }
+    playLanding(target, attack, hit.accurate === true, delay);
     queueHit(target, hit);
     showBlock(target, delay * 30 + BLOCK_DELAY);
 };
@@ -100,22 +122,12 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         // them, and a magic hit of up to its max hit, splashing when it misses
         if (attack.maxHit !== undefined) {
             const distance = distanceToFootprint(npc, target);
-            const delay = magicHitDelay(distance);
-            if (attack.projectile?.launch !== undefined) {
-                npc.playGraphics({ id: attack.projectile.launch, delay: 0, height: CAST_HEIGHT });
-            }
+            const delay = attack.hitDelay ?? magicHitDelay(distance);
             if (attack.projectile) {
                 fireProjectile(npc, target, attack.projectile.travel, distance);
             }
-            const hit = await resolveSwing(npc, target, npcMagicRoll(npc, attack.maxHit), 'magic', delay);
-            const graphic = hit.accurate ? attack.impact : SPLASH_GRAPHIC;
-            if (graphic !== undefined) {
-                target.playGraphics({
-                    id: graphic,
-                    delay: delay * 30,
-                    height: hit.accurate ? (attack.impactHeight ?? IMPACT_HEIGHT) : CAST_HEIGHT,
-                });
-            }
+            const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit), attack), 'magic', delay);
+            playLanding(target, attack, hit.accurate === true, delay, SPLASH_GRAPHIC);
             if (!hit.accurate) {
                 hit.splat = false;
             }
@@ -135,7 +147,8 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         fireProjectile(npc, target, spell.graphics.projectile, distance);
     }
 
-    const hit = await resolveSwing(npc, target, npcMagicRoll(npc, spell.maxHit ?? 0), 'magic', delay);
+    // An attack's own max hit over its spell's (the Bandos spiritual mage's Earth Wave hits up to 17, not 15)
+    const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay);
     const landingCycles = delay * 30;
     if (!hit.accurate) {
         hit.splat = false;
@@ -161,6 +174,21 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
 export const areaTargets = (npc: Npc, target: Actor, attack: NpcAttackConfig): Actor[] => {
     if (!attack.area) {
         return [target];
+    }
+    if (typeof attack.area === 'object') {
+        const room = attack.area;
+        const inRoom = (at: Position) =>
+            at.level === npc.position.level &&
+            at.x >= room.x &&
+            at.x < room.x + room.width &&
+            at.y >= room.y &&
+            at.y < room.y + room.height;
+        const centre = { x: room.x + Math.floor(room.width / 2), y: room.y + Math.floor(room.height / 2) };
+        const side = Math.max(room.width, room.height) + 1;
+        const others = activeWorld
+            .findNearbyPlayers(new Position(centre.x, centre.y, npc.position.level), side, npc.instance.instanceId)
+            .filter(player => player !== target && inRoom(player.position) && !isDying(player));
+        return [target, ...others];
     }
     const radius = attack.area;
     const around = activeWorld
@@ -258,6 +286,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             const attack = chooseAttack(npc, target, attacks) ?? attacks[0];
             if (attack.type === 'magic') {
                 attacker.playAnimation(attack.animation ?? (animations.length > 0 ? animations[0] : CAST_ANIMATION));
+                playLaunch(npc, attack, CAST_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => castSpell(npc, each, attack)));
                 return;
             }
@@ -287,6 +316,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             }
             playFightSound([target], npcSoundsOf(npc).attack);
             if (attack.type === 'ranged') {
+                playLaunch(npc, attack, LAUNCH_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => shoot(npc, each, attack)));
                 return;
             }

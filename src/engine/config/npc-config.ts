@@ -81,6 +81,14 @@ export interface NpcProjectileRef {
     travel: CacheRef;
 }
 
+/** A rectangle of tiles on the NPC's level: an area attack's room. */
+export interface NpcAttackArea {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+}
+
 export interface NpcAttackServerConfig {
     type: CombatType;
     attack_type?: AttackType;
@@ -91,16 +99,25 @@ export interface NpcAttackServerConfig {
     impact?: CacheRef;
     /** How high over the target's feet the impact plays: 0 for one on the ground (Graardor's ice), a body's height by default. */
     impact_height?: number;
+    /** The graphic on the target when the attack misses (85, the splash), where `impact` plays on a hit. */
+    miss_impact?: CacheRef;
     ammunition?: string;
     animation?: number;
     weight?: number;
-    /** A ranged or magic attack that lands on every player within this many tiles of the NPC, as Graardor's smash. */
-    area?: number;
     /**
-     * The attack's own max hit: a ranged attack's replaces what its ranged level and bonus make; a magic attack
-     * without a spell (its graphics not in the cache yet) hits up to it, with no graphics.
+     * A ranged or magic attack that lands on every player within this many tiles of the NPC, or within a rectangle
+     * of tiles on its level (Graardor's smash, on everyone in his room).
+     */
+    area?: number | NpcAttackArea;
+    /**
+     * The attack's own max hit: a ranged attack's replaces what its ranged level and bonus make, a spell's what the
+     * spell's is; a magic attack without a spell hits up to it.
      */
     max_hit?: number;
+    /** The least a successful hit does (Graardor's smash, 15 to 35): damage is rolled evenly between the two. */
+    min_hit?: number;
+    /** Ticks from the attack to its hit, whatever the distance (Graardor's smash lands two after he throws). */
+    hit_delay?: number;
 }
 
 export interface NpcAttackConfig {
@@ -111,11 +128,14 @@ export interface NpcAttackConfig {
     projectile?: { launch?: number; travel: number };
     impact?: number;
     impactHeight?: number;
+    missImpact?: number;
     ammunition?: string;
     animation?: number;
     weight: number;
-    area?: number;
+    area?: number | NpcAttackArea;
     maxHit?: number;
+    minHit?: number;
+    hitDelay?: number;
 }
 
 export interface NpcCombatServerConfig {
@@ -275,11 +295,14 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         projectile: resolveProjectile(attack.projectile ?? base.projectile, ref, where),
         impact: attack.impact === undefined ? undefined : ref('spotanims', attack.impact, `${where}'s impact graphic`),
         impactHeight: attack.impact_height,
+        missImpact: attack.miss_impact === undefined ? undefined : ref('spotanims', attack.miss_impact, `${where}'s miss graphic`),
         ammunition: attack.ammunition ?? base.ammunition,
         animation: attack.animation,
         weight: attack.weight ?? 1,
         area: attack.area,
         maxHit: attack.max_hit,
+        minHit: attack.min_hit,
+        hitDelay: attack.hit_delay,
     }));
 };
 
