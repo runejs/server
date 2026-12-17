@@ -506,6 +506,31 @@ needs them.
   aside), the server's region holds all its objects, and the player walks to the farthest open tile. With the key
   removal disabled, the client misreads 50_53 and the scene fails. Two owning mods refused: `map-squares.test`.
 
+### M6 design (the importer), as it is being built
+
+- **Source**: OpenRS2 cache 352 (OSRS build 26) as its disk cache (`disk.zip`, unpacked) and `keys.json`, outside git
+  (`cache-data/sources/openrs2-352/`). `imported.json` records both files' SHA-256, so a re-import can prove it read the
+  same source; the importer refuses to overwrite a mod imported from different bytes unless told to.
+- **Reading definitions**: an OSRS 26 NPC, object or item definition is translated into the 435 layout, opcode by
+  opcode, and decoded by our own codecs, so every imported definition decodes with them by construction. Opcodes the
+  435 lacks are dropped and listed in the report with their meaning: retextures (41), params (249), object clip type
+  (27), NPC and object flags (109, 111, 81, 82), and the transforms with a default child (NPC 118, object 92) become
+  the 435's 106 and 77, losing only the default. An unknown opcode refuses the import, naming the definition.
+- **Same as ours**: a referenced thing is ours when the 435 has the same number and the same content (models and
+  frame groups by bytes, definitions by decoded fields, sequences by fields across the two formats); it is named
+  `rs:…` and not imported. Anything else is imported under a key.
+- **Varbits and varps** (deferred here from M3): two more kinds, `varbits` (the 435 has 2866) and `varps` (911; the
+  client holds 2000). A source varbit is ours only if its definition and its varp are; otherwise it is imported, its
+  varp with it, renumbered past ours where it clashes. The build writes config groups 14 and 16 when a mod brings
+  any, and transforms name them by key.
+- **Numbers**: `cache/numbers.json` gains `npcs`, `objects` and `items`, and their loaders keep a source number where
+  it is free, as the raw kinds do; only clashes renumber, and only the references to them are rewritten.
+- **Determinism**: files and keys in sorted order, JSON written one way (4 spaces, keys in a fixed order), group files
+  as the source has them. Importing twice from the same source writes the same bytes (tested), so the imported
+  content is committed (decision 6) and checked by re-importing.
+- **The report**, printed before anything is written: counts per kind, every clash and its new number, references
+  that leave the selection, dropped opcodes, and the bytes the mod adds, against the data file's budget.
+
 ## 8. Open questions
 
 1. mod.json, or package.json with a `runejs` block (SchauweM)? Proposed: mod.json; package.json only for hooks'
