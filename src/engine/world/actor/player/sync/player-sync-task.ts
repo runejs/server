@@ -238,104 +238,7 @@ export class PlayerSyncTask extends SyncTask<void> {
         }
 
         if (updateFlags.appearanceUpdateRequired || forceUpdate) {
-            const equipment = player.equipment;
-            const appearanceData = new ByteBuffer(500);
-            appearanceData.put(player.appearance.gender); // Gender
-            appearanceData.put(player.skullIcon);
-            appearanceData.put(player.headIcon); // Prayer Icon
-
-            if (player.savedMetadata.npcTransformation) {
-                appearanceData.put(65535, 'SHORT');
-                appearanceData.put(player.savedMetadata.npcTransformation, 'SHORT');
-            } else {
-                for (let i = 0; i < 4; i++) {
-                    const item = equipment.items[i];
-
-                    if (item) {
-                        appearanceData.put(0x200 + item.itemId, 'SHORT');
-                    } else {
-                        appearanceData.put(0);
-                    }
-                }
-
-                const torsoItem = player.getEquippedItem('torso');
-                let torsoItemData: ItemDetails | null = null;
-                if (torsoItem) {
-                    torsoItemData = findItem(torsoItem.itemId);
-                    appearanceData.put(0x200 + torsoItem.itemId, 'SHORT');
-                } else {
-                    appearanceData.put(0x100 + player.appearance.torso, 'SHORT');
-                }
-
-                const offHandItem = player.getEquippedItem('off_hand');
-                if (offHandItem) {
-                    appearanceData.put(0x200 + offHandItem.itemId, 'SHORT');
-                } else {
-                    appearanceData.put(0);
-                }
-
-                if (
-                    torsoItemData &&
-                    torsoItemData.equipmentData &&
-                    torsoItemData.equipmentData.equipmentType &&
-                    torsoItemData.equipmentData.equipmentType === 'full_top'
-                ) {
-                    appearanceData.put(0);
-                } else {
-                    appearanceData.put(0x100 + player.appearance.arms, 'SHORT');
-                }
-
-                this.appendBasicAppearanceItem(appearanceData, player, player.appearance.legs, 'legs');
-
-                const headItem = player.getEquippedItem('head');
-                const shows = headShows(Boolean(headItem), headItem ? findItem(headItem.itemId)?.equipmentData?.equipmentType : undefined);
-
-                if (shows.hair) {
-                    appearanceData.put(0x100 + player.appearance.head, 'SHORT');
-                } else {
-                    appearanceData.put(0);
-                }
-
-                this.appendBasicAppearanceItem(appearanceData, player, player.appearance.hands, 'hands');
-                this.appendBasicAppearanceItem(appearanceData, player, player.appearance.feet, 'feet');
-
-                if (player.appearance.gender === 1 || !shows.beard) {
-                    appearanceData.put(0);
-                } else {
-                    appearanceData.put(0x100 + player.appearance.facialHair, 'SHORT');
-                }
-            }
-
-            [
-                player.appearance.hairColor,
-                player.appearance.torsoColor,
-                player.appearance.legColor,
-                player.appearance.feetColor,
-                player.appearance.skinColor,
-            ].forEach(color => appearanceData.put(color));
-
-            const wielded = player.getEquippedItem('main_hand');
-            let animations = stanceAnimations(wielded ? findItem(wielded.itemId)?.equipmentData?.weaponInfo?.animations : undefined);
-
-            if (player.savedMetadata.npcTransformation) {
-                const npc = findNpc(player.savedMetadata.npcTransformation);
-                animations = [
-                    npc.animations?.stand || 0x328, // stand
-                    npc.animations?.turnAround || 0x337, // stand turn
-                    npc.animations?.walk || 0x333, // walk
-                    npc.animations?.turnAround || 0x334, // turn 180
-                    npc.animations?.turnRight || 0x335, // turn 90
-                    npc.animations?.turnLeft || 0x336, // turn 90 reverse
-                    npc.animations?.walk || 0x338, // run
-                ];
-            }
-
-            animations.forEach(animationId => appearanceData.put(animationId, 'SHORT'));
-
-            appearanceData.put(stringToLong(player.username), 'LONG'); // Username
-            appearanceData.put(player.skills.getCombatLevel()); // Combat Level
-            // A skill total here makes the client show "(skill-N)" in place of the combat level; the game sends none
-            appearanceData.put(0, 'SHORT');
+            const appearanceData = appearanceBlock(player);
 
             const appearanceDataSize = appearanceData.writerIndex;
 
@@ -354,13 +257,120 @@ export class PlayerSyncTask extends SyncTask<void> {
             updateMaskData.putString(updateFlags.overheadText);
         }
     }
+}
 
-    private appendBasicAppearanceItem(buffer: ByteBuffer, player: Player, appearanceInfo: number, equipmentSlot: EquipmentSlot): void {
-        const item = player.getEquippedItem(equipmentSlot);
-        if (item) {
-            buffer.put(0x200 + item.itemId, 'SHORT');
+const appendBasicAppearanceItem = (buffer: ByteBuffer, player: Player, appearanceInfo: number, equipmentSlot: EquipmentSlot): void => {
+    const item = player.getEquippedItem(equipmentSlot);
+    if (item) {
+        buffer.put(0x200 + item.itemId, 'SHORT');
+    } else {
+        buffer.put(0x100 + appearanceInfo, 'SHORT');
+    }
+};
+
+/**
+ * A player's appearance as the update block carries it: gender, icons, what shows in each of the twelve body slots (an
+ * item, the player's own kit, or nothing), colours, stance animations, name and combat level.
+ */
+export const appearanceBlock = (player: Player): ByteBuffer => {
+    const equipment = player.equipment;
+    const appearanceData = new ByteBuffer(500);
+    appearanceData.put(player.appearance.gender); // Gender
+    appearanceData.put(player.skullIcon);
+    appearanceData.put(player.headIcon); // Prayer Icon
+
+    if (player.savedMetadata.npcTransformation) {
+        appearanceData.put(65535, 'SHORT');
+        appearanceData.put(player.savedMetadata.npcTransformation, 'SHORT');
+    } else {
+        for (let i = 0; i < 4; i++) {
+            const item = equipment.items[i];
+
+            if (item) {
+                appearanceData.put(0x200 + item.itemId, 'SHORT');
+            } else {
+                appearanceData.put(0);
+            }
+        }
+
+        const torsoItem = player.getEquippedItem('torso');
+        let torsoItemData: ItemDetails | null = null;
+        if (torsoItem) {
+            torsoItemData = findItem(torsoItem.itemId);
+            appearanceData.put(0x200 + torsoItem.itemId, 'SHORT');
         } else {
-            buffer.put(0x100 + appearanceInfo, 'SHORT');
+            appearanceData.put(0x100 + player.appearance.torso, 'SHORT');
+        }
+
+        const offHandItem = player.getEquippedItem('off_hand');
+        if (offHandItem) {
+            appearanceData.put(0x200 + offHandItem.itemId, 'SHORT');
+        } else {
+            appearanceData.put(0);
+        }
+
+        if (
+            torsoItemData &&
+            torsoItemData.equipmentData &&
+            torsoItemData.equipmentData.equipmentType &&
+            torsoItemData.equipmentData.equipmentType === 'full_top'
+        ) {
+            appearanceData.put(0);
+        } else {
+            appearanceData.put(0x100 + player.appearance.arms, 'SHORT');
+        }
+
+        appendBasicAppearanceItem(appearanceData, player, player.appearance.legs, 'legs');
+
+        const headItem = player.getEquippedItem('head');
+        const shows = headShows(Boolean(headItem), headItem ? findItem(headItem.itemId)?.equipmentData?.equipmentType : undefined);
+
+        if (shows.hair) {
+            appearanceData.put(0x100 + player.appearance.head, 'SHORT');
+        } else {
+            appearanceData.put(0);
+        }
+
+        appendBasicAppearanceItem(appearanceData, player, player.appearance.hands, 'hands');
+        appendBasicAppearanceItem(appearanceData, player, player.appearance.feet, 'feet');
+
+        if (player.appearance.gender === 1 || !shows.beard) {
+            appearanceData.put(0);
+        } else {
+            appearanceData.put(0x100 + player.appearance.facialHair, 'SHORT');
         }
     }
-}
+
+    [
+        player.appearance.hairColor,
+        player.appearance.torsoColor,
+        player.appearance.legColor,
+        player.appearance.feetColor,
+        player.appearance.skinColor,
+    ].forEach(color => appearanceData.put(color));
+
+    const wielded = player.getEquippedItem('main_hand');
+    let animations = stanceAnimations(wielded ? findItem(wielded.itemId)?.equipmentData?.weaponInfo?.animations : undefined);
+
+    if (player.savedMetadata.npcTransformation) {
+        const npc = findNpc(player.savedMetadata.npcTransformation);
+        animations = [
+            npc.animations?.stand || 0x328, // stand
+            npc.animations?.turnAround || 0x337, // stand turn
+            npc.animations?.walk || 0x333, // walk
+            npc.animations?.turnAround || 0x334, // turn 180
+            npc.animations?.turnRight || 0x335, // turn 90
+            npc.animations?.turnLeft || 0x336, // turn 90 reverse
+            npc.animations?.walk || 0x338, // run
+        ];
+    }
+
+    animations.forEach(animationId => appearanceData.put(animationId, 'SHORT'));
+
+    appearanceData.put(stringToLong(player.username), 'LONG'); // Username
+    appearanceData.put(player.skills.getCombatLevel()); // Combat Level
+    // A skill total here makes the client show "(skill-N)" in place of the combat level; the game sends none
+    appearanceData.put(0, 'SHORT');
+
+    return appearanceData;
+};
