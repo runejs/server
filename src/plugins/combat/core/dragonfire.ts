@@ -8,8 +8,7 @@ import { drainCurrentStat } from './effects';
 import { npcEffectiveLevel, roll } from './formulas';
 import { queueHit } from './hits';
 import { npcDetailsOf } from './npc-details';
-import { DRAGONFIRE, fireProjectile, flightTicks } from './projectiles';
-import { distanceToFootprint } from './reach';
+import { DRAGONFIRE, fireProjectile, flightDistance, flightTicks } from './projectiles';
 import { playerDefenceRoll } from './rolls';
 /**
  * Dragonfire as 2004scape's `npc/scripts/dragon.rs2` and `quest_dragon/scripts/elvarg.rs2` have it. A dragon
@@ -143,7 +142,7 @@ export const breatheFromAfar = (npc: Npc, player: Player): void => {
     player.interfaceState.closeAllSlots();
     npc.playAnimation(BREATH_ANIMATION);
     player.playSound(FAR_BREATH_SOUND);
-    const distance = distanceToFootprint(npc, player);
+    const distance = flightDistance(npc, player);
     const cycles = fireProjectile(npc, player, FIREBLAST_TRAVEL, distance, DRAGONFIRE);
     player.playGraphics({ id: FIREBLAST_IMPACT, delay: cycles, height: BREATH_HEIGHT });
     const maxHit = dragonfireMaxHit(npc, player);

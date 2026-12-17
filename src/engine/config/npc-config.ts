@@ -1,15 +1,23 @@
 import type { QuestRequirement } from '@engine/action/hook/action-hook';
 import type { AttackType, CombatType } from '@engine/action/pipe/combat-modifier.action';
+import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
+import { type CacheRef, type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import type { DefensiveBonuses } from '@engine/config/item-config';
+import { type NpcCacheBlock, npcDefinitionFromBlock } from '@engine/config/npc-cache-config';
+import { NATIVE_NPC_COUNT, type NpcRegistry } from '@engine/config/npc-registry';
+import {
+    PROJECTILE_ORIGINS,
+    type ProjectileOrigin,
+    type ProjectileProfile,
+    type ProjectileProfileConfig,
+    projectileProfileProblems,
+    translateProjectileProfile,
+} from '@engine/config/projectile-profiles';
+import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
+import { ModError } from '@engine/mods/manifest';
 import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 import { NpcConfig } from '@runejs/filestore';
-import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-codec';
-import { type CacheRef, type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
-import { type NpcCacheBlock, npcDefinitionFromBlock } from '@engine/config/npc-cache-config';
-import { NATIVE_NPC_COUNT, type NpcRegistry } from '@engine/config/npc-registry';
-import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
-import { ModError } from '@engine/mods/manifest';
 import _ from 'lodash';
 
 export interface NpcSkills {
@@ -79,6 +87,11 @@ export interface NpcWeaponRequirement {
 export interface NpcProjectileRef {
     launch?: CacheRef;
     travel: CacheRef;
+    /**
+     * How it flies: a profile's key (`arrow`, `thrown`, `spell`, `dragonfire`) or every value of one
+     * (projectile-profiles.ts, which also says how each maps onto the 435 packet). The attack's default when unset.
+     */
+    profile?: string | ProjectileProfileConfig;
 }
 
 export interface NpcAttackServerConfig {
@@ -108,7 +121,7 @@ export interface NpcAttackConfig {
     attackType: AttackType;
     attackRange: number;
     spell?: string;
-    projectile?: { launch?: number; travel: number };
+    projectile?: { launch?: number; travel: number; profile?: ProjectileProfile };
     impact?: number;
     impactHeight?: number;
     ammunition?: string;
@@ -136,6 +149,10 @@ export interface NpcCombatServerConfig {
     death_ticks?: number;
     // A ranged NPC's graphics: the one over its head as it shoots, and the one that flies
     projectile?: NpcProjectileRef;
+    // Where its projectiles leave from: its south-west tile (2004scape's npc_coord, the default), its centre (the
+    // tile floor(size / 2) in from the south-west, as OSRS), or its centre and one tile toward the target (the King
+    // Black Dragon's own script)
+    projectile_origin?: ProjectileOrigin;
     // The item key of what a ranged NPC shoots, for the odd one to fall at its target's feet
     ammunition?: string;
     // The key of the combat spell a magic NPC casts, from data/config/combat-spells.json
@@ -174,7 +191,8 @@ export interface NpcCombatConfig {
     maxRange?: number;
     retaliates: boolean;
     deathTicks?: number;
-    projectile?: { launch?: number; travel: number };
+    projectile?: { launch?: number; travel: number; profile?: ProjectileProfile };
+    projectileOrigin: ProjectileOrigin;
     ammunition?: string;
     spell?: string;
     retreatHitpoints?: number;
@@ -251,11 +269,32 @@ const resolveProjectile = (
     projectile: NpcProjectileRef | undefined,
     ref: RefResolver,
     where: string,
-): { launch?: number; travel: number } | undefined =>
+): { launch?: number; travel: number; profile?: ProjectileProfile } | undefined =>
     projectile && {
         ...(projectile.launch !== undefined ? { launch: ref('spotanims', projectile.launch, `${where}'s launch graphic`) } : {}),
         travel: ref('spotanims', projectile.travel, `${where}'s projectile`),
+        ...(projectile.profile !== undefined ? { profile: translateProjectileProfile(projectile.profile) } : {}),
     };
+
+/**
+ * What is wrong with how an NPC's projectiles are configured: where they leave from, and each profile named or given.
+ */
+export const npcProjectileProblems = (key: string, combat: NpcCombatServerConfig | undefined): string[] => {
+    if (!combat) {
+        return [];
+    }
+    const problems: string[] = [];
+    if (combat.projectile_origin !== undefined && !PROJECTILE_ORIGINS.includes(combat.projectile_origin)) {
+        problems.push(`${key}'s projectile_origin is "${combat.projectile_origin}"; known: ${PROJECTILE_ORIGINS.join(', ')}`);
+    }
+    const projectiles = [combat.projectile, ...(combat.attacks ?? []).map(attack => attack.projectile)];
+    for (const projectile of projectiles) {
+        if (projectile?.profile !== undefined) {
+            problems.push(...projectileProfileProblems(projectile.profile, key));
+        }
+    }
+    return problems;
+};
 
 const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, where: string): NpcAttackConfig[] => {
     const base: NpcAttackServerConfig = {
@@ -341,6 +380,7 @@ export function translateNpcServerConfig(
                   retaliates: config.combat.retaliates ?? true,
                   deathTicks: config.combat.death_ticks,
                   projectile: resolveProjectile(config.combat.projectile, ref, npcKey ?? 'An NPC'),
+                  projectileOrigin: config.combat.projectile_origin ?? 'south_west',
                   ammunition: config.combat.ammunition,
                   spell: config.combat.spell,
                   retreatHitpoints: config.combat.retreat_hitpoints,
@@ -501,6 +541,10 @@ export async function loadNpcConfigurations(
     );
     const owners = new Map(entries.filter(entry => entry.config.cache).map(entry => [entry.key, entry]));
     const definitions = new Map<number, NpcDefinition>();
+    // Where each NPC's projectiles leave from and how they fly, native and mod NPCs alike
+    for (const { key, config } of entries) {
+        problems.push(...npcProjectileProblems(key, config.combat));
+    }
     // A mod names only models and sequences it can see: its own, rs and its dependencies'.
     for (const { key, config, mod } of entries) {
         for (const named of mod ? namedRefKeys(config) : []) {

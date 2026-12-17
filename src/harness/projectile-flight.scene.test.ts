@@ -1,11 +1,19 @@
-import { cpSync, mkdtempSync, rmSync } from 'fs';
+import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import type { Npc } from '@engine/world/actor/npc';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import { Position } from '@engine/world/position';
-import { ARROW, type ProjectileProfile, SPELL, THROWN, fireProjectile, spellProfile } from '@plugins/combat/core/projectiles';
+import {
+    ARROW,
+    type ProjectileProfile,
+    SPELL,
+    THROWN,
+    fireProjectile,
+    flightDistance,
+    spellProfile,
+} from '@plugins/combat/core/projectiles';
 import { spellByKey } from '@plugins/combat/core/spells';
 import { magic } from '@plugins/combat/core/strategies/magic';
 import type { PlayerChannel, ProjectileView } from './player';
@@ -27,6 +35,7 @@ const BRONZE_ARROW_TRAVEL = 10;
 const WIND_STRIKE_TRAVEL = 91;
 const SHORTBOW = 841;
 const BRONZE_ARROW = 882;
+const ORIGINS = ['south_west', 'centre', 'centre_toward_target'] as const;
 const AIR_RUNE = 556;
 const MIND_RUNE = 558;
 
@@ -69,6 +78,26 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
         // The client with the command reads the newer sequence format: the server builds its cache so, in a copy
         work = mkdtempSync(join(tmpdir(), 'runejs-projectile-flight-'));
         cpSync('data', join(work, 'data'), { recursive: true });
+        // Five-tile shooters, one for each place a projectile may leave from
+        writeFileSync(
+            join(work, 'data', 'config', 'npcs', 'harness-origins.json'),
+            JSON.stringify(
+                Object.fromEntries(
+                    ORIGINS.map(origin => [
+                        `rs:harness_shooter_${origin}`,
+                        {
+                            as: 'rs:king_black_dragon',
+                            combat: {
+                                type: 'ranged',
+                                attack_range: 8,
+                                projectile: { travel: BRONZE_ARROW_TRAVEL },
+                                projectile_origin: origin,
+                            },
+                        },
+                    ]),
+                ),
+            ),
+        );
         scene = await Scene.create({ seed: 91, dataDir: join(work, 'data'), builtCacheDir: join(work, 'build'), sequenceFormat: 'newer' });
         scene.placePlayer({
             at: PLAYER,
@@ -208,6 +237,33 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
         // delay and the flight the client drew
         expect(impacts).toHaveLength(1);
         expect(Math.abs(impacts[0] - (SPELL.delay + strike!.length))).toBeLessThanOrEqual(2);
+    });
+
+    // Six tiles east and two south of the player, a five-tile NPC spans x+6 to x+10 and y-2 to y+2: its centre is
+    // two tiles in, and the tile toward the player one west of that
+    it.each([
+        ['south_west', 0, 0],
+        ['centre', 2, 2],
+        ['centre_toward_target', 1, 2],
+    ] as const)("launches a five-tile NPC's projectile from its %s tile", async (origin, inX, inY) => {
+        const shooter = await scene.world.spawnNpc(
+            `rs:harness_shooter_${origin}`,
+            new Position(PLAYER.x + 6, PLAYER.y - 2, 0),
+            'WEST',
+            0,
+            null,
+            {
+                respawn: false,
+            },
+        );
+        await time.advance(1);
+        const from = { x: shooter.position.x + inX + 0.5, y: shooter.position.y + inY + 0.5 };
+        fireProjectile(shooter, me(), BRONZE_ARROW_TRAVEL, flightDistance(shooter, me()), THROWN);
+        const [flight] = await follow(4);
+        shooter.despawn();
+        await time.advance(1);
+        expect(Math.hypot(flight[0].x - from.x, flight[0].y - from.y)).toBeLessThan(0.4);
+        expect(missedBy(flight, PLAYER)).toBeLessThan(LANDED_WITHIN);
     });
 
     it("lands a cutscene's projectile on the player it names, and on the tile it names", async () => {
