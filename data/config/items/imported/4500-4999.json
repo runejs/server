@@ -71,6 +71,41 @@
                     43297
                 ]
             ]
+        },
+        "examine": "Quite ferocious looking.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "bearhead"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 12,
+                "slash": 14,
+                "crush": 10,
+                "magic": 7,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bearhead"
         }
     },
     "rs:decorative_sword:4503": {
@@ -133,7 +168,61 @@
                     43107
                 ]
             ]
-        }
+        },
+        "examine": "A very decorative sword.",
+        "tradable": false,
+        "weight": 1.587,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sword"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 15,
+                "slash": 20,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 22,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_sword_(white)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:decorative_armour:4504": {
         "cache": {
@@ -177,6 +266,47 @@
                     43449
                 ]
             ]
+        },
+        "examine": "Very decorative armour.",
+        "tradable": false,
+        "weight": 8.618,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 46,
+                "slash": 44,
+                "crush": 38,
+                "magic": -6,
+                "ranged": 44
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Decorative_armour_(white_platebody)"
         }
     },
     "rs:decorative_armour:4505": {
@@ -225,6 +355,46 @@
                     43449
                 ]
             ]
+        },
+        "examine": "Very decorative armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 24,
+                "slash": 22,
+                "crush": 20,
+                "magic": -4,
+                "ranged": 22
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_armour_(white_platelegs)"
         }
     },
     "rs:decorative_helm:4506": {
@@ -283,6 +453,47 @@
                     43449
                 ]
             ]
+        },
+        "examine": "A very decorative helm.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 11,
+                "crush": 9,
+                "magic": -1,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "hat"
+        },
+        "metadata": {
+            "wikiId": "Decorative_helm_(white)"
         }
     },
     "rs:decorative_shield:4507": {
@@ -333,6 +544,46 @@
                     43449
                 ]
             ]
+        },
+        "examine": "A very decorative shield.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 18,
+                "slash": 22,
+                "crush": 20,
+                "magic": -1,
+                "ranged": 20
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_shield_(white)"
         }
     },
     "rs:decorative_sword:4508": {
@@ -395,7 +646,61 @@
                     43107
                 ]
             ]
-        }
+        },
+        "examine": "A very decorative sword.",
+        "tradable": false,
+        "weight": 1.587,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sword"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 20,
+                "slash": 29,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 31,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_sword_(gold)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:decorative_armour:4509": {
         "cache": {
@@ -439,6 +744,47 @@
                     43280
                 ]
             ]
+        },
+        "examine": "Very decorative armour.",
+        "tradable": false,
+        "weight": 8.618,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 65,
+                "slash": 63,
+                "crush": 55,
+                "magic": -6,
+                "ranged": 63
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Decorative_armour_(gold_platebody)"
         }
     },
     "rs:decorative_armour:4510": {
@@ -487,6 +833,46 @@
                     43280
                 ]
             ]
+        },
+        "examine": "Very decorative armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 31,
+                "crush": 29,
+                "magic": -4,
+                "ranged": 31
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_armour_(gold_platelegs)"
         }
     },
     "rs:decorative_helm:4511": {
@@ -545,6 +931,47 @@
                     43280
                 ]
             ]
+        },
+        "examine": "A very decorative helm.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 14,
+                "slash": 15,
+                "crush": 13,
+                "magic": -1,
+                "ranged": 14
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "hat"
+        },
+        "metadata": {
+            "wikiId": "Decorative_helm_(gold)"
         }
     },
     "rs:decorative_shield:4512": {
@@ -595,6 +1022,46 @@
                     43280
                 ]
             ]
+        },
+        "examine": "A very decorative shield.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 27,
+                "slash": 31,
+                "crush": 29,
+                "magic": -1,
+                "ranged": 29
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_shield_(gold)"
         }
     },
     "rs:castlewars_hood": {
@@ -1191,6 +1658,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "You don't want to wear it inside-out.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helmet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 10,
+                "crush": 7,
+                "magic": -1,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Spiny_helmet"
         }
     },
     "rs:unnamed_4553": {
@@ -1540,7 +2047,55 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "Perhaps not the most powerful weapon in Gielinor.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "chicken"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": -100,
+                "slash": -100,
+                "crush": -50,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": -10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Rubber_chicken"
+        },
+        "___animations": "not yet watched"
     },
     "rs:gold_helmet": {
         "cache": {
@@ -1583,6 +2138,46 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Made of gold and white gold.",
+        "tradable": false,
+        "weight": 31.751,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helmet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 10,
+                "crush": 20,
+                "magic": 0,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gold_helmet"
         }
     },
     "rs:dwarven_lore": {
@@ -1990,6 +2585,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "This looks pretty heavy.",
+        "tradable": true,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "dragon_metal",
+            "plateskirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 68,
+                "slash": 66,
+                "crush": 63,
+                "magic": -4,
+                "ranged": 65
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragon_plateskirt"
         }
     },
     "rs:keys": {
@@ -2157,7 +2793,55 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A handy little club made out of oak.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "blackjack"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 2,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Oak_blackjack"
+        },
+        "___animations": "not yet watched"
     },
     "rs:willow_blackjack": {
         "cache": {
@@ -2199,7 +2883,55 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A handy little club made out of willow.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "blackjack"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 8,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Willow_blackjack"
+        },
+        "___animations": "not yet watched"
     },
     "rs:ugthanki_dung": {
         "cache": {
@@ -2427,6 +3159,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A disguise suitable for the desert.",
+        "tradable": false,
+        "weight": 0.04,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "disguise"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Desert_disguise"
         }
     },
     "rs:spinning_plate": {
@@ -3240,6 +4007,41 @@
                     12209
                 ]
             ]
+        },
+        "examine": "A ring that allows you to see things that are normally invisible...",
+        "tradable": false,
+        "weight": 0.004,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring",
+            "visibility"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ring_of_visibility"
         }
     },
     "rs:silver_pot:4658": {
@@ -4739,6 +5541,41 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Must need a special type of crossbow to use this.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "rack"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 55,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bolt_rack"
         }
     },
     "rs:bolt_rack:stack_2": {
@@ -5440,6 +6277,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Blunt bronze arrow... ouch.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "bronze_metal",
+            "brutal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 11,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_brutal"
         }
     },
     "rs:bronze_brutal:stack_2": {
@@ -5602,6 +6480,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Blunt iron arrow... ouch.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "iron_metal",
+            "brutal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 13,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_brutal"
         }
     },
     "rs:iron_brutal:stack_2": {
@@ -5760,6 +6679,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Blunt steel arrow... ouch.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "steel_metal",
+            "brutal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 19,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_brutal"
         }
     },
     "rs:steel_brutal:stack_2": {
@@ -5906,6 +6866,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Blunt black arrow... ouch.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "black_metal",
+            "brutal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 10
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 22,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_brutal"
         }
     },
     "rs:black_brutal:stack_2": {
@@ -6068,6 +7069,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Blunt mithril arrow... ouch.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "mithril_metal",
+            "brutal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 34,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_brutal"
         }
     },
     "rs:mithril_brutal:stack_2": {
@@ -6230,6 +7272,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Blunt adamantite arrow... ouch.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "adamant_metal",
+            "brutal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 45,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_brutal"
         }
     },
     "rs:adamant_brutal:stack_2": {
@@ -6392,6 +7475,47 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Blunt rune arrow... ouch.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "rune_metal",
+            "brutal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 60,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rune_brutal"
         }
     },
     "rs:rune_brutal:stack_2": {
@@ -7052,7 +8176,60 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "A composite ogre bow.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 38
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Comp_ogre_bow"
+        },
+        "___animations": "not yet watched"
     },
     "rs:book_of_h_a_m": {
         "cache": {

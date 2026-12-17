@@ -315,6 +315,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "It's an Amulet of Monkey Speak. It makes vague chattering noises.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "M'speak_amulet"
         }
     },
     "rs:m_speak_amulet:4022": {
@@ -673,6 +708,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "It's the official sigil of the 10th squad of the Royal Guard.",
+        "tradable": false,
+        "weight": 0.085,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "sigil"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "10th_squad_sigil"
         }
     },
     "rs:whoopsie:4036": {
@@ -732,6 +802,44 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "The Saradomin Team Standard.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "banner"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Saradomin_banner"
         }
     },
     "rs:zamorak_banner": {
@@ -766,6 +874,44 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "The Zamorak Team Standard.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "banner"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Zamorak_banner"
         }
     },
     "rs:hooded_cloak": {
@@ -1274,7 +1420,61 @@
                     43107
                 ]
             ]
-        }
+        },
+        "examine": "A very decorative sword.",
+        "tradable": false,
+        "weight": 1.587,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "sword"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "attack": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 13,
+                "slash": 18,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 16,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_sword_(red)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:decorative_armour": {
         "cache": {
@@ -1318,6 +1518,47 @@
                     43945
                 ]
             ]
+        },
+        "examine": "Very decorative armour.",
+        "tradable": false,
+        "weight": 8.618,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 32,
+                "slash": 31,
+                "crush": 24,
+                "magic": -6,
+                "ranged": 31
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Decorative_armour_(red_platebody)"
         }
     },
     "rs:decorative_armour:4070": {
@@ -1366,6 +1607,46 @@
                     43945
                 ]
             ]
+        },
+        "examine": "Very decorative armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "armour"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 17,
+                "slash": 16,
+                "crush": 15,
+                "magic": -4,
+                "ranged": 16
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_armour_(red_platelegs)"
         }
     },
     "rs:decorative_helm": {
@@ -1420,6 +1701,47 @@
                     937
                 ]
             ]
+        },
+        "examine": "A very decorative helm.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 8,
+                "crush": 6,
+                "magic": -1,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "hat"
+        },
+        "metadata": {
+            "wikiId": "Decorative_helm_(red)"
         }
     },
     "rs:decorative_shield": {
@@ -1470,6 +1792,46 @@
                     43945
                 ]
             ]
+        },
+        "examine": "A very decorative shield.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -8,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 13,
+                "slash": 15,
+                "crush": 14,
+                "magic": -1,
+                "ranged": 14
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Decorative_shield_(red)"
         }
     },
     "rs:damp_tinderbox": {
@@ -1661,6 +2023,41 @@
                     127
                 ]
             ]
+        },
+        "examine": "Increases the wearer's strength and accuracy by 15%{{Sic|actually 1/6th}} when fighting the undead.",
+        "tradable": false,
+        "weight": 0.007,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "amulet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 3,
+                "slash": 3,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Salve_amulet"
         }
     },
     "rs:salve_shard": {
@@ -1834,7 +2231,55 @@
                     36069
                 ]
             ]
-        }
+        },
+        "examine": "These are very rare flowers with a pungent odour.",
+        "tradable": false,
+        "weight": 0.028,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "trollweiss"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": -100,
+                "slash": -100,
+                "crush": -50,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": -10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Trollweiss"
+        },
+        "___animations": "not yet watched"
     },
     "rs:dragon_platelegs": {
         "cache": {
@@ -1869,6 +2314,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "These look pretty heavy.",
+        "tradable": true,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "dragon_metal",
+            "platelegs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 60
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 68,
+                "slash": 66,
+                "crush": 63,
+                "magic": -4,
+                "ranged": 65
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dragon_platelegs"
         }
     },
     "rs:mystic_hat": {
@@ -1913,6 +2399,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A magical hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 4,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_hat"
         }
     },
     "rs:mystic_robe_top": {
@@ -1948,6 +2475,48 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "The upper half of a magical robe.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 20,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 20,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Mystic_robe_top"
         }
     },
     "rs:mystic_robe_bottom": {
@@ -1985,6 +2554,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "The lower half of a magical robe.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "bottom"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 15,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_robe_bottom"
         }
     },
     "rs:mystic_gloves": {
@@ -2020,6 +2630,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Magical gloves.",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_gloves"
         }
     },
     "rs:mystic_boots": {
@@ -2056,6 +2707,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Magical boots.",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "requirements": {
+                "skills": {
+                    "magic": 40,
+                    "defence": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mystic_boots"
         }
     },
     "rs:mystic_hat:4099": {
@@ -2581,6 +3273,7 @@
         }
     },
     "rs:bronze_boots": {
+        "extends": "rs:bronze_armour_base",
         "cache": {
             "name": "Bronze boots",
             "value": 24,
@@ -2621,9 +3314,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will protect my feet.",
+        "weight": 1.36,
+        "groups": [
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 2,
+                "crush": 3,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_boots"
         }
     },
     "rs:iron_boots": {
+        "extends": "rs:iron_armour_base",
         "cache": {
             "name": "Iron boots",
             "value": 84,
@@ -2664,9 +3390,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will protect my feet.",
+        "weight": 1.36,
+        "groups": [
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 3,
+                "crush": 4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Iron_boots"
         }
     },
     "rs:steel_boots": {
+        "extends": "rs:steel_armour_base",
         "cache": {
             "name": "Steel boots",
             "value": 300,
@@ -2701,9 +3460,42 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "These will protect my feet.",
+        "weight": 1.36,
+        "groups": [
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 6,
+                "crush": 7,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Steel_boots"
         }
     },
     "rs:black_boots": {
+        "extends": "rs:black_armour_base",
         "cache": {
             "name": "Black boots",
             "value": 576,
@@ -2744,9 +3536,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will protect my feet.",
+        "weight": 1.36,
+        "groups": [
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 8,
+                "crush": 9,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Black_boots"
         }
     },
     "rs:mithril_boots": {
+        "extends": "rs:mithril_armour_base",
         "cache": {
             "name": "Mithril boots",
             "value": 780,
@@ -2787,9 +3612,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will protect my feet.",
+        "weight": 1.36,
+        "groups": [
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 9,
+                "crush": 10,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mithril_boots"
         }
     },
     "rs:adamant_boots": {
+        "extends": "rs:adamant_armour_base",
         "cache": {
             "name": "Adamant boots",
             "value": 1920,
@@ -2830,6 +3688,38 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will protect my feet.",
+        "weight": 1.36,
+        "groups": [
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -3,
+                "ranged": -1
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 11,
+                "crush": 12,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 1,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_boots"
         }
     },
     "rs:crawling_hand": {
@@ -3595,6 +4485,41 @@
                 "zoom": 350,
                 "rotation_x": 1436
             }
+        },
+        "examine": "The Ring of Charos.",
+        "tradable": false,
+        "weight": 0.005,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring",
+            "charos"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ring_of_charos"
         }
     },
     "rs:journal:4203": {
@@ -3788,7 +4713,61 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 100
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 70,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_full": {
         "cache": {
@@ -3823,7 +4802,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 100
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 70,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_9_10": {
         "cache": {
@@ -3858,7 +4890,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 96
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 68,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_8_10": {
         "cache": {
@@ -3893,7 +4978,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 92
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 66,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_7_10": {
         "cache": {
@@ -3928,7 +5066,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 88
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 64,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_6_10": {
         "cache": {
@@ -3963,7 +5154,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 84
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 62,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_5_10": {
         "cache": {
@@ -3998,7 +5242,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 80
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 60,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_4_10": {
         "cache": {
@@ -4033,7 +5330,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 76
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 58,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_3_10": {
         "cache": {
@@ -4068,7 +5418,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 72
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 56,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_2_10": {
         "cache": {
@@ -4103,7 +5506,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 68
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 54,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:crystal_bow_1_10": {
         "cache": {
@@ -4138,7 +5594,60 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
-        }
+        },
+        "examine": "A nice sturdy magical bow.",
+        "tradable": false,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "ranged": 70
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 64
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 52,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_bow_(historical)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:new_crystal_shield": {
         "cache": {
@@ -4175,6 +5684,47 @@
                 "female_offset": 6
             },
             "noted": true
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 51,
+                "slash": 54,
+                "crush": 53,
+                "magic": 0,
+                "ranged": 80
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_full": {
@@ -4211,6 +5761,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 51,
+                "slash": 54,
+                "crush": 53,
+                "magic": 0,
+                "ranged": 80
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_9_10": {
@@ -4247,6 +5837,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 49,
+                "slash": 52,
+                "crush": 51,
+                "magic": 0,
+                "ranged": 78
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_8_10": {
@@ -4283,6 +5913,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 47,
+                "slash": 50,
+                "crush": 49,
+                "magic": 0,
+                "ranged": 76
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_7_10": {
@@ -4319,6 +5989,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 45,
+                "slash": 48,
+                "crush": 47,
+                "magic": 0,
+                "ranged": 74
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_6_10": {
@@ -4355,6 +6065,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 43,
+                "slash": 46,
+                "crush": 45,
+                "magic": 0,
+                "ranged": 72
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_5_10": {
@@ -4391,6 +6141,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 41,
+                "slash": 44,
+                "crush": 43,
+                "magic": 0,
+                "ranged": 70
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_4_10": {
@@ -4427,6 +6217,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 39,
+                "slash": 42,
+                "crush": 41,
+                "magic": 0,
+                "ranged": 68
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_3_10": {
@@ -4463,6 +6293,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 37,
+                "slash": 40,
+                "crush": 39,
+                "magic": 0,
+                "ranged": 66
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_2_10": {
@@ -4499,6 +6369,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 35,
+                "slash": 38,
+                "crush": 37,
+                "magic": 0,
+                "ranged": 64
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:crystal_shield_1_10": {
@@ -4535,6 +6445,46 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A nice sturdy crystal shield.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "requirements": {
+                "skills": {
+                    "agility": 50,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 36,
+                "crush": 35,
+                "magic": 0,
+                "ranged": 62
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Crystal_shield_(historical)"
         }
     },
     "rs:signed_oak_bow": {
@@ -4577,7 +6527,60 @@
                     8111
                 ]
             ]
-        }
+        },
+        "examine": "This bow has been signed by Robin, Master Bowman.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 5
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 14
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Signed_oak_bow"
+        },
+        "___animations": "not yet watched"
     },
     "rs:nettle_water": {
         "cache": {
@@ -5967,6 +7970,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The label says 'Vivid Crimson', but it looks pink to me!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Ham_shirt"
         }
     },
     "rs:ham_robe": {
@@ -6008,6 +8047,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The label says 'Vivid Crimson', but it looks pink to me!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ham_robe"
         }
     },
     "rs:ham_hood": {
@@ -6064,6 +8138,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Light-weight head protection and eye shield.",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 1
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ham_hood"
         }
     },
     "rs:ham_cloak": {
@@ -6119,6 +8228,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A HAM cape.",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cloak"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ham_cloak"
         }
     },
     "rs:h_a_m_logo": {
@@ -6346,6 +8490,41 @@
             ],
             "team": 1,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-1_cape"
         }
     },
     "rs:team_2_cape": {
@@ -6394,6 +8573,41 @@
             ],
             "team": 2,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-2_cape"
         }
     },
     "rs:team_3_cape": {
@@ -6442,6 +8656,41 @@
             ],
             "team": 3,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-3_cape"
         }
     },
     "rs:team_4_cape": {
@@ -6490,6 +8739,41 @@
             ],
             "team": 4,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-4_cape"
         }
     },
     "rs:team_5_cape": {
@@ -6538,6 +8822,41 @@
             ],
             "team": 5,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-5_cape"
         }
     },
     "rs:team_6_cape": {
@@ -6586,6 +8905,41 @@
             ],
             "team": 6,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-6_cape"
         }
     },
     "rs:team_7_cape": {
@@ -6634,6 +8988,41 @@
             ],
             "team": 7,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-7_cape"
         }
     },
     "rs:team_8_cape": {
@@ -6682,6 +9071,41 @@
             ],
             "team": 8,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-8_cape"
         }
     },
     "rs:team_9_cape": {
@@ -6730,6 +9154,41 @@
             ],
             "team": 9,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-9_cape"
         }
     },
     "rs:team_10_cape": {
@@ -6778,6 +9237,41 @@
             ],
             "team": 10,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-10_cape"
         }
     },
     "rs:team_11_cape": {
@@ -6826,6 +9320,41 @@
             ],
             "team": 11,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-11_cape"
         }
     },
     "rs:team_12_cape": {
@@ -6874,6 +9403,41 @@
             ],
             "team": 12,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-12_cape"
         }
     },
     "rs:team_13_cape": {
@@ -6922,6 +9486,41 @@
             ],
             "team": 13,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-13_cape"
         }
     },
     "rs:team_14_cape": {
@@ -6970,6 +9569,41 @@
             ],
             "team": 14,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-14_cape"
         }
     },
     "rs:team_15_cape": {
@@ -7018,6 +9652,41 @@
             ],
             "team": 15,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-15_cape"
         }
     },
     "rs:team_16_cape": {
@@ -7066,6 +9735,41 @@
             ],
             "team": 16,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-16_cape"
         }
     },
     "rs:team_17_cape": {
@@ -7114,6 +9818,41 @@
             ],
             "team": 17,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-17_cape"
         }
     },
     "rs:team_18_cape": {
@@ -7162,6 +9901,41 @@
             ],
             "team": 18,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-18_cape"
         }
     },
     "rs:team_19_cape": {
@@ -7210,6 +9984,41 @@
             ],
             "team": 19,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-19_cape"
         }
     },
     "rs:team_20_cape": {
@@ -7258,6 +10067,41 @@
             ],
             "team": 20,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-20_cape"
         }
     },
     "rs:team_21_cape": {
@@ -7306,6 +10150,41 @@
             ],
             "team": 21,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-21_cape"
         }
     },
     "rs:team_22_cape": {
@@ -7354,6 +10233,41 @@
             ],
             "team": 22,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-22_cape"
         }
     },
     "rs:team_23_cape": {
@@ -7402,6 +10316,41 @@
             ],
             "team": 23,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-23_cape"
         }
     },
     "rs:team_24_cape": {
@@ -7450,6 +10399,41 @@
             ],
             "team": 24,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-24_cape"
         }
     },
     "rs:team_25_cape": {
@@ -7498,6 +10482,41 @@
             ],
             "team": 25,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-25_cape"
         }
     },
     "rs:team_26_cape": {
@@ -7550,6 +10569,41 @@
             ],
             "team": 26,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-26_cape"
         }
     },
     "rs:team_27_cape": {
@@ -7598,6 +10652,41 @@
             ],
             "team": 27,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-27_cape"
         }
     },
     "rs:team_28_cape": {
@@ -7646,6 +10735,41 @@
             ],
             "team": 28,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-28_cape"
         }
     },
     "rs:team_29_cape": {
@@ -7694,6 +10818,41 @@
             ],
             "team": 29,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-29_cape"
         }
     },
     "rs:team_30_cape": {
@@ -7742,6 +10901,41 @@
             ],
             "team": 30,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-30_cape"
         }
     },
     "rs:team_31_cape": {
@@ -7790,6 +10984,41 @@
             ],
             "team": 31,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-31_cape"
         }
     },
     "rs:team_32_cape": {
@@ -7838,6 +11067,41 @@
             ],
             "team": 32,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-32_cape"
         }
     },
     "rs:team_33_cape": {
@@ -7886,6 +11150,41 @@
             ],
             "team": 33,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-33_cape"
         }
     },
     "rs:team_34_cape": {
@@ -7934,6 +11233,41 @@
             ],
             "team": 34,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-34_cape"
         }
     },
     "rs:team_35_cape": {
@@ -7982,6 +11316,41 @@
             ],
             "team": 35,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-35_cape"
         }
     },
     "rs:team_36_cape": {
@@ -8030,6 +11399,41 @@
             ],
             "team": 36,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-36_cape"
         }
     },
     "rs:team_37_cape": {
@@ -8078,6 +11482,41 @@
             ],
             "team": 37,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-37_cape"
         }
     },
     "rs:team_38_cape": {
@@ -8126,6 +11565,41 @@
             ],
             "team": 38,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-38_cape"
         }
     },
     "rs:team_39_cape": {
@@ -8174,6 +11648,41 @@
             ],
             "team": 39,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-39_cape"
         }
     },
     "rs:team_40_cape": {
@@ -8222,6 +11731,41 @@
             ],
             "team": 40,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-40_cape"
         }
     },
     "rs:team_41_cape": {
@@ -8270,6 +11814,41 @@
             ],
             "team": 41,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-41_cape"
         }
     },
     "rs:team_42_cape": {
@@ -8318,6 +11897,41 @@
             ],
             "team": 42,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-42_cape"
         }
     },
     "rs:team_43_cape": {
@@ -8366,6 +11980,41 @@
             ],
             "team": 43,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-43_cape"
         }
     },
     "rs:team_44_cape": {
@@ -8414,6 +12063,41 @@
             ],
             "team": 44,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-44_cape"
         }
     },
     "rs:team_45_cape": {
@@ -8462,6 +12146,41 @@
             ],
             "team": 45,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-45_cape"
         }
     },
     "rs:team_46_cape": {
@@ -8510,6 +12229,41 @@
             ],
             "team": 46,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-46_cape"
         }
     },
     "rs:team_47_cape": {
@@ -8558,6 +12312,41 @@
             ],
             "team": 47,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-47_cape"
         }
     },
     "rs:team_48_cape": {
@@ -8606,6 +12395,41 @@
             ],
             "team": 48,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-48_cape"
         }
     },
     "rs:team_49_cape": {
@@ -8654,6 +12478,41 @@
             ],
             "team": 49,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-49_cape"
         }
     },
     "rs:team_50_cape": {
@@ -8702,6 +12561,41 @@
             ],
             "team": 50,
             "noted": true
+        },
+        "examine": "Ooohhh look at the pretty colours...",
+        "tradable": true,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cape"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Team-50_cape"
         }
     },
     "rs:blunt_axe": {
