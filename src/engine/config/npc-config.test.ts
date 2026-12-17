@@ -216,7 +216,7 @@ describe('loadNpcConfigurations', () => {
         }
     });
 
-    it("resolves an attack's graphics by key, and keeps its impact's height, its room, its hits and its delay", async () => {
+    it("resolves an attack's graphics by key, and keeps its impact's height, its room and its hits", async () => {
         const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-graphics-'));
         try {
             const spotanims = new KindRegistry('spotanims');
@@ -246,7 +246,6 @@ describe('loadNpcConfigurations', () => {
                                     area: { x: 2864, y: 5351, width: 14, height: 23 },
                                     min_hit: 15,
                                     max_hit: 35,
-                                    hit_delay: 2,
                                 },
                             ],
                         },
@@ -265,7 +264,6 @@ describe('loadNpcConfigurations', () => {
                 area: { x: 2864, y: 5351, width: 14, height: 23 },
                 minHit: 15,
                 maxHit: 35,
-                hitDelay: 2,
             });
         } finally {
             rmSync(modDir, { recursive: true, force: true });

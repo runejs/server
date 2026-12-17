@@ -132,8 +132,6 @@ export interface NpcAttackServerConfig {
     max_hit?: number;
     /** The least a successful hit does (Graardor's smash, 15 to 35): damage is rolled evenly between the two. */
     min_hit?: number;
-    /** Ticks from the attack to its hit, whatever the distance (Graardor's smash lands two after he throws). */
-    hit_delay?: number;
 }
 
 export interface NpcAttackConfig {
@@ -152,7 +150,6 @@ export interface NpcAttackConfig {
     area?: number | NpcAttackArea;
     maxHit?: number;
     minHit?: number;
-    hitDelay?: number;
 }
 
 export interface NpcCombatServerConfig {
@@ -353,7 +350,6 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         maxHit: attack.max_hit,
         minHit: attack.min_hit,
         missSound: attack.miss_sound,
-        hitDelay: attack.hit_delay,
     }));
 };
 
