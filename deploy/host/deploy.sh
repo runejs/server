@@ -45,6 +45,9 @@ rsync -az --delete \
 # Exactly the commits the host's config locks, and nothing older: what the image copies into .cache/mods
 rsync -az --delete --delete-excluded ${mod_filters[@]+"${mod_filters[@]}"} --exclude '*' \
     .cache/mods/ "$RUNEJS_HOST:$RUNEJS_HOST_DIR/app/.cache/mods/"
+# The image COPYs .cache/mods, and Docker leaves an empty folder out of the build context: a host that locks no remote
+# mod (its config lists only local ones) would fail to build without a file in it.
+ssh "$RUNEJS_HOST" "touch '$RUNEJS_HOST_DIR/app/.cache/mods/.keep'"
 rsync -az deploy/host/compose.yaml "$RUNEJS_HOST:$RUNEJS_HOST_DIR/compose.yaml"
 
 ssh "$RUNEJS_HOST" "set -e
