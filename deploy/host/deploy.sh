@@ -9,7 +9,24 @@ set -euo pipefail
 cd "$repo"
 npm run -s build
 
-ssh "$RUNEJS_HOST" "mkdir -p '$RUNEJS_HOST_DIR/app' '$RUNEJS_HOST_DIR/config'"
+# Git mods (MODS-PLAN.md M9): the host's own config names them, each pinned to a full commit. They are fetched here,
+# where git has the operator's credentials (ssh keys, a credential helper), their hooks compiled into dist, and the
+# checkouts shipped in the image: the host never runs git and never reaches the network for a mod. The host's config
+# holds the server's private key, so it is read into memory and piped to the fetch, never written here. A commit the
+# remote does not have stops the deploy before anything is synced.
+host_config=$(ssh "$RUNEJS_HOST" "cat '$RUNEJS_HOST_DIR/config/server-config.json'") \
+    || { echo "Cannot read config/server-config.json on the host." >&2; exit 1; }
+mkdir -p .cache/mods
+fetched=$(printf '%s' "$host_config" | node dist/tools/mods-remote/cli.js fetch --config - --compile)
+unset host_config
+mod_filters=()
+while IFS= read -r dir; do
+    [ -n "$dir" ] || continue
+    relative="${dir#"$repo/.cache/mods/"}"
+    mod_filters+=(--include "/${relative%%/*}/" --include "/$relative/***")
+done <<< "$fetched"
+
+ssh "$RUNEJS_HOST" "mkdir -p '$RUNEJS_HOST_DIR/app/.cache/mods' '$RUNEJS_HOST_DIR/config'"
 rsync -az --delete \
     --exclude '/deploy/host/host.env' \
     --include '/package.json' --include '/package-lock.json' \
@@ -17,6 +34,9 @@ rsync -az --delete \
     --include '/data/***' --exclude '/data/saves/***' \
     --exclude '*' \
     ./ "$RUNEJS_HOST:$RUNEJS_HOST_DIR/app/"
+# Exactly the commits the host's config locks, and nothing older: what the image copies into .cache/mods
+rsync -az --delete --delete-excluded ${mod_filters[@]+"${mod_filters[@]}"} --exclude '*' \
+    .cache/mods/ "$RUNEJS_HOST:$RUNEJS_HOST_DIR/app/.cache/mods/"
 rsync -az deploy/host/compose.yaml "$RUNEJS_HOST:$RUNEJS_HOST_DIR/compose.yaml"
 
 ssh "$RUNEJS_HOST" "set -e
