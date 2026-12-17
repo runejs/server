@@ -1,3 +1,4 @@
+import { type ItemRef, itemNumber } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
@@ -16,7 +17,7 @@ export interface ItemOnWorldItemActionHook extends ActionHook<ItemOnWorldItemAct
     /**
      * The item pairs being used. Both items are optional so that you can specify a single item, a pair of items, or neither.
      */
-    items: { item?: number; worldItem?: number }[];
+    items: { item?: ItemRef; worldItem?: ItemRef }[];
 }
 
 /**
@@ -88,7 +89,9 @@ const itemOnWorldItemActionPipe = (
             const used = usedItem.itemId;
             const usedWith = usedWithItem.itemId;
 
-            return plugin.items.some(({ item, worldItem }) => {
+            return plugin.items.some(refs => {
+                const item = refs.item === undefined ? undefined : itemNumber(refs.item);
+                const worldItem = refs.worldItem === undefined ? undefined : itemNumber(refs.worldItem);
                 const itemMatch = item === undefined || item === used;
                 const worldItemMatch = worldItem === undefined || worldItem === usedWith;
 

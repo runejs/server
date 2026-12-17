@@ -1,3 +1,4 @@
+import { type ItemRef, itemNumber } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
@@ -11,7 +12,7 @@ import type { Item } from '@engine/world/items/item';
  */
 export interface ItemOnItemActionHook extends ActionHook<ItemOnItemAction, itemOnItemActionHandler> {
     // The item pairs being used. Each item can be used on the other, so item order does not matter.
-    items: { item1: number; item2?: number }[];
+    items: { item1: ItemRef; item2?: ItemRef }[];
 }
 
 /**
@@ -68,7 +69,9 @@ const itemOnItemActionPipe = (
             const used = usedItem.itemId;
             const usedWith = usedWithItem.itemId;
 
-            return plugin.items.some(({ item1, item2 }) => {
+            return plugin.items.some(refs => {
+                const item1 = itemNumber(refs.item1);
+                const item2 = refs.item2 === undefined ? undefined : itemNumber(refs.item2);
                 if (item2) {
                     return (item1 === used && item2 === usedWith) || (item1 === usedWith && item2 === used);
                 }

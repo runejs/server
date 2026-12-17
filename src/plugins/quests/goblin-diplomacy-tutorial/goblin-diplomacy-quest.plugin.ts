@@ -251,7 +251,7 @@ export default {
             type: 'equipment_change',
             eventType: 'equip',
             handler: trainingSwordEquipAction,
-            itemIds: [9703, 9704],
+            itemIds: ['rs:training_sword', 'rs:training_shield'],
         },
         {
             type: 'button',

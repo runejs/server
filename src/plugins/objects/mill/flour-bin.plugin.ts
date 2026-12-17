@@ -46,7 +46,7 @@ export default {
     hooks: [
         {
             type: 'item_on_object',
-            objectIds: [1781, 5792, 1782],
+            objectIds: ['rs:object/1781', 'rs:object/5792', 'rs:object/1782'],
             itemIds: [gameId('rs:pot')],
             walkTo: true,
             handler: actionItem,
@@ -57,7 +57,7 @@ export default {
         },
         {
             type: 'object_interaction',
-            objectIds: [1781, 1782],
+            objectIds: ['rs:object/1781', 'rs:object/1782'],
             options: ['empty'],
             walkTo: true,
             handler: actionInteract,

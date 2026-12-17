@@ -16,7 +16,7 @@ export default {
         },
         {
             type: 'object_interaction',
-            objectIds: [15313, 15314],
+            objectIds: ['rs:object/15313', 'rs:object/15314'],
             options: 'build',
             walkTo: true,
             handler: doorHotspotHandler,

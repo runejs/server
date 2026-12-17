@@ -1,3 +1,4 @@
+import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
@@ -12,7 +13,7 @@ import type { Position } from '@engine/world/position';
  */
 export interface ItemOnPlayerActionHook extends ActionHook<itemOnPlayerActionHandler> {
     // A single game item ID or a list of item IDs that this action applies to.
-    itemIds: number | number[];
+    itemIds: ItemRef | ItemRef[];
     // Whether or not the player needs to walk to this Player before performing the action.
     walkTo: boolean;
 }
@@ -64,7 +65,7 @@ const itemOnPlayerActionPipe = (
 
     // Find all item on player action plugins that reference this item
     let interactionActions = getActionHooks<ItemOnPlayerActionHook>('item_on_player').filter(
-        plugin => questHookFilter(player, plugin) && advancedNumberHookFilter(plugin.itemIds, item.itemId),
+        plugin => questHookFilter(player, plugin) && advancedNumberHookFilter(itemNumbers(plugin.itemIds), item.itemId),
     );
     const questActions = interactionActions.filter(plugin => plugin.questRequirement !== undefined);
 
