@@ -1,8 +1,18 @@
 {
-    "next_id": 1341,
+    "next_id": 1755,
     "versions": {
         "frames": 0
     },
     "hash": {},
-    "ids": {}
+    "ids": {
+        "gwd:large_geyser_idle": 1485,
+        "gwd:pillar_idle": 1531,
+        "gwd:sergeant_strongstack_stand": 1575,
+        "gwd:goblin_stand": 1576,
+        "gwd:goblin_3_stand": 1578,
+        "gwd:waterfall_idle": 1746,
+        "gwd:big_hole_idle": 1747,
+        "gwd:snowfall_idle": 1753,
+        "gwd:general_graardor_stand": 1754
+    }
 }

@@ -1,5 +1,5 @@
 {
-    "next_id": 9932,
+    "next_id": 11837,
     "versions": {
         "items": 131
     },
@@ -9938,6 +9938,10 @@
         "rs:unnamed_9928": 9928,
         "rs:unnamed_9929": 9929,
         "rs:unnamed_9930": 9930,
-        "rs:unnamed_9931": 9931
+        "rs:unnamed_9931": 9931,
+        "gwd:bandos_hilt": 11812,
+        "gwd:bandos_chestplate": 11832,
+        "gwd:bandos_tassets": 11834,
+        "gwd:bandos_boots": 11836
     }
 }

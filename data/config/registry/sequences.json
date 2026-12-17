@@ -1,8 +1,25 @@
 {
-    "next_id": 5108,
+    "next_id": 7026,
     "versions": {
         "sequences": 129
     },
     "hash": {},
-    "ids": {}
+    "ids": {
+        "gwd:large_geyser_idle": 5771,
+        "gwd:pillar_idle": 6069,
+        "gwd:goblin_3_walk": 6138,
+        "gwd:goblin_3_stand": 6139,
+        "gwd:sergeant_strongstack_walk": 6152,
+        "gwd:sergeant_strongstack_stand": 6153,
+        "gwd:goblin_walk": 6180,
+        "gwd:goblin_stand": 6181,
+        "gwd:goblin_4_stand": 6186,
+        "gwd:goblin_4_walk": 6187,
+        "gwd:big_hole_idle": 6987,
+        "gwd:snowfall_idle": 7001,
+        "gwd:general_graardor_walk": 7016,
+        "gwd:general_graardor_stand": 7017,
+        "gwd:waterfall_idle": 7024,
+        "gwd:object_26487_idle": 7025
+    }
 }

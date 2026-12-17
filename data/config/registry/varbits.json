@@ -1,8 +1,11 @@
 {
-    "next_id": 2866,
+    "next_id": 3969,
     "versions": {
         "varbits": 56
     },
     "hash": {},
-    "ids": {}
+    "ids": {
+        "gwd:object_26371": 3967,
+        "gwd:object_26375": 3968
+    }
 }

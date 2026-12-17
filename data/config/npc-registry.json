@@ -1,5 +1,5 @@
 {
-    "next_id": 5046,
+    "next_id": 6479,
     "versions": {
         "npcs": 147
     },
@@ -5052,6 +5052,27 @@
         "rs:green_geist": 5042,
         "rs:blue_geist": 5043,
         "rs:yellow_geist": 5044,
-        "rs:black_geist": 5045
+        "rs:black_geist": 5045,
+        "gwd:general_graardor": 6458,
+        "gwd:sergeant_strongstack": 6459,
+        "gwd:sergeant_steelwill": 6460,
+        "gwd:sergeant_grimspike": 6461,
+        "gwd:ogre": 6462,
+        "gwd:jogre": 6463,
+        "gwd:cyclops": 6464,
+        "gwd:cyclops_2": 6465,
+        "gwd:ork": 6466,
+        "gwd:ork_2": 6467,
+        "gwd:ork_3": 6468,
+        "gwd:ork_4": 6469,
+        "gwd:hobgoblin": 6470,
+        "gwd:spiritual_ranger": 6471,
+        "gwd:spiritual_warrior": 6472,
+        "gwd:spiritual_mage": 6473,
+        "gwd:goblin": 6474,
+        "gwd:goblin_2": 6475,
+        "gwd:goblin_3": 6476,
+        "gwd:goblin_4": 6477,
+        "gwd:goblin_5": 6478
     }
 }
