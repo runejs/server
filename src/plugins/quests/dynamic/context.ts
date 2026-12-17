@@ -6,7 +6,7 @@ import type { DynamicQuest } from './store';
 
 /**
  * What a game master is given to answer one frontier: everything it needs is here, read from the store, so a seat
- * never has to remember a quest between frontiers. See RuneJS/DYNAMIC-QUESTS-PLAN.md section 4.2.
+ * never has to remember a quest between frontiers. See docs/DYNAMIC-QUESTS.md#context-pack.
  */
 export interface ContextPack {
     frontier: {

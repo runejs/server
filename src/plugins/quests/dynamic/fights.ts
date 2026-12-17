@@ -9,8 +9,8 @@ import { standDown, turnOn } from '../../combat/core/turn-on';
 import { type TurnedCastMember, forgetTurned, markTurned } from './turned';
 
 /**
- * Quest fights: a beat's `fight` effect starts one, and the cast member's defeat ends it. See RuneJS/DYNAMIC-QUESTS-
- * PLAN.md.
+ * Quest fights: a beat's `fight` effect starts one, and the cast member's defeat ends it. See
+ * docs/DYNAMIC-QUESTS.md#fights.
  *
  * In an arena (the default) the player fades out, is held (no walking, teleporting or logging out until the fight is
  * over), finds themselves in a private copy of the place (the builder's

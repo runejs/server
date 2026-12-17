@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 /**
  * A cutscene as data: who is on stage, where the camera is, and what happens on which tick. The runner
- * (`runner.ts`) plays it for one player; quest content writes it as JSON. See RuneJS/cutscenes/server/CUTSCENES-PLAN.md.
+ * (`runner.ts`) plays it for one player; quest content writes it as JSON. See docs/CUTSCENES.md.
  *
  * Ticks count from the start of the cutscene's own clock, which stands still while a dialogue waits for the player.
  */
