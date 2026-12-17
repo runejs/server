@@ -282,7 +282,58 @@
                 "female_offset": 0
             },
             "noted": true
-        }
+        },
+        "examine": "Basic but brutal!",
+        "tradable": true,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "spear"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 11,
+                "slash": 11,
+                "crush": 11,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 13,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "spear",
+                "animations": {
+                    "attack": {
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
+                    },
+                    "block": 430,
+                    "stand": 813
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bone_spear"
+        },
+        "___animations": "not yet watched"
     },
     "rs:bone_club": {
         "cache": {
@@ -318,7 +369,55 @@
                 "female_offset": 0
             },
             "noted": true
-        }
+        },
+        "examine": "Basic but brutal!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "club"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": -4,
+                "slash": -4,
+                "crush": 16,
+                "magic": -4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 15,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bone_club"
+        },
+        "___animations": "not yet watched"
     },
     "rs:minecart_ticket": {
         "cache": {
@@ -6435,6 +6534,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A pair of gardening boots.",
+        "tradable": true,
+        "weight": 0.34,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gardening_boots"
         }
     },
     "rs:rake_handle": {

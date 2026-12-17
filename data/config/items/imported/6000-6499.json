@@ -506,6 +506,41 @@
                     10520
                 ]
             ]
+        },
+        "examine": "An Amulet of Nature.",
+        "tradable": false,
+        "weight": 0.007,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "neck",
+            "nature"
+        ],
+        "equipment_data": {
+            "equipment_slot": "neck",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Amulet_of_nature"
         }
     },
     "rs:emerald_amulet:6041": {
@@ -902,6 +937,42 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A thick heavy leather top.",
+        "tradable": false,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Mourner_top"
         }
     },
     "rs:mourner_trousers": {
@@ -950,6 +1021,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A pair of mourner trousers.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "trousers"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mourner_trousers"
         }
     },
     "rs:mourner_gloves": {
@@ -992,6 +1098,41 @@
                     5392
                 ]
             ]
+        },
+        "examine": "These will keep my hands warm!",
+        "tradable": false,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mourner_gloves"
         }
     },
     "rs:mourner_boots": {
@@ -1034,6 +1175,41 @@
                     8720
                 ]
             ]
+        },
+        "examine": "Comfortable leather boots.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mourner_boots"
         }
     },
     "rs:mourner_cloak": {
@@ -1080,6 +1256,41 @@
                     43270
                 ]
             ]
+        },
+        "examine": "A dull brown cape.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cloak"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mourner_cloak"
         }
     },
     "rs:mourner_letter": {
@@ -1272,6 +1483,47 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "A device for firing dye.",
+        "tradable": false,
+        "weight": 4,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "device"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "gun"
+            }
+        },
+        "metadata": {
+            "wikiId": "Fixed_device"
         }
     },
     "rs:tarnished_key": {
@@ -1737,6 +1989,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "They seem to be not quite of this world...",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ghostly_boots"
         }
     },
     "rs:ghostly_robe": {
@@ -1771,6 +2058,42 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A particularly spooky robe top.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 5,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 5,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "Ghostly_robe_(top)"
         }
     },
     "rs:ghostly_robe:6108": {
@@ -1804,6 +2127,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "An unearthly set of robe bottoms.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "robe"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 4,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 4,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ghostly_robe_(bottom)"
         }
     },
     "rs:ghostly_hood": {
@@ -1847,6 +2205,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A ghostly hood, fit for a ghostly head.",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hood"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 3,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ghostly_hood"
         }
     },
     "rs:ghostly_gloves": {
@@ -1881,6 +2274,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "They seem to fade in and out of existence...",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ghostly_gloves"
         }
     },
     "rs:ghostly_cloak": {
@@ -1916,6 +2344,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Made of a strange ghostly material...",
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "cloak"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 5,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 5,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ghostly_cloak"
         }
     },
     "rs:kelda_seed": {
@@ -2342,6 +2805,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Protective headwear made from crabs. Better than that sounds.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 30,
+                "slash": 32,
+                "crush": 27,
+                "magic": -1,
+                "ranged": 30
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rock-shell_helm"
         }
     },
     "rs:rock_shell_plate": {
@@ -2376,6 +2879,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A sturdy body armour made from rock crab pieces.",
+        "tradable": true,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "plate"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 82,
+                "slash": 80,
+                "crush": 72,
+                "magic": -6,
+                "ranged": 80
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "Rock-shell_plate"
         }
     },
     "rs:rock_shell_legs": {
@@ -2411,6 +2955,45 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Some tough leggings made from rock crab parts.",
+        "tradable": true,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 51,
+                "slash": 49,
+                "crush": 47,
+                "magic": -4,
+                "ranged": 49
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rock-shell_legs"
         }
     },
     "rs:spined_helm": {
@@ -2456,6 +3039,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A helm fit for any Fremennik ranger.",
+        "tradable": true,
+        "weight": 2.721,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 40,
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": -6,
+                "slash": -6,
+                "crush": -6,
+                "magic": -6,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 6,
+                "slash": 6,
+                "crush": 6,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Spined_helm"
         }
     },
     "rs:spined_body": {
@@ -2492,6 +3116,48 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A constant reminder that I'm above a Dagannoth in the food chain.",
+        "tradable": true,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "body"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 40,
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 15
+            },
+            "defensive_bonuses": {
+                "stab": 40,
+                "slash": 32,
+                "crush": 45,
+                "magic": 20,
+                "ranged": 40
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "Spined_body"
         }
     },
     "rs:spined_chaps": {
@@ -2529,6 +3195,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Stylish leg armour for rangers with a lingering smell of raw fish...",
+        "tradable": true,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "chaps"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40,
+                    "ranged": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 22,
+                "slash": 16,
+                "crush": 24,
+                "magic": 8,
+                "ranged": 22
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Spined_chaps"
         }
     },
     "rs:skeletal_helm": {
@@ -2577,6 +3284,47 @@
                 "contrast": 30
             },
             "noted": true
+        },
+        "examine": "Make your foes cower by wearing a skull as a helmet!",
+        "tradable": true,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 40,
+                    "magic": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 2,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 9,
+                "crush": 11,
+                "magic": 3,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Skeletal_helm"
         }
     },
     "rs:skeletal_top": {
@@ -2611,6 +3359,48 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "The bones in this armour seem to vibrate with a magical quality...",
+        "tradable": true,
+        "weight": 4.989,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 40,
+                    "magic": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 8,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 35,
+                "slash": 25,
+                "crush": 42,
+                "magic": 15,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "torso"
+        },
+        "metadata": {
+            "wikiId": "Skeletal_top"
         }
     },
     "rs:skeletal_bottoms": {
@@ -2646,6 +3436,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A superior set of strengthened slacks for any self respecting seer.",
+        "tradable": true,
+        "weight": 4.082,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "bottoms"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 40,
+                    "magic": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 6,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 22,
+                "slash": 20,
+                "crush": 24,
+                "magic": 10,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Skeletal_bottoms"
         }
     },
     "rs:spined_boots": {
@@ -2683,6 +3514,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Some finely crafted Fremennik boots, made from spined dagannoth hide.",
+        "tradable": true,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "requirements": {
+                "skills": {
+                    "defence": 40,
+                    "magic": 40
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Spined_boots"
         }
     },
     "rs:rock_shell_boots": {
@@ -2734,6 +3606,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Some Fremennik boots, made from the shards of a rock crab's shell.",
+        "tradable": true,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rock-shell_boots"
         }
     },
     "rs:skeletal_boots": {
@@ -2785,6 +3692,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Some finely crafted Fremennik boots, made from the bones of a wallasalki.",
+        "tradable": true,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Skeletal_boots"
         }
     },
     "rs:spined_gloves": {
@@ -2822,6 +3764,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Fremennik gloves stitched together from spined dagannoth hide.",
+        "tradable": true,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Spined_gloves"
         }
     },
     "rs:rock_shell_gloves": {
@@ -2869,6 +3846,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Fremennik gloves stitched together from rock crab shell shards.",
+        "tradable": true,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rock-shell_gloves"
         }
     },
     "rs:skeletal_gloves": {
@@ -2920,6 +3932,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Fremennik gloves stitched together from wallasalki bones fragments.",
+        "tradable": true,
+        "weight": 3.175,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Skeletal_gloves"
         }
     },
     "rs:dagannoth_hide": {
@@ -3138,6 +4185,42 @@
                     10471
                 ]
             ]
+        },
+        "examine": "A leather strapped top.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Lederhosen_top"
         }
     },
     "rs:lederhosen_shorts": {
@@ -3172,6 +4255,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Brown leather shorts with bright white socks?",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "shorts"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lederhosen_shorts"
         }
     },
     "rs:lederhosen_hat": {
@@ -3214,6 +4332,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A hat with a goat's hair attached.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "hat"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Lederhosen_hat"
         }
     },
     "rs:frog_token": {
@@ -3433,6 +4586,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Now that's just silly.",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "mask"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Frog_mask"
         }
     },
     "rs:unnamed_6189": {
@@ -6336,7 +7524,56 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A jungle specific slashing device.",
+        "tradable": true,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "machete"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 8,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 4,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Opal_machete"
+        },
+        "___animations": "not yet watched"
     },
     "rs:jade_machete": {
         "cache": {
@@ -6383,7 +7620,56 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A jungle specific slashing device.",
+        "tradable": true,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "machete"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 11,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 6,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Jade_machete"
+        },
+        "___animations": "not yet watched"
     },
     "rs:red_topaz_machete": {
         "cache": {
@@ -6430,7 +7716,56 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A jungle specific slashing device.",
+        "tradable": true,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "machete"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 16,
+                "crush": -2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 1,
+                "crush": 1,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 10,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "slash_sword",
+                "animations": {
+                    "attack": {
+                        "slash": 390,
+                        "stab": 386
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Red_topaz_machete"
+        },
+        "___animations": "not yet watched"
     },
     "rs:proboscis": {
         "cache": {
@@ -6534,6 +7869,48 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Made from 100% real snakeskin.",
+        "tradable": true,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "body"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 30,
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -5,
+                "ranged": 12
+            },
+            "defensive_bonuses": {
+                "stab": 25,
+                "slash": 28,
+                "crush": 32,
+                "magic": 15,
+                "ranged": 35
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Snakeskin_body"
         }
     },
     "rs:snakeskin_chaps": {
@@ -6570,6 +7947,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Made from 100% real snake.",
+        "tradable": true,
+        "weight": 3.628,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "chaps"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 30,
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -5,
+                "ranged": 6
+            },
+            "defensive_bonuses": {
+                "stab": 8,
+                "slash": 8,
+                "crush": 10,
+                "magic": 4,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Snakeskin_chaps"
         }
     },
     "rs:snakeskin_bandana": {
@@ -6613,6 +8031,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Lightweight head protection.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "bandana"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "ranged": 30,
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -5,
+                "ranged": 4
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 4,
+                "crush": 4,
+                "magic": 2,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Snakeskin_bandana"
         }
     },
     "rs:snakeskin_boots": {
@@ -6649,6 +8108,47 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Made from snakes.",
+        "tradable": true,
+        "weight": 0.34,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "requirements": {
+                "skills": {
+                    "ranged": 30,
+                    "defence": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 3
+            },
+            "defensive_bonuses": {
+                "stab": 1,
+                "slash": 1,
+                "crush": 2,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Snakeskin_boots"
         }
     },
     "rs:snakeskin_v_brace": {
@@ -8006,6 +9506,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "A Fez hat. Juss like that.",
+        "tradable": true,
+        "weight": 0.005,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "fez"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Fez"
         }
     },
     "rs:desert_top": {
@@ -8098,6 +9633,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Has a coarse hard wearing texture.",
+        "tradable": true,
+        "weight": 0.005,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "robes"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Desert_robes"
         }
     },
     "rs:desert_top:6388": {
@@ -8182,6 +9752,40 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Better than factor 50 sun cream.",
+        "tradable": true,
+        "weight": 0.005,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Desert_legs"
         }
     },
     "rs:menap_headgear": {
@@ -8592,7 +10196,55 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "An offensive blackjack.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "o"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 4,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Oak_blackjack(o)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:oak_blackjack_d": {
         "cache": {
@@ -8628,7 +10280,55 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "A defensive blackjack.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "d"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 4,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 4,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Oak_blackjack(d)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:willow_blackjack_o": {
         "cache": {
@@ -8670,7 +10370,55 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "An offensive blackjack.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "o"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 8,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 8,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Willow_blackjack(o)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:willow_blackjack_d": {
         "cache": {
@@ -8712,7 +10460,55 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A defensive blackjack.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "d"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 8,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 8,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Willow_blackjack(d)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:maple_blackjack": {
         "cache": {
@@ -8754,7 +10550,55 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A solid bit of maple.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "blackjack"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 20,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Maple_blackjack"
+        },
+        "___animations": "not yet watched"
     },
     "rs:maple_blackjack_o": {
         "cache": {
@@ -8796,7 +10640,55 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "An offensive blackjack.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "o"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 24,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 20,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Maple_blackjack(o)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:maple_blackjack_d": {
         "cache": {
@@ -8838,7 +10730,55 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "A defensive blackjack.",
+        "tradable": true,
+        "weight": 1.814,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "d"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 24,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 20,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "hammer",
+                "animations": {
+                    "attack": {
+                        "crush": 401
+                    },
+                    "block": 403
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Maple_blackjack(d)"
+        },
+        "___animations": "not yet watched"
     },
     "rs:air_rune:6422": {
         "cache": {
@@ -9807,6 +11747,41 @@
                     5958
                 ]
             ]
+        },
+        "examine": "The power within this ring has been activated.",
+        "tradable": false,
+        "weight": 0.005,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "ring",
+            "a"
+        ],
+        "equipment_data": {
+            "equipment_slot": "ring",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Ring_of_charos"
         }
     },
     "rs:rune_shards": {

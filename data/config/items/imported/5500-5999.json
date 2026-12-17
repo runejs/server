@@ -386,6 +386,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Makes me feel like a Princess.",
+        "tradable": true,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "tiara"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Tiara"
         }
     },
     "rs:broken_tiara": {
@@ -440,6 +475,48 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Black banded leather armour, a rogue's dream!",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "thieving": 50,
+                    "agility": 50
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 10,
+                "slash": 10,
+                "crush": 10,
+                "magic": 10,
+                "ranged": 10
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Rogue_top"
         }
     },
     "rs:rogue_mask": {
@@ -482,6 +559,47 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Black banded leather armour, a rogue's dream!",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "mask"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "thieving": 50,
+                    "agility": 50
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 5,
+                "slash": 5,
+                "crush": 5,
+                "magic": 5,
+                "ranged": 5
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rogue_mask"
         }
     },
     "rs:rogue_trousers": {
@@ -517,6 +635,47 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Black banded leather armour, a rogue's dream!",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "trousers"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "thieving": 50,
+                    "agility": 50
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 7,
+                "slash": 7,
+                "crush": 7,
+                "magic": 7,
+                "ranged": 7
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rogue_trousers"
         }
     },
     "rs:rogue_gloves": {
@@ -553,6 +712,47 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Black banded leather gloves, a rogue's dream!",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "requirements": {
+                "skills": {
+                    "thieving": 50,
+                    "agility": 50
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 2,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rogue_gloves"
         }
     },
     "rs:rogue_boots": {
@@ -587,6 +787,47 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Black banded leather boots, a rogue's dream!",
+        "tradable": false,
+        "weight": 0.453,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "requirements": {
+                "skills": {
+                    "thieving": 50,
+                    "agility": 50
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 2,
+                "slash": 2,
+                "crush": 2,
+                "magic": 2,
+                "ranged": 2
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Rogue_boots"
         }
     },
     "rs:rogue_kit": {
@@ -906,6 +1147,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An initiate Temple Knight's helm.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "sallet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 20,
+                    "prayer": 10
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 13,
+                "slash": 14,
+                "crush": 11,
+                "magic": -1,
+                "ranged": 13
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 3,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "helmet"
+        },
+        "metadata": {
+            "wikiId": "Initiate_sallet"
         }
     },
     "rs:initiate_hauberk": {
@@ -955,6 +1238,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An initiate Temple Knight's Armour.",
+        "tradable": true,
+        "weight": 8.618,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "hauberk"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 20,
+                    "prayer": 10
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 46,
+                "slash": 44,
+                "crush": 38,
+                "magic": -6,
+                "ranged": 44
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Initiate_hauberk"
         }
     },
     "rs:initiate_cuisse": {
@@ -1004,6 +1329,46 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "An initiate Temple Knight's leg armour.",
+        "tradable": true,
+        "weight": 7.711,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "cuisse"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 10
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 24,
+                "slash": 22,
+                "crush": 20,
+                "magic": -4,
+                "ranged": 22
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Initiate_cuisse"
         }
     },
     "rs:cupric_sulfate": {
@@ -1550,6 +1915,41 @@
             "rendering": {
                 "ambient": 20
             }
+        },
+        "examine": "A sack full of grain.",
+        "tradable": false,
+        "weight": 5,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "back",
+            "grain"
+        ],
+        "equipment_data": {
+            "equipment_slot": "back",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Grain_(Recruitment_Drive)"
         }
     },
     "rs:fox": {
@@ -1588,6 +1988,47 @@
             "rendering": {
                 "ambient": 60
             }
+        },
+        "examine": "I don't think he likes being carried.",
+        "tradable": false,
+        "weight": 5,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "fox"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "unarmed"
+            }
+        },
+        "metadata": {
+            "wikiId": "Fox_(Recruitment_Drive)"
         }
     },
     "rs:chicken:5609": {
@@ -1626,6 +2067,41 @@
             "rendering": {
                 "ambient": 10
             }
+        },
+        "examine": "He'd be easier to carry if I cooked and ate him first...",
+        "tradable": false,
+        "weight": 5,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "chicken"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Chicken_(Recruitment_Drive)"
         }
     },
     "rs:hourglass": {
@@ -1988,6 +2464,49 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "adamant_metal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 30
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 31,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Adamant_arrow",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:rune_arrow_p_plus": {
@@ -3271,6 +3790,49 @@
                     5652
                 ]
             ]
+        },
+        "examine": "A bronze tipped javelin.",
+        "tradable": true,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "bronze_metal"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 1
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 25,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_javelin",
+            "poison": {
+                "damage": 5
+            }
         }
     },
     "rs:iron_javelin_p_plus": {
@@ -4691,6 +5253,7 @@
         "___animations": "not yet watched"
     },
     "rs:bronze_dagger_p_plus": {
+        "extends": "rs:bronze_weapon_base",
         "cache": {
             "name": "Bronze dagger(p+)",
             "value": 10,
@@ -4746,7 +5309,50 @@
                 ]
             ],
             "noted": true
-        }
+        },
+        "examine": "This dagger is poisoned.",
+        "weight": 0.453,
+        "equipment_data": {
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 4,
+                "slash": 2,
+                "crush": -4,
+                "magic": 1,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 1,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 3,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "dagger",
+                "animations": {
+                    "attack": {
+                        "stab": 400,
+                        "slash": 451
+                    },
+                    "block": 388
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Bronze_dagger",
+            "poison": {
+                "damage": 5
+            }
+        },
+        "___animations": "not yet watched"
     },
     "rs:steel_dagger_p_plus": {
         "extends": "rs:steel_dagger_base",
