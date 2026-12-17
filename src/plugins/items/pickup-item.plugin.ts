@@ -3,8 +3,12 @@ import { widgets } from '@engine/config/config-handler';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { Item } from '@engine/world/items/item';
 import { logger } from '@runejs/common';
+import { pickupRefused } from './item-rules';
 
 export const handler: spawnedItemInteractionHandler = ({ player, worldItem, itemDetails }) => {
+    if (pickupRefused(player, worldItem.itemId)) {
+        return;
+    }
     const inventory = player.inventory;
     const amount = worldItem.amount;
     let slot = -1;

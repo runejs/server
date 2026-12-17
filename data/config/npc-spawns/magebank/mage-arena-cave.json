@@ -1,5 +1,11 @@
 [
     {
+        "npc": "rs:chamber_guardian",
+        "spawn_x": 2508,
+        "spawn_y": 4696,
+        "movement_radius": 5
+    },
+    {
         "npc": "rs:gundai",
         "spawn_x": 2534,
         "spawn_y": 4714,

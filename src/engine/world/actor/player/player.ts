@@ -3,7 +3,6 @@ import type { AddressInfo, Socket } from 'net';
 import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
-import { random } from '@engine/util/rng';
 import {
     findItem,
     findMusicTrack,
@@ -20,9 +19,9 @@ import {
     npcIdMap,
     widgets,
 } from '@engine/config/config-handler';
-import { gameId } from '@engine/config/item-keys';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
 import { equipmentIndex, getEquipmentSlot } from '@engine/config/item-config';
+import { gameId } from '@engine/config/item-keys';
 import type { NpcDetails } from '@engine/config/npc-config';
 import type { QuestKey } from '@engine/config/quest-config';
 import { PlayerQuest } from '@engine/config/quest-config';
@@ -32,6 +31,7 @@ import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
+import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
@@ -61,6 +61,7 @@ import { dialogue } from '../dialogue';
 import type { Npc } from '../npc';
 import type { SkillName } from '../skills';
 import { CameraDirector } from './camera';
+import { equipRefusals } from './equip-rules';
 import { PlayerLock } from './lock';
 import type { PlayerMetadata } from './metadata';
 import type { SendMessageOptions } from './model';
@@ -1224,9 +1225,10 @@ export class Player extends Actor {
             // A broken Barrows piece cannot be worn until it is repaired.
             return { equipable: false, missingRequirements: ['This item is broken; it needs repairing before it can be worn.'] };
         }
-        const missingRequirements: string[] = [];
+        // Content's own rules first (another god's cape and staff); then the item's levels and quests
+        const missingRequirements: string[] = equipRefusals(this, item);
         const requirements = item.equipmentData?.requirements;
-        if (!requirements) return { equipable: true };
+        if (!requirements) return { equipable: missingRequirements.length === 0, missingRequirements };
 
         missingRequirements.push(
             ...Object.entries(requirements.skills || {})

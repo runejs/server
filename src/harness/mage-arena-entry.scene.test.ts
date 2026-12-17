@@ -76,6 +76,15 @@ describe('getting to the Mage Arena', () => {
         return seen;
     };
 
+    /** Walks beside a cave NPC wherever its wandering has taken it, so the client has it on screen. */
+    const walkUpTo = async (name: string): Promise<void> => {
+        const npc = scene.world.npcList.find(
+            candidate => candidate?.name === name && candidate.position.distanceBetween(self().position) < 16,
+        )!;
+        await player.walkTo(npc.position.x, npc.position.y - 1);
+        await time.advance(8);
+    };
+
     const pull = async (x: number, y: number, ticks: number): Promise<Observation[]> => {
         const lever = (await player.look(10)).entities.find(
             entity => entity.type === 'object' && entity.name === 'Lever' && entity.at.x === x && entity.at.y === y,
@@ -133,6 +142,7 @@ describe('getting to the Mage Arena', () => {
     });
 
     it('opens the bank from Gundai', async () => {
+        await walkUpTo('Gundai');
         const gundai = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.name === 'Gundai')!;
         await player.click(gundai.ref, 'Talk-to');
         const said = await talkThrough(["Cool, I'd like to access my bank account please."]);
@@ -143,6 +153,7 @@ describe('getting to the Mage Arena', () => {
     it("trades runes from Lundail's shop", async () => {
         self().interfaceState.closeAllSlots();
         await time.advance(1);
+        await walkUpTo('Lundail');
         const lundail = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.name === 'Lundail')!;
         await player.click(lundail.ref, 'Trade');
         await time.advance(6);
