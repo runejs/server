@@ -7,7 +7,7 @@ import { outputStream } from '../item-config/output';
 /**
  * `runejs-quests`: the dynamic quests' game-master and keeper tools for Claude seats, one tool per `dq_*` admin op
  * of a running game server. All logic lives in the server's quest service; this only forwards. See
- * RuneJS/DYNAMIC-QUESTS-PLAN.md section 4.2.
+ * docs/DYNAMIC-QUESTS.md#mcp-tools.
  *
  * The server's admin channel must be open (`adminPort` in its config). The port comes from `RUNEJS_ADMIN_PORT`
  * (default 43590) and the host from `RUNEJS_ADMIN_HOST` (default loopback).
@@ -314,7 +314,7 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'dq_cutscene',
         {
             description:
-                'Cutscenes, `cutscenes/<id>.json` beside the saga: a timeline of camera moves, actors walking, emoting and speaking, objects and items, played for one player who is held until it ends. A beat plays one with the effect {"cutscene": "<id>"} (no options on that beat; put it before a fight to introduce the fight). Game master: action "stage" with your player and the cutscene JSON; it is validated against the game (NPCs, objects, animations, open floor, walks that fit their tick budgets) and plays for your player at once. Keeper: "merge" makes a staged cutscene canon (merge it before any beat that names it), "reject" takes it out of play with a reason. "list" shows canon\'s cutscenes and what is staged. The schema is the cutscene part of dq_context\'s schema; see CUTSCENES-PLAN.md for the step kinds.',
+                'Cutscenes, `cutscenes/<id>.json` beside the saga: a timeline of camera moves, actors walking, emoting and speaking, objects and items, played for one player who is held until it ends. A beat plays one with the effect {"cutscene": "<id>"} (no options on that beat; put it before a fight to introduce the fight). Game master: action "stage" with your player and the cutscene JSON; it is validated against the game (NPCs, objects, animations, open floor, walks that fit their tick budgets) and belongs to your player at once: it plays when a beat staged for them names it. Keeper: "merge" makes a staged cutscene canon (merge it before any beat that names it), "reject" takes it out of play with a reason. "list" shows canon\'s cutscenes and what is staged. The schema is the cutscene part of dq_context\'s schema; see docs/CUTSCENES.md#steps for the step kinds.',
             inputSchema: {
                 action: z.enum(['stage', 'merge', 'reject', 'list']),
                 quest: z.string(),

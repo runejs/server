@@ -14,6 +14,10 @@ import type { ItemEdit } from './item-edits';
 import { LIVE_STATIC_ITEM_IDS, ItemRegistry } from './item-registry';
 import { liveItemProblems } from './live-item-checks';
 
+// Several tests load every item config, some of them more than once: seconds on a machine that is busy, past the
+// default five
+jest.setTimeout(30_000);
+
 const registryData = () => JSON.parse(readFileSync('data/config/item-registry.json', 'utf8'));
 const MODEL_COUNT = Js5Store.open('cache').referenceTable(7).groups.size;
 

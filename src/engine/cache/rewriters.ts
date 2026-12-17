@@ -1,7 +1,7 @@
 import type { SequenceDefinition } from '@engine/cache/sequence-codec';
 
 /*
- * The reference rewriters (MODS-PLAN.md 4.5): when the registry gives something a mod brings a number other than its
+ * The reference rewriters (docs/MODS.md#cache): when the registry gives something a mod brings a number other than its
  * source's, every reference to it inside the mod's raw files is rewritten, and nothing else is touched. A number the
  * map leaves alone (`map(n) === n`) comes out byte for byte.
  */

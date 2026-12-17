@@ -9,7 +9,7 @@ import type { Lockstep } from './time';
  * The weapon parity matrix: one weapon of every category, wielded at login and fought with through the client
  * in its first style. Each must show its own combat tab, swing with its own animation at its own speed, make its
  * swing sound on the swing's tick, and land hits. The expectations are the 2006 game's, from 2004scape's objs
- * (speeds, animations, tabs) and the plan's sound table; `COMBAT-GAPS.md` section 5 is this table in prose.
+ * (speeds, animations, tabs) and the weapon styles' sound table.
  *
  * The rows are spread over three scene files (`weapon-parity-*.scene.test.ts`), each its own process: every row is
  * a world of its own, and a destroyed scene's world is not released, so one file of every row ran out of heap.

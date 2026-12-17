@@ -1,7 +1,7 @@
 import { ByteBuffer } from '@runejs/common';
 
 /*
- * The sequence (animation) definition codec, config group 12 (MODS-PLAN.md, 4.6). Two formats share it:
+ * The sequence (animation) definition codec, config group 12 (docs/MODS.md#sequences-and-the-client). Two formats share it:
  * - the 435 one, which the 435 client reads: opcode 1's frame count is a byte, and there is no opcode 13;
  * - the newer one, which the client reads once its release carries the change: opcode 1's frame count is a short,
  *   and opcode 13 holds frame sounds. OSRS build 26's sequences are in it, and the server re-encodes the 435's in it,
