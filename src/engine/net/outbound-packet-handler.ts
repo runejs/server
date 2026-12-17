@@ -124,8 +124,9 @@ export class OutboundPacketHandler {
 
         const packet = new Packet(1);
         packet.put(0);
-        packet.put(offsetY, 'byte');
+        // The end tile's offset from the start, x first: the client reads them in that order
         packet.put(offsetX, 'byte');
+        packet.put(offsetY, 'byte');
         packet.put(lockon, 'SHORT', 'BIG_ENDIAN');
         packet.put(id, 'SHORT', 'BIG_ENDIAN');
         packet.put(startHeight);

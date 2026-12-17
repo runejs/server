@@ -15,6 +15,7 @@ import type { WorldInstance } from '@engine/world/instances';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
+import { projectileLockOn } from '@engine/world/actor/util';
 import { cutsceneLength, cutsceneProblems, isActorStep } from './problems';
 import { type ActorStep, type Cutscene, type DialogueLine, PLAYER, type Step, type Tile, type WorldStep } from './schema';
 
@@ -452,9 +453,9 @@ class CutsceneRun {
         if (!from || !to) {
             return;
         }
-        // Locked on to an actor target, so the client follows it if it moves: NPC index + 1, or -(player index + 1)
+        // Locked on to an actor target, so the client follows it if it moves
         const target = typeof projectile.to === 'string' ? this.actor(projectile.to) : null;
-        const lockon = target === null ? 0 : target === this.player ? -(target.worldIndex + 1) : target.worldIndex + 1;
+        const lockon = target ? projectileLockOn(target) : 0;
         const flight = (projectile.ticks ?? 1) * CYCLES_PER_TICK;
         this.player.outgoingPackets.sendProjectile(
             from,
