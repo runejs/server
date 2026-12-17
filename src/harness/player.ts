@@ -201,7 +201,7 @@ export interface WidgetView {
     scrollableHeight?: number;
 }
 
-export type InterfaceArea = 'fullscreen' | 'screen' | 'tabArea' | 'dialogue' | 'chatbox';
+export type InterfaceArea = 'fullscreen' | 'screen' | 'walkable' | 'tabArea' | 'dialogue' | 'chatbox';
 
 export interface Interfaces {
     interfaces: Look['interfaces'];

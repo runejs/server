@@ -43,4 +43,16 @@ describe("an NPC's area attack", () => {
         nearby.push(target, inRoom, beyond, below);
         expect(areaTargets(boss(), target, smash)).toEqual([target, inRoom]);
     });
+
+    it('lands on every player in its room, a rectangle on its level, wherever they stand from it', () => {
+        const target = player(2867, 5360);
+        // Graardor's room: x 2864 to 2877, y 5351 to 5373
+        const room = { type: 'ranged', area: { x: 2864, y: 5351, width: 14, height: 23 } } as NpcAttackConfig;
+        const farCorner = player(2877, 5373);
+        const outsideEast = player(2878, 5360);
+        const outsideSouth = player(2870, 5350);
+        const below = player(2870, 5360, 1);
+        nearby.push(target, farCorner, outsideEast, outsideSouth, below);
+        expect(areaTargets(boss(), target, room)).toEqual([target, farCorner]);
+    });
 });

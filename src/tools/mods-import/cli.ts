@@ -10,7 +10,8 @@ import { SourceCache } from './source';
  * imports a selection from another cache into a mod folder. Without `--write` it only prints the report; with
  * `--check` it says whether the mod's files are what a re-import writes, byte for byte (decision 6). `<dir>` holds
  * the source as OpenRS2 gives it, `disk/cache/` (disk.zip unpacked) and `keys.json`; `--source-name` says what it is
- * for provenance (default `openrs2:<the folder's number>`).
+ * for provenance (default `openrs2:<the folder's number>`). The mod is `mods/<namespace>` unless `--mod-dir` names
+ * its folder (a clone of the mod's own repository) or `--mods` another folder of mods.
  */
 
 /** What the importer writes in a mod, and so replaces on a re-import; anything else in the mod is left alone. */
@@ -23,6 +24,8 @@ export interface ImportOptions {
     namespace: string;
     selection: Selection;
     modsDir: string;
+    /** The mod's own folder, wherever it is (a clone of its repository): `<modsDir>/<namespace>` when unset. */
+    modDir?: string;
     dataDir: string;
     /** The game's own cache, that "ours" is judged against. */
     cacheDir: string;
@@ -103,7 +106,7 @@ export const runImport = (
         const byId = new Map(Object.entries(ids).map(([key, id]) => [id, key]));
         return (id: number) => byId.get(id);
     };
-    const modDir = join(options.modsDir, options.namespace);
+    const modDir = modFolder(options);
     const result = importSelection(
         source,
         Js5Store.open(options.cacheDir),
@@ -160,6 +163,10 @@ export const runImport = (
     return { result, report: report.lines, files };
 };
 
+/** The folder the import writes and checks. */
+export const modFolder = (options: Pick<ImportOptions, 'modsDir' | 'modDir' | 'namespace'>): string =>
+    options.modDir ?? join(options.modsDir, options.namespace);
+
 const argument = (args: string[], name: string): string | undefined => {
     const at = args.indexOf(`--${name}`);
     return at >= 0 ? args[at + 1] : undefined;
@@ -171,7 +178,9 @@ if (require.main === module) {
     const namespace = argument(args, 'namespace');
     const select = argument(args, 'select');
     if (!sourceDir || !namespace || !select) {
-        console.error('Usage: npm run mods:import -- --source <dir> --namespace <ns> --select <selection.json> [--write] [--force]');
+        console.error(
+            'Usage: npm run mods:import -- --source <dir> --namespace <ns> --select <selection.json> [--mod-dir <dir> | --mods <dir>] [--write] [--check] [--force]',
+        );
         process.exit(2);
     }
     const root = resolve(__dirname, '..', '..', '..');
@@ -183,6 +192,7 @@ if (require.main === module) {
                 namespace,
                 selection: JSON.parse(readFileSync(select, 'utf8')),
                 modsDir: resolve(argument(args, 'mods') ?? join(root, 'mods')),
+                ...(argument(args, 'mod-dir') ? { modDir: resolve(argument(args, 'mod-dir')!) } : {}),
                 dataDir: resolve(argument(args, 'data') ?? join(root, 'data')),
                 cacheDir: resolve(argument(args, 'cache') ?? join(root, 'cache')),
                 force: args.includes('--force'),
@@ -190,13 +200,20 @@ if (require.main === module) {
             args.includes('--write'),
         );
         console.log(report.join('\n'));
+        const modDir = modFolder({
+            modsDir: resolve(argument(args, 'mods') ?? join(root, 'mods')),
+            modDir: argument(args, 'mod-dir') ? resolve(argument(args, 'mod-dir')!) : undefined,
+            namespace,
+        });
+        // Inside the checkout as a relative path (mods/gwd), elsewhere (a clone of the mod's repository) in full
+        const inside = relative(process.cwd(), modDir);
+        const shown = inside.startsWith('..') ? modDir : inside || '.';
         if (args.includes('--check')) {
-            const modsDir = resolve(argument(args, 'mods') ?? join(root, 'mods'));
-            const problems = checkImport(join(modsDir, namespace), files, result);
-            console.log(problems.length ? problems.join('\n') : `mods/${namespace} is what the import writes, byte for byte.`);
+            const problems = checkImport(modDir, files, result);
+            console.log(problems.length ? problems.join('\n') : `${shown} is what the import writes, byte for byte.`);
             process.exit(problems.length ? 1 : 0);
         }
-        console.log(args.includes('--write') ? `Written to mods/${namespace}.` : 'Nothing written: --write to write it.');
+        console.log(args.includes('--write') ? `Written to ${shown}.` : 'Nothing written: --write to write it.');
     } catch (error) {
         console.error((error as Error).message);
         process.exit(1);
