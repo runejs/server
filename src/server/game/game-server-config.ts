@@ -27,10 +27,11 @@ export interface GameServerConfig {
     /** Where mods' hooks are compiled to (`npm run build` puts them in `dist/mods`). */
     modsBuildDir?: string;
     /**
-     * The mods that load (MODS-PLAN.md). Unset: every mod in `modsDir`. A list of namespaces: those folders in
-     * `modsDir`. A map from namespace to `"local"` (its folder in `modsDir`) or a git dependency pinned to a commit,
-     * `{ "git": "<url>", "ref": "<branch or tag>", "commit": "<full 40-character sha>" }`, fetched at build time by
-     * `npm run mods:fetch` and loaded from `modsCacheDir` (docs/MODS.md#remote-mods). Disabling a mod is leaving it out.
+     * The mods that load (docs/MODS.md#remote-mods). Unset: every mod in `modsDir` and every git mod the lock
+     * (`modsLockPath`) pins. A list of namespaces: those, each a folder in `modsDir` or a mod the lock pins. A map from
+     * namespace to `"local"` (its folder in `modsDir`) or a git dependency pinned to a commit, `{ "git": "<url>", "ref":
+     * "<branch or tag>", "commit": "<full 40-character sha>" }`, read instead of the lock. Git mods are fetched at build
+     * time by `npm run mods:fetch` and loaded from `modsCacheDir`. Disabling a mod is leaving it out.
      */
     mods?: ModsConfig;
     /** Where git mods are fetched to, one folder per namespace and commit. Defaults to `.cache/mods`. */
