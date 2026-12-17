@@ -60,6 +60,9 @@ const playLaunch = (npc: Npc, attack: NpcAttackConfig, height: number): void => 
  * The graphic on the target as the attack lands: its impact on a hit, its miss graphic on a miss, when it has them.
  */
 const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, delay: number, fallback?: number): void => {
+    if (!accurate) {
+        playFightSound([target], attack.missSound, delay * 30);
+    }
     const graphic = accurate ? attack.impact : (attack.missImpact ?? fallback);
     if (graphic !== undefined) {
         target.playGraphics({
@@ -146,10 +149,13 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     if (spell.graphics.projectile !== undefined) {
         fireProjectile(npc, target, spell.graphics.projectile, distance);
     }
+    // The spell's sounds, as a player's cast plays them: the cast now, the hit or the fail as it lands
+    playFightSound([target], spell.sounds?.cast);
 
     // An attack's own max hit over its spell's (the Bandos spiritual mage's Earth Wave hits up to 17, not 15)
     const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay);
     const landingCycles = delay * 30;
+    playFightSound([target], hit.accurate ? spell.sounds?.hit : spell.sounds?.fail, landingCycles);
     if (!hit.accurate) {
         hit.splat = false;
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });

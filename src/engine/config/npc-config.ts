@@ -101,6 +101,8 @@ export interface NpcAttackServerConfig {
     impact_height?: number;
     /** The graphic on the target when the attack misses (85, the splash), where `impact` plays on a hit. */
     miss_impact?: CacheRef;
+    /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock). */
+    miss_sound?: number;
     ammunition?: string;
     animation?: number;
     weight?: number;
@@ -129,6 +131,7 @@ export interface NpcAttackConfig {
     impact?: number;
     impactHeight?: number;
     missImpact?: number;
+    missSound?: number;
     ammunition?: string;
     animation?: number;
     weight: number;
@@ -302,6 +305,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         area: attack.area,
         maxHit: attack.max_hit,
         minHit: attack.min_hit,
+        missSound: attack.miss_sound,
         hitDelay: attack.hit_delay,
     }));
 };
