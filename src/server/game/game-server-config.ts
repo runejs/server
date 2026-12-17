@@ -1,3 +1,5 @@
+import type { ModsConfig } from '@engine/mods/sources';
+
 export interface GameServerConfig {
     rsaMod: string;
     rsaExp: string;
@@ -24,8 +26,15 @@ export interface GameServerConfig {
     modsDir?: string;
     /** Where mods' hooks are compiled to (`npm run build` puts them in `dist/mods`). */
     modsBuildDir?: string;
-    /** The mods that load, by namespace. Unset: every mod in `modsDir`. Disabling one is leaving it out. */
-    mods?: string[];
+    /**
+     * The mods that load (MODS-PLAN.md). Unset: every mod in `modsDir`. A list of namespaces: those folders in
+     * `modsDir`. A map from namespace to `"local"` (its folder in `modsDir`) or a git dependency pinned to a commit,
+     * `{ "git": "<url>", "ref": "<branch or tag>", "commit": "<full 40-character sha>" }`, fetched at build time by
+     * `npm run mods:fetch` and loaded from `modsCacheDir` (M9). Disabling a mod is leaving it out.
+     */
+    mods?: ModsConfig;
+    /** Where git mods are fetched to, one folder per namespace and commit. Defaults to `.cache/mods`. */
+    modsCacheDir?: string;
     /**
      * The format the cache build writes the sequences' group (config group 12) in: '435' (the default) keeps the 435
      * cache's, which every 435 client reads, and takes a mod's sequence only where that format holds it whole; 'newer'
