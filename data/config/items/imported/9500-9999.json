@@ -2462,6 +2462,46 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "As used by King Tyras' personal guard.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helm"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 5
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 9,
+                "slash": 10,
+                "crush": 7,
+                "magic": -1,
+                "ranged": 9
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Tyras_helm"
         }
     },
     "rs:unnamed_9631": {
@@ -2604,6 +2644,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Dress like the powerful vyrewatch!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Vyrewatch_top"
         }
     },
     "rs:vyrewatch_legs": {
@@ -2652,6 +2728,40 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Dress like the powerful vyrewatch!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Vyrewatch_legs"
         }
     },
     "rs:vyrewatch_shoes": {
@@ -2696,6 +2806,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Dress like the powerful vyrewatch!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "shoes"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Vyrewatch_shoes"
         }
     },
     "rs:citizen_top": {
@@ -2747,6 +2892,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Ghetto disguise!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Citizen_top"
         }
     },
     "rs:citizen_trousers": {
@@ -2794,6 +2975,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Ghetto disguise!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "trousers"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Citizen_trousers"
         }
     },
     "rs:citizen_shoes": {
@@ -2831,6 +3047,41 @@
                 "female_offset": 0
             },
             "noted": true
+        },
+        "examine": "Ghetto disguise!",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "shoes"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 2,
+                "crush": 2,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Citizen_shoes"
         }
     },
     "rs:castle_sketch_1": {
@@ -3542,6 +3793,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A Proselyte Temple Knight's helm.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "sallet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "requirements": {
+                "skills": {
+                    "defence": 30,
+                    "prayer": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -3
+            },
+            "defensive_bonuses": {
+                "stab": 19,
+                "slash": 21,
+                "crush": 16,
+                "magic": -1,
+                "ranged": 19
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "helmet"
+        },
+        "metadata": {
+            "wikiId": "Proselyte_sallet"
         }
     },
     "rs:proselyte_hauberk": {
@@ -3591,6 +3884,48 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A Proselyte Temple Knight's armour.",
+        "tradable": true,
+        "weight": 8.618,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "hauberk"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 30,
+                    "prayer": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -15
+            },
+            "defensive_bonuses": {
+                "stab": 65,
+                "slash": 63,
+                "crush": 55,
+                "magic": -6,
+                "ranged": 63
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 8,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Proselyte_hauberk"
         }
     },
     "rs:proselyte_cuisse": {
@@ -3640,6 +3975,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A Proselyte Temple Knight's leg armour.",
+        "tradable": true,
+        "weight": 7.711,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "cuisse"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 30,
+                    "prayer": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 31,
+                "crush": 29,
+                "magic": -4,
+                "ranged": 31
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Proselyte_cuisse"
         }
     },
     "rs:proselyte_tasset": {
@@ -3690,6 +4066,47 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A Proselyte Temple Knight's leg armour.",
+        "tradable": true,
+        "weight": 8.164,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "tasset"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 30,
+                    "prayer": 20
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 31,
+                "crush": 29,
+                "magic": -4,
+                "ranged": 31
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Proselyte_tasset"
         }
     },
     "rs:sea_slug_glue": {
@@ -4210,7 +4627,55 @@
                     41282
                 ]
             ]
-        }
+        },
+        "examine": "Light and flexible, good for a beginner.",
+        "tradable": false,
+        "weight": 1.36,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "bow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 8
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "bow",
+                "animations": {
+                    "attack": {
+                        "shoot": 426
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Training_bow"
+        },
+        "___animations": "not yet watched"
     },
     "rs:training_arrows": {
         "cache": {
@@ -4267,6 +4732,41 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "Standard training arrows.",
+        "tradable": false,
+        "weight": 0,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "quiver",
+            "arrows"
+        ],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 7,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Training_arrows"
         }
     },
     "rs:training_arrows:stack_4": {
@@ -4814,6 +5314,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A magic helmet.",
+        "tradable": true,
+        "weight": 0.113,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helmet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 4,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Elemental_helmet"
         }
     },
     "rs:mind_shield": {
@@ -4860,6 +5395,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A magic shield.",
+        "tradable": true,
+        "weight": 0.226,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 9,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mind_shield"
         }
     },
     "rs:mind_helmet": {
@@ -4915,6 +5485,41 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A magic helmet.",
+        "tradable": true,
+        "weight": 0.113,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "helmet"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 6,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Mind_helmet"
         }
     },
     "rs:desert_goat_horn": {
@@ -6907,6 +7512,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Better not light it!",
+        "tradable": false,
+        "weight": 0.003,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "mask"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Jack_lantern_mask"
         }
     },
     "rs:skeleton_boots": {
@@ -6942,6 +7582,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Skeleton feet.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "feet",
+            "boots"
+        ],
+        "equipment_data": {
+            "equipment_slot": "feet",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Skeleton_boots"
         }
     },
     "rs:skeleton_gloves": {
@@ -6978,6 +7653,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Some skeletal gloves.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "hands",
+            "gloves"
+        ],
+        "equipment_data": {
+            "equipment_slot": "hands",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Skeleton_gloves"
         }
     },
     "rs:skeleton_leggings": {
@@ -7013,6 +7723,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "Does my pelvis look big in this?",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs",
+            "leggings"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Skeleton_leggings"
         }
     },
     "rs:skeleton_shirt": {
@@ -7047,6 +7792,42 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "The shirt of a full body skeleton costume.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "shirt"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Skeleton_shirt"
         }
     },
     "rs:skeleton_mask": {
@@ -7090,6 +7871,41 @@
                 "male_offset": 0,
                 "female_offset": 0
             }
+        },
+        "examine": "A scary skeleton mask.",
+        "tradable": false,
+        "weight": 1,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "head",
+            "mask"
+        ],
+        "equipment_data": {
+            "equipment_slot": "head",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Skeleton_mask"
         }
     },
     "rs:unnamed_9926": {

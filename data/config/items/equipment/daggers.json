@@ -1,57 +1,62 @@
 {
+    "presets": {
+        "rs:white_dagger_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "weapon",
+                "main_hand",
+                "white_metal",
+                "dagger"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "requirements": {
+                    "skills": {
+                        "attack": 10
+                    }
+                },
+                "offensive_bonuses": {
+                    "speed": 4,
+                    "stab": 10,
+                    "slash": 5,
+                    "crush": -4,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 1,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 7,
+                    "prayer": 1,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "dagger",
+                    "animations": {
+                        "attack": {
+                            "stab": 400,
+                            "slash": 451
+                        },
+                        "block": 388
+                    }
+                }
+            }
+        }
+    },
     "___animations": "Animations for dagger are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:white_dagger": {
+        "extends": "rs:white_dagger_base",
         "examine": "A vicious white dagger.",
         "tradable": true,
         "weight": 0.453,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "weapon",
-            "main_hand",
-            "white_metal",
-            "dagger"
-        ],
-        "equipment_data": {
-            "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
-            "requirements": {
-                "skills": {
-                    "attack": 10
-                }
-            },
-            "offensive_bonuses": {
-                "speed": 4,
-                "stab": 10,
-                "slash": 5,
-                "crush": -4,
-                "magic": 1,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 1,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 7,
-                "prayer": 1,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            },
-            "weapon_info": {
-                "style": "dagger",
-                "animations": {
-                    "attack": {
-                        "stab": 400,
-                        "slash": 451
-                    },
-                    "block": 388
-                }
-            }
-        },
         "metadata": {
             "wikiId": "White_dagger"
         },
