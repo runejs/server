@@ -86,7 +86,8 @@ export interface NpcWeaponRequirement {
 /** A shot's graphics: the one over the NPC as it shoots and the one that flies, spot anims by number or key. */
 export interface NpcProjectileRef {
     launch?: CacheRef;
-    travel: CacheRef;
+    /** The graphic that flies; a spell's own when the attack casts one. */
+    travel?: CacheRef;
     /**
      * How it flies: a profile's key (`arrow`, `thrown`, `spell`, `dragonfire`) or every value of one
      * (projectile-profiles.ts, which also says how each maps onto the 435 packet). The attack's default when unset.
@@ -121,7 +122,7 @@ export interface NpcAttackConfig {
     attackType: AttackType;
     attackRange: number;
     spell?: string;
-    projectile?: { launch?: number; travel: number; profile?: ProjectileProfile };
+    projectile?: { launch?: number; travel?: number; profile?: ProjectileProfile };
     impact?: number;
     impactHeight?: number;
     ammunition?: string;
@@ -191,7 +192,7 @@ export interface NpcCombatConfig {
     maxRange?: number;
     retaliates: boolean;
     deathTicks?: number;
-    projectile?: { launch?: number; travel: number; profile?: ProjectileProfile };
+    projectile?: { launch?: number; travel?: number; profile?: ProjectileProfile };
     projectileOrigin: ProjectileOrigin;
     ammunition?: string;
     spell?: string;
@@ -269,10 +270,10 @@ const resolveProjectile = (
     projectile: NpcProjectileRef | undefined,
     ref: RefResolver,
     where: string,
-): { launch?: number; travel: number; profile?: ProjectileProfile } | undefined =>
+): { launch?: number; travel?: number; profile?: ProjectileProfile } | undefined =>
     projectile && {
         ...(projectile.launch !== undefined ? { launch: ref('spotanims', projectile.launch, `${where}'s launch graphic`) } : {}),
-        travel: ref('spotanims', projectile.travel, `${where}'s projectile`),
+        ...(projectile.travel !== undefined ? { travel: ref('spotanims', projectile.travel, `${where}'s projectile`) } : {}),
         ...(projectile.profile !== undefined ? { profile: translateProjectileProfile(projectile.profile) } : {}),
     };
 
@@ -287,10 +288,17 @@ export const npcProjectileProblems = (key: string, combat: NpcCombatServerConfig
     if (combat.projectile_origin !== undefined && !PROJECTILE_ORIGINS.includes(combat.projectile_origin)) {
         problems.push(`${key}'s projectile_origin is "${combat.projectile_origin}"; known: ${PROJECTILE_ORIGINS.join(', ')}`);
     }
-    const projectiles = [combat.projectile, ...(combat.attacks ?? []).map(attack => attack.projectile)];
-    for (const projectile of projectiles) {
+    const projectiles = [
+        { projectile: combat.projectile, spell: combat.spell },
+        ...(combat.attacks ?? []).map(attack => ({ projectile: attack.projectile, spell: attack.spell ?? combat.spell })),
+    ];
+    for (const { projectile, spell } of projectiles) {
         if (projectile?.profile !== undefined) {
             problems.push(...projectileProfileProblems(projectile.profile, key));
+        }
+        // Only a spell brings its own graphic to fly
+        if (projectile && projectile.travel === undefined && !spell) {
+            problems.push(`${key}'s projectile names no travel graphic, and casts no spell that has one`);
         }
     }
     return problems;

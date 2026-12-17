@@ -58,9 +58,9 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
     const profile = attack.projectile?.profile ?? THROWN;
     const delay = flightTicks(flightCycles(profile, distance));
     if (attack.projectile?.launch !== undefined) {
-        npc.playGraphics({ id: attack.projectile.launch, delay: 0, height: profile.launchHeight ?? LAUNCH_HEIGHT });
+        npc.playGraphics({ id: attack.projectile.launch, delay: profile.launchDelay ?? 0, height: profile.launchHeight ?? LAUNCH_HEIGHT });
     }
-    if (attack.projectile) {
+    if (attack.projectile?.travel !== undefined) {
         fireProjectile(npc, target, attack.projectile.travel, distance, profile);
     }
     const struck = target.position.copy();
@@ -106,9 +106,13 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             const landing = flightCycles(profile, distance);
             const delay = flightTicks(landing);
             if (attack.projectile?.launch !== undefined) {
-                npc.playGraphics({ id: attack.projectile.launch, delay: 0, height: profile.launchHeight ?? CAST_HEIGHT });
+                npc.playGraphics({
+                    id: attack.projectile.launch,
+                    delay: profile.launchDelay ?? 0,
+                    height: profile.launchHeight ?? CAST_HEIGHT,
+                });
             }
-            if (attack.projectile) {
+            if (attack.projectile?.travel !== undefined) {
                 fireProjectile(npc, target, attack.projectile.travel, distance, profile);
             }
             const hit = await resolveSwing(npc, target, npcMagicRoll(npc, attack.maxHit), 'magic', delay);
@@ -136,10 +140,12 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     const landingCycles = flightCycles(profile, distance);
     const delay = flightTicks(landingCycles);
     if (spell.graphics.cast !== undefined) {
-        npc.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
+        npc.playGraphics({ id: spell.graphics.cast, delay: profile.launchDelay ?? 0, height: profile.launchHeight ?? CAST_HEIGHT });
     }
-    if (spell.graphics.projectile !== undefined) {
-        fireProjectile(npc, target, spell.graphics.projectile, distance, profile);
+    // The attack's own graphic to fly, if it names one, or the spell's
+    const travel = attack.projectile?.travel ?? spell.graphics.projectile;
+    if (travel !== undefined) {
+        fireProjectile(npc, target, travel, distance, profile);
     }
 
     const hit = await resolveSwing(npc, target, npcMagicRoll(npc, spell.maxHit ?? 0), 'magic', delay);

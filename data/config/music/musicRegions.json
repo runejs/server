@@ -22,7 +22,7 @@
             "songId": 73,
             "songName": "All's Fairy In Love'N'War",
             "musicTabButtonId": 443,
-            "regionIds": [0]
+            "regionIds": [9285]
         },
         {
             "songId": 102,
@@ -100,7 +100,7 @@
             "songId": 26,
             "songName": "Attack 3",
             "musicTabButtonId": 37,
-            "regionIds": [0]
+            "regionIds": [12192]
         },
         {
             "songId": 27,
@@ -424,7 +424,7 @@
             "songId": 560,
             "songName": "Dance of Death",
             "musicTabButtonId": 436,
-            "regionIds": [0]
+            "regionIds": [9297]
         },
         {
             "songId": 380,
@@ -514,7 +514,7 @@
             "songId": 86,
             "songName": "Dimension X",
             "musicTabButtonId": 442,
-            "regionIds": [0]
+            "regionIds": [12115]
         },
         {
             "songId": 501,
@@ -532,7 +532,7 @@
             "songId": 537,
             "songName": "Dogs of War",
             "musicTabButtonId": 437,
-            "regionIds": [0]
+            "regionIds": [7505]
         },
         {
             "songId": 56,
@@ -754,7 +754,7 @@
             "songId": 558,
             "songName": "Food For Thought",
             "musicTabButtonId": 438,
-            "regionIds": [0]
+            "regionIds": [8017]
         },
         {
             "songId": 121,
@@ -1072,7 +1072,7 @@
             "songId": 627,
             "songName": "Isle of Everywhere",
             "musicTabButtonId": 448,
-            "regionIds": [0]
+            "regionIds": [8508, 8509]
         },
         {
             "songId": 6,
@@ -1156,7 +1156,7 @@
             "songId": 506,
             "songName": "Land Down Under",
             "musicTabButtonId": 424,
-            "regionIds": [0]
+            "regionIds": [10144]
         },
         {
             "songId": 396,
@@ -1222,7 +1222,7 @@
             "songId": 632,
             "songName": "Little Cave of Horrors",
             "musicTabButtonId": 434,
-            "regionIds": [0]
+            "regionIds": [14994, 14995, 15251]
         },
         {
             "songId": 168,
@@ -1288,7 +1288,7 @@
             "songId": 559,
             "songName": "Malady",
             "musicTabButtonId": 439,
-            "regionIds": [0]
+            "regionIds": [8530]
         },
         {
             "songId": 328,
@@ -1372,7 +1372,7 @@
             "songId": 534,
             "songName": "Mind Over Matter",
             "musicTabButtonId": 395,
-            "regionIds": [0]
+            "regionIds": [13463]
         },
         {
             "songId": 65,
@@ -1498,7 +1498,7 @@
             "songId": 633,
             "songName": "On The Wing",
             "musicTabButtonId": 440,
-            "regionIds": [0]
+            "regionIds": [12102]
         },
         {
             "songId": 103,
@@ -2080,7 +2080,7 @@
             "songId": 625,
             "songName": "The Lunar Isle",
             "musicTabButtonId": 447,
-            "regionIds": [0]
+            "regionIds": [8252, 8253]
         },
         {
             "songId": 573,
@@ -2098,7 +2098,7 @@
             "songId": 316,
             "songName": "The Navigator",
             "musicTabButtonId": 261,
-            "regionIds": [0]
+            "regionIds": [10652]
         },
         {
             "songId": 485,
@@ -2122,7 +2122,7 @@
             "songId": 202,
             "songName": "Prime Time",
             "musicTabButtonId": 456,
-            "regionIds": [0]
+            "regionIds": [7760]
         },
         {
             "songId": 413,
@@ -2158,7 +2158,7 @@
             "songId": 201,
             "songName": "Slug a bug Ball",
             "musicTabButtonId": 266,
-            "regionIds": [0]
+            "regionIds": [9295]
         },
         {
             "songId": 339,
@@ -2212,7 +2212,7 @@
             "songId": 591,
             "songName": "Tomb Raider",
             "musicTabButtonId": 444,
-            "regionIds": [0]
+            "regionIds": [7749]
         },
         {
             "songId": 105,
@@ -2278,7 +2278,7 @@
             "songId": 611,
             "songName": "Trouble Brewing",
             "musicTabButtonId": 435,
-            "regionIds": [0]
+            "regionIds": [15150]
         },
         {
             "songId": 183,
@@ -2416,7 +2416,7 @@
             "songId": 626,
             "songName": "Way of The Enchanter",
             "musicTabButtonId": 449,
-            "regionIds": [0]
+            "regionIds": [9377]
         },
         {
             "songId": 394,
@@ -2428,7 +2428,7 @@
             "songId": 126,
             "songName": "We Are The Fairies",
             "musicTabButtonId": 441,
-            "regionIds": [0]
+            "regionIds": [8267]
         },
         {
             "songId": 271,
@@ -2512,7 +2512,7 @@
             "songId": 565,
             "songName": "Wrath And Ruin",
             "musicTabButtonId": 414,
-            "regionIds": [0]
+            "regionIds": [11857]
         },
         {
             "songId": 524,

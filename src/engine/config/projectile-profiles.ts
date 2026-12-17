@@ -11,10 +11,12 @@
  * | `delay`          | `delay`        | the launch cycle, an unsigned short, in 20 ms client cycles            |
  * | `length`         | `length`       | flight base: with `step` it makes the packet's end cycle (below)       |
  * | `step`           | `step`         | flight per tile: end cycle = `delay + length + distance × step`        |
- * | `slope`          | `slope`        | the arc's start slope, one unsigned byte                               |
+ * | `slope`          | `slope`        | the arc's start slope, one unsigned byte; `[min, max]` draws one per   |
+ * |                  |                | launch (Graardor's rock, 8 to 23 in captures)                          |
  * | `offset`         | `offset`       | how far along its line it starts, one unsigned byte, in client units   |
  * | `launch_height`  | `launchHeight` | not in this packet: the height of the attacker's own launch graphic,   |
  * |                  |                | sent with that graphic in the actor's update                           |
+ * | `launch_delay`   | `launchDelay`  | not in this packet: that graphic's delay in client cycles (0 unset)    |
  *
  * What 435 cannot hold: heights are whole multiples of 4 client units up to 1020 (a captured height is divided by 4
  * and must come out whole, 0 to 255); slope and offset 0 to 255; the end cycle (`delay + length + distance × step`)
@@ -24,12 +26,15 @@ export interface ProjectileProfile {
     startHeight: number;
     endHeight: number;
     delay: number;
-    slope: number;
+    /** One slope, or the least and most a launch draws from. */
+    slope: number | [number, number];
     length: number;
     offset: number;
     step: number;
     /** The height of the attacker's own launch graphic; the attack's default when unset. */
     launchHeight?: number;
+    /** The delay of that graphic, in client cycles; none when unset. */
+    launchDelay?: number;
 }
 
 /** A profile as a config writes it. */
@@ -37,11 +42,12 @@ export interface ProjectileProfileConfig {
     start_height: number;
     end_height: number;
     delay: number;
-    slope: number;
+    slope: number | [number, number];
     length: number;
     offset: number;
     step: number;
     launch_height?: number;
+    launch_delay?: number;
 }
 
 /** Arrows and bolts from a bow or crossbow (player_ranged.rs2). */
@@ -73,7 +79,6 @@ const FIELDS: Array<[keyof ProjectileProfileConfig, number, number]> = [
     ['start_height', 0, 255],
     ['end_height', 0, 255],
     ['delay', 0, 65535],
-    ['slope', 0, 255],
     ['length', -65535, 65535],
     ['offset', 0, 255],
     ['step', 0, 65535],
@@ -97,10 +102,18 @@ export const projectileProfileProblems = (profile: unknown, where: string): stri
             problems.push(`${where}'s projectile profile needs ${field}, a whole number from ${least} to ${most}`);
         }
     }
-    if (given.launch_height !== undefined && (!Number.isInteger(given.launch_height) || (given.launch_height as number) < 0)) {
-        problems.push(`${where}'s projectile profile has launch_height, which must be a whole number of 0 or more`);
+    const byte = (value: unknown) => Number.isInteger(value) && (value as number) >= 0 && (value as number) <= 255;
+    const slope = given.slope;
+    if (!(byte(slope) || (Array.isArray(slope) && slope.length === 2 && slope.every(byte) && slope[0] <= slope[1]))) {
+        problems.push(`${where}'s projectile profile needs slope, a whole number from 0 to 255 or [least, most] of them`);
     }
-    const known = new Set<string>([...FIELDS.map(([field]) => field), 'launch_height']);
+    for (const field of ['launch_height', 'launch_delay']) {
+        const value = given[field];
+        if (value !== undefined && (!Number.isInteger(value) || (value as number) < 0 || (value as number) > 65535)) {
+            problems.push(`${where}'s projectile profile has ${field}, which must be a whole number from 0 to 65535`);
+        }
+    }
+    const known = new Set<string>([...FIELDS.map(([field]) => field), 'slope', 'launch_height', 'launch_delay']);
     for (const field of Object.keys(given).filter(field => !known.has(field))) {
         problems.push(`${where}'s projectile profile has ${field}, which is not a profile field`);
     }
@@ -124,5 +137,6 @@ export const translateProjectileProfile = (profile: string | ProjectileProfileCo
         offset: profile.offset,
         step: profile.step,
         ...(profile.launch_height !== undefined ? { launchHeight: profile.launch_height } : {}),
+        ...(profile.launch_delay !== undefined ? { launchDelay: profile.launch_delay } : {}),
     };
 };

@@ -1,4 +1,5 @@
 import { ARROW, DRAGONFIRE, type ProjectileProfile, SPELL, THROWN } from '@engine/config/projectile-profiles';
+import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { isNpc, projectileLockOn } from '@engine/world/actor/util';
@@ -40,9 +41,10 @@ export const spellProfile = (spellKey: string | undefined): ProjectileProfile =>
 
 /**
  * The tile a projectile leaves from. A player's, and an NPC's by default, is its south-west tile (2004scape's
- * `npc_coord`). An NPC configured `centre` leaves from the tile `floor(size / 2)` in from it (exact for odd sizes, half
- * a tile off for even ones, as 435's projectile starts on a tile); `centre_toward_target` from that tile and one more
- * toward the target, as the King Black Dragon's script places its fire.
+ * `npc_coord`). An NPC configured `centre` leaves from the tile `floor((size - 1) / 2)` in from it: the centre for odd
+ * sizes, and for even ones the tile south-west of it, as live captures put Graardor's (size 4) at +(1, 1) in 58 smashes
+ * of 62 (435's projectile starts on a tile); `centre_toward_target` from that tile and one more toward the target, as
+ * the King Black Dragon's script places its fire.
  */
 export const projectileOrigin = (attacker: Actor, target: Actor): Position => {
     const from = attacker.position;
@@ -50,7 +52,7 @@ export const projectileOrigin = (attacker: Actor, target: Actor): Position => {
     if (!origin || origin === 'south_west') {
         return from;
     }
-    const half = Math.floor(footprintOf(attacker) / 2);
+    const half = Math.floor((footprintOf(attacker) - 1) / 2);
     const centre = new Position(from.x + half, from.y + half, from.level);
     if (origin === 'centre') {
         return centre;
@@ -106,7 +108,7 @@ export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, 
             duration,
             lockon,
             profile.delay,
-            profile.slope,
+            Array.isArray(profile.slope) ? randomBetween(profile.slope[0], profile.slope[1]) : profile.slope,
             profile.offset,
         );
     }
