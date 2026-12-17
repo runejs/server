@@ -304,6 +304,7 @@ describeWithCache('buildCache', () => {
                 ]),
                 sequences: new Map([[7016, walk]]),
                 songs: [],
+                squares: new Map(),
                 bytes: { gwd: 10 },
             };
             const fresh = () => new ItemRegistry(registry.toJSON());
@@ -360,6 +361,7 @@ describeWithCache('buildCache', () => {
                 frames: new Map(),
                 sequences: new Map([[5108, walk]]),
                 songs: [],
+                squares: new Map(),
                 bytes: {},
             };
             buildCache({
@@ -374,6 +376,50 @@ describeWithCache('buildCache', () => {
             expect(group12.size).toBe(5109);
             expect([...source].filter(([id, file]) => !file.equals(group12.get(id)!)).map(([id]) => id)).toEqual([]);
             expect(decodeSequenceFile(5108, group12.get(5108)!, '435')).toEqual(walk);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("writes a mod's map squares into archive 5 by name: a 435 square where it was, a new one at the next ids", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-squares-'));
+        try {
+            const sequences = new KindRegistry(
+                'sequences',
+                JSON.parse(readFileSync(resolve('data/config/registry/sequences.json'), 'utf8')),
+            );
+            const squares = new Map([
+                ['30_30', { map: Buffer.from('new terrain'), locs: Buffer.from([0]) }],
+                ['50_50', { map: Buffer.from('replaced terrain'), locs: Buffer.from([0]) }],
+            ]);
+            const groups = {
+                models: new Map(),
+                framemaps: new Map(),
+                frames: new Map(),
+                sequences: new Map(),
+                songs: [],
+                squares,
+                bytes: {},
+            };
+            const built = buildCache({
+                sourceCacheDir: cacheDir,
+                builtCacheDir: dir,
+                items,
+                registry: new ItemRegistry(registry.toJSON()),
+                modCache: { groups, sequences, sequenceFormat: '435' },
+            });
+            expect(built.archives).toContain(5);
+            const before = Js5Store.open(cacheDir).referenceTable(5).groups;
+            const after = Js5Store.open(dir).referenceTable(5).groups;
+            const idOf = (table: typeof before, name: string) => [...table].find(([, group]) => group.nameHash === nameHash(name))?.[0];
+            const top = Math.max(...before.keys());
+            expect(idOf(after, 'm50_50')).toBe(idOf(before, 'm50_50'));
+            expect(idOf(after, 'l50_50')).toBe(idOf(before, 'l50_50'));
+            expect([idOf(after, 'm30_30'), idOf(after, 'l30_30')]).toEqual([top + 1, top + 2]);
+            expect(after.size).toBe(before.size + 2);
+            const store = Js5Store.open(dir);
+            expect(store.groupFiles(5, idOf(after, 'm30_30')!).get(0)).toEqual(Buffer.from('new terrain'));
+            expect(store.groupFiles(5, idOf(after, 'm50_50')!).get(0)).toEqual(Buffer.from('replaced terrain'));
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

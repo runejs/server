@@ -81,9 +81,8 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
     setDataDir(serverConfig.dataDir || 'data');
     await loadCoreConfigurations();
 
-    // The source cache is what config does not describe: this server reads NPCs, objects and maps from it. The
-    // item group is built from the loaded items into the cache the update server serves; items are never read from
-    // a cache here.
+    // The source cache is what config does not describe, read while the configs load. The item group and the rest
+    // are built from the loaded config into the cache the update server serves; items are never read from a cache.
     const sourceCacheDir = serverConfig.cacheDir || 'cache';
     filestore = new Filestore(sourceCacheDir, { xteas: xteaRegions });
 
@@ -103,6 +102,9 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         modCache: { groups: modCacheGroups, sequences: kindRegistries.sequences, sequenceFormat: serverConfig.sequenceFormat ?? '435' },
     });
     builtArchives = built.archives;
+    // From here the server reads what it serves: the built cache, a mod's map squares in it (MODS-PLAN.md M5), and the
+    // keys of the squares a mod owns gone, as they are stored unencrypted.
+    filestore = new Filestore(builtCacheDir, { xteas: xteaRegions });
     builtCacheCrcs = referenceTableCrcs(builtCacheDir);
     saveItemRegistryIfDirty();
     saveNpcRegistryIfDirty();

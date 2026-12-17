@@ -17,6 +17,8 @@ import { ObjectRegistry, objectRegistryOptionsFromEnv } from '@engine/config/obj
 import { loadObjectConfigurations } from '@engine/config/object-config';
 import { kindRefResolver } from '@engine/config/cache-refs';
 import { type BossOverlay, loadBossOverlays } from '@engine/mods/boss-overlays';
+import { placeModSquares, squareClaimProblems } from '@engine/mods/map-squares';
+import { nameHash } from '@engine/cache/build-cache';
 import { CACHE_KINDS, type CacheKind, KindRegistry, kindRegistryOptionsFromEnv, kindRegistryPath } from '@engine/config/kind-registries';
 import {
     type ModCacheFiles,
@@ -264,6 +266,8 @@ let objectIds: Record<string, number> = {};
 /** The source cache's object files, by id: the 435 objects, read as they are. */
 let nativeObjectFiles = new Map<number, Buffer>();
 const NATIVE_OBJECT_GROUP = 6;
+/** Archive 5, the map squares, named m<x>_<y> and l<x>_<y>. */
+const MAP_INDEX = 5;
 const objectRegistryPath = (): string => dataPath('config', 'object-registry.json');
 
 /** The mods' overlays on the game's bosses, by boss key: what plays through the fight and as it falls. */
@@ -384,13 +388,11 @@ export async function loadGameConfigurations(): Promise<void> {
             KindRegistry.load(kindRegistryPath(dataPath(), kind), kind, kindRegistryOptionsFromEnv()),
         ]),
     ) as Record<CacheKind, KindRegistry>;
-    modCacheGroups = numberModCacheFiles(
-        activeMods
-            .filter(mod => mod.manifest.includes.cache)
-            .map(readModCacheFiles)
-            .filter((files): files is ModCacheFiles => files !== null),
-        kindRegistries,
-    );
+    const modCacheFiles = activeMods
+        .filter(mod => mod.manifest.includes.cache)
+        .map(readModCacheFiles)
+        .filter((files): files is ModCacheFiles => files !== null);
+    modCacheGroups = numberModCacheFiles(modCacheFiles, kindRegistries);
     saveKindRegistriesIfDirty();
     const cacheRef = kindRefResolver(kindRegistries);
 
@@ -464,6 +466,29 @@ export async function loadGameConfigurations(): Promise<void> {
     objectDefinitions = objects.definitions;
     objectIds = objects.ids;
     nativeObjectFiles = Js5Store.open(serverConfig?.cacheDir || 'cache').groupFiles(2, NATIVE_OBJECT_GROUP);
+
+    // The mods' map squares (MODS-PLAN.md 4.4, M5): owned by one mod each, a 435 one only by an override, their
+    // objects renumbered now the objects have ids. The client is sent zero keys for them: they are not encrypted.
+    const nativeSquares = new Set(
+        [
+            ...Js5Store.open(serverConfig?.cacheDir || 'cache')
+                .referenceTable(MAP_INDEX)
+                .groups.values(),
+        ].map(group => group.nameHash),
+    );
+    const squareProblems = squareClaimProblems(
+        modCacheFiles.map(files => ({ namespace: files.namespace, overrides: files.overrides, squares: [...files.squares.keys()] })),
+        square => nativeSquares.has(nameHash(`m${square}`)),
+    );
+    if (squareProblems.length) {
+        throw new ModError(squareProblems);
+    }
+    modCacheGroups.squares = new Map(
+        modCacheFiles.flatMap(files => [...placeModSquares(files.namespace, files.squares, files.numbers.objects, key => objectIds[key])]),
+    );
+    for (const square of modCacheGroups.squares.keys()) {
+        delete (xteaRegions as Record<string, XteaRegion>)[`l${square}`];
+    }
 
     logger.info(
         `Loaded ${musicRegions.length} music regions, ${Object.keys(itemMap).length} items, ${itemSpawns.length} item spawns, ` +
