@@ -6,6 +6,9 @@ import { kindRegistries } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { PNG } from 'pngjs';
+import { Js5Store } from '@engine/cache/js5';
+import { decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import type { Lockstep } from './time';
 
 /**
@@ -85,7 +88,9 @@ describeWithSequences('the God Wars import', () => {
             await time.advance(2);
             const menu = await player.menuFor(`npc:${npc.worldIndex}`);
             expect({ key, options: menu.options }).toEqual({ key, options: expect.arrayContaining(['Fight']) });
+            npc.despawn();
         }
+        await time.advance(1);
     });
 
     it('is walked: the player crosses the stronghold to its farthest open tile', async () => {
@@ -107,5 +112,66 @@ describeWithSequences('the God Wars import', () => {
         }
         const { x, y } = scene.world.findPlayer(scene.username)!.position;
         expect({ x, y }).toEqual(target);
+    });
+
+    it('builds every graphic it imported with its model and sequence, and the client draws the ones a tile shows', async () => {
+        const spots = Object.keys(JSON.parse(readFileSync(join('mods', 'gwd', 'imported.json'), 'utf8')).imported.spotanims);
+        expect(spots.length).toBeGreaterThan(0);
+        // In the cache the client was served: each spot anim, its model in archive 7 and its sequence in group 12
+        const built = Js5Store.open(join(work, 'build'));
+        const group13 = built.groupFiles(2, 13);
+        const sequences = built.groupFiles(2, 12);
+        const models = built.referenceTable(7).groups;
+        const unbuilt = spots.filter(key => {
+            const spot = decodeSpotAnimFile(0, group13.get(kindRegistries.spotanims.idOf(key)!)!);
+            return !models.has(spot.model!) || !sequences.has(spot.sequence!);
+        });
+        expect(unbuilt).toEqual([]);
+
+        // Drawn on a tile: the launch and cast graphics (projectiles draw in flight, and Graardor's dust, pale on any
+        // floor, shows on him as he smashes: they are seen in the fight, gwd-slice)
+        const me = scene.world.findPlayer(scene.username)!;
+        me.teleport(new Position(AT.x, AT.y, AT.level));
+        await time.advance(3);
+        // Four tiles south: drawn low in the game view, clear of the player and their idle sway
+        const tile = new Position(me.position.x - 1, me.position.y - 4, me.position.level);
+        const raised = new Position(me.position.x + 1, me.position.y - 4, me.position.level);
+        const inView = (png: PNG, at: number) => {
+            const pixel = at / 4;
+            const x = pixel % png.width;
+            const y = Math.floor(pixel / png.width);
+            return x >= 4 && x < 516 && y >= 200 && y < 338;
+        };
+        const frame = async (name: string) => PNG.sync.read(readFileSync(await player.screenshot(join(work, `${name}.png`))));
+        const drawnBy: Record<string, number> = {};
+        const onTile = ['gwd:sergeant_steelwill_launch', 'gwd:sergeant_steelwill_impact', 'gwd:sergeant_grimspike_launch'];
+        // The same measure with nothing sent: it must stay under the bar, or the bar proves nothing
+        for (const key of ['nothing', ...onTile]) {
+            const plain: PNG[] = [];
+            for (const name of ['plain_0', 'plain_1', 'plain_2']) {
+                await time.advance(1);
+                plain.push(await frame(name));
+            }
+            const last = plain[plain.length - 1];
+            const moving = (at: number) => plain.some(other => [0, 1, 2].some(c => other.data[at + c] !== last.data[at + c]));
+            if (key !== 'nothing') {
+                me.outgoingPackets.sendStationaryGraphic(tile, kindRegistries.spotanims.idOf(key)!, 0, 0);
+                me.outgoingPackets.sendStationaryGraphic(raised, kindRegistries.spotanims.idOf(key)!, 90, 0);
+            }
+            let drawn = 0;
+            for (const name of ['shown_0', 'shown_1']) {
+                await time.advance(1);
+                const shown = await frame(name);
+                let count = 0;
+                for (let at = 0; at < shown.data.length; at += 4) {
+                    if (inView(shown, at) && [0, 1, 2].some(c => last.data[at + c] !== shown.data[at + c]) && !moving(at)) count++;
+                }
+                drawn = Math.max(drawn, count);
+            }
+            drawnBy[key] = drawn;
+            await time.advance(4);
+        }
+        expect(drawnBy.nothing).toBeLessThan(20);
+        expect(onTile.filter(key => drawnBy[key] < 100)).toEqual([]);
     });
 });

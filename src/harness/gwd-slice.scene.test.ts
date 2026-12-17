@@ -1,13 +1,14 @@
 import { cpSync, mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { findItem, findNpc, objectId } from '@engine/config/config-handler';
+import { findItem, findNpc, kindRegistries, objectId } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
 import type { Npc } from '@engine/world/actor/npc';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { die } from '@plugins/combat/core/death';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { builtArchives, builtCacheCrcs } from '@server/game/game-server';
 import { cacheStale } from '@plugins/player/client-cache';
 import type { Lockstep } from './time';
@@ -144,10 +145,41 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         expect(graardor).toBeDefined();
         const sergeants = ['gwd:sergeant_strongstack', 'gwd:sergeant_steelwill', 'gwd:sergeant_grimspike'];
         expect(sergeants.every(key => scene.world.npcList.some(npc => npc?.key === key))).toBe(true);
+        // What the server sends the player as they fight back: the projectiles, and each graphic on whom it plays
+        const spot = (key: string) => kindRegistries.spotanims.idOf(key)!;
+        const seen = new Set<string>();
+        jest.spyOn(me().outgoingPackets, 'sendProjectile').mockImplementation(function (this: unknown, ...args) {
+            seen.add(`projectile ${args[3]}`);
+            return OutboundPacketHandler.prototype.sendProjectile.apply(this, args);
+        });
+        for (const actor of [me(), graardor, ...sergeants.map(key => scene.world.npcList.find(npc => npc?.key === key)!)]) {
+            const play = actor.playGraphics.bind(actor);
+            jest.spyOn(actor, 'playGraphics').mockImplementation(graphic => {
+                seen.add(`${actor === me() ? 'player' : (actor as Npc).key} ${typeof graphic === 'number' ? graphic : graphic.id}`);
+                play(graphic);
+            });
+        }
+        const expected = [
+            `projectile ${spot('gwd:general_graardor_projectile')}`,
+            `player ${spot('gwd:general_graardor_impact')}`,
+            `gwd:sergeant_steelwill ${spot('gwd:sergeant_steelwill_launch')}`,
+            `projectile ${spot('gwd:sergeant_steelwill_projectile')}`,
+            `player ${spot('gwd:sergeant_steelwill_impact')}`,
+            `gwd:sergeant_grimspike ${spot('gwd:sergeant_grimspike_launch')}`,
+            `projectile ${spot('gwd:sergeant_grimspike_projectile')}`,
+        ];
         await player.click(`npc:${graardor.worldIndex}`, 'Fight');
         const hitpoints = me().skills.hitpoints.level;
         // He and his sergeants fight back
         expect(await until(() => me().skills.hitpoints.level < hitpoints, 20)).toBe(true);
+        // Kept standing until every one of their graphics has played: Graardor smashes one time in three
+        const allSeen =
+            await until(() => {
+                me().skills.setLevel('hitpoints', 99);
+                return expected.every(graphic => seen.has(graphic));
+            }, 100);
+        expect(allSeen).toBe(true);
+        jest.restoreAllMocks();
         void die(graardor, me());
         const bones = findItem('rs:bones_big')!.gameId;
         // His death runs its ticks, then the big bones he always drops lie where he fell
