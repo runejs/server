@@ -1,4 +1,4 @@
-import { type ChildProcess, spawn } from 'child_process';
+import type { ChildProcess } from 'child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs';
 import type { Server } from 'net';
 import { tmpdir } from 'os';
@@ -12,6 +12,7 @@ import { IntervalTickDriver, ManualTickDriver, type TickDriver } from '@engine/w
 import { World } from '@engine/world/world';
 import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
+import { type LoginServerConfig, launchLoginServer } from '@server/login/login-server';
 import { launchUpdateServer } from '@server/update/update-server';
 import { serverCacheDir } from '../client/client-cache';
 import { freePort } from '../util/ports';
@@ -30,10 +31,6 @@ export interface HarnessWorldOptions {
      * Also open the privileged admin channel on a free loopback port.
      */
     admin?: boolean;
-    /**
-     * Where the login and update servers' output goes. Defaults to being discarded.
-     */
-    log?: (line: string) => void;
     /**
      * The server's data directory. Defaults to the checkout's `data/`; a test that changes items points this at a
      * copy, so the checked-in files and registry are never written.
@@ -87,44 +84,6 @@ export interface HarnessWorld {
 }
 
 const SERVER_ROOT = resolve('.');
-const CHILD_START_TIMEOUT_MS = 20000;
-
-/**
- * Starts a child process running one of the packaged servers against the harness config directory, and resolves
- * once it reports that it is listening.
- */
-const launchPackagedServer = (name: 'login', configDir: string, log: (line: string) => void): Promise<ChildProcess> =>
-    new Promise((resolvePromise, reject) => {
-        const child = spawn(process.execPath, ['-e', `require('@runejs/login-server').launchLoginServer(${JSON.stringify(configDir)})`], {
-            cwd: SERVER_ROOT,
-            stdio: ['ignore', 'pipe', 'pipe'],
-        });
-
-        dieWithParent(child);
-
-        const timer = setTimeout(() => {
-            child.kill();
-            reject(new Error(`The ${name} server did not start within ${CHILD_START_TIMEOUT_MS} ms.`));
-        }, CHILD_START_TIMEOUT_MS);
-
-        const watch = (chunk: Buffer) => {
-            const text = chunk.toString();
-            text.split('\n')
-                .filter(line => line.length > 0)
-                .forEach(log);
-            if (text.includes('listening @')) {
-                clearTimeout(timer);
-                resolvePromise(child);
-            }
-        };
-        child.stdout!.on('data', watch);
-        child.stderr!.on('data', watch);
-        child.on('exit', code => {
-            clearTimeout(timer);
-            reject(new Error(`The ${name} server exited with code ${code}.`));
-        });
-    });
-
 /**
  * A child that outlives this process would keep its ports and never be found again, so it goes down with us even
  * when nobody gets to call close(), such as when an MCP host restarts the server.
@@ -139,25 +98,14 @@ export const dieWithParent = (child: ChildProcess): void => {
     child.once('exit', () => process.off('exit', kill));
 };
 
-const stopChild = (child: ChildProcess): Promise<void> =>
-    new Promise(resolvePromise => {
-        if (child.exitCode !== null) {
-            resolvePromise();
-            return;
-        }
-        child.once('exit', () => resolvePromise());
-        child.kill();
-    });
-
 /**
  * Boots a complete game server for one scene: the world in this process under a manual tick driver and a seeded
- * RNG, the gateway on a free port, and the login and update servers as child processes on free ports of their own.
+ * RNG, the gateway, login and update servers in this process too, each on a free port of its own.
  *
  * Nothing here reads or writes the checked-in configuration or the real player saves. Everything lives in a
  * temporary directory that `close()` leaves behind for inspection.
  */
 export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<HarnessWorld> => {
-    const log = options.log ?? (() => undefined);
     const workDir = mkdtempSync(join(tmpdir(), 'runejs-harness-'));
     const configDir = join(workDir, 'config');
     const saveDir = join(workDir, 'saves');
@@ -200,7 +148,16 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         throw new Error('The harness server configuration could not be loaded.');
     }
 
-    const loginServer = await launchPackagedServer('login', configDir, log);
+    // The login server reads the game's live config at each login: a scene may set minimumClientRelease after the build
+    const loginServer = launchLoginServer({
+        host: '127.0.0.1',
+        port: loginPort,
+        config: () => serverConfig as unknown as LoginServerConfig,
+    });
+    await new Promise<void>(resolvePromise =>
+        loginServer.listening ? resolvePromise() : loginServer.once('listening', () => resolvePromise()),
+    );
+    const stopLoginServer = () => new Promise<void>(resolvePromise => loginServer.close(() => resolvePromise()));
     // The update server is the server's own module, so it runs in this process against the cache just built.
     const { server: updateServer } = launchUpdateServer(configDir);
     const stopUpdateServer = () => new Promise<void>(resolvePromise => updateServer.close(() => resolvePromise()));
@@ -232,14 +189,14 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
                 await Promise.all([
                     new Promise<void>(resolvePromise => gateway!.close(() => resolvePromise())),
                     admin ? new Promise<void>(resolvePromise => admin.close(() => resolvePromise())) : Promise.resolve(),
-                    stopChild(loginServer),
+                    stopLoginServer(),
                     stopUpdateServer(),
                 ]);
             },
         };
     } catch (error) {
         gateway?.close();
-        await Promise.all([stopChild(loginServer), stopUpdateServer()]);
+        await Promise.all([stopLoginServer(), stopUpdateServer()]);
         throw error;
     }
 };

@@ -78,6 +78,13 @@ export interface GameServerConfig {
      * keeps to the 50 MiB every older client takes (build-cache dataFileLimit).
      */
     minimumClientVersion?: number;
+    /**
+     * The oldest client release the server takes, as YYMMDDNN (26121801: 2026-12-18, patch 1), checked by the login
+     * server before any game session: a client whose release id is lower, or that sends none (every client from
+     * before release ids), gets the login reply "RuneScape has been updated" (docs/CLIENT-RELEASES.md). Unset: no
+     * check. Set, the cache build may also make a data file up to 256 MiB, as every client with a release id takes.
+     */
+    minimumClientRelease?: number;
     /** Where players get the current client, named in the update message. */
     clientDownload?: string;
 }

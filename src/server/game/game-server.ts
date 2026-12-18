@@ -94,7 +94,7 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         builtCacheDir,
         items: itemMap,
         registry: itemRegistry,
-        maxDataFile: dataFileLimit(serverConfig.minimumClientVersion),
+        maxDataFile: dataFileLimit(serverConfig.minimumClientVersion, serverConfig.minimumClientRelease),
         settings: `mods ${activeMods.map(mod => mod.namespace).join(', ') || '(none)'} and sequenceFormat '${serverConfig.sequenceFormat ?? '435'}'`,
         songs: songRegistry
             .added()

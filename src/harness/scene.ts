@@ -128,7 +128,6 @@ export class Scene {
     public static async create(options: SceneOptions): Promise<Scene> {
         const harness = await bootHarnessWorld({
             seed: options.seed,
-            log: options.log,
             dataDir: options.dataDir,
             builtCacheDir: options.builtCacheDir,
             modsDir: options.modsDir,

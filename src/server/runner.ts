@@ -3,10 +3,9 @@ import 'source-map-support/register';
 import { initErrorHandling } from '@engine/util/error-handling';
 import { activeWorld } from '@engine/world';
 import { logger } from '@runejs/common';
-import { launchLoginServer } from '@runejs/login-server';
-import { launchUpdateServer } from '@server/update/update-server';
 import { launchGameServer } from '@server/game/launch';
-import { redactLoginPasswords } from '@server/login-log';
+import { launchLoginServerFromConfigFile } from '@server/login/login-server';
+import { launchUpdateServer } from '@server/update/update-server';
 
 const shutdownEvents = [
     'SIGHUP',
@@ -66,8 +65,7 @@ process.on('uncaughtException', error => {
 if (type === 'game') {
     launchGameServer();
 } else if (type === 'login') {
-    redactLoginPasswords(logger);
-    launchLoginServer();
+    launchLoginServerFromConfigFile();
 } else if (type === 'update') {
     const { updateServer } = launchUpdateServer();
     // After `npm run cache:build`, a SIGHUP makes it serve the new build without a restart.

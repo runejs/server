@@ -311,8 +311,11 @@ describeWithCache('buildCache', () => {
             expect(dataFileLimit(undefined)).toBe(MAX_DATA_FILE);
             expect(dataFileLimit(4)).toBe(MAX_DATA_FILE);
             expect(dataFileLimit(5)).toBe(MAX_DATA_FILE_V5);
+            // Every client that sends a release id at login came after release 5
+            expect(dataFileLimit(undefined, 26121801)).toBe(MAX_DATA_FILE_V5);
+            expect(dataFileLimit(undefined, 0)).toBe(MAX_DATA_FILE);
             expect(() => build(4)).toThrow(
-                /more than the client takes \(52428800\)\. Release 5 and later take 268435456: set the server config's minimumClientVersion to 5/,
+                /more than the client takes \(52428800\)\. Release 5 and later take 268435456: set the server config's minimumClientRelease \(or minimumClientVersion to 5\)/,
             );
 
             const large = build(5);

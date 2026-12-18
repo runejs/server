@@ -150,10 +150,11 @@ export const LARGE_DATA_FILE_RELEASE = 5;
 
 /**
  * The largest data file a server may build: 256 MiB only when it admits release 5 and later alone
- * (minimumClientVersion), since any older client, the 435's own included, refuses more than 50 MiB.
+ * (minimumClientVersion), or only clients that send a release id at login, which all came after it
+ * (minimumClientRelease); any older client, the 435's own included, refuses more than 50 MiB.
  */
-export const dataFileLimit = (minimumClientVersion: number | undefined): number =>
-    (minimumClientVersion ?? 0) >= LARGE_DATA_FILE_RELEASE ? MAX_DATA_FILE_V5 : MAX_DATA_FILE;
+export const dataFileLimit = (minimumClientVersion: number | undefined, minimumClientRelease?: number): number =>
+    (minimumClientVersion ?? 0) >= LARGE_DATA_FILE_RELEASE || (minimumClientRelease ?? 0) > 0 ? MAX_DATA_FILE_V5 : MAX_DATA_FILE;
 export const BUILD_STAMP_FILE = 'built.json';
 const MAX_GROUP_VERSION = 0xffff;
 const CACHE_FILE = /^main_file_cache\.(dat2|idx\d+)$/;
@@ -573,7 +574,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         throw new Error(
             `The built cache's data file would be ${store.dataSize} bytes, more than the client takes (${maxDataFile}).` +
                 (maxDataFile < MAX_DATA_FILE_V5
-                    ? ` Release ${LARGE_DATA_FILE_RELEASE} and later take ${MAX_DATA_FILE_V5}: set the server config's minimumClientVersion to ${LARGE_DATA_FILE_RELEASE} with that release.`
+                    ? ` Release ${LARGE_DATA_FILE_RELEASE} and later take ${MAX_DATA_FILE_V5}: set the server config's minimumClientRelease (or minimumClientVersion to ${LARGE_DATA_FILE_RELEASE}) with such a release.`
                     : ''),
         );
     }
