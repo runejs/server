@@ -15,8 +15,8 @@ import { TaskScheduler } from '@engine/task/task-scheduler';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Npc } from '@engine/world/actor/npc';
-import { turnClock } from '@engine/world/actor/tick-queue';
 import { Player } from '@engine/world/actor/player/player';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { ExamineCache } from '@engine/world/config/examine-data';
 import { parseScenerySpawns } from '@engine/world/config/scenery-spawns';
 import { TravelLocations } from '@engine/world/config/travel-locations';
@@ -49,6 +49,25 @@ const DEFAULT_NPC_RESPAWN_TICKS = 25;
  * queue has drained however deep the chains were.
  */
 const settled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
+
+/** How near a player an NPC must be, in tiles at least, to take its turn when it has nothing to do but wander. */
+export const WATCH_DISTANCE = 32;
+const BLOCK_SHIFT = 5; // blocks of 32 tiles
+
+const blockOf = (position: { x: number; y: number }): number => ((position.x >> BLOCK_SHIFT) << 16) | (position.y >> BLOCK_SHIFT);
+
+/** The blocks within WATCH_DISTANCE of any player, on any level: an NPC in one of them takes its turn. */
+const watchedBlocks = (players: { position: { x: number; y: number } }[]): Set<number> => {
+    const blocks = new Set<number>();
+    for (const { position } of players) {
+        for (let x = (position.x - WATCH_DISTANCE) >> BLOCK_SHIFT; x <= (position.x + WATCH_DISTANCE) >> BLOCK_SHIFT; x++) {
+            for (let y = (position.y - WATCH_DISTANCE) >> BLOCK_SHIFT; y <= (position.y + WATCH_DISTANCE) >> BLOCK_SHIFT; y++) {
+                blocks.add((x << 16) | y);
+            }
+        }
+    }
+    return blocks;
+};
 
 export class World {
     public static readonly MAX_PLAYERS = 1600;
@@ -588,7 +607,23 @@ export class World {
         const activePlayers: Player[] = this.playerList.filter(player => player !== null);
 
         if (activePlayers.length !== 0) {
-            const activeNpcs: Npc[] = this.npcList.filter(npc => npc !== null);
+            // An NPC nobody is near, with nothing to do but wander, skips its turn: thousands of them across the map
+            // would otherwise cost every tick. It takes its turns again once a player comes near.
+            const watched = watchedBlocks(activePlayers);
+            const activeNpcs: Npc[] = [];
+            const pausedNpcs: Npc[] = [];
+            for (const npc of this.npcList) {
+                if (npc) {
+                    // Paused and not woken since: still nothing to do. Only the others are asked again.
+                    if (!watched.has(blockOf(npc.position)) && (npc.paused || npc.mayPause)) {
+                        npc.paused = true;
+                        pausedNpcs.push(npc);
+                    } else {
+                        npc.paused = false;
+                        activeNpcs.push(npc);
+                    }
+                }
+            }
 
             // The game's order, and the one that decides when a hit lands: every NPC takes its turn, then every
             // player. An NPC's hit on a player goes on the player's queue and lands in the same tick; a player's
@@ -610,6 +645,12 @@ export class World {
 
             await Promise.all(activePlayers.map(async player => player.update()));
             await Promise.all([...activePlayers.map(async player => player.reset()), ...activeNpcs.map(async npc => npc.reset())]);
+            // A paused NPC something marked for an update anyway (a world event): cleared, so no one later sees it late
+            for (const npc of pausedNpcs) {
+                if (npc.updateFlags.updateBlockRequired || npc.metadata.teleporting) {
+                    await npc.reset();
+                }
+            }
         }
 
         this._currentTick++;

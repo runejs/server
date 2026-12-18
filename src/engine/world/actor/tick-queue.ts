@@ -47,6 +47,13 @@ export interface RequestTickOptions {
      * @default QueueType.NORMAL
      */
     type?: QueueType;
+
+    /**
+     * Work that may wait while nobody is near to see it (an NPC's wandering, its search for someone to attack): an NPC
+     * whose queue holds nothing else may skip its turn (Npc.mayPause). A function is asked each time: work that may
+     * wait only while something holds (a regeneration timer, while there is nothing to restore).
+     */
+    pausable?: boolean | (() => boolean);
 }
 
 /**
@@ -68,6 +75,9 @@ export interface TickTask {
 
     /** Set once the task's promise has been rejected, so it can be dropped from the queue */
     rejected?: boolean;
+
+    /** Work that may wait while nobody is near (RequestTickOptions.pausable) */
+    pausable?: boolean | (() => boolean);
 }
 
 /**
@@ -156,7 +166,7 @@ export class TickQueue {
      * ```
      */
     public async requestTicks(options: RequestTickOptions): Promise<void> {
-        const { ticks, type = QueueType.NORMAL } = options;
+        const { ticks, type = QueueType.NORMAL, pausable = false } = options;
 
         // Handle STRONG tasks entering queue
         if (type === QueueType.STRONG) {
@@ -192,9 +202,13 @@ export class TickQueue {
             reject: rejectFunc!,
             type,
             startTick: this.startTickForRequest(),
+            pausable,
         };
 
         this.tasks.push(task);
+        if (pausable !== true) {
+            this.actor.wake();
+        }
         return promise;
     }
 
@@ -257,6 +271,11 @@ export class TickQueue {
      * as the game's queue delays do: the queue's counter has not yet moved for it, so it starts one on. Anything
      * else counts from the counter as it stands, input between ticks included.
      */
+    /** Whether everything queued may wait while nobody is near (RequestTickOptions.pausable), or nothing is. */
+    public get onlyPausable(): boolean {
+        return this.tasks.every(task => task.rejected || (typeof task.pausable === 'function' ? task.pausable() : task.pausable));
+    }
+
     private startTickForRequest(): number {
         const turnStillToCome = turnClock.inProgress && this.lastTurn !== turnClock.tick;
         return turnStillToCome ? this.currentTick + 1 : this.currentTick;

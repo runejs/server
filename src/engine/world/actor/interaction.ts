@@ -159,6 +159,7 @@ export class Interaction {
      * Makes this the actor's interaction, replacing any other, and starts them walking towards it.
      */
     public start(request: InteractionRequest): void {
+        this.actor.wake();
         this.current = {
             distance: 1,
             arriveDelay: true,

@@ -171,6 +171,30 @@ export class Npc extends Actor {
         return this.npcSpawn.scripted;
     }
 
+    /**
+     * Whether the NPC may skip its turn while no player is near (World.worldTick): one of the map's own NPCs, in the
+     * open world (the global instance), doing nothing but wander. Anything else keeps its turn wherever it is: a
+     * scripted NPC (a cast member, a cutscene's actor, one a script placed), one in a private instance, one in a fight
+     * or a conversation, one delayed, or one with any other work queued (dying, a respawn, a script waiting on a
+     * tick).
+     */
+    /** Whether the NPC skipped its last turn (World.worldTick), and nothing has woken it since. */
+    public paused = false;
+
+    public wake(): void {
+        this.paused = false;
+    }
+
+    public get mayPause(): boolean {
+        return (
+            !this.scripted &&
+            this.instanceId === activeWorld.globalInstance.instanceId &&
+            !this.interaction.active &&
+            !this.delayManager.isDelayed() &&
+            this.tickQueue.onlyPausable
+        );
+    }
+
     /** Claims the NPC for content, as a dynamic quest does its cast: it stays where it is put from now on. */
     public markScripted(): void {
         this.npcSpawn.scripted = true;
