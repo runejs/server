@@ -13,8 +13,10 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import { objectStillThere } from '@engine/world/map/object-presence';
 import { checkForGemBoost } from '@engine/world/skill-util/glory-boost';
 import { rollGemType } from '@engine/world/skill-util/harvest-roll';
+import { statRandom } from '@engine/world/skill-util/stat-random';
 import type { LandscapeObject } from '@runejs/filestore';
 import { canMine } from './chance';
+import { type Rock, pluginRockFor, pluginRockIds } from './rocks';
 
 /**
  * One swing of the pickaxe every three ticks.
@@ -64,7 +66,8 @@ const oreName = (ore: IHarvestable): string => {
  * Swing after swing, three ticks apart, until the inventory fills, the rock is mined out, or something
  * interrupts the player. Every swing rolls for ore.
  */
-const mine = async (player: Player, rock: LandscapeObject, ore: IHarvestable, tool: HarvestTool): Promise<void> => {
+const mine = async (player: Player, rock: LandscapeObject, ore: IHarvestable | Rock, tool: HarvestTool): Promise<void> => {
+    const own = 'odds' in ore ? ore : null;
     const targetName = oreName(ore);
 
     while (objectStillThere(player, rock)) {
@@ -87,18 +90,23 @@ const mine = async (player: Player, rock: LandscapeObject, ore: IHarvestable, to
         player.playSound(soundIds.pickaxeSwing, 7, 0);
         player.playAnimation(tool.animation);
 
-        if (canMine({ ...ore, baseChance: gemMiningChance(player, rock, ore) }, toolLevelFor(tool), player.skills.mining.level)) {
-            if (randomBetween(1, checkForGemBoost(player)) === 1) {
+        const level = player.skills.mining.level;
+        const success = own
+            ? statRandom(level, own.odds[0], own.odds[1])
+            : canMine({ ...ore, baseChance: gemMiningChance(player, rock, ore) }, toolLevelFor(tool), level);
+        if (success) {
+            if (!own?.noGems && randomBetween(1, checkForGemBoost(player)) === 1) {
                 player.sendMessage(colorText('You found a rare gem.', colors.red));
                 player.giveItem(rollGemType());
             } else {
-                player.sendMessage(`You manage to mine some ${targetName}.`);
-                player.giveItem(typeof ore.items === 'string' ? ore.items : selectWeightedItem(ore.items));
+                player.sendMessage(own?.message ?? `You manage to mine some ${targetName}.`);
+                const better = own?.better && level >= own.better.level ? own.better.items : null;
+                player.giveItem(better ?? (typeof ore.items === 'string' ? ore.items : selectWeightedItem(ore.items)));
             }
 
             player.skills.addExp(Skill.MINING, ore.experience);
 
-            if (randomBetween(0, 100) <= ore.break) {
+            if (!own?.permanent && randomBetween(0, 100) <= ore.break) {
                 player.playSound(soundIds.oreDepeleted);
                 const replacement = ore.objects.get(rock.objectId);
                 if (replacement) {
@@ -125,7 +133,7 @@ const FIRST_SWING_DELAY_TICKS = 1;
 
 const action: objectInteractionActionHandler = async details => {
     const { player, object: rock, position } = details;
-    const ore = getOreFromRock(rock.objectId);
+    const ore = pluginRockFor(rock.objectId) ?? getOreFromRock(rock.objectId);
 
     if (!ore) {
         player.sendMessage('There is current no ore available in this rock.');
@@ -162,7 +170,7 @@ export default {
         {
             type: 'object_interaction',
             options: ['mine'],
-            objectIds: getAllOreIds(),
+            objectIds: [...getAllOreIds(), ...pluginRockIds()],
             walkTo: true,
             handler: action,
         },
