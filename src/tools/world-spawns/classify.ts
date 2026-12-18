@@ -72,6 +72,32 @@ export const GONE_BY_2006: readonly { id: number; square: string; source: string
 ];
 
 /**
+ * 2004scape placements the game had moved by 2006-07, each with where it went and the source: placed there instead
+ * (an NPC by its 2004scape id, from the tile 2004scape gives it).
+ */
+export const MOVED_BY_2006: readonly {
+    id: number;
+    from: { x: number; y: number; level: number };
+    to: { x: number; y: number; level: number };
+    source: string;
+}[] = [
+    {
+        id: 458,
+        from: { x: 3235, y: 3153, level: 0 },
+        to: { x: 3147, y: 3175, level: 0 },
+        source: "The Restless Ghost, reworked 22 May 2006: Father Urhney's shack is in the west of Lumbridge Swamp (the 435 map's door 15056 at 3147,3172; OSRS wiki); 2004scape's spot is the swamp mine's rocks",
+    },
+];
+
+/** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
+export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(placement: P): P & { movedBy?: string } => {
+    const move = MOVED_BY_2006.find(
+        ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
+    );
+    return move ? { ...placement, ...move.to, movedBy: move.source } : placement;
+};
+
+/**
  * Areas whose placements wait on a decision about the content there: left out, saying why, until it is made.
  */
 export const HELD: readonly { from: { x: number; y: number }; to: { x: number; y: number }; reason: string }[] = [

@@ -10,7 +10,17 @@ import { Position } from '@engine/world/position';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { RENAMED, read2004scapeNpcs, readPack } from '../npc-combat-import';
-import { DUPLICATE_DISTANCE, type Exclusion, GONE_BY_2006, HELD, type IdClass, classifyId, exclusionOf, wanderOf } from './classify';
+import {
+    DUPLICATE_DISTANCE,
+    type Exclusion,
+    GONE_BY_2006,
+    HELD,
+    type IdClass,
+    classifyId,
+    exclusionOf,
+    placedBy2006,
+    wanderOf,
+} from './classify';
 import { type Placement, readPlacements } from './placements';
 
 /**
@@ -111,7 +121,10 @@ const main = async (): Promise<void> => {
     const definitions2004 = read2004scapeNpcs(source);
     const models2004 = readPack(join(source, 'pack', 'model.pack'));
     const cache435 = new Map([...Js5Store.open(sourceCacheDir).groupFiles(2, 9)].map(([id, file]) => [id, decodeNpcFile(id, file)]));
-    const placements = readPlacements(source);
+    // Where the game had them by 2006: a moved placement goes to its new tile and square, and is checked there
+    const placements = readPlacements(source)
+        .map(placedBy2006)
+        .map(placement => (placement.movedBy ? { ...placement, square: `${placement.x >> 6}_${placement.y >> 6}` } : placement));
     const placementsOfType = new Map<number, number>();
     for (const { id } of placements) {
         placementsOfType.set(id, (placementsOfType.get(id) ?? 0) + 1);
@@ -266,6 +279,10 @@ const reviewReport = (rows: Row[], summary: string): string => {
     const renamed = rows.filter(row => !row.exclusion && row.idClass === 'renamed');
     if (renamed.length) {
         groups.set('imported, renamed by 2006: the same models, or a reviewed rename', renamed);
+    }
+    const moved = rows.filter(row => !row.exclusion && (row.placement as { movedBy?: string }).movedBy);
+    if (moved.length) {
+        groups.set('imported where the game had moved them by 2006 (MOVED_BY_2006, each with its source)', moved);
     }
     const transforming = rows.filter(row => !row.exclusion && row.idClass === 'transforms');
     if (transforming.length) {

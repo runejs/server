@@ -1,4 +1,4 @@
-import { classifyId, exclusionOf, wanderOf } from './classify';
+import { classifyId, exclusionOf, placedBy2006, wanderOf } from './classify';
 import { parseNpcSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
@@ -80,5 +80,14 @@ describe("an NPC's wander range", () => {
         expect(wanderOf({})).toBe(5);
         expect(wanderOf({ moverestrict: 'nomove' })).toBe(0);
         expect(wanderOf({ moverestrict: 'nomove', wanderrange: '3' })).toBe(0);
+    });
+});
+
+describe('a placement the game moved by 2006', () => {
+    it('goes where the game had it, saying which source says so; any other stays', () => {
+        const urhney = placedBy2006({ id: 458, x: 3235, y: 3153, level: 0 });
+        expect(urhney).toMatchObject({ x: 3147, y: 3175, level: 0 });
+        expect(urhney.movedBy).toMatch(/Restless Ghost/);
+        expect(placedBy2006({ id: 458, x: 3000, y: 3000, level: 0 })).toEqual({ id: 458, x: 3000, y: 3000, level: 0 });
     });
 });
