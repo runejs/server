@@ -78,3 +78,29 @@ describe('a lesser demon', () => {
         expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
     });
 });
+
+/**
+ * An NPC from after 2004, given its combat from the OSRS wiki by `npm run npcs:combat-osrs`: an ice troll, with the
+ * troll's own fighting animations (2004scape's trolls stand and walk as it does), sets upon a player beside it.
+ */
+describe('an ice troll', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 137 });
+        scene.placePlayer({ at: AT, skills: { attack: 40, strength: 40, defence: 40, hitpoints: 99 } });
+        await scene.spawnNpc('rs:ice_troll', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.advance(15)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('comes for a player beside it, swinging as a troll', () => {
+        expect(npcAnimations(seen)).toContain(284);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+    });
+});

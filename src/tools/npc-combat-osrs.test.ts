@@ -1,0 +1,105 @@
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
+import { type MonsterRow, importOsrsCombat } from './npc-combat-osrs';
+
+/**
+ * The OSRS wiki combat import on a small world: matched by name and level, refused where the wiki is ambiguous or the
+ * NPC is not melee, and looks borrowed from 2004scape NPCs that stand and walk alike, or a human's defaults.
+ */
+describe('npcs:combat-osrs', () => {
+    let dir: string;
+    const paths = () => ({
+        source: join(dir, 'src'),
+        soundNames: join(dir, 'sounds.txt'),
+        npcsDir: join(dir, 'npcs'),
+        npcRegistry: join(dir, 'npc-registry.json'),
+    });
+    const npc = (name: string, level: number, stand: number, walk: number) => ({
+        cache: { name, combat_level: level, options: [null, 'Attack', null, null, null], animations: { stand, walk } },
+    });
+    const row = (name: string, level: number, extra: Partial<MonsterRow> = {}): MonsterRow => ({
+        name,
+        id: ['1'],
+        combat_level: level,
+        hitpoints: 80,
+        attack_level: 140,
+        strength_level: 120,
+        defence_level: 80,
+        attack_speed: 4,
+        attack_style: ['Crush'],
+        is_aggressive: 'Yes',
+        ...extra,
+    });
+    const written = () => JSON.parse(readFileSync(join(dir, 'npcs', 'imported', 'a.json'), 'utf8'));
+
+    beforeEach(() => {
+        dir = mkdtempSync(join(tmpdir(), 'npc-osrs-'));
+        mkdirSync(join(dir, 'src', 'pack'), { recursive: true });
+        mkdirSync(join(dir, 'src', 'scripts'), { recursive: true });
+        mkdirSync(join(dir, 'npcs', 'imported'), { recursive: true });
+        writeFileSync(join(dir, 'src', 'pack', 'npc.pack'), '1=troll\n');
+        writeFileSync(
+            join(dir, 'src', 'pack', 'seq.pack'),
+            '284=troll_attack\n285=troll_block\n287=troll_death\n290=troll_ready\n291=troll_walk\n808=human_ready\n422=human_unarmedpunch\n424=human_unarmed_def\n836=human_death\n',
+        );
+        writeFileSync(
+            join(dir, 'src', 'scripts', 'all.npc'),
+            '[troll]\nname=Troll\nhitpoints=40\nreadyanim=troll_ready\nwalkanim=troll_walk\nparam=attack_anim,troll_attack\nparam=defend_anim,troll_block\nparam=death_anim,troll_death\n',
+        );
+        writeFileSync(join(dir, 'sounds.txt'), '2566\tunarmed_punch\n506\thuman_hit4\n505\thuman_death\n');
+        writeFileSync(
+            join(dir, 'npc-registry.json'),
+            JSON.stringify({ ids: { 'rs:troll': 1, 'rs:ice_troll': 10, 'rs:guard': 11, 'rs:man': 12, 'rs:archer': 13, 'rs:beast': 14 } }),
+        );
+        writeFileSync(
+            join(dir, 'npcs', 'imported', 'a.json'),
+            JSON.stringify({
+                'rs:troll': npc('Troll', 40, 290, 291),
+                'rs:ice_troll': npc('Ice troll', 124, 290, 291),
+                'rs:guard': npc('Guard', 21, 808, 819),
+                'rs:man': npc('Man', 24, 808, 819),
+                'rs:archer': npc('Archer', 42, 808, 819),
+                'rs:beast': npc('Beast', 50, 5000, 5001),
+            }),
+        );
+    });
+
+    const monsters = [
+        row('Ice troll', 124),
+        row('Guard', 21, { attack_style: ['Stab'], is_aggressive: 'No' }),
+        row('Man', 24),
+        row('Man', 24, { hitpoints: 7 }),
+        row('Archer', 42, { attack_style: ['Ranged'] }),
+        row('Beast', 50),
+    ];
+
+    it("gives a later NPC the wiki's fight, and the looks of the 2004scape NPCs it stands and walks as", () => {
+        const report = importOsrsCombat(paths(), monsters, { write: true, hand: false });
+        expect(report.written).toEqual(['rs:ice_troll', 'rs:guard']);
+        const { cache, ...troll } = written()['rs:ice_troll'];
+        expect(troll).toMatchObject({
+            skills: { hitpoints: 80, attack: 140, strength: 120, defence: 80 },
+            offensive_stats: { speed: 4 },
+            animations: { attack: 284, defend: 285, death: 287 },
+            combat: { type: 'melee', attack_type: 'crush', aggressive: true, aggression_radius: 1 },
+        });
+    });
+
+    it("gives a human with no kin 2004scape's human defaults", () => {
+        importOsrsCombat(paths(), monsters, { write: true, hand: false });
+        const guard = written()['rs:guard'];
+        expect(guard.animations).toEqual({ attack: 422, defend: 424, death: 836 });
+        expect(guard.combat.sounds).toEqual({ attack: 2566, defend: 506, death: 505 });
+        expect(guard.combat.aggressive).toBeUndefined();
+    });
+
+    it("leaves 2004scape's own NPCs, the ambiguous, the ranged and those it cannot show fighting", () => {
+        const report = importOsrsCombat(paths(), monsters, { write: true, hand: false });
+        expect(report.ambiguous).toEqual(['rs:man (Man 24)']);
+        expect(report.notMelee).toEqual(['rs:archer (Archer 42: ranged)']);
+        expect(report.noAnimations).toEqual(['rs:beast']);
+        expect(written()['rs:troll'].combat).toBeUndefined();
+        expect(written()['rs:beast'].combat).toBeUndefined();
+    });
+});

@@ -1147,6 +1147,41 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 12698], [43072, 3660], [61, 2229], [11200, 2349]]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 17,
+            "strength": 18,
+            "defence": 13,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 9,
+            "strength": 7
+        },
+        "defensive_stats": {
+            "stab": 24,
+            "slash": 14,
+            "crush": 19,
+            "magic": 4
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:olivia:2572": {
@@ -3137,6 +3172,41 @@
             },
             "options": ["Talk-to", "Attack", "Pickpocket", null, null],
             "colours": [[8741, 5305], [25238, 40094], [6798, 5027], [8078, 40099], [43072, 4550]]
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 7,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": -21,
+            "slash": -21,
+            "crush": -21,
+            "magic": -21
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:anja": {
@@ -3154,6 +3224,41 @@
             },
             "options": ["Talk-to", "Attack", "Pickpocket", null, null],
             "colours": [[8741, 322], [25238, 5532], [6798, 8099], [43072, 4550]]
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 7,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": -21,
+            "slash": -21,
+            "crush": -21,
+            "magic": -21
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:hobgoblin:2685": {
@@ -3295,6 +3400,41 @@
             },
             "options": [null, "Attack", null, null, null],
             "ambient": 30
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 6,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -47,
+            "strength": -42
+        },
+        "defensive_stats": {
+            "stab": -42,
+            "slash": -42,
+            "crush": -42,
+            "magic": -42
+        },
+        "animations": {
+            "attack": 55,
+            "defend": 56,
+            "death": 57
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 355,
+                "defend": 357,
+                "death": 356
+            }
         }
     },
     "rs:seagull:2694": {
@@ -3310,6 +3450,41 @@
             "scale_x": 170,
             "scale_y": 170,
             "ambient": 30
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -47,
+            "strength": -42
+        },
+        "defensive_stats": {
+            "stab": -42,
+            "slash": -42,
+            "crush": -42,
+            "magic": -42
+        },
+        "animations": {
+            "attack": 55,
+            "defend": 56,
+            "death": 57
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 355,
+                "defend": 357,
+                "death": 356
+            }
         }
     },
     "rs:pirate:2695": {
@@ -4708,6 +4883,42 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[70, 24], [5532, 10508], [41, 10508], [61, 24], [57, 24]],
             "render_priority": true
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 42,
+            "attack": 25,
+            "strength": 25,
+            "defence": 25,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 18,
+            "strength": 16
+        },
+        "defensive_stats": {
+            "stab": 73,
+            "slash": 76,
+            "crush": 70,
+            "magic": -11
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:black_knight:2778": {
@@ -5070,6 +5281,42 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[8722, 10526], [6482, 5190], [7073, 8596], [61, 41]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 48,
+            "attack": 58,
+            "strength": 55,
+            "defence": 48,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 22,
+            "strength": 20
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 448,
+                "defend": 451,
+                "death": 450
+            }
         }
     },
     "rs:coach": {
@@ -5819,6 +6066,42 @@
             "options": ["Talk-to", "Attack", "Intimidate", null, null],
             "colours": [[8741, 34462], [28318, 3879], [25238, 10266], [4550, 12473], [7281, 21580], [6798, 13072]],
             "scale_y": 123
+        },
+        "killable": true,
+        "respawn_time": 37,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 45,
+            "strength": 50,
+            "defence": 50,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "undead": true,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:zombie_swab:2844": {
@@ -5839,6 +6122,42 @@
             "colours": [[8741, 33676], [28318, 530], [25238, 10398], [4550, 12473], [7281, 21580], [6798, 13072]],
             "scale_x": 138,
             "scale_y": 120
+        },
+        "killable": true,
+        "respawn_time": 37,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 45,
+            "strength": 50,
+            "defence": 50,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "undead": true,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:zombie_swab:2845": {
@@ -5859,6 +6178,42 @@
             "colours": [[6443, 31630], [43072, 12473], [25238, 10398], [4550, 12473], [7281, 21580], [6798, 13194]],
             "scale_x": 129,
             "scale_y": 126
+        },
+        "killable": true,
+        "respawn_time": 37,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 45,
+            "strength": 50,
+            "defence": 50,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "undead": true,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:zombie_swab:2846": {
@@ -5879,6 +6234,42 @@
             "colours": [[8741, 28830], [43072, 12473], [11162, 10398], [4550, 12473], [39145, 21580], [6798, 13194]],
             "scale_x": 129,
             "scale_y": 126
+        },
+        "killable": true,
+        "respawn_time": 37,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 45,
+            "strength": 50,
+            "defence": 50,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "undead": true,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:zombie_swab:2847": {
@@ -5899,6 +6290,42 @@
             "colours": [[8741, 28830], [43072, 12473], [11162, 10398], [4550, 12473], [39145, 21580], [6798, 13194]],
             "scale_x": 145,
             "scale_y": 111
+        },
+        "killable": true,
+        "respawn_time": 37,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 45,
+            "strength": 50,
+            "defence": 50,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "undead": true,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:zombie_swab:2848": {
@@ -5919,6 +6346,42 @@
             "colours": [[8741, 29991], [4626, 27144], [7281, 10398], [4550, 12473], [25238, 35908], [6798, 18314]],
             "scale_x": 122,
             "scale_y": 123
+        },
+        "killable": true,
+        "respawn_time": 37,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 45,
+            "strength": 50,
+            "defence": 50,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "undead": true,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:evil_spirit": {
@@ -5947,6 +6410,41 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 200,
             "scale_y": 200
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 60,
+            "strength": 30,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 20,
+            "slash": 15,
+            "crush": 10,
+            "magic": 15
+        },
+        "animations": {
+            "attack": 143,
+            "defend": 144,
+            "death": 146
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 537,
+                "defend": 539,
+                "death": 538
+            }
         }
     },
     "rs:brewer": {

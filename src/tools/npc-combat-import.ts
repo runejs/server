@@ -20,7 +20,7 @@ import { join, relative } from 'path';
  */
 
 type Props = Record<string, string>;
-interface Definition {
+export interface Definition {
     debugName: string;
     props: Props;
     params: Props;
@@ -37,14 +37,14 @@ export interface CombatImportReport {
     unmappedItems: string[];
 }
 
-const walk = (dir: string, suffix: string): string[] =>
+export const walk = (dir: string, suffix: string): string[] =>
     readdirSync(dir).flatMap(name => {
         const path = join(dir, name);
         return statSync(path).isDirectory() ? walk(path, suffix) : path.endsWith(suffix) ? [path] : [];
     });
 
 /** A `.pack` file's `id=name` lines, by name. */
-const readPack = (path: string): Map<string, number> =>
+export const readPack = (path: string): Map<string, number> =>
     new Map(
         readFileSync(path, 'utf8')
             .split('\n')
