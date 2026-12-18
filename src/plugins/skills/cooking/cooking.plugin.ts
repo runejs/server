@@ -149,8 +149,8 @@ export default {
     hooks: [
         {
             type: 'item_on_object',
-            objectIds: cookingSourceIds(),
-            itemIds: cookableKeys().map(key => gameId(key)),
+            objectIds: cookingSourceIds().map(id => `rs:object/${id}`),
+            itemIds: cookableKeys(),
             walkTo: true,
             handler: useOnSource,
         },
