@@ -218,6 +218,6 @@ export const tutorialStageHandler: TutorialStageHandler = {
             activeWorld.findNpcsByKey('rs:goblin', player.instance.instanceId)[0].playAnimation(goblinAnim);
         }
 
-        player.playSound(soundIds.npc.human.maleDefence, 5);
+        player.playSound(soundIds.npc.human.maleDefence);
     },
 };

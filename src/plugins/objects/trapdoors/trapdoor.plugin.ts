@@ -60,7 +60,7 @@ const open: objectInteractionActionHandler = async ({ player, object, cacheOrigi
         return;
     }
     player.sendMessage('The trapdoor opens...');
-    player.playSound(soundIds.openDoor, 7);
+    player.playSound(soundIds.openDoor);
     const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: objectNumber(TRAPDOOR_OPEN)! } };
     opened.set(key, trapdoor);
     instance.hideGameObject(object);
@@ -74,7 +74,7 @@ const open: objectInteractionActionHandler = async ({ player, object, cacheOrigi
 
 const close: objectInteractionActionHandler = ({ player, object }) => {
     player.sendMessage('You close the trapdoor.');
-    player.playSound(soundIds.closeDoor, 7);
+    player.playSound(soundIds.closeDoor);
     shut(player.instance, keyOf(player.instance, object));
 };
 

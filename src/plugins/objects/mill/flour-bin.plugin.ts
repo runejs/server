@@ -16,7 +16,7 @@ function flourBin(details: { objectConfig: ObjectConfig; player: Player }): void
         player.sendMessage(`first.`);
     } else {
         if (player.hasItemInInventory(gameId('rs:pot'))) {
-            player.playSound(soundIds.potContentModified, 7);
+            player.playSound(soundIds.potContentModified);
             player.removeFirstItem(gameId('rs:pot'));
             player.giveItem(gameId('rs:pot_of_flour'));
             details.player.savedMetadata['mill-flour'] -= 1;

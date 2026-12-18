@@ -84,7 +84,7 @@ const mine = async (player: Player, rock: LandscapeObject, ore: IHarvestable, to
             break;
         }
 
-        player.playSound(soundIds.pickaxeSwing, 7, 0);
+        player.playSound(soundIds.pickaxeSwing);
         player.playAnimation(tool.animation);
 
         if (canMine({ ...ore, baseChance: gemMiningChance(player, rock, ore) }, toolLevelFor(tool), player.skills.mining.level)) {
@@ -129,7 +129,7 @@ const action: objectInteractionActionHandler = async details => {
 
     if (!ore) {
         player.sendMessage('There is current no ore available in this rock.');
-        player.playSound(soundIds.oreEmpty, 7, 0);
+        player.playSound(soundIds.oreEmpty);
         return;
     }
 
