@@ -7,14 +7,24 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * NPCs given 2004scape's loot by `npm run npcs:drops-2004scape`, killed ten times each by a player with a seeded
- * roll: everything that lands is something the NPC's table can give (its own drops, or a shared table's it names, as
- * the herb or gem table), and the kills give more than the drops that always come. Before the import these NPCs
- * dropped their bones and nothing else.
+ * NPCs given their loot by the drop imports, killed ten times each by a player with a seeded roll: 2004scape's read
+ * from its drop scripts (`npm run npcs:drops-2004scape`: a goblin, hill giant, lesser demon, blue dragon and dark
+ * wizard), one copied from its 2004scape twin of the same name and level (a later goblin), and the OSRS wiki's for an
+ * NPC 2004scape does not have (`npm run npcs:drops-osrs`: a Skeletal Wyvern). Everything that lands is something the
+ * NPC's table can give (its own drops, or a shared table's it names, as the herb or gem table), and the kills give
+ * more than the drops that always come. Before the imports these NPCs dropped their bones and nothing else.
  */
 const AT = { x: 3222, y: 3218 };
 const KILLS = 10;
-const SAMPLE = ['rs:goblin', 'rs:hill_giant', 'rs:lesser_demon', 'rs:blue_dragon', 'rs:dark_wizard:0'];
+const SAMPLE = [
+    'rs:goblin',
+    'rs:hill_giant',
+    'rs:lesser_demon',
+    'rs:blue_dragon',
+    'rs:dark_wizard:0',
+    'rs:goblin:1769',
+    'rs:skeletal_wyvern',
+];
 
 /** The items a table can give, through the shared tables it names. */
 const itemsOf = (drops: DropTable[], seen = new Set<string>()): Set<number> => {
@@ -30,7 +40,7 @@ const itemsOf = (drops: DropTable[], seen = new Set<string>()): Set<number> => {
     return items;
 };
 
-describe('NPCs with 2004scape loot', () => {
+describe('NPCs with imported loot', () => {
     let scene: Scene;
     let time: Lockstep;
     const landed = new Map<string, number[][]>();

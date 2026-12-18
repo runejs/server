@@ -2018,8 +2018,111 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "frequency": "22/128",
+                "amount": 2,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "2/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "2/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "23/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "38/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
     },
     "rs:woman:25": {
         "cache": {
@@ -2073,8 +2176,111 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "frequency": "22/128",
+                "amount": 2,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "2/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "2/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "23/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "38/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
     },
     "rs:archer": {
         "cache": {
@@ -2277,7 +2483,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Watchman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 33; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:soldier": {
         "cache": {
@@ -2546,7 +2753,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Shipyard worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:shipyard_worker:39": {
         "cache": {
@@ -2601,7 +2809,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Shipyard worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:shark": {
         "cache": {
@@ -2918,8 +3127,279 @@
                 "itemKey": "rs:bones_dragon",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:black_dragonhide",
+                "frequency": "always",
+                "amount": 2
+            },
+            {
+                "itemKey": "rs:rune_longsword",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_platebody",
+                "frequency": "9/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_kiteshield",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_med_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "5/128",
+                "amount": 300,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "10/128",
+                "amount": 300,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "10/128",
+                "amount": 690,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bolt",
+                "frequency": "10/128",
+                "amount": 10,
+                "amountMax": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "5/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "5/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:yew_logs:noted",
+                "frequency": "10/128",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamantite_bar",
+                "frequency": "5/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:gold_ore:noted",
+                "frequency": "2/128",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:amulet_of_power",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_limbs",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shark",
+                "frequency": "4/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/97.52",
+                "amount": 3000,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/157.54",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/100.36",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/100.36",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/315.08",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/630.15",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bar",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/682.67",
+                "amount": 67,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_2h_sword",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_battleaxe",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/1024",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/1024",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "1/1024",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "1/1024",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_javelin",
+                "frequency": "1/1024",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_sq_shield",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragonstone",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore:noted",
+                "frequency": "1/1024",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1680.41",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2520.62",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_kiteshield",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_med_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/2126.93",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/5041.23",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/4253.86",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/5671.81",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kbd_heads",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"King Black Dragon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 276; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Dragon pickaxe, Dragon arrowtips, Dragon dart tip, Dragon javelin tips, Key (elite), Brimstone key, Prince Black Dragon, Draconic visage"
     },
     "rs:baby_dragon": {
         "extends": "rs:baby_dragon_base",
@@ -3471,7 +3951,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Shadow spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 52; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
     },
     "rs:giant_spider": {
         "cache": {
@@ -3519,7 +4001,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Giant spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
     },
     "rs:giant_spider:60": {
         "cache": {
@@ -3562,7 +4046,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Giant spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
     },
     "rs:spider": {
         "cache": {
@@ -3606,7 +4092,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
     },
     "rs:jungle_spider": {
         "cache": {
@@ -3656,7 +4144,15 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:spider_carcass",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Jungle spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:deadly_red_spider": {
         "cache": {
@@ -3705,7 +4201,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Deadly red spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 34; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
     },
     "rs:ice_spider": {
         "cache": {
@@ -3856,7 +4354,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome:67": {
         "cache": {
@@ -3912,7 +4411,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome:68": {
         "cache": {
@@ -3968,7 +4468,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:lizard_man": {
         "cache": {
@@ -4733,7 +5234,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Summoned Zombie\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:giant_bat": {
         "cache": {
@@ -4787,8 +5289,14 @@
                 "itemKey": "rs:bones_bat",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:giant_bat_wing",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Giant bat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
     },
     "rs:death_wing": {
         "cache": {
@@ -4831,13 +5339,8 @@
                 "death": 293
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ]
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Death wing\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:camel": {
         "cache": {
@@ -6361,8 +6864,14 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:wolf_bone",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
     },
     "rs:white_wolf": {
         "cache": {
@@ -6411,8 +6920,14 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:wolf_bone",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"White wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
     },
     "rs:white_wolf:97": {
         "cache": {
@@ -6461,8 +6976,14 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:wolf_bone",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"White wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 38; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
     },
     "rs:dog": {
         "cache": {
@@ -6573,7 +7094,9 @@
                 "defend": 439,
                 "death": 438
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:ghost:104": {
         "cache": {
@@ -6620,7 +7143,9 @@
                 "defend": 439,
                 "death": 438
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:grizzly_bear": {
         "cache": {
@@ -6785,7 +7310,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Pit Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled scorpion head"
     },
     "rs:fire_giant": {
         "cache": {
@@ -7566,8 +8093,152 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ogre_ribs",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
     },
     "rs:ogre:115": {
         "cache": {
@@ -7617,8 +8288,152 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ogre_ribs",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
     },
     "rs:cyclops": {
         "cache": {
@@ -9347,8 +10162,39 @@
                 "itemKey": "rs:iron_battleaxe",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "frequency": "475/500",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "frequency": "10/500",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_battleaxe",
+                "frequency": "10/500",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_battleaxe",
+                "frequency": "4/500",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_battleaxe",
+                "frequency": "1/500",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Magic axe\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment, Ancient shard, Dark totem base, Dark totem middle, Dark totem top"
     },
     "rs:snake": {
         "cache": {
@@ -9396,8 +10242,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:snake_spine",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:skavid": {
         "cache": {
@@ -9685,7 +10537,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Poison spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
     },
     "rs:mammoth": {
         "cache": {
@@ -9744,8 +10598,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:terrorbird_wing",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Terrorbird\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mounted_terrorbird_gnome": {
         "cache": {
@@ -9798,7 +10658,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Mounted terrorbird gnome\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 31; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mounted_terrorbird_gnome:138": {
         "cache": {
@@ -9852,7 +10713,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Mounted terrorbird gnome\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 49; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:entrana_fire_bird": {
         "cache": {
@@ -10006,8 +10868,14 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:wolf_bone",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Big Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 73; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:wolf:142": {
         "cache": {
@@ -10056,8 +10924,14 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:wolf_bone",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
     },
     "rs:jungle_wolf": {
         "cache": {
@@ -10106,8 +10980,14 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:wolf_bone",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Jungle Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:king_scorpion": {
         "cache": {
@@ -10156,7 +11036,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"King Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 32; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment"
     },
     "rs:ice_warrior:145": {
         "cache": {
@@ -10642,7 +11524,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome child\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Gnome child bone"
     },
     "rs:gnome_child:160": {
         "cache": {
@@ -10698,7 +11581,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome child\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Gnome child bone"
     },
     "rs:gnome_child:161": {
         "cache": {
@@ -10753,7 +11637,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome child\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Gnome child bone"
     },
     "rs:gnome_trainer": {
         "cache": {
@@ -10819,7 +11704,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_guard:164": {
         "cache": {
@@ -10875,7 +11761,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_shop_keeper": {
         "cache": {
@@ -10972,7 +11859,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_woman:169": {
         "cache": {
@@ -11027,7 +11915,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_pilot": {
         "cache": {
@@ -11111,7 +12000,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Invrigar the Necromancer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mugger": {
         "cache": {
@@ -12685,8 +13575,21 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:zamorak_robe",
+                "frequency": "1/20",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:zamorak_robe:1035",
+                "frequency": "1/20",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
     },
     "rs:monk_of_zamorak:189": {
         "cache": {
@@ -12739,8 +13642,21 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:zamorak_robe",
+                "frequency": "1/20",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:zamorak_robe:1035",
+                "frequency": "1/20",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 17; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
     },
     "rs:monk_of_zamorak:190": {
         "cache": {
@@ -12793,8 +13709,21 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:zamorak_robe",
+                "frequency": "1/20",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:zamorak_robe:1035",
+                "frequency": "1/20",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
     },
     "rs:tribesman": {
         "cache": {
@@ -13783,7 +14712,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Guard Bandit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
     },
     "rs:barbarian_guard": {
         "cache": {
@@ -15016,8 +15946,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:key:2832",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:brother_kojo": {
         "cache": {
@@ -15389,7 +16325,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Khazard Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:khazard_guard:254": {
         "cache": {
@@ -15447,7 +16384,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Khazard Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:khazard_guard:255": {
         "cache": {
@@ -15505,7 +16443,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Khazard Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:khazard_guard:256": {
         "cache": {
@@ -15563,7 +16502,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Khazard Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:khazard_guard:257": {
         "cache": {
@@ -15850,13 +16790,8 @@
                 "death": 512
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ]
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Bouncer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 137; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes"
     },
     "rs:khazard_ogre": {
         "cache": {
@@ -15902,13 +16837,8 @@
                 "death": 450
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ]
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Khazard Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 63; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Long bone, Curved bone"
     },
     "rs:khazard_scorpion": {
         "cache": {
@@ -16332,8 +17262,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:key:2832",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:thief:282": {
         "cache": {
@@ -16562,7 +17498,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Head Thief\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 26; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:doric": {
         "cache": {
@@ -17489,11 +18426,73 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/102.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1092.27",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3276.8",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/52428.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/104857.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/139810.13",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mourner:348": {
         "cache": {
@@ -18499,8 +19498,152 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ogre_ribs",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 63; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
     },
     "rs:redbeard_frank": {
         "cache": {
@@ -18806,11 +19949,108 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:raw_tuna",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "frequency": "19/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_shark",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "27/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "9/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "13/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_potion_3",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:troll_bone",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:river_troll:392": {
         "cache": {
@@ -18853,11 +20093,108 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:raw_tuna",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "frequency": "19/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_shark",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "27/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "9/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "13/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_potion_3",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:troll_bone",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 29; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:river_troll:393": {
         "cache": {
@@ -18900,11 +20237,108 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:raw_tuna",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "frequency": "19/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_shark",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "27/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "9/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "13/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_potion_3",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:troll_bone",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 49; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:river_troll:394": {
         "cache": {
@@ -18947,11 +20381,108 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:raw_tuna",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "frequency": "19/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_shark",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "27/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "9/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "13/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_potion_3",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:troll_bone",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:river_troll:395": {
         "cache": {
@@ -18994,11 +20525,108 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:raw_tuna",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "frequency": "19/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_shark",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "27/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "9/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "13/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_potion_3",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:troll_bone",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 120; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:river_troll:396": {
         "cache": {
@@ -19041,11 +20669,108 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:raw_tuna",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "frequency": "19/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_shark",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "27/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "9/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "13/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:feather",
+                "frequency": "4/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_potion_3",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:troll_bone",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 159; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:cow:397": {
         "cache": {
@@ -20213,7 +21938,22 @@
                 "defend": 439,
                 "death": 438
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Shade\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 159; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:watchman:431": {
         "cache": {
@@ -20584,11 +22324,277 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
+                "itemKey": "rs:steel_axe",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_axe",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "31/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/34.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/45.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/60.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/99.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/136.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/182",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/218.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_snapdragon",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_toadflax",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/46.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/67.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/69.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/96.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/98.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/103.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/144.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/216.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/311.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/433.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/711.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/1107.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:knife",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/64",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/2048",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/32768",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/87381.33",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Tree spirit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:tree_spirit:439": {
         "cache": {
@@ -20630,11 +22636,277 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
+                "itemKey": "rs:steel_axe",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_axe",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "31/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/34.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/45.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/60.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/99.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/136.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/182",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/218.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_snapdragon",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_toadflax",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/46.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/67.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/69.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/96.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/98.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/103.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/144.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/216.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/311.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/433.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/711.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/1107.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:knife",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/64",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/2048",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/32768",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/87381.33",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Tree spirit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 29; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:tree_spirit:440": {
         "cache": {
@@ -20676,11 +22948,277 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
+                "itemKey": "rs:steel_axe",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_axe",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "31/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/34.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/45.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/60.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/99.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/136.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/182",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/218.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_snapdragon",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_toadflax",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/46.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/67.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/69.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/96.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/98.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/103.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/144.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/216.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/311.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/433.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/711.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/1107.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:knife",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/64",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/2048",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/32768",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/87381.33",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Tree spirit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 49; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:tree_spirit:441": {
         "cache": {
@@ -20722,11 +23260,277 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
+                "itemKey": "rs:steel_axe",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_axe",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "31/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/34.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/45.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/60.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/99.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/136.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/182",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/218.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_snapdragon",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_toadflax",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/46.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/67.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/69.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/96.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/98.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/103.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/144.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/216.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/311.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/433.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/711.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/1107.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:knife",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/64",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/2048",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/32768",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/87381.33",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Tree spirit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:tree_spirit:442": {
         "cache": {
@@ -20768,11 +23572,277 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
+                "itemKey": "rs:steel_axe",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_axe",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "31/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/34.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/45.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/60.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/99.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/136.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/182",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/218.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_snapdragon",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_toadflax",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/46.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/67.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/69.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/96.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/98.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/103.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/144.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/216.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/311.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/433.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/711.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/1107.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:knife",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/64",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/2048",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/32768",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/87381.33",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Tree spirit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 120; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:tree_spirit:443": {
         "cache": {
@@ -20814,11 +23884,277 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
+                "itemKey": "rs:steel_axe",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_axe",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "31/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/34.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/45.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/60.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/99.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/136.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/182",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/218.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/364.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_snapdragon",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_toadflax",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/46.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/67.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/69.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/96.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/98.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/103.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/144.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/216.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/311.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/433.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/711.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/1107.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:knife",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/64",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/2048",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/32768",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/87381.33",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Tree spirit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 159; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:giant_rat:446": {
         "cache": {
@@ -20897,7 +24233,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Jail guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 26; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:jail_guard:448": {
         "cache": {
@@ -20962,7 +24299,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Jail guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 26; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:jail_guard:449": {
         "cache": {
@@ -21025,7 +24363,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Jail guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 26; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gull:450": {
         "cache": {
@@ -21576,7 +24915,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Khazard trooper\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:khazard_trooper:476": {
         "cache": {
@@ -21635,7 +24975,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Khazard trooper\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:khazard_warlord": {
         "cache": {
@@ -21686,8 +25027,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:orbs_of_protection",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:khazard_commander": {
         "cache": {
@@ -21739,8 +25086,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:orb_of_protection",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop": {
         "cache": {
@@ -21795,7 +25148,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:480": {
         "cache": {
@@ -21851,7 +25205,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:tracker_gnome_1": {
         "cache": {
@@ -22091,7 +25446,9 @@
                 "defend": 539,
                 "death": 538
             }
-        }
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Grave scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled scorpion head"
     },
     "rs:banker:495": {
         "cache": {

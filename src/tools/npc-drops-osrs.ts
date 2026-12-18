@@ -1,0 +1,332 @@
+import { existsSync, readFileSync, writeFileSync } from 'fs';
+import { join, relative } from 'path';
+import type { DropTable } from '@engine/config/npc-config';
+import { walk } from './npc-combat-import';
+
+/**
+ * `npm run npcs:drops-osrs -- --drops <snapshot.json> --items <snapshot.json> [--fetch] [--write] [--hand]`: gives
+ * the NPCs that still drop only their bones (2004scape has no drop script for them) the OSRS wiki's drops, matched
+ * by name and combat level ("Drop level") as the combat import matched them, each item by id: the wiki names items,
+ * and its item infoboxes give their OSRS ids, which are ours where our cache has them. An item our cache does not
+ * have (later content, as ensouled heads or Wilderness supplies) is left out and named in the NPC's `drop_source`,
+ * so the era decides what drops, not the wiki.
+ *
+ * The wiki gives every drop's overall rate, the herb, gem and rare drop tables' items among them: one main roll that
+ * lands on one slot, a slot that rolls a sub-table giving one item, is the same as one group of all those items at
+ * their overall rates, which is how they are written. Drops that always come are `always`; tertiary drops roll on
+ * their own; clue scrolls are left out (there are no treasure trails).
+ *
+ * Not written, and reported: an NPC with no drops on the wiki at its level, or with several variants there that
+ * differ; a drop whose rarity is words ("Rare") rather than a number; a main roll whose shares add up past one; and,
+ * without `--hand`, an NPC outside the imported files (a quest's or a boss's, kept as written).
+ *
+ * Written as four-space JSON; run `npx biome format --write` on the changed files after.
+ */
+
+interface DropRow {
+    page_name: string;
+    item_name: string;
+    drop_json: string;
+}
+
+interface Drop {
+    'Dropped item': string;
+    'Dropped from': string;
+    'Drop level': string;
+    'Drop type'?: string;
+    Rarity: string;
+    'Drop Quantity': string;
+    'Quantity Low': number | string;
+    'Quantity High': number | string;
+    Rolls: number | string;
+    Approx: boolean;
+}
+
+interface ItemRow {
+    item_name: string;
+    item_id?: string[];
+}
+
+const fetchBucket = async <T>(bucket: string, fields: string[]): Promise<T[]> => {
+    const rows: T[] = [];
+    for (let offset = 0; ; offset += 5000) {
+        const query = `bucket('${bucket}').select(${fields.map(field => `'${field}'`).join(',')}).limit(5000).offset(${offset}).run()`;
+        const response = await fetch(
+            `https://oldschool.runescape.wiki/api.php?action=bucket&format=json&query=${encodeURIComponent(query)}`,
+            {
+                headers: { 'User-Agent': 'RuneJS-research/1.0' },
+            },
+        );
+        const result = (await response.json()) as { error?: string; bucket: T[] };
+        if (result.error) {
+            throw new Error(`${bucket}: ${result.error}`);
+        }
+        rows.push(...result.bucket);
+        if (result.bucket.length < 5000) {
+            return rows;
+        }
+    }
+};
+
+export const fetchDrops = (): Promise<DropRow[]> => fetchBucket<DropRow>('dropsline', ['page_name', 'item_name', 'drop_json']);
+export const fetchItems = (): Promise<ItemRow[]> => fetchBucket<ItemRow>('infobox_item', ['item_name', 'item_id']);
+
+// Dropped once on their own roll, apart from the main table
+const TERTIARY = /^(champion scroll|long bone|curved bone)/i;
+// Left out: there are no treasure trails
+const CLUE = /^clue scroll/i;
+
+/**
+ * A wiki rarity as our frequency: `always`, or a fraction with its thousands' commas gone; null for words.
+ */
+export const frequencyOf = (rarity: string): string | null => {
+    const text = rarity.trim().replace(/,/g, '');
+    if (/^always$/i.test(text)) {
+        return 'always';
+    }
+    return /^\d+(\.\d+)?\/\d+(\.\d+)?$/.test(text) ? text : null;
+};
+
+const share = (frequency: string): number => {
+    const [over, under] = frequency.split('/').map(Number);
+    return over / under;
+};
+
+export interface OsrsDropReport {
+    written: string[];
+    // An NPC's level has no drops on the wiki
+    noDrops: string[];
+    // Several of the wiki's variants at the NPC's level, differing
+    ambiguous: string[];
+    // A drop whose rarity is words
+    wordRarity: string[];
+    // The main roll adds up past one: something read as main is not
+    overOne: string[];
+    // Items the wiki names that our cache does not have, and how often
+    notInCache: Record<string, number>;
+    handWritten: string[];
+}
+
+export interface OsrsDropPaths {
+    npcsDir: string;
+    npcRegistry: string;
+    itemRegistry: string;
+}
+
+export const importOsrsDrops = (
+    paths: OsrsDropPaths,
+    dropRows: DropRow[],
+    itemRows: ItemRow[],
+    options: { write: boolean; hand: boolean; fetched: string },
+): OsrsDropReport => {
+    const report: OsrsDropReport = {
+        written: [],
+        noDrops: [],
+        ambiguous: [],
+        wordRarity: [],
+        overOne: [],
+        notInCache: {},
+        handWritten: [],
+    };
+    const ourItems: Record<string, number> = JSON.parse(readFileSync(paths.itemRegistry, 'utf8')).ids;
+    // Our key by id, its plain key over a numbered variant's, and the noted key of an item by its unnoted id
+    const keyById = new Map<number, string>();
+    for (const [key, id] of Object.entries(ourItems)) {
+        const known = keyById.get(id);
+        if (!known || (/:\w+$/.test(known) && !/:\w+$/.test(key))) {
+            keyById.set(id, key);
+        }
+    }
+    const npcIds: Record<string, number> = JSON.parse(readFileSync(paths.npcRegistry, 'utf8')).ids;
+    // The OSRS ids of each item name, as its infoboxes list them
+    const idsByName = new Map<string, number[]>();
+    for (const row of itemRows) {
+        const name = row.item_name?.toLowerCase();
+        if (!name) continue;
+        idsByName.set(name, [...(idsByName.get(name) ?? []), ...(row.item_id ?? []).map(Number).filter(Number.isFinite)]);
+    }
+    const itemKey = (name: string, noted: boolean): string | undefined => {
+        for (const id of idsByName.get(name.toLowerCase()) ?? []) {
+            const key = keyById.get(id);
+            if (key && !/:noted$/.test(key)) {
+                return noted ? (ourItems[`${key}:noted`] !== undefined ? `${key}:noted` : undefined) : key;
+            }
+        }
+        return undefined;
+    };
+    // The wiki's drops by page name
+    const byPage = new Map<string, Drop[]>();
+    for (const row of dropRows) {
+        const drop = JSON.parse(row.drop_json) as Drop;
+        const page = row.page_name.toLowerCase();
+        byPage.set(page, [...(byPage.get(page) ?? []), drop]);
+    }
+
+    const tableFor = (name: string, level: number | undefined, key: string): { drops: DropTable[]; source: string } | null => {
+        // Kills only (a page lists pickpocketing too), at the NPC's level: a row may name several levels
+        const rows = (byPage.get(name.toLowerCase()) ?? []).filter(
+            drop =>
+                (drop['Drop type'] ?? 'combat') === 'combat' &&
+                (level === undefined || String(drop['Drop level']).split(',').map(Number).includes(level)),
+        );
+        if (rows.length === 0) {
+            report.noDrops.push(`${key} (${name} ${level})`);
+            return null;
+        }
+        // One variant: the only one, or else the standard one, if the others differ only by place
+        const variants = [...new Set(rows.map(drop => drop['Dropped from']))];
+        // (Regular, Standard, or no name), or the members' one on our members world; any other split is reported
+        const chosen =
+            variants.length === 1
+                ? variants[0]
+                : (variants.find(variant => /#(standard|regular)$/i.test(variant) || !variant.includes('#')) ??
+                  variants.find(variant => /#members-only$/i.test(variant)) ??
+                  null);
+        if (!chosen) {
+            report.ambiguous.push(`${key} (${name} ${level}: ${variants.join(' / ')})`);
+            return null;
+        }
+        const drops: DropTable[] = [];
+        const notInCache = new Set<string>();
+        let clues = false;
+        let approximate = false;
+        let rolls = 1;
+        for (const drop of rows.filter(row => row['Dropped from'] === chosen)) {
+            const item = drop['Dropped item'];
+            if (/^nothing$/i.test(item)) continue;
+            if (CLUE.test(item)) {
+                clues = true;
+                continue;
+            }
+            const frequency = frequencyOf(drop.Rarity);
+            if (!frequency) {
+                report.wordRarity.push(`${key} (${chosen}: ${item} "${drop.Rarity}")`);
+                return null;
+            }
+            const noted = /noted/i.test(drop['Drop Quantity']);
+            const found = itemKey(item, noted);
+            if (!found) {
+                notInCache.add(item);
+                report.notInCache[item] = (report.notInCache[item] ?? 0) + 1;
+                continue;
+            }
+            approximate ||= drop.Approx === true;
+            rolls = Math.max(rolls, Number(drop.Rolls) || 1);
+            const least = Number(String(drop['Quantity Low']).replace(/,/g, '')) || 1;
+            const most = Number(String(drop['Quantity High']).replace(/,/g, '')) || least;
+            drops.push({
+                itemKey: found,
+                frequency,
+                amount: least,
+                ...(most > least ? { amountMax: most } : {}),
+                ...(frequency === 'always' || TERTIARY.test(item) ? {} : { group: 'main' }),
+            });
+        }
+        const main = drops.filter(drop => drop.group === 'main').reduce((sum, drop) => sum + share(drop.frequency), 0);
+        // The wiki's rates are rounded (1/26.9), so a whole table may add up a little past one
+        if (main > 1.01) {
+            report.overOne.push(`${key} (${chosen}: ${main.toFixed(3)})`);
+            return null;
+        }
+        // A monster that rolls its main table more than once
+        for (let roll = 2; roll <= rolls; roll++) {
+            drops.push(...drops.filter(drop => drop.group === 'main').map(drop => ({ ...drop, group: `main${roll}` })));
+        }
+        const source = [
+            `OSRS wiki "${chosen}" drops (bucket dropsline, fetched ${options.fetched}), matched by name and level ${level}`,
+            'the herb, gem and rare drop tables flattened into one main roll at their overall rates',
+            ...(rolls > 1 ? [`its main roll made ${rolls} times`] : []),
+            ...(approximate ? ['some rates the wiki marks approximate'] : []),
+            ...(clues ? ['its clue scrolls left out: there are no treasure trails'] : []),
+            ...(notInCache.size ? [`left out, not in the 435 cache: ${[...notInCache].join(', ')}`] : []),
+        ].join('; ');
+        return { drops, source };
+    };
+
+    for (const file of walk(paths.npcsDir, '.json')) {
+        const imported = relative(paths.npcsDir, file).startsWith('imported');
+        const entries = JSON.parse(readFileSync(file, 'utf8')) as Record<string, Record<string, unknown>>;
+        let changed = false;
+        // The table for an NPC, read as its config resolves (a variation over its parent), or null to leave it
+        const consider = (
+            key: string,
+            resolved: Record<string, unknown>,
+            inherited: unknown,
+        ): { drops: DropTable[]; source: string } | null => {
+            const cache = resolved.cache as { name?: string; combat_level?: number } | undefined;
+            const table = resolved.drop_table ?? inherited;
+            if (
+                !cache?.name ||
+                !(resolved.combat || resolved.killable) ||
+                resolved.drop_source ||
+                (Array.isArray(table) && table.length > 1)
+            ) {
+                return null;
+            }
+            if (npcIds[key] === undefined) return null;
+            if (!imported && !options.hand) {
+                report.handWritten.push(`${key} (${relative(paths.npcsDir, file)})`);
+                return null;
+            }
+            return tableFor(cache.name, cache.combat_level, key);
+        };
+        const write = (key: string, target: Record<string, unknown>, found: { drops: DropTable[]; source: string } | null) => {
+            if (!found) return;
+            target.drop_table = found.drops;
+            target.drop_source = found.source;
+            report.written.push(key);
+            changed = true;
+        };
+        for (const [key, entry] of Object.entries(entries)) {
+            if (key === 'presets' || !entry) continue;
+            write(key, entry, consider(key, entry, undefined));
+            for (const variation of (entry.variations as (Record<string, unknown> & { suffix: string })[] | undefined) ?? []) {
+                const variationKey = `${key}:${variation.suffix}`;
+                // The variation's own drop_source decides, not its parent's
+                write(
+                    variationKey,
+                    variation,
+                    consider(variationKey, { ...entry, ...variation, drop_source: variation.drop_source }, entry.drop_table),
+                );
+            }
+        }
+        if (changed && options.write) {
+            writeFileSync(file, `${JSON.stringify(entries, null, 4)}\n`);
+        }
+    }
+    return report;
+};
+
+if (require.main === module) {
+    void (async () => {
+        const argument = (flag: string): string | undefined => {
+            const index = process.argv.indexOf(flag);
+            return index >= 0 ? process.argv[index + 1] : undefined;
+        };
+        const drops = argument('--drops');
+        const items = argument('--items');
+        if (!drops || !items) {
+            process.stderr.write(
+                'Usage: npcs:drops-osrs -- --drops <snapshot.json> --items <snapshot.json> [--fetch] [--write] [--hand]\n',
+            );
+            process.exit(1);
+        }
+        if (process.argv.includes('--fetch') || !existsSync(drops) || !existsSync(items)) {
+            writeFileSync(drops, `${JSON.stringify({ fetched: new Date().toISOString().slice(0, 10), rows: await fetchDrops() })}\n`);
+            writeFileSync(items, `${JSON.stringify({ rows: await fetchItems() })}\n`);
+        }
+        const dropSnapshot = JSON.parse(readFileSync(drops, 'utf8')) as { fetched: string; rows: DropRow[] };
+        const itemSnapshot = JSON.parse(readFileSync(items, 'utf8')) as { rows: ItemRow[] };
+        const report = importOsrsDrops(
+            {
+                npcsDir: join('data', 'config', 'npcs'),
+                npcRegistry: join('data', 'config', 'npc-registry.json'),
+                itemRegistry: join('data', 'config', 'item-registry.json'),
+            },
+            dropSnapshot.rows,
+            itemSnapshot.rows,
+            { write: process.argv.includes('--write'), hand: process.argv.includes('--hand'), fetched: dropSnapshot.fetched },
+        );
+        process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    })();
+}

@@ -46,6 +46,9 @@ export interface DropImportReport {
     unreadable: string[];
     // 2004scape NPCs with a drop script that we do not have
     notOurs: string[];
+    // Copies of a scripted NPC (same name and level) given its table, and those whose twins' tables differ
+    twins: string[];
+    twinsDisagree: string[];
 }
 
 export interface DropImportPaths {
@@ -56,10 +59,22 @@ export interface DropImportPaths {
     dropTables: string;
 }
 
-const handWritten = (table: unknown): boolean => Array.isArray(table) && table.length > 1;
+// A table of more than a single drop that no import wrote (an import's says where it came from, in drop_source)
+const handWritten = (table: unknown, source: unknown): boolean => Array.isArray(table) && table.length > 1 && typeof source !== 'string';
+// Written by this import, so a run may write it again
+const ours = (source: unknown): boolean =>
+    typeof source === 'string' && (source.startsWith('2004scape "') || source.startsWith('as its twin '));
 
 export const importNpcDrops = (paths: DropImportPaths, options: { write: boolean }): DropImportReport => {
-    const report: DropImportReport = { written: [], sharedTables: [], handWritten: [], unreadable: [], notOurs: [] };
+    const report: DropImportReport = {
+        written: [],
+        sharedTables: [],
+        handWritten: [],
+        unreadable: [],
+        notOurs: [],
+        twins: [],
+        twinsDisagree: [],
+    };
     const definitions = read2004scapeNpcs(paths.source);
     const npcIds = readPack(join(paths.source, 'pack', 'npc.pack'));
     const objIds = readPack(join(paths.source, 'pack', 'obj.pack'));
@@ -198,48 +213,97 @@ export const importNpcDrops = (paths: DropImportPaths, options: { write: boolean
         }
         return undefined;
     };
-    const used = new Set<number>();
-    for (const { file, entries } of files) {
-        let changed = false;
-        for (const [key, entry] of Object.entries(entries)) {
-            if (key === 'presets') {
-                continue;
-            }
-            // The entry, then each of its variations (`key:suffix`), which take their parent's table unless they have
-            // their own
+    // Every NPC and variation (`key:suffix`) as a candidate: what its config resolves to for its name, level and
+    // table (a variation takes its parent's table unless it has its own)
+    interface Candidate {
+        key: string;
+        file: string;
+        target: Record<string, unknown>;
+        table: unknown;
+        name?: string;
+        level?: number;
+        fights: boolean;
+    }
+    const candidates: Candidate[] = files.flatMap(({ file, entries }) =>
+        Object.entries(entries).flatMap(([key, entry]) => {
+            if (key === 'presets' || !entry) return [];
+            const cache = (entry.cache ?? {}) as { name?: string; combat_level?: number };
             const inherited = entry.drop_table ?? presetTable(entry);
-            const candidates: { key: string; target: Record<string, unknown>; table: unknown }[] = [
-                { key, target: entry, table: inherited },
-                ...((entry.variations as (Record<string, unknown> & { suffix: string | number })[] | undefined) ?? []).map(variation => ({
-                    key: `${key}:${variation.suffix}`,
-                    target: variation,
-                    table: variation.drop_table ?? (variation.extends ? presetTable(variation) : undefined) ?? inherited,
-                })),
+            const fights = Boolean(entry.combat || entry.killable || entry.extends);
+            return [
+                { key, file, target: entry, table: inherited, name: cache.name, level: cache.combat_level, fights },
+                ...((entry.variations as (Record<string, unknown> & { suffix: string | number })[] | undefined) ?? []).map(variation => {
+                    const own = (variation.cache ?? {}) as { name?: string; combat_level?: number };
+                    return {
+                        key: `${key}:${variation.suffix}`,
+                        file,
+                        target: variation,
+                        table: variation.drop_table ?? (variation.extends ? presetTable(variation) : undefined) ?? inherited,
+                        name: own.name ?? cache.name,
+                        level: own.combat_level ?? cache.combat_level,
+                        fights: fights || Boolean(variation.combat || variation.killable),
+                    };
+                }),
             ];
-            for (const candidate of candidates) {
-                const id = ourNpcs[candidate.key];
-                const found = id === undefined ? undefined : tablesById.get(id);
-                if (!found) {
-                    continue;
-                }
-                used.add(id);
-                if (handWritten(candidate.table)) {
-                    report.handWritten.push(`${candidate.key} (${relative(paths.npcsDir, file)})`);
-                    continue;
-                }
-                candidate.target.drop_table = found.drops;
-                candidate.target.drop_source = found.source;
-                report.written.push(candidate.key);
-                changed = true;
-            }
+        }),
+    );
+    const changed = new Set<string>();
+    const give = (candidate: Candidate, drops: DropTable[], source: string) => {
+        candidate.target.drop_table = drops;
+        candidate.target.drop_source = source;
+        report.written.push(candidate.key);
+        changed.add(candidate.file);
+    };
+
+    // By id, from the scripts
+    const used = new Set<number>();
+    for (const candidate of candidates) {
+        const id = ourNpcs[candidate.key];
+        const found = id === undefined ? undefined : tablesById.get(id);
+        if (!found) continue;
+        used.add(id);
+        if (handWritten(candidate.table, candidate.target.drop_source)) {
+            report.handWritten.push(`${candidate.key} (${relative(paths.npcsDir, candidate.file)})`);
+            continue;
         }
-        if (changed && options.write) {
-            writeFileSync(file, `${JSON.stringify(entries, null, 4)}\n`);
-        }
+        give(candidate, found.drops, found.source);
     }
     for (const id of tablesById.keys()) {
         if (!used.has(id)) {
             report.notOurs.push(`${definitions.get(id)?.debugName ?? id} (${id})`);
+        }
+    }
+
+    // Then a copy of an NPC with a script (a later id of the same name and level, as a goblin's area variants), given
+    // its twin's table when all its twins have the same one
+    const twins = new Map<string, { keys: string[]; tables: Set<string> }>();
+    for (const candidate of candidates) {
+        const source = candidate.target.drop_source;
+        if (!ours(source) || (source as string).startsWith('as its twin ') || !candidate.name) continue;
+        const match = `${candidate.name.toLowerCase()}|${candidate.level}`;
+        const known = twins.get(match) ?? { keys: [], tables: new Set<string>() };
+        known.keys.push(candidate.key);
+        known.tables.add(JSON.stringify({ drops: candidate.target.drop_table, source }));
+        twins.set(match, known);
+    }
+    for (const candidate of candidates) {
+        const written = candidate.target.drop_source;
+        if (!candidate.fights || !candidate.name || (typeof written === 'string' && !written.startsWith('as its twin '))) continue;
+        if (handWritten(candidate.table, written)) continue;
+        const twin = twins.get(`${candidate.name.toLowerCase()}|${candidate.level}`);
+        if (!twin) continue;
+        if (twin.tables.size !== 1) {
+            report.twinsDisagree.push(`${candidate.key} (${candidate.name} ${candidate.level}: ${twin.keys.join(', ')})`);
+            continue;
+        }
+        const theirs = JSON.parse([...twin.tables][0]) as { drops: DropTable[]; source: string };
+        give(candidate, theirs.drops, `as its twin ${twin.keys[0]} (same name and level): ${theirs.source}`);
+        report.twins.push(candidate.key);
+    }
+
+    if (options.write) {
+        for (const { file, entries } of files) {
+            if (changed.has(file)) writeFileSync(file, `${JSON.stringify(entries, null, 4)}\n`);
         }
     }
     if (options.write) {
