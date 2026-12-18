@@ -1,0 +1,50 @@
+{
+    "rs:auburys_rune_shop": {
+        "name": "Aubury's Rune Shop.",
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:fire_rune",
+                "amount": 2000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "amount": 2000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "amount": 2000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "amount": 2000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "amount": 500,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "amount": 500,
+                "restock": 150
+            }
+        ]
+    }
+}
