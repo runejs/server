@@ -145,6 +145,11 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
     });
 
     it('takes kill count to 40', async () => {
+        // A tally, not a fight: since big NPCs step diagonally, as OSRS's do, enough followers reach a player with no
+        // Bandos item to bring them low in the fight above, so the player eats up and puts the boots on, and the
+        // followers leave them be while the count goes up
+        me().skills.setLevel('hitpoints', me().skills.getLevelForExp(me().skills.hitpoints.exp));
+        wearBoots();
         while (killCount() < 40) {
             const next = followers()[0];
             if (!next) {
@@ -156,8 +161,6 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
             await time.advance(1);
         }
         expect(killCount()).toBeGreaterThanOrEqual(40);
-        // The followers leave them be on the way to Graardor's door
-        wearBoots();
     });
 
     it('keeps the kill count through a logout inside the dungeon, and shows it again on logging in', async () => {
