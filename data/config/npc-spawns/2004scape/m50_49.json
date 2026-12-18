@@ -56,13 +56,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:father_urhney",
-        "spawn_x": 3235,
-        "spawn_y": 3153,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:man:1",
         "spawn_x": 3236,
         "spawn_y": 3197,
