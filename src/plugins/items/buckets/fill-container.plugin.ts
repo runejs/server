@@ -1,3 +1,4 @@
+import { objectNumbers } from '@engine/action/hook/hook-refs';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
@@ -5,9 +6,9 @@ import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { logger } from '@runejs/common';
 
-const FountainIds: number[] = [879];
-const SinkIds: number[] = [14878, 873];
-const WellIds: number[] = [878];
+const FountainIds = ['rs:object/879'];
+const SinkIds = ['rs:object/14878', 'rs:object/873'];
+const WellIds = ['rs:object/878'];
 export const handler: itemOnObjectActionHandler = details => {
     const { player, objectConfig, item } = details;
     const itemDef = findItem(item.itemId);
@@ -17,7 +18,7 @@ export const handler: itemOnObjectActionHandler = details => {
         return;
     }
 
-    if (item.itemId !== gameId('rs:bucket') && WellIds.indexOf(objectConfig.gameId) > -1) {
+    if (item.itemId !== gameId('rs:bucket') && objectNumbers(WellIds).includes(objectConfig.gameId)) {
         player.sendMessage(`If I drop my ${itemDef.name.toLowerCase()} down there, I don't think I'm likely to get it back.`);
         return;
     }

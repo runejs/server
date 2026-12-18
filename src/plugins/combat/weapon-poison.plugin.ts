@@ -7,7 +7,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
  * its place, five at a time for what comes in stacks (arrows, bolts, darts, knives, javelins) and one at a time for
  * a dagger or a spear, and the poison leaves an empty vial. A weapon with no poisoned form is not touched.
  */
-const WEAPON_POISON = 187;
+const WEAPON_POISON = 'rs:weapon_poison';
 const VIAL = 229;
 const STACK_DOSE = 5;
 
@@ -26,7 +26,7 @@ const POISONED_LINES: Array<[RegExp, string]> = [
 
 const poisonWeapon: itemOnItemActionHandler = ({ player, usedItem, usedWithItem, usedSlot, usedWithSlot }) => {
     const [weapon, weaponSlot, poisonSlot] =
-        usedItem.itemId === WEAPON_POISON ? [usedWithItem, usedWithSlot, usedSlot] : [usedItem, usedSlot, usedWithSlot];
+        usedItem.itemId === findItem(WEAPON_POISON)?.gameId ? [usedWithItem, usedWithSlot, usedSlot] : [usedItem, usedSlot, usedWithSlot];
     const base = findItem(weapon.itemId);
     const poisoned = base?.key ? findItem(`${base.key}:p`) : null;
     if (!base?.key || !poisoned) {

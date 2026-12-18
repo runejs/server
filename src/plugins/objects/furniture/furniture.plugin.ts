@@ -1,3 +1,4 @@
+import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { random } from '@engine/util/rng';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -23,10 +24,10 @@ const WARDROBE_STAYS_OPEN_TICKS = 500;
 // One wardrobe in 21 has a skeleton in it
 const SKELETON_CHANCE = 21;
 
-const BOOKCASES = [380, 381];
-const CRATES = [354, 355, 356, 357, 358, 366];
-const BOXES = [359, 360, 361];
-const SACKS = [365];
+const BOOKCASES = ['rs:object/380', 'rs:object/381'];
+const CRATES = ['rs:object/354', 'rs:object/355', 'rs:object/356', 'rs:object/357', 'rs:object/358', 'rs:object/366'];
+const BOXES = ['rs:object/359', 'rs:object/360', 'rs:object/361'];
+const SACKS = ['rs:object/365'];
 const CHEST = { closed: 375, open: 378 };
 const DRAWERS = [
     { closed: 348, open: 349 },
@@ -82,7 +83,7 @@ const shut =
 type Waits = 'arrive-delay' | 'no-arrive-delay';
 
 const hook = (
-    objectIds: number[],
+    objectIds: ObjectRef[],
     options: string,
     handler: objectInteractionActionHandler,
     waits: Waits = 'no-arrive-delay',

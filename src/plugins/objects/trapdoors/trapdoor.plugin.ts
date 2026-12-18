@@ -1,3 +1,4 @@
+import { objectNumber } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldInstance } from '@engine/world/instances';
@@ -13,8 +14,8 @@ import type { LandscapeObject } from '@runejs/filestore';
  *
  * Only the plain trapdoor has a script in 2004Scape; the quests' trapdoors are their quests' to give.
  */
-const TRAPDOOR = 1568;
-const TRAPDOOR_OPEN = 1570;
+const TRAPDOOR = 'rs:object/1568';
+const TRAPDOOR_OPEN = 'rs:object/1570';
 
 /** How long a trapdoor stays open before the map has it shut again (2004Scape's 500). */
 export const TRAPDOOR_OPEN_TICKS = 500;
@@ -60,7 +61,7 @@ const open: objectInteractionActionHandler = async ({ player, object, cacheOrigi
     }
     player.sendMessage('The trapdoor opens...');
     player.playSound(soundIds.openDoor, 7);
-    const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: TRAPDOOR_OPEN } };
+    const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: objectNumber(TRAPDOOR_OPEN)! } };
     opened.set(key, trapdoor);
     instance.hideGameObject(object);
     instance.spawnGameObject(trapdoor.open);

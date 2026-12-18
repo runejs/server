@@ -33,17 +33,79 @@ const ID_FIELD = /(?<!\b(?:const|let|var)\s+)\b(objectIds|itemIds|item1|item2|it
 /** A number in a value, once its quoted text is gone. */
 const NUMBER = /(?<![\w.])\d+(?![\w.])/;
 
+/** A constant whose value is nothing but numbers spelled out: `const DOOR = 1530;` or `const DOORS = [1530, 1531];`. */
+const NUMBER_CONSTANT = /\bconst\s+([A-Za-z_$][\w$]*)\s*(?::[^=]+)?=\s*(\d+|\[[\s\d,]*\d[\s\d,]*\])\s*;/g;
+
+/** A function that builds hooks, with its parameters: `const hook = (objectIds: number, ...) =>`. */
+const BUILDER = /\bconst\s+([A-Za-z_$][\w$]*)\s*=\s*\(([^)]*)\)\s*(?::\s*[^=]+)?=>/g;
+
+const ID_PARAMETER = /^(objectIds|itemIds|item1|item2|item|worldItem)\b/;
+
+const withoutQuotes = (text: string): string => text.replace(/'[^']*'|"[^"]*"|`[^`]*`/g, '');
+
+/** The first `count` arguments of each call to `name`, as written, split at the commas that are not nested. */
+const callArguments = (text: string, name: string, count: number): { at: number; args: string[] }[] =>
+    [...text.matchAll(new RegExp(`(?<![\\w$.])${name}\\(`, 'g'))].map(match => {
+        const args: string[] = [];
+        let depth = 0;
+        let current = '';
+        for (let i = (match.index ?? 0) + match[0].length; i < text.length && args.length < count; i++) {
+            const char = text[i];
+            if ('([{'.includes(char)) {
+                depth++;
+            } else if (')]}'.includes(char)) {
+                if (depth === 0) {
+                    args.push(current.trim());
+                    break;
+                }
+                depth--;
+            } else if (char === ',' && depth === 0) {
+                args.push(current.trim());
+                current = '';
+                continue;
+            }
+            current += char;
+        }
+        return { at: match.index ?? 0, args };
+    });
+
+/**
+ * Where a file names an item or object by a number: spelled out in a hook field, held in a constant a hook field
+ * names, or handed to a function that builds hooks as its objectIds or itemIds.
+ */
+const numberedRefs = (path: string): string[] => {
+    const text = readFileSync(path, 'utf8');
+    const line = (index: number) => text.slice(0, index).split('\n').length;
+    const where = (index: number, what: string) => `${relative(ROOT, path)}:${line(index)}: ${what.trim().slice(0, 80)}`;
+    const constants = new Set([...text.matchAll(NUMBER_CONSTANT)].map(([, name]) => name));
+    const numbered = (value: string): boolean => {
+        const bare = withoutQuotes(value);
+        return NUMBER.test(bare) || [...bare.matchAll(/[A-Za-z_$][\w$]*/g)].some(([name]) => constants.has(name));
+    };
+
+    const fields = [...text.matchAll(ID_FIELD)].filter(([, , value]) => numbered(value)).map(match => where(match.index ?? 0, match[0]));
+    const built = [...text.matchAll(BUILDER)].flatMap(([, name, parameters]) => {
+        const positions = parameters
+            .split(',')
+            .map((parameter, index) => (ID_PARAMETER.test(parameter.trim()) ? index : -1))
+            .filter(index => index >= 0);
+        if (positions.length === 0) {
+            return [];
+        }
+        return callArguments(text, name, Math.max(...positions) + 1).flatMap(({ at, args }) =>
+            positions
+                .filter(index => args[index] !== undefined && numbered(args[index]))
+                .map(index => where(at, `${name}(… ${args[index]} …)`)),
+        );
+    });
+    return [...fields, ...built];
+};
+
 describe('hook declarations', () => {
-    it('name items and objects by key, never by a number spelled out', () => {
+    it('name items and objects by key, never by a number spelled out, held in a constant or handed to a hook builder', () => {
         const files = [...sources(join(ROOT, 'src', 'plugins')), ...sources(join(ROOT, 'mods'))];
         expect(files.length).toBeGreaterThan(50);
-        const numbered = files.flatMap(path => {
-            const text = readFileSync(path, 'utf8');
-            return [...text.matchAll(ID_FIELD)]
-                .filter(([, , value]) => NUMBER.test(value.replace(/'[^']*'|"[^"]*"|`[^`]*`/g, '')))
-                .map(match => `${relative(ROOT, path)}:${text.slice(0, match.index).split('\n').length}: ${match[0].trim().slice(0, 80)}`);
-        });
-        expect(numbered).toEqual([]);
+        expect(files.flatMap(numberedRefs)).toEqual([]);
     });
 });
 

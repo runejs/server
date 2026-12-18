@@ -1,3 +1,4 @@
+import { objectNumbers } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import type { Player } from '@engine/world/actor/player/player';
@@ -10,7 +11,7 @@ import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } fr
  * player who walked up stands at the foot two ticks. The others (Camelot's 1725 and 1726, Lumbridge's 1738 to 1740
  * among them) are climbed the tick after the player gets there, as any scenery is used.
  */
-const SCRIPT_ARRIVE_DELAYED_IDS = [1722, 1723];
+const SCRIPT_ARRIVE_DELAYED_IDS = ['rs:object/1722', 'rs:object/1723'];
 
 type Way = 'up' | 'down';
 
@@ -88,7 +89,7 @@ export default {
         },
         {
             type: 'object_interaction',
-            objectIds: STAIRCASE_IDS.filter(id => !SCRIPT_ARRIVE_DELAYED_IDS.includes(id)),
+            objectIds: STAIRCASE_IDS.filter(id => !objectNumbers(SCRIPT_ARRIVE_DELAYED_IDS).includes(id)),
             options: ['climb', 'climb-up', 'climb-down'],
             walkTo: true,
             handler: action,

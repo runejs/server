@@ -1,3 +1,4 @@
+import { type ObjectRef, objectNumber } from '@engine/action/hook/hook-refs';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
@@ -20,17 +21,17 @@ import { doorCloseOffset, doorOpenOffset, onDoorAxis, swingDoor, walkThroughDoor
 const DESERT_DOOR_LEAF = 1532;
 const POOR_DOOR_LEAF = 1535;
 
-const CRAFTING_GUILD_DOOR = 2647;
-const COOKS_GUILD_DOOR = 2712;
-const FISHING_GUILD_DOOR = 2025;
-const CHAMPIONS_GUILD_DOOR = 1805;
-const MINING_GUILD_DOOR = 2112;
-const MINING_GUILD_LADDER = 2113;
-const RANGING_GUILD_DOOR = 2514;
+const CRAFTING_GUILD_DOOR = 'rs:object/2647';
+const COOKS_GUILD_DOOR = 'rs:object/2712';
+const FISHING_GUILD_DOOR = 'rs:object/2025';
+const CHAMPIONS_GUILD_DOOR = 'rs:object/1805';
+const MINING_GUILD_DOOR = 'rs:object/2112';
+const MINING_GUILD_LADDER = 'rs:object/2113';
+const RANGING_GUILD_DOOR = 'rs:object/2514';
 /** The Magic Guild's double doors, and the leaves they swing open to (opencastledoubledoorl, doubledoorhingel). */
-const MAGIC_GUILD_LEFT = 1600;
-const MAGIC_GUILD_RIGHT = 1601;
-const MAGIC_GUILD_LEAVES: Record<number, number> = { [MAGIC_GUILD_LEFT]: 1522, [MAGIC_GUILD_RIGHT]: 1523 };
+const MAGIC_GUILD_LEFT = 'rs:object/1600';
+const MAGIC_GUILD_RIGHT = 'rs:object/1601';
+const MAGIC_GUILD_LEAVES: Record<string, number> = { [MAGIC_GUILD_LEFT]: 1522, [MAGIC_GUILD_RIGHT]: 1523 };
 
 const MASTER_CRAFTER = 805;
 const HEAD_CHEF = 847;
@@ -255,11 +256,12 @@ const magicGuild: objectInteractionActionHandler = async ({ player, object }) =>
         }
         return;
     }
-    const left = object.objectId === MAGIC_GUILD_LEFT;
+    const left = object.objectId === objectNumber(MAGIC_GUILD_LEFT);
+    const thisLeaf = left ? MAGIC_GUILD_LEFT : MAGIC_GUILD_RIGHT;
     const [cx, cy] = doorCloseOffset(object);
     const otherAt = new Position(object.x + (left ? cx : -cx), object.y + (left ? cy : -cy), object.level);
     const otherId = left ? MAGIC_GUILD_RIGHT : MAGIC_GUILD_LEFT;
-    const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
+    const { object: other } = activeWorld.findObjectAtLocation(player, objectNumber(otherId)!, otherAt);
     const doorway = new Position(object.x, object.y, object.level);
 
     player.playSound(soundIds.openDoor, 7);
@@ -276,13 +278,13 @@ const magicGuild: objectInteractionActionHandler = async ({ player, object }) =>
 
     // The left leaf turns back a quarter and the right on a quarter, each the other way for the other leaf
     const turn = (door: { orientation: number }, quarters: number) => (door.orientation + quarters) & 3;
-    void swingDoor(player.instance, object, MAGIC_GUILD_LEAVES[object.objectId], turn(object, left ? 3 : 1));
+    void swingDoor(player.instance, object, MAGIC_GUILD_LEAVES[thisLeaf], turn(object, left ? 3 : 1));
     if (other) {
         void swingDoor(player.instance, other, MAGIC_GUILD_LEAVES[otherId], turn(object, left ? 1 : 3));
     }
 };
 
-const hook = (objectIds: number, options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
+const hook = (objectIds: ObjectRef, options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
     type: 'object_interaction',
     objectIds,
     options,

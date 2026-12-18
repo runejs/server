@@ -1,3 +1,4 @@
+import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
 import { isAcrossEdge, passThroughDoor } from './pass-through';
@@ -9,11 +10,11 @@ import { isAcrossEdge, passThroughDoor } from './pass-through';
  */
 
 // Merlin's workshop in Camelot, which opens in the Holy Grail
-const MERLINS_WORKSHOP_DOOR = 24;
-const LOCKED_DOORS = [1591];
-const LOCKED_GATES = [1589, 1590];
+const MERLINS_WORKSHOP_DOOR = 'rs:object/24';
+const LOCKED_DOORS = ['rs:object/1591'];
+const LOCKED_GATES = ['rs:object/1589', 'rs:object/1590'];
 // Keep Le Faye's front door, both leaves
-const KEEP_LE_FAYE_DOOR = [71, 72];
+const KEEP_LE_FAYE_DOOR = ['rs:object/71', 'rs:object/72'];
 
 /**
  * 2004scape's p_delay(n) holds the player n + 1 ticks: the door's script waits p_delay(1) between its lines, the
@@ -52,7 +53,7 @@ const keepLeFayeDoor: objectInteractionActionHandler = async ({ player, object, 
  * @param scriptArriveDelay Whether the object's script waits the arrive delay itself, as 2004scape's locked doors
  * and gates do (p_arrivedelay).
  */
-const hook = (objectIds: number[], handler: objectInteractionActionHandler, scriptArriveDelay = false): ObjectInteractionActionHook => ({
+const hook = (objectIds: ObjectRef[], handler: objectInteractionActionHandler, scriptArriveDelay = false): ObjectInteractionActionHook => ({
     type: 'object_interaction',
     objectIds,
     options: 'open',

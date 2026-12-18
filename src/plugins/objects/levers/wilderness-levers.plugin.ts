@@ -1,3 +1,4 @@
+import { objectNumber } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
@@ -12,8 +13,8 @@ import { type LeverPull, pullLever } from './lever-teleport';
  * again. 2004scape pulls with 834 `human_leverdown` and says OSRS uses later sequences; the 435 cache has OSRS's
  * lever pull 2140, which the Mage Arena's levers use in live recordings, so these use it too.
  */
-const IN_LEVER = 1814;
-const OUT_LEVER = 1815;
+const IN_LEVER = 'rs:object/1814';
+const OUT_LEVER = 'rs:object/1815';
 // hauntedleverdown, shown for 7 ticks
 const LEVER_DOWN = { objectId: 161, ticks: 7 };
 const PULL = { animation: 2140, pulledDown: LEVER_DOWN, soundAt: 0, messageAt: 2, castAt: 3, arriveAt: 6 };
@@ -64,7 +65,7 @@ const pullIn = async (player: Player, lever: LandscapeObject): Promise<void> => 
 };
 
 const pull: objectInteractionActionHandler = ({ player, object }) => {
-    if (object.objectId === IN_LEVER) {
+    if (object.objectId === objectNumber(IN_LEVER)) {
         void pullIn(player, object);
     } else {
         void pullLever(player, object, OUT_OF_WILDERNESS);
