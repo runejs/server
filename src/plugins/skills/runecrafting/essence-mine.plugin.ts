@@ -46,7 +46,6 @@ const LANDINGS: [number, number][] = [
     [54, 21],
 ].map(([x, y]) => [45 * 64 + x, 75 * 64 + y]);
 
-const PORTAL = 2492;
 /** Where a player leaving goes back to, kept with them across logins. */
 const EXIT_KEY = 'essenceMineExit';
 const INCANTATION = 'Senventior disthine molenko!';
@@ -109,5 +108,5 @@ const leave: objectInteractionActionHandler = async ({ player }) => {
 
 export default {
     pluginId: 'rs:essence_mine',
-    hooks: [{ type: 'object_interaction', objectIds: [PORTAL], options: ['use'], walkTo: true, handler: leave }],
+    hooks: [{ type: 'object_interaction', objectIds: ['rs:object/2492'], options: ['use'], walkTo: true, handler: leave }],
 };
