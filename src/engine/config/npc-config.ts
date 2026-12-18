@@ -148,6 +148,11 @@ export interface NpcAttackServerConfig {
     impact_sound?: number;
     /** What the NPC says as it makes the attack ("I infect your body with rot..."). */
     say?: string;
+    /**
+     * The nearest, in tiles, the attack is made from: a target nearer is attacked another way (Nezikchened casts only
+     * at a player more than a tile away, and slashes one beside him).
+     */
+    min_range?: number;
 }
 
 /** A stat an attack lowers: by `constant` plus `percent` of the target's base level. */
@@ -176,6 +181,7 @@ export interface NpcAttackConfig {
     drains?: NpcStatDrain[];
     impactSound?: number;
     say?: string;
+    minRange?: number;
 }
 
 export interface NpcCombatServerConfig {
@@ -420,6 +426,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         drains: attack.drains,
         impactSound: attack.impact_sound,
         say: attack.say,
+        minRange: attack.min_range,
     }));
 };
 

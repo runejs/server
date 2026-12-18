@@ -135,13 +135,19 @@ type CasterAttack =
     | {
           own: {
               anim: string;
-              launch: string;
+              launch?: string;
               travel: string;
               profile: [number, number, number, number, number, number, number];
               impact: string;
               impactHeight: number;
+              // Its success sound, and its fail sound, by their OSRS names (the sound ids are OSRS's)
               sound: string;
-              drains: { skill: 'attack' | 'strength' | 'defence'; constant: number; percent: number }[];
+              missSound?: string;
+              maxHit?: number;
+              // Tiles: not cast from nearer (Nezikchened casts only at a player more than one away)
+              minRange?: number;
+              range?: number;
+              drains?: { skill: 'attack' | 'strength' | 'defence'; constant: number; percent: number }[];
               say?: string;
           };
           weight: number;
@@ -185,6 +191,29 @@ const CASTER_ATTACKS: Record<string, CasterAttack[]> = {
     // lines), and the kick otherwise. Where a curse cannot take, its share goes among the rest by weight, where the
     // script passes Weaken's to Curse. His turns from afar (ai_applayer2: a quarter of them casts, the Zap among
     // them; the rest close in) are not written: he closes in to fight
+    // nezikchened.rs2: his slash beside the player (ai_opplayer2), and from more than a tile away his own spell
+    // (magic_spell_nezikchened, every 5 ticks): demon_casting, his flamestrike's flight and impact (at 0, where 2004scape
+    // notes OSRS may have 124), up to 18. Its sounds, earth_strike_all and earth_strike_fail in 2004scape's synths, are
+    // OSRS's Earth Strike cast and the spell fail by name (an inference: 2004scape's synth ids are not ours). Legends'
+    // Quest's part of him is not written: there is no Legends' Quest here
+    nezikchened: [
+        { melee: true, weight: 1 },
+        {
+            own: {
+                anim: 'demon_casting',
+                travel: 'nezik_flamestrike_travel',
+                profile: [43, 31, 51, 16, -5, 64, 10],
+                impact: 'nezik_flamestrike',
+                impactHeight: 0,
+                sound: 'earthstrike_cast_and_fire',
+                missSound: 'spellfail',
+                maxHit: 18,
+                minRange: 2,
+                range: 10,
+            },
+            weight: 1,
+        },
+    ],
     melzar_the_mad: [
         { melee: true, weight: 48 },
         { spell: 'rs:weaken', weight: 20 },
@@ -357,14 +386,18 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
                         attack_type: 'magic',
                         weight: cast.weight,
                         animation: seqs.get(own.anim),
-                        projectile: {
-                            launch: spot(own.launch),
+                        attack_range: own.range,
+                        min_range: own.minRange,
+                        projectile: prune({
+                            launch: own.launch === undefined ? undefined : spot(own.launch),
                             travel: spot(own.travel),
                             profile: { start_height, end_height, delay, slope, length, offset, step },
-                        },
+                        }),
                         impact: spot(own.impact),
                         impact_height: own.impactHeight,
                         impact_sound: sound(own.sound, key),
+                        miss_sound: own.missSound === undefined ? undefined : sound(own.missSound, key),
+                        max_hit: own.maxHit,
                         drains: own.drains,
                         say: own.say,
                     });

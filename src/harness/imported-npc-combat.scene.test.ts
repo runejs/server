@@ -390,3 +390,35 @@ describe('Melzar the Mad', () => {
         expect(cabbages).toBeGreaterThan(0);
     });
 });
+
+/**
+ * Nezikchened (2004scape's nezikchened.rs2, his fight without Legends' Quest's part), who had no combat: at a player
+ * more than a tile from him he casts his flamestrike (69), and he slashes (64) one beside him, never the other way.
+ */
+describe.each([
+    ['at a player four tiles off he casts', 4, 69, 64],
+    ['at a player beside him he slashes', 1, 64, 69],
+])('Nezikchened: %s', (_name, away, made, never) => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 167 });
+        // Not fighting back, so the player stays where they stand
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+        // Three tiles across: his west edge is `away` tiles east of the player
+        await scene.spawnNpc('rs:nezikchened', { x: AT.x + away, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.until({ observation: 'npc.animation', where: { animation: made }, maxTicks: 40 })).observations;
+        seen.push(...(await time.advance(15)).observations);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('attacks that way, and only that way', () => {
+        expect(npcAnimations(seen)).toContain(made);
+        expect(npcAnimations(seen)).not.toContain(never);
+    });
+});

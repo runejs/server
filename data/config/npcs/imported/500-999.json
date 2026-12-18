@@ -11023,6 +11023,72 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[910, 898], [912, 4], [1938, 8], [1814, 12], [1690, 16], [0, 5206]]
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 150,
+            "attack": 165,
+            "strength": 168,
+            "defence": 167,
+            "magic": 160,
+            "ranged": 160
+        },
+        "offensive_stats": {
+            "speed": 5
+        },
+        "defensive_stats": {},
+        "animations": {
+            "defend": 65,
+            "death": 67
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "attack_range": 1,
+                    "weight": 1,
+                    "animation": 64
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "weight": 1,
+                    "animation": 69,
+                    "attack_range": 10,
+                    "min_range": 2,
+                    "projectile": {
+                        "travel": 195,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "impact": 197,
+                    "impact_height": 0,
+                    "impact_sound": 132,
+                    "miss_sound": 227,
+                    "max_hit": 18
+                }
+            ],
+            "attack_range": 10,
+            "max_range": 40,
+            "aggressive": true,
+            "aggression_radius": 5,
+            "demon": true,
+            "sounds": {
+                "attack": 400,
+                "defend": 404,
+                "death": 403
+            }
         }
     },
     "rs:viyeldi": {

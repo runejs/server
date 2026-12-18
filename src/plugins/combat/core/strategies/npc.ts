@@ -154,10 +154,12 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             }
             const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit ?? 0), attack), 'magic', delay);
             playLanding(target, attack, hit.accurate === true, landing, SPLASH_GRAPHIC);
-            if (hit.accurate && attack.drains) {
-                // As 2004scape's npc_spell_success and npc_stat_change_effect: the sound at once, one message however
-                // many stats it lowers
+            // As 2004scape's npc_spell_success: its sound at once
+            if (hit.accurate) {
                 playFightSound([target], attack.impactSound);
+            }
+            if (hit.accurate && attack.drains) {
+                // npc_stat_change_effect: one message however many stats it lowers
                 for (const drain of attack.drains) {
                     drainStat(target, drain.skill, drain.constant, drain.percent);
                 }

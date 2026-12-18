@@ -44,7 +44,13 @@ export const chooseAttack = (npc: Npc, target: Actor, attacks: NpcAttackConfig[]
     if (attacks.length === 1) {
         return attacks[0];
     }
-    const reaching = attacks.filter(attack => withinMeleeReach(npc, target, attack.attackRange) && drainsAllowed(attack, target));
+    const reaching = attacks.filter(
+        attack =>
+            withinMeleeReach(npc, target, attack.attackRange) &&
+            // Not made from nearer than its least range
+            !(attack.minRange !== undefined && withinMeleeReach(npc, target, attack.minRange - 1)) &&
+            drainsAllowed(attack, target),
+    );
     if (reaching.length <= 1) {
         return reaching[0] ?? null;
     }

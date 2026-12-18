@@ -105,3 +105,24 @@ describe('an NPC that casts a curse of the spellbook', () => {
         expect(chooseAttack(npc, target, [kick, weaken])).toBe(weaken);
     });
 });
+
+describe('an NPC that casts only from afar', () => {
+    const slash: NpcAttackConfig = { type: 'melee', attackType: 'slash', attackRange: 1, weight: 1 };
+    const flamestrike: NpcAttackConfig = { type: 'magic', attackType: 'magic', attackRange: 10, minRange: 2, weight: 1 };
+
+    beforeEach(() => {
+        rolls.length = 0;
+        drained.clear();
+    });
+
+    it('slashes a target beside it, without rolling', () => {
+        distance = 1;
+        expect(chooseAttack(npc, target, [slash, flamestrike])).toBe(slash);
+        expect(rolls).toEqual([]);
+    });
+
+    it('casts at one farther off', () => {
+        distance = 4;
+        expect(chooseAttack(npc, target, [slash, flamestrike])).toBe(flamestrike);
+    });
+});
