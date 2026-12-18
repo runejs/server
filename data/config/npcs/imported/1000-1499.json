@@ -4405,7 +4405,8 @@
             },
             "options": [null, "Attack", null, null, null],
             "head_icon": 6
-        }
+        },
+        "block_walk": "none"
     },
     "rs:kalphite_queen:1159": {
         "cache": {
@@ -4417,7 +4418,8 @@
                 "stand": 1183,
                 "walk": 1189
             }
-        }
+        },
+        "block_walk": "none"
     },
     "rs:kalphite_queen:1160": {
         "cache": {
@@ -4433,7 +4435,8 @@
             "scale_x": 256,
             "scale_y": 256,
             "head_icon": 0
-        }
+        },
+        "block_walk": "none"
     },
     "rs:kalphite_larva": {
         "cache": {

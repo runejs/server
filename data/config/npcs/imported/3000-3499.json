@@ -3983,7 +3983,8 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "block_walk": "none"
     },
     "rs:killerwatt": {
         "cache": {

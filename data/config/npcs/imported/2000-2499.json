@@ -496,7 +496,8 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "block_walk": "none"
     },
     "rs:dharok_the_wretched": {
         "cache": {
@@ -511,7 +512,8 @@
             "ambient": 50,
             "contrast": 50,
             "render_priority": true
-        }
+        },
+        "block_walk": "none"
     },
     "rs:guthan_the_infested": {
         "cache": {
@@ -529,7 +531,8 @@
             "ambient": 50,
             "contrast": 50,
             "render_priority": true
-        }
+        },
+        "block_walk": "none"
     },
     "rs:karil_the_tainted": {
         "cache": {
@@ -605,7 +608,8 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "block_walk": "none"
     },
     "rs:torag_the_corrupted": {
         "cache": {
@@ -659,7 +663,8 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "block_walk": "none"
     },
     "rs:verac_the_defiled": {
         "cache": {
@@ -674,7 +679,8 @@
             "ambient": 50,
             "contrast": 50,
             "render_priority": true
-        }
+        },
+        "block_walk": "none"
     },
     "rs:bloodworm": {
         "cache": {

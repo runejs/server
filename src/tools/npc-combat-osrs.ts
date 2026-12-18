@@ -560,8 +560,41 @@ const maxHitFor = (row: MonsterRow, style: 'melee' | 'ranged' | 'magic'): number
     return value !== undefined && Number.isFinite(value) ? value : undefined;
 };
 
+/**
+ * Our NPCs (by id) that take no part in actor occupancy (`block_walk: "none"`): they neither mark the tiles they stand
+ * on nor are stopped by marked ones, as OSRS leaves most bosses out of the mechanic. Source: Kris's rune-server thread
+ * "Entity blocking and stacking mechanic" (2021, research/rune-server/699367.md; MOVEMENT.md section 4) and the list
+ * of OSRS ids Chivvon posted under it, matched to ours by Jagex's names (research/gamevals-2327/2327-npc.txt), since
+ * OSRS renumbered its NPCs. Kris calls the list unconfirmed apart from God Wars. A boss not named in it keeps the
+ * default `npc`: that is a gap in the evidence, not a finding.
+ */
+const BLOCK_WALK_NONE: Record<number, string> = {
+    // barrows_ahrim .. barrows_verac (OSRS 1672-1677)
+    2025: 'Ahrim the Blighted',
+    2026: 'Dharok the Wretched',
+    2027: 'Guthan the Infested',
+    2028: 'Karil the Tainted',
+    2029: 'Torag the Corrupted',
+    2030: 'Verac the Defiled',
+    // chaoselemental (OSRS 2054)
+    3200: 'Chaos Elemental',
+    // An inference: the list names only the clan cup's copies of the Kings (clancup_dagcave_*_boss, OSRS 6496-6498),
+    // taken to fight as the Kings themselves do
+    2881: 'Dagannoth Supreme',
+    2882: 'Dagannoth Prime',
+    2883: 'Dagannoth Rex',
+    // An inference as for the Kings: only the clan cup's copies are named (clancup_kalphite_queen and _flyingqueen,
+    // OSRS 6500-6501); these are the lair's forms, 1159 the one between them. 3835 and 3836, Kalphite Queens with no
+    // known place, are left as they are
+    1158: 'Kalphite Queen',
+    1159: 'Kalphite Queen',
+    1160: 'Kalphite Queen',
+};
+
 export interface OsrsImportReport {
     written: string[];
+    // NPCs given `block_walk: "none"` from BLOCK_WALK_NONE
+    blockWalkNone: string[];
     handWritten: string[];
     unmatched: string[];
     ambiguous: string[];
@@ -663,6 +696,7 @@ export const importOsrsCombat = (
     }
     const report: OsrsImportReport = {
         written: [],
+        blockWalkNone: [],
         handWritten: [],
         unmatched: [],
         ambiguous: [],
@@ -779,6 +813,15 @@ export const importOsrsCombat = (
         for (const [key, entry] of Object.entries(entries)) {
             if (key === 'presets') {
                 continue;
+            }
+            const id = npcIds[key];
+            if (id !== undefined && BLOCK_WALK_NONE[id] && entry.block_walk === undefined) {
+                if (entry.cache && (entry.cache as { name?: string }).name !== BLOCK_WALK_NONE[id]) {
+                    throw new Error(`${key} (${id}) is not ${BLOCK_WALK_NONE[id]}`);
+                }
+                entry.block_walk = 'none';
+                report.blockWalkNone.push(key);
+                changed = true;
             }
             const additions = combatFor(key, entry, file);
             if (additions) {

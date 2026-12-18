@@ -8353,7 +8353,8 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "block_walk": "none"
     },
     "rs:dagannoth_prime": {
         "cache": {
@@ -8426,7 +8427,8 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "block_walk": "none"
     },
     "rs:dagannoth_rex": {
         "cache": {
@@ -8444,7 +8446,8 @@
             "scale_y": 190,
             "ambient": 30,
             "contrast": 30
-        }
+        },
+        "block_walk": "none"
     },
     "rs:wallasalki:2884": {
         "cache": {
