@@ -1,0 +1,8 @@
+[
+    {
+        "npc": "rs:fred_the_farmer",
+        "spawn_x": 3189,
+        "spawn_y": 3273,
+        "movement_radius": 3
+    }
+]
