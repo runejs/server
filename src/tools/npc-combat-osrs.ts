@@ -166,6 +166,8 @@ interface CapturedNpc {
     death?: number;
     // Its own sounds, recorded or named by Jagex, over any it borrows
     sounds?: { attack?: number; defend?: number; death?: number };
+    // Used though the wiki gives it melee only: an NPC no other borrows its looks from (the Barrows brothers)
+    always?: boolean;
 }
 
 // A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
@@ -685,6 +687,40 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 3993,
         sounds: { attack: 857, defend: 859, death: 858 },
     },
+    // The Barrows brothers' melee (research/BARROWS-SETS.md: r234 and r227 recordings, ids ours): one attack each, its
+    // style the wiki's; every brother is struck with 1339 and dies with 1338 (wight_hit, wight_death). Their effects
+    // (Dharok's rising damage, Verac through prayer, Guthan's heal, Torag's drain) are barrows-sets.plugin.ts's
+    'dharok the wretched': {
+        attacks: [melee('slash', 2067)],
+        defend: 424,
+        death: 836,
+        sounds: { attack: 1319, defend: 1339, death: 1338 },
+        always: true,
+    },
+    // Recorded with the spear stab 2080 though the wiki gives his style as crush
+    'guthan the infested': {
+        attacks: [melee('crush', 2080)],
+        defend: 430,
+        death: 836,
+        sounds: { attack: 1325, defend: 1339, death: 1338 },
+        always: true,
+    },
+    // 2062, which Jagex named barrow_guthan_crush, is the flail Verac swings
+    'verac the defiled': {
+        attacks: [melee('stab', 2062)],
+        defend: 2063,
+        death: 836,
+        sounds: { attack: 1333, defend: 1339, death: 1338 },
+        always: true,
+    },
+    // His hammers (2068), not the human punch a fallback gave him
+    'torag the corrupted': {
+        attacks: [melee('crush', 2068)],
+        defend: 424,
+        death: 836,
+        sounds: { attack: 1330, defend: 1339, death: 1338 },
+        always: true,
+    },
     // Section 3f, every transcript scanned (r224-r238): melee from beside the player, nothing flying, every 4 ticks.
     // The death spawn's and the gorak's "100% prayer penetration" (protection prayers do not stop them) is not written
     'death spawn': { attacks: [melee('slash', 1540)], defend: 1542, death: 1541 },
@@ -813,7 +849,7 @@ const maxHitFor = (row: MonsterRow, style: 'melee' | 'ranged' | 'magic'): number
     }));
     const named = hits.find(hit => hit.style === style || (style === 'melee' && ['stab', 'slash', 'crush'].includes(hit.style)));
     // Else the one the wiki gives no condition (a dust devil's 8, beside its 16 without a facemask)
-    const value = named?.value ?? hits.find(hit => hit.style === '')?.value;
+    const value = named?.value ?? hits.find(hit => hit.style === '' || hit.style === 'normal')?.value;
     return value !== undefined && Number.isFinite(value) ? value : undefined;
 };
 
@@ -990,7 +1026,8 @@ export const importOsrsCombat = (
         const meleeStyles = styles.filter(style => MELEE[style]);
         // The recordings' attacks, for an NPC the wiki gives a ranged or magic style (a name's melee kinds, the
         // Dagannoths that only bite, go the melee way)
-        const captured = meleeStyles.length !== styles.length ? CAPTURED[(cache.name ?? '').toLowerCase()] : undefined;
+        const named = CAPTURED[(cache.name ?? '').toLowerCase()];
+        const captured = meleeStyles.length !== styles.length || named?.always ? named : undefined;
         if (!captured && (meleeStyles.length === 0 || meleeStyles.length !== styles.length)) {
             report.notMelee.push(`${key} (${cache.name} ${cache.combat_level}: ${styles.join('/') || 'no style'})`);
             return null;

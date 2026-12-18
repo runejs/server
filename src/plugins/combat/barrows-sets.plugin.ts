@@ -1,16 +1,43 @@
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
 import { itemFamilies } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { random, randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
-import { isPlayer } from '@engine/world/actor/util';
-import { hitpointsOf } from './core/combat-state';
-import { baseLevelOf } from './core/effects';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { hitpointsOf, maxHitpointsOf, setHitpoints } from './core/combat-state';
+import { baseLevelOf, drainCurrentStat } from './core/effects';
+import { npcMeleeRoll } from './core/rolls';
+import { protectsFrom } from './prayer/prayers';
 
 /**
  * The Barrows brothers' set effects, for a player wearing all four of a brother's pieces (helm, body, legs and
- * weapon), at any stage of wear but broken. 2004scape has no Barrows (they came in 2005), so the numbers are 2006's
- * guides', each said where it is set.
+ * weapon), at any stage of wear but broken, and the brothers' own as they fight. 2004scape has no Barrows (they came
+ * in 2005); the numbers are from research/BARROWS-SETS.md: the old RuneScape wiki through the Wayback Machine (2007
+ * pages, unchanged from release in May 2005 until 2009 by the RS3 wiki's update histories), the OSRS wiki where the
+ * 2007 pages give no number. Where a value rests on one source or an inference, it says so.
  */
+
+// "A chance" in the 2007 pages; a quarter by the OSRS and RS3 wikis, the effects unchanged before 2009
+export const PROC_CHANCE = 0.25;
+
+// The graphics a proc plays on whoever it is played on, at a body's height (recorded, r227/r234)
+const GUTHAN_GRAPHIC = 398;
+const TORAG_GRAPHIC = 399;
+const AHRIM_GRAPHIC = 400;
+const KARIL_GRAPHIC = 401;
+const PROC_HEIGHT = 92;
+
+// Torag's drain: a fifth of full run energy, in hundredths of a percent
+const TORAG_ENERGY = 2000;
+
+const DHAROK = 'rs:dharok_the_wretched';
+const VERAC = 'rs:verac_the_defiled';
+const GUTHAN = 'rs:guthan_the_infested';
+const TORAG = 'rs:torag_the_corrupted';
+const isBrother = (actor: Actor | null, key: string): boolean => actor !== null && isNpc(actor) && actor.key === key;
+
+const procs = (): boolean => random() < PROC_CHANCE;
 
 export type Brother = 'dharok' | 'guthan' | 'verac' | 'torag' | 'karil' | 'ahrim';
 
@@ -48,17 +75,84 @@ export const dharokMultiplier = (hitpointsLevel: number, hitpoints: number): num
     return 1 + (lost / 100) * (hitpointsLevel / 100);
 };
 
+// Dharok himself too: hurt, he hits harder by the same rule (his recorded max, 58, at nearly no hitpoints)
 const dharok: combatModifierActionHandler = action => {
     const { attacker } = action;
-    if (!wearsSet(attacker, 'dharok')) {
+    if (wearsSet(attacker, 'dharok')) {
+        action.multipliers.push(dharokMultiplier(baseLevelOf(attacker, 'hitpoints'), hitpointsOf(attacker)));
+    } else if (isBrother(attacker, DHAROK)) {
+        action.multipliers.push(dharokMultiplier(maxHitpointsOf(attacker), hitpointsOf(attacker)));
+    }
+};
+
+/**
+ * Verac's: a quarter of the wearer's melee blows go through defence and any protection prayer (the 2007 pages:
+ * "ignoring any armour and prayers"; it broke through the Kalphite Queen's). Verac himself the same: recorded, a
+ * player on Protect from Melee took damage from 24 of his 115 blows, against 5-9% for his brothers. OSRS's extra point
+ * of damage against monsters is not in the 2007 pages, so it is not written.
+ */
+const verac: combatModifierActionHandler = action => {
+    if ((wearsSet(action.attacker, 'verac') || isBrother(action.attacker, VERAC)) && procs()) {
+        action.throughDefence = true;
+    }
+};
+
+/**
+ * A proc after a blow that did damage (an inference: the 2007 pages say only "a chance" of each), its graphic on
+ * whoever it is played on.
+ */
+export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target }) => {
+    if (!source || hit.recoil) {
         return;
     }
-    action.multipliers.push(dharokMultiplier(baseLevelOf(attacker, 'hitpoints'), hitpointsOf(attacker)));
+    const combatType = hit.combatType;
+    // Guthan's: heals the wearer by the damage, to no more than their hitpoints level (over it needed the amulet of
+    // the damned, after 2007: an inference). Guthan himself heals by what his blow would have done, a protection
+    // prayer or not (the 2007 page); a blow the prayer stopped is rolled again up to his max for it (an inference)
+    if (combatType === 'melee' && wearsSet(source, 'guthan') && hit.damage > 0 && procs()) {
+        setHitpoints(source, Math.min(maxHitpointsOf(source), hitpointsOf(source) + hit.damage));
+        target.playGraphics({ id: GUTHAN_GRAPHIC, height: PROC_HEIGHT });
+        return;
+    }
+    if (isBrother(source, GUTHAN) && procs()) {
+        const blocked = hit.damage === 0 && isPlayer(target) && protectsFrom(target, 'melee');
+        const healed = blocked && isNpc(source) ? randomBetween(0, npcMeleeRoll(source).maxHit) : hit.damage;
+        if (healed > 0) {
+            setHitpoints(source, Math.min(maxHitpointsOf(source), hitpointsOf(source) + healed));
+            target.playGraphics({ id: GUTHAN_GRAPHIC, height: PROC_HEIGHT });
+        }
+        return;
+    }
+    if (hit.damage <= 0) {
+        return;
+    }
+    // Torag's, and Torag himself: a player struck loses a fifth of full run energy
+    if (combatType === 'melee' && (wearsSet(source, 'torag') || isBrother(source, TORAG)) && isPlayer(target) && procs()) {
+        target.setRunEnergy(Math.max(0, target.runEnergy - TORAG_ENERGY));
+        target.playGraphics({ id: TORAG_GRAPHIC, height: PROC_HEIGHT });
+        return;
+    }
+    // Karil's: a player struck loses a fifth of their agility
+    if (combatType === 'ranged' && wearsSet(source, 'karil') && isPlayer(target) && procs()) {
+        drainCurrentStat(target, 'agility', 0, 20);
+        target.playGraphics({ id: KARIL_GRAPHIC, height: PROC_HEIGHT });
+        return;
+    }
+    // Ahrim's, in 2006: the target's strength lowered by a tenth (the 2007 page, the only source; OSRS lowers it by
+    // five levels, and neither touches magic)
+    if (combatType === 'magic' && wearsSet(source, 'ahrim') && procs()) {
+        drainCurrentStat(target, 'strength', 0, 10);
+        target.playGraphics({ id: AHRIM_GRAPHIC, height: PROC_HEIGHT });
+    }
 };
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:barrows_sets',
-    hooks: [{ type: 'combat_modifier', stages: 'maxHit', combatTypes: 'melee', handler: dharok }],
+    hooks: [
+        { type: 'combat_modifier', stages: 'maxHit', combatTypes: 'melee', handler: dharok },
+        { type: 'combat_modifier', stages: 'accuracy', combatTypes: 'melee', handler: verac },
+        { type: 'combat_hit', handler: barrowsHitEffects },
+    ],
 };
 
 export default plugin;
