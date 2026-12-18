@@ -266,8 +266,10 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             const reachFromHome = leash?.range ?? maxRange;
             const dx = Math.abs(target.position.x - home.x);
             const dy = Math.abs(target.position.y - home.y);
-            if (range > 1) {
-                if (Math.max(dx, dy) > reachFromHome + range) {
+            // A dragon keeping its distance reaches as far as its breath
+            const reach = keepingDistance() ? (breathRange ?? range) : range;
+            if (reach > 1) {
+                if (Math.max(dx, dy) > reachFromHome + reach) {
                     return 'end';
                 }
             } else if (Math.max(dx, dy) > reachFromHome + 1 || (dx === reachFromHome + 1 && dy === reachFromHome + 1)) {
