@@ -14,8 +14,8 @@ import { coinsHeld, payCoins } from './fare';
 /**
  * The toll gate between Lumbridge and Al-Kharid, as 2004Scape's border_gate.rs2 has it. A border guard asks 10 coins
  * of anyone who wants through, and lets a friend of Al-Kharid (Prince Ali saved) through for free. Opening the gate
- * talks to the guard on the player's side, if one stands next to the player. Through the gate, both leaves swing open
- * for three ticks and the player is put on the other side.
+ * talks to the guard on the player's side, if one stands next to the player; paying the toll at the gate skips the
+ * talk. Through the gate, both leaves swing open for three ticks and the player is put on the other side.
  */
 
 const TOLL = 10;
@@ -159,6 +159,23 @@ const open: objectInteractionActionHandler = async ({ player, position }) => {
     }
 };
 
+/**
+ * Pay-toll(10gp), the 435's fourth option on the gate (OSRS's; 2004Scape has only Open): no talk, the toll paid and
+ * the player through as if they had clicked Open and said yes. A friend of Al-Kharid goes through free. No recording
+ * has this option, so the paying message and the short of coins line are 2004Scape's.
+ */
+const payToll: objectInteractionActionHandler = async ({ player, position }) => {
+    if (!isFriendOfAlKharid(player)) {
+        if (coinsHeld(player) < TOLL) {
+            await dialogue([player], [player => [QUIZ, "Oh dear, I don't actually seem to have enough money."]]);
+            return;
+        }
+        player.sendMessage('You pay the guard.');
+        payCoins(player, TOLL);
+    }
+    await passTollGate(player, new Position(position.x, position.y, position.level));
+};
+
 /** Every four ticks a guard not talking to anyone has a one-in-four chance to look at a tile beside it. */
 const SCOUT_TICKS = 4;
 const scout: npcInitActionHandler = ({ npc }) => {
@@ -189,6 +206,7 @@ export default {
     hooks: [
         { type: 'npc_interaction', npcs: [WEST_GUARD, EAST_GUARD], options: 'talk-to', walkTo: true, handler: talkTo },
         { type: 'object_interaction', objectIds: [LEFT_GATE, RIGHT_GATE], options: 'open', walkTo: true, handler: open },
+        { type: 'object_interaction', objectIds: [LEFT_GATE, RIGHT_GATE], options: 'pay-toll(10gp)', walkTo: true, handler: payToll },
         { type: 'npc_init', npcs: [WEST_GUARD, EAST_GUARD], handler: scout },
     ],
 };

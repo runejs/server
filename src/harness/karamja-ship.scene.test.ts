@@ -8,7 +8,8 @@ import { Conversation } from './util/conversation';
 /**
  * The ship between Port Sarim and Musa Point, as 2004Scape has it. A player with 100 coins and a bottle of Karamja
  * rum pays Seaman Lorris 30 coins, sails to Karamja, crosses the gangplank ashore, has the rum confiscated by the
- * customs officer, pays the officer 30 coins, sails back, and crosses ashore and aboard again at Port Sarim.
+ * customs officer, pays the officer 30 coins, sails back, and crosses ashore and aboard again at Port Sarim. Another
+ * pays both ways with Pay-fare, unsearched.
  */
 const COINS = 995;
 const SHIP_JOURNEY = 299;
@@ -224,4 +225,47 @@ describe('the Karamja ship, short of the fare', () => {
         expect(me.inventory.amount(COINS)).toBe(29);
         expect(me.position.level).toBe(0);
     }, 180_000);
+});
+
+describe('the Karamja ship, paid with Pay-fare', () => {
+    let scene: Scene;
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes the fare without a word either way, and the customs officer does not search for the rum', async () => {
+        scene = await Scene.create({ seed: 33 });
+        await crew(scene);
+        scene.placePlayer({
+            at: { x: 3029, y: 3219 },
+            inventory: [
+                { itemId: COINS, amount: 60 },
+                { itemId: gameId('rs:karamjan_rum'), amount: 1 },
+            ],
+        });
+        const { player, time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        const chat = new Conversation(player, time);
+        const at = (): string => `${me.position.x},${me.position.y},${me.position.level}`;
+        const payFare = async (npcId: number, deck: string, arrival: string): Promise<void> => {
+            const npc = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.id === npcId)!;
+            await player.click(npc.ref, 'Pay-fare');
+            for (let i = 0; i < 20 && at() !== deck; i++) {
+                await time.advance(1);
+            }
+            await chat.until(arrival);
+            await chat.click('Click here to continue');
+        };
+        await time.advance(2);
+
+        await payFare(LORRIS, '2956,3143,1', 'The ship arrives at Karamja.');
+        expect(me.inventory.amount(COINS)).toBe(30);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You pay 30 coins and board the ship.');
+
+        await crossPlank(player, time, 2082);
+        await payFare(CUSTOMS_OFFICER, '3032,3217,1', 'The ship arrives at Port Sarim.');
+        expect(me.inventory.amount(COINS)).toBe(0);
+        expect(me.inventory.has(gameId('rs:karamjan_rum'))).toBe(true);
+    }, 240_000);
 });

@@ -16,11 +16,8 @@ import { showSpellbook } from '@plugins/combat/core/spellbook';
 const SHIP_JOURNEY = 299;
 const JOURNEY_VARP = 75;
 
-/**
- * The sailing jingle. The 435's jingle 172, which OSRS calls sailing_journey; its MIDI is not byte for byte
- * 2004Scape's "sailing journey", so it has no name in jingles.json yet.
- */
-const SAILING_JINGLE = 'rs:jingle_172';
+/** The sailing jingle, 172: OSRS plays it on the voyage, 27,644 ms long, as our cache's is (rune-js-research). */
+const SAILING_JINGLE = 'rs:sailing_journey';
 
 /** The tabs left open while at sea: the friends and ignore lists. */
 const TABS_LEFT_OPEN: ReadonlySet<number> = new Set([tabIndex.friends, tabIndex.ignores]);

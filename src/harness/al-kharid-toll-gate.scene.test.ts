@@ -8,7 +8,8 @@ import { Conversation } from './util/conversation';
 /**
  * The toll gate between Lumbridge and Al-Kharid, as 2004Scape's border_gate.rs2 has it: 10 coins to a border guard,
  * and through. A player with 20 coins asks the guard on the Lumbridge side and is walked through the gate; then
- * opens the gate from the Al-Kharid side, pays that side's guard and goes back. A player with 9 coins is turned away.
+ * opens the gate from the Al-Kharid side, pays that side's guard and goes back. A player with 9 coins is turned away,
+ * and one paying at the gate with Pay-toll goes straight through.
  */
 const COINS = 995;
 const WEST_GUARD = 925;
@@ -136,5 +137,30 @@ describe('the Al-Kharid toll gate, short of the toll', () => {
         await time.advance(6);
         expect(me.inventory.amount(COINS)).toBe(9);
         expect(me.position.x).toBeLessThan(3268);
+    }, 180_000);
+});
+
+describe('the Al-Kharid toll gate, paid with Pay-toll', () => {
+    let scene: Scene;
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes the toll at the gate without a word, and lets the player through', async () => {
+        scene = await Scene.create({ seed: 43 });
+        await guards(scene);
+        scene.placePlayer({ at: { x: 3266, y: 3227 }, inventory: [{ itemId: COINS, amount: 10 }] });
+        const { player, time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        await time.advance(2);
+        const gate = (await player.look(4)).entities.find(entity => entity.type === 'object' && entity.id === LEFT_GATE)!;
+        await player.click(gate.ref, 'Pay-toll(10gp)');
+        for (let i = 0; i < 8 && me.position.x !== 3268; i++) {
+            await time.advance(1);
+        }
+        expect(`${me.position.x},${me.position.y}`).toBe('3268,3227');
+        expect(me.inventory.amount(COINS)).toBe(0);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You pay the guard.');
     }, 180_000);
 });
