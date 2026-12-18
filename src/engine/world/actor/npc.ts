@@ -249,9 +249,6 @@ export class Npc extends Actor {
         if (!super.canMove()) {
             return false;
         }
-        if (this.metadata.following) {
-            return false;
-        }
         return this.updateFlags.faceActor === null && this.updateFlags.animation === null;
     }
 

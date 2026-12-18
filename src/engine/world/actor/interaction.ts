@@ -48,9 +48,11 @@ export interface InteractionRequest {
     /**
      * How the actor goes after another actor. `route` finds a way, as a player's click does. `direct` steps
      * straight at the target one tile a tick and stops when something is in the way, which is how the game's
-     * NPCs pursue and why a fence is a safe spot from them. Defaults to `route`.
+     * NPCs pursue and why a fence is a safe spot from them. `follow` walks naively onto the tile the target last
+     * stepped from, every turn, as a player follows another (2004Scape's op3 and followX): it never reaches the
+     * target and never gives up for being blocked. Defaults to `route`.
      */
-    pursuit?: 'route' | 'direct';
+    pursuit?: 'route' | 'direct' | 'follow';
     /**
      * Whether arriving delays the actor for a tick when they moved on the way, which is what lines an
      * action's animation up with the last step. Defaults to true; combat passes false.
@@ -90,7 +92,7 @@ type ActiveInteraction = InteractionRequest & {
     arriveDelay: boolean;
     arriveDelayTicks: number;
     repeat: boolean;
-    pursuit: 'route' | 'direct';
+    pursuit: 'route' | 'direct' | 'follow';
 };
 
 /**
@@ -360,6 +362,10 @@ export class Interaction {
         }
 
         const chasing = current.target.kind === 'actor';
+        if (current.target.kind === 'actor' && current.pursuit === 'follow') {
+            this.followStep(current.target.actor);
+            return;
+        }
         if (chasing && current.pursuit === 'direct') {
             // Straight at the target, every tick, for as long as the target is worth pursuing: whoever started
             // the pursuit decides when it ends, and standing blocked is not a reason
@@ -511,6 +517,50 @@ export class Interaction {
             this.actor.walkingQueue.add(step.x, step.y);
             return;
         }
+    }
+
+    /**
+     * Walks a step (two when running) towards the tile the leader last stepped from, or the tile west of them when
+     * they have not stepped since they appeared, as 2004Scape's engine sets lastStepX. Each step is the game's naive
+     * one: straight at the tile, or along one axis when that is blocked, or no step at all.
+     */
+    private followStep(leader: Actor): void {
+        const to = leader.lastMovementPosition ?? new Position(leader.position.x - 1, leader.position.y, leader.position.level);
+        this.actor.walkingQueue.clear();
+        const steps = isPlayer(this.actor) && this.actor.settings.runEnabled ? 2 : 1;
+        let from = this.actor.position;
+        for (let i = 0; i < steps; i++) {
+            const step = this.naiveStep(from, to);
+            if (!step) {
+                return;
+            }
+            this.actor.walkingQueue.valid = true;
+            this.actor.walkingQueue.add(step.x, step.y);
+            from = step;
+        }
+    }
+
+    /**
+     * 2004Scape's takeStep for a single-tile walker: the step straight towards the tile, diagonal if it is, then the
+     * step along x alone, then along y alone; none when all are blocked or the walker is already there.
+     */
+    private naiveStep(from: Position, to: Position): Position | null {
+        const dx = Math.sign(to.x - from.x);
+        const dy = Math.sign(to.y - from.y);
+        if (dx === 0 && dy === 0) {
+            return null;
+        }
+        const tries: [number, number][] = [[dx, dy]];
+        if (dx !== 0 && dy !== 0) {
+            tries.push([dx, 0], [0, dy]);
+        }
+        for (const [stepX, stepY] of tries) {
+            const step = new Position(from.x + stepX, from.y + stepY, from.level);
+            if (this.actor.pathfinding.canMoveTo(from, step)) {
+                return step;
+            }
+        }
+        return null;
     }
 
     /**

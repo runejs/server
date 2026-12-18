@@ -14,7 +14,6 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { logger } from '@runejs/common';
 import { type Observable, Subject } from 'rxjs';
-import { take } from 'rxjs/operators';
 import type { ActorMetadata } from './metadata';
 import { Pathfinding } from './pathfinding';
 import { Skills } from './skills';
@@ -171,49 +170,19 @@ export abstract class Actor {
         };
     }
 
-    public moveBehind(target: Actor): boolean {
-        if (this.position.level !== target.position.level) {
-            return false;
-        }
-
-        const distance = Math.floor(this.position.distanceBetween(target.position));
-        if (distance > 16) {
-            this.clearFaceActor();
-            return false;
-        }
-
-        let ignoreDestination = true;
-        let desiredPosition = target.position;
-        if (target.lastMovementPosition) {
-            desiredPosition = target.lastMovementPosition;
-            ignoreDestination = false;
-        }
-
-        this.pathfinding.walkTo(desiredPosition, {
-            pathingSearchRadius: distance + 2,
-            ignoreDestination,
-        });
-
-        return true;
-    }
-
+    /**
+     * Follows the other actor until something else is done: every turn a step towards the tile they last stepped
+     * from, walked as the game walks a follow (2004Scape's op3), facing them throughout.
+     */
     public follow(target: Actor): void {
-        this.face(target, false, false, false);
-        this.metadata.following = target;
-
-        this.moveBehind(target);
-        const stop = (): void => {
-            subscription.unsubscribe();
-            interrupted.unsubscribe();
-            this.face(null);
-            delete this.metadata.following;
-        };
-        const subscription = target.walkingQueue.movementEvent.subscribe(() => {
-            if (!this.moveBehind(target)) {
-                stop();
-            }
+        this.interact({
+            target: { kind: 'actor', actor: target },
+            pursuit: 'follow',
+            repeat: true,
+            arriveDelay: false,
+            reach: () => false,
+            run: () => undefined,
         });
-        const interrupted = this.interrupted$.pipe(take(1)).subscribe(stop);
     }
 
     public walkTo(target: Actor): boolean;
