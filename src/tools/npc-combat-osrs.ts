@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
 import { type Definition, read2004scapeNpcs, readPack, walk } from './npc-combat-import';
+import { OSRS_NAMES } from './slayer-levels';
 
 /**
  * `npm run npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt>
@@ -1012,7 +1013,9 @@ export const importOsrsCombat = (
         if (id === undefined || definitions.has(id)) {
             return null;
         }
-        const rows = (byName.get((cache.name ?? '').toLowerCase()) ?? []).filter(row => row.combat_level === cache.combat_level);
+        // By OSRS's spelling where our 2006 cache spells the name otherwise
+        const ourName = (cache.name ?? '').toLowerCase();
+        const rows = (byName.get(OSRS_NAMES[ourName] ?? ourName) ?? []).filter(row => row.combat_level === cache.combat_level);
         if (rows.length === 0) {
             report.unmatched.push(`${key} (${cache.name} ${cache.combat_level})`);
             return null;
