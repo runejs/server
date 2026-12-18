@@ -8,7 +8,7 @@ import type { Player } from './player';
 export const CLIENT_FEATURE_DEFINITIONS = 1;
 /**
  * Bit 2: the client reads sequences in the newer format (opcode 1's frame count a short, opcode 13's frame sounds),
- * which a server with sequenceFormat 'newer' builds group 12 in, and needs (docs/MODS.md#sequences-and-the-client).
+ * as a server with sequenceFormat 'newer' serves every sequence in group 64, and needs (docs/MODS.md#sequences-and-the-client).
  */
 export const CLIENT_FEATURE_SEQUENCES = 2;
 

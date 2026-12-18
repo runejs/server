@@ -42,10 +42,10 @@ export interface GameServerConfig {
      */
     modsLockPath?: string;
     /**
-     * The format the cache build writes the sequences' group (config group 12) in: '435' (the default) keeps the 435
-     * cache's, which every 435 client reads, and takes a mod's sequence only where that format holds it whole; 'newer'
-     * re-encodes them in the format OSRS's take, frame sounds and all, and turns away a client whose release cannot
-     * read it (docs/MODS.md#sequences-and-the-client).
+     * The sequences the cache build serves. Config group 12 is always the 435 cache's, byte for byte. '435' (the
+     * default) serves only that, and loads no mod that brings sequences; 'newer' also serves group 64, every sequence
+     * in the format OSRS's take (frame sounds and all), the 435's re-encoded and the mods' added, and turns away a
+     * client whose release cannot read it (docs/MODS.md#sequences-and-the-client).
      */
     sequenceFormat?: '435' | 'newer';
     /**

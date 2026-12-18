@@ -57,6 +57,26 @@ describe('mods', () => {
         }
     });
 
+    it('with sequences of their own refuse unless they require the newer sequence format', () => {
+        const mods = modsFolder();
+        try {
+            for (const [namespace, manifest] of [
+                ['loose', {}],
+                ['declared', { requires: { sequence_format: 'newer' } }],
+            ] as const) {
+                mods.add(namespace, { ...manifest, includes: { configs: false, hooks: false, cache: true } }, ['cache/sequences']);
+                writeFileSync(join(mods.dir, namespace, 'cache', 'sequences', 'walk.dat'), Buffer.from([0]));
+            }
+            expect(reasons(() => loadMods(mods.dir, ['loose'], { sequenceFormat: 'newer' }))).toBe(
+                'loose brings sequences (cache/sequences), which only a server with the newer sequence format serves: ' +
+                    'add "requires": { "sequence_format": "newer" } to its mod.json',
+            );
+            expect(loadMods(mods.dir, ['declared'], { sequenceFormat: 'newer' }).map(mod => mod.namespace)).toEqual(['declared']);
+        } finally {
+            mods.done();
+        }
+    });
+
     it('are left out, saying why, when the server does not meet what they require, and refuse when the config names them', () => {
         const mods = modsFolder();
         try {

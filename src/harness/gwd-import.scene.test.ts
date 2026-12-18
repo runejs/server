@@ -1,39 +1,37 @@
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
+import { NEWER_SEQUENCE_GROUP } from '@engine/cache/build-cache';
+import { Js5Store } from '@engine/cache/js5';
 import { decodeSequenceFile } from '@engine/cache/sequence-codec';
+import { decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import { kindRegistries } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import { PNG } from 'pngjs';
+import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { PNG } from 'pngjs';
-import { Js5Store } from '@engine/cache/js5';
-import { decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
-import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { Lockstep } from './time';
 
 /**
  * The God Wars import (docs/MODS.md#the-importer) in the game: the gwd mod as the importer wrote it, from OSRS build 26,
  * at the commit mods.lock.json pins (its own repository's; fetched to .cache/mods, or skipped saying why when it can
- * be neither fetched nor found there). Its sequences include frame sounds, so it needs group 12 in the newer format and
- * the client that reads it: these run with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise.
+ * be neither fetched nor found there). Its sequences include frame sounds, so it needs group 64 (the newer format) and the
+ * harness's client, which reads it.
  */
-const sequenceClient = process.env.RUNEJS_SEQUENCE_CLIENT_DIR;
-const gwd = sequenceClient ? lockedMod('gwd') : { why: 'no RUNEJS_SEQUENCE_CLIENT_DIR' };
-const describeWithGwd = sequenceClient ? describeWithLockedMod('gwd', gwd) : describe.skip;
+const gwd = lockedMod('gwd');
+const describeWithGwd = describeWithLockedMod('gwd', gwd);
 const gwdDir = 'dir' in gwd ? gwd.dir : '';
 
 describeWithGwd('the God Wars import', () => {
     /** In Graardor's stronghold, on level 2 as in OSRS. */
     const AT = { x: 2870, y: 5360, level: 2 };
-    const clientDir = process.env.RUNEJS_CLIENT_DIR;
     let work: string;
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
 
     beforeAll(async () => {
-        process.env.RUNEJS_CLIENT_DIR = sequenceClient;
         work = mkdtempSync(join(tmpdir(), 'runejs-gwd-'));
         // The boot registers gwd's keys: a copy of the data, so the committed registries are not written here
         cpSync('data', join(work, 'data'), { recursive: true });
@@ -55,7 +53,6 @@ describeWithGwd('the God Wars import', () => {
     }, 300_000);
 
     afterAll(async () => {
-        process.env.RUNEJS_CLIENT_DIR = clientDir;
         await scene?.destroy();
         rmSync(work, { recursive: true, force: true });
     });
@@ -120,10 +117,10 @@ describeWithGwd('the God Wars import', () => {
     it('builds every graphic it imported with its model and sequence, and the client draws the ones a tile shows', async () => {
         const spots = Object.keys(JSON.parse(readFileSync(join(gwdDir, 'imported.json'), 'utf8')).imported.spotanims);
         expect(spots.length).toBeGreaterThan(0);
-        // In the cache the client was served: each spot anim, its model in archive 7 and its sequence in group 12
+        // In the cache the client was served: each spot anim, its model in archive 7 and its sequence in group 64
         const built = Js5Store.open(join(work, 'build'));
         const group13 = built.groupFiles(2, 13);
-        const sequences = built.groupFiles(2, 12);
+        const sequences = built.groupFiles(2, NEWER_SEQUENCE_GROUP);
         const models = built.referenceTable(7).groups;
         const unbuilt = spots.filter(key => {
             const spot = decodeSpotAnimFile(0, group13.get(kindRegistries.spotanims.idOf(key)!)!);

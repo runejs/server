@@ -57,6 +57,8 @@ describe("a mod's model, frames and sequence", () => {
             author: 'rune-js-cache-data',
             ...(dependsOn ? { depends_on: dependsOn } : {}),
             includes: { configs: true, hooks: false, cache },
+            // Both bring a sequence, which only group 64 holds: the newer format's
+            requires: { sequence_format: 'newer' },
         });
     const posed = (cache: object) => ({
         cache: { name: 'Rat', size: 1, combat_level: 1, options: [null, 'Attack', null, null, null], ...cache },
@@ -103,7 +105,7 @@ describe("a mod's model, frames and sequence", () => {
     let centre: { x: number; y: number } | undefined;
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED, dataDir, builtCacheDir: join(work, 'build'), modsDir });
+        scene = await Scene.create({ seed: SEED, dataDir, builtCacheDir: join(work, 'build'), modsDir, sequenceFormat: 'newer' });
         scene.placePlayer({ at: AT });
         ({ player, time } = await scene.begin());
         await time.advance(2);
