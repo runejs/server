@@ -32,5 +32,165 @@
             "broken": "rs:dharoks_axe:5",
             "repair": 100
         }
+    },
+    "rs:guthans_helm": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:guthans_helm_100", "rs:guthans_helm_75", "rs:guthans_helm_50", "rs:guthans_helm_25"],
+            "broken": "rs:guthans_helm_0",
+            "repair": 60
+        }
+    },
+    "rs:guthans_platebody": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:guthans_body_100", "rs:guthans_body_75", "rs:guthans_body_50", "rs:guthans_body_25"],
+            "broken": "rs:guthans_body_0",
+            "repair": 90
+        }
+    },
+    "rs:guthans_chainskirt": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:guthans_skirt_100", "rs:guthans_skirt_75", "rs:guthans_skirt_50", "rs:guthans_skirt_25"],
+            "broken": "rs:guthans_skirt_0",
+            "repair": 80
+        }
+    },
+    "rs:guthans_warspear": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:guthans_spear_100", "rs:guthans_spear_75", "rs:guthans_spear_50", "rs:guthans_spear_25"],
+            "broken": "rs:guthans_spear_0",
+            "repair": 100
+        }
+    },
+    "rs:veracs_helm": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:veracs_helm_100", "rs:veracs_helm_75", "rs:veracs_helm_50", "rs:veracs_helm_25"],
+            "broken": "rs:veracs_helm_0",
+            "repair": 60
+        }
+    },
+    "rs:veracs_brassard": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:veracs_top_100", "rs:veracs_top_75", "rs:veracs_top_50", "rs:veracs_top_25"],
+            "broken": "rs:veracs_top_0",
+            "repair": 90
+        }
+    },
+    "rs:veracs_plateskirt": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:veracs_skirt_100", "rs:veracs_skirt_75", "rs:veracs_skirt_50", "rs:veracs_skirt_25"],
+            "broken": "rs:veracs_skirt_0",
+            "repair": 80
+        }
+    },
+    "rs:veracs_flail": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:veracs_flail_100", "rs:veracs_flail_75", "rs:veracs_flail_50", "rs:veracs_flail_25"],
+            "broken": "rs:veracs_flail_0",
+            "repair": 100
+        }
+    },
+    "rs:torags_helm": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:torags_helm_100", "rs:torags_helm_75", "rs:torags_helm_50", "rs:torags_helm_25"],
+            "broken": "rs:torags_helm_0",
+            "repair": 60
+        }
+    },
+    "rs:torags_platebody": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:torags_body_100", "rs:torags_body_75", "rs:torags_body_50", "rs:torags_body_25"],
+            "broken": "rs:torags_body_0",
+            "repair": 90
+        }
+    },
+    "rs:torags_platelegs": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:torags_legs_100", "rs:torags_legs_75", "rs:torags_legs_50", "rs:torags_legs_25"],
+            "broken": "rs:torags_legs_0",
+            "repair": 80
+        }
+    },
+    "rs:torags_hammers": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:torags_hammer_100", "rs:torags_hammer_75", "rs:torags_hammer_50", "rs:torags_hammer_25"],
+            "broken": "rs:torags_hammer_0",
+            "repair": 100
+        }
+    },
+    "rs:karils_coif": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:karils_coif_100", "rs:karils_coif_75", "rs:karils_coif_50", "rs:karils_coif_25"],
+            "broken": "rs:karils_coif_0",
+            "repair": 60
+        }
+    },
+    "rs:karils_leathertop": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:karils_top_100", "rs:karils_top_75", "rs:karils_top_50", "rs:karils_top_25"],
+            "broken": "rs:karils_top_0",
+            "repair": 90
+        }
+    },
+    "rs:karils_leatherskirt": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:karils_skirt_100", "rs:karils_skirt_75", "rs:karils_skirt_50", "rs:karils_skirt_25"],
+            "broken": "rs:karils_skirt_0",
+            "repair": 80
+        }
+    },
+    "rs:karils_crossbow": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:karils_x_bow_100", "rs:karils_x_bow_75", "rs:karils_x_bow_50", "rs:karils_x_bow_25"],
+            "broken": "rs:karils_x_bow_0",
+            "repair": 100
+        }
+    },
+    "rs:ahrims_hood": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:ahrims_hood_100", "rs:ahrims_hood_75", "rs:ahrims_hood_50", "rs:ahrims_hood_25"],
+            "broken": "rs:ahrims_hood_0",
+            "repair": 60
+        }
+    },
+    "rs:ahrims_robetop": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:ahrims_top_100", "rs:ahrims_top_75", "rs:ahrims_top_50", "rs:ahrims_top_25"],
+            "broken": "rs:ahrims_top_0",
+            "repair": 90
+        }
+    },
+    "rs:ahrims_robeskirt": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:ahrims_skirt_100", "rs:ahrims_skirt_75", "rs:ahrims_skirt_50", "rs:ahrims_skirt_25"],
+            "broken": "rs:ahrims_skirt_0",
+            "repair": 80
+        }
+    },
+    "rs:ahrims_staff": {
+        "degrades": {
+            "points": 1000,
+            "stages": ["rs:ahrims_staff_100", "rs:ahrims_staff_75", "rs:ahrims_staff_50", "rs:ahrims_staff_25"],
+            "broken": "rs:ahrims_staff_0",
+            "repair": 100
+        }
     }
 }
