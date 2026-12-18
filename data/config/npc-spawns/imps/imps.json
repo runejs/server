@@ -1,0 +1,284 @@
+[
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2595,
+        "spawn_y": 3131,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2597,
+        "spawn_y": 3120,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2606,
+        "spawn_y": 3126,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2608,
+        "spawn_y": 3134,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2614,
+        "spawn_y": 3116,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2616,
+        "spawn_y": 3126,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2621,
+        "spawn_y": 3133,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2622,
+        "spawn_y": 3118,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2625,
+        "spawn_y": 3203,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2625,
+        "spawn_y": 3217,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2629,
+        "spawn_y": 3233,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2630,
+        "spawn_y": 3210,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2632,
+        "spawn_y": 3202,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2633,
+        "spawn_y": 3222,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2633,
+        "spawn_y": 3243,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2639,
+        "spawn_y": 3206,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2639,
+        "spawn_y": 3230,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2832,
+        "spawn_y": 3170,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2832,
+        "spawn_y": 3177,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2837,
+        "spawn_y": 3184,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2841,
+        "spawn_y": 3163,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2849,
+        "spawn_y": 3186,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2850,
+        "spawn_y": 3165,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2857,
+        "spawn_y": 3179,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2859,
+        "spawn_y": 3177,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2941,
+        "spawn_y": 3236,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2947,
+        "spawn_y": 3329,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2951,
+        "spawn_y": 3360,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3009,
+        "spawn_y": 3307,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3011,
+        "spawn_y": 3314,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3015,
+        "spawn_y": 3314,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3073,
+        "spawn_y": 3250,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3073,
+        "spawn_y": 3498,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3078,
+        "spawn_y": 3461,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3078,
+        "spawn_y": 3499,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3134,
+        "spawn_y": 3487,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3177,
+        "spawn_y": 3405,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3205,
+        "spawn_y": 3355,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3213,
+        "spawn_y": 3502,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3214,
+        "spawn_y": 3281,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3217,
+        "spawn_y": 3226,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3234,
+        "spawn_y": 3506,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3238,
+        "spawn_y": 3390,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3240,
+        "spawn_y": 3307,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3246,
+        "spawn_y": 3458,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3261,
+        "spawn_y": 3514,
+        "movement_radius": 27
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3299,
+        "spawn_y": 3273,
+        "movement_radius": 27
+    }
+]
