@@ -34,6 +34,11 @@ export interface InteractionRequest {
      */
     holds?: () => boolean;
     /**
+     * Called when the target is gone (left the world, or the actor's level), after the interaction has ended: a
+     * fight's end, so that the NPC goes back to what it was doing.
+     */
+    lost?: () => void;
+    /**
      * How many tiles away still counts as reached. Defaults to one, adjacent.
      */
     distance?: number;
@@ -222,7 +227,13 @@ export class Interaction {
             return;
         }
 
-        if (!this.targetPresent(current.target) || (current.holds && !current.holds())) {
+        if (!this.targetPresent(current.target)) {
+            this.cancel();
+            current.lost?.();
+            this.actor.walkingQueue.process();
+            return;
+        }
+        if (current.holds && !current.holds()) {
             this.cancel();
             this.actor.walkingQueue.process();
             return;
@@ -608,10 +619,12 @@ export class Interaction {
             case 'item':
                 return !target.item.removed;
             case 'actor':
+                // A player who has logged out is gone, as 2004Scape's isValid drops one that is logging out
                 return (
                     !!target.actor.position &&
                     target.actor.position.level === this.actor.position.level &&
-                    (!isNpc(target.actor) || target.actor.exists)
+                    (!isNpc(target.actor) || target.actor.exists) &&
+                    (!isPlayer(target.actor) || target.actor.inWorld)
                 );
             case 'position':
                 return true;

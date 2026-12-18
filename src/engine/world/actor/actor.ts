@@ -480,6 +480,11 @@ export abstract class Actor {
         this.occupy();
     }
 
+    /** Whether the actor is in the world: from its arrival until it leaves (a player logs out, an NPC is removed). */
+    public get inWorld(): boolean {
+        return this.active;
+    }
+
     /** How many tiles across the actor stands: one, and more for big NPCs. */
     public get size(): number {
         return 1;
