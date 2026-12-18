@@ -206,6 +206,11 @@ describe.each([
     ['a fire wizard', 'rs:fire_wizard', 1162, 99, 'Fire Wizard'],
     // r231: a ranged blow from beside the player, nothing flying
     ['a dust devil', 'rs:dust_devil', 1557, 99, 'Dust devil'],
+    // Section 3f: the death spawn and gorak set upon a player; the icefiend and the tortoise's riders are struck first
+    ['a death spawn', 'rs:death_spawn', 1540, 99],
+    ['a gorak', 'rs:gorak', 4300, 99],
+    ['an icefiend', 'rs:icefiend', 1582, 99, 'Icefiend'],
+    ['a battle tortoise', 'rs:tortoise', 3954, 99, 'Tortoise'],
 ])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];

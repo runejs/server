@@ -6827,6 +6827,77 @@
             "contrast": 15,
             "turn_speed": 15,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 30,
+            "strength": 100,
+            "defence": 80,
+            "ranged": 50,
+            "magic": 50
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3961
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3954,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 10,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 25,
+                            "delay": 2,
+                            "slope": 10,
+                            "length": 13,
+                            "offset": 3,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 11
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3956,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 500,
+                        "profile": {
+                            "start_height": 47,
+                            "end_height": 25,
+                            "delay": 0,
+                            "slope": 10,
+                            "length": 50,
+                            "offset": 10,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 11
+                }
+            ]
         }
     },
     "rs:captain_dalbur": {

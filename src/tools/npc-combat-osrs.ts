@@ -161,6 +161,8 @@ interface CapturedNpc {
     attacks: CapturedAttack[];
     defend?: number;
     death?: number;
+    // Its own sounds, recorded or named by Jagex, over any it borrows
+    sounds?: { attack?: number; defend?: number; death?: number };
 }
 
 // A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
@@ -480,6 +482,41 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // r233 (about 135 attacks): bite 2985, tail 2986, and the iceball 2989 whose impact 502 lands at once (its
     // projectile carries an end before its start, so its flight is never drawn); 6 ticks for every style. Its icy
     // breath (2988) is left out: it wants the elemental shield's rules, which are not built
+    // Section 3f, every transcript scanned (r224-r238): melee from beside the player, nothing flying, every 4 ticks.
+    // The death spawn's and the gorak's "100% prayer penetration" (protection prayers do not stop them) is not written
+    'death spawn': { attacks: [melee('slash', 1540)], defend: 1542, death: 1541 },
+    // The icefiend fights with the pyrefiend's sequences, a magical melee; its own sound 531
+    icefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580, sounds: { attack: 531 } },
+    gorak: { attacks: [melee('crush', 4300)], defend: 4301, death: 4302, sounds: { attack: 2867 } },
+    // The battle tortoise's riders (r238, a few samples each, so one point each for the flight): the gnome archer's
+    // bronze arrow (10; 180 -> 100, so 45 -> 25 here; start 2, angle 10, progress 3; 50 at seven tiles, fitted to 5 a
+    // tile) and the mage's iceball (500; 190 -> 100; start 0, angle 10, progress 10; 75 at five tiles). Which of the
+    // tortoise's own sequences (3957-3960) is its crush is not known, so its bite is not written; the riders equally
+    tortoise: {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 3954,
+                attack_range: 7,
+                projectile: {
+                    travel: 10,
+                    profile: { start_height: 45, end_height: 25, delay: 2, slope: 10, length: 13, offset: 3, step: 5 },
+                },
+            },
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3956,
+                attack_range: 7,
+                projectile: {
+                    travel: 500,
+                    profile: { start_height: 47, end_height: 25, delay: 0, slope: 10, length: 50, offset: 10, step: 5 },
+                },
+            },
+        ],
+        defend: 3961,
+    },
     // r231 (175 attacks, NPC-ATTACKS.md section 3e): 1557 every 4 ticks, nothing flying and no graphic: the wiki's
     // "ranged melee", a ranged blow from beside the target that lands as a swing does. The wiki's 16 without a facemask
     // is not written (no rule raises an NPC's max hit for what its target wears): it hits up to the wiki's 8
@@ -819,7 +856,11 @@ export const importOsrsCombat = (
                 aggression_radius: aggressive ? 1 : undefined,
                 demon: attributes.includes('demon') ? true : undefined,
                 undead: attributes.includes('undead') ? true : undefined,
-                sounds: Object.keys(looks.sounds).length ? looks.sounds : undefined,
+                sounds: captured?.sounds
+                    ? { ...looks.sounds, ...captured.sounds }
+                    : Object.keys(looks.sounds).length
+                      ? looks.sounds
+                      : undefined,
             }),
         });
     };
