@@ -1,0 +1,119 @@
+import { statRandom } from '@engine/world/skill-util/stat-random';
+import * as data from '../../../../data/config/cooking.json';
+
+/** What a food is cooked on: a fire, or a range (an oven). */
+export type CookingSource = 'fire' | 'range';
+
+/** A stat roll's `[low, high]`, out of 256 (see `statRandomOdds`). */
+export type CookingOdds = [number, number];
+
+export interface Food {
+    /** What it becomes; none, and it cannot be cooked (its messages say why). */
+    cooked?: string;
+    burnt?: string;
+    /** An item given back with the result, as a cake's tin. */
+    also?: string;
+    level?: number;
+    experience?: number;
+    fire?: CookingOdds;
+    range?: CookingOdds;
+    lumbridge?: CookingOdds;
+    gauntlets?: CookingOdds;
+    messages?: {
+        cookingFire?: string | null;
+        cookingRange?: string | null;
+        cooked?: string | null;
+        burnt?: string | null;
+        notOnFire?: string;
+        notOnRange?: string;
+    };
+}
+
+// The JSON types pairs as number[]; the file holds [low, high] pairs
+const foods = data.items as unknown as Record<string, Food>;
+const fires = new Set<number>(data.sources.fire);
+const ranges = new Set<number>(data.sources.range);
+
+/** The Lumbridge Castle range, which burns less once Cook's Assistant is done, and not at all is lent before. */
+export const LUMBRIDGE_RANGE = data.sources.lumbridge;
+
+/** The raw items, by key, that cooking knows. */
+export const cookableKeys = (): string[] => Object.keys(foods);
+
+/** Every object food is cooked on. */
+export const cookingSourceIds = (): number[] => [...fires, ...ranges];
+
+export const foodFor = (key: string): Food | undefined => foods[key];
+
+export const sourceOf = (objectId: number): CookingSource | null => (ranges.has(objectId) ? 'range' : fires.has(objectId) ? 'fire' : null);
+
+/**
+ * The roll a food is cooked with: cooking gauntlets worn first, then the Lumbridge range (its own roll, once the
+ * quest lends it), then a range where it differs from a fire, then the fire's.
+ */
+export const cookingOdds = (
+    food: Food,
+    source: CookingSource,
+    { lumbridge = false, gauntlets = false }: { lumbridge?: boolean; gauntlets?: boolean } = {},
+): CookingOdds => {
+    if (gauntlets && food.gauntlets) {
+        return food.gauntlets;
+    }
+    if (lumbridge && food.lumbridge) {
+        return food.lumbridge;
+    }
+    if (source === 'range' && food.range) {
+        return food.range;
+    }
+    return food.fire ?? [0, 0];
+};
+
+/**
+ * Whether one food cooks at a level with these odds: `[1, 1]` always (a food that only changes, as cooked meat to burnt
+ * meat for Witch's Potion), `[0, 0]` never, anything else the game's stat roll, as 2004scape's cooking.rs2 has it.
+ */
+export const cooks = (level: number, [low, high]: CookingOdds): boolean => {
+    if (low === 1 && high === 1) {
+        return true;
+    }
+    if (low === 0 && high === 0) {
+        return false;
+    }
+    return statRandom(level, low, high);
+};
+
+/**
+ * Why a food cannot be cooked here, now, as the game says it: a food that is never cooked, one that needs the other
+ * source, or a Cooking level too low; null when it can be.
+ */
+export const cookingRefusal = (food: Food, source: CookingSource, level: number, cookedName: string): string | null => {
+    const notHere = source === 'fire' ? food.messages?.notOnFire : food.messages?.notOnRange;
+    if (notHere) {
+        return notHere;
+    }
+    if (!food.cooked) {
+        return "You can't cook that.";
+    }
+    if (level < (food.level ?? 1)) {
+        return `You need a Cooking level of ${food.level} to cook ${cookedName.toLowerCase()}.`;
+    }
+    return null;
+};
+
+/** The lines a food is cooked with: as it goes on, and after (null for none). */
+export const cookingLines = (
+    food: Food,
+    source: CookingSource,
+    cookedName: string,
+): { cooking: string | null; cooked: string | null; burnt: string | null } => {
+    const name = cookedName.toLowerCase();
+    const pick = (line: string | null | undefined, fallback: string): string | null => (line === undefined ? fallback : line);
+    return {
+        cooking:
+            source === 'fire'
+                ? pick(food.messages?.cookingFire, `You cook the ${name} on the fire...`)
+                : pick(food.messages?.cookingRange, `You put the ${name} on the stove.`),
+        cooked: pick(food.messages?.cooked, `The ${name} is now nicely cooked.`),
+        burnt: pick(food.messages?.burnt, `You accidentally burn the ${name}.`),
+    };
+};
