@@ -23,6 +23,9 @@ const dataCopy = (): string => {
     return dir;
 };
 
+/** The highest item group version a registry file records. */
+const latest = (registry: { builds: { items: Record<string, number> } }): number => Math.max(...Object.values(registry.builds.items));
+
 const names = async (player: PlayerChannel): Promise<(string | null)[]> => (await player.look()).inventory.map(item => item.name);
 
 /**
@@ -130,7 +133,7 @@ describe('a committed item whose number a live item holds', () => {
             // Recorded beside the canon, with the item group the move made; the committed registry is untouched
             const layer = JSON.parse(readFileSync(join(canon, 'registry', 'items.json'), 'utf8'));
             expect(layer.moves).toEqual({ 'rs:dev_bowl': moved });
-            expect(layer.builds.items.version).toBeGreaterThan(JSON.parse(committed).versions.items);
+            expect(layer.builds.items.version).toBeGreaterThan(latest(JSON.parse(committed)));
             expect(readFileSync(registryPath, 'utf8')).toBe(committed);
 
             scene.placePlayer({ at: { x: 3222, y: 3218 }, inventory: [live, moved] });
@@ -150,7 +153,7 @@ describe('a committed item whose number a live item holds', () => {
         const folded = JSON.parse(readFileSync(registryPath, 'utf8'));
         expect(folded.ids['rs:dev_bowl']).toBe(layer.moves['rs:dev_bowl']);
         expect(folded.ids['harness:live_cup']).toBeUndefined();
-        expect(folded.versions.items).toBeGreaterThanOrEqual(layer.builds.items.version);
+        expect(latest(folded)).toBeGreaterThanOrEqual(layer.builds.items.version);
 
         const once = readFileSync(registryPath, 'utf8');
         const second = await Scene.create({ seed: 74, dataDir: join(work, 'data'), builtCacheDir: join(work, 'build-again') });

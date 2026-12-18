@@ -2,6 +2,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { findItem, widgets } from '@engine/config/config-handler';
+import { NATIVE_ITEM_COUNT } from '@engine/config/item-registry';
 import type { PlayerSave } from '@engine/world/actor/player/player-data';
 import { saveDirectory, savePlayerData } from '@engine/world/actor/player/player-data';
 import { cacheStale } from '@plugins/player/client-cache';
@@ -104,7 +105,7 @@ describe('a static item added live', () => {
             expect(result.errors.join()).toMatch(/not a namespace for items/);
         });
 
-        it("gets its namespace's key, an id from the live range, and its note one too", async () => {
+        it("gets its namespace's key, the lowest id free, and its note the next", async () => {
             const result = (await handleAdminRequest({ op: 'item_add', ...WHIP, by: 'the harness' })) as {
                 errors: string[];
                 key: string;
@@ -113,7 +114,8 @@ describe('a static item added live', () => {
             };
             expect(result.errors).toEqual([]);
             expect(result.key).toBe(KEY);
-            expect(result.id).toBeGreaterThanOrEqual(20000);
+            // The lowest number no item holds, from the one item registry (docs/MODS.md#numbering)
+            expect(result.id).toBeGreaterThanOrEqual(NATIVE_ITEM_COUNT);
             expect(result.noteId).toBe(result.id + 1);
             expect(whip().gameId).toBe(result.id);
         });
