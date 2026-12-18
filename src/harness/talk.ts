@@ -42,3 +42,33 @@ export const talkThrough = async (player: PlayerChannel, time: Lockstep, choices
     }
     return seen.join(' ');
 };
+
+/**
+ * Opens a quest's journal as a player does, from its line in the quest tab, and returns the lines the client drew,
+ * each with whether it fits its widget (the client clips a centred line at both ends when it does not).
+ */
+export const readJournal = async (
+    player: PlayerChannel,
+    time: Lockstep,
+    questName: string,
+): Promise<{ text: string; clipped: string[] }> => {
+    const QUEST_TAB = 2;
+    await player.openTab(QUEST_TAB);
+    await time.advance(1);
+    const entry = ((await player.interfaces()).widgets.tabArea ?? []).find(widget => widget.text === questName);
+    if (!entry) {
+        throw new Error(`No quest-tab line reads "${questName}".`);
+    }
+    // The list is longer than the tab: bring the line into view first, as a player scrolls to it
+    await player.scroll(entry.ref);
+    await time.advance(1);
+    await player.click(entry.ref);
+    await time.advance(2);
+    const lines = ((await player.interfaces()).widgets.screen ?? []).filter(
+        widget => widget.text && widget.visible && widget.textWidth !== undefined,
+    );
+    return {
+        text: lines.map(line => line.text).join(' '),
+        clipped: lines.filter(line => line.textWidth! > line.width).map(line => line.text!),
+    };
+};
