@@ -241,11 +241,29 @@ export class QuestService {
         return this.frontiers.get(id);
     }
 
-    public list(filter: { player?: string; status?: FrontierStatus } = {}): FrontierRecord[] {
+    /**
+     * Frontier records, of quests in canon; with `parked`, those of quests that are not (dropped at a reload, their
+     * folder gone or failing validation), kept for when the quest loads again but out of every queue meanwhile.
+     */
+    public list(filter: { player?: string; status?: FrontierStatus; parked?: boolean } = {}): FrontierRecord[] {
         this.reopenDue();
         return [...this.frontiers.values()].filter(
-            record => (!filter.player || record.player === filter.player) && (!filter.status || record.status === filter.status),
+            record =>
+                this.isParked(record) === Boolean(filter.parked) &&
+                (!filter.player || record.player === filter.player) &&
+                (!filter.status || record.status === filter.status),
         );
+    }
+
+    /** Whether a frontier's quest is out of canon: nothing can answer it until the quest loads again. */
+    public isParked(record: FrontierRecord): boolean {
+        return !this.canon.has(record.quest);
+    }
+
+    private parkedProblem(record: FrontierRecord): string | null {
+        return this.isParked(record)
+            ? `quest ${record.quest} is not loaded (dropped at a reload); its frontier waits for it to load again`
+            : null;
     }
 
     /**
@@ -277,6 +295,10 @@ export class QuestService {
         const record = this.frontiers.get(frontierId);
         if (!record) {
             return failure('frontier', `no frontier ${frontierId}`);
+        }
+        const parked = this.parkedProblem(record);
+        if (parked) {
+            return failure('frontier', parked);
         }
         if (record.status === 'staged') {
             return failure('frontier', `frontier ${frontierId} already has beat ${record.beat}`);
@@ -350,6 +372,10 @@ export class QuestService {
         if (!record) {
             throw new Error(`no frontier ${frontierId}`);
         }
+        const parked = this.parkedProblem(record);
+        if (parked) {
+            throw new Error(parked);
+        }
         record.status = 'deferred';
         record.reason = reason;
         record.deferredAt = this.now();
@@ -384,6 +410,10 @@ export class QuestService {
         const now = this.now();
         let reopened = false;
         for (const record of this.frontiers.values()) {
+            if (this.isParked(record)) {
+                // Out of every queue until its quest loads again; its times run on, so it is due then if due at all
+                continue;
+            }
             const claimExpired = record.status === 'claimed' && now - (record.claimedAt ?? 0) > CLAIM_TIMEOUT_MS;
             const deferralOver = record.status === 'deferred' && now > this.deferralDue(record);
             if (claimExpired) {
