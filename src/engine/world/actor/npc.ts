@@ -1,6 +1,7 @@
 import { findNpc, npcDefinition } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
+import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { directionData } from '@engine/world/direction';
@@ -14,6 +15,18 @@ import type { SkillName } from './skills';
 /**
  * Represents a non-player character within the game world.
  */
+/** 2004Scape's wanderMode: a one-in-eight chance a tick of setting off somewhere new. */
+const WANDER_CHANCE = 1 / 8;
+
+/** An NPC that has gone this many wandering ticks without a step, off its spawn, is put back on it (2004Scape). */
+export const WANDER_HOME_TICKS = 500;
+
+/**
+ * How near a player must be for a wandering NPC to bother: one nobody can see stands still, which saves the world
+ * the walk. Its ticks without a step still count towards going home.
+ */
+const WANDER_WITNESS_DISTANCE = 24;
+
 export class Npc extends Actor {
     public readonly uuid: string;
     public options: string[];
@@ -144,13 +157,52 @@ export class Npc extends Actor {
         this._initialized = true;
     }
 
-    public withinBounds(x: number, y: number): boolean {
-        return !(
-            x > this.initialPosition.x + this.movementRadius ||
-            x < this.initialPosition.x - this.movementRadius ||
-            y > this.initialPosition.y + this.movementRadius ||
-            y < this.initialPosition.y - this.movementRadius
-        );
+    /** Where the NPC is wandering to, kept until it gets there or picks another (2004Scape's waypoint). */
+    private wanderTo: Position | null = null;
+    /** Wandering ticks without a step (2004Scape's wanderCounter), and where the NPC stood on the last one. */
+    private wanderIdleTicks = 0;
+    private wanderLastAt: Position | null = null;
+
+    /**
+     * A wandering tick, as 2004Scape's wanderMode has it: a one-in-eight chance, even mid-walk, of setting off for a
+     * random tile within the wander radius of the spawn (not of where the NPC stands), then a naive step towards
+     * where it is going, held where something is in the way. An NPC that has gone 500 such ticks without a step,
+     * somewhere other than its spawn, is put back on it.
+     */
+    public moveSomewhere(): void {
+        if (!this.canMove()) {
+            return;
+        }
+        if (!this.wanderLastAt || !this.position.equals(this.wanderLastAt)) {
+            this.wanderIdleTicks = 0;
+            this.wanderLastAt = this.position.copy();
+        }
+
+        if (activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, this.instance.instanceId).length !== 0) {
+            if (random() < WANDER_CHANCE) {
+                const range = this.movementRadius;
+                const x = this.initialPosition.x + Math.round(random() * range * 2 - range);
+                const y = this.initialPosition.y + Math.round(random() * range * 2 - range);
+                this.wanderTo = x !== this.position.x || y !== this.position.y ? this.initialPosition.copy().setX(x).setY(y) : null;
+            }
+            const step = this.wanderTo ? this.pathfinding.naiveStep(this.position, this.wanderTo) : null;
+            if (step) {
+                this.walkingQueue.clear();
+                this.walkingQueue.valid = true;
+                this.walkingQueue.add(step.x, step.y);
+            } else if (this.wanderTo?.equals(this.position)) {
+                this.wanderTo = null;
+            }
+        }
+
+        if (this.wanderIdleTicks++ >= WANDER_HOME_TICKS) {
+            this.wanderIdleTicks = 0;
+            if (!this.position.equals(this.initialPosition)) {
+                this.wanderTo = null;
+                this.walkingQueue.clear();
+                this.teleport(this.initialPosition.copy());
+            }
+        }
     }
 
     /**

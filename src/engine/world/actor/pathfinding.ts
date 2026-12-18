@@ -360,6 +360,30 @@ export class Pathfinding {
         return null;
     }
 
+    /**
+     * 2004Scape's takeStep for a single-tile walker: the step straight towards the tile, diagonal if it is, then the
+     * step along x alone, then along y alone; none when all are blocked or the walker is already there. NPCs and
+     * followers walk this way, never round anything.
+     */
+    public naiveStep(from: Position, to: Position): Position | null {
+        const dx = Math.sign(to.x - from.x);
+        const dy = Math.sign(to.y - from.y);
+        if (dx === 0 && dy === 0) {
+            return null;
+        }
+        const tries: [number, number][] = [[dx, dy]];
+        if (dx !== 0 && dy !== 0) {
+            tries.push([dx, 0], [0, dy]);
+        }
+        for (const [stepX, stepY] of tries) {
+            const step = new Position(from.x + stepX, from.y + stepY, from.level);
+            if (this.canMoveTo(from, step)) {
+                return step;
+            }
+        }
+        return null;
+    }
+
     public canMoveTo(origin: Position, destination: Position): boolean {
         const destinationChunk: Chunk = activeWorld.chunkManager.getChunkForWorldPosition(destination);
         const tile: Tile = activeWorld.chunkManager.getTile(destination);

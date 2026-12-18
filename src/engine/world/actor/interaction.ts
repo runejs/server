@@ -530,7 +530,7 @@ export class Interaction {
         const steps = isPlayer(this.actor) && this.actor.settings.runEnabled ? 2 : 1;
         let from = this.actor.position;
         for (let i = 0; i < steps; i++) {
-            const step = this.naiveStep(from, to);
+            const step = this.actor.pathfinding.naiveStep(from, to);
             if (!step) {
                 return;
             }
@@ -538,29 +538,6 @@ export class Interaction {
             this.actor.walkingQueue.add(step.x, step.y);
             from = step;
         }
-    }
-
-    /**
-     * 2004Scape's takeStep for a single-tile walker: the step straight towards the tile, diagonal if it is, then the
-     * step along x alone, then along y alone; none when all are blocked or the walker is already there.
-     */
-    private naiveStep(from: Position, to: Position): Position | null {
-        const dx = Math.sign(to.x - from.x);
-        const dy = Math.sign(to.y - from.y);
-        if (dx === 0 && dy === 0) {
-            return null;
-        }
-        const tries: [number, number][] = [[dx, dy]];
-        if (dx !== 0 && dy !== 0) {
-            tries.push([dx, 0], [0, dy]);
-        }
-        for (const [stepX, stepY] of tries) {
-            const step = new Position(from.x + stepX, from.y + stepY, from.level);
-            if (this.actor.pathfinding.canMoveTo(from, step)) {
-                return step;
-            }
-        }
-        return null;
     }
 
     /**
