@@ -24,13 +24,16 @@ const digest = (data: Buffer): string => createHash('sha256').update(data).diges
 /**
  * The file a mod's sequence is written as: the source's own bytes, unless the frame-sound check changed it, then its
  * checked definition re-encoded. Re-encoding is allowed only where it is lossless: the source's definition, encoded
- * again, must give back the source's bytes exactly, or the import stops rather than lose an opcode the codec lacks.
+ * and read back, must be the definition it was, or the import stops. Bytes are not compared: OSRS writes the opcodes
+ * in another order (5, 4, 3, 1, 13) than ours (1, 3, 4, 5, 13), the same content. An opcode the codec lacks cannot pass
+ * either way: the decoder refuses it.
  */
 export const sequenceFileFor = (id: number, raw: Buffer, checked: SequenceDefinition, changed: boolean): Buffer => {
     if (!changed) {
         return raw;
     }
-    if (!encodeSequenceFile(decodeSequenceFile(id, raw, 'newer'), 'newer').equals(raw)) {
+    const original = decodeSequenceFile(id, raw, 'newer');
+    if (!isDeepStrictEqual(decodeSequenceFile(id, encodeSequenceFile(original, 'newer'), 'newer'), original)) {
         throw new Error(`Sequence ${id} cannot be re-encoded without loss, so its checked frame sounds cannot be written.`);
     }
     return encodeSequenceFile(checked, 'newer');

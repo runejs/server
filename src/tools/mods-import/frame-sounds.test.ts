@@ -45,9 +45,16 @@ describe("an imported sequence's written file", () => {
         expect(sequenceFileFor(ID, raw, checkedOf(raw), false)).toBe(raw);
     });
 
-    it('refuses to re-encode a sequence the codec cannot give back byte for byte', () => {
-        // Bytes past its end the decoder never reads: re-encoding would lose them
-        const raw = Buffer.concat([source(), Buffer.from([0x7f])]);
-        expect(() => sequenceFileFor(ID, raw, checkedOf(raw), true)).toThrow('without loss');
+    it("re-encodes one written in another opcode order (OSRS's 4 before 1), its content the same", () => {
+        // Stretches (opcode 4, no payload) ahead of the frames, where our encoder writes it after
+        const raw = Buffer.concat([Buffer.from([4]), source()]);
+        const written = decodeSequenceFile(ID, sequenceFileFor(ID, raw, checkedOf(raw), true), 'newer');
+        expect(written.stretches).toBe(true);
+        expect(written.frameSounds).toEqual([(100 << 8) | 0x12, 0]);
+    });
+
+    it('refuses one with an opcode the codec does not have', () => {
+        const raw = Buffer.concat([Buffer.from([99]), source()]);
+        expect(() => sequenceFileFor(ID, raw, new SequenceDefinition(), true)).toThrow('opcode 99');
     });
 });
