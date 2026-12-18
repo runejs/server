@@ -146,7 +146,7 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: [objectIds.furnace, 11666],
+            objectIds: [objectIds.furnace, 'rs:object/11666'],
             options: ['smelt'],
             walkTo: true,
             handler: openSmeltingInterface,

@@ -238,7 +238,16 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: [1551, 1552, 1553, 1556, 12986, 12987, 12988, 12989],
+            objectIds: [
+                'rs:object/1551',
+                'rs:object/1552',
+                'rs:object/1553',
+                'rs:object/1556',
+                'rs:object/12986',
+                'rs:object/12987',
+                'rs:object/12988',
+                'rs:object/12989',
+            ],
             options: ['open', 'close'],
             walkTo: true,
             handler: action,

@@ -354,7 +354,7 @@ export default {
         },
         {
             type: 'object_interaction',
-            objectIds: 2024,
+            objectIds: 'rs:object/2024',
             questRequirement: {
                 questId: 'rs:witchs_potion',
                 stage: 75,
@@ -365,7 +365,7 @@ export default {
         },
         {
             type: 'object_interaction',
-            objectIds: 2024,
+            objectIds: 'rs:object/2024',
             options: 'drink from',
             walkTo: true,
             handler: attemptToDrinkBeforeAllowed,

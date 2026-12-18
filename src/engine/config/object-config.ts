@@ -3,7 +3,7 @@ import { loadConfigurationFiles } from '@runejs/common/fs';
 import type { ObjectDefinition } from '@engine/cache/object-codec';
 import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import { type ObjectCacheBlock, objectDefinitionFromBlock } from '@engine/config/object-cache-config';
-import { NATIVE_OBJECT_COUNT, type ObjectRegistry } from '@engine/config/object-registry';
+import type { ObjectRegistry } from '@engine/config/object-registry';
 import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { ModError } from '@engine/mods/manifest';
 
@@ -35,8 +35,6 @@ export async function loadObjectConfigurations(
     registry: ObjectRegistry,
     mods: ModSource[] = [],
     ref: RefResolver = nativeRefsOnly,
-    /** A mod's object's source number, kept where free (docs/MODS.md#numbering). */
-    sourceNumber: (key: string) => number | undefined = () => undefined,
 ): Promise<LoadedObjects> {
     const problems: string[] = [];
     const entries: { key: string; config: ObjectServerConfig; mod?: ModSource }[] = [];
@@ -56,10 +54,9 @@ export async function loadObjectConfigurations(
         }
     }
 
-    registry.assignAllKeeping(
-        entries.map(({ key }) => ({ key, proposed: sourceNumber(key) })),
-        NATIVE_OBJECT_COUNT,
-    );
+    for (const { key } of entries) {
+        registry.assign(key);
+    }
     const definitions = new Map<number, ObjectDefinition>();
     const ids: Record<string, number> = {};
     for (const { key, config, mod } of entries) {

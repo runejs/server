@@ -1,0 +1,47 @@
+{
+    "rs:lamp": {
+        "source": "The genie's lamp (random event). 2004scape xplamp.rs2: 10 x the skill's unboosted level, used up, the wish message and the found_gem sound. OSRS (Lamp, and an Aug 2023 capture) adds Slayer, Farming and Construction, whose buttons the 435 interface has, so they are offered. Herblore and Runecraft wait for Druidic Ritual and Rune Mysteries (2004scape and OSRS); a gate applies once its quest is built here, since nothing can complete one that isn't.",
+        "experience": {
+            "perLevel": 10
+        },
+        "granted": ["Your wish has been granted!", "You have been awarded {experience} {skill} experience!"],
+        "sound": 2655,
+        "questGates": {
+            "herblore": {
+                "quest": "rs:druidic_ritual",
+                "refused": "You need to complete the Druidic Ritual quest to choose that option."
+            },
+            "runecrafting": {
+                "quest": "rs:rune_mysteries",
+                "refused": "You need to complete the Rune Mysteries quest to choose that option."
+            }
+        }
+    },
+    "rs:antique_lamp": {
+        "source": "One Small Favour's reward lamp (thosf_reward_lamp, 28 Feb 2005; RS3 and OSRS wikis): 10,000 experience in a skill of level 30 or higher, used up. The messages are not recorded anywhere; ours are written to match the genie's.",
+        "experience": {
+            "fixed": 10000
+        },
+        "minimumLevel": 30,
+        "granted": ["You have been awarded {experience} {skill} experience!"],
+        "tooLow": "This lamp can only advance a skill of level {level} or higher."
+    },
+    "rs:antique_lamp:6543": {
+        "source": "A Tail of Two Cats' reward lamp (twocats_rewardlamp, 26 Sep 2005; RS3 and OSRS wikis): 2,500 experience in a skill of level 30 or higher, used up. The messages are not recorded anywhere; ours are written to match the genie's.",
+        "experience": {
+            "fixed": 2500
+        },
+        "minimumLevel": 30,
+        "granted": ["You have been awarded {experience} {skill} experience!"],
+        "tooLow": "This lamp can only advance a skill of level {level} or higher."
+    },
+    "rs:antique_lamp:7498": {
+        "source": "Recipe for Disaster's reward lamp (hundred_rewardlamp, 15 Mar 2006; RS3 and OSRS wikis): 20,000 experience in a skill of level 50 or higher, used up. The messages are not recorded anywhere; ours are written to match the genie's.",
+        "experience": {
+            "fixed": 20000
+        },
+        "minimumLevel": 50,
+        "granted": ["You have been awarded {experience} {skill} experience!"],
+        "tooLow": "This lamp can only advance a skill of level {level} or higher."
+    }
+}

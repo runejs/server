@@ -26,34 +26,184 @@
                 "defend": 89,
                 "death": 92
             }
+        },
+        "rs:red_dragon_base": {
+            "extends": "rs:dragon_base",
+            "respawn_time": 60,
+            "skills": {
+                "hitpoints": 140,
+                "attack": 130,
+                "strength": 130,
+                "defence": 130
+            },
+            "defensive_stats": {
+                "stab": 50,
+                "slash": 70,
+                "crush": 70,
+                "magic": 60,
+                "ranged": 50
+            },
+            "combat": {
+                "max_range": 12,
+                "aggressive": true,
+                "aggression_radius": 4,
+                "sounds": {
+                    "attack": 408,
+                    "defend": 410,
+                    "death": 409
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones_dragon",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ]
+        },
+        "rs:blue_dragon_base": {
+            "extends": "rs:dragon_base",
+            "respawn_time": 60,
+            "skills": {
+                "hitpoints": 105,
+                "attack": 95,
+                "strength": 95,
+                "defence": 95
+            },
+            "defensive_stats": {
+                "stab": 50,
+                "slash": 70,
+                "crush": 70,
+                "magic": 60,
+                "ranged": 50
+            },
+            "combat": {
+                "max_range": 6,
+                "aggressive": true,
+                "aggression_radius": 4,
+                "sounds": {
+                    "attack": 408,
+                    "defend": 410,
+                    "death": 409
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones_dragon",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ]
+        },
+        "rs:black_dragon_base": {
+            "extends": "rs:dragon_base",
+            "respawn_time": 60,
+            "skills": {
+                "hitpoints": 190,
+                "attack": 200,
+                "strength": 200,
+                "defence": 200,
+                "magic": 100
+            },
+            "defensive_stats": {
+                "stab": 50,
+                "slash": 70,
+                "crush": 70,
+                "magic": 60,
+                "ranged": 50
+            },
+            "combat": {
+                "max_range": 12,
+                "aggressive": true,
+                "aggression_radius": 4,
+                "sounds": {
+                    "attack": 408,
+                    "defend": 410,
+                    "death": 409
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones_dragon",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ]
+        },
+        "rs:green_dragon_base": {
+            "extends": "rs:dragon_base",
+            "respawn_time": 60,
+            "skills": {
+                "hitpoints": 75,
+                "attack": 68,
+                "strength": 68,
+                "defence": 68,
+                "magic": 68
+            },
+            "combat": {
+                "aggressive": true,
+                "aggression_radius": 4,
+                "max_range": 6
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones_dragon",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ],
+            "metadata": {
+                "level": 79,
+                "wikiId": "Green_dragon"
+            }
+        },
+        "rs:baby_dragon_base": {
+            "killable": true,
+            "respawn_time": 60,
+            "skills": {
+                "hitpoints": 50,
+                "attack": 40,
+                "strength": 40,
+                "defence": 40
+            },
+            "offensive_stats": {
+                "speed": 4
+            },
+            "defensive_stats": {
+                "stab": 30,
+                "slash": 50,
+                "crush": 50,
+                "magic": 40,
+                "ranged": 30
+            },
+            "animations": {
+                "attack": 25,
+                "defend": 26,
+                "death": 28
+            },
+            "combat": {
+                "type": "melee",
+                "attack_type": "slash",
+                "max_range": 6,
+                "aggressive": true,
+                "aggression_radius": 2,
+                "sounds": {
+                    "attack": 405,
+                    "defend": 407,
+                    "death": 406
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones_babydragon",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ]
         }
     },
     "rs:green_dragon": {
-        "extends": "rs:dragon_base",
-        "respawn_time": 60,
-        "skills": {
-            "hitpoints": 75,
-            "attack": 68,
-            "strength": 68,
-            "defence": 68,
-            "magic": 68
-        },
-        "combat": {
-            "aggressive": true,
-            "aggression_radius": 4,
-            "max_range": 6
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones_dragon",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "metadata": {
-            "level": 79,
-            "wikiId": "Green_dragon"
-        },
+        "extends": "rs:green_dragon_base",
         "cache": {
             "name": "Green dragon",
             "models": [17407, 17425, 17418, 17423],

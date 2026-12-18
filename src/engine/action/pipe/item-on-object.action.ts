@@ -1,3 +1,4 @@
+import { type ItemRef, type ObjectRef, itemNumbers, objectNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
@@ -15,9 +16,9 @@ import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
  */
 export interface ItemOnObjectActionHook extends ActionHook<ItemOnObjectAction, itemOnObjectActionHandler> {
     // A single game object ID or a list of object IDs that this action applies to.
-    objectIds: number | number[];
+    objectIds: ObjectRef | ObjectRef[];
     // A single game item ID or a list of item IDs that this action applies to.
-    itemIds: number | number[];
+    itemIds: ItemRef | ItemRef[];
     // Whether or not the player needs to walk to this object before performing the action.
     walkTo: boolean;
     // Whether the object's own script waits the arrive delay on top of the tick after arrival that scenery is used
@@ -75,7 +76,7 @@ const itemOnObjectActionPipe = (
 ): RunnableHooks<ItemOnObjectAction> | null => {
     // Find all item on object action plugins that reference this location object
     let matchingHooks = getActionHooks<ItemOnObjectActionHook>('item_on_object').filter(
-        plugin => questHookFilter(player, plugin) && advancedNumberHookFilter(plugin.objectIds, landscapeObject.objectId),
+        plugin => questHookFilter(player, plugin) && advancedNumberHookFilter(objectNumbers(plugin.objectIds), landscapeObject.objectId),
     );
     const questActions = matchingHooks.filter(plugin => plugin.questRequirement !== undefined);
 
@@ -85,7 +86,7 @@ const itemOnObjectActionPipe = (
 
     // Find all item on object action plugins that reference this item
     if (matchingHooks.length !== 0) {
-        matchingHooks = matchingHooks.filter(plugin => advancedNumberHookFilter(plugin.itemIds, item.itemId));
+        matchingHooks = matchingHooks.filter(plugin => advancedNumberHookFilter(itemNumbers(plugin.itemIds), item.itemId));
     }
 
     if (matchingHooks.length === 0) {

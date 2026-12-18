@@ -46,7 +46,7 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: [2718, 2721],
+            objectIds: ['rs:object/2718', 'rs:object/2721'],
             options: ['operate'],
             walkTo: true,
             handler: action,

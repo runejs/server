@@ -16,7 +16,7 @@ export default {
         },
         {
             type: 'object_interaction',
-            objectIds: [15313, 15314],
+            objectIds: ['rs:object/15313', 'rs:object/15314'],
             options: 'build',
             walkTo: true,
             // The house is February 2006 content, after 2004Scape, so OSRS is the reference: its build options answer two

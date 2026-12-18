@@ -16,7 +16,7 @@ import { distanceToFootprint, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound } from '../sounds';
 import { spellbookOf } from '../spellbook';
-import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellDamages, spellMaxHit } from '../spells';
+import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellCast, spellDamages, spellMaxHit } from '../spells';
 import type { AttackStrategy } from '../strategy';
 import { teleblock } from '../teleblock';
 
@@ -151,6 +151,7 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
             attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
         }
         playFightSound([attacker, target], spell.sounds?.cast);
+        spellCast(attacker, spell, target);
         await strike(attacker, target, spell);
         // An Ancient burst or barrage, in a multi-way area, strikes everything within a tile of the target too, each
         // with a roll of its own, for the one set of runes

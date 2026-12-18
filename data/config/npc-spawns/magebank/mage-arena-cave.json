@@ -1,0 +1,26 @@
+[
+    {
+        "npc": "rs:chamber_guardian",
+        "spawn_x": 2508,
+        "spawn_y": 4696,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:gundai",
+        "spawn_x": 2534,
+        "spawn_y": 4714,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:kolodion",
+        "spawn_x": 2541,
+        "spawn_y": 4715,
+        "movement_radius": 1
+    },
+    {
+        "npc": "rs:lundail",
+        "spawn_x": 2534,
+        "spawn_y": 4719,
+        "movement_radius": 5
+    }
+]

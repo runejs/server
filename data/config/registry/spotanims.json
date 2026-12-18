@@ -1,9 +1,10 @@
 {
     "next_id": 1221,
-    "versions": {
-        "spotanims": 36
+    "builds": {
+        "spotanims": {
+            "seeded": 36
+        }
     },
-    "hash": {},
     "ids": {
         "gwd:spiritual_ranger_projectile": 1197,
         "gwd:general_graardor_projectile": 1202,

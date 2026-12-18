@@ -39,7 +39,7 @@ export default {
     hooks: [
         {
             type: 'item_on_object',
-            objectIds: [2714, 2717],
+            objectIds: ['rs:object/2714', 'rs:object/2717'],
             itemIds: [gameId('rs:grain')],
             walkTo: true,
             handler: action,

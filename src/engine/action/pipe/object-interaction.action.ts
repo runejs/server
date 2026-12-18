@@ -1,3 +1,4 @@
+import { type ObjectRef, objectNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
@@ -13,7 +14,7 @@ import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
  */
 export interface ObjectInteractionActionHook extends ActionHook<ObjectInteractionAction, objectInteractionActionHandler> {
     // A single game object ID or a list of object IDs that this action applies to.
-    objectIds: number | number[];
+    objectIds: ObjectRef | ObjectRef[];
     // A single option name or a list of option names that this action applies to.
     options: string | string[];
     // Whether or not the player needs to walk to this object before performing the action.
@@ -115,7 +116,7 @@ const objectInteractionActionPipe = (
     let matchingHooks = getActionHooks<ObjectInteractionActionHook>('object_interaction').filter(
         plugin =>
             questHookFilter(player, plugin) &&
-            advancedNumberHookFilter(plugin.objectIds, landscapeObject.objectId, plugin.options, option) &&
+            advancedNumberHookFilter(objectNumbers(plugin.objectIds), landscapeObject.objectId, plugin.options, option) &&
             (plugin.at === undefined || isAt(plugin, position)),
     );
     const pinnedHere = matchingHooks.filter(plugin => plugin.at !== undefined);

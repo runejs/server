@@ -253,11 +253,11 @@ export const importCache = (options: ImportOptions): ImportSummary => {
         files.add(file);
     }
 
-    const registry = new ItemRegistry();
+    // The cache's version, seeded: the first build is past it
+    const registry = new ItemRegistry({ next_id: 0, versions: { items: groupVersion }, ids: {} });
     for (const [id, key] of keys) {
         registry.seed(key, id);
     }
-    registry.versions.items = groupVersion;
     registry.save(options.registryPath);
 
     return {

@@ -3515,6 +3515,44 @@
                     "magic_damage": 0
                 }
             }
+        },
+        "rs:adam_platebody_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "torso",
+                "adamant_metal",
+                "platebody"
+            ],
+            "equipment_data": {
+                "equipment_slot": "torso",
+                "requirements": {
+                    "skills": {
+                        "defence": 30
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": -30,
+                    "ranged": -15
+                },
+                "defensive_bonuses": {
+                    "stab": 65,
+                    "slash": 63,
+                    "crush": 55,
+                    "magic": -6,
+                    "ranged": 63
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                },
+                "equipment_type": "full_top"
+            }
         }
     }
 }

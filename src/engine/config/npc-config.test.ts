@@ -3,7 +3,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { ModError } from '@engine/mods/manifest';
 import { type NpcPresetConfiguration, type NpcServerConfig, loadNpcConfigurations, resolveNpcExtends } from './npc-config';
-import { NpcRegistry } from './npc-registry';
+import { NATIVE_NPC_COUNT, NpcRegistry } from './npc-registry';
 import { kindRefResolver } from './cache-refs';
 import { KindRegistry } from './kind-registries';
 
@@ -166,9 +166,9 @@ describe('loadNpcConfigurations', () => {
         try {
             const models = new KindRegistry('models');
             const sequences = new KindRegistry('sequences');
-            models.assignKeeping('gwd:general_graardor', 27660);
-            sequences.assignKeeping('gwd:general_graardor_walk', 7016);
-            sequences.assignKeeping('gwd:general_graardor_attack', 7018);
+            models.seed('gwd:general_graardor', 27660);
+            sequences.seed('gwd:general_graardor_walk', 7016);
+            sequences.seed('gwd:general_graardor_attack', 7018);
             const ref = kindRefResolver({
                 models,
                 sequences,
@@ -220,8 +220,8 @@ describe('loadNpcConfigurations', () => {
         const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-graphics-'));
         try {
             const spotanims = new KindRegistry('spotanims');
-            spotanims.assignKeeping('gwd:general_graardor_projectile', 1202);
-            spotanims.assignKeeping('gwd:general_graardor_impact', 1203);
+            spotanims.seed('gwd:general_graardor_projectile', 1202);
+            spotanims.seed('gwd:general_graardor_impact', 1203);
             const ref = kindRefResolver({
                 models: new KindRegistry('models'),
                 sequences: new KindRegistry('sequences'),
@@ -270,7 +270,7 @@ describe('loadNpcConfigurations', () => {
         }
     });
 
-    it("keeps a mod's NPC's source number where it is free, and renumbers a clash", async () => {
+    it("gives a mod's NPCs the lowest numbers free past the game's own, whatever their source's", async () => {
         const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-numbers-'));
         try {
             writeFileSync(
@@ -279,12 +279,12 @@ describe('loadNpcConfigurations', () => {
             );
             const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
             const registry = new NpcRegistry();
-            // Graardor's 6458 is free; the ork's 100 is one of the 435's NPCs
-            const sources: Record<string, number> = { 'gwd:general_graardor': 6458, 'gwd:ork': 100 };
-            await loadNpcConfigurations(dir, registry, [mod], undefined, key => sources[key]);
-            expect(registry.idOf('gwd:general_graardor')).toBe(6458);
-            // The clash goes above every number given, the fixture's own NPCs' too
-            expect(registry.idOf('gwd:ork')).toBeGreaterThan(6458);
+            await loadNpcConfigurations(dir, registry, [mod]);
+            // In the order they load, after the fixture's own NPCs, the lowest free past the 435's 5046
+            const ids = [registry.idOf('gwd:general_graardor')!, registry.idOf('gwd:ork')!];
+            expect(ids[0]).toBeGreaterThanOrEqual(NATIVE_NPC_COUNT);
+            expect(ids[1]).toBe(ids[0] + 1);
+            expect(registry.nextFreeId).toBe(ids[1] + 1);
         } finally {
             rmSync(modDir, { recursive: true, force: true });
         }

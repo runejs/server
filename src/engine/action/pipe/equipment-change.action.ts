@@ -1,3 +1,4 @@
+import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
@@ -12,7 +13,7 @@ import { logger } from '@runejs/common';
  */
 export interface EquipmentChangeActionHook extends ActionHook<EquipmentChangeAction, equipmentChangeActionHandler> {
     // A single game item ID or a list of item IDs that this action applies to.
-    itemIds?: number | number[];
+    itemIds?: ItemRef | ItemRef[];
     // A single option name or a list of option names that this action applies to.
     eventType?: EquipmentChangeType | EquipmentChangeType[];
 }
@@ -62,7 +63,7 @@ const equipmentChangeActionPipe = (
         }
 
         if (equipActionHook.itemIds !== undefined) {
-            if (!numberHookFilter(equipActionHook.itemIds, itemId)) {
+            if (!numberHookFilter(itemNumbers(equipActionHook.itemIds), itemId)) {
                 return false;
             }
         }

@@ -1,9 +1,10 @@
 {
     "next_id": 1788,
-    "versions": {
-        "frames": 0
+    "builds": {
+        "frames": {
+            "seeded": 0
+        }
     },
-    "hash": {},
     "ids": {
         "gwd:large_geyser_idle": 1485,
         "gwd:pillar_idle": 1531,

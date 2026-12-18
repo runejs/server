@@ -55,6 +55,13 @@ export type SkillName =
     | 'runecrafting'
     | 'construction';
 
+/**
+ * What to pass `Skills.addExp` for a skill to gain `needed` experience: addExp multiplies by the server's experience
+ * rate, so this divides by it, rounded up to a tenth (the game's smallest amount) so a rounding error never leaves
+ * the skill just short.
+ */
+export const expToAddFor = (needed: number, expRate: number): number => Math.ceil((needed * 10) / expRate) / 10;
+
 export interface SkillDetail {
     readonly name: string;
     readonly advancementWidgetId?: number;
@@ -257,6 +264,19 @@ export class Skills extends SkillShortcuts {
     public getExpForLevel(level: number): number {
         const index = Skills.confine(level - 1, Skills.MINIMUM_LEVEL, Skills.MAXIMUM_INDEX);
         return Skills.EXPERIENCE_LOOKUP_TABLE[index];
+    }
+
+    /**
+     * The experience a skill still needs for its next level, or 0 at the highest. The level is the one its experience
+     * gives: a boost or a drain does not count.
+     */
+    public expToNextLevel(skill: number | SkillName): number {
+        const exp = this.get(skill).exp;
+        const level = this.getLevelForExp(exp);
+        if (level > Skills.MAXIMUM_INDEX) {
+            return 0;
+        }
+        return this.getExpForLevel(level + 1) - exp;
     }
 
     public addExp(skill: number | SkillName, exp: number): void {

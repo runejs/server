@@ -1,12 +1,13 @@
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter } from '@engine/action/hook/hook-filters';
+import { objectNumbers } from '@engine/action/hook/hook-refs';
 import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
 import type { commandActionHandler } from '@engine/action/pipe/player-command.action';
 import { objectIds } from '@engine/world/config/object-ids';
 
 const action: commandActionHandler = details => {
     const interactionActions = getActionHooks<ObjectInteractionActionHook>('object_interaction').filter(plugin =>
-        advancedNumberHookFilter(plugin.objectIds, objectIds.bankBooth[0], plugin.options, 'use-quickly'),
+        advancedNumberHookFilter(objectNumbers(plugin.objectIds), objectIds.bankBooth[0], plugin.options, 'use-quickly'),
     );
     interactionActions.forEach(plugin => {
         if (!plugin.handler) {
