@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { isDeepStrictEqual } from 'util';
 import { type ItemConfig, decodeItemFile } from '@engine/cache/item-codec';
 import { Js5Store } from '@engine/cache/js5';
@@ -15,6 +16,35 @@ import { NATIVE_OBJECT_PREFIX, objectBlockFromDefinition } from '@engine/config/
 import { floorIds } from './floors';
 import { DROPPED_MEANING, type DefinitionKind, translateDefinition, translateSpotAnim } from './osrs26';
 import { ARCHIVE, CONFIG, type SourceCache } from './source';
+
+// The synths (sound effects): one per group, in the 435 and the OSRS caches alike
+const SYNTHS = 4;
+const digest = (data: Buffer): string => createHash('sha256').update(data).digest('hex');
+
+/**
+ * A sequence's frame sounds, each checked against our synths by `ourSynthFor` (our id for the source's synth when ours
+ * is the same sound, else null): kept, moved to our id, or dropped (0, no sound on that frame). The synth's id is the
+ * high sixteen bits, how it plays (loops, distance) the low eight, which are kept.
+ */
+export const checkedFrameSounds = (
+    frameSounds: number[],
+    ourSynthFor: (sourceId: number) => number | null,
+): { sounds: number[]; removed: number[]; moved: [number, number][] } => {
+    const removed: number[] = [];
+    const moved: [number, number][] = [];
+    const sounds = frameSounds.map(sound => {
+        if (sound === 0) return 0;
+        const sourceId = sound >>> 8;
+        const ourId = ourSynthFor(sourceId);
+        if (ourId === null) {
+            removed.push(sourceId);
+            return 0;
+        }
+        if (ourId !== sourceId) moved.push([sourceId, ourId]);
+        return (ourId << 8) | (sound & 0xff);
+    });
+    return { sounds, removed, moved };
+};
 
 /** What a mod imports from: map squares, NPC, object and item ids, in the source's numbers. */
 export interface Selection {
@@ -71,6 +101,13 @@ export interface ImportResult {
     files: Map<string, Buffer>;
     /** Opcodes the 435 lacks, dropped from each definition, by key. */
     dropped: Record<string, { opcode: number; meaning: string }[]>;
+    /**
+     * Frame sounds an imported sequence carried that no 435 synth is the same sound as (by their bytes), dropped, as
+     * the source's synth ids, by key: a frame sound is never played by an id that means another sound in our cache.
+     */
+    droppedFrameSounds: Record<string, number[]>;
+    /** Frame sounds whose synth our cache has under another id, moved to it: source id to ours, by key. */
+    remappedFrameSounds: Record<string, [number, number][]>;
     /** What the mod must require of a server (mod.json `requires`): the newer sequence format for frame sounds. */
     requires: { sequence_format?: 'newer' };
 }
@@ -126,6 +163,32 @@ export const importSelection = (
     const shared = Object.fromEntries(IMPORT_KINDS.map(kind => [kind, new Set<number>()])) as Record<ImportKind, Set<number>>;
     const usedSlugs = Object.fromEntries(IMPORT_KINDS.map(kind => [kind, new Set<string>()])) as Record<ImportKind, Set<string>>;
     const dropped: ImportResult['dropped'] = {};
+    const droppedFrameSounds: ImportResult['droppedFrameSounds'] = {};
+    const remappedFrameSounds: ImportResult['remappedFrameSounds'] = {};
+    // Our synths by their bytes' hash, read once: a source synth matches ours only where the bytes are the same
+    let ourSynths: Map<string, number> | null = null;
+    const ourSynthFor = (sourceId: number): number | null => {
+        const file = source.single(SYNTHS, sourceId);
+        if (!file) return null;
+        ourSynths ??= new Map(
+            [...ours.referenceTable(SYNTHS).groups.keys()].flatMap(id => {
+                const ourFile = ours.groupFiles(SYNTHS, id).get(0);
+                return ourFile ? [[digest(ourFile), id] as [string, number]] : [];
+            }),
+        );
+        const wanted = digest(file);
+        // Its own id where ours there is the same sound, else whichever of ours is
+        const same = ours.referenceTable(SYNTHS).groups.has(sourceId) ? ours.groupFiles(SYNTHS, sourceId).get(0) : undefined;
+        if (same && digest(same) === wanted) return sourceId;
+        return ourSynths.get(wanted) ?? null;
+    };
+    const checkFrameSounds = (sequence: SequenceDefinition): { removed: number[]; moved: [number, number][] } => {
+        if (!sequence.frameSounds) return { removed: [], moved: [] };
+        const checked = checkedFrameSounds(sequence.frameSounds, ourSynthFor);
+        sequence.frameSounds = checked.sounds;
+        return checked;
+    };
+    const frameSoundsOf = new Map<number, { removed: number[]; moved: [number, number][] }>();
     const definitions = {
         npcs: new Map<number, NpcDefinition>(),
         objects: new Map<number, ObjectDefinition>(),
@@ -218,6 +281,7 @@ export const importSelection = (
                 throw new Error(`The source has no sequence ${id}.`);
             }
             definition = decodeSequenceFile(id, file, 'newer');
+            frameSoundsOf.set(id, checkFrameSounds(definition as SequenceDefinition));
         } else if (kind === 'spotanims') {
             const file = source.config(CONFIG.spotanims).get(id);
             if (!file) {
@@ -249,6 +313,9 @@ export const importSelection = (
         if (opcodes.length) {
             dropped[`${kind}:${slug}`] = opcodes.map(opcode => ({ opcode, meaning: DROPPED_MEANING[definitionKind[kind]!][opcode] }));
         }
+        const sounds = kind === 'sequences' ? frameSoundsOf.get(id) : undefined;
+        if (sounds?.removed.length) droppedFrameSounds[`${kind}:${slug}`] = sounds.removed;
+        if (sounds?.moved.length) remappedFrameSounds[`${kind}:${slug}`] = sounds.moved;
         if (kind === 'npcs' || kind === 'objects' || kind === 'items' || kind === 'sequences' || kind === 'spotanims') {
             definitions[kind].set(id, definition as never);
         }
@@ -383,6 +450,8 @@ export const importSelection = (
         squares,
         files: new Map(),
         dropped,
+        droppedFrameSounds,
+        remappedFrameSounds,
         // A mod's sequences go only into group 64, which only a server with the newer sequence format serves
         requires: definitions.sequences.size ? { sequence_format: 'newer' } : {},
     };
