@@ -22,6 +22,10 @@ const WANDER_CHANCE = 1 / 8;
 /** An NPC that has gone this many wandering ticks without a step, off its spawn, is put back on it (2004Scape). */
 export const WANDER_HOME_TICKS = 500;
 
+/** How many tiles across an NPC stands, as its config (or else its cache definition) has it: one for most. */
+export const npcSizeOf = (details: NpcDetails | null, id: number): number =>
+    details?.rendering?.boundary || npcDefinition(id)?.rendering?.boundary || 1;
+
 /**
  * How near a player must be for a wandering NPC to bother: one nobody can see stands still, which saves the world
  * the walk. Its ticks without a step still count towards going home.
@@ -434,7 +438,7 @@ export class Npc extends Actor {
         }
         this.movementFacts = {
             id: this.id,
-            size: details?.rendering?.boundary || npcDefinition(this.id)?.rendering?.boundary || 1,
+            size: npcSizeOf(details, this.id),
             blockWalk: details?.blockWalk ?? 'npc',
         };
         return this.movementFacts;

@@ -3,6 +3,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Chunk } from '@engine/world/map/chunk';
 import type { Tile } from '@engine/world/map/chunk-manager';
+import { tileFlagsIn } from '@engine/world/map/standing';
 import { logger } from '@runejs/common';
 import { Position } from '../position';
 
@@ -79,13 +80,7 @@ export class Pathfinding {
      * world map's elsewhere.
      */
     public tileFlags(x: number, y: number, level: number): number {
-        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(new Position(x, y, level));
-        const localX = x - chunk.collisionMap.insetX;
-        const localY = y - chunk.collisionMap.insetY;
-        const instanced = this.instance.getInstancedChunk(chunk.position.x, chunk.position.y, chunk.position.level).collisionMap.adjacency[
-            localX
-        ][localY];
-        return instanced ?? chunk.collisionMap.adjacency[localX][localY] ?? 0;
+        return tileFlagsIn(this.instance, x, y, level);
     }
 
     /**
