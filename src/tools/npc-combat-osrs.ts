@@ -163,11 +163,13 @@ interface CapturedNpc {
     death?: number;
 }
 
-const melee = (attack_type: 'stab' | 'slash' | 'crush', animation: number): CapturedAttack => ({
+// A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
+const melee = (attack_type: 'stab' | 'slash' | 'crush' | 'magic', animation: number, weight?: number): CapturedAttack => ({
     style: 'melee',
     attack_type,
     animation,
     attack_range: 1,
+    weight,
 });
 
 /**
@@ -255,13 +257,14 @@ const CAPTURED: Record<string, CapturedNpc> = {
         defend: 2629,
         death: 2630,
     },
-    // cap3276, cap3275: Fire Wave, Curse and Confuse with the staff casts; the book's own graphics and flight (our
-    // spell profile is the recorded one exactly). Of 52 recorded casts: Fire Wave 43, Curse 5, Confuse 4
+    // cap3276, cap3275 and r227: Fire Wave, Confuse, Curse and Weaken with the staff casts; the book's own graphics
+    // and flight (our spell profile is the recorded one exactly). Of 99 recorded casts: 82, 8, 5, 4
     'ahrim the blighted': {
         attacks: [
-            { style: 'magic', attack_type: 'magic', animation: 1167, spell: 'rs:fire_wave', weight: 8, attack_range: 10 },
-            { style: 'magic', attack_type: 'magic', animation: 1165, spell: 'rs:curse', attack_range: 10 },
-            { style: 'magic', attack_type: 'magic', animation: 1163, spell: 'rs:confuse', attack_range: 10 },
+            { style: 'magic', attack_type: 'magic', animation: 1167, spell: 'rs:fire_wave', weight: 82, attack_range: 10 },
+            { style: 'magic', attack_type: 'magic', animation: 1163, spell: 'rs:confuse', weight: 8, attack_range: 10 },
+            { style: 'magic', attack_type: 'magic', animation: 1165, spell: 'rs:curse', weight: 5, attack_range: 10 },
+            { style: 'magic', attack_type: 'magic', animation: 1164, spell: 'rs:weaken', weight: 4, attack_range: 10 },
         ],
         defend: 2079,
     },
@@ -325,7 +328,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
             },
         ],
     },
-    // 3433: Water Wave 162, one sample (81 at 8 tiles), taken as the other Dagannoths' 5 a tile
+    // 3433 and r227 (about 3,300 Kings' attacks): Water Wave 162, 41+5 per tile; the whirlpool 477 on the target
     'dagannoth prime': {
         attacks: [
             {
@@ -337,7 +340,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
                     travel: 162,
                     profile: { start_height: 55, end_height: 25, delay: 10, slope: 20, length: 31, offset: 50, step: 5 },
                 },
-                impact: 163,
+                impact: 477,
             },
         ],
         defend: 2852,
@@ -359,7 +362,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
         ],
         death: 1342,
     },
-    // 3433: spines 294, 46+5 per tile (whether ranged or magic is not visible; ranged here)
+    // 3433 and r227 (808 attacks): about half spines 294 (ranged), half Water Strike 94 (magic), both 46+5 per tile
     spinolyp: {
         attacks: [
             {
@@ -369,11 +372,115 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 attack_range: 8,
                 projectile: {
                     travel: 294,
-                    profile: { start_height: 28, end_height: 28, delay: 10, slope: 25, length: 36, offset: 50, step: 5 },
+                    profile: { start_height: 27, end_height: 27, delay: 10, slope: 25, length: 36, offset: 50, step: 5 },
                 },
+            },
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2868,
+                attack_range: 8,
+                projectile: {
+                    travel: 94,
+                    profile: { start_height: 43, end_height: 31, delay: 51, slope: 16, length: -5, offset: 64, step: 5 },
+                },
+                impact: 95,
             },
         ],
     },
+    // r227: spikes 475, 51+5 per tile
+    'dagannoth supreme': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2855,
+                attack_range: 10,
+                projectile: {
+                    travel: 475,
+                    profile: { start_height: 52, end_height: 25, delay: 10, slope: 40, length: 41, offset: 50, step: 5 },
+                },
+            },
+        ],
+        defend: 2852,
+        death: 2856,
+    },
+    // r237 (666 attacks): launch 646 at its feet, 647 at 32+8 per tile, 648 on the target
+    torcher: {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3882,
+                attack_range: 8,
+                projectile: {
+                    launch: 646,
+                    travel: 647,
+                    profile: { start_height: 64, end_height: 31, delay: 32, slope: 16, length: 0, offset: 24, step: 8, launch_height: 0 },
+                },
+                impact: 648,
+                impact_height: 0,
+            },
+        ],
+        defend: 3880,
+        death: 3881,
+    },
+    // r237 (845 attacks): 656 with the Torcher's flight, 657 on the target
+    defiler: {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 3920,
+                attack_range: 8,
+                projectile: {
+                    travel: 656,
+                    profile: { start_height: 64, end_height: 31, delay: 32, slope: 16, length: 0, offset: 24, step: 8 },
+                },
+                impact: 657,
+                impact_height: 92,
+            },
+        ],
+        defend: 3921,
+        death: 3922,
+    },
+    // r227 (401 casts): Fire Blast, the book's own graphics; OSRS casts it with a later sequence, ours is the staff
+    // strike cast 1162 (an inference from Jagex's names)
+    'infernal mage': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:fire_blast', attack_range: 8 }],
+        defend: 415,
+    },
+    // r227 (few samples): 676 from its head; the flight's end was not measured, so it flies as a thrown weapon does
+    'giant sea snake': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 4041,
+                attack_range: 8,
+                projectile: {
+                    travel: 676,
+                    profile: { start_height: 23, end_height: 31, delay: 32, slope: 15, length: 0, offset: 11, step: 5 },
+                },
+            },
+            melee('crush', 4040),
+        ],
+        defend: 4038,
+        death: 4039,
+    },
+    // r227: mostly the dagger's lunge, sometimes Saradomin Strike ("mostly": three to one, a guess)
+    'saradomin wizard': {
+        attacks: [
+            melee('stab', 376, 3),
+            { style: 'magic', attack_type: 'magic', animation: 811, spell: 'rs:saradomin_strike', attack_range: 8 },
+        ],
+        defend: 378,
+    },
+    // r227, cap3275 and earlier: the slayer monsters' magical melee, their recorded blows, blocks and deaths
+    'cave horror': { attacks: [melee('magic', 4234), melee('magic', 4235)], defend: 4232, death: 4233 },
+    banshee: { attacks: [melee('magic', 1523)], defend: 1525, death: 1524 },
+    pyrefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580 },
+    bloodveld: { attacks: [melee('magic', 1552)], defend: 1550, death: 1553 },
     // cap3275: Water Strike and Confuse, the book's own spells. OSRS casts them with later "walkmerge" sequences that
     // are not in 435; ours are the strike and confuse casts (711, 716), an inference from Jagex's names
     'dark wizard': {

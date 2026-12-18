@@ -6225,6 +6225,56 @@
                 "walk": 4236
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 55,
+            "attack": 80,
+            "strength": 77,
+            "defence": 62,
+            "ranged": 1,
+            "magic": 80
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4232,
+            "death": 4233
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4234,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4235,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:cave_horror:4354": {
@@ -6241,6 +6291,56 @@
             "colours": [[7952, 0], [10394, 26677]],
             "scale_x": 110,
             "scale_y": 110
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 55,
+            "attack": 80,
+            "strength": 77,
+            "defence": 62,
+            "ranged": 1,
+            "magic": 80
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4232,
+            "death": 4233
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4234,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4235,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:cave_horror:4355": {
@@ -6255,6 +6355,56 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10277, 10289], [10394, 10512], [7952, 7830]]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 55,
+            "attack": 80,
+            "strength": 77,
+            "defence": 62,
+            "ranged": 1,
+            "magic": 80
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4232,
+            "death": 4233
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4234,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4235,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:cave_horror:4356": {
@@ -6271,6 +6421,56 @@
             "colours": [[10277, 10411], [10394, 24], [7952, 78]],
             "scale_x": 110,
             "scale_y": 110
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 55,
+            "attack": 80,
+            "strength": 77,
+            "defence": 62,
+            "ranged": 1,
+            "magic": 80
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4232,
+            "death": 4233
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4234,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4235,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:cave_horror:4357": {
@@ -6285,6 +6485,56 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10394, 7952]]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 55,
+            "attack": 80,
+            "strength": 77,
+            "defence": 62,
+            "ranged": 1,
+            "magic": 80
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4232,
+            "death": 4233
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4234,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4235,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:cavey_davey": {

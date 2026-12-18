@@ -199,7 +199,11 @@ describe.each([
     ['a Ket-Zek', 'rs:ket_zek', 2647, 99],
     // Weak enough to be set upon by a level-23 wizard (an aggressive NPC leaves alone players over twice its level)
     ['a later dark wizard', 'rs:dark_wizard:3242', 711, 40],
-])('%s', (_name, key, attack, defence) => {
+    ['a Torcher', 'rs:torcher', 3882, 99],
+    ['a Defiler', 'rs:defiler', 3920, 99],
+    // Not aggressive: the player strikes first, and it fights back
+    ['a pyrefiend', 'rs:pyrefiend', 1582, 99, 'Pyrefiend'],
+])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];
 
@@ -207,7 +211,11 @@ describe.each([
         scene = await Scene.create({ seed: 149 });
         scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99 } });
         await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
-        const { time } = await scene.begin();
+        const { player, time } = await scene.begin();
+        if (strikeFirst) {
+            const npc = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === strikeFirst)!;
+            await player.click(npc.ref, 'Attack');
+        }
         seen = (await time.until({ observation: 'npc.animation', where: { animation: attack }, maxTicks: 40 })).observations;
         seen.push(...(await time.advance(6)).observations);
     }, 240_000);

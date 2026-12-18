@@ -202,7 +202,7 @@ export interface NpcCombatServerConfig {
         range?: number;
         // The breath from afar as this dragon breathes it: its animation, the graphic that flies and its flight, and
         // the one on the player; Elvarg's fire blast when unset (the metal dragons breathe their own)
-        far_breath?: { animation?: number; travel?: number; impact?: number; profile?: ProjectileProfileConfig };
+        far_breath?: { animation?: number; launch?: number; travel?: number; impact?: number; profile?: ProjectileProfileConfig };
     };
     // The ways it attacks when there is more than one: each turn it picks, by weight, among those that reach
     attacks?: NpcAttackServerConfig[];
@@ -239,7 +239,7 @@ export interface NpcCombatConfig {
         chance: number;
         rules?: 'chromatic' | 'elvarg';
         range?: number;
-        farBreath?: { animation?: number; travel?: number; impact?: number; profile?: ProjectileProfile };
+        farBreath?: { animation?: number; launch?: number; travel?: number; impact?: number; profile?: ProjectileProfile };
     };
     // Every way it attacks, its one way included when the config names no list
     attacks: NpcAttackConfig[];
@@ -453,6 +453,7 @@ export function translateNpcServerConfig(
                       range: config.combat.dragonfire.range,
                       farBreath: config.combat.dragonfire.far_breath && {
                           animation: config.combat.dragonfire.far_breath.animation,
+                          launch: config.combat.dragonfire.far_breath.launch,
                           travel: config.combat.dragonfire.far_breath.travel,
                           impact: config.combat.dragonfire.far_breath.impact,
                           profile: config.combat.dragonfire.far_breath.profile

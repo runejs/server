@@ -219,13 +219,14 @@
                     "range": 8,
                     "far_breath": {
                         "animation": 81,
+                        "launch": 1,
                         "travel": 54,
                         "profile": {
                             "start_height": 43,
                             "end_height": 31,
                             "delay": 51,
                             "slope": 32,
-                            "length": -5,
+                            "length": -15,
                             "offset": 127,
                             "step": 10
                         }

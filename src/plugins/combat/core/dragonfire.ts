@@ -144,6 +144,9 @@ export const breatheFromAfar = (npc: Npc, player: Player): void => {
     const far = dragonfire?.farBreath;
     player.interfaceState.closeAllSlots();
     npc.playAnimation(far?.animation ?? BREATH_ANIMATION);
+    if (far?.launch !== undefined) {
+        npc.playGraphics({ id: far.launch, delay: 0, height: BREATH_HEIGHT });
+    }
     player.playSound(FAR_BREATH_SOUND);
     const distance = flightDistance(npc, player);
     const cycles = fireProjectile(npc, player, far?.travel ?? FIREBLAST_TRAVEL, distance, far?.profile ?? DRAGONFIRE);

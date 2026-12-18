@@ -8139,6 +8139,60 @@
             "scale_y": 165,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "respawn_time": 150,
+        "skills": {
+            "hitpoints": 255,
+            "attack": 255,
+            "strength": 255,
+            "defence": 128,
+            "ranged": 255,
+            "magic": 255
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 10,
+            "magic": 255
+        },
+        "animations": {
+            "defend": 2852,
+            "death": 2856
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2855,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 475,
+                        "profile": {
+                            "start_height": 52,
+                            "end_height": 25,
+                            "delay": 10,
+                            "slope": 40,
+                            "length": 41,
+                            "offset": 50,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 30
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:dagannoth_prime": {
@@ -8205,7 +8259,7 @@
                             "step": 5
                         }
                     },
-                    "impact": 163,
+                    "impact": 477,
                     "weight": 1,
                     "max_hit": 50
                 }
@@ -8449,8 +8503,8 @@
                     "projectile": {
                         "travel": 294,
                         "profile": {
-                            "start_height": 28,
-                            "end_height": 28,
+                            "start_height": 27,
+                            "end_height": 27,
                             "delay": 10,
                             "slope": 25,
                             "length": 36,
@@ -8458,6 +8512,27 @@
                             "step": 5
                         }
                     },
+                    "weight": 1,
+                    "max_hit": 10
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2868,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 94,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 5
+                        }
+                    },
+                    "impact": 95,
                     "weight": 1,
                     "max_hit": 10
                 }
@@ -8526,8 +8601,8 @@
                     "projectile": {
                         "travel": 294,
                         "profile": {
-                            "start_height": 28,
-                            "end_height": 28,
+                            "start_height": 27,
+                            "end_height": 27,
                             "delay": 10,
                             "slope": 25,
                             "length": 36,
@@ -8535,6 +8610,27 @@
                             "step": 5
                         }
                     },
+                    "weight": 1,
+                    "max_hit": 10
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2868,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 94,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 5
+                        }
+                    },
+                    "impact": 95,
                     "weight": 1,
                     "max_hit": 10
                 }
@@ -8603,8 +8699,8 @@
                     "projectile": {
                         "travel": 294,
                         "profile": {
-                            "start_height": 28,
-                            "end_height": 28,
+                            "start_height": 27,
+                            "end_height": 27,
                             "delay": 10,
                             "slope": 25,
                             "length": 36,
@@ -8612,6 +8708,27 @@
                             "step": 5
                         }
                     },
+                    "weight": 1,
+                    "max_hit": 10
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2868,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 94,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 5
+                        }
+                    },
+                    "impact": 95,
                     "weight": 1,
                     "max_hit": 10
                 }

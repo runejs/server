@@ -6325,6 +6325,61 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[926, 12221], [7700, 12221], [11200, 99], [25238, 99], [8741, 99]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 100,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 80
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 40,
+            "strength": 40
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 30
+        },
+        "animations": {
+            "defend": 378,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 376,
+                    "attack_range": 1,
+                    "weight": 3,
+                    "max_hit": 14
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 811,
+                    "spell": "rs:saradomin_strike",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 20
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:rock_crab": {

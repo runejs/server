@@ -2202,6 +2202,48 @@
                 "walk": 1521
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 22,
+            "strength": 15,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 5,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1525,
+            "death": 1524
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 1523,
+                    "attack_range": 1,
+                    "weight": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true
         }
     },
     "rs:nechryael": {
@@ -2292,6 +2334,47 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 245,
             "scale_y": 245
+        },
+        "killable": true,
+        "respawn_time": 21,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 75,
+            "strength": 45,
+            "defence": 30,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1550,
+            "death": 1553
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 1552,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 5
+                }
+            ],
+            "demon": true
         }
     },
     "rs:bloodveld:1619": {
@@ -2307,6 +2390,47 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 200,
             "scale_y": 200
+        },
+        "killable": true,
+        "respawn_time": 21,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 75,
+            "strength": 45,
+            "defence": 30,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1550,
+            "death": 1553
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 1552,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 5
+                }
+            ],
+            "demon": true
         }
     },
     "rs:cockatrice": {
@@ -2516,6 +2640,47 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 52,
+            "strength": 30,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 10,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1581,
+            "death": 1580
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 1582,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "demon": true
         }
     },
     "rs:pyrefiend:1634": {
@@ -2533,6 +2698,47 @@
             "scale_y": 120,
             "ambient": 62,
             "contrast": 62
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 52,
+            "strength": 30,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 10,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1581,
+            "death": 1580
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 1582,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "demon": true
         }
     },
     "rs:pyrefiend:1635": {
@@ -2550,6 +2756,47 @@
             "scale_y": 100,
             "ambient": 58,
             "contrast": 58
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 52,
+            "strength": 30,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 10,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1581,
+            "death": 1580
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 1582,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "demon": true
         }
     },
     "rs:pyrefiend:1636": {
@@ -2567,6 +2814,47 @@
             "scale_y": 106,
             "ambient": 65,
             "contrast": 65
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 52,
+            "strength": 30,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 10,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1581,
+            "death": 1580
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 1582,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "demon": true
         }
     },
     "rs:jelly": {
@@ -2679,6 +2967,46 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 8514], [8741, 10644], [7952, 11142], [6798, 10529], [5404, 8720], [4626, 7566]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 1,
+            "strength": 1,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 75
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 40
+        },
+        "animations": {
+            "defend": 415
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1162,
+                    "spell": "rs:fire_blast",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ]
         }
     },
     "rs:infernal_mage:1644": {
@@ -2696,6 +3024,46 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 8518], [8741, 8846], [7952, 10378], [6798, 16652], [5404, 8720], [4626, 7566]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 1,
+            "strength": 1,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 75
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 40
+        },
+        "animations": {
+            "defend": 415
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1162,
+                    "spell": "rs:fire_blast",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ]
         }
     },
     "rs:infernal_mage:1645": {
@@ -2713,6 +3081,46 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 9538], [8741, 10892], [7952, 14734], [6798, 13481], [5404, 8720], [4626, 7566]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 1,
+            "strength": 1,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 75
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 40
+        },
+        "animations": {
+            "defend": 415
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1162,
+                    "spell": "rs:fire_blast",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ]
         }
     },
     "rs:infernal_mage:1646": {
@@ -2730,6 +3138,46 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 9538], [8741, 10646], [7952, 14734], [6798, 7244], [5404, 8720], [4626, 7566]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 1,
+            "strength": 1,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 75
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 40
+        },
+        "animations": {
+            "defend": 415
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1162,
+                    "spell": "rs:fire_blast",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ]
         }
     },
     "rs:infernal_mage:1647": {
@@ -2747,6 +3195,46 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 9538], [8741, 13592], [7952, 14734], [6798, 10295], [5404, 8720], [4626, 7566]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 1,
+            "strength": 1,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 75
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 40
+        },
+        "animations": {
+            "defend": 415
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1162,
+                    "spell": "rs:fire_blast",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ]
         }
     },
     "rs:crawling_hand": {
