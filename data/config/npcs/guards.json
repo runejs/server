@@ -61,7 +61,147 @@
                     },
                     "options": [null, "Attack", "Pickpocket", null, null],
                     "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
-                }
+                },
+                "drop_table": [
+                    {
+                        "itemKey": "rs:bones",
+                        "frequency": "always",
+                        "amount": 1
+                    },
+                    {
+                        "itemKey": "rs:iron_dagger",
+                        "frequency": "6/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:body_talisman",
+                        "frequency": "3/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:grain",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:iron_ore",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:steel_arrow",
+                        "frequency": "14/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:bronze_arrow",
+                        "frequency": "3/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:air_rune",
+                        "frequency": "2/128",
+                        "amount": 6,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "2/128",
+                        "amount": 3,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_rune",
+                        "frequency": "2/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:bronze_arrow",
+                        "frequency": "2/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:blood_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:chaos_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:nature_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:steel_arrow",
+                        "frequency": "1/128",
+                        "amount": 5,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "19/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "18/128",
+                        "amount": 5,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "16/128",
+                        "amount": 7,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "9/128",
+                        "amount": 12,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "8/128",
+                        "amount": 4,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "4/128",
+                        "amount": 25,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "4/128",
+                        "amount": 17,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "2/128",
+                        "amount": 30,
+                        "group": "main"
+                    }
+                ],
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
             },
             {
                 "suffix": 1,
@@ -119,7 +259,147 @@
                     },
                     "options": [null, "Attack", "Pickpocket", null, null],
                     "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
-                }
+                },
+                "drop_table": [
+                    {
+                        "itemKey": "rs:bones",
+                        "frequency": "always",
+                        "amount": 1
+                    },
+                    {
+                        "itemKey": "rs:iron_dagger",
+                        "frequency": "6/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:body_talisman",
+                        "frequency": "3/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:grain",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:iron_ore",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:steel_arrow",
+                        "frequency": "14/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:bronze_arrow",
+                        "frequency": "3/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:air_rune",
+                        "frequency": "2/128",
+                        "amount": 6,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "2/128",
+                        "amount": 3,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_rune",
+                        "frequency": "2/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:bronze_arrow",
+                        "frequency": "2/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:blood_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:chaos_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:nature_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:steel_arrow",
+                        "frequency": "1/128",
+                        "amount": 5,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "19/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "18/128",
+                        "amount": 5,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "16/128",
+                        "amount": 7,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "9/128",
+                        "amount": 12,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "8/128",
+                        "amount": 4,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "4/128",
+                        "amount": 25,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "4/128",
+                        "amount": 17,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "2/128",
+                        "amount": 30,
+                        "group": "main"
+                    }
+                ],
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
             },
             {
                 "suffix": 2,
@@ -137,7 +417,147 @@
                     },
                     "options": [null, "Attack", "Pickpocket", null, null],
                     "colours": [[25238, 811], [8741, 43939]]
-                }
+                },
+                "drop_table": [
+                    {
+                        "itemKey": "rs:bones",
+                        "frequency": "always",
+                        "amount": 1
+                    },
+                    {
+                        "itemKey": "rs:iron_dagger",
+                        "frequency": "6/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:body_talisman",
+                        "frequency": "3/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:grain",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:iron_ore",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:steel_arrow",
+                        "frequency": "14/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:bronze_arrow",
+                        "frequency": "3/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:air_rune",
+                        "frequency": "2/128",
+                        "amount": 6,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "2/128",
+                        "amount": 3,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_rune",
+                        "frequency": "2/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:bronze_arrow",
+                        "frequency": "2/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:blood_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:chaos_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:nature_rune",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:steel_arrow",
+                        "frequency": "1/128",
+                        "amount": 5,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "19/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "18/128",
+                        "amount": 5,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "16/128",
+                        "amount": 7,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "9/128",
+                        "amount": 12,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "8/128",
+                        "amount": 4,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "4/128",
+                        "amount": 25,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "4/128",
+                        "amount": 17,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "2/128",
+                        "amount": 30,
+                        "group": "main"
+                    }
+                ],
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
             },
             {
                 "suffix": 3,

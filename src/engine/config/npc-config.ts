@@ -48,7 +48,13 @@ export interface NpcCombatAnimationRefs {
 }
 
 export interface DropTable {
-    itemKey: string;
+    /** The item dropped; a drop names this or a shared {@link table}. */
+    itemKey?: string;
+    /**
+     * A shared table (data/config/drop-tables.json, as the herb or gem table) rolled when this drop lands, giving
+     * whatever it gives in place of an item.
+     */
+    table?: string;
     frequency: string;
     amount?: number;
     amountMax?: number;
@@ -285,6 +291,11 @@ export interface NpcServerConfig {
     ];
     animations?: NpcCombatAnimationRefs;
     drop_table?: DropTable[];
+    /**
+     * Where the drop table comes from, in words (a 2004scape script, an OSRS wiki page), with any guess named: read
+     * by people and the import tools, not by the game.
+     */
+    drop_source?: string;
     metadata: { [key: string]: unknown };
 }
 

@@ -94,11 +94,17 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:scroll",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "2004scape \"drop tables/scripts/jonny_the_beard.rs2\" [ai_queue3,jonny_the_beard]; members"
     },
     "rs:dr_harlow": {
         "cache": {

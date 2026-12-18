@@ -65,7 +65,183 @@
                     },
                     "options": [null, "Attack", null, null, null],
                     "colours": [[25238, 10508], [8741, 10508], [6798, 10508]]
-                }
+                },
+                "drop_table": [
+                    {
+                        "itemKey": "rs:bones",
+                        "frequency": "always",
+                        "amount": 1
+                    },
+                    {
+                        "itemKey": "rs:staff",
+                        "frequency": "8/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:black_wizard_hat",
+                        "frequency": "4/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:black_robe",
+                        "frequency": "3/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "4/128",
+                        "amount": 36,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:air_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:water_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:air_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:water_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:nature_rune",
+                        "frequency": "7/128",
+                        "amount": 4,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:chaos_rune",
+                        "frequency": "6/128",
+                        "amount": 5,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:mind_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:body_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:mind_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:body_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:blood_rune",
+                        "frequency": "2/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:cosmic_rune",
+                        "frequency": "1/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:law_rune",
+                        "frequency": "1/128",
+                        "amount": 3,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "17/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "16/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "7/128",
+                        "amount": 4,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "3/128",
+                        "amount": 29,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "1/128",
+                        "amount": 30,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:water_talisman",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_talisman",
+                        "frequency": "1/128",
+                        "amount": 1,
+                        "group": "main"
+                    }
+                ],
+                "drop_source": "2004scape \"drop tables/scripts/dark_wizard.rs2\" [ai_queue3,young_dark_wizard]; members"
             },
             {
                 "suffix": 1,
@@ -96,7 +272,183 @@
                     },
                     "options": [null, "Attack", null, null, null],
                     "colours": [[25238, 10508], [8741, 10508], [6798, 10508]]
-                }
+                },
+                "drop_table": [
+                    {
+                        "itemKey": "rs:bones",
+                        "frequency": "always",
+                        "amount": 1
+                    },
+                    {
+                        "itemKey": "rs:black_wizard_hat",
+                        "frequency": "4/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:staff",
+                        "frequency": "4/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:black_robe",
+                        "frequency": "3/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "4/128",
+                        "amount": 36,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:air_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:water_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:air_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:water_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:earth_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:nature_rune",
+                        "frequency": "7/128",
+                        "amount": 4,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:chaos_rune",
+                        "frequency": "6/128",
+                        "amount": 4,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:mind_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:body_rune",
+                        "frequency": "3/128",
+                        "amount": 10,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:mind_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:body_rune",
+                        "frequency": "2/128",
+                        "amount": 18,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:blood_rune",
+                        "frequency": "2/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:cosmic_rune",
+                        "frequency": "1/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:law_rune",
+                        "frequency": "1/128",
+                        "amount": 3,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "17/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "16/128",
+                        "amount": 2,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "9/128",
+                        "amount": 4,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "3/128",
+                        "amount": 29,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:coins",
+                        "frequency": "1/128",
+                        "amount": 30,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:water_talisman",
+                        "frequency": "2/128",
+                        "amount": 1,
+                        "group": "main"
+                    },
+                    {
+                        "itemKey": "rs:fire_talisman",
+                        "frequency": "2/128",
+                        "amount": 1,
+                        "group": "main"
+                    }
+                ],
+                "drop_source": "2004scape \"drop tables/scripts/dark_wizard.rs2\" [ai_queue3,bearded_dark_wizard]; members"
             }
         ]
     }

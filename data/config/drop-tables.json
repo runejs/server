@@ -1,0 +1,268 @@
+{
+    "tables": {
+        "rs:mega_rare_drop_table": {
+            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,megararetable], transcribed by hand",
+            "drops": [
+                {
+                    "itemKey": "rs:rune_spear",
+                    "frequency": "8/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:shield_left_half",
+                    "frequency": "4/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:dragon_spear",
+                    "frequency": "3/128",
+                    "amount": 1,
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:herb_drop_table": {
+            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomherb]; members",
+            "drops": [
+                {
+                    "itemKey": "rs:grimy_guam",
+                    "frequency": "32/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_marrentill",
+                    "frequency": "24/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_tarromin",
+                    "frequency": "18/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_harralander",
+                    "frequency": "14/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_ranarr",
+                    "frequency": "11/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_irit",
+                    "frequency": "8/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_avantoe",
+                    "frequency": "6/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_kwuarm",
+                    "frequency": "5/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_cadantine",
+                    "frequency": "4/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_lantadyme",
+                    "frequency": "3/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:grimy_dwarf_weed",
+                    "frequency": "3/128",
+                    "amount": 1,
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:gem_drop_table": {
+            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomjewel]; members; the ring of wealth is not worn (its gem table is not read); Legends' Quest is taken as not done (no mega-rare gems); a guess: dropped above ground (nature talisman, not chaos)",
+            "drops": [
+                {
+                    "itemKey": "rs:uncut_sapphire",
+                    "frequency": "32/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:uncut_emerald",
+                    "frequency": "16/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:uncut_ruby",
+                    "frequency": "8/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:uncut_diamond",
+                    "frequency": "2/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:rune_javelin",
+                    "frequency": "1/128",
+                    "amount": 5,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:half_of_a_key",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:half_of_a_key:987",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:nature_talisman",
+                    "frequency": "4/128",
+                    "amount": 1,
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:rare_drop_table": {
+            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,ultrarare_getitem]; members",
+            "drops": [
+                {
+                    "itemKey": "rs:nature_rune",
+                    "frequency": "3/128",
+                    "amount": 67,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:adamant_javelin",
+                    "frequency": "2/128",
+                    "amount": 20,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:death_rune",
+                    "frequency": "2/128",
+                    "amount": 45,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:law_rune",
+                    "frequency": "2/128",
+                    "amount": 45,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:rune_arrow",
+                    "frequency": "2/128",
+                    "amount": 42,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:steel_arrow",
+                    "frequency": "2/128",
+                    "amount": 150,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:rune_2h_sword",
+                    "frequency": "3/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:rune_battleaxe",
+                    "frequency": "3/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:rune_sq_shield",
+                    "frequency": "2/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:dragon_med_helm",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:rune_kiteshield",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "21/128",
+                    "amount": 3000,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:half_of_a_key",
+                    "frequency": "20/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:half_of_a_key:987",
+                    "frequency": "20/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:runite_bar",
+                    "frequency": "5/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:dragonstone",
+                    "frequency": "2/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:silver_ore:noted",
+                    "frequency": "2/128",
+                    "amount": 100,
+                    "group": "main"
+                },
+                {
+                    "table": "rs:gem_drop_table",
+                    "frequency": "20/128",
+                    "group": "main"
+                },
+                {
+                    "table": "rs:mega_rare_drop_table",
+                    "frequency": "15/128",
+                    "group": "main"
+                }
+            ]
+        }
+    }
+}

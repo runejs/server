@@ -1,5 +1,6 @@
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import { findItem } from '@engine/config/config-handler';
+import { type SharedDropTable, sharedDropTables } from '@engine/config/drop-tables';
 import type { DropTable } from '@engine/config/npc-config';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random, randomBetween } from '@engine/util/rng';
@@ -38,19 +39,29 @@ const eligible = (drop: DropTable, killer: Player): boolean => {
     return true;
 };
 
+// Shared tables may name shared tables (the rare drop table names the gem table); a loop among them stops here
+const MAX_TABLE_DEPTH = 4;
+
 /**
  * The drops a kill gives: each ungrouped drop rolled on its own, and one roll per group, landing on the drop whose
- * share of the roll it falls in (nothing when it falls past the group's chances added up).
+ * share of the roll it falls in (nothing when it falls past the group's chances added up). A drop that names a
+ * shared table gives what a roll of that table gives, so every drop returned names an item.
  */
-export const rollDrops = (table: DropTable[], killer: Player, roll: () => number = random): DropTable[] => {
-    const dropped: DropTable[] = [];
+export const rollDrops = (
+    table: DropTable[],
+    killer: Player,
+    roll: () => number = random,
+    tables: () => Record<string, SharedDropTable> = sharedDropTables,
+    depth = 0,
+): DropTable[] => {
+    const landed: DropTable[] = [];
     const groups = new Map<string, DropTable[]>();
     for (const drop of table) {
         if (!eligible(drop, killer)) {
             continue;
         }
         if (drop.group === undefined) {
-            if (roll() < chanceOf(drop.frequency)) dropped.push(drop);
+            if (roll() < chanceOf(drop.frequency)) landed.push(drop);
         } else {
             groups.set(drop.group, [...(groups.get(drop.group) ?? []), drop]);
         }
@@ -60,12 +71,22 @@ export const rollDrops = (table: DropTable[], killer: Player, roll: () => number
         for (const drop of drops) {
             at -= chanceOf(drop.frequency);
             if (at < 0) {
-                dropped.push(drop);
+                landed.push(drop);
                 break;
             }
         }
     }
-    return dropped;
+    return landed.flatMap(drop => {
+        if (drop.table === undefined) {
+            return [drop];
+        }
+        const shared = tables()[drop.table];
+        if (!shared || depth >= MAX_TABLE_DEPTH) {
+            logger.error(`Drop table ${drop.table} is ${shared ? 'nested too deep' : 'not a shared table'}`);
+            return [];
+        }
+        return rollDrops(shared.drops, killer, roll, tables, depth + 1);
+    });
 };
 
 /**
@@ -79,7 +100,7 @@ const dropLoot: npcDeathActionHandler = ({ npc, killer }) => {
     const where = npc.position.clone();
 
     for (const drop of rollDrops(table, killer)) {
-        const item = findItem(drop.itemKey);
+        const item = drop.itemKey ? findItem(drop.itemKey) : null;
         if (!item) {
             logger.error(`Drop table of ${npc.key} names an unknown item ${drop.itemKey}`);
             continue;

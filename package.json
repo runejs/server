@@ -36,6 +36,7 @@
         "npcs:combat-2004scape": "node dist/tools/npc-combat-import.js",
         "npcs:combat-osrs": "node dist/tools/npc-combat-osrs.js",
         "npcs:combat-twins": "node dist/tools/npc-combat-twins.js",
+        "npcs:drops-2004scape": "node dist/tools/npc-drops-2004scape.js",
         "mods:import": "node dist/tools/mods-import/cli.js",
         "mods:fetch": "node dist/tools/mods-remote/cli.js fetch",
         "mods:update": "node dist/tools/mods-remote/cli.js update",
