@@ -2,18 +2,18 @@ import { isDeepStrictEqual } from 'util';
 import { type ItemConfig, decodeItemFile } from '@engine/cache/item-codec';
 import { Js5Store } from '@engine/cache/js5';
 import { decodeLocs } from '@engine/cache/locs-codec';
+import { modelProblem } from '@engine/cache/model-check';
 import { type NpcDefinition, decodeNpcFile } from '@engine/cache/npc-codec';
 import { type ObjectDefinition, decodeObjectFile } from '@engine/cache/object-codec';
-import { modelProblem } from '@engine/cache/model-check';
 import { frameFramemap } from '@engine/cache/rewriters';
 import { type SequenceDefinition, decodeSequenceFile } from '@engine/cache/sequence-codec';
+import { type SpotAnimDefinition, decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import { decodeVarbitFile } from '@engine/cache/var-codec';
 import { cacheBlockFromDefinition } from '@engine/config/item-cache-config';
 import { npcBlockFromDefinition } from '@engine/config/npc-cache-config';
 import { NATIVE_OBJECT_PREFIX, objectBlockFromDefinition } from '@engine/config/object-cache-config';
 import { floorIds } from './floors';
 import { DROPPED_MEANING, type DefinitionKind, translateDefinition, translateSpotAnim } from './osrs26';
-import { type SpotAnimDefinition, decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import { ARCHIVE, CONFIG, type SourceCache } from './source';
 
 /** What a mod imports from: map squares, NPC, object and item ids, in the source's numbers. */
@@ -383,10 +383,8 @@ export const importSelection = (
         squares,
         files: new Map(),
         dropped,
-        // Frame sounds or more than 255 frames: only group 12 in the newer format holds the sequence whole
-        requires: [...definitions.sequences.values()].some(seq => seq.frameSounds?.length || (seq.frames?.length ?? 0) > 255)
-            ? { sequence_format: 'newer' }
-            : {},
+        // A mod's sequences go only into group 64, which only a server with the newer sequence format serves
+        requires: definitions.sequences.size ? { sequence_format: 'newer' } : {},
     };
     writeFiles(result, source, definitions, imported, nativeKey);
     return result;
