@@ -1,0 +1,61 @@
+import { classifyId, exclusionOf } from './classify';
+import { parseNpcSection } from './placements';
+
+describe("2004scape's NPC placements", () => {
+    it("are read from a map square's NPC section, local z as y", () => {
+        const text = ['==== MAP ====', '0 0 0: h0', '==== NPC ====', '0 28 15: 149', '1 3 63: 0', 'not a line', '==== OBJ ===='].join('\n');
+        expect(parseNpcSection(text, 50, 50)).toEqual([
+            { id: 149, x: 3228, y: 3215, level: 0, square: '50_50' },
+            { id: 0, x: 3203, y: 3263, level: 1, square: '50_50' },
+        ]);
+        expect(parseNpcSection('==== MAP ====', 50, 50)).toEqual([]);
+    });
+});
+
+describe('an id, 2004scape against 435', () => {
+    it('is the same NPC by name, with its models or remade ones, or renamed with the same models', () => {
+        expect(classifyId({ name: 'Man', models: [1, 2] }, { name: 'Man', models: [1, 2] })).toBe('same');
+        expect(classifyId({ name: 'Man', models: [1, 2] }, { name: 'man', models: [3] })).toBe('remodelled');
+        expect(classifyId({ name: 'Jakut', models: [5] }, { name: 'Jukat', models: [5] })).toBe('renamed');
+    });
+
+    it('is another NPC, or a nameless one shown by a varbit, otherwise', () => {
+        expect(classifyId({ name: 'Tree', models: [5] }, { name: 'Goblin', models: [6] })).toBe('other');
+        expect(classifyId({ name: 'Reldo', models: [5] }, { name: null, models: [] })).toBe('unnamed');
+        // No models on either side say nothing about being the same NPC
+        expect(classifyId({ name: 'Ghost', models: [] }, { name: 'Spirit', models: [] })).toBe('other');
+    });
+});
+
+describe('a placement', () => {
+    const facts = {
+        idClass: 'same' as const,
+        name435: 'man',
+        walkable: true,
+        handSpawnNear: false,
+        handSpawnAnywhere: false,
+        placementsOfType: 40,
+    };
+
+    it('is imported when nothing speaks against it', () => {
+        expect(exclusionOf(facts)).toBeNull();
+    });
+
+    it('is left out for an id that is another NPC in 435, never imported blind', () => {
+        expect(exclusionOf({ ...facts, idClass: 'other' })).toEqual({ reason: 'id', idClass: 'other' });
+        expect(exclusionOf({ ...facts, idClass: 'unnamed' })).toEqual({ reason: 'id', idClass: 'unnamed' });
+    });
+
+    it('gives way to a hand-placed spawn: the same NPC near, or a person we place anywhere', () => {
+        expect(exclusionOf({ ...facts, handSpawnNear: true })).toEqual({ reason: 'near-hand-spawn' });
+        expect(exclusionOf({ ...facts, handSpawnAnywhere: true, placementsOfType: 1 })).toEqual({ reason: 'cast' });
+        // A crowd (men, guards) placed by hand somewhere still gets 2004scape's others
+        expect(exclusionOf({ ...facts, handSpawnAnywhere: true })).toBeNull();
+    });
+
+    it('is left out on a tile no one can stand on, but a fishing spot or a duck on water is not', () => {
+        expect(exclusionOf({ ...facts, walkable: false })).toEqual({ reason: 'unwalkable' });
+        expect(exclusionOf({ ...facts, walkable: false, name435: 'fishing spot' })).toBeNull();
+        expect(exclusionOf({ ...facts, walkable: false, name435: 'duck' })).toBeNull();
+    });
+});
