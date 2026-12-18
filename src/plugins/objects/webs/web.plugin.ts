@@ -13,7 +13,7 @@ import type { LandscapeObject } from '@runejs/filestore';
  * a slashing weapon used on the web. A knife cuts one try in two, a weapon one in five; a cut web stays down 100
  * ticks. Before 2023 the weapon had to be wielded to slash, as here.
  */
-const WEB = 733;
+const WEB = 'rs:object/733';
 const SLASHED_WEB = 734;
 const STAYS_CUT_TICKS = 100;
 // 911 human_knife_slash; 2500 hacksword_slash (2004scape's synth, under OSRS's id)

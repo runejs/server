@@ -44,6 +44,8 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
         reach: actor => strategy.reach(actor, target),
         approach: actor => strategy.approach?.(actor, target) ?? [],
         pursuit: strategy.pursuit ?? 'route',
+        // The target left the world, or the level: the fight is over
+        lost: end,
         holds: strategy.holds
             ? () => {
                   if (strategy.holds?.(attacker, target)) {

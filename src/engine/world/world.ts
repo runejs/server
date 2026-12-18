@@ -498,11 +498,10 @@ export class World {
 
         const npcData = findNpc(npcKey);
         const key = npcData.key ?? `unknown_${npcData.gameId}`;
-        const npc = new Npc(
-            npcData,
-            new NpcSpawn(key, position, movementRadius, face, options.respawn ?? true),
-            this.resolveInstance(instance),
-        );
+        const spawn = new NpcSpawn(key, position, movementRadius, face, options.respawn ?? true);
+        // Placed by a script, not by the game's map: it stays where it is put
+        spawn.scripted = true;
+        const npc = new Npc(npcData, spawn, this.resolveInstance(instance));
 
         await this.registerNpc(npc);
 

@@ -35,6 +35,7 @@ export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin')
         teleport: jest.fn(),
         haltRandomMovement: jest.fn(),
         initiateRandomMovement: jest.fn(),
+        resumeWandering: jest.fn(),
         movementRadius: 0,
         exists: true,
         lock: new PlayerLock(),
@@ -56,6 +57,7 @@ export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin')
         teleport: jest.Mock;
         haltRandomMovement: jest.Mock;
         initiateRandomMovement: jest.Mock;
+        resumeWandering: jest.Mock;
     };
     Object.assign(actor, { skills: new Skills(actor) });
 

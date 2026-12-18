@@ -80,7 +80,7 @@ export const retreat = async (npc: Npc, from: Actor): Promise<void> => {
     } finally {
         retreating.delete(npc);
     }
-    if (npc.exists && !isDying(npc) && npc.movementRadius > 0) {
-        npc.initiateRandomMovement();
+    if (npc.exists && !isDying(npc)) {
+        npc.resumeWandering();
     }
 };

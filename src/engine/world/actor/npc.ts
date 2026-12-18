@@ -165,6 +165,29 @@ export class Npc extends Actor {
     private wanderLastAt: Position | null = null;
 
     /**
+     * Whether a script placed the NPC or content has claimed it ({@link NpcSpawn.scripted}).
+     */
+    public get scripted(): boolean {
+        return this.npcSpawn.scripted;
+    }
+
+    /** Claims the NPC for content, as a dynamic quest does its cast: it stays where it is put from now on. */
+    public markScripted(): void {
+        this.npcSpawn.scripted = true;
+    }
+
+    /**
+     * Goes back to what the NPC does when nothing else is on: wandering within its radius, or, for one of the game's
+     * own NPCs with no radius left off its spawn by a fight, walking back to it, as 2004Scape's wanderMode rolls a
+     * radius of nought (its spawn). A scripted NPC with no radius stays where it is.
+     */
+    public resumeWandering(): void {
+        if (this.movementRadius > 0 || (!this.scripted && !this.position.equals(this.initialPosition))) {
+            this.initiateRandomMovement();
+        }
+    }
+
+    /**
      * A wandering tick, as 2004Scape's wanderMode has it: a one-in-eight chance, even mid-walk, of setting off for a
      * random tile within the wander radius of the spawn (not of where the NPC stands), then a naive step towards
      * where it is going, held where something is in the way. An NPC that has gone 500 such ticks without a step,
@@ -179,6 +202,12 @@ export class Npc extends Actor {
             return;
         }
         if (!this.canMove()) {
+            return;
+        }
+        if (this.movementRadius === 0 && this.position.equals(this.initialPosition)) {
+            // Home, with nowhere to wander: nothing more to do until something moves it again
+            this.wanderTo = null;
+            this.haltRandomMovement();
             return;
         }
         if (!this.wanderLastAt || !this.position.equals(this.wanderLastAt)) {
@@ -275,8 +304,10 @@ export class Npc extends Actor {
     public rehome(home: Position, movementRadius: number = this._movementRadius): void {
         const { npcKey, faceDirection, respawns } = this.npcSpawn;
         const original = this.original;
+        const scripted = this.npcSpawn.scripted;
         this.npcSpawn = new NpcSpawn(npcKey, home.clone(), movementRadius, faceDirection, respawns);
         this.npcSpawn.original = original;
+        this.npcSpawn.scripted = scripted;
         this._initialPosition = home.clone();
         this._movementRadius = movementRadius;
 

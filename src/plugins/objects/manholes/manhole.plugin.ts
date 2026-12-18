@@ -1,3 +1,4 @@
+import { objectNumber } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
@@ -13,9 +14,9 @@ import type { LandscapeObject } from '@runejs/filestore';
  * The landing is 2004Scape's, the player's own tile 6400 north, not OSRS's: OSRS lands on its sewer ladder's tile,
  * which the 435 cache's ladder (1755) stands solid on.
  */
-const MANHOLE_CLOSED = 881;
-const MANHOLE_OPEN = 882;
-const MANHOLE_COVER = 883;
+const MANHOLE_CLOSED = 'rs:object/881';
+const MANHOLE_OPEN = 'rs:object/882';
+const MANHOLE_COVER = 'rs:object/883';
 
 /** How long a manhole stays open, and its cover off, before the map has it closed again (2004Scape's 400). */
 export const MANHOLE_OPEN_TICKS = 400;
@@ -66,8 +67,8 @@ const open: objectInteractionActionHandler = async ({ player, object, cacheOrigi
     const manhole = {
         opening: ++lastOpening,
         original: object,
-        open: { ...object, objectId: MANHOLE_OPEN },
-        cover: { ...object, objectId: MANHOLE_COVER, y: object.y - 1 },
+        open: { ...object, objectId: objectNumber(MANHOLE_OPEN)! },
+        cover: { ...object, objectId: objectNumber(MANHOLE_COVER)!, y: object.y - 1 },
     };
     opened.set(key, manhole);
     instance.hideGameObject(object);

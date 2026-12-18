@@ -117,6 +117,24 @@ const RENAMED: Record<string, string> = {
     'baby dragon': 'baby blue dragon',
 };
 
+/**
+ * The casters whose scripts are only a spell or a choice of spells, as read from them: the spell, its weight, and a
+ * max hit the script forces (2004scape's npc_cast_spell_with_forced_max_hit). Casters whose scripts do more (the
+ * skeleton mage's three-stat rot, Melzar's cabbage and zap, Nezikchened's quest fight; Kolodion's forms are
+ * configured by hand) are not here and stay reported.
+ */
+const CASTER_ATTACKS: Record<string, { spell: string; weight?: number; maxHit?: number }[]> = {
+    // wizard.rs2: Fire Strike, forced to 4
+    wizard: [{ spell: 'rs:fire_strike', maxHit: 4 }],
+    // witch.rs2: Weaken while the target is not weakened, else Earth Strike; here half and half (a weakened target
+    // loses the witch a Weaken turn where 2004scape casts Earth Strike)
+    witch1: [{ spell: 'rs:weaken' }, { spell: 'rs:earth_strike' }],
+    // fire_warrior_of_leskarus.rs2: Fire Blast, forced to 8
+    ikov_firewarrior: [{ spell: 'rs:fire_blast', maxHit: 8 }],
+    // zamorak_wizard.rs2 (the hard clue's): Flames of Zamorak
+    trail_hard: [{ spell: 'rs:flames_of_zamorak' }],
+};
+
 const STYLES = ['stab', 'slash', 'crush', 'ranged', 'magic'] as const;
 const STYLE_CONSTANTS: Record<string, number> = {
     '^stab_style': 0,
@@ -147,6 +165,8 @@ export interface CombatImportSources {
     npcsDir: string;
     npcRegistry: string;
     itemRegistry: string;
+    // The combat spells, for a caster's spell animations (data/config/combat-spells.json)
+    spells: string;
 }
 
 /**
@@ -172,6 +192,11 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
         Object.entries(JSON.parse(readFileSync(paths.itemRegistry, 'utf8')).ids as Record<string, number>).map(([key, id]) => [id, key]),
     );
     const casters = read2004scapeCasters(paths.source);
+    const spellTable = JSON.parse(readFileSync(paths.spells, 'utf8')) as {
+        animation: number;
+        spells: { key: string; animation?: number }[];
+    };
+    const spellAnimations = new Map(spellTable.spells.map(spell => [spell.key, spell.animation ?? spellTable.animation]));
     const report: CombatImportReport = {
         written: [],
         handWritten: [],
@@ -224,7 +249,8 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
             report.magic.push(key);
             return null;
         }
-        if (casters.has(definition.debugName) || (props.category && casters.has(`_${props.category}`))) {
+        const casts = CASTER_ATTACKS[definition.debugName];
+        if (!casts && (casters.has(definition.debugName) || (props.category && casters.has(`_${props.category}`)))) {
             report.scriptedCasters.push(`${key} (${definition.debugName})`);
             return null;
         }
@@ -244,8 +270,18 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
 
         const huntmode = props.huntmode;
         const combat = prune({
-            type: style === 'ranged' ? 'ranged' : 'melee',
-            attack_type: style,
+            type: casts ? 'magic' : style === 'ranged' ? 'ranged' : 'melee',
+            attack_type: casts ? 'magic' : style,
+            // A caster's spells, each cast with the spell's own animation (the book's when it has none)
+            attacks: casts?.map(cast =>
+                prune({
+                    type: 'magic',
+                    spell: cast.spell,
+                    weight: cast.weight ?? 1,
+                    max_hit: cast.maxHit,
+                    animation: spellAnimations.get(cast.spell),
+                }),
+            ),
             attack_range: props.attackrange !== undefined ? Math.max(1, Number(props.attackrange)) : undefined,
             max_range: props.maxrange !== undefined ? Number(props.maxrange) : DEFAULTS.maxrange,
             aggressive: huntmode ? true : undefined,
@@ -294,7 +330,8 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
                 ranged: bonus('rangedefence'),
             }),
             animations: prune({
-                attack: seqs.get(params.attack_anim ?? DEFAULTS.attackAnim),
+                // A caster's attack animation is each spell's own
+                attack: casts ? undefined : seqs.get(params.attack_anim ?? DEFAULTS.attackAnim),
                 defend: seqs.get(params.defend_anim ?? DEFAULTS.defendAnim),
                 death: seqs.get(params.death_anim ?? DEFAULTS.deathAnim),
             }),
@@ -359,6 +396,7 @@ if (require.main === module) {
             npcsDir: 'data/config/npcs',
             npcRegistry: 'data/config/npc-registry.json',
             itemRegistry: 'data/config/item-registry.json',
+            spells: 'data/config/combat-spells.json',
         },
         { write: process.argv.includes('--write'), hand: process.argv.includes('--hand') },
     );

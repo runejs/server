@@ -41,6 +41,8 @@ export interface MonsterRow {
     magic_defence_bonus?: number;
     range_defence_bonus?: number;
     attack_style?: string[];
+    // As the wiki writes them, a style named beside each where there are several ("35 (Melee)")
+    max_hit?: string[];
     attack_speed?: number;
     is_aggressive?: string;
     respawn_time?: number;
@@ -66,6 +68,7 @@ const FIELDS = [
     'magic_defence_bonus',
     'range_defence_bonus',
     'attack_style',
+    'max_hit',
     'attack_speed',
     'is_aggressive',
     'respawn_time',
@@ -124,8 +127,474 @@ const humanDefaults = (seqs: Map<string, number>, sounds: Map<string, number>) =
     sounds: { attack: sounds.get('unarmed_punch')!, defend: sounds.get('human_hit4')!, death: sounds.get('human_death')! },
 });
 
+/**
+ * A captured attack: its style (which of the wiki's max hits is its own), its animation, and for a shot or a spell
+ * its graphics and flight, as rune-js-research's recordings show them (research/NPC-ATTACKS.md). Every id is ours
+ * (the bridge says `=` against cache 352); projectile heights are OSRS units over four.
+ */
+interface CapturedAttack {
+    style: 'melee' | 'ranged' | 'magic';
+    attack_type: 'stab' | 'slash' | 'crush' | 'ranged' | 'magic';
+    animation: number;
+    weight?: number;
+    attack_range?: number;
+    spell?: string;
+    projectile?: {
+        launch?: number;
+        travel?: number;
+        profile?: {
+            start_height: number;
+            end_height: number;
+            delay: number;
+            slope: number;
+            length: number;
+            offset: number;
+            step: number;
+            launch_height?: number;
+        };
+    };
+    impact?: number;
+    impact_height?: number;
+}
+
+interface CapturedNpc {
+    attacks: CapturedAttack[];
+    defend?: number;
+    death?: number;
+}
+
+// A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
+const melee = (attack_type: 'stab' | 'slash' | 'crush' | 'magic', animation: number, weight?: number): CapturedAttack => ({
+    style: 'melee',
+    attack_type,
+    animation,
+    attack_range: 1,
+    weight,
+});
+
+/**
+ * The NPCs whose ranged or magic attacks the recordings show (research/NPC-ATTACKS.md, sections 2 and 3), by name.
+ * Weights where an NPC has several are not in the recordings: equal, unless noted.
+ */
+const CAPTURED: Record<string, CapturedNpc> = {
+    // cap3276: fireballs 448 three ticks after 2656 (the 90 cycles of that wait are the delay), 2+8 per tile; launch
+    // 447 on Jad; 157 on the player. The rock (2652): 451 on the player three ticks after, the hit five (34 of 34);
+    // here both at five, since a shot's impact and hit land together and the hit's tick is the one a prayer must
+    // meet. Melee 2655 only beside him. The 449/450 follow-up balls are not drawn.
+    'tztok-jad': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2656,
+                attack_range: 10,
+                projectile: {
+                    launch: 447,
+                    travel: 448,
+                    profile: {
+                        start_height: 128,
+                        end_height: 31,
+                        delay: 92,
+                        slope: 16,
+                        length: 0,
+                        offset: 32,
+                        step: 8,
+                        launch_height: 512,
+                    },
+                },
+                impact: 157,
+                impact_height: 0,
+            },
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2652,
+                attack_range: 10,
+                projectile: { profile: { start_height: 0, end_height: 0, delay: 150, slope: 0, length: 0, offset: 0, step: 0 } },
+                impact: 451,
+                impact_height: 92,
+            },
+            melee('stab', 2655),
+        ],
+        defend: 2653,
+        death: 2654,
+    },
+    // cap3276: 445, 28+8 per tile (1,000+ samples); 446 on the player
+    'ket-zek': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2647,
+                attack_range: 10,
+                projectile: {
+                    travel: 445,
+                    profile: { start_height: 128, end_height: 31, delay: 28, slope: 16, length: 0, offset: 32, step: 8 },
+                },
+                impact: 446,
+                impact_height: 0,
+            },
+            melee('stab', 2644),
+        ],
+        defend: 2645,
+        death: 2646,
+    },
+    // cap3276: 443, 32+8 per tile
+    'tok-xil': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2633,
+                attack_range: 10,
+                projectile: {
+                    travel: 443,
+                    profile: { start_height: 64, end_height: 31, delay: 32, slope: 16, length: 0, offset: 32, step: 8 },
+                },
+            },
+            melee('crush', 2628),
+        ],
+        defend: 2629,
+        death: 2630,
+    },
+    // cap3276, cap3275 and r227: Fire Wave, Confuse, Curse and Weaken with the staff casts; the book's own graphics
+    // and flight (our spell profile is the recorded one exactly). Of 99 recorded casts: 82, 8, 5, 4
+    'ahrim the blighted': {
+        attacks: [
+            { style: 'magic', attack_type: 'magic', animation: 1167, spell: 'rs:fire_wave', weight: 82, attack_range: 10 },
+            { style: 'magic', attack_type: 'magic', animation: 1163, spell: 'rs:confuse', weight: 8, attack_range: 10 },
+            { style: 'magic', attack_type: 'magic', animation: 1165, spell: 'rs:curse', weight: 5, attack_range: 10 },
+            { style: 'magic', attack_type: 'magic', animation: 1164, spell: 'rs:weaken', weight: 4, attack_range: 10 },
+        ],
+        defend: 2079,
+    },
+    // cap3276, cap3275: bolt 27, 41 then 46+5 per tile; our 2075 is the same animation retimed
+    'karil the tainted': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2075,
+                attack_range: 8,
+                projectile: {
+                    travel: 27,
+                    profile: { start_height: 39, end_height: 37, delay: 41, slope: 5, length: 5, offset: 11, step: 5 },
+                },
+            },
+        ],
+        defend: 424,
+    },
+    // cap3279, 1461, 1463, 801: launch 275 at its feet, rock 276 flat (slope 8, offset 128), 46+1 per tile
+    'thrower troll': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 1142,
+                attack_range: 8,
+                projectile: {
+                    launch: 275,
+                    travel: 276,
+                    profile: { start_height: 37, end_height: 37, delay: 31, slope: 8, length: 15, offset: 128, step: 1, launch_height: 0 },
+                },
+            },
+        ],
+    },
+    // 3886, 3889: Discord, 556 on it, 557 at 40+10 per tile, 558 on the player. Its other two attacks are not in
+    // the recordings, so it casts Discord only
+    'chaos elemental': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3149,
+                attack_range: 10,
+                projectile: {
+                    launch: 556,
+                    travel: 557,
+                    profile: {
+                        start_height: 80,
+                        end_height: 32,
+                        delay: 40,
+                        slope: 16,
+                        length: 0,
+                        offset: 64,
+                        step: 10,
+                        launch_height: 320,
+                    },
+                },
+                impact: 558,
+                impact_height: 128,
+            },
+        ],
+    },
+    // 3433 and r227 (about 3,300 Kings' attacks): Water Wave 162, 41+5 per tile; the whirlpool 477 on the target
+    'dagannoth prime': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2854,
+                attack_range: 10,
+                projectile: {
+                    travel: 162,
+                    profile: { start_height: 55, end_height: 25, delay: 10, slope: 20, length: 31, offset: 50, step: 5 },
+                },
+                impact: 477,
+            },
+        ],
+        defend: 2852,
+        death: 2856,
+    },
+    // 3433, 1057: the ranged Dagannoths' spines 294, 46+5 per tile
+    dagannoth: {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 1343,
+                attack_range: 8,
+                projectile: {
+                    travel: 294,
+                    profile: { start_height: 25, end_height: 25, delay: 10, slope: 40, length: 36, offset: 50, step: 5 },
+                },
+            },
+        ],
+        death: 1342,
+    },
+    // 3433 and r227 (808 attacks): about half spines 294 (ranged), half Water Strike 94 (magic), both 46+5 per tile
+    spinolyp: {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2868,
+                attack_range: 8,
+                projectile: {
+                    travel: 294,
+                    profile: { start_height: 27, end_height: 27, delay: 10, slope: 25, length: 36, offset: 50, step: 5 },
+                },
+            },
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2868,
+                attack_range: 8,
+                projectile: {
+                    travel: 94,
+                    profile: { start_height: 43, end_height: 31, delay: 51, slope: 16, length: -5, offset: 64, step: 5 },
+                },
+                impact: 95,
+            },
+        ],
+    },
+    // r227: spikes 475, 51+5 per tile
+    'dagannoth supreme': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2855,
+                attack_range: 10,
+                projectile: {
+                    travel: 475,
+                    profile: { start_height: 52, end_height: 25, delay: 10, slope: 40, length: 41, offset: 50, step: 5 },
+                },
+            },
+        ],
+        defend: 2852,
+        death: 2856,
+    },
+    // r237 (666 attacks): launch 646 at its feet, 647 at 32+8 per tile, 648 on the target
+    torcher: {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3882,
+                attack_range: 8,
+                projectile: {
+                    launch: 646,
+                    travel: 647,
+                    profile: { start_height: 64, end_height: 31, delay: 32, slope: 16, length: 0, offset: 24, step: 8, launch_height: 0 },
+                },
+                impact: 648,
+                impact_height: 0,
+            },
+        ],
+        defend: 3880,
+        death: 3881,
+    },
+    // r237 (845 attacks): 656 with the Torcher's flight, 657 on the target
+    defiler: {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 3920,
+                attack_range: 8,
+                projectile: {
+                    travel: 656,
+                    profile: { start_height: 64, end_height: 31, delay: 32, slope: 16, length: 0, offset: 24, step: 8 },
+                },
+                impact: 657,
+                impact_height: 92,
+            },
+        ],
+        defend: 3921,
+        death: 3922,
+    },
+    // r227 (401 casts): Fire Blast, the book's own graphics; OSRS casts it with a later sequence, ours is the staff
+    // strike cast 1162 (an inference from Jagex's names)
+    'infernal mage': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:fire_blast', attack_range: 8 }],
+        defend: 415,
+    },
+    // r227: 676 from its head; its one recorded flight (r227 91: 52 at six tiles) fitted to 5 a tile, which one point
+    // cannot settle
+    'giant sea snake': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 4041,
+                attack_range: 8,
+                projectile: {
+                    travel: 676,
+                    profile: { start_height: 23, end_height: 31, delay: 32, slope: 15, length: -10, offset: 11, step: 5 },
+                },
+            },
+            melee('crush', 4040),
+        ],
+        defend: 4038,
+        death: 4039,
+    },
+    // r227: the dagger's lunge 54 times to 14 Saradomin Strikes, so four to one
+    'saradomin wizard': {
+        attacks: [
+            melee('stab', 376, 4),
+            { style: 'magic', attack_type: 'magic', animation: 811, spell: 'rs:saradomin_strike', attack_range: 8 },
+        ],
+        defend: 378,
+    },
+    // r233 (about 135 attacks): bite 2985, tail 2986, and the iceball 2989 whose impact 502 lands at once (its
+    // projectile carries an end before its start, so its flight is never drawn); 6 ticks for every style. Its icy
+    // breath (2988) is left out: it wants the elemental shield's rules, which are not built
+    'skeletal wyvern': {
+        attacks: [
+            melee('stab', 2985),
+            melee('slash', 2986),
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2989,
+                attack_range: 8,
+                projectile: { profile: { start_height: 0, end_height: 0, delay: 0, slope: 0, length: 0, offset: 0, step: 0 } },
+                impact: 502,
+                impact_height: 0,
+            },
+        ],
+        defend: 2983,
+        death: 2987,
+    },
+    // r233 (one to three casts each): each its element's Strike, cast with our staff strike 1162 (OSRS casts with a
+    // later sequence; an inference from Jagex's names). Weaken was seen once each from Fire and Air, too thin to weigh,
+    // and is left out
+    'fire wizard': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:fire_strike', attack_range: 8 }],
+        defend: 415,
+    },
+    'water wizard': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:water_strike', attack_range: 8 }],
+        defend: 415,
+    },
+    'earth wizard': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:earth_strike', attack_range: 8 }],
+        defend: 415,
+    },
+    // Air Strike was not caught; the air wizard is taken to cast its element's as the others do theirs
+    'air wizard': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:wind_strike', attack_range: 8 }],
+        defend: 415,
+    },
+    // r227, cap3275 and earlier: the slayer monsters' magical melee, their recorded blows, blocks and deaths
+    'cave horror': { attacks: [melee('magic', 4234), melee('magic', 4235)], defend: 4232, death: 4233 },
+    banshee: { attacks: [melee('magic', 1523)], defend: 1525, death: 1524 },
+    pyrefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580 },
+    bloodveld: { attacks: [melee('magic', 1552)], defend: 1550, death: 1553 },
+    // cap3275: Water Strike and Confuse, the book's own spells. OSRS casts them with later "walkmerge" sequences that
+    // are not in 435; ours are the strike and confuse casts (711, 716), an inference from Jagex's names
+    'dark wizard': {
+        attacks: [
+            { style: 'magic', attack_type: 'magic', animation: 711, spell: 'rs:water_strike', attack_range: 8 },
+            { style: 'magic', attack_type: 'magic', animation: 716, spell: 'rs:confuse', attack_range: 8 },
+        ],
+        defend: 425,
+        death: 836,
+    },
+    // cap4155: 3968, the wyvern's iceball 500, 41 then 46+5 per tile
+    'gnome mage': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3968,
+                attack_range: 8,
+                projectile: {
+                    travel: 500,
+                    profile: { start_height: 25, end_height: 37, delay: 41, slope: 15, length: 5, offset: 0, step: 5 },
+                },
+            },
+        ],
+    },
+};
+
+/** The wiki's max hit for a style: the one it names for that style, or its only one. */
+const maxHitFor = (row: MonsterRow, style: 'melee' | 'ranged' | 'magic'): number | undefined => {
+    const hits = (row.max_hit ?? []).map(text => ({
+        value: Number.parseInt(text, 10),
+        style: (text.match(/\(([^)]+)\)/)?.[1] ?? '').toLowerCase(),
+    }));
+    const named = hits.find(hit => hit.style === style || (style === 'melee' && ['stab', 'slash', 'crush'].includes(hit.style)));
+    const value = named?.value ?? (hits.length === 1 ? hits[0].value : undefined);
+    return value !== undefined && Number.isFinite(value) ? value : undefined;
+};
+
+/**
+ * Our NPCs (by id) that take no part in actor occupancy (`block_walk: "none"`): they neither mark the tiles they stand
+ * on nor are stopped by marked ones, as OSRS leaves most bosses out of the mechanic. Source: Kris's rune-server thread
+ * "Entity blocking and stacking mechanic" (2021, research/rune-server/699367.md; MOVEMENT.md section 4) and the list
+ * of OSRS ids Chivvon posted under it, matched to ours by Jagex's names (research/gamevals-2327/2327-npc.txt), since
+ * OSRS renumbered its NPCs. Kris calls the list unconfirmed apart from God Wars. A boss not named in it keeps the
+ * default `npc`: that is a gap in the evidence, not a finding.
+ */
+const BLOCK_WALK_NONE: Record<number, string> = {
+    // barrows_ahrim .. barrows_verac (OSRS 1672-1677)
+    2025: 'Ahrim the Blighted',
+    2026: 'Dharok the Wretched',
+    2027: 'Guthan the Infested',
+    2028: 'Karil the Tainted',
+    2029: 'Torag the Corrupted',
+    2030: 'Verac the Defiled',
+    // chaoselemental (OSRS 2054)
+    3200: 'Chaos Elemental',
+    // An inference: the list names only the clan cup's copies of the Kings (clancup_dagcave_*_boss, OSRS 6496-6498),
+    // taken to fight as the Kings themselves do
+    2881: 'Dagannoth Supreme',
+    2882: 'Dagannoth Prime',
+    2883: 'Dagannoth Rex',
+    // An inference as for the Kings: only the clan cup's copies are named (clancup_kalphite_queen and _flyingqueen,
+    // OSRS 6500-6501); these are the lair's forms, 1159 the one between them. 3835 and 3836, Kalphite Queens with no
+    // known place, are left as they are
+    1158: 'Kalphite Queen',
+    1159: 'Kalphite Queen',
+    1160: 'Kalphite Queen',
+};
+
 export interface OsrsImportReport {
     written: string[];
+    // NPCs given `block_walk: "none"` from BLOCK_WALK_NONE
+    blockWalkNone: string[];
     handWritten: string[];
     unmatched: string[];
     ambiguous: string[];
@@ -227,6 +696,7 @@ export const importOsrsCombat = (
     }
     const report: OsrsImportReport = {
         written: [],
+        blockWalkNone: [],
         handWritten: [],
         unmatched: [],
         ambiguous: [],
@@ -260,8 +730,11 @@ export const importOsrsCombat = (
         }
         const row = rows[0];
         const styles = (row.attack_style ?? []).map(style => style.toLowerCase());
-        const melee = styles.filter(style => MELEE[style]);
-        if (melee.length === 0 || melee.length !== styles.length) {
+        const meleeStyles = styles.filter(style => MELEE[style]);
+        // The recordings' attacks, for an NPC the wiki gives a ranged or magic style (a name's melee kinds, the
+        // Dagannoths that only bite, go the melee way)
+        const captured = meleeStyles.length !== styles.length ? CAPTURED[(cache.name ?? '').toLowerCase()] : undefined;
+        if (!captured && (meleeStyles.length === 0 || meleeStyles.length !== styles.length)) {
             report.notMelee.push(`${key} (${cache.name} ${cache.combat_level}: ${styles.join('/') || 'no style'})`);
             return null;
         }
@@ -273,7 +746,8 @@ export const importOsrsCombat = (
         // A human with no clear kin fights as 2004scape fights a human that names nothing: its defaults
         const looks =
             borrowedLooks(all2004, seqs, sounds, cache.animations?.stand, cache.animations?.walk) ??
-            (cache.animations?.stand === HUMAN_STAND ? humanDefaults(seqs, sounds) : null);
+            (cache.animations?.stand === HUMAN_STAND ? humanDefaults(seqs, sounds) : null) ??
+            (captured ? { animations: {}, sounds: {} } : null);
         if (!looks) {
             // Not written: an NPC that fights without moving would be worse than one that cannot be fought yet
             report.noAnimations.push(key);
@@ -305,10 +779,25 @@ export const importOsrsCombat = (
                 magic: row.magic_defence_bonus,
                 ranged: row.range_defence_bonus,
             }),
-            animations: Object.keys(looks.animations).length ? looks.animations : undefined,
+            animations: captured
+                ? prune({
+                      ...looks.animations,
+                      attack: undefined,
+                      defend: captured.defend ?? looks.animations.defend,
+                      death: captured.death ?? looks.animations.death,
+                  })
+                : Object.keys(looks.animations).length
+                  ? looks.animations
+                  : undefined,
             combat: prune({
-                type: 'melee',
-                attack_type: MELEE[melee[0]],
+                type: captured ? captured.attacks[0].style : 'melee',
+                attack_type: captured ? captured.attacks[0].attack_type : MELEE[meleeStyles[0]],
+                attack_range: captured ? Math.max(...captured.attacks.map(attack => attack.attack_range ?? 1)) : undefined,
+                attacks: captured?.attacks.map(({ style, weight, ...attack }) =>
+                    // The wiki's max hit for its style, over a spell's own where it gives one (a low dark wizard's
+                    // Water Strike hits up to 2)
+                    prune({ type: style, ...attack, weight: weight ?? 1, max_hit: maxHitFor(row, style) }),
+                ),
                 aggressive: aggressive ? true : undefined,
                 aggression_radius: aggressive ? 1 : undefined,
                 demon: attributes.includes('demon') ? true : undefined,
@@ -324,6 +813,15 @@ export const importOsrsCombat = (
         for (const [key, entry] of Object.entries(entries)) {
             if (key === 'presets') {
                 continue;
+            }
+            const id = npcIds[key];
+            if (id !== undefined && BLOCK_WALK_NONE[id] && entry.block_walk === undefined) {
+                if (entry.cache && (entry.cache as { name?: string }).name !== BLOCK_WALK_NONE[id]) {
+                    throw new Error(`${key} (${id}) is not ${BLOCK_WALK_NONE[id]}`);
+                }
+                entry.block_walk = 'none';
+                report.blockWalkNone.push(key);
+                changed = true;
             }
             const additions = combatFor(key, entry, file);
             if (additions) {

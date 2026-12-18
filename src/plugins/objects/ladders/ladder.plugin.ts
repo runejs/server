@@ -1,3 +1,4 @@
+import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import { Position } from '@engine/world/position';
@@ -97,15 +98,22 @@ export const action: objectInteractionActionHandler = async details => {
  * who walked up is held a second tick beside the ladder before the climb. 12964 to 12966 came after 2004Scape's
  * maps and are taken to be the same ladders.
  */
-const SCRIPT_ARRIVE_DELAYED_IDS = [1746, 1747, 1748, 12964, 12965, 12966];
+const SCRIPT_ARRIVE_DELAYED_IDS = [
+    'rs:object/1746',
+    'rs:object/1747',
+    'rs:object/1748',
+    'rs:object/12964',
+    'rs:object/12965',
+    'rs:object/12966',
+];
 
 /**
  * The Wizards' Tower ladders (2147, 2148), whose script does not: climbed the tick after the player gets there, as
  * any scenery is used.
  */
-const OTHER_IDS = [2147, 2148];
+const OTHER_IDS = ['rs:object/2147', 'rs:object/2148'];
 
-const hook = (objectIds: number[], scriptArriveDelay: boolean) => ({
+const hook = (objectIds: ObjectRef[], scriptArriveDelay: boolean) => ({
     type: 'object_interaction' as const,
     objectIds,
     options: ['climb', 'climb-up', 'climb-down'],

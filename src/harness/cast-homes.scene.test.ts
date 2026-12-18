@@ -30,4 +30,9 @@ describe('cast homes after a restart', () => {
         expect(Math.abs(bedivere.position.x - at.x)).toBeLessThanOrEqual(radius);
         expect(Math.abs(bedivere.position.y - at.y)).toBeLessThanOrEqual(radius);
     });
+
+    it("claims him for the quest, so that no rule of the game's own walks him back to his first spawn", () => {
+        const bedivere = scene.world.npcList.find(npc => npc?.key === 'rs:sir_bedivere')!;
+        expect(bedivere.scripted).toBe(true);
+    });
 });

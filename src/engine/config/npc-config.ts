@@ -196,7 +196,14 @@ export interface NpcCombatServerConfig {
     // A dragon's breath: the share of its turns at melee range it breathes on, whose rules weigh the player's
     // shield, prayer and potion (`chromatic` when unset, or `elvarg`), and how far it breathes from when it keeps
     // its distance (Elvarg's eight tiles; a dragon without `range` breathes only at melee range)
-    dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg'; range?: number };
+    dragonfire?: {
+        chance: number;
+        rules?: 'chromatic' | 'elvarg';
+        range?: number;
+        // The breath from afar as this dragon breathes it: its animation, the graphic that flies and its flight, and
+        // the one on the player; Elvarg's fire blast when unset (the metal dragons breathe their own)
+        far_breath?: { animation?: number; launch?: number; travel?: number; impact?: number; profile?: ProjectileProfileConfig };
+    };
     // The ways it attacks when there is more than one: each turn it picks, by weight, among those that reach
     attacks?: NpcAttackServerConfig[];
     // Item keys: an aggressive NPC leaves alone a player wearing any of them (a god's followers and his items)
@@ -228,7 +235,12 @@ export interface NpcCombatConfig {
     deathRequires?: NpcWeaponRequirement;
     demon: boolean;
     undead: boolean;
-    dragonfire?: { chance: number; rules?: 'chromatic' | 'elvarg'; range?: number };
+    dragonfire?: {
+        chance: number;
+        rules?: 'chromatic' | 'elvarg';
+        range?: number;
+        farBreath?: { animation?: number; launch?: number; travel?: number; impact?: number; profile?: ProjectileProfile };
+    };
     // Every way it attacks, its one way included when the config names no list
     attacks: NpcAttackConfig[];
     peacefulToWearers?: string[];
@@ -326,15 +338,22 @@ export const npcProjectileProblems = (key: string, combat: NpcCombatServerConfig
         problems.push(`${key}'s projectile_origin is "${combat.projectile_origin}"; known: ${PROJECTILE_ORIGINS.join(', ')}`);
     }
     const projectiles = [
-        { projectile: combat.projectile, spell: combat.spell },
-        ...(combat.attacks ?? []).map(attack => ({ projectile: attack.projectile, spell: attack.spell ?? combat.spell })),
+        { projectile: combat.projectile, spell: combat.spell, impact: undefined },
+        ...(combat.attacks ?? []).map(attack => ({
+            projectile: attack.projectile,
+            spell: attack.spell ?? combat.spell,
+            impact: attack.impact,
+        })),
     ];
-    for (const { projectile, spell } of projectiles) {
+    if (combat.dragonfire?.far_breath?.profile !== undefined) {
+        problems.push(...projectileProfileProblems(combat.dragonfire.far_breath.profile, key));
+    }
+    for (const { projectile, spell, impact } of projectiles) {
         if (projectile?.profile !== undefined) {
             problems.push(...projectileProfileProblems(projectile.profile, key));
         }
-        // Only a spell brings its own graphic to fly
-        if (projectile && projectile.travel === undefined && !spell) {
+        // Only a spell brings its own graphic to fly; a shot seen only where it lands (Jad's rock) names its impact
+        if (projectile && projectile.travel === undefined && !spell && impact === undefined) {
             problems.push(`${key}'s projectile names no travel graphic, and casts no spell that has one`);
         }
     }
@@ -439,7 +458,20 @@ export function translateNpcServerConfig(
                   deathRequires: config.combat.death_requires,
                   demon: config.combat.demon ?? false,
                   undead: config.combat.undead ?? false,
-                  dragonfire: config.combat.dragonfire,
+                  dragonfire: config.combat.dragonfire && {
+                      chance: config.combat.dragonfire.chance,
+                      rules: config.combat.dragonfire.rules,
+                      range: config.combat.dragonfire.range,
+                      farBreath: config.combat.dragonfire.far_breath && {
+                          animation: config.combat.dragonfire.far_breath.animation,
+                          launch: config.combat.dragonfire.far_breath.launch,
+                          travel: config.combat.dragonfire.far_breath.travel,
+                          impact: config.combat.dragonfire.far_breath.impact,
+                          profile: config.combat.dragonfire.far_breath.profile
+                              ? translateProjectileProfile(config.combat.dragonfire.far_breath.profile)
+                              : undefined,
+                      },
+                  },
                   attacks: translateNpcAttacks(config.combat, ref, npcKey ?? 'An NPC'),
                   peacefulToWearers: config.combat.peaceful_to_wearers,
                   ignoresTolerance: config.combat.ignores_tolerance ?? false,
@@ -468,7 +500,7 @@ export function translateNpcServerConfig(
  * Lays `over` on `under` for raw NPC configs: objects merge key by key, while a list in `over` replaces the one
  * beneath it, so an NPC's own drop table is not padded out by its preset's.
  */
-const mergeRaw = <T>(under: T, over: unknown): T =>
+export const mergeRaw = <T>(under: T, over: unknown): T =>
     _.mergeWith({}, under, over, (_under: unknown, overValue: unknown) => (Array.isArray(overValue) ? overValue : undefined));
 
 /**

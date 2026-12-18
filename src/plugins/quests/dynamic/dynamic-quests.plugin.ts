@@ -350,6 +350,8 @@ const castInWorld = (quest: DynamicQuest, npcKey: string): Npc[] => {
 
 /** Moves one cast member to its home, or back to where the game spawned it when it has none. */
 const settle = (npc: Npc, home: Home | undefined): void => {
+    // A cast member is the quest's: it stays where the quest puts it, and walks home by no rule of its own
+    npc.markScripted();
     const { position, movementRadius } = npc.original;
     const target = home ? new Position(home.at.x, home.at.y, home.at.level) : position;
     const radius = home ? (home.radius ?? movementRadius) : movementRadius;

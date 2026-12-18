@@ -60,7 +60,8 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
     actor.interaction.cancel();
     actor.walkingQueue.clear();
     const ticks = deathTicksFor(actor);
-    actor.delayManager.applyDelay(ticks);
+    // Held for the death; an actor leaving the world mid-death rejects the delay, which the wait below also sees
+    actor.delayManager.applyDelay(ticks).catch(() => undefined);
     actor.playAnimation(deathAnimationFor(actor));
     if (isNpc(actor)) {
         const death = npcDetailsOf(actor)?.combat?.sounds?.death;

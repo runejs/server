@@ -130,3 +130,155 @@ describe('a red dragon', () => {
         expect(npcAnimations(seen)).toContain(BREATH);
     });
 });
+
+/**
+ * A wizard, whose 2004scape script casts only Fire Strike with its max forced to 4: struck, it casts back, never for
+ * more than 4.
+ */
+describe('a wizard', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 143 });
+        scene.placePlayer({ at: AT, skills: { attack: 1, strength: 1, defence: 1, hitpoints: 99 } });
+        await scene.spawnNpc('rs:wizard', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const wizard = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Wizard')!;
+        await player.click(wizard.ref, 'Attack');
+        seen = (await time.advance(30)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('casts Fire Strike back, for no more than 4', () => {
+        expect(npcAnimations(seen)).toContain(711);
+        const hits = seen.filter(observation => observation.type === 'self.hit').map(observation => Number(observation.damage));
+        expect(hits.length).toBeGreaterThan(0);
+        expect(Math.max(...hits)).toBeLessThanOrEqual(4);
+    });
+});
+
+/**
+ * A later copy of a goblin (1769: the goblin re-dressed, the same name, level and skeleton), given its twin's fight
+ * by `npm run npcs:combat-twins`: it can be fought, as the goblin it copies.
+ */
+describe("a goblin's later copy", () => {
+    let scene: Scene;
+    let fight: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 147 });
+        scene.placePlayer({ at: AT, skills: { attack: 60, strength: 60, defence: 60, hitpoints: 99 } });
+        await scene.spawnNpc('rs:goblin:1769', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const goblin = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin')!;
+        await player.click(goblin.ref, 'Attack');
+        fight = (await time.advance(12)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is fought as the goblin it copies', () => {
+        expect(messages(fight)).not.toContain("You can't attack that.");
+        expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
+    });
+});
+
+/**
+ * NPCs given their ranged and magic attacks from live OSRS recordings (research/NPC-ATTACKS.md): a Thrower Troll
+ * throws its rock (1142), a Ket-Zek casts its fire (2647) and a later dark wizard its strike (711) at a player in
+ * reach.
+ */
+describe.each([
+    ['a Thrower Troll', 'rs:thrower_troll', 1142, 99],
+    ['a Ket-Zek', 'rs:ket_zek', 2647, 99],
+    // Weak enough to be set upon by a level-23 wizard (an aggressive NPC leaves alone players over twice its level)
+    ['a later dark wizard', 'rs:dark_wizard:3242', 711, 40],
+    ['a Torcher', 'rs:torcher', 3882, 99],
+    ['a Defiler', 'rs:defiler', 3920, 99],
+    // Not aggressive: the player strikes first, and it fights back
+    ['a pyrefiend', 'rs:pyrefiend', 1582, 99, 'Pyrefiend'],
+    ['a fire wizard', 'rs:fire_wizard', 1162, 99, 'Fire Wizard'],
+])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 149 });
+        scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99 } });
+        await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        if (strikeFirst) {
+            const npc = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === strikeFirst)!;
+            await player.click(npc.ref, 'Attack');
+        }
+        seen = (await time.until({ observation: 'npc.animation', where: { animation: attack }, maxTicks: 40 })).observations;
+        seen.push(...(await time.advance(6)).observations);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('attacks with its recorded attack, and it lands', () => {
+        expect(npcAnimations(seen)).toContain(attack);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+    });
+});
+
+/**
+ * An iron dragon, which in 2006 breathed from afar as well as up close (a Tip.It guide of 14 October 2006): it
+ * breathes its own fire (81, flying 54) at a player out of its reach.
+ */
+describe('an iron dragon', () => {
+    const FAR_BREATH = 81;
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 151 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
+        await scene.spawnNpc('rs:iron_dragon', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.until({ observation: 'npc.animation', where: { animation: FAR_BREATH }, maxTicks: 60 })).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('breathes its own fire at a player out of its reach', () => {
+        expect(npcAnimations(seen)).toContain(FAR_BREATH);
+    });
+});
+
+/**
+ * A Skeletal Wyvern (r233 recordings): beside a player it bites (2985), swipes its tail (2986) or looses its iceball
+ * (2989), one of the three each turn, and they land.
+ */
+describe('a Skeletal Wyvern', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 153 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
+        await scene.spawnNpc('rs:skeletal_wyvern', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.advance(30)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('fights with its recorded bite, tail and iceball, and they land', () => {
+        expect(npcAnimations(seen).some(animation => [2985, 2986, 2989].includes(animation))).toBe(true);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+    });
+});

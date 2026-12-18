@@ -6,7 +6,7 @@ import { setSpellbook, showSpellbook, spellbookOf } from './core/spellbook';
 /**
  * The ancient altar in the Jaldraocht pyramid, and the praying animation at it.
  */
-const ANCIENT_ALTAR = 6552;
+const ANCIENT_ALTAR = 'rs:object/6552';
 const PRAY = 645;
 
 /**
