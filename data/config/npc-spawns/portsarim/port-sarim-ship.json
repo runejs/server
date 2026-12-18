@@ -1,0 +1,20 @@
+[
+    {
+        "npc": "rs:captain_tobias",
+        "spawn_x": 3028,
+        "spawn_y": 3216,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:seaman_lorris",
+        "spawn_x": 3028,
+        "spawn_y": 3221,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:seaman_thresnor",
+        "spawn_x": 3026,
+        "spawn_y": 3217,
+        "movement_radius": 5
+    }
+]
