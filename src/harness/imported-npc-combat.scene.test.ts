@@ -130,3 +130,33 @@ describe('a red dragon', () => {
         expect(npcAnimations(seen)).toContain(BREATH);
     });
 });
+
+/**
+ * A wizard, whose 2004scape script casts only Fire Strike with its max forced to 4: struck, it casts back, never for
+ * more than 4.
+ */
+describe('a wizard', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 143 });
+        scene.placePlayer({ at: AT, skills: { attack: 1, strength: 1, defence: 1, hitpoints: 99 } });
+        await scene.spawnNpc('rs:wizard', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const wizard = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Wizard')!;
+        await player.click(wizard.ref, 'Attack');
+        seen = (await time.advance(30)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('casts Fire Strike back, for no more than 4', () => {
+        expect(npcAnimations(seen)).toContain(711);
+        const hits = seen.filter(observation => observation.type === 'self.hit').map(observation => Number(observation.damage));
+        expect(hits.length).toBeGreaterThan(0);
+        expect(Math.max(...hits)).toBeLessThanOrEqual(4);
+    });
+});

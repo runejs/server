@@ -14,6 +14,7 @@ describe('npcs:combat-2004scape', () => {
         npcsDir: join(dir, 'npcs'),
         npcRegistry: join(dir, 'npc-registry.json'),
         itemRegistry: join(dir, 'item-registry.json'),
+        spells: join(dir, 'spells.json'),
     });
     const imported = () => JSON.parse(readFileSync(join(dir, 'npcs', 'imported', 'a.json'), 'utf8'));
     const attackable = (name: string) => ({ cache: { name, options: [null, 'Attack', null, null, null] } });
@@ -70,6 +71,10 @@ describe('npcs:combat-2004scape', () => {
             JSON.stringify({ ids: { 'rs:hill_giant': 10, 'rs:wizard': 11, 'rs:goblin_shield': 12, 'rs:goblin': 13, 'rs:plant': 14 } }),
         );
         writeFileSync(join(dir, 'item-registry.json'), JSON.stringify({ ids: { 'rs:bones_big': 532, 'rs:bones': 526 } }));
+        writeFileSync(
+            join(dir, 'spells.json'),
+            JSON.stringify({ animation: 711, spells: [{ key: 'rs:fire_strike' }, { key: 'rs:weaken', animation: 717 }] }),
+        );
         writeFileSync(
             join(dir, 'npcs', 'imported', 'a.json'),
             JSON.stringify({
@@ -143,6 +148,30 @@ describe('npcs:combat-2004scape', () => {
         expect(hand['rs:goblin'].skills).toEqual({ hitpoints: 5 });
         expect(hand['rs:knight'].variations[0].skills).toEqual({ hitpoints: 35, attack: 18 });
         expect(hand['rs:knight'].variations[0].suffix).toBe(0);
+    });
+
+    it("gives a caster whose script is only its spell that spell, cast with the spell's animation", () => {
+        writeFileSync(join(dir, 'src', 'pack', 'npc.pack'), '10=giant\n11=caster\n12=tree\n13=handmade\n14=quiet\n15=wizard\n');
+        writeFileSync(
+            join(dir, 'src', 'scripts', 'wizard.rs2'),
+            '[ai_applayer2,wizard] ~npc_cast_spell_with_forced_max_hit(^fire_strike, 4, 4);\n',
+        );
+        writeFileSync(join(dir, 'src', 'scripts', 'wizard.npc'), '[wizard]\nname=Wizard\nhitpoints=14\nattackrange=8\n');
+        const ids = JSON.parse(readFileSync(join(dir, 'npc-registry.json'), 'utf8'));
+        ids.ids['rs:wizard_tower'] = 15;
+        writeFileSync(join(dir, 'npc-registry.json'), JSON.stringify(ids));
+        const file = join(dir, 'npcs', 'imported', 'a.json');
+        writeFileSync(file, JSON.stringify({ ...imported(), 'rs:wizard_tower': attackable('Wizard') }));
+
+        expect(importNpcCombat(paths(), { write: true, hand: false }).written).toContain('rs:wizard_tower');
+        const wizard = imported()['rs:wizard_tower'];
+        expect(wizard.combat).toMatchObject({
+            type: 'magic',
+            attack_type: 'magic',
+            attack_range: 8,
+            attacks: [{ type: 'magic', spell: 'rs:fire_strike', weight: 1, max_hit: 4, animation: 711 }],
+        });
+        expect(wizard.animations.attack).toBeUndefined();
     });
 
     it('only reports without --write', () => {

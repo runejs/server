@@ -402,7 +402,53 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 38817], [25238, 39834], [6798, 127], [38814, 39607], [127, 39607], [43117, 16]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 14,
+            "attack": 8,
+            "strength": 8,
+            "defence": 5,
+            "magic": 10
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "magic": 3
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attacks": [
+                {
+                    "type": "magic",
+                    "spell": "rs:fire_strike",
+                    "weight": 1,
+                    "max_hit": 4,
+                    "animation": 711
+                }
+            ],
+            "attack_range": 8,
+            "max_range": 7,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:druid": {
         "cache": {
@@ -6368,7 +6414,57 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 10508], [38814, 10508], [27548, 4550], [8741, 10508]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 25,
+            "strength": 25,
+            "defence": 25
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "magic": 3
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attacks": [
+                {
+                    "type": "magic",
+                    "spell": "rs:weaken",
+                    "weight": 1,
+                    "animation": 717
+                },
+                {
+                    "type": "magic",
+                    "spell": "rs:earth_strike",
+                    "weight": 1,
+                    "animation": 711
+                }
+            ],
+            "attack_range": 5,
+            "max_range": 7,
+            "sounds": {
+                "attack": 2565,
+                "defend": 506,
+                "death": 505
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:witch:177": {
         "cache": {
@@ -9261,7 +9357,57 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[4550, 689], [8741, 2989], [61, 5652], [41, 5652], [57, 5652], [11200, 2989]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 59,
+            "attack": 78,
+            "strength": 78,
+            "defence": 78,
+            "magic": 62
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -12
+        },
+        "defensive_stats": {
+            "stab": 34,
+            "slash": 37,
+            "crush": 35,
+            "magic": -7,
+            "ranged": 35
+        },
+        "animations": {
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attacks": [
+                {
+                    "type": "magic",
+                    "spell": "rs:fire_blast",
+                    "weight": 1,
+                    "max_hit": 8,
+                    "animation": 711
+                }
+            ],
+            "attack_range": 6,
+            "max_range": 4,
+            "sounds": {
+                "attack": 448,
+                "defend": 451,
+                "death": 450
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:brother_omad": {
         "cache": {

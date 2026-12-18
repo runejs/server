@@ -226,7 +226,52 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[7700, 0], [11200, 926], [25238, 926], [8741, 926], [6798, 0]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 24,
+            "strength": 24,
+            "defence": 24,
+            "magic": 80
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "magic": 3
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attacks": [
+                {
+                    "type": "magic",
+                    "spell": "rs:flames_of_zamorak",
+                    "weight": 1,
+                    "animation": 811
+                }
+            ],
+            "attack_range": 5,
+            "max_range": 5,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:hamid": {
         "cache": {
