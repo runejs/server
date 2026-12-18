@@ -525,12 +525,30 @@ for a trigger, the act and flags). The same frontier reached twice by one player
 | `queued` | Waiting for a game master. |
 | `claimed` | Taken by `dq_next`; queued again if not answered within 10 minutes. |
 | `staged` | Answered by a beat (staged for this player, or merged from another's). |
-| `deferred` | Given back by a game master, with a reason; queued again 30 minutes later, the reason kept (`deferred earlier: …`). |
+| `deferred` | Given back by a game master, with a reason; queued again later ([Deferrals](#deferrals)), the reason kept (`deferred earlier: …`). |
 | `ruling` | Another player's staged beat already answers it; it waits for the keeper to merge that beat (which answers it) or reject it (which queues it). |
 
 `dq_next` claims the most urgent queued frontier, for one player or any: a waiting player before a prefetch, then
 the oldest. Claims and deferrals whose time is up are queued again whenever the queue is read, so `dq_next` and the
 director (which wakes on queued frontiers) see them.
+
+### Deferrals
+
+A frontier a game master gives back (`dq_defer`) is queued again, and wakes a game master, when one of these comes
+first:
+
+- Its wait is over. The wait backs off each time the frontier is given back again: 30 minutes, 2 hours, 8 hours,
+  then a day each time (`DEFER_BACKOFF_MS`). The record counts the deferrals (`deferrals`).
+- Something it may have waited for happened, which queues it at once and starts the backoff over: in its quest a
+  beat is merged or superseded, an item added or changed, a cutscene merged, or a reload changed the quest's files;
+  or its player moved on in the quest (an act started, or the quest completed). A merged beat that answers the
+  frontier answers it outright. The reason then says what happened (`…; queued again: beat x was merged`).
+- The game master said what it waits for, with `until`, which replaces the wait. `"after act 2"` (or `{ "act": 2 }`)
+  brings it back only once its player is in act 2, and nothing else wakes it; a time (`{ "at": … }`, an ISO date)
+  brings it back then, or earlier on a change as above.
+
+Records deferred before deferrals were counted wait as a first deferral, timed from when they were deferred (or
+reached).
 
 ### Staging a beat
 
@@ -644,7 +662,7 @@ configured. A request is one JSON line `{ id, op, ...params }`.
 | `dq_next` | `player?` | Claims the most urgent open frontier; returns `{ record, context }` or null. |
 | `dq_context` | `frontier` | The record and context pack, without claiming. |
 | `dq_stage` | `frontier`, `beat` | [Stages a beat](#staging-a-beat); returns `{ staged, beat?, errors }`. |
-| `dq_defer` | `frontier`, `reason` | Marks a frontier deferred; it is queued again 30 minutes later. |
+| `dq_defer` | `frontier`, `reason`, `until?` | Marks a frontier deferred; see [Deferrals](#deferrals) for when it comes back. `until` is `"after act N"`, a time, `{ act }` or `{ at }`. |
 | `dq_staged` | | Staged beats awaiting the keeper. |
 | `dq_merge` | `quest`, `player`, `beat` | Merges a staged beat; returns `{ errors }`. |
 | `dq_reject` | `quest`, `player`, `beat`, `reason` | Rejects a staged beat. |
@@ -678,7 +696,7 @@ claude mcp add runejs-quests -e RUNEJS_ADMIN_PORT=43590 -- npm --prefix /path/to
 | `dq_next_frontier` | `dq_next` | Game master: claim the next frontier with its context pack. |
 | `dq_context` | `dq_context` | Game master: a frontier's context pack without claiming it. |
 | `dq_stage_beat` | `dq_stage` | Game master: answer a frontier with a beat. |
-| `dq_defer` | `dq_defer` | Game master: give a frontier back with a reason. |
+| `dq_defer` | `dq_defer` | Game master: give a frontier back with a reason, and optionally what it waits for (`until`). |
 | `dq_frontiers` | `dq_frontiers` | List frontiers by player or status. |
 | `dq_plant` | `dq_plant` | Game master: plant a beat in an object. |
 | `dq_cutscene` | `dq_cutscene` | Game master stages; keeper merges or rejects; either lists. |
