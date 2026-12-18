@@ -2,6 +2,7 @@ import { findItem } from '@engine/config/config-handler';
 import { spellByKey, spellMaxHit } from '@plugins/combat/core/spells';
 import { ArenaStage, mageArenaOf } from '@plugins/world/mage-arena/state';
 import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 
@@ -9,8 +10,8 @@ import type { Lockstep } from './time';
  * Charge, from 2004scape's `charge.rs2` and live OSRS recordings: refused before the Mage Arena's staff is given;
  * cast, it charges the player with the recordings' animation, graphic and sound for seven minutes, and cannot be
  * cast again at once; charged, Saradomin Strike in Saradomin's cape and staff hits up to 30, not 20; and the charge
- * fades away with its line and sound. Charge sits below where the spellbook scrolls, and the harness client cannot
- * scroll a widget, so its button is pressed as the client's button packet presses it.
+ * fades away with its line and sound. Charge sits below the fold of the spellbook, so the client scrolls it into
+ * view before pressing it, as a player does.
  */
 const id = (key: string): number => findItem(key)!.gameId;
 const SPELLBOOK = 192;
@@ -29,9 +30,13 @@ const messages = (observations: Observation[]): string[] =>
 describe('Charge', () => {
     let scene: Scene;
     let time: Lockstep;
+    let player: PlayerChannel;
     const self = () => scene.world.findPlayer(scene.username)!;
     const press = async (ticks = 2): Promise<Observation[]> => {
-        await self().actionPipeline.call('button', self(), SPELLBOOK, CHARGE);
+        await player.openTab(6);
+        await time.advance(1);
+        await player.scroll(`widget:${(SPELLBOOK << 16) | CHARGE}`);
+        await player.click(`widget:${(SPELLBOOK << 16) | CHARGE}`);
         return (await time.advance(ticks)).observations;
     };
 
@@ -43,7 +48,7 @@ describe('Charge', () => {
             equipment: { main_hand: id('rs:saradomin_staff'), back: id('rs:saradomin_cape') },
             inventory: RUNES,
         });
-        ({ time } = await scene.begin());
+        ({ player, time } = await scene.begin());
     }, 180_000);
 
     afterAll(async () => {

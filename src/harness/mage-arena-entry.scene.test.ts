@@ -1,4 +1,4 @@
-import { findItem, findObject } from '@engine/config/config-handler';
+import { findItem } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import { teleblock } from '@plugins/combat/core/teleblock';
 import type { Observation } from './clock';
@@ -194,11 +194,12 @@ describe('getting to the Mage Arena', () => {
         await time.advance(8);
         expect(at()).toEqual({ x: 3154, y: 3924, level: 0 });
 
-        // The keep's lever is a diagonal wall decoration the harness client offers no menu on from any tile, so its
-        // pull is handed to the server as the client's object packet hands it: everything after is the game's own
-        const keep = new Position(3153, 3923, 0);
-        const { object, cacheOriginal } = scene.world.findObjectAtLocation(self(), 1815, keep);
-        self().actionPipeline.call('object_interaction', self(), object, findObject(1815), keep, 'pull', cacheOriginal);
+        // The keep's region is drawn a few ticks after the arrival; its lever's handle is high on the wall
+        await time.advance(4);
+        const keepLever = (await player.look(5)).entities.find(
+            entity => entity.type === 'object' && entity.name === 'Lever' && entity.at.x === 3153 && entity.at.y === 3923,
+        )!;
+        await player.click(keepLever.ref, 'Pull');
         const back = (await time.advance(14)).observations;
         expect(messages(back)).toContain('...And teleport out of the wilderness.');
         expect(at()).toEqual({ x: 2562, y: 3311, level: 0 });
