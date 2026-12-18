@@ -100,6 +100,36 @@ describe('npcs:combat-osrs', () => {
         ]);
     });
 
+    it('gives an NPC the recordings show shooting its recorded attack, with the max hit the wiki gives its style', () => {
+        const file = join(dir, 'npcs', 'imported', 'a.json');
+        writeFileSync(
+            file,
+            JSON.stringify({
+                ...written(),
+                'rs:thrower_troll': npc('Thrower Troll', 67, 5000, 5001),
+                'rs:dagannoth': npc('Dagannoth', 92, 5000, 5001),
+            }),
+        );
+        const ids = JSON.parse(readFileSync(join(dir, 'npc-registry.json'), 'utf8'));
+        ids.ids['rs:thrower_troll'] = 16;
+        ids.ids['rs:dagannoth'] = 17;
+        writeFileSync(join(dir, 'npc-registry.json'), JSON.stringify(ids));
+        const rows = [
+            ...monsters,
+            row('Thrower Troll', 67, { attack_style: ['Ranged'], max_hit: ['6'] }),
+            row('Dagannoth', 92, { attack_style: ['Stab'] }),
+        ];
+
+        const report = importOsrsCombat(paths(), rows, { write: true, hand: false });
+        expect(report.written).toContain('rs:thrower_troll');
+        expect(written()['rs:thrower_troll'].combat).toMatchObject({
+            type: 'ranged',
+            attacks: [{ type: 'ranged', animation: 1142, max_hit: 6, projectile: { launch: 275, travel: 276 } }],
+        });
+        // A Dagannoth that only bites is not given the shooting kind's spines, and has no looks to fight with here
+        expect(report.noAnimations).toContain('rs:dagannoth');
+    });
+
     it("gives a human with no kin 2004scape's human defaults", () => {
         importOsrsCombat(paths(), monsters, { write: true, hand: false });
         const guard = written()['rs:guard'];

@@ -428,6 +428,62 @@
             "ambient": 50,
             "contrast": 50,
             "render_priority": true
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 1,
+            "strength": 1,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 100
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 68
+        },
+        "defensive_stats": {
+            "stab": 103,
+            "slash": 85,
+            "crush": 117,
+            "magic": 73
+        },
+        "animations": {
+            "defend": 2079
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1167,
+                    "spell": "rs:fire_wave",
+                    "attack_range": 10,
+                    "weight": 4
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1165,
+                    "spell": "rs:curse",
+                    "attack_range": 10,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1163,
+                    "spell": "rs:confuse",
+                    "attack_range": 10,
+                    "weight": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:dharok_the_wretched": {
@@ -479,6 +535,64 @@
             "ambient": 50,
             "contrast": 50,
             "render_priority": true
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 1,
+            "strength": 1,
+            "defence": 100,
+            "ranged": 100,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 79,
+            "slash": 71,
+            "crush": 90,
+            "magic": 106
+        },
+        "animations": {
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2075,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 27,
+                        "profile": {
+                            "start_height": 39,
+                            "end_height": 37,
+                            "delay": 41,
+                            "slope": 5,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 20
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:torag_the_corrupted": {
@@ -8389,6 +8503,59 @@
             "colours": [[10291, 10293], [10287, 10289], [10283, 7343], [10279, 7339]],
             "scale_x": 69,
             "scale_y": 69
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 85,
+            "attack": 10,
+            "strength": 10,
+            "defence": 75,
+            "ranged": 100,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 3,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 90,
+            "magic": 200
+        },
+        "animations": {
+            "death": 1342
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1343,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 294,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 25,
+                            "delay": 10,
+                            "slope": 40,
+                            "length": 36,
+                            "offset": 50,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 20
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:wallasalki": {

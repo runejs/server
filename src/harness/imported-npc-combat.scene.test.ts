@@ -188,3 +188,33 @@ describe("a goblin's later copy", () => {
         expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
     });
 });
+
+/**
+ * NPCs given their ranged and magic attacks from live OSRS recordings (research/NPC-ATTACKS.md): a Thrower Troll
+ * throws its rock (1142) and a Ket-Zek casts its fire (2647) at a player in reach.
+ */
+describe.each([
+    ['a Thrower Troll', 'rs:thrower_troll', 1142],
+    ['a Ket-Zek', 'rs:ket_zek', 2647],
+])('%s', (_name, key, attack) => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 149 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
+        await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.until({ observation: 'npc.animation', where: { animation: attack }, maxTicks: 40 })).observations;
+        seen.push(...(await time.advance(6)).observations);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('attacks with its recorded attack, and it lands', () => {
+        expect(npcAnimations(seen)).toContain(attack);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+    });
+});

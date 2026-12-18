@@ -2537,6 +2537,62 @@
             "colours": [[61, 7469], [21570, 6439]],
             "scale_x": 112,
             "scale_y": 112
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 80,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:thrower_troll:1102": {
@@ -2553,6 +2609,62 @@
             "colours": [[61, 7465], [21570, 6439]],
             "scale_x": 128,
             "scale_y": 128
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 80,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:thrower_troll:1103": {
@@ -2569,6 +2681,62 @@
             "colours": [[61, 8363], [21570, 7465]],
             "scale_x": 108,
             "scale_y": 108
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 80,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:thrower_troll:1104": {
@@ -2585,6 +2753,62 @@
             "colours": [[61, 7469], [21570, 6439]],
             "scale_x": 122,
             "scale_y": 122
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 80,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:thrower_troll:1105": {
@@ -2601,6 +2825,62 @@
             "colours": [[61, 7465], [21570, 6439]],
             "scale_x": 120,
             "scale_y": 120
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 80,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:mountain_troll": {
@@ -3382,6 +3662,62 @@
             "colours": [[61, 7469], [21570, 6439]],
             "scale_x": 112,
             "scale_y": 112
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 95,
+            "defence": 15,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 10
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:thrower_troll:1131": {
@@ -3398,6 +3734,62 @@
             "colours": [[61, 7465], [21570, 6439]],
             "scale_x": 128,
             "scale_y": 128
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 95,
+            "defence": 15,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 10
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:thrower_troll:1132": {
@@ -3414,6 +3806,62 @@
             "colours": [[61, 8363], [21570, 7465]],
             "scale_x": 108,
             "scale_y": 108
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 95,
+            "defence": 15,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 10
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:thrower_troll:1133": {
@@ -3430,6 +3878,62 @@
             "colours": [[61, 7469], [21570, 6439]],
             "scale_x": 122,
             "scale_y": 122
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 95,
+            "defence": 15,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 10
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:thrower_troll:1134": {
@@ -3446,6 +3950,62 @@
             "colours": [[61, 7465], [21570, 6439]],
             "scale_x": 120,
             "scale_y": 120
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 30,
+            "strength": 95,
+            "defence": 15,
+            "ranged": 60,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 7,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 200
+        },
+        "animations": {
+            "defend": 285,
+            "death": 287
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1142,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 275,
+                        "travel": 276,
+                        "profile": {
+                            "start_height": 37,
+                            "end_height": 37,
+                            "delay": 31,
+                            "slope": 8,
+                            "length": 15,
+                            "offset": 128,
+                            "step": 1,
+                            "launch_height": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 10
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:cook": {

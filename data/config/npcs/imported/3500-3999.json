@@ -2217,6 +2217,67 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 120,
+            "strength": 180,
+            "defence": 90,
+            "ranged": 180,
+            "magic": 90
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2629,
+            "death": 2630
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2633,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 443,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 32,
+                            "step": 8
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 19
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2628,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 19
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:demon:3593": {
@@ -5925,6 +5986,56 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[22422, 6942]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 3,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 5,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": -30,
+            "slash": -30,
+            "crush": -30,
+            "magic": -30
+        },
+        "animations": {},
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3968,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 500,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 37,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 0,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:lieutenant_schepbur": {

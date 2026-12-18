@@ -3644,6 +3644,61 @@
                 "walk": 3145
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "respawn_time": 14,
+        "skills": {
+            "hitpoints": 250,
+            "attack": 270,
+            "strength": 270,
+            "defence": 270,
+            "ranged": 270,
+            "magic": 270
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 70,
+            "slash": 70,
+            "crush": 70,
+            "magic": 70
+        },
+        "animations": {},
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3149,
+                    "attack_range": 10,
+                    "projectile": {
+                        "launch": 556,
+                        "travel": 557,
+                        "profile": {
+                            "start_height": 80,
+                            "end_height": 32,
+                            "delay": 40,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 320
+                        }
+                    },
+                    "impact": 558,
+                    "impact_height": 128,
+                    "weight": 1,
+                    "max_hit": 28
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:killerwatt": {
