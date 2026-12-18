@@ -36,7 +36,7 @@ describe('Rune Mysteries', () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED });
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: BESIDE_DUKE });
         ({ player, time } = await scene.begin());
     }, 240_000);

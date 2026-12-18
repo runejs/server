@@ -110,8 +110,9 @@ describe("Cook's Assistant", () => {
         let said: string;
 
         beforeAll(async () => {
+            // The reward's Cooking experience brings level-up messages, clicked through first
             server().interfaceState.closeAllSlots();
-            await time.advance(1);
+            await talkThrough(player, time, [], 30);
             said = await talkToCook(['Can I use your range?']);
         }, 120_000);
 

@@ -43,7 +43,7 @@ describe("Doric's Quest", () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED });
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: IN_DORICS_HOUSE, inventory: [id('rs:hammer'), id('rs:bronze_bar')] });
         ({ player, time } = await scene.begin());
     }, 240_000);

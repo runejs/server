@@ -1,5 +1,0 @@
-[
-    { "npc": "rs:duke_horacio", "spawn_x": 3212, "spawn_y": 3220, "spawn_level": 1, "movement_radius": 2 },
-    { "npc": "rs:sedridor", "spawn_x": 3103, "spawn_y": 9571, "movement_radius": 2 },
-    { "npc": "rs:aubury", "spawn_x": 3253, "spawn_y": 3402, "movement_radius": 2 }
-]
