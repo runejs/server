@@ -22,7 +22,7 @@ describe('client versions', () => {
         expect(updateLines(3, undefined)[0]).toBe('This server needs the RuneJS release client, version 3 or newer.');
     });
 
-    test('a server with group 12 in the newer format needs the sequences feature, and says so', () => {
+    test('a server serving group 64 in the newer format needs the sequences feature, and says so', () => {
         expect(requiredClientFeatures({})).toBe(0);
         expect(requiredClientFeatures({ sequenceFormat: '435' })).toBe(0);
         expect(requiredClientFeatures({ sequenceFormat: 'newer' })).toBe(2);

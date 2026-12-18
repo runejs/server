@@ -3,33 +3,31 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { findItem, findNpc, kindRegistries, objectId } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
+import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { die } from '@plugins/combat/core/death';
+import { cacheStale } from '@plugins/player/client-cache';
+import { builtArchives, builtCacheCrcs } from '@server/game/game-server';
+import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
-import { builtArchives, builtCacheCrcs } from '@server/game/game-server';
-import { cacheStale } from '@plugins/player/client-cache';
-import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { Lockstep } from './time';
 
 /**
- * The God Wars slice (the gwd mod mods.lock.json pins), on a server with the newer sequence format and the client
- * that reads it: these run with RUNEJS_SEQUENCE_CLIENT_DIR naming one, and are skipped otherwise. In by the hole on
+ * The God Wars slice (the gwd mod mods.lock.json pins), on a server with the newer sequence format and the harness's
+ * client, which reads group 64. In by the hole on
  * Trollheim with a rope; through the stronghold's door with a hammer; Bandos followers fought, the first by hand and
  * the rest killed as a killing blow would, to 40 kill count; through Graardor's door, which takes it; a fight with
  * Graardor and his sergeants; his drop picked up.
  */
-const sequenceClient = process.env.RUNEJS_SEQUENCE_CLIENT_DIR;
 // The mod is the one mods.lock.json pins, loaded from .cache/mods as a server with no mods list loads it
-const describeWithSequences = sequenceClient ? describeWithLockedMod('gwd', lockedMod('gwd')) : describe.skip;
+const describeWithGwd = describeWithLockedMod('gwd', lockedMod('gwd'));
 
-describeWithSequences('the God Wars Dungeon, Bandos', () => {
+describeWithGwd('the God Wars Dungeon, Bandos', () => {
     const KILL_COUNT = 'gwd:bandos_kill_count';
     /** Barrows' walkable overlay, its brothers' heads hidden: where the hook shows the count. */
     const KILL_COUNT_OVERLAY = 24;
-    const clientDir = process.env.RUNEJS_CLIENT_DIR;
     let work: string;
     let scene: Scene;
     let player: PlayerChannel;
@@ -65,7 +63,6 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
         scene.world.npcList.filter((npc): npc is Npc => !!npc && !isDying(npc) && !!findNpc(npc.key)?.metadata?.bandos_follower);
 
     beforeAll(async () => {
-        process.env.RUNEJS_CLIENT_DIR = sequenceClient;
         work = mkdtempSync(join(tmpdir(), 'runejs-gwd-slice-'));
         cpSync('data', join(work, 'data'), { recursive: true });
         scene = await Scene.create({ seed: 67, dataDir: join(work, 'data'), builtCacheDir: join(work, 'build'), sequenceFormat: 'newer' });
@@ -80,7 +77,6 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
     }, 300_000);
 
     afterAll(async () => {
-        process.env.RUNEJS_CLIENT_DIR = clientDir;
         await scene?.destroy();
         rmSync(work, { recursive: true, force: true });
     });
@@ -323,18 +319,15 @@ describeWithSequences('the God Wars Dungeon, Bandos', () => {
  * builds: one without gwd (the 435 sequence format leaves it out, as every server does until the release) and one
  * with it.
  */
-describeWithSequences('the stale notice when gwd is deployed', () => {
-    const clientDir = process.env.RUNEJS_CLIENT_DIR;
+describeWithGwd('the stale notice when gwd is deployed', () => {
     let work: string;
 
     beforeAll(() => {
-        process.env.RUNEJS_CLIENT_DIR = sequenceClient;
         work = mkdtempSync(join(tmpdir(), 'runejs-gwd-stale-'));
         cpSync('data', join(work, 'data'), { recursive: true });
     });
 
     afterAll(() => {
-        process.env.RUNEJS_CLIENT_DIR = clientDir;
         rmSync(work, { recursive: true, force: true });
     });
 

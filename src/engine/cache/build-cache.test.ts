@@ -6,7 +6,7 @@ import { join, resolve } from 'path';
 import { isDeepStrictEqual } from 'util';
 import { loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
-import { MAX_DATA_FILE, SOUNDBANK_SLICE, buildCache, nameHash, referenceTableCrcs } from './build-cache';
+import { MAX_DATA_FILE, NEWER_SEQUENCE_GROUP, SOUNDBANK_SLICE, buildCache, nameHash, referenceTableCrcs } from './build-cache';
 import { decodeItemFile } from './item-codec';
 import { Js5Store } from './js5';
 import { decodeNpcFile } from './npc-codec';
@@ -351,7 +351,7 @@ describeWithCache('buildCache', () => {
         }
     });
 
-    it("writes a mod's raw files at their numbers, and a sequence with frame sounds only into a group 12 in the newer format", () => {
+    it("writes a mod's raw files at their numbers, its sequences only into group 64, and group 12 as the 435's", () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-mod-cache-'));
         try {
             const sequences = new KindRegistry(
@@ -392,7 +392,7 @@ describeWithCache('buildCache', () => {
                     registry: fresh(),
                     modCache: { groups, sequences, sequenceFormat: '435' },
                 }),
-            ).toThrow(/has frame sounds, which the 435 format cannot hold. Set the server config's sequenceFormat to 'newer'/);
+            ).toThrow(/Mods bring sequences, which only group 64 holds: set the server config's sequenceFormat to 'newer'/);
 
             const built = buildCache({
                 sourceCacheDir: cacheDir,
@@ -406,14 +406,19 @@ describeWithCache('buildCache', () => {
             expect(store.groupFiles(7, 27660).get(0)).toEqual(Buffer.from([1, 2, 3]));
             expect(store.groupFiles(1, 1202).get(0)).toEqual(Buffer.from([9, 9]));
             expect([...store.groupFiles(0, 1341).keys()]).toEqual([0, 3]);
-            const group12 = store.groupFiles(2, 12);
-            expect(decodeSequenceFile(7016, group12.get(7016)!, 'newer')).toEqual(walk);
-            // Every 435 sequence is in the newer format now, and the same sequence
+            // Group 12 is the 435's, byte for byte, without the mod's sequence: every client reads it
             const source = Js5Store.open(cacheDir).groupFiles(2, 12);
+            const group12 = store.groupFiles(2, 12);
+            expect(group12.size).toBe(source.size);
+            expect([...source].filter(([id, file]) => !file.equals(group12.get(id)!)).map(([id]) => id)).toEqual([]);
+            // Group 64 holds every sequence in the newer format: the mod's at its number, every 435 one the same sequence
+            expect(store.referenceTable(2).groups.has(NEWER_SEQUENCE_GROUP)).toBe(true);
+            const group64 = store.groupFiles(2, NEWER_SEQUENCE_GROUP);
+            expect(decodeSequenceFile(7016, group64.get(7016)!, 'newer')).toEqual(walk);
             const differing = [...source]
                 .filter(
                     ([id, file]) =>
-                        !isDeepStrictEqual(decodeSequenceFile(id, group12.get(id)!, 'newer'), decodeSequenceFile(id, file, '435')),
+                        !isDeepStrictEqual(decodeSequenceFile(id, group64.get(id)!, 'newer'), decodeSequenceFile(id, file, '435')),
                 )
                 .map(([id]) => id);
             expect(differing).toEqual([]);
@@ -423,19 +428,18 @@ describeWithCache('buildCache', () => {
         }
     });
 
-    it("adds a mod's sequence to the 435 group 12 where the format holds it whole, the 435's files byte for byte", () => {
+    it("builds no group 64 on the 435 format, and leaves group 12 the 435's", () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-435-sequences-'));
         try {
             const sequences = new KindRegistry(
                 'sequences',
                 JSON.parse(readFileSync(resolve('data/config/registry/sequences.json'), 'utf8')),
             );
-            const walk = Object.assign(new SequenceDefinition(), { gameId: 5108, frames: [{ length: 4, frame: 1341 * 65536 + 3 }] });
             const groups = {
                 models: new Map(),
                 framemaps: new Map(),
                 frames: new Map(),
-                sequences: new Map([[5108, walk]]),
+                sequences: new Map(),
                 varbits: new Map(),
                 varps: new Map(),
                 spotanims: new Map(),
@@ -450,11 +454,12 @@ describeWithCache('buildCache', () => {
                 registry: new ItemRegistry(registry.toJSON()),
                 modCache: { groups, sequences, sequenceFormat: '435' },
             });
-            const group12 = Js5Store.open(dir).groupFiles(2, 12);
-            const source = Js5Store.open(cacheDir).groupFiles(2, 12);
-            expect(group12.size).toBe(5109);
-            expect([...source].filter(([id, file]) => !file.equals(group12.get(id)!)).map(([id]) => id)).toEqual([]);
-            expect(decodeSequenceFile(5108, group12.get(5108)!, '435')).toEqual(walk);
+            const built = Js5Store.open(dir);
+            expect(built.referenceTable(2).groups.has(NEWER_SEQUENCE_GROUP)).toBe(false);
+            // Group 12 untouched: the same stored container, so the same CRC and version in the table
+            const source = Js5Store.open(cacheDir);
+            expect(built.read(2, 12)).toEqual(source.read(2, 12));
+            expect(built.referenceTable(2).groups.get(12)).toEqual(source.referenceTable(2).groups.get(12));
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }

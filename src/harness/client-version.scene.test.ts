@@ -1,3 +1,4 @@
+import { CLIENT_FEATURE_SEQUENCES, hasClientFeature } from '@engine/world/actor/player/client-features';
 import { serverConfig } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -43,16 +44,20 @@ describe('a server that needs a newer client', () => {
     });
 });
 
+const describeWithLegacy = process.env.RUNEJS_LEGACY_CLIENT_DIR ? describe : describe.skip;
+
 /**
- * A server whose group 12 is built in the newer sequence format (docs/MODS.md#sequences-and-the-client) turns away a client that cannot
- * read it: the development client reports definitions but not sequences, as every client before that release does.
+ * A server with its sequences in the newer format (docs/MODS.md#sequences-and-the-client) turns away a client that
+ * cannot read group 64: RUNEJS_LEGACY_CLIENT_DIR's, a client from before that release, which reports no sequences bit.
  */
-describe('a server with its sequences in the newer format', () => {
+describeWithLegacy('a server with its sequences in the newer format, and a client from before them', () => {
+    const clientDir = process.env.RUNEJS_CLIENT_DIR;
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
 
     beforeAll(async () => {
+        process.env.RUNEJS_CLIENT_DIR = process.env.RUNEJS_LEGACY_CLIENT_DIR;
         scene = await Scene.create({ seed: 18 });
         // Set after the build: the check reads it at login, and this scene's cache stays the 435's for the others
         serverConfig.minimumClientVersion = undefined;
@@ -65,7 +70,8 @@ describe('a server with its sequences in the newer format', () => {
 
     afterAll(async () => {
         serverConfig.sequenceFormat = undefined;
-        await scene.destroy();
+        await scene?.destroy();
+        process.env.RUNEJS_CLIENT_DIR = clientDir;
     });
 
     it("tells the player their client cannot read the server's animations", async () => {
@@ -81,5 +87,34 @@ describe('a server with its sequences in the newer format', () => {
     it('then logs them out', async () => {
         await time.advance(10);
         expect(scene.world.findPlayer(scene.username)).toBeNull();
+    });
+});
+
+/**
+ * The harness's own client reads group 64 (sequences bit), as every scene's does since that release: a server with
+ * its sequences in the newer format lets it in and keeps it.
+ */
+describe('a server with its sequences in the newer format, and the harness client', () => {
+    let scene: Scene;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 19 });
+        serverConfig.minimumClientVersion = undefined;
+        serverConfig.sequenceFormat = 'newer';
+        scene.placePlayer({ at: { x: 3222, y: 3218 } });
+        ({ time } = await scene.begin());
+    });
+
+    afterAll(async () => {
+        serverConfig.sequenceFormat = undefined;
+        await scene?.destroy();
+    });
+
+    it('reports that it reads the newer format, and stays', async () => {
+        await time.advance(16);
+        const online = scene.world.findPlayer(scene.username);
+        expect(online).not.toBeNull();
+        expect(hasClientFeature(online!, CLIENT_FEATURE_SEQUENCES)).toBe(true);
     });
 });
