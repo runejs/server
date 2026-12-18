@@ -1,7 +1,7 @@
-import type { QuestDialogueHandler } from '@engine/config/quest-config';
+import { setTutorialProgress, type TutorialDialogueHandler } from './progress';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 
-export const harlanDialogueHandler: QuestDialogueHandler = {
+export const harlanDialogueHandler: TutorialDialogueHandler = {
     50: async (player, npc) => {
         await dialogue(
             [player, { npc, key: 'harlan' }],
@@ -16,7 +16,7 @@ export const harlanDialogueHandler: QuestDialogueHandler = {
                 ],
                 harlan => [Emote.GENERIC, `To that end, let me show you your inventory.`],
                 execute(() => {
-                    player.setQuestProgress('tyn:goblin_diplomacy', 55);
+                    setTutorialProgress(player, 55);
                 }),
             ],
         );
@@ -32,7 +32,7 @@ export const harlanDialogueHandler: QuestDialogueHandler = {
                 harlan => [Emote.GENERIC, `I would say the goblins likely ran through your pockets before the Guard hauled you in.`],
                 harlan => [Emote.GENERIC, `Lets check out your hitpoints and make sure you're in proper shape after that.`],
                 execute(() => {
-                    player.setQuestProgress('tyn:goblin_diplomacy', 65);
+                    setTutorialProgress(player, 65);
                 }),
             ],
         );
@@ -60,7 +60,7 @@ export const harlanDialogueHandler: QuestDialogueHandler = {
                 harlan => [Emote.GENERIC, `I'll provide you with some starter equipment - but from there, you're on your own.`],
                 harlan => [Emote.GENERIC, `But before I can do that, you'll need to open your Equipment tab.`],
                 execute(() => {
-                    player.setQuestProgress('tyn:goblin_diplomacy', 75);
+                    setTutorialProgress(player, 75);
                 }),
             ],
         );
@@ -76,7 +76,7 @@ export const harlanDialogueHandler: QuestDialogueHandler = {
                 execute(() => {
                     player.inventory.add('rs:training_sword');
                     player.inventory.add('rs:training_shield');
-                    player.setQuestProgress('tyn:goblin_diplomacy', 85);
+                    setTutorialProgress(player, 85);
                 }),
                 text => `Harlan hands you a Training sword and shield.`,
             ],
