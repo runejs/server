@@ -24,6 +24,12 @@ const expectSaid = (said: string[], lines: string[]): void => {
     }
 };
 
+/** A border guard on each side of the gate, where 2004Scape's maps put them. */
+const guards = async (scene: Scene): Promise<void> => {
+    await scene.spawnNpc('rs:border_guard', { x: 3267, y: 3226 });
+    await scene.spawnNpc('rs:border_guard:926', { x: 3268, y: 3226 });
+};
+
 describe('the Al-Kharid toll gate', () => {
     let scene: Scene;
     let player: Player;
@@ -60,6 +66,7 @@ describe('the Al-Kharid toll gate', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 41 });
+        await guards(scene);
         scene.placePlayer({ at: { x: 3266, y: 3227 }, inventory: [{ itemId: COINS, amount: 20 }] });
         ({ player, time } = await scene.begin());
         me = scene.world.findPlayer(scene.username)!;
@@ -117,6 +124,7 @@ describe('the Al-Kharid toll gate, short of the toll', () => {
 
     it('turns away a player with fewer than 10 coins, who stays in Lumbridge', async () => {
         scene = await Scene.create({ seed: 42 });
+        await guards(scene);
         scene.placePlayer({ at: { x: 3266, y: 3227 }, inventory: [{ itemId: COINS, amount: 9 }] });
         const { player, time } = await scene.begin();
         const me = scene.world.findPlayer(scene.username)!;

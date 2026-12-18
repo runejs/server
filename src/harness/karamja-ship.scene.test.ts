@@ -29,8 +29,19 @@ const expectSaid = (said: string[], lines: string[]): void => {
 const chatText = async (player: Player): Promise<string[]> => (await player.look(0)).chat.map(line => line.text);
 
 /**
- * Talks to the nearest NPC with this id that the client draws on screen (the map's own NPCs wander), and plays the
- * conversation through with these choices.
+ * The crew the scene needs, where 2004Scape's maps put them: Seaman Lorris at Port Sarim, a customs officer at Musa
+ * Point. The world's own come from the 2004Scape spawn import.
+ */
+const LORRIS = 377;
+const CUSTOMS_OFFICER = 380;
+const crew = async (scene: Scene): Promise<void> => {
+    await scene.spawnNpc('rs:seaman_lorris', { x: 3028, y: 3221 });
+    await scene.spawnNpc('rs:customs_officer', { x: 2955, y: 3146 });
+};
+
+/**
+ * Talks to the nearest NPC with this id that the client draws on screen, and plays the conversation through with
+ * these choices.
  */
 const talkTo = async (player: Player, chat: Conversation, npcId: number, choices: string[]): Promise<string[]> => {
     const look = await player.look(10);
@@ -92,6 +103,7 @@ describe('the Karamja ship', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 31 });
+        await crew(scene);
         scene.placePlayer({
             at: { x: 3029, y: 3219 },
             inventory: [
@@ -123,7 +135,7 @@ describe('the Karamja ship', () => {
     let out: { ticks: number; sea: { screen: number | null; tabs: number[] } };
 
     it("pays Seaman Lorris 30 coins and sails to Karamja's deck, the ship journey shown and the tabs put away", async () => {
-        const said = await talkTo(player, chat, 377, ['Yes please.']);
+        const said = await talkTo(player, chat, LORRIS, ['Yes please.']);
         expectSaid(said, ['Do you want to go on a trip to Karamja?', 'The trip will cost you 30 coins.', 'Yes please.']);
         expect(coins()).toBe(70);
         out = await voyage('You pay the 30 coins...', '2956,3143,1');
@@ -151,7 +163,7 @@ describe('the Karamja ship', () => {
     }, 60_000);
 
     it('has the rum confiscated by the customs officer, and does not sail', async () => {
-        const said = await talkTo(player, chat, 380, ['Can I journey on this ship?', 'Search away, I have nothing to hide.']);
+        const said = await talkTo(player, chat, CUSTOMS_OFFICER, ['Can I journey on this ship?', 'Search away, I have nothing to hide.']);
         expectSaid(said, ['Aha, trying to smuggle rum are we?', "Umm... it's for personal use?"]);
         expect(me.inventory.has(gameId('rs:karamjan_rum'))).toBe(false);
         expect(await chatText(player)).toEqual(
@@ -165,7 +177,7 @@ describe('the Karamja ship', () => {
     }, 120_000);
 
     it('pays the customs officer 30 coins, searched with nothing to hide, and sails to Port Sarim', async () => {
-        const said = await talkTo(player, chat, 380, [
+        const said = await talkTo(player, chat, CUSTOMS_OFFICER, [
             'Can I journey on this ship?',
             'Why?',
             'Search away, I have nothing to hide.',
@@ -201,11 +213,12 @@ describe('the Karamja ship, short of the fare', () => {
 
     it('turns down a player with fewer than 30 coins, who stays ashore', async () => {
         scene = await Scene.create({ seed: 32 });
+        await crew(scene);
         scene.placePlayer({ at: { x: 3029, y: 3219 }, inventory: [{ itemId: COINS, amount: 29 }] });
         const { player, time } = await scene.begin();
         const me = scene.world.findPlayer(scene.username)!;
         await time.advance(2);
-        const said = await talkTo(player, new Conversation(player, time), 377, ['Yes please.']);
+        const said = await talkTo(player, new Conversation(player, time), LORRIS, ['Yes please.']);
         expect(said.join(' ')).toContain("Oh dear, I don't actually seem to have enough money.");
         await time.advance(10);
         expect(me.inventory.amount(COINS)).toBe(29);
