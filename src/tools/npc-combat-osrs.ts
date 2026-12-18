@@ -134,6 +134,9 @@ const humanDefaults = (seqs: Map<string, number>, sounds: Map<string, number>) =
  */
 interface CapturedAttack {
     style: 'melee' | 'ranged' | 'magic';
+    // The wiki's max hit labelled with this style, where it labels the attack otherwise (a zygomite's spores, a magic
+    // attack its "magical ranged", have their max as "(Ranged)")
+    max_from?: 'melee' | 'ranged' | 'magic';
     attack_type: 'stab' | 'slash' | 'crush' | 'ranged' | 'magic';
     animation: number;
     weight?: number;
@@ -482,6 +485,130 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // r233 (about 135 attacks): bite 2985, tail 2986, and the iceball 2989 whose impact 502 lands at once (its
     // projectile carries an end before its start, so its flight is never drawn); 6 ticks for every style. Its icy
     // breath (2988) is left out: it wants the elemental shield's rules, which are not built
+    // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
+    // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
+    // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile
+    // timing is known for any of them); weights where an NPC has two ways are equal (a guess) unless said
+    'imp champion': {
+        attacks: [
+            melee('stab', 2954),
+            { style: 'ranged', attack_type: 'ranged', animation: 2955, attack_range: 7, projectile: { launch: 493, travel: 494 } },
+        ],
+        // GUESS: the imp's own block and death (imp_block, imp_death)
+        defend: 170,
+        death: 172,
+    },
+    // Its glow on itself and the drain's impact on the target, nothing flying; the wiki's prayer drain is not written
+    // (by how much is not known)
+    'goblin champion': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2964,
+                attack_range: 7,
+                projectile: { launch: 488 },
+                impact: 489,
+            },
+        ],
+        sounds: { attack: 470 },
+    },
+    'hobgoblin champion': {
+        attacks: [{ style: 'ranged', attack_type: 'ranged', animation: 2959, attack_range: 7, projectile: { launch: 490, travel: 491 } }],
+        sounds: { defend: 473 },
+    },
+    // Its club fits our model probably, not provably (its stand is the plain ghoul's); it keeps its distance if the
+    // player keeps theirs, as its farthest reach is its throw
+    'ghoul champion': {
+        attacks: [
+            melee('crush', 2967),
+            { style: 'ranged', attack_type: 'ranged', animation: 2968, attack_range: 7, projectile: { launch: 495, travel: 496 } },
+        ],
+        sounds: { attack: 441 },
+    },
+    // Remodelled before our build (29 Aug 2006): the updated demon's sequences, not the champions_lesserdemon_* made for
+    // the old model. GUESS: the fireball flies as Ahrim's Fire Wave does
+    'lesser demon champion': {
+        attacks: [
+            melee('slash', 4680),
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 4630,
+                attack_range: 7,
+                projectile: {
+                    launch: 497,
+                    travel: 498,
+                    profile: { start_height: 43, end_height: 31, delay: 51, slope: 16, length: -5, offset: 64, step: 10 },
+                },
+            },
+        ],
+        defend: 4676,
+        death: 4677,
+        sounds: { attack: 396, defend: 402, death: 401 },
+    },
+    // GUESS, all of it: no champion sequence exists for our model (a human archer), so a human bow shot (426) and a
+    // bronze arrow (10), with a human's block and death
+    'skeleton champion': {
+        attacks: [{ style: 'ranged', attack_type: 'ranged', animation: 426, attack_range: 7, projectile: { travel: 10 } }],
+        defend: 425,
+        death: 836,
+    },
+    // Mostly the headbutt, sometimes spores (GUESS: three to one, from the wiki's "occasionally"). GUESS: the spores
+    // (576) are a graphic on the target, as the player's fungicide spray's model is, not a projectile. Its emerging from
+    // the fungus (3330 with 577/578) is not written; both sizes take the adult's sounds
+    zygomite: {
+        attacks: [
+            melee('magic', 3326, 3),
+            { style: 'magic', attack_type: 'magic', animation: 3326, attack_range: 1, weight: 1, impact: 576, max_from: 'ranged' },
+        ],
+        defend: 3325,
+        death: 3327,
+        sounds: { attack: 1968, defend: 1970, death: 1969 },
+    },
+    // Peck, wing buffet and rock (GUESS: equally). Not written: the buffet's knockback and stun, and the rock's being
+    // dodged (it is aimed at a tile in OSRS; here at the player). GUESS: the rock flies as a thrown weapon does
+    'giant roc': {
+        attacks: [
+            melee('crush', 5024),
+            melee('crush', 5023),
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 5025,
+                attack_range: 7,
+                projectile: { launch: 857, travel: 856 },
+                impact: 855,
+            },
+        ],
+        defend: 5026,
+        death: 5027,
+        sounds: { attack: 3195, defend: 3194, death: 3192 },
+    },
+    // Her spell "more often" than her blow (GUESS: two to one). No graphics of hers exist and the wiki likens the spell
+    // to Water Wave, so GUESS: Water Wave's (161 cast, 162 flight, 163 impact), flying as Dagannoth Prime's 162 does.
+    // The prayer she drains from one who stands off with a protection prayer on is not written
+    'sea troll queen': {
+        attacks: [
+            melee('crush', 3991),
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3992,
+                attack_range: 8,
+                weight: 2,
+                projectile: {
+                    launch: 161,
+                    travel: 162,
+                    profile: { start_height: 55, end_height: 25, delay: 10, slope: 20, length: 31, offset: 50, step: 5 },
+                },
+                impact: 163,
+            },
+        ],
+        defend: 3990,
+        death: 3993,
+        sounds: { attack: 857, defend: 859, death: 858 },
+    },
     // Section 3f, every transcript scanned (r224-r238): melee from beside the player, nothing flying, every 4 ticks.
     // The death spawn's and the gorak's "100% prayer penetration" (protection prayers do not stop them) is not written
     'death spawn': { attacks: [melee('slash', 1540)], defend: 1542, death: 1541 },
@@ -850,7 +977,13 @@ export const importOsrsCombat = (
                 attacks: captured?.attacks.map(({ style, weight, ...attack }) =>
                     // The wiki's max hit for its style, over a spell's own where it gives one (a low dark wizard's
                     // Water Strike hits up to 2)
-                    prune({ type: style, ...attack, weight: weight ?? 1, max_hit: maxHitFor(row, style) }),
+                    prune({
+                        type: style,
+                        ...attack,
+                        max_from: undefined,
+                        weight: weight ?? 1,
+                        max_hit: maxHitFor(row, attack.max_from ?? style),
+                    }),
                 ),
                 aggressive: aggressive ? true : undefined,
                 aggression_radius: aggressive ? 1 : undefined,

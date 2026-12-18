@@ -8268,6 +8268,74 @@
                 "stand": 3989
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 100,
+            "strength": 70,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 150
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 100,
+            "strength": 40
+        },
+        "defensive_stats": {
+            "stab": 20,
+            "slash": 40,
+            "crush": 40,
+            "magic": 40
+        },
+        "animations": {
+            "defend": 3990,
+            "death": 3993
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 3991,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 16
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3992,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 161,
+                        "travel": 162,
+                        "profile": {
+                            "start_height": 55,
+                            "end_height": 25,
+                            "delay": 10,
+                            "slope": 20,
+                            "length": 31,
+                            "offset": 50,
+                            "step": 5
+                        }
+                    },
+                    "impact": 163,
+                    "weight": 2,
+                    "max_hit": 37
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 857,
+                "defend": 859,
+                "death": 858
+            }
         }
     },
     "rs:fishing_spot:3848": {
