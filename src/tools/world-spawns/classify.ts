@@ -7,7 +7,10 @@ export type IdClass =
     | 'same'
     /** The same name, other models: the NPC's look remade by 2006 (the 435 definition governs it). */
     | 'remodelled'
-    /** Another name, the same models: the NPC renamed (Jakut → Jukat). */
+    /**
+     * Another name, the same NPC: the same models (Jakut → Jukat), or a rename the game made with new models that
+     * the combat import's reviewed list names (Giant → Hill Giant).
+     */
     | 'renamed'
     /** No name in 435: an NPC shown as one of several by a varbit (quest state). Not imported. */
     | 'unnamed'
@@ -26,11 +29,15 @@ const sameName = (a?: string | null, b?: string | null): boolean => !!a && !!b &
 const sameModels = (a: number[] = [], b: number[] = []): boolean =>
     a.length > 0 && a.length === b.length && a.every((model, i) => model === b[i]);
 
-export const classifyId = (from2004: NpcLook, in435: NpcLook): IdClass => {
+/**
+ * @param renamed The renames known to be the same NPC, by the 435 name (lower case) to 2004scape's (npc-combat-import's
+ * RENAMED).
+ */
+export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<string, string> = {}): IdClass => {
     if (sameName(from2004.name, in435.name)) {
         return sameModels(from2004.models, in435.models) ? 'same' : 'remodelled';
     }
-    if (sameModels(from2004.models, in435.models)) {
+    if (sameModels(from2004.models, in435.models) || sameName(renamed[(in435.name ?? '').trim().toLowerCase()], from2004.name)) {
         return 'renamed';
     }
     return in435.name ? 'other' : 'unnamed';
@@ -42,8 +49,25 @@ export const classifyId = (from2004: NpcLook, in435: NpcLook): IdClass => {
  */
 export const ON_WATER: ReadonlySet<string> = new Set(['fishing spot', 'duck', 'swan', 'seagull', 'gull']);
 
+/**
+ * 2004scape placements the game had dropped by 2006-07, each with the source that says so: the import follows the era,
+ * not 2004 (an NPC by its 2004scape id, in a map square).
+ */
+export const GONE_BY_2006: readonly { id: number; square: string; source: string }[] = [
+    {
+        id: 105,
+        square: '49_50',
+        source: 'OSRS wiki (the 2007 game), Grizzly bear and Black bear: no bears west of Lumbridge',
+    },
+];
+
 /** Why a placement is left out, when it is. */
-export type Exclusion = { reason: 'id'; idClass: IdClass } | { reason: 'unwalkable' } | { reason: 'near-hand-spawn' } | { reason: 'cast' };
+export type Exclusion =
+    | { reason: 'id'; idClass: IdClass }
+    | { reason: 'unwalkable' }
+    | { reason: 'near-hand-spawn' }
+    | { reason: 'cast' }
+    | { reason: 'era'; source: string };
 
 /** How near, in tiles, a hand-placed spawn of the same NPC makes a placement a duplicate of it. */
 export const DUPLICATE_DISTANCE = 8;
@@ -61,12 +85,17 @@ export interface PlacementFacts {
     handSpawnAnywhere: boolean;
     /** How many times 2004scape places this type. */
     placementsOfType: number;
+    /** Gone by 2006 (GONE_BY_2006): the source that says so. */
+    goneBy2006?: string;
 }
 
 /** Why a placement is left out, or null when it is imported. Hand-placed spawns always win. */
 export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
     if (!IMPORTED_CLASSES.has(facts.idClass)) {
         return { reason: 'id', idClass: facts.idClass };
+    }
+    if (facts.goneBy2006) {
+        return { reason: 'era', source: facts.goneBy2006 };
     }
     if (facts.handSpawnNear) {
         return { reason: 'near-hand-spawn' };

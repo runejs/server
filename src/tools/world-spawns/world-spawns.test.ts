@@ -17,6 +17,10 @@ describe('an id, 2004scape against 435', () => {
         expect(classifyId({ name: 'Man', models: [1, 2] }, { name: 'Man', models: [1, 2] })).toBe('same');
         expect(classifyId({ name: 'Man', models: [1, 2] }, { name: 'man', models: [3] })).toBe('remodelled');
         expect(classifyId({ name: 'Jakut', models: [5] }, { name: 'Jukat', models: [5] })).toBe('renamed');
+        // Renamed and remade: only a reviewed rename says so
+        const renamed = { 'hill giant': 'giant' };
+        expect(classifyId({ name: 'Giant', models: [2870] }, { name: 'Hill Giant', models: [17463] }, renamed)).toBe('renamed');
+        expect(classifyId({ name: 'Dwarf', models: [2970] }, { name: 'Guard', models: [2971] }, renamed)).toBe('other');
     });
 
     it('is another NPC, or a nameless one shown by a varbit, otherwise', () => {
@@ -51,6 +55,10 @@ describe('a placement', () => {
         expect(exclusionOf({ ...facts, handSpawnAnywhere: true, placementsOfType: 1 })).toEqual({ reason: 'cast' });
         // A crowd (men, guards) placed by hand somewhere still gets 2004scape's others
         expect(exclusionOf({ ...facts, handSpawnAnywhere: true })).toBeNull();
+    });
+
+    it('is left out where the game had dropped it by 2006, saying which source says so', () => {
+        expect(exclusionOf({ ...facts, goneBy2006: 'the wiki' })).toEqual({ reason: 'era', source: 'the wiki' });
     });
 
     it('is left out on a tile no one can stand on, but a fishing spot or a duck on water is not', () => {
