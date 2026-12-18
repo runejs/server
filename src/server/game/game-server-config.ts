@@ -74,6 +74,8 @@ export interface GameServerConfig {
     /**
      * The oldest release client the server takes (the version a release jar is built with). A player whose client
      * is older, or a development client that sends no version, is told to update and logged out. Unset: no check.
+     * At 5 or more the cache build may make a data file up to 256 MiB, which release 5 and later take; below, it
+     * keeps to the 50 MiB every older client takes (build-cache dataFileLimit).
      */
     minimumClientVersion?: number;
     /** Where players get the current client, named in the update message. */

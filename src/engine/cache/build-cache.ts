@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import type { ItemDetails } from '@engine/config/item-config';
 import { NATIVE_ITEM_COUNT, type ItemRegistry } from '@engine/config/item-registry';
@@ -30,6 +30,11 @@ export interface BuildCacheOptions {
     registry: ItemRegistry;
     /** The server settings that shape the build (its mods, its sequence format): named when a read-only build refuses. */
     settings?: string;
+    /**
+     * The largest data file the clients this server admits take: MAX_DATA_FILE (the default, every 435 client's) or,
+     * when the server admits only release 5 and later, MAX_DATA_FILE_V5 (dataFileLimit).
+     */
+    maxDataFile?: number;
     /** Songs and jingles added to the cache (data/music/songs.json and mods' cache/music), each a MIDI file at its own id. */
     songs?: BuiltSong[];
     /**
@@ -136,8 +141,19 @@ const SOUNDBANK_INDEX = 13;
  */
 export const SOUNDBANK_SLICE = 950_000;
 const SOUNDBANK_VERSION = 1;
-/** The client refuses a data file larger than this (Signlink). */
+/** A 435 client refuses a data file larger than this (Signlink): 50 MiB. */
 export const MAX_DATA_FILE = 52_428_800;
+/** Release 5 of the RuneJS client takes a data file up to 256 MiB. */
+export const MAX_DATA_FILE_V5 = 268_435_456;
+/** The first client release that takes MAX_DATA_FILE_V5. */
+export const LARGE_DATA_FILE_RELEASE = 5;
+
+/**
+ * The largest data file a server may build: 256 MiB only when it admits release 5 and later alone
+ * (minimumClientVersion), since any older client, the 435's own included, refuses more than 50 MiB.
+ */
+export const dataFileLimit = (minimumClientVersion: number | undefined): number =>
+    (minimumClientVersion ?? 0) >= LARGE_DATA_FILE_RELEASE ? MAX_DATA_FILE_V5 : MAX_DATA_FILE;
 export const BUILD_STAMP_FILE = 'built.json';
 const MAX_GROUP_VERSION = 0xffff;
 const CACHE_FILE = /^main_file_cache\.(dat2|idx\d+)$/;
@@ -466,6 +482,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         const group = { varbits: VARBIT_GROUP, varps: VARP_GROUP, spotanims: SPOTANIM_GROUP }[kind];
         return [{ kind, group, registry, ...encodeAppendedGroup(Js5Store.open(options.sourceCacheDir).groupFiles(2, group), modFiles) }];
     });
+    const maxDataFile = options.maxDataFile ?? MAX_DATA_FILE;
     const stamp = readBuildStamp(builtCacheDir);
     if (
         stamp &&
@@ -479,7 +496,9 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         stamp.modCache === modCacheHash &&
         (!sequenceGroup || recordedBuild(options.modCache!.sequences, 'sequences', sequenceGroup.hash)) &&
         varGroups.every(({ kind, registry, hash: groupHash }) => recordedBuild(registry, kind, groupHash)) &&
-        (!objectGroup || recordedBuild(options.objects!.registry, 'objects', objectGroup.hash))
+        (!objectGroup || recordedBuild(options.objects!.registry, 'objects', objectGroup.hash)) &&
+        // A build made for clients that take more is not served to ones that do not
+        (statSync(join(builtCacheDir, 'main_file_cache.dat2'), { throwIfNoEntry: false })?.size ?? Number.POSITIVE_INFINITY) <= maxDataFile
     ) {
         return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
     }
@@ -550,8 +569,13 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
             store.replaceGroup(SOUNDBANK_INDEX, group, [slice], SOUNDBANK_VERSION, GZIP);
         });
     }
-    if (store.dataSize > MAX_DATA_FILE) {
-        throw new Error(`The built cache's data file would be ${store.dataSize} bytes, more than the client takes (${MAX_DATA_FILE}).`);
+    if (store.dataSize > maxDataFile) {
+        throw new Error(
+            `The built cache's data file would be ${store.dataSize} bytes, more than the client takes (${maxDataFile}).` +
+                (maxDataFile < MAX_DATA_FILE_V5
+                    ? ` Release ${LARGE_DATA_FILE_RELEASE} and later take ${MAX_DATA_FILE_V5}: set the server config's minimumClientVersion to ${LARGE_DATA_FILE_RELEASE} with that release.`
+                    : ''),
+        );
     }
 
     mkdirSync(builtCacheDir, { recursive: true });

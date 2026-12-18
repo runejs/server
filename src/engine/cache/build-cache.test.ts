@@ -6,7 +6,16 @@ import { join, resolve } from 'path';
 import { isDeepStrictEqual } from 'util';
 import { loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
-import { MAX_DATA_FILE, NEWER_SEQUENCE_GROUP, SOUNDBANK_SLICE, buildCache, nameHash, referenceTableCrcs } from './build-cache';
+import {
+    MAX_DATA_FILE,
+    MAX_DATA_FILE_V5,
+    NEWER_SEQUENCE_GROUP,
+    SOUNDBANK_SLICE,
+    buildCache,
+    dataFileLimit,
+    nameHash,
+    referenceTableCrcs,
+} from './build-cache';
 import { decodeItemFile } from './item-codec';
 import { Js5Store } from './js5';
 import { decodeNpcFile } from './npc-codec';
@@ -285,14 +294,33 @@ describeWithCache('buildCache', () => {
         }
     });
 
-    it('refuses a build whose data file the client would not take', () => {
+    it('refuses a data file the clients it admits would not take, and builds it for release 5 and later alone', () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-too-big-'));
         try {
             const fresh = new ItemRegistry(registry.toJSON());
             const soundbank = randomBytes(MAX_DATA_FILE - statSync(join(cacheDir, 'main_file_cache.dat2')).size + 1_000_000);
-            expect(() => buildCache({ sourceCacheDir: cacheDir, builtCacheDir: dir, items, registry: fresh, soundbank })).toThrow(
-                /more than the client takes/,
+            const build = (minimumClientVersion?: number) =>
+                buildCache({
+                    sourceCacheDir: cacheDir,
+                    builtCacheDir: dir,
+                    items,
+                    registry: fresh,
+                    soundbank,
+                    maxDataFile: dataFileLimit(minimumClientVersion),
+                });
+            expect(dataFileLimit(undefined)).toBe(MAX_DATA_FILE);
+            expect(dataFileLimit(4)).toBe(MAX_DATA_FILE);
+            expect(dataFileLimit(5)).toBe(MAX_DATA_FILE_V5);
+            expect(() => build(4)).toThrow(
+                /more than the client takes \(52428800\)\. Release 5 and later take 268435456: set the server config's minimumClientVersion to 5/,
             );
+
+            const large = build(5);
+            expect(large.changed).toBe(true);
+            expect(statSync(join(dir, 'main_file_cache.dat2')).size).toBeGreaterThan(MAX_DATA_FILE);
+            expect(build(5).changed).toBe(false);
+            // The same build, once the server admits older clients again, is not served as it is: it is refused
+            expect(() => build(undefined)).toThrow(/more than the client takes/);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
