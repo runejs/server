@@ -19,7 +19,7 @@ function milkCow(details: { objectConfig: ObjectConfig; player: Player }): void 
 
     if (player.hasItemInInventory(gameId('rs:bucket'))) {
         player.playAnimation(animationIds.milkCow);
-        player.playSound(soundIds.milkCow, 7);
+        player.playSound(soundIds.milkCow);
         player.removeFirstItem(gameId('rs:bucket'));
         player.giveItem(gameId('rs:bucket_of_milk'));
         player.sendMessage(`You milk the ${objectConfig.name} and receive some milk.`);

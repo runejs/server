@@ -911,8 +911,8 @@ export class Player extends Actor {
      * @param volume The volume to play the sound at; defaults to 10 (max).
      * @param delay The delay after which to play the sound; defaults to 0 (no delay).
      */
-    public playSound(soundId: number, volume: number = 10, delay: number = 0): void {
-        this.outgoingPackets.playSound(soundId, volume, delay);
+    public playSound(soundId: number, plays: number = 1, delay: number = 0): void {
+        this.outgoingPackets.playSound(soundId, plays, delay);
     }
 
     /**

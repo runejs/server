@@ -50,7 +50,8 @@ const songAction: commandActionHandler = details => {
 
 const soundAction: commandActionHandler = details => {
     const { player, args } = details;
-    player.playSound(args.soundId as number, args.volume as number);
+    // `::sound <id> [plays]`: how many times it plays back to back, once by default
+    player.playSound(args.soundId as number, args.plays as number);
 };
 
 // A jingle from the jingle archive, for as long as it lasts; the music comes back after it
@@ -84,9 +85,9 @@ export default {
                     type: 'number',
                 },
                 {
-                    name: 'volume',
+                    name: 'plays',
                     type: 'number',
-                    defaultValue: 10,
+                    defaultValue: 1,
                 },
             ],
             handler: soundAction,

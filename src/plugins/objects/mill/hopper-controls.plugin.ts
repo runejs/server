@@ -28,7 +28,7 @@ export const action: objectInteractionActionHandler = async details => {
     }
 
     player.playAnimation(OPERATE_ANIMATION);
-    player.playSound(OPERATE_SOUND, 5);
+    player.playSound(OPERATE_SOUND);
     player.personalInstance.replaceGameObject(LEVER_PULLED_OBJECT, details.object, 1);
     await player.delayManager.applyDelay(OPERATE_TICKS);
 

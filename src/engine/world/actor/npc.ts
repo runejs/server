@@ -346,10 +346,10 @@ export class Npc extends Actor {
     /**
      * Plays a sound at the Npc's location for all nearby players.
      * @param soundId The ID of the sound effect.
-     * @param volume The volume to play the sound at.
+     * @param plays How many times it plays back to back: once by default.
      */
-    public playSound(soundId: number, volume: number): void {
-        activeWorld.playLocationSound(this.position, this.instance.instanceId, soundId, volume);
+    public playSound(soundId: number, plays: number = 1): void {
+        activeWorld.playLocationSound(this.position, this.instance.instanceId, soundId, plays);
     }
 
     /**
