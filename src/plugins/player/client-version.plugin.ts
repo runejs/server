@@ -10,8 +10,8 @@ const REPORT_TICKS = 5;
 const READ_TICKS = 8;
 
 /**
- * Turns away clients older than the server's minimumClientVersion, or without a feature the server needs (the newer
- * sequence format, when group 12 is built in it): the player is told what they have, what the server needs and where
+ * Turns away clients older than the server's minimumClientVersion, or without a feature the server needs (group 64's
+ * newer sequence format, when the server serves it): the player is told what they have, what the server needs and where
  * to get it, then logged out. No minimum and nothing needed, no check.
  */
 const handler: playerInitActionHandler = async ({ player }) => {

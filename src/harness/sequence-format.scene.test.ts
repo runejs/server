@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
+import { NEWER_SEQUENCE_GROUP } from '@engine/cache/build-cache';
 import { Js5Store } from '@engine/cache/js5';
 import { decodeNpcFile } from '@engine/cache/npc-codec';
 import { SequenceDefinition, decodeSequenceFile, encodeSequenceFile } from '@engine/cache/sequence-codec';
@@ -12,16 +13,12 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * A server with group 12 in the newer sequence format (docs/MODS.md#sequences-and-the-client) and the client release that reads it: the
- * client is not turned away, reads every one of the 435's 5108 sequences re-encoded as the 435 cache has them, and
- * draws a mod's rat, posed by a sequence with frame sounds (which the 435 format cannot hold), exactly as the 435 rat
- * in the same pose. Only such a client can: these run with RUNEJS_SEQUENCE_CLIENT_DIR set to one, and are skipped
- * otherwise, as on a shared jar from before it.
+ * A server with its sequences in the newer format (docs/MODS.md#sequences-and-the-client) and the harness's client,
+ * which reads group 64: the client is not turned away, reads every one of the 435's 5108 sequences from group 64,
+ * re-encoded, as the 435 cache has them, while group 12 stays the 435's byte for byte; and it draws a mod's rat, posed
+ * by a sequence with frame sounds (which the 435 format cannot hold), exactly as the 435 rat in the same pose.
  */
-const sequenceClient = process.env.RUNEJS_SEQUENCE_CLIENT_DIR;
-const describeWithSequences = sequenceClient ? describe : describe.skip;
-
-describeWithSequences('sequences in the newer format', () => {
+describe('sequences in the newer format', () => {
     const SEED = 64;
     const AT = { x: 3222, y: 3218 };
     const RAT_AT = { x: 3222, y: 3216 };
@@ -41,7 +38,6 @@ describeWithSequences('sequences in the newer format', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
-    const clientDir = process.env.RUNEJS_CLIENT_DIR;
 
     const write = (path: string, contents: string | Buffer) => {
         mkdirSync(join(path, '..'), { recursive: true });
@@ -56,7 +52,6 @@ describeWithSequences('sequences in the newer format', () => {
     const posed = (cache: object) => ({ cache: { name: 'Rat', size: 1, options: [null, 'Attack', null, null, null], ...cache } });
 
     beforeAll(async () => {
-        process.env.RUNEJS_CLIENT_DIR = sequenceClient;
         work = mkdtempSync(join(tmpdir(), 'runejs-sequence-format-'));
         const dataDir = join(work, 'data');
         const modsDir = join(work, 'mods');
@@ -71,6 +66,8 @@ describeWithSequences('sequences in the newer format', () => {
                 description: 'A rat for the sequence-format scene',
                 version: '1.0.0',
                 includes: { configs: true, hooks: false, cache: true },
+                // Mods' sequences go only into group 64
+                requires: { sequence_format: 'newer' },
             });
         write(join(anim, 'mod.json'), manifest('harness_anim'));
         write(join(anim, 'cache', 'models', 'rat.dat'), source.groupFiles(7, model).get(0)!);
@@ -104,7 +101,6 @@ describeWithSequences('sequences in the newer format', () => {
     }, 300_000);
 
     afterAll(async () => {
-        process.env.RUNEJS_CLIENT_DIR = clientDir;
         await scene?.destroy();
         rmSync(work, { recursive: true, force: true });
     });
@@ -115,7 +111,7 @@ describeWithSequences('sequences in the newer format', () => {
         expect((await player.look()).chat.map(line => line.text).join(' ')).not.toMatch(/cannot read this server's animations/);
     });
 
-    it("reads every one of the 435's sequences, re-encoded, as the 435 cache has them", async () => {
+    it("reads every one of the 435's sequences from group 64, re-encoded, as the 435 cache has them", async () => {
         const differing: number[] = [];
         for (const [id, file] of nativeSequences) {
             const expected = decodeSequenceFile(id, file, '435').frames ?? [];
@@ -127,10 +123,13 @@ describeWithSequences('sequences in the newer format', () => {
         }
         expect(nativeSequences.size).toBe(5108);
         expect(differing).toEqual([]);
-        // What the client read is the rebuilt group: the stand's frame count a short now, one byte longer than the 435's
-        const built = Js5Store.open(join(work, 'build')).groupFiles(2, 12).get(rat.standAnimation!)!;
-        expect(built.length).toBe(nativeSequences.get(rat.standAnimation!)!.length + 1);
-        expect(decodeSequenceFile(rat.standAnimation!, built, 'newer')).toEqual(stand);
+        // Group 64 is what the client read: the stand's frame count a short there, one byte longer than the 435's
+        const built = Js5Store.open(join(work, 'build'));
+        const newer = built.groupFiles(2, NEWER_SEQUENCE_GROUP).get(rat.standAnimation!)!;
+        expect(newer.length).toBe(nativeSequences.get(rat.standAnimation!)!.length + 1);
+        expect(decodeSequenceFile(rat.standAnimation!, newer, 'newer')).toEqual(stand);
+        // and group 12 is the 435's, for any client that reads only it
+        expect(built.read(2, 12)).toEqual(source.read(2, 12));
     }, 300_000);
 
     it("draws a mod's rat posed by a sequence with frame sounds exactly as the 435 rat in the same pose", async () => {

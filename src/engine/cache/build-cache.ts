@@ -49,10 +49,10 @@ export interface BuildCacheOptions {
     objects?: { definitions: Map<number, ObjectDefinition>; registry: ObjectRegistry };
     /**
      * Mods' raw cache files, numbered (docs/MODS.md#cache): models, framemaps and frame groups each a group of their own,
-     * and sequences, which go into group 12. `sequenceFormat` is the format group 12 is built in: '435' (the default,
-     * the 435 client's) keeps the source cache's files byte for byte and adds a mod's sequence only where the format
-     * holds it whole (no frame sounds, at most 255 frames: nothing is converted down); 'newer', with the client release
-     * that reads it, re-encodes the 435's and adds the mods' as they are.
+     * and sequences. Group 12 is always the source cache's, byte for byte, which every 435 client reads. With
+     * `sequenceFormat` 'newer' the build also writes group 64 (NEWER_SEQUENCE_GROUP): every sequence in the newer
+     * format, the 435's re-encoded losslessly and the mods' as they are, which a client that reads the newer format
+     * takes in group 12's place when the reference table lists it. Mods' sequences go only there.
      */
     modCache?: {
         groups: ModCacheGroups;
@@ -109,6 +109,11 @@ const NPC_INDEX = 2;
 const NPC_GROUP = 9;
 const OBJECT_GROUP = 6;
 const SEQUENCE_GROUP = 12;
+/**
+ * Archive 2's group of every sequence in the newer format (docs/MODS.md#sequences-and-the-client): served beside group
+ * 12 by a server with sequenceFormat 'newer'; its presence in the reference table tells the client to read it.
+ */
+export const NEWER_SEQUENCE_GROUP = 64;
 const VARBIT_GROUP = 14;
 const VARP_GROUP = 16;
 const SPOTANIM_GROUP = 13;
@@ -286,33 +291,22 @@ export const builtArchives = (songs: BuiltSong[] = [], modCache?: ModCacheGroups
 ];
 
 /**
- * Group 12 in the given format, each mod's sequence at its registered id, up to the highest. In the newer format every
- * 435 sequence is re-encoded (losslessly, sequence-codec.test); in the 435 one they are the source's files, and a mod's
- * sequence the format cannot hold whole refuses the build.
+ * Group 64: every sequence in the newer format, file id = sequence id, each mod's at its registered id, up to the
+ * highest. Every 435 sequence (group 12's file) is re-encoded losslessly (sequence-codec.test); an id neither has is an
+ * empty definition.
  */
-export const encodeSequenceGroup = (
+export const encodeNewerSequenceGroup = (
     nativeFiles: Map<number, Buffer>,
     modSequences: Map<number, SequenceDefinition>,
-    format: SequenceFormat,
 ): { files: Buffer[]; hash: string } => {
     const files: Buffer[] = [];
     const end = groupEnd(modSequences.keys(), nativeFiles.size);
     for (let id = 0; id < end; id++) {
         const native = nativeFiles.get(id);
-        const modded = modSequences.get(id);
-        if (format === '435' && !modded && native) {
-            files.push(native);
-            continue;
-        }
         const sequence =
-            modded ?? (native ? decodeSequenceFile(id, native, '435') : Object.assign(new SequenceDefinition(), { gameId: id }));
-        try {
-            files.push(encodeSequenceFile(sequence, format));
-        } catch (error) {
-            throw new Error(
-                `${(error as Error).message} Set the server config's sequenceFormat to 'newer' with the client release that reads it.`,
-            );
-        }
+            modSequences.get(id) ??
+            (native ? decodeSequenceFile(id, native, '435') : Object.assign(new SequenceDefinition(), { gameId: id }));
+        files.push(encodeSequenceFile(sequence, 'newer'));
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
 };
@@ -377,7 +371,8 @@ const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefin
     ) {
         return undefined;
     }
-    const digest = createHash('sha1').update(sequenceFormat);
+    // 'newer' names where the newer sequences go: a cache built when group 12 held them is not this layout
+    const digest = createHash('sha1').update(sequenceFormat === 'newer' ? `newer:group${NEWER_SEQUENCE_GROUP}` : sequenceFormat);
     const ordered = <T>(map: Map<number, T>) => [...map].sort((a, b) => a[0] - b[0]);
     for (const [id, model] of ordered(groups.models)) digest.update(`m${id}:`).update(model);
     for (const [id, framemap] of ordered(groups.framemaps)) digest.update(`fm${id}:`).update(framemap);
@@ -445,12 +440,17 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
             : undefined;
     const archives = builtArchives(options.songs, options.modCache?.groups);
     const modCacheHash = hashModCache(options.modCache);
+    // Mods' sequences only ever go into group 64: a server on the 435 format cannot serve them
+    if (options.modCache?.sequenceFormat !== 'newer' && options.modCache?.groups.sequences.size) {
+        throw new Error(
+            "Mods bring sequences, which only group 64 holds: set the server config's sequenceFormat to 'newer' (with the client release that reads it).",
+        );
+    }
     const sequenceGroup =
-        options.modCache && (options.modCache.sequenceFormat === 'newer' || options.modCache.groups.sequences.size)
-            ? encodeSequenceGroup(
+        options.modCache?.sequenceFormat === 'newer'
+            ? encodeNewerSequenceGroup(
                   Js5Store.open(options.sourceCacheDir).groupFiles(2, SEQUENCE_GROUP),
                   options.modCache.groups.sequences,
-                  options.modCache.sequenceFormat,
               )
             : undefined;
     // Config groups 14, 16 and 13 when a mod brings varbits, varps or spot anims, each versioned in its kind's registry
@@ -512,7 +512,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         store.replaceGroup(NPC_INDEX, OBJECT_GROUP, objectGroup.files, objectVersion!, 1);
     }
     if (sequenceGroup) {
-        store.replaceGroup(NPC_INDEX, SEQUENCE_GROUP, sequenceGroup.files, sequenceVersion!, 1);
+        store.replaceGroup(NPC_INDEX, NEWER_SEQUENCE_GROUP, sequenceGroup.files, sequenceVersion!, 1);
     }
     for (const varGroup of varGroups) {
         const { kind, group, registry: varRegistry, files: groupFiles, hash: groupHash } = varGroup;

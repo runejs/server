@@ -61,7 +61,7 @@ mod is committed with it, including what the importer takes from another cache.
 | `collides` | no | Tags `<kind>:<name>` this mod claims; no other enabled mod may claim the same one. |
 | `overrides` | no | Tags of the game's own content this mod replaces; claims like `collides`. Today only map squares, `map:m<x>_<y>`. |
 | `includes` | yes | `configs`, `hooks`, `cache`: which of the three folders the mod has. |
-| `requires` | no | What the server must offer: `sequence_format: "newer"` for sequences only the newer format holds. |
+| `requires` | no | What the server must offer: `sequence_format: "newer"`, which every mod with sequences needs (see [Sequences and the client](#sequences-and-the-client)). |
 
 Unknown fields are refused.
 
@@ -77,7 +77,8 @@ same everywhere. The server refuses to start, naming every reason at once, when:
 - a dependency is not installed, not enabled, or outside the version range asked for; or dependencies form a cycle;
 - two enabled mods claim the same tag (`collides` or `overrides`);
 - an enabled mod `requires` what the server does not offer. A mod that is not listed in `mods` but `requires`
-  something missing is left out with a line in the log instead.
+  something missing is left out with a line in the log instead;
+- a mod brings sequences (`cache/sequences`) without `"requires": { "sequence_format": "newer" }`.
 
 ## Keys and namespaces
 
@@ -183,10 +184,20 @@ cache group, the digest of each build to its version.
 
 ## Sequences and the client
 
-Mods' sequences are stored in the newer sequence format (OSRS's, with frame sounds and more than 255 frames). The
-server's config `sequenceFormat` decides what it builds: `'435'` (the default) keeps the 435 format every 435
-client reads, and leaves out a mod whose manifest `requires` the newer format; `'newer'` re-encodes all sequences in
-it, and turns away a client that cannot read it, telling the player to get the release client that does.
+Mods' sequences are stored in the newer sequence format (OSRS's, with frame sounds and more than 255 frames).
+
+Config group 12 is always the 435 cache's own sequences, byte for byte, so every 435 client can read every server's
+cache. The server's config `sequenceFormat` decides what else it serves:
+
+- `'435'` (the default): group 12 only. A mod with sequences is left out (it `requires` the newer format).
+- `'newer'`: also group 64, every sequence in the newer format, file id = sequence id: the 435's re-encoded (the
+  same sequences, losslessly) and each mod's at the number the registry gave it. A client that reads the newer
+  format takes group 64 in group 12's place when archive 2's reference table lists it; its presence is the marker.
+  Such a client says so when it logs in (feature bit 2), and the server turns away one that does not, telling the
+  player to get the release client that does.
+
+A mod's sequences go only into group 64, so a mod with any sequence needs `"requires": { "sequence_format": "newer"
+}`; the importer writes it whenever it imports one.
 
 ## Map squares
 

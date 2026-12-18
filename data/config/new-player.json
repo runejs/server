@@ -35,7 +35,7 @@
         { "item": 2428, "amount": 3 },
         { "item": 113, "amount": 3 },
         { "item": 2432, "amount": 3 },
-        { "item": "rs:swordfish", "amount": 20 },
+        { "item": "rs:swordfish", "amount": 21 },
         { "item": "rs:trout", "amount": 30 },
         { "item": "rs:cake", "amount": 5 },
         "rs:tinderbox",

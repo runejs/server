@@ -112,6 +112,19 @@ const readMod = (dir: string, folder: string, reasons: string[], remote: boolean
             );
         }
     }
+    // A mod's sequences go only into group 64, which a server serves only with the newer sequence format
+    const sequences = join(dir, 'cache', 'sequences');
+    if (
+        isDirectory(sequences) &&
+        readdirSync(sequences).some(name => name.endsWith('.dat')) &&
+        manifest.requires.sequence_format !== 'newer'
+    ) {
+        reasons.push(
+            `${folder} brings sequences (cache/sequences), which only a server with the newer sequence format serves: ` +
+                'add "requires": { "sequence_format": "newer" } to its mod.json',
+        );
+        return null;
+    }
     return { namespace: manifest.namespace, dir, manifest };
 };
 
