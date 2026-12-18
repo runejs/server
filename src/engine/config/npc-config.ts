@@ -457,7 +457,7 @@ export function translateNpcServerConfig(
  * Lays `over` on `under` for raw NPC configs: objects merge key by key, while a list in `over` replaces the one
  * beneath it, so an NPC's own drop table is not padded out by its preset's.
  */
-const mergeRaw = <T>(under: T, over: unknown): T =>
+export const mergeRaw = <T>(under: T, over: unknown): T =>
     _.mergeWith({}, under, over, (_under: unknown, overValue: unknown) => (Array.isArray(overValue) ? overValue : undefined));
 
 /**

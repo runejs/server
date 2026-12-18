@@ -160,3 +160,31 @@ describe('a wizard', () => {
         expect(Math.max(...hits)).toBeLessThanOrEqual(4);
     });
 });
+
+/**
+ * A later copy of a goblin (1769: the goblin re-dressed, the same name, level and skeleton), given its twin's fight
+ * by `npm run npcs:combat-twins`: it can be fought, as the goblin it copies.
+ */
+describe("a goblin's later copy", () => {
+    let scene: Scene;
+    let fight: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 147 });
+        scene.placePlayer({ at: AT, skills: { attack: 60, strength: 60, defence: 60, hitpoints: 99 } });
+        await scene.spawnNpc('rs:goblin:1769', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const goblin = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin')!;
+        await player.click(goblin.ref, 'Attack');
+        fight = (await time.advance(12)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is fought as the goblin it copies', () => {
+        expect(messages(fight)).not.toContain("You can't attack that.");
+        expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
+    });
+});

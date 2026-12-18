@@ -13901,7 +13901,52 @@
             "colours": [[25238, 5652], [5532, 10508], [6798, 5671], [8741, 1950]],
             "scale_x": 120,
             "scale_y": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 32,
+            "attack": 19,
+            "strength": 23,
+            "defence": 21
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 9,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 8,
+            "slash": 9,
+            "crush": 10,
+            "magic": 4,
+            "ranged": 9
+        },
+        "animations": {
+            "attack": 401,
+            "defend": 403,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 12,
+            "aggressive": true,
+            "aggression_radius": 5,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 2508,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:jail_guard:448": {
         "cache": {
@@ -13921,7 +13966,52 @@
             "colours": [[25238, 5652], [5532, 10508], [8741, 1950]],
             "scale_x": 130,
             "scale_y": 130
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 32,
+            "attack": 19,
+            "strength": 23,
+            "defence": 21
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 9,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 8,
+            "slash": 9,
+            "crush": 10,
+            "magic": 4,
+            "ranged": 9
+        },
+        "animations": {
+            "attack": 401,
+            "defend": 403,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 12,
+            "aggressive": true,
+            "aggression_radius": 5,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 2508,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:jail_guard:449": {
         "cache": {
@@ -13939,7 +14029,52 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[25238, 5652], [5532, 10508], [6798, 6854], [8741, 1950]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 32,
+            "attack": 19,
+            "strength": 23,
+            "defence": 21
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 9,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 8,
+            "slash": 9,
+            "crush": 10,
+            "magic": 4,
+            "ranged": 9
+        },
+        "animations": {
+            "attack": 401,
+            "defend": 403,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 12,
+            "aggressive": true,
+            "aggression_radius": 5,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 2508,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:gull:450": {
         "cache": {
