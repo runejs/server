@@ -181,6 +181,25 @@ const melee = (attack_type: 'stab' | 'slash' | 'crush' | 'magic', animation: num
  * The NPCs whose ranged or magic attacks the recordings show (research/NPC-ATTACKS.md, sections 2 and 3), by name.
  * Weights where an NPC has several are not in the recordings: equal, unless noted.
  */
+// Blamish snails: all three colours spit alike (the recording has all three)
+const BLAMISH_SNAIL: CapturedNpc = {
+    attacks: [
+        {
+            style: 'ranged',
+            attack_type: 'ranged',
+            animation: 1277,
+            attack_range: 7,
+            projectile: {
+                travel: 109,
+                profile: { start_height: 8, end_height: 31, delay: 20, slope: 10, length: 26, offset: 56, step: 10 },
+            },
+        },
+    ],
+    defend: 1278,
+    death: 1279,
+    sounds: { attack: 790 },
+};
+
 const CAPTURED: Record<string, CapturedNpc> = {
     // cap3276: fireballs 448 three ticks after 2656 (the 90 cycles of that wait are the delay), 2+8 per tile; launch
     // 447 on Jad; 157 on the player. The rock (2652): 451 on the player three ticks after, the hit five (34 of 34);
@@ -485,6 +504,54 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // r233 (about 135 attacks): bite 2985, tail 2986, and the iceball 2989 whose impact 502 lands at once (its
     // projectile carries an end before its start, so its flight is never drawn); 6 ticks for every style. Its icy
     // breath (2988) is left out: it wants the elemental shield's rules, which are not built
+    // Section 3f's second table (all ids ours). Blamish snails (r231, 366 spits): 1277 every 6 ticks, spitting the
+    // curse graphic (109; 32 -> 124, so 8 -> 31 here; start 20, angle 10, progress 56, 46 + 10 a tile), sound 790
+    'myre blamish snail': BLAMISH_SNAIL,
+    'ochre blamish snail': BLAMISH_SNAIL,
+    'bark blamish snail': BLAMISH_SNAIL,
+    // Broodoo victims (35 casts): Entangle's cast (710) with its glow (177 at 92), the bind's flight (178; 180 -> 0, so
+    // 45 -> 0; start 75, angle 16, progress 64, 46 + 10 a tile) and impact (181 at 124), sound 151, hit 1266. Which of
+    // the three drains what (OSRS's broodoo colours) is not written
+    'broodoo victim': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 710,
+                attack_range: 8,
+                projectile: {
+                    launch: 177,
+                    travel: 178,
+                    profile: { start_height: 45, end_height: 0, delay: 75, slope: 16, length: -29, offset: 64, step: 10 },
+                },
+                impact: 181,
+                impact_height: 124,
+            },
+        ],
+        sounds: { attack: 151, defend: 1266 },
+    },
+    // Giant snails: their spit (3724; 628 at 64 -> 64, so 16; start 30, angle 12, progress 75, 20 + 5 a tile; impact
+    // 629 at 64), sounds 790/789. Their melee 3723 is recorded too, but the wiki gives them ranged only and how often
+    // they bite is not known, so it is not written
+    'giant snail': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 3724,
+                attack_range: 7,
+                projectile: {
+                    travel: 628,
+                    profile: { start_height: 16, end_height: 16, delay: 30, slope: 12, length: -10, offset: 75, step: 5 },
+                },
+                impact: 629,
+                impact_height: 64,
+            },
+        ],
+        defend: 3726,
+        death: 3727,
+        sounds: { attack: 790, defend: 789 },
+    },
     // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
     // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
     // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile
@@ -494,7 +561,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
             melee('stab', 2954),
             { style: 'ranged', attack_type: 'ranged', animation: 2955, attack_range: 7, projectile: { launch: 493, travel: 494 } },
         ],
-        // GUESS: the imp's own block and death (imp_block, imp_death)
+        // The imp's block and death: on the champion's frame group (426), so they fit
         defend: 170,
         death: 172,
     },
@@ -511,10 +578,16 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 impact: 489,
             },
         ],
+        // The goblin's block and death, on the champion's frame group (421)
+        defend: 312,
+        death: 313,
         sounds: { attack: 470 },
     },
     'hobgoblin champion': {
         attacks: [{ style: 'ranged', attack_type: 'ranged', animation: 2959, attack_range: 7, projectile: { launch: 490, travel: 491 } }],
+        // The hobgoblin's block and death, on the champion's frame group (425)
+        defend: 165,
+        death: 167,
         sounds: { defend: 473 },
     },
     // Its club fits our model probably, not provably (its stand is the plain ghoul's); it keeps its distance if the
@@ -524,6 +597,9 @@ const CAPTURED: Record<string, CapturedNpc> = {
             melee('crush', 2967),
             { style: 'ranged', attack_type: 'ranged', animation: 2968, attack_range: 7, projectile: { launch: 495, travel: 496 } },
         ],
+        // The only block and death on its attacks' frame group (223) are the zombie champion's: a probable fit
+        defend: 2926,
+        death: 2925,
         sounds: { attack: 441 },
     },
     // Remodelled before our build (29 Aug 2006): the updated demon's sequences, not the champions_lesserdemon_* made for

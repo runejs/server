@@ -211,6 +211,10 @@ describe.each([
     ['a gorak', 'rs:gorak', 4300, 99],
     ['an icefiend', 'rs:icefiend', 1582, 99, 'Icefiend'],
     ['a battle tortoise', 'rs:tortoise', 3954, 99, 'Tortoise'],
+    // Section 3f's second table; defence 1, so a spit or a bind lands within the turns watched
+    ['a blamish snail', 'rs:myre_blamish_snail', 1277, 1, 'Myre Blamish Snail'],
+    ['a broodoo victim', 'rs:broodoo_victim:2499', 710, 1, 'Broodoo victim'],
+    ['a giant snail', 'rs:giant_snail', 3724, 1, 'Giant snail'],
 ])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];

@@ -984,7 +984,10 @@
             "crush": 0,
             "magic": 0
         },
-        "animations": {},
+        "animations": {
+            "defend": 2926,
+            "death": 2925
+        },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
@@ -1050,7 +1053,10 @@
             "crush": 0,
             "magic": 0
         },
-        "animations": {},
+        "animations": {
+            "defend": 312,
+            "death": 313
+        },
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -1108,7 +1114,10 @@
             "crush": 0,
             "magic": 0
         },
-        "animations": {},
+        "animations": {
+            "defend": 165,
+            "death": 167
+        },
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
