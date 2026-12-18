@@ -2356,6 +2356,7 @@
         }
     },
     "rs:adam_platebody_t": {
+        "extends": "rs:adam_platebody_base",
         "cache": {
             "name": "Adam platebody (t)",
             "value": 12800,
@@ -2402,6 +2403,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant platebody with trim.",
+        "tradable": true,
+        "weight": 11.339,
+        "metadata": {
+            "wikiId": "Adamant_platebody_(t)"
         }
     },
     "rs:adam_platelegs_t": {
@@ -2578,6 +2585,7 @@
         }
     },
     "rs:adam_platebody_g": {
+        "extends": "rs:adam_platebody_base",
         "cache": {
             "name": "Adam platebody (g)",
             "value": 12800,
@@ -2624,6 +2632,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Adamant platebody with gold trim.",
+        "tradable": true,
+        "weight": 11.339,
+        "metadata": {
+            "wikiId": "Adamant_platebody_(g)"
         }
     },
     "rs:adam_platelegs_g": {

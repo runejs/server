@@ -1,4 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import * as table from '../../../../data/config/combat-spells.json';
@@ -39,6 +40,10 @@ export interface CombatSpell {
     staff?: { items: string[]; message: string };
     // Only the undead can be struck by it (Crumble Undead)
     undeadOnly?: boolean;
+    // Cast on other players only, never on an NPC (Tele Block)
+    playersOnly?: boolean;
+    // A landed cast blocks the target's teleports (teleblock.ts)
+    teleblock?: boolean;
     // An Ancient burst or barrage: in a multi-way area it strikes everything within a tile of the target too
     area?: boolean;
     // The poison severity a hit leaves (Smoke spells)
@@ -134,16 +139,67 @@ export const canCast = (player: Player, spell: CombatSpell): boolean => {
             return false;
         }
     }
+    for (const rule of castRules.values()) {
+        const refusal = rule(player, spell);
+        if (refusal) {
+            refusal.forEach(line => player.sendMessage(line));
+            return false;
+        }
+    }
     return true;
+};
+
+/**
+ * Content's own rule on casting a spell, after its level, staff and runes: the lines that refuse it, or undefined to
+ * let it be (the Mage Arena's god spells, cast outside the arena before they are learned).
+ */
+export type CastRule = (player: Player, spell: CombatSpell) => string[] | undefined;
+
+/** What content does when a combat spell is cast, its runes spent (the Mage Arena counts its god spells' casts). */
+export type CastListener = (player: Player, spell: CombatSpell, target: Actor) => void;
+
+const castRules = new Map<string, CastRule>();
+const castListeners = new Map<string, CastListener>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setCastRule = (name: string, rule: CastRule): void => {
+    castRules.set(name, rule);
+};
+
+/** Sets the listener kept under this name, replacing any earlier one of that name. */
+export const onSpellCast = (name: string, listener: CastListener): void => {
+    castListeners.set(name, listener);
+};
+
+/** Tells every listener the spell was cast. */
+export const spellCast = (player: Player, spell: CombatSpell, target: Actor): void => {
+    for (const listener of castListeners.values()) {
+        listener(player, spell, target);
+    }
 };
 
 /**
  * The most the spell can hit for this caster.
  */
-export const spellMaxHit = (caster: Player, spell: CombatSpell): number =>
-    spell.maxHitFromLevel
+export const spellMaxHit = (caster: Player, spell: CombatSpell): number => {
+    const base = spell.maxHitFromLevel
         ? spell.maxHitFromLevel.base + Math.floor(caster.skills.magic.level / spell.maxHitFromLevel.divisor)
         : (spell.maxHit ?? 0);
+    return [...maxHitModifiers.values()].reduce((maxHit, modify) => modify(caster, spell, maxHit), base);
+};
+
+/**
+ * Content's own change to a spell's max hit for this caster (Charge, which takes the god spells half again higher in
+ * their god's cape and staff).
+ */
+export type MaxHitModifier = (caster: Player, spell: CombatSpell, maxHit: number) => number;
+
+const maxHitModifiers = new Map<string, MaxHitModifier>();
+
+/** Sets the modifier kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setMaxHitModifier = (name: string, modifier: MaxHitModifier): void => {
+    maxHitModifiers.set(name, modifier);
+};
 
 /**
  * Whether the spell does damage, and so shows a splat.

@@ -1,0 +1,13 @@
+{
+    "rs:mage_arena_staffs": {
+        "name": "Mage Arena Staffs.",
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0,
+        "rate_modifier": 0.02,
+        "stock": [
+            { "itemKey": "rs:saradomin_staff", "amount": 5, "restock": 100 },
+            { "itemKey": "rs:guthix_staff", "amount": 5, "restock": 100 },
+            { "itemKey": "rs:zamorak_staff", "amount": 5, "restock": 100 }
+        ]
+    }
+}

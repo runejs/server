@@ -11,6 +11,8 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import type { TravelLocation } from '@engine/world/config/travel-locations';
 import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
+import { wildernessLevel } from '@plugins/combat/core/areas';
+import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
 import { serverConfig } from '@server/game/game-server';
 
@@ -242,6 +244,23 @@ const alreadyTeleporting = 'You are already teleporting.';
 const homeTeleporting = new WeakSet<Player>();
 
 /**
+ * The deepest Wilderness level a teleport spell is cast from (2004scape's teleport.rs2, as the game had it).
+ */
+const SPELL_TELEPORT_WILDERNESS_LIMIT = 20;
+
+/**
+ * Whether the player stands too deep in the Wilderness to teleport by spell, telling them so in the game's words.
+ */
+const tooDeepInTheWilderness = (player: Player): boolean => {
+    if (wildernessLevel(player.position) <= SPELL_TELEPORT_WILDERNESS_LIMIT) {
+        return false;
+    }
+    player.sendMessage('A mysterious force blocks your teleport spell!');
+    player.sendMessage("You can't use this teleport after level 20 wilderness.");
+    return true;
+};
+
+/**
  * Whether an encounter keeps the player from going to a tile, telling them so when it does.
  */
 const heldHere = (player: Player, destination: Position): boolean => {
@@ -256,7 +275,7 @@ const heldHere = (player: Player, destination: Position): boolean => {
  * Casts the home teleport spell (not their player owned home).
  */
 const homeTeleport = async (player: Player): Promise<void> => {
-    if (heldHere(player, TeleportLocations[Teleports.Home])) {
+    if (teleportBlocked(player) || tooDeepInTheWilderness(player) || heldHere(player, TeleportLocations[Teleports.Home])) {
         return;
     }
     if (homeTeleporting.has(player)) {
@@ -293,6 +312,10 @@ const homeTeleport = async (player: Player): Promise<void> => {
  * Casts a teleport spell: the runes go, the player is held for the cast, then arrives with the experience.
  */
 const castTeleport = async (player: Player, spell: Teleports): Promise<void> => {
+    // A Tele Block, or the deep Wilderness, stops the spell before the runes go
+    if (teleportBlocked(player) || tooDeepInTheWilderness(player)) {
+        return;
+    }
     if (player.delayManager.isDelayed()) {
         player.sendMessage(alreadyTeleporting);
         return;

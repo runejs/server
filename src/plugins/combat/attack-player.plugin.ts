@@ -3,6 +3,8 @@ import type { playerInitActionHandler } from '@engine/action/pipe/player-init.ac
 import type { playerInteractionActionHandler } from '@engine/action/pipe/player-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
+import { attackRefused } from './core/attack-rules';
+import { isAutocasting } from './core/autocast';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
 import { canAttackPlayer, pvpStrategy } from './core/pvp';
@@ -12,7 +14,7 @@ import { restoreSkull } from './core/skull';
  * The Attack option on another player, which the client offers everywhere: a fight under the Wilderness rules.
  */
 const attack: playerInteractionActionHandler = ({ player, otherPlayer }) => {
-    if (!canAttackPlayer(player, otherPlayer)) {
+    if (attackRefused(player, otherPlayer, isAutocasting(player) ? 'magic' : 'other') || !canAttackPlayer(player, otherPlayer)) {
         return;
     }
     startCombat(player, otherPlayer, pvpStrategy(player, otherPlayer));
@@ -27,7 +29,7 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     if (!attacker || !player.settings.autoRetaliateEnabled || player.interaction.active || isDying(player) || isDying(attacker)) {
         return;
     }
-    if (!canAttackPlayer(player, attacker)) {
+    if (attackRefused(player, attacker, isAutocasting(player) ? 'magic' : 'other', true) || !canAttackPlayer(player, attacker)) {
         return;
     }
     const state = combatStateOf(player);

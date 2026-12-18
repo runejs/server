@@ -90,6 +90,13 @@ export interface MenuRow {
     actionType: number;
 }
 
+export interface ScrollResult {
+    /** Each scrollable layer moved, with its new position. */
+    scrolled: Array<{ layer: string; scrollY: number; scrollableHeight: number; height: number }>;
+    /** The widget as `interfaces()` reports it, after scrolling. */
+    widget: WidgetView;
+}
+
 export interface Menu {
     screen: Position;
     /**
@@ -346,6 +353,23 @@ export class PlayerChannel {
      */
     public click(entity: string, option?: string): Promise<Click> {
         return this.client.call<Click>('click', option === undefined ? { entity } : { entity, option });
+    }
+
+    /**
+     * Scrolls as the client's own scroll bar does. Given `to`, `entity` must be a scrollable layer and is scrolled
+     * there (clamped). Without it, every scrollable layer around the widget is scrolled just far enough that the
+     * widget is wholly in view: a spell below the fold of the spellbook, a line far down a long interface.
+     */
+    public scroll(entity: string, to?: number): Promise<ScrollResult> {
+        return this.client.call<ScrollResult>('scroll', to === undefined ? { entity } : { entity, to });
+    }
+
+    /**
+     * The menu the client offers with the mouse at a screen position, whatever is under it: for finding where
+     * something can be clicked when pointing at it by its place fails.
+     */
+    public menuAt(x: number, y: number): Promise<Menu> {
+        return this.client.call<Menu>('menu_at', { x, y });
     }
 
     /**

@@ -9,6 +9,7 @@ import type { UpdateFlags } from '@engine/world/actor/update-flags';
 import { isPlayer } from '@engine/world/actor/util';
 import type { Player } from '../player';
 import { SyncTask, appendMovement, registerNewActors, syncTrackedActors } from './actor-sync';
+import { putHit } from './hit-block';
 import { stanceAnimations } from './stance';
 
 /**
@@ -154,11 +155,7 @@ export class PlayerSyncTask extends SyncTask<void> {
         }
 
         if (updateFlags.damage !== null) {
-            const damage = updateFlags.damage;
-            updateMaskData.put(damage.damageDealt);
-            updateMaskData.put(damage.damageType.valueOf());
-            updateMaskData.put(damage.remainingHitpoints);
-            updateMaskData.put(damage.maxHitpoints);
+            putHit(updateMaskData, updateFlags.damage);
         }
 
         if (updateFlags.facePosition) {
@@ -202,11 +199,7 @@ export class PlayerSyncTask extends SyncTask<void> {
 
         // The client reads the second hit after the faced actor and before chat
         if (updateFlags.secondaryDamage !== null) {
-            const damage = updateFlags.secondaryDamage;
-            updateMaskData.put(damage.damageDealt);
-            updateMaskData.put(damage.damageType.valueOf());
-            updateMaskData.put(damage.remainingHitpoints);
-            updateMaskData.put(damage.maxHitpoints);
+            putHit(updateMaskData, updateFlags.secondaryDamage);
         }
 
         // Then the exact move, its tiles in the viewer's loaded region

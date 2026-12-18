@@ -74,3 +74,33 @@ describe("a player's attack and block animations", () => {
         expect(seen.defender).not.toContain(1156);
     });
 });
+
+/**
+ * A plain staff fights with the staff's own pummel and block (414, 415), as 2004scape has it, not the elemental
+ * staves' (419, 420), whose preset it shares.
+ */
+describe('a plain staff in a fight', () => {
+    const STAFF = 1379;
+    let scene: Scene;
+    let seen: number[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 82 });
+        scene.placePlayer({ at: PLAYER, skills: { attack: 1, strength: 1, defence: 1, hitpoints: 99 }, equipment: { main_hand: STAFF } });
+        await scene.spawnNpc('rs:black_knight_aggressive', KNIGHT, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const knight = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Black Knight')!;
+        await player.click(knight.ref, 'Attack');
+        seen = animationsOf((await time.advance(WATCH_TICKS)).observations);
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it("pummels and blocks with the staff's own animations", () => {
+        expect(seen).toEqual(expect.arrayContaining([414, 415]));
+        expect(seen).not.toContain(419);
+        expect(seen).not.toContain(420);
+    });
+});

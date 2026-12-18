@@ -14,15 +14,14 @@ cpSync('data/quests/dynamic', canon, { recursive: true });
 process.env.RUNEJS_DYNAMIC_QUESTS = canon;
 
 /**
- * An item the configs never made wearable, made wearable on a running server: a top with worn models and a Wear option
+ * An item the configs never made wearable, made wearable on a running server: an item with worn models and a Wear option
  * in its cache but no equipment (found, not named, so a later fill cannot take it away). `item_edit` gives it a slot
  * and stats, and the player holding it puts it on without a restart, with its bonuses.
  */
 describe('an item made wearable live', () => {
     const WEARABLE = {
         equipment_data: {
-            equipment_slot: 'torso',
-            equipment_type: 'full_top',
+            equipment_slot: 'legs',
             requirements: { skills: { defence: 1 } },
             offensive_bonuses: { stab: 0, slash: 0, crush: 0, magic: 0, ranged: 0 },
             defensive_bonuses: { stab: 0, slash: 0, crush: 0, magic: 4, ranged: 0 },
@@ -30,7 +29,7 @@ describe('an item made wearable live', () => {
         },
     };
 
-    let top: ItemDetails;
+    let item: ItemDetails;
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -44,27 +43,27 @@ describe('an item made wearable live', () => {
     const wear = async () => {
         await player.click('item:0', 'Wear');
         await time.advance(2);
-        return self().getEquippedItem('torso')?.itemId;
+        return self().getEquippedItem('legs')?.itemId;
     };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 91 });
-        top = Object.values(itemMap).find(
-            item =>
-                !item.equipmentData?.equipmentSlot &&
-                !item.stackable &&
-                !item.key.endsWith(':noted') &&
-                item.inventoryOptions?.includes('Wear') &&
-                item.definition.model3d.maleModels[1] >= 0,
+        item = Object.values(itemMap).find(
+            each =>
+                !each.equipmentData?.equipmentSlot &&
+                !each.stackable &&
+                !each.key.endsWith(':noted') &&
+                each.inventoryOptions?.includes('Wear') &&
+                each.definition.model3d.maleModels[0] >= 0,
         )!;
-        scene.placePlayer({ inventory: [top.gameId] });
+        scene.placePlayer({ inventory: [item.gameId] });
         ({ player, time } = await scene.begin());
         await player.openTab(3);
         await time.advance(2);
 
         wornBefore = await wear();
 
-        editResult = (await handleAdminRequest({ op: 'item_edit', key: top.key, edit: WEARABLE })) as typeof editResult;
+        editResult = (await handleAdminRequest({ op: 'item_edit', key: item.key, edit: WEARABLE })) as typeof editResult;
         await time.advance(2);
 
         wornAfter = await wear();
@@ -83,16 +82,16 @@ describe('an item made wearable live', () => {
 
     it('takes a first slot and stats through item_edit', () => {
         expect(editResult.errors).toEqual([]);
-        expect(editResult.changed).toContain(top.key);
+        expect(editResult.changed).toContain(item.key);
     });
 
     it('is worn at once, with its bonuses, and no restart', () => {
-        expect(wornAfter).toBe(top.gameId);
+        expect(wornAfter).toBe(item.gameId);
         expect(prayerBonus).toBe(4);
         expect(magicDefence).toBe(4);
     });
 
     it('is kept beside the canon', () => {
-        expect(JSON.parse(readFileSync(join(canon, 'item-edits.json'), 'utf8'))[top.key]).toEqual(WEARABLE);
+        expect(JSON.parse(readFileSync(join(canon, 'item-edits.json'), 'utf8'))[item.key]).toEqual(WEARABLE);
     });
 });
