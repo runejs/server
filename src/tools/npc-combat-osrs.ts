@@ -176,9 +176,9 @@ const melee = (attack_type: 'stab' | 'slash' | 'crush', animation: number): Capt
  */
 const CAPTURED: Record<string, CapturedNpc> = {
     // cap3276: fireballs 448 three ticks after 2656 (the 90 cycles of that wait are the delay), 2+8 per tile; launch
-    // 447 on Jad; 157 on the player. The rock (2652, 451 on the player) has no projectile and its landing was not
-    // measured: it lands as any NPC's shot does. Melee 2655 only beside him. The 449/450 follow-up balls are not
-    // drawn.
+    // 447 on Jad; 157 on the player. The rock (2652): 451 on the player three ticks after, the hit five (34 of 34);
+    // here both at five, since a shot's impact and hit land together and the hit's tick is the one a prayer must
+    // meet. Melee 2655 only beside him. The 449/450 follow-up balls are not drawn.
     'tztok-jad': {
         attacks: [
             {
@@ -203,7 +203,15 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 impact: 157,
                 impact_height: 0,
             },
-            { style: 'ranged', attack_type: 'ranged', animation: 2652, attack_range: 10, impact: 451, impact_height: 0 },
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2652,
+                attack_range: 10,
+                projectile: { profile: { start_height: 0, end_height: 0, delay: 150, slope: 0, length: 0, offset: 0, step: 0 } },
+                impact: 451,
+                impact_height: 92,
+            },
             melee('stab', 2655),
         ],
         defend: 2653,
@@ -248,11 +256,10 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 2630,
     },
     // cap3276, cap3275: Fire Wave, Curse and Confuse with the staff casts; the book's own graphics and flight (our
-    // spell profile is the recorded one exactly). Fire Wave four times as often as each curse: a guess, the
-    // recordings counting too few curses to weigh
+    // spell profile is the recorded one exactly). Of 52 recorded casts: Fire Wave 43, Curse 5, Confuse 4
     'ahrim the blighted': {
         attacks: [
-            { style: 'magic', attack_type: 'magic', animation: 1167, spell: 'rs:fire_wave', weight: 4, attack_range: 10 },
+            { style: 'magic', attack_type: 'magic', animation: 1167, spell: 'rs:fire_wave', weight: 8, attack_range: 10 },
             { style: 'magic', attack_type: 'magic', animation: 1165, spell: 'rs:curse', attack_range: 10 },
             { style: 'magic', attack_type: 'magic', animation: 1163, spell: 'rs:confuse', attack_range: 10 },
         ],
