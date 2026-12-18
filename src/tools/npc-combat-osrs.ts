@@ -131,6 +131,8 @@ export interface OsrsImportReport {
     ambiguous: string[];
     notMelee: string[];
     noAnimations: string[];
+    // A name and level that matched several of our NPCs with different models: area variants, given one fight
+    variantModels: string[];
 }
 
 export interface OsrsImportPaths {
@@ -223,7 +225,17 @@ export const importOsrsCombat = (
         const name = row.name.toLowerCase();
         byName.set(name, [...(byName.get(name) ?? []), row]);
     }
-    const report: OsrsImportReport = { written: [], handWritten: [], unmatched: [], ambiguous: [], notMelee: [], noAnimations: [] };
+    const report: OsrsImportReport = {
+        written: [],
+        handWritten: [],
+        unmatched: [],
+        ambiguous: [],
+        notMelee: [],
+        noAnimations: [],
+        variantModels: [],
+    };
+    // The NPCs each name and level gave its fight to, with their models
+    const matched = new Map<string, { key: string; models: string }[]>();
 
     const combatFor = (key: string, entry: Record<string, unknown>, file: string): Record<string, unknown> | null => {
         const cache = entry.cache as
@@ -272,6 +284,8 @@ export const importOsrsCombat = (
         const attributes = (row.attribute ?? []).map(attribute => attribute.toLowerCase());
         const aggressive = (row.is_aggressive ?? '').toLowerCase().startsWith('yes');
         report.written.push(key);
+        const match = `${cache.name} ${cache.combat_level}`;
+        matched.set(match, [...(matched.get(match) ?? []), { key, models: JSON.stringify((cache as { models?: number[] }).models ?? []) }]);
         return prune({
             killable: true,
             respawn_time: row.respawn_time,
@@ -332,6 +346,11 @@ export const importOsrsCombat = (
         }
         if (changed && options.write) {
             writeFileSync(file, `${JSON.stringify(entries, null, 4)}\n`);
+        }
+    }
+    for (const [match, npcs] of matched) {
+        if (new Set(npcs.map(npc => npc.models)).size > 1) {
+            report.variantModels.push(`${match}: ${npcs.map(npc => npc.key).join(', ')}`);
         }
     }
     return report;

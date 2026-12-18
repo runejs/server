@@ -86,6 +86,20 @@ describe('npcs:combat-osrs', () => {
         });
     });
 
+    it('lists a name and level that gave one fight to NPCs with different models', () => {
+        const file = join(dir, 'npcs', 'imported', 'a.json');
+        const entries = JSON.parse(readFileSync(file, 'utf8'));
+        entries['rs:ice_troll'].cache.models = [1, 2];
+        entries['rs:ice_troll:2'] = { cache: { ...entries['rs:ice_troll'].cache, models: [3] } };
+        writeFileSync(file, JSON.stringify(entries));
+        const ids = JSON.parse(readFileSync(join(dir, 'npc-registry.json'), 'utf8'));
+        ids.ids['rs:ice_troll:2'] = 15;
+        writeFileSync(join(dir, 'npc-registry.json'), JSON.stringify(ids));
+        expect(importOsrsCombat(paths(), monsters, { write: false, hand: false }).variantModels).toEqual([
+            'Ice troll 124: rs:ice_troll, rs:ice_troll:2',
+        ]);
+    });
+
     it("gives a human with no kin 2004scape's human defaults", () => {
         importOsrsCombat(paths(), monsters, { write: true, hand: false });
         const guard = written()['rs:guard'];
