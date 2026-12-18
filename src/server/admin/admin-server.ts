@@ -1,13 +1,17 @@
 import { type Server, type Socket, createServer } from 'net';
 import { createInterface } from 'readline';
 import { unhandledActions } from '@engine/action/unhandled';
+import { findNpc } from '@engine/config/config-handler';
 
 import { activeWorld } from '@engine/world';
+import { npcSizeOf } from '@engine/world/actor/npc';
 import { type Player, Rights } from '@engine/world/actor/player/player';
 import { playerExists, saveDirectory } from '@engine/world/actor/player/player-data';
 import type { SkillName } from '@engine/world/actor/skills';
 import type { Direction } from '@engine/world/direction';
 import type { Item } from '@engine/world/items/item';
+import { areaContains } from '@engine/world/map/area';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { type PlayerPlacement, writePlacedSave } from '@harness/save';
 import { playerTruth } from '@harness/truth';
@@ -24,6 +28,10 @@ import type { LandscapeObject } from '@runejs/filestore';
  *
  * `ensure_account` writes a placed save for a name that has none, so a harness can log in as a fresh account
  * without meeting the character-design screen; an existing account is left exactly as it is.
+ *
+ * `spawn_npc` and `teleport` take an optional `instance`, a world instance's id (a player's private copy of a place,
+ * from the `instance_create` op): the NPC lives only there, and the player is moved within their own copy. `spawn_npc`
+ * refuses a tile the NPC could not stand on (a tree, a wall's loc, water) for every tile of its size, unless `force`.
  */
 
 export interface AdminRequest {
@@ -36,14 +44,14 @@ type Tile = { x: number; y: number; level?: number };
 
 const position = (at: Tile): Position => new Position(at.x, at.y, at.level ?? 0);
 
-const requireUsername = (username: unknown): string => {
+export const requireUsername = (username: unknown): string => {
     if (typeof username !== 'string' || username.trim().length === 0) {
         throw new Error('username is required');
     }
     return username;
 };
 
-const requirePlayer = (username: unknown): Player => {
+export const requirePlayer = (username: unknown): Player => {
     const player = activeWorld.findPlayer(requireUsername(username));
     if (!player) {
         throw new Error(`No player named ${username} is online`);
@@ -51,7 +59,7 @@ const requirePlayer = (username: unknown): Player => {
     return player;
 };
 
-const requireTile = (at: unknown): Tile => {
+export const requireTile = (at: unknown): Tile => {
     const tile = at as Tile | undefined;
     if (!tile || typeof tile.x !== 'number' || typeof tile.y !== 'number') {
         throw new Error('at must be { x, y, level? }');
@@ -87,12 +95,24 @@ export const handleAdminRequest = async (request: AdminRequest): Promise<unknown
         case 'truth':
             return playerTruth(requirePlayer(request.username));
         case 'spawn_npc': {
+            const at = position(requireTile(request.at));
+            const instance = activeWorld.resolveInstance(typeof request.instance === 'string' ? request.instance : null);
+            const details = findNpc(request.npc as string | number);
+            const size = npcSizeOf(details, details.gameId);
+            if (request.force !== true && !canStandAt(instance, at, size)) {
+                throw new Error(
+                    `${details.key} (${size} tiles across) cannot stand at ${at.x},${at.y},${at.level}: something solid or ` +
+                        'unwalkable is there. Pick a clear tile, or force: true to spawn it anyway',
+                );
+            }
             const npc = await activeWorld.spawnNpc(
                 request.npc as string | number,
-                position(requireTile(request.at)),
+                at,
                 ((request.face as string | undefined) ?? 'SOUTH') as Direction,
+                0,
+                instance,
             );
-            return { index: npc.worldIndex, id: npc.id, key: npc.key };
+            return { index: npc.worldIndex, id: npc.id, key: npc.key, instance: instance.instanceId };
         }
         case 'spawn_object': {
             const at = requireTile(request.at);
@@ -141,7 +161,20 @@ export const handleAdminRequest = async (request: AdminRequest): Promise<unknown
         }
         case 'teleport': {
             const player = requirePlayer(request.username);
-            player.teleport(position(requireTile(request.at)));
+            const at = position(requireTile(request.at));
+            if (request.instance === undefined) {
+                player.teleport(at);
+            } else {
+                // Within the player's own private copy: the copy's own teleport, which does not close it
+                const arena = player.arena;
+                if (!arena?.open || arena.instance.instanceId !== request.instance) {
+                    throw new Error(`${player.username} is not in instance ${String(request.instance)}`);
+                }
+                if (!areaContains(arena.bounds, at)) {
+                    throw new Error(`${at.x},${at.y},${at.level} is outside instance ${String(request.instance)}`);
+                }
+                player.teleport(at, true, true);
+            }
             return playerTruth(player).player.position;
         }
         case 'message': {
