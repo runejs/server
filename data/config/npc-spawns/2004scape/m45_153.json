@@ -63,6 +63,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2892,
+        "spawn_y": 9799,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:spider",
         "spawn_x": 2893,
         "spawn_y": 9828,
@@ -112,6 +119,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2904,
+        "spawn_y": 9796,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:blue_dragon",
         "spawn_x": 2904,
         "spawn_y": 9802,
@@ -147,6 +161,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2909,
+        "spawn_y": 9806,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:giant_bat",
         "spawn_x": 2909,
         "spawn_y": 9837,
@@ -158,6 +179,20 @@
         "spawn_x": 2909,
         "spawn_y": 9848,
         "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2911,
+        "spawn_y": 9797,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2911,
+        "spawn_y": 9808,
+        "movement_radius": 4,
         "face": "SOUTH"
     },
     {
@@ -186,6 +221,13 @@
         "spawn_x": 2915,
         "spawn_y": 9851,
         "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2917,
+        "spawn_y": 9801,
+        "movement_radius": 4,
         "face": "SOUTH"
     },
     {

@@ -98,6 +98,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 3230,
+        "spawn_y": 3500,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:imp",
         "spawn_x": 3234,
         "spawn_y": 3506,

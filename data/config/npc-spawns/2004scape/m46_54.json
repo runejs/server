@@ -154,6 +154,34 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:black_bear",
+        "spawn_x": 2966,
+        "spawn_y": 3466,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 2967,
+        "spawn_y": 3480,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 2973,
+        "spawn_y": 3482,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 2979,
+        "spawn_y": 3501,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:man",
         "spawn_x": 3007,
         "spawn_y": 3458,

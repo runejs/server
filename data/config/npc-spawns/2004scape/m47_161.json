@@ -112,6 +112,48 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3042,
+        "spawn_y": 10317,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3044,
+        "spawn_y": 10306,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3045,
+        "spawn_y": 10308,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3045,
+        "spawn_y": 10311,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3045,
+        "spawn_y": 10321,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3046,
+        "spawn_y": 10315,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:fire_giant",
         "spawn_x": 3046,
         "spawn_y": 10341,

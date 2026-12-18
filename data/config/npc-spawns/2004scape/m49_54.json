@@ -7,6 +7,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:black_bear",
+        "spawn_x": 3146,
+        "spawn_y": 3508,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:giant_spider",
         "spawn_x": 3148,
         "spawn_y": 3478,
@@ -18,6 +25,13 @@
         "spawn_x": 3149,
         "spawn_y": 3482,
         "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 3160,
+        "spawn_y": 3512,
+        "movement_radius": 8,
         "face": "SOUTH"
     },
     {

@@ -21,6 +21,27 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2895,
+        "spawn_y": 9765,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2895,
+        "spawn_y": 9769,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2900,
+        "spawn_y": 9763,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:chaos_dwarf",
         "spawn_x": 2915,
         "spawn_y": 9760,

@@ -91,6 +91,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:black_bear",
+        "spawn_x": 2606,
+        "spawn_y": 3008,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dwarf",
         "spawn_x": 2608,
         "spawn_y": 3061,

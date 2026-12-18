@@ -7,6 +7,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:black_bear",
+        "spawn_x": 2501,
+        "spawn_y": 3159,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:rat",
         "spawn_x": 2502,
         "spawn_y": 3184,
@@ -39,6 +46,13 @@
         "spawn_x": 2506,
         "spawn_y": 3190,
         "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2507,
+        "spawn_y": 3149,
+        "movement_radius": 3,
         "face": "SOUTH"
     },
     {
@@ -298,6 +312,20 @@
         "spawn_x": 2544,
         "spawn_y": 3191,
         "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2545,
+        "spawn_y": 3144,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2548,
+        "spawn_y": 3147,
+        "movement_radius": 3,
         "face": "SOUTH"
     },
     {

@@ -63,6 +63,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:black_bear",
+        "spawn_x": 3296,
+        "spawn_y": 3347,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:goblin_with_spear",
         "spawn_x": 3311,
         "spawn_y": 3375,

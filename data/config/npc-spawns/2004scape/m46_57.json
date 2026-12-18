@@ -154,6 +154,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2988,
+        "spawn_y": 3671,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:spider",
         "spawn_x": 2988,
         "spawn_y": 3679,
@@ -228,6 +235,13 @@
         "spawn_x": 3000,
         "spawn_y": 3703,
         "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 3001,
+        "spawn_y": 3674,
+        "movement_radius": 13,
         "face": "SOUTH"
     }
 ]
