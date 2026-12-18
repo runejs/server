@@ -357,9 +357,9 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
         },
 
         ended: (): void => {
-            // Back to whatever the NPC was doing: wandering, if its spawn lets it, unless it is running
-            if (npc.movementRadius > 0 && !isRetreating(npc)) {
-                npc.initiateRandomMovement();
+            // Back to whatever the NPC was doing (wandering, or walking home), unless it is running
+            if (!isRetreating(npc)) {
+                npc.resumeWandering();
             }
         },
     };

@@ -66,8 +66,6 @@ export const standDown = (npc: Npc, player: Player, options: { as?: string } = {
     state.maxHitpoints = state.hitpointsBeforeTurn ?? state.maxHitpoints ?? npc.skills.hitpoints.level;
     delete state.hitpointsBeforeTurn;
     setHitpoints(npc, maxHitpointsOf(npc));
-    // Back to wandering only where its spawn lets it, as the fight loop's own end has it
-    if (npc.movementRadius > 0) {
-        npc.initiateRandomMovement();
-    }
+    // Back to wandering, or home, as the fight loop's own end has it
+    npc.resumeWandering();
 };

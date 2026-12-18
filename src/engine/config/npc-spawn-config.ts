@@ -23,6 +23,12 @@ export class NpcSpawn {
     public respawns: boolean;
     /** Where the game first spawned the NPC, and how far it wandered, before content gave it a new home. */
     public original?: { position: Position; movementRadius: number };
+    /**
+     * Whether a script placed the NPC (world.spawnNpc: bosses, quests, cutscenes) or content has claimed it (a
+     * dynamic quest's cast): such an NPC stays where it is put, and one with no wander radius never walks back to
+     * its spawn by itself after a fight, as the game's own NPCs do.
+     */
+    public scripted = false;
 
     public constructor(
         npcKey: string,
