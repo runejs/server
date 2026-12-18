@@ -12,9 +12,9 @@ import type { ObjectInteractionAction, objectInteractionActionHandler } from '@e
 const DUNGEON_OFFSET_Y = 6400;
 
 /** Down into a dungeon: 1754, and 1759 (Taverley's among them). */
-const DOWN_LADDERS = [1754, 1759];
+const DOWN_LADDERS = ['rs:object/1754', 'rs:object/1759'];
 /** Up out of one: 1755, and 1757. */
-const UP_LADDERS = [1755, 1757];
+const UP_LADDERS = ['rs:object/1755', 'rs:object/1757'];
 
 /** human_reachforladder going up, human_pickupfloor going down (2004Scape's ~climb_ladder; OSRS's 828 and 827). */
 const CLIMB_UP_ANIMATION = 828;
