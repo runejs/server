@@ -69,13 +69,15 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'dq_frontiers',
         {
             description:
-                "Lists frontiers, optionally for one player or in one status: queued, claimed, staged, deferred, or ruling (waiting on the keeper's decision about another player's staged beat that answers it).",
+                "Lists frontiers, optionally for one player or in one status: queued, claimed, staged, deferred, or ruling (waiting on the keeper's decision about another player's staged beat that answers it). Only those of quests loaded now; parked: true lists instead those of quests a reload dropped, which wait out of every queue until their quest loads again.",
             inputSchema: {
                 player: z.string().optional(),
                 status: z.enum(['queued', 'claimed', 'staged', 'deferred', 'ruling']).optional(),
+                parked: z.boolean().optional(),
             },
         },
-        ({ player, status }) => call('dq_frontiers', { ...(player ? { player } : {}), ...(status ? { status } : {}) }),
+        ({ player, status, parked }) =>
+            call('dq_frontiers', { ...(player ? { player } : {}), ...(status ? { status } : {}), ...(parked ? { parked } : {}) }),
     );
 
     server.registerTool(

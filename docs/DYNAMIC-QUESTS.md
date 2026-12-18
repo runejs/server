@@ -530,7 +530,8 @@ for a trigger, the act and flags). The same frontier reached twice by one player
 
 `dq_next` claims the most urgent queued frontier, for one player or any: a waiting player before a prefetch, then
 the oldest. Claims and deferrals whose time is up are queued again whenever the queue is read, so `dq_next` and the
-director (which wakes on queued frontiers) see them.
+director (which wakes on queued frontiers) see them. A frontier of a quest not in canon now (dropped at a reload) is
+parked: kept, but in no list or queue but `dq_frontiers` with `parked`, until the quest loads again.
 
 ### Deferrals
 
@@ -658,7 +659,7 @@ configured. A request is one JSON line `{ id, op, ...params }`.
 
 | Operation | Parameters | Does |
 | --- | --- | --- |
-| `dq_frontiers` | `player?`, `status?` | Lists frontier records. |
+| `dq_frontiers` | `player?`, `status?`, `parked?` | Lists frontier records of quests in canon; with `parked: true`, those of quests not loaded now. |
 | `dq_next` | `player?` | Claims the most urgent open frontier; returns `{ record, context }` or null. |
 | `dq_context` | `frontier` | The record and context pack, without claiming. |
 | `dq_stage` | `frontier`, `beat` | [Stages a beat](#staging-a-beat); returns `{ staged, beat?, errors }`. |
@@ -676,7 +677,7 @@ configured. A request is one JSON line `{ id, op, ...params }`.
 | `dq_observations` | `quest`, `limit?` (40) | The world, the signals, and the busiest recorded entries. |
 | `dq_settle` | `quest`, `key`, `verdict`, `note` | Settles an observation. |
 | `dq_signals` | | Per quest, how many signals wait (for the director). |
-| `dq_reload` | | Reads the quest folders, the item ledger and the boss files again; canon becomes exactly what loads. Returns `{ reloaded, dropped, unloaded }`: a quest whose folder is gone or fails validation is dropped from canon (its frontiers and staging stay on disk), and `unloaded` says why each folder did not load. |
+| `dq_reload` | | Reads the quest folders, the item ledger and the boss files again; canon becomes exactly what loads. Returns `{ reloaded, dropped, unloaded }`: a quest whose folder is gone or fails validation is dropped from canon, and from the quest tab and quest points as after a restart; its frontiers are parked (on disk, out of every queue: `dq_next` never hands one out, and acting on one says the quest is not loaded) and its staging stays, both back in play when it loads again. `unloaded` says why each folder did not load. |
 
 Keeper changes (`dq_merge`, `dq_supersede`, `dq_item`, `dq_area`, `dq_home`, cutscene merges) are written to the
 canon root at once and take effect without a restart.

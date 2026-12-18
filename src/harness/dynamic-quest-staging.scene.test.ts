@@ -1,7 +1,8 @@
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { findItem } from '@engine/config/config-handler';
+import { questMap } from '@engine/plugins/loader';
 import { handleAdminRequest } from '@server/admin/admin-server';
 import type { ContextPack } from '../plugins/quests/dynamic/context';
 import { DEFER_BACKOFF_MS, type FrontierRecord } from '../plugins/quests/dynamic/service';
@@ -192,5 +193,20 @@ describe('staging dynamic quest beats on a running server', () => {
         );
         const next = (await handleAdminRequest({ op: 'dq_next' })) as { record: FrontierRecord };
         expect(next.record.id).toBe(record.id);
+    });
+
+    it('drops a quest whose folder is gone at a reload: its frontiers leave the queue, its tab entry goes', async () => {
+        expect(questMap[ERRAND]).toBeDefined();
+        rmSync(join(questRoot, 'errand'), { recursive: true, force: true });
+        const reload = (await handleAdminRequest({ op: 'dq_reload' })) as { reloaded: string[]; dropped: string[] };
+        expect(reload).toMatchObject({ reloaded: ['dq:harness_rival'], dropped: [ERRAND] });
+        expect(questMap[ERRAND]).toBeUndefined();
+        expect(questMap['dq:harness_rival']).toBeDefined();
+        expect(await handleAdminRequest({ op: 'dq_next' })).toBeNull();
+        expect(await handleAdminRequest({ op: 'dq_frontiers' })).toEqual([]);
+        const parked = (await handleAdminRequest({ op: 'dq_frontiers', parked: true })) as FrontierRecord[];
+        expect(parked.length).toBeGreaterThan(0);
+        expect(parked.every(each => each.quest === ERRAND)).toBe(true);
+        await expect(handleAdminRequest({ op: 'dq_context', frontier: parked[0].id })).rejects.toThrow(/is not loaded/);
     });
 });
