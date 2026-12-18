@@ -8,7 +8,7 @@ import { logger } from '@runejs/common';
 import type { ParentWidget, TextWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
-import { filter } from 'rxjs/operators';
+import { take } from 'rxjs/operators';
 
 export enum Emote {
     POMPOUS = 'POMPOUS',
@@ -872,81 +872,40 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
         );
     });
 
-    return new Promise((resolve, reject) => {
-        player.interfaceState.openWidget(widgetId, {
-            slot: 'chatbox',
-            multi: true,
+    player.interfaceState.openWidget(widgetId, { slot: 'chatbox', multi: true });
+
+    // A choice closes the chatbox with the child clicked (item-selection.plugin.ts); walking off or anything else
+    // closes it with none
+    const closed = await player.interfaceState.widgetClosed('chatbox');
+    const childId = closed.data;
+    const options = itemSelectionDialogues[widgetId].options;
+    const choiceIndex = typeof childId === 'number' ? options.findIndex(row => row.includes(childId)) : -1;
+    if (choiceIndex === -1) {
+        throw new Error('No item was chosen');
+    }
+    const itemId = items[choiceIndex].itemId;
+    const amount = itemSelectionDialogueAmounts[options[choiceIndex].indexOf(childId as number)];
+    if (amount === 'All') {
+        // As many as the inventory holds of the item shown
+        return { itemId, amount: player.inventory.findAll(itemId).length };
+    }
+    if (typeof amount === 'number') {
+        return { itemId, amount };
+    }
+
+    player.outgoingPackets.showNumberInputDialogue();
+    const input = await new Promise<number>((resolve, reject) => {
+        const inputSub = player.numericInputEvent.pipe(take(1)).subscribe(value => {
+            interruptSub.unsubscribe();
+            resolve(value);
         });
-
-        let actionsSub = player.interrupted$.pipe(filter(reason => reason !== 'interface')).subscribe(() => {
-            actionsSub.unsubscribe();
-            reject('Pending Actions Cancelled');
-        });
-
-        const interactionSub = player.dialogueInteractionEvent.subscribe(childId => {
-            if (!player.interfaceState.widgetOpen('chatbox', widgetId)) {
-                interactionSub.unsubscribe();
-                actionsSub.unsubscribe();
-                reject('Active Widget Mismatch');
-                return;
-            }
-
-            const options = itemSelectionDialogues[widgetId].options;
-
-            const choiceIndex = options.findIndex(arr => arr.indexOf(childId) !== -1);
-
-            if (choiceIndex === -1) {
-                interactionSub.unsubscribe();
-                actionsSub.unsubscribe();
-                reject('Choice Index Not Found');
-                return;
-            }
-
-            const optionIndex = options[choiceIndex].indexOf(childId);
-
-            if (optionIndex === -1) {
-                interactionSub.unsubscribe();
-                actionsSub.unsubscribe();
-                reject('Option Index Not Found');
-                return;
-            }
-
-            const itemId = items[choiceIndex].itemId;
-            let amount = itemSelectionDialogueAmounts[optionIndex];
-
-            if (amount === 'X') {
-                actionsSub.unsubscribe();
-
-                player.outgoingPackets.showNumberInputDialogue();
-
-                actionsSub = player.interrupted$.pipe(filter(reason => reason !== 'interface')).subscribe(() => {
-                    actionsSub.unsubscribe();
-                    reject('Pending Actions Cancelled');
-                });
-
-                const inputSub = player.numericInputEvent.subscribe(input => {
-                    inputSub.unsubscribe();
-                    actionsSub.unsubscribe();
-                    interactionSub.unsubscribe();
-
-                    if (input < 1 || input > 2147483647) {
-                        player.interfaceState.closeWidget('chatbox');
-                        reject('Invalid User Amount Input');
-                    } else {
-                        player.interfaceState.closeWidget('chatbox');
-                        resolve({ itemId, amount: input } as ItemSelection);
-                    }
-                });
-            } else {
-                if (amount === 'All') {
-                    amount = player.inventory.findAll(itemId).length;
-                }
-
-                actionsSub.unsubscribe();
-                interactionSub.unsubscribe();
-                player.interfaceState.closeWidget('chatbox');
-                resolve({ itemId, amount } as ItemSelection);
-            }
+        const interruptSub = player.interrupted$.pipe(take(1)).subscribe(() => {
+            inputSub.unsubscribe();
+            reject(new Error('No amount was entered'));
         });
     });
+    if (input < 1) {
+        throw new Error('No amount was entered');
+    }
+    return { itemId, amount: input };
 }

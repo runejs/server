@@ -146,7 +146,6 @@ export class Player extends Actor {
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
     public readonly numericInputEvent: Subject<number>;
-    public readonly dialogueInteractionEvent: Subject<number>;
     public readonly personalInstance = new WorldInstance(v4());
     public readonly interfaceState = new InterfaceState(this);
     /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */
@@ -234,7 +233,6 @@ export class Player extends Actor {
         this.queuedWidgets = [];
         this._carryWeight = 0;
         this._equipment = new ItemContainer(14);
-        this.dialogueInteractionEvent = new Subject<number>();
         this.numericInputEvent = new Subject<number>();
         this._nearbyChunks = [];
         this.friendsList = [];
