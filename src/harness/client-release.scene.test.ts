@@ -46,33 +46,20 @@ describe('a client release checked at login', () => {
     });
 });
 
-const releaseClient = process.env.RUNEJS_RELEASE_CLIENT_DIR;
-const describeWithReleaseClient = releaseClient ? describe : describe.skip;
-
 /**
- * A client that sends its release id (RUNEJS_RELEASE_CLIENT_DIR names one with the harness op `release`, which makes
- * it present an id and a download link as a release jar would; skipped otherwise): at the server's minimum or later
- * it logs in; older, it is answered "updated" at login and shows its player where to get the new client; with no
- * minimum it logs in too.
+ * A client that sends its release id (the harness client's op `release` makes it present an id and a download link as
+ * a release jar would): at the server's minimum or later it logs in; older, it is answered "updated" at login and
+ * shows its player where to get the new client; with no minimum it logs in too.
  */
-describeWithReleaseClient('a release client checked at login', () => {
+describe('a release client checked at login', () => {
     const MINIMUM = 26121801;
     const DOWNLOAD = 'https://example.invalid/runejs-client.jar';
-    const clientDir = process.env.RUNEJS_CLIENT_DIR;
     let scene: Scene | null = null;
-
-    beforeAll(() => {
-        process.env.RUNEJS_CLIENT_DIR = releaseClient;
-    });
 
     afterEach(async () => {
         serverConfig.minimumClientRelease = undefined;
         await scene?.destroy();
         scene = null;
-    });
-
-    afterAll(() => {
-        process.env.RUNEJS_CLIENT_DIR = clientDir;
     });
 
     const boot = async (minimumClientRelease: number | undefined, releaseId: number) => {
