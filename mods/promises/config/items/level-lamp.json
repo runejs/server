@@ -1,0 +1,12 @@
+{
+    "promises:level_lamp": {
+        "examine": "Rub it to reach your next level.",
+        "tradable": false,
+        "weight": 0.1,
+        "cache": {
+            "name": "Level lamp",
+            "inventory_options": ["Rub", null, null, null, "Drop"],
+            "model": { "inventory": 3348, "zoom": 840, "rotation_x": 28, "rotation_y": 228, "offset_x": 2, "offset_y": -2 }
+        }
+    }
+}
