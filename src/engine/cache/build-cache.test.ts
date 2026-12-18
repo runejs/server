@@ -355,6 +355,7 @@ describeWithCache('buildCache', () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-objects-'));
         try {
             const objectRegistry = new ObjectRegistry(JSON.parse(readFileSync(resolve('data/config/object-registry.json'), 'utf8')));
+            const objectsBefore = objectRegistry.latestVersion('objects');
             const stoneId = objectRegistry.assign('pack:standing_stone');
             const stone = Object.assign(new ObjectDefinition(), {
                 gameId: stoneId,
@@ -373,7 +374,7 @@ describeWithCache('buildCache', () => {
             const source = Js5Store.open(cacheDir).groupFiles(2, 6);
             expect([...source].filter(([id, file]) => !built.get(id)!.equals(file)).map(([id]) => id)).toEqual([]);
             expect(decodeObjectFile(stoneId, built.get(stoneId)!)).toEqual(stone);
-            expect(objectRegistry.latestVersion('objects')).toBe(189);
+            expect(objectRegistry.latestVersion('objects')).toBe(objectsBefore + 1);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
@@ -386,6 +387,7 @@ describeWithCache('buildCache', () => {
                 'sequences',
                 JSON.parse(readFileSync(resolve('data/config/registry/sequences.json'), 'utf8')),
             );
+            const sequencesBefore = sequences.latestVersion('sequences');
             const walk = Object.assign(new SequenceDefinition(), {
                 gameId: 7016,
                 frames: [{ length: 4, frame: 1341 * 65536 }],
@@ -450,7 +452,7 @@ describeWithCache('buildCache', () => {
                 )
                 .map(([id]) => id);
             expect(differing).toEqual([]);
-            expect(sequences.latestVersion('sequences')).toBe(130);
+            expect(sequences.latestVersion('sequences')).toBe(sequencesBefore + 1);
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
@@ -553,6 +555,7 @@ describeWithCache('buildCache', () => {
                 'spotanims',
                 JSON.parse(readFileSync(resolve('data/config/registry/spotanims.json'), 'utf8')),
             );
+            const before = [varbits.latestVersion('varbits'), varps.latestVersion('varps'), spotanims.latestVersion('spotanims')];
             const groups = {
                 ...emptyModCacheGroups(),
                 varbits: new Map([[2866, encodeVarbitFile({ gameId: 2866, varp: 911, lowBit: 0, highBit: 7 })]]),
@@ -578,9 +581,10 @@ describeWithCache('buildCache', () => {
                 expect([...source.groupFiles(2, group)].filter(([id, file]) => !file.equals(files.get(id)!))).toEqual([]);
             }
             expect(decodeVarbitFile(2866, built.groupFiles(2, 14).get(2866)!)).toMatchObject({ varp: 911, highBit: 7 });
-            expect([varbits.latestVersion('varbits'), varps.latestVersion('varps'), spotanims.latestVersion('spotanims')]).toEqual([
-                57, 37, 37,
-            ]);
+            // Each group one past every build its registry records
+            expect([varbits.latestVersion('varbits'), varps.latestVersion('varps'), spotanims.latestVersion('spotanims')]).toEqual(
+                before.map(version => version + 1),
+            );
         } finally {
             rmSync(dir, { recursive: true, force: true });
         }
