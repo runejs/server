@@ -2889,6 +2889,7 @@
         }
     },
     "rs:baby_dragon:4665": {
+        "extends": "rs:baby_dragon_base",
         "cache": {
             "name": "Baby dragon",
             "models": [17412, 17428, 17421, 17424],
@@ -2905,6 +2906,7 @@
         }
     },
     "rs:baby_dragon:4666": {
+        "extends": "rs:baby_dragon_base",
         "cache": {
             "name": "Baby dragon",
             "models": [17413, 17427, 17421, 17424],
@@ -2921,6 +2923,7 @@
         }
     },
     "rs:baby_dragon:4667": {
+        "extends": "rs:baby_dragon_base",
         "cache": {
             "name": "Baby dragon",
             "models": [17412, 17428, 17421, 17424],
@@ -2937,6 +2940,7 @@
         }
     },
     "rs:baby_dragon:4668": {
+        "extends": "rs:baby_dragon_base",
         "cache": {
             "name": "Baby dragon",
             "models": [17413, 17427, 17421, 17424],
@@ -2953,6 +2957,7 @@
         }
     },
     "rs:red_dragon:4669": {
+        "extends": "rs:red_dragon_base",
         "cache": {
             "name": "Red dragon",
             "models": [17408, 17425, 17418, 17423],
@@ -2969,6 +2974,7 @@
         }
     },
     "rs:red_dragon:4670": {
+        "extends": "rs:red_dragon_base",
         "cache": {
             "name": "Red dragon",
             "models": [17409, 17425, 17420, 17423],
@@ -2985,6 +2991,7 @@
         }
     },
     "rs:red_dragon:4671": {
+        "extends": "rs:red_dragon_base",
         "cache": {
             "name": "Red dragon",
             "models": [17410, 17425, 17419, 17423],
@@ -3001,6 +3008,7 @@
         }
     },
     "rs:red_dragon:4672": {
+        "extends": "rs:red_dragon_base",
         "cache": {
             "name": "Red dragon",
             "models": [17407, 17426, 17418, 17423],
@@ -3017,6 +3025,7 @@
         }
     },
     "rs:black_dragon:4673": {
+        "extends": "rs:black_dragon_base",
         "cache": {
             "name": "Black dragon",
             "models": [17408, 17426, 17418, 17423],
@@ -3033,6 +3042,7 @@
         }
     },
     "rs:black_dragon:4674": {
+        "extends": "rs:black_dragon_base",
         "cache": {
             "name": "Black dragon",
             "models": [17409, 17425, 17419, 17423],
@@ -3049,6 +3059,7 @@
         }
     },
     "rs:black_dragon:4675": {
+        "extends": "rs:black_dragon_base",
         "cache": {
             "name": "Black dragon",
             "models": [17410, 17425, 17420, 17423],
@@ -3065,6 +3076,7 @@
         }
     },
     "rs:black_dragon:4676": {
+        "extends": "rs:black_dragon_base",
         "cache": {
             "name": "Black dragon",
             "models": [17407, 17425, 17418, 17423],
@@ -3081,6 +3093,7 @@
         }
     },
     "rs:green_dragon:4677": {
+        "extends": "rs:green_dragon_base",
         "cache": {
             "name": "Green dragon",
             "models": [17408, 17426, 17418, 17423],
@@ -3097,6 +3110,7 @@
         }
     },
     "rs:green_dragon:4678": {
+        "extends": "rs:green_dragon_base",
         "cache": {
             "name": "Green dragon",
             "models": [17409, 17425, 17419, 17423],
@@ -3113,6 +3127,7 @@
         }
     },
     "rs:green_dragon:4679": {
+        "extends": "rs:green_dragon_base",
         "cache": {
             "name": "Green dragon",
             "models": [17410, 17425, 17420, 17423],
@@ -3129,6 +3144,7 @@
         }
     },
     "rs:green_dragon:4680": {
+        "extends": "rs:green_dragon_base",
         "cache": {
             "name": "Green dragon",
             "models": [17407, 17426, 17418, 17423],
@@ -3145,6 +3161,7 @@
         }
     },
     "rs:blue_dragon:4681": {
+        "extends": "rs:blue_dragon_base",
         "cache": {
             "name": "Blue dragon",
             "models": [17407, 17426, 17418, 17423],
@@ -3161,6 +3178,7 @@
         }
     },
     "rs:blue_dragon:4682": {
+        "extends": "rs:blue_dragon_base",
         "cache": {
             "name": "Blue dragon",
             "models": [17409, 17425, 17419, 17423],
@@ -3177,6 +3195,7 @@
         }
     },
     "rs:blue_dragon:4683": {
+        "extends": "rs:blue_dragon_base",
         "cache": {
             "name": "Blue dragon",
             "models": [17410, 17425, 17420, 17423],
@@ -3193,6 +3212,7 @@
         }
     },
     "rs:blue_dragon:4684": {
+        "extends": "rs:blue_dragon_base",
         "cache": {
             "name": "Blue dragon",
             "models": [17407, 17425, 17418, 17423],

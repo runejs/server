@@ -1650,6 +1650,7 @@
         }
     },
     "rs:baby_dragon:1589": {
+        "extends": "rs:baby_dragon_base",
         "cache": {
             "name": "Baby dragon",
             "models": [17411, 17427, 17421, 17424],

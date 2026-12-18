@@ -104,3 +104,29 @@ describe('an ice troll', () => {
         expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
     });
 });
+
+/**
+ * A red dragon, given its colour's preset (2004scape's dragon script: a breath one turn in four, melee with its bite
+ * and its head): it breathes fire at a player beside it, as the green dragon does.
+ */
+describe('a red dragon', () => {
+    const BREATH = 84;
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 139 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
+        await scene.spawnNpc('rs:red_dragon', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.until({ observation: 'npc.animation', where: { animation: BREATH }, maxTicks: 80 })).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('breathes fire at a player beside it', () => {
+        expect(npcAnimations(seen)).toContain(BREATH);
+    });
+});
