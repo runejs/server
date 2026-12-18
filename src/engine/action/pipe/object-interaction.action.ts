@@ -4,6 +4,7 @@ import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
 import { reportUnhandled } from '@engine/action/unhandled';
+import { settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
@@ -148,19 +149,20 @@ const objectInteractionActionPipe = (
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
             arriveDelay: walkToPlugins.every(plugin => plugin.arriveDelay !== false),
             arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
-            run: () => {
-                for (const plugin of walkToPlugins) {
-                    plugin.handler?.({
-                        player,
-                        object: landscapeObject,
-                        objectConfig,
-                        position,
-                        option,
-                        cacheOriginal,
-                        arriveDelay: arriveDelayFor(player),
-                    });
-                }
-            },
+            run: () =>
+                settled(
+                    walkToPlugins.map(plugin =>
+                        plugin.handler?.({
+                            player,
+                            object: landscapeObject,
+                            objectConfig,
+                            position,
+                            option,
+                            cacheOriginal,
+                            arriveDelay: arriveDelayFor(player),
+                        }),
+                    ),
+                ),
         });
 
         return null;

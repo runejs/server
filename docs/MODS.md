@@ -231,4 +231,75 @@ The importer gives numbers to nothing: the server's registries do, when it loads
 
 ## Remote mods
 
-(Coming: a mod as a git dependency, pinned to a commit.)
+A mod can live in its own git repository instead of `mods/`, pinned to one commit of it, as a `package.json` and its
+lockfile pin a package.
+
+**The committed lock.** `mods.lock.json`, at the repository's root, pins the git mods this repository's servers use:
+
+```json
+{
+    "mods": {
+        "gwd": {
+            "git": "https://github.com/Promises/runejs-godwars-dungeon-plugin.git",
+            "ref": "main",
+            "commit": "5f290eddc0321505cc741993438a97b30462c366"
+        }
+    }
+}
+```
+
+**The server config's `mods`** says which mods a server loads, and can pick from the lock or override it:
+
+- No `mods`: every folder in `mods/` and every mod the lock pins. A pinned mod that is not fetched is left out, saying
+  so in the log, rather than stopping the server.
+- A list of namespaces, `["promises", "gwd"]`: exactly those, each a folder in `mods/` or, when the lock pins it, the
+  lock's commit. A name in both is refused.
+- A map, for anything else; it does not read the lock:
+
+  ```json
+  "mods": {
+      "promises": "local",
+      "gwd": { "git": "https://github.com/someone/gwd-fork.git", "ref": "main", "commit": "<full 40-character sha>" }
+  }
+  ```
+
+An entry, in the lock or a map:
+
+- `"local"` (a map only) is the folder `mods/<namespace>/`.
+- `git` is the repository: an ssh URL, an https URL, or `file://` for one on disk.
+- `commit` is the lock: a full 40-character sha. What loads is exactly that commit, whatever the branch holds now. A
+  short sha, a branch or a tag in `commit` is refused.
+- `ref` is the branch or tag the commit was taken from, which `npm run mods:update` follows. Otherwise it is only a
+  note.
+- `path` names the mod's folder inside the repository when the mod is not the repository's root (`"path":
+  "mods/gwd"`). The root is the default.
+- The mod's `mod.json` must name the same namespace as its key.
+- `server-config.json`'s `modsLockPath` names another lock file, or none with `""`.
+
+**Fetching is part of the build, never of the boot.** `npm run mods:fetch` (and `npm run build`, before it compiles
+the mods' hooks) fetches every git mod the config and the lock name, at its locked commit, into
+`.cache/mods/<namespace>/<commit>/`, and checks the checkout is exactly that commit with no changes. A commit already
+fetched is checked, not fetched again, so a build without network works from `.cache`; `--offline` makes sure nothing
+is fetched. A pinned mod the config does not name and that cannot be fetched is left out of the build, saying why; one
+the config names stops it. At boot the server only finds each checkout and compares its HEAD with the lock; a mod the
+config names that is not fetched, or a checkout at another commit, stops the server with the command to run.
+`deploy/host/deploy.sh` fetches the mods the host's own config loads, on the machine that deploys, and ships them in
+the image with `mods.lock.json`, so the host runs no git and needs no network for a mod (leave `modsCacheDir` unset on
+the host).
+
+**Updating is a decision, never automatic.** `npm run mods:update -- <namespace>` resolves the entry's `ref` to the
+commit it names now and rewrites its `commit`: in the server config when its map names the mod
+(`--config <file>` for another config), otherwise in `mods.lock.json`. Then `npm run mods:fetch` fetches it, and the
+lock's change is committed like any other.
+
+**Trust.** A mod's hooks are code that runs inside the server, with its rights. Pinning a full sha is the trust
+boundary: the code that runs is the code someone read at that commit, and moving the pin is the decision to trust new
+code. Read what changed between the old commit and the new before you update.
+
+**Private repositories** use git's own credentials: an ssh URL with the machine's keys, or an https URL with a
+credential helper. A user name or token in the URL is refused, so secrets never sit in the config, and git is never
+left waiting at a password prompt.
+
+**Working on a git mod locally.** A folder in `mods/` with a git mod's namespace is refused, so the two can never be
+confused. Add `"local-override": true` to the entry to load the folder instead while you work on it; the lock stays
+as it is.

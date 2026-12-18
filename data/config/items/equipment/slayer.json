@@ -921,7 +921,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat",
+            "equipment_type": "mask",
             "requirements": {
                 "skills": {
                     "slayer": 10

@@ -25,4 +25,23 @@ describeWithDist("building a mod's hooks", () => {
             rmSync(join(dist, 'mods', 'build_probe'), { recursive: true, force: true });
         }
     });
+
+    it("compiles a fetched mod's hooks from its checkout, not a local folder of the same namespace", () => {
+        const root = mkdtempSync(join(tmpdir(), 'runejs-mods-build-remote-'));
+        const dist = resolve('dist');
+        const hook = (dir: string, label: string) => {
+            mkdirSync(join(dir, 'hooks'), { recursive: true });
+            writeFileSync(join(dir, 'hooks', 'probe.plugin.ts'), `export default { pluginId: 'build_remote:probe', from: '${label}' };\n`);
+        };
+        const output = join(dist, 'mods', 'build_remote', 'hooks', 'probe.plugin.js');
+        try {
+            hook(join(root, 'mods', 'build_remote'), 'local');
+            hook(join(root, 'checkout'), 'checkout');
+            expect(buildModHooks(join(root, 'mods'), dist, { build_remote: join(root, 'checkout') })).toEqual([output]);
+            expect(jest.requireActual(output).default).toEqual({ pluginId: 'build_remote:probe', from: 'checkout' });
+        } finally {
+            rmSync(root, { recursive: true, force: true });
+            rmSync(join(dist, 'mods', 'build_remote'), { recursive: true, force: true });
+        }
+    });
 });

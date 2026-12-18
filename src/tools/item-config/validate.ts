@@ -44,7 +44,9 @@ const EQUIPMENT_SLOTS: Record<EquipmentSlot, true> = {
 
 const EQUIPMENT_TYPES: Record<EquipmentType, true> = {
     hat: true,
+    medium_helmet: true,
     helmet: true,
+    mask: true,
     torso: true,
     full_top: true,
     one_handed: true,

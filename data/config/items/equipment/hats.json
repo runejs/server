@@ -1,38 +1,43 @@
 {
+    "presets": {
+        "rs:wizard_hat_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "head",
+                "hat"
+            ],
+            "equipment_data": {
+                "equipment_slot": "head",
+                "equipment_type": "hat",
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 2,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 2,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 0,
+                    "magic_damage": 0
+                }
+            }
+        }
+    },
     "rs:blue_wizard_hat": {
+        "extends": "rs:wizard_hat_base",
         "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "head",
-            "hat"
-        ],
-        "equipment_data": {
-            "equipment_slot": "head",
-            "equipment_type": "hat",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 2,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 2,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Blue_wizard_hat"
         },
@@ -80,39 +85,10 @@
         }
     },
     "rs:black_wizard_hat": {
+        "extends": "rs:wizard_hat_base",
         "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "head",
-            "hat"
-        ],
-        "equipment_data": {
-            "equipment_slot": "head",
-            "equipment_type": "hat",
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 2,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 2,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 0,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Wizard_hat"
         },

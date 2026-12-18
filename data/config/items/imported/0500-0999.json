@@ -1,4 +1,43 @@
 {
+    "presets": {
+        "rs:bronze_fire_arrows_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "bronze_metal",
+                "arrow"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 7,
+                    "magic_damage": 0
+                }
+            }
+        }
+    },
     "rs:broken_axe:500": {
         "cache": {
             "name": "Broken axe",
@@ -483,6 +522,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I feel closer to the gods when I am wearing this.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Druid's_robe_top"
         }
     },
     "rs:monk_s_robe": {
@@ -598,6 +673,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I feel closer to the gods when I am wearing this.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 6,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Monk's_robe_top"
         }
     },
     "rs:shade_robe": {
@@ -638,6 +749,42 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I feel closer to the gods when I am wearing this.",
+        "tradable": true,
+        "weight": 0.907,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso",
+            "top"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Shade_robe_top"
         }
     },
     "rs:shade_robe:548": {
@@ -882,6 +1029,7 @@
         }
     },
     "rs:wizard_robe": {
+        "extends": "rs:wizard_robe_base",
         "cache": {
             "name": "Wizard robe",
             "value": 15,
@@ -919,6 +1067,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "I can do magic better in this.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_wizard_robe"
         }
     },
     "rs:black_robe": {
@@ -1238,6 +1392,7 @@
         }
     },
     "rs:bronze_fire_arrows": {
+        "extends": "rs:bronze_fire_arrows_base",
         "cache": {
             "name": "Bronze fire arrows",
             "value": 10,
@@ -1278,41 +1433,6 @@
         "examine": "Arrows with bronze heads wrapped in oily cloth.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bronze_metal",
-            "arrow"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 1
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 7,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Bronze_fire_arrow"
         }
@@ -1849,6 +1969,7 @@
         }
     },
     "rs:boots": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 200,
@@ -1889,9 +2010,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "They're soft, silky and pink.",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Pink_boots"
         }
     },
     "rs:boots:628": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 200,
@@ -1932,9 +2060,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "They're soft, silky and green.",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Green_boots"
         }
     },
     "rs:boots:630": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 200,
@@ -1975,9 +2110,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "They're soft, silky and blue.",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Blue_boots"
         }
     },
     "rs:boots:632": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 200,
@@ -2018,9 +2160,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "They're soft, silky and cream.",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Cream_boots"
         }
     },
     "rs:boots:634": {
+        "extends": "rs:boots_base",
         "cache": {
             "name": "Boots",
             "value": 200,
@@ -2061,9 +2210,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "They're soft, silky and turquoise.",
+        "tradable": true,
+        "weight": 0.34,
+        "metadata": {
+            "wikiId": "Turquoise_boots"
         }
     },
     "rs:robe_top": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 180,
@@ -2102,9 +2258,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The ultimate in gnome design, now in pink!",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Pink_robe_top"
         }
     },
     "rs:robe_top:638": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 180,
@@ -2143,9 +2306,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The ultimate in gnome design, now in green!",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Green_robe_top"
         }
     },
     "rs:robe_top:640": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 180,
@@ -2184,9 +2354,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The ultimate in gnome design, now in blue!",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_robe_top"
         }
     },
     "rs:robe_top:642": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 180,
@@ -2225,9 +2402,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The ultimate in gnome design, now in cream!",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Cream_robe_top"
         }
     },
     "rs:robe_top:644": {
+        "extends": "rs:robe_top_base",
         "cache": {
             "name": "Robe top",
             "value": 180,
@@ -2266,9 +2450,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The ultimate in gnome design, now in turquoise!",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Turquoise_robe_top"
         }
     },
     "rs:robe_bottoms": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 180,
@@ -2307,9 +2498,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by Tree Gnomes with a thing for pink.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Pink_robe_bottoms"
         }
     },
     "rs:robe_bottoms:648": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 180,
@@ -2348,9 +2546,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by Tree Gnomes with a thing for green.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Green_robe_bottoms"
         }
     },
     "rs:robe_bottoms:650": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 180,
@@ -2389,9 +2594,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by Tree Gnomes with a thing for blue.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Blue_robe_bottoms"
         }
     },
     "rs:robe_bottoms:652": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 180,
@@ -2430,9 +2642,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by Tree Gnomes with a thing for cream.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Cream_robe_bottoms"
         }
     },
     "rs:robe_bottoms:654": {
+        "extends": "rs:robe_bottoms_base",
         "cache": {
             "name": "Robe bottoms",
             "value": 180,
@@ -2471,9 +2690,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "Made by Tree Gnomes with a thing for turquoise.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Turquoise_robe_bottoms"
         }
     },
     "rs:hat": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 160,
@@ -2522,9 +2748,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly pink pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Pink_hat"
         }
     },
     "rs:hat:658": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 160,
@@ -2573,9 +2806,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly green pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Green_hat"
         }
     },
     "rs:hat:660": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 160,
@@ -2624,9 +2864,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly blue pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Blue_hat"
         }
     },
     "rs:hat:662": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 160,
@@ -2675,9 +2922,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly cream pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Cream_hat"
         }
     },
     "rs:hat:664": {
+        "extends": "rs:hat_base",
         "cache": {
             "name": "Hat",
             "value": 160,
@@ -2726,6 +2980,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "A silly turquoise pointed hat.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Turquoise_hat"
         }
     },
     "rs:portrait": {
@@ -4705,8 +4965,8 @@
                 "style": "dagger",
                 "animations": {
                     "attack": {
-                        "stab": 400,
-                        "slash": 451
+                        "stab": 386,
+                        "slash": 390
                     },
                     "block": 388
                 }
@@ -4788,8 +5048,8 @@
                 "style": "dagger",
                 "animations": {
                     "attack": {
-                        "stab": 400,
-                        "slash": 451
+                        "stab": 386,
+                        "slash": 390
                     },
                     "block": 388
                 }
@@ -5194,9 +5454,9 @@
                 "style": "hammer",
                 "animations": {
                     "attack": {
-                        "crush": 401
+                        "crush": 414
                     },
-                    "block": 403
+                    "block": 415
                 }
             }
         },
@@ -7981,6 +8241,7 @@
         }
     },
     "rs:bronze_fire_arrows_lit": {
+        "extends": "rs:bronze_fire_arrows_base",
         "cache": {
             "name": "Bronze fire arrows",
             "value": 10,
@@ -8017,6 +8278,15 @@
                     "amount": 5
                 }
             ]
+        },
+        "examine": "These bronze-headed arrows are ablaze with fire.",
+        "tradable": true,
+        "weight": 0,
+        "groups": [
+            "lit"
+        ],
+        "metadata": {
+            "wikiId": "Bronze_fire_arrow"
         }
     }
 }

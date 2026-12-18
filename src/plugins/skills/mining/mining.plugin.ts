@@ -118,6 +118,11 @@ const mine = async (player: Player, rock: LandscapeObject, ore: IHarvestable, to
     player.stopAnimation();
 };
 
+/**
+ * The tick between deciding to mine and the first swing (2004Scape's p_oploc(1) in mining_firstswing).
+ */
+const FIRST_SWING_DELAY_TICKS = 1;
+
 const action: objectInteractionActionHandler = async details => {
     const { player, object: rock, position } = details;
     const ore = getOreFromRock(rock.objectId);
@@ -139,6 +144,13 @@ const action: objectInteractionActionHandler = async details => {
         return;
     }
 
+    // The first swing comes a tick after the checks: 2004Scape's mining_firstswing sets the skill clock and queues the
+    // op again (p_oploc(1)), so the swing is two ticks after a walk ends and one when the player already stands there
+    try {
+        await player.tickQueue.requestTicks({ ticks: FIRST_SWING_DELAY_TICKS, type: QueueType.WEAK });
+    } catch {
+        return;
+    }
     player.sendMessage('You swing your pick at the rock.');
     player.face(position);
     await mine(player, rock, ore, tool);

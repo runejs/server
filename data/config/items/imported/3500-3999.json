@@ -5506,6 +5506,7 @@
         }
     },
     "rs:fremennik_cloak": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -5546,9 +5547,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_cyan_cloak"
         }
     },
     "rs:fremennik_cloak:3761": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -5589,9 +5597,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_brown_cloak"
         }
     },
     "rs:fremennik_cloak:3763": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -5632,9 +5647,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_blue_cloak"
         }
     },
     "rs:fremennik_cloak:3765": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -5675,9 +5697,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_green_cloak"
         }
     },
     "rs:fremennik_shirt": {
+        "extends": "rs:fremennik_shirt_base",
         "cache": {
             "name": "Fremennik shirt",
             "value": 250,
@@ -5724,9 +5753,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest in Fremennik fashion.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Fremennik_brown_shirt"
         }
     },
     "rs:fremennik_shirt:3769": {
+        "extends": "rs:fremennik_shirt_base",
         "cache": {
             "name": "Fremennik shirt",
             "value": 250,
@@ -5773,9 +5809,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest in Fremennik fashion.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Fremennik_grey_shirt"
         }
     },
     "rs:fremennik_shirt:3771": {
+        "extends": "rs:fremennik_shirt_base",
         "cache": {
             "name": "Fremennik shirt",
             "value": 250,
@@ -5822,9 +5865,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest in Fremennik fashion.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Fremennik_beige_shirt"
         }
     },
     "rs:fremennik_shirt:3773": {
+        "extends": "rs:fremennik_shirt_base",
         "cache": {
             "name": "Fremennik shirt",
             "value": 250,
@@ -5871,9 +5921,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest in Fremennik fashion.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Fremennik_red_shirt"
         }
     },
     "rs:fremennik_shirt:3775": {
+        "extends": "rs:fremennik_shirt_base",
         "cache": {
             "name": "Fremennik shirt",
             "value": 250,
@@ -5920,9 +5977,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest in Fremennik fashion.",
+        "tradable": true,
+        "weight": 0.907,
+        "metadata": {
+            "wikiId": "Fremennik_blue_shirt"
         }
     },
     "rs:fremennik_cloak:3777": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -5963,9 +6027,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_red_cloak"
         }
     },
     "rs:fremennik_cloak:3779": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -6006,9 +6077,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_grey_cloak"
         }
     },
     "rs:fremennik_cloak:3781": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -6049,9 +6127,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_yellow_cloak"
         }
     },
     "rs:fremennik_cloak:3783": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -6092,9 +6177,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_teal_cloak"
         }
     },
     "rs:fremennik_cloak:3785": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -6135,9 +6227,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_purple_cloak"
         }
     },
     "rs:fremennik_cloak:3787": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -6178,9 +6277,16 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_pink_cloak"
         }
     },
     "rs:fremennik_cloak:3789": {
+        "extends": "rs:fremennik_cloak_base",
         "cache": {
             "name": "Fremennik cloak",
             "value": 250,
@@ -6221,6 +6327,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "The latest fashion in Rellekka.",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_black_cloak"
         }
     },
     "rs:fremennik_boots": {
@@ -6542,6 +6654,7 @@
         }
     },
     "rs:gloves:3799": {
+        "extends": "rs:gloves_base",
         "cache": {
             "name": "Gloves",
             "value": 500,
@@ -6586,6 +6699,12 @@
                 ]
             ],
             "noted": true
+        },
+        "examine": "These will keep my hands warm!",
+        "tradable": true,
+        "weight": 0.453,
+        "metadata": {
+            "wikiId": "Fremennik_gloves"
         }
     },
     "rs:keg_of_beer:3801": {

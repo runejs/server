@@ -146,9 +146,12 @@ describe('woodcutting', () => {
             expect(ofType(swing.observations, 'self.animation').map(o => o.id)).toEqual([axe.animationId]);
         });
 
-        it('swings the tick after arriving at the tree', () => {
+        // Two ticks, not one: the op runs the tick after the last step (scenery waits a tick in 2004Scape's engine) and
+        // its script queues itself again before the first swing (attempt_cut_tree's p_oploc(1)); live OSRS swings +2
+        // after the last step in 77 of 77 recordings
+        it('swings two ticks after arriving at the tree', () => {
             const arrival = tickOf(ofType(swing.observations, 'self.moved')[0]);
-            expect(firstSwingTick).toBe(arrival + 1);
+            expect(firstSwingTick).toBe(arrival + 2);
         });
 
         it('yields the right logs', () => {
@@ -552,7 +555,41 @@ describe('woodcutting', () => {
         });
     });
 
-    describe('walking away two ticks into the chop', () => {
+    describe('chopping a tree the player already stands at', () => {
+        let scene: Scene;
+        let readOnTick: number;
+        let swing: Until;
+
+        beforeAll(async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.spawnObject({ id: TREE, at: TREE_AT });
+            scene.placePlayer({ at: { x: TREE_AT.x, y: TREE_AT.y - 1 }, skills: { woodcutting: 40 }, inventory: [AXE_ITEM.bronze] });
+            const { player, time } = await scene.begin();
+            await time.advance(2);
+            await player.click(PlayerChannel.find(await player.look(), 'Tree')!.ref, 'Chop down');
+            // The server reads a click sent between ticks two ticks later, as the first step of a walk clicked the same way
+            // shows
+            readOnTick = time.tick + 2;
+            swing = await time.until({ observation: 'self.animation', where: { id: axeFor(AXE_ITEM.bronze)!.animationId }, maxTicks: 6 });
+        });
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        // With no walk the op runs the tick the click is read, and attempt_cut_tree's p_oploc(1) puts the swing a tick
+        // later
+        it('swings the tick after the server reads the click', () => {
+            expect(swing.matched).toBe(true);
+            expect(tickOf(ofType(swing.observations, 'self.animation')[0])).toBe(readOnTick + 1);
+        });
+
+        it('never moves', () => {
+            expect(ofType(swing.observations, 'self.moved')).toEqual([]);
+        });
+    });
+
+    describe('walking away a tick into the chop', () => {
         const AWAY = { x: 3222, y: 3215 };
         let scene: Scene;
         let observations: Observation[] = [];
@@ -566,8 +603,17 @@ describe('woodcutting', () => {
             const { player, time } = await scene.begin();
             const found = PlayerChannel.find(await player.look(), 'Tree');
             await player.click(found!.ref, 'Chop down');
-            await time.advance(2);
-            await player.clickTile(AWAY.x, AWAY.y);
+            // Once the axe is swinging: the first swing is two ticks after the player reaches the tree
+            const swing = await time.until({
+                observation: 'self.animation',
+                where: { id: axeFor(AXE_ITEM.bronze)!.animationId },
+                maxTicks: 6,
+            });
+            expect(swing.matched).toBe(true);
+            await time.advance(1);
+            // By the client's pathfinder, as a click would: with the camera settled behind the player the tile is
+            // below the viewport's edge
+            await player.walkTo(AWAY.x, AWAY.y);
             observations = (await time.advance(10)).observations;
             seen = await player.look();
             truth = scene.truth();

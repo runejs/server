@@ -1,3 +1,5 @@
+import type { ModsConfig } from '@engine/mods/sources';
+
 export interface GameServerConfig {
     rsaMod: string;
     rsaExp: string;
@@ -24,8 +26,21 @@ export interface GameServerConfig {
     modsDir?: string;
     /** Where mods' hooks are compiled to (`npm run build` puts them in `dist/mods`). */
     modsBuildDir?: string;
-    /** The mods that load, by namespace. Unset: every mod in `modsDir`. Disabling one is leaving it out. */
-    mods?: string[];
+    /**
+     * The mods that load (docs/MODS.md#remote-mods). Unset: every mod in `modsDir` and every git mod the lock
+     * (`modsLockPath`) pins. A list of namespaces: those, each a folder in `modsDir` or a mod the lock pins. A map from
+     * namespace to `"local"` (its folder in `modsDir`) or a git dependency pinned to a commit, `{ "git": "<url>", "ref":
+     * "<branch or tag>", "commit": "<full 40-character sha>" }`, read instead of the lock. Git mods are fetched at build
+     * time by `npm run mods:fetch` and loaded from `modsCacheDir`. Disabling a mod is leaving it out.
+     */
+    mods?: ModsConfig;
+    /** Where git mods are fetched to, one folder per namespace and commit. Defaults to `.cache/mods`. */
+    modsCacheDir?: string;
+    /**
+     * The committed lock of git mods (docs/MODS.md#remote-mods): loaded when `mods` is unset, and picked by name from a
+     * list. Defaults to `mods.lock.json`; an empty path reads none.
+     */
+    modsLockPath?: string;
     /**
      * The format the cache build writes the sequences' group (config group 12) in: '435' (the default) keeps the 435
      * cache's, which every 435 client reads, and takes a mod's sequence only where that format holds it whole; 'newer'

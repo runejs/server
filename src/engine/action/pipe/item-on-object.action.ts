@@ -5,6 +5,7 @@ import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
 import { objectSize } from '@engine/action/pipe/object-interaction.action';
 import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
+import { settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
@@ -106,20 +107,21 @@ const itemOnObjectActionPipe = (
         player.interact({
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
             arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
-            run: () => {
-                for (const plugin of walkToPlugins) {
-                    plugin.handler?.({
-                        player,
-                        object: landscapeObject,
-                        objectConfig,
-                        position,
-                        item,
-                        itemWidgetId,
-                        itemContainerId,
-                        cacheOriginal,
-                    });
-                }
-            },
+            run: () =>
+                settled(
+                    walkToPlugins.map(plugin =>
+                        plugin.handler?.({
+                            player,
+                            object: landscapeObject,
+                            objectConfig,
+                            position,
+                            item,
+                            itemWidgetId,
+                            itemContainerId,
+                            cacheOriginal,
+                        }),
+                    ),
+                ),
         });
 
         return null;

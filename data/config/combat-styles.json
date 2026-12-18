@@ -535,6 +535,49 @@
             }
         ]
     },
+    "banner": {
+        "widget": 87,
+        "sounds": {"stab": 2562, "slash": 2560, "crush": 2560},
+        "retaliateButton": 26,
+        "special": {
+            "button": 10,
+            "layer": 12
+        },
+        "styles": [
+            {
+                "name": "Lunge",
+                "button": 2,
+                "varp": 0,
+                "stance": "accurate",
+                "attackType": "stab",
+                "animation": "stab"
+            },
+            {
+                "name": "Swipe",
+                "button": 3,
+                "varp": 1,
+                "stance": "aggressive",
+                "attackType": "slash",
+                "animation": "slash"
+            },
+            {
+                "name": "Pound",
+                "button": 4,
+                "varp": 2,
+                "stance": "aggressive",
+                "attackType": "crush",
+                "animation": "crush"
+            },
+            {
+                "name": "Block",
+                "button": 5,
+                "varp": 3,
+                "stance": "defensive",
+                "attackType": "stab",
+                "animation": "stab"
+            }
+        ]
+    },
     "mace": {
         "widget": 88,
         "sounds": {"crush": 2508, "stab": 2509},

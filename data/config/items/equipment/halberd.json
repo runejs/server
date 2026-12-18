@@ -45,7 +45,7 @@
                 "style": "halberd",
                 "animations": {
                     "attack": {
-                        "stab": 440,
+                        "stab": 428,
                         "slash": 440
                     },
                     "block": 430
@@ -141,7 +141,7 @@
                 "style": "halberd",
                 "animations": {
                     "attack": {
-                        "stab": 440,
+                        "stab": 428,
                         "slash": 440
                     },
                     "block": 430
@@ -232,7 +232,7 @@
                 "style": "halberd",
                 "animations": {
                     "attack": {
-                        "stab": 440,
+                        "stab": 428,
                         "slash": 440
                     },
                     "block": 430
@@ -329,7 +329,7 @@
                 "style": "halberd",
                 "animations": {
                     "attack": {
-                        "stab": 440,
+                        "stab": 428,
                         "slash": 440
                     },
                     "block": 430
@@ -430,7 +430,7 @@
                 "style": "halberd",
                 "animations": {
                     "attack": {
-                        "stab": 440,
+                        "stab": 428,
                         "slash": 440
                     },
                     "block": 430
@@ -527,7 +527,7 @@
                 "style": "halberd",
                 "animations": {
                     "attack": {
-                        "stab": 440,
+                        "stab": 428,
                         "slash": 440
                     },
                     "block": 430
@@ -624,7 +624,7 @@
                 "style": "halberd",
                 "animations": {
                     "attack": {
-                        "stab": 440,
+                        "stab": 428,
                         "slash": 440
                     },
                     "block": 430
@@ -721,7 +721,7 @@
                 "style": "halberd",
                 "animations": {
                     "attack": {
-                        "stab": 440,
+                        "stab": 428,
                         "slash": 440
                     },
                     "block": 430

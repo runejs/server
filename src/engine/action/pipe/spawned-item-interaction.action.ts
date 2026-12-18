@@ -6,6 +6,7 @@ import { numberHookFilter, questHookFilter, stringHookFilter } from '@engine/act
 import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
 import { findItem } from '@engine/config/config-handler';
 import type { ItemDetails } from '@engine/config/item-config';
+import { settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { logger } from '@runejs/common';
@@ -101,11 +102,7 @@ const spawnedItemInteractionPipe = (
     if (walkToPlugins.length > 0) {
         player.interact({
             target: { kind: 'item', item: worldItem },
-            run: () => {
-                for (const plugin of walkToPlugins) {
-                    plugin.handler?.({ player, worldItem, itemDetails });
-                }
-            },
+            run: () => settled(walkToPlugins.map(plugin => plugin.handler?.({ player, worldItem, itemDetails }))),
         });
 
         return null;

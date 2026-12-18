@@ -65,6 +65,16 @@ export interface InteractionRequest {
 }
 
 /**
+ * What running an action's handlers leaves for the interaction to watch. A handler that works on over ticks returns
+ * a promise, and a rejection in it (a delay ended because the actor was destroyed, as when a world shuts down) must
+ * reach the interaction, which lets that go, rather than be left unhandled.
+ */
+export const settled = (results: unknown[]): Promise<void> | undefined => {
+    const pending = results.filter((result): result is Promise<unknown> => result instanceof Promise);
+    return pending.length ? Promise.all(pending).then(() => undefined) : undefined;
+};
+
+/**
  * What a handler returns: `false` ends a repeating interaction, anything else lets it carry on.
  */
 export type InteractionOutcome = void | boolean;
@@ -241,7 +251,12 @@ export class Interaction {
         const tick = this.actor.tickQueue.currentTick;
         const movedRecently = tick - this.lastMovedTick <= 1;
         if (arriving && current.arriveDelay && movedRecently) {
-            this.actor.delayManager.applyArriveDelay(current.arriveDelayTicks).then(() => this.run(current));
+            // An actor destroyed during the delay (logging out, a world shutting down) never acts: its rejection is
+            // the same plain string a destroyed script's is, and is let go the same way
+            this.actor.delayManager.applyArriveDelay(current.arriveDelayTicks).then(
+                () => this.run(current),
+                error => this.failed(error),
+            );
         } else {
             this.run(current);
         }

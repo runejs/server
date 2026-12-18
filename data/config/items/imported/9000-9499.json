@@ -1369,6 +1369,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -1447,6 +1448,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -2736,6 +2738,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "helmet",
             "requirements": {
                 "skills": {
                     "magic": 65,
@@ -4941,7 +4944,60 @@
                     43328
                 ]
             ]
-        }
+        },
+        "examine": "A blurite crossbow.",
+        "tradable": false,
+        "weight": 4,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "crossbow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 16
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 6,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 30
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Blurite_crossbow"
+        },
+        "___animations": "not yet watched"
     },
     "rs:jade_bolt_tips": {
         "cache": {

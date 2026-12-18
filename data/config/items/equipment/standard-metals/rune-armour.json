@@ -233,6 +233,7 @@
     },
     "rs:rune_defender": {
         "extends": "rs:rune_armour_base",
+        "groups": ["rune_metal", "equipment", "off_hand", "defender"],
         "examine": "A defensive weapon.",
         "weight": 0.453,
         "equipment_data": {
@@ -375,7 +376,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
-            "equipment_type": "hat",
+            "equipment_type": "medium_helmet",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -510,6 +511,9 @@
                 ]
             ],
             "noted": true
+        },
+        "equipment_data": {
+            "equipment_type": "helmet"
         }
     },
     "rs:rune_sq_shield": {

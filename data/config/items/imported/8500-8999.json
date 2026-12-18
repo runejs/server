@@ -8811,7 +8811,60 @@
                 "female_offset": 6
             },
             "noted": true
-        }
+        },
+        "examine": "This fires crossbow bolts.",
+        "tradable": true,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "crossbow"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "requirements": {
+                "skills": {
+                    "ranged": 28
+                }
+            },
+            "offensive_bonuses": {
+                "speed": 5,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 42
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "crossbow",
+                "animations": {
+                    "attack": {
+                        "shoot": 4230
+                    },
+                    "block": 424
+                }
+            }
+        },
+        "metadata": {
+            "wikiId": "Dorgeshuun_crossbow"
+        },
+        "___animations": "not yet watched"
     },
     "rs:bone_bolts": {
         "cache": {
@@ -9943,6 +9996,9 @@
         "weight": 0.003,
         "metadata": {
             "wikiId": "Pirate_bandana_(Trouble_Brewing)"
+        },
+        "equipment_data": {
+            "equipment_type": "medium_helmet"
         }
     },
     "rs:pirate_hat": {
@@ -10004,6 +10060,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -10678,6 +10735,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -10767,6 +10825,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -10856,6 +10915,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -10945,6 +11005,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -11034,6 +11095,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -11123,6 +11185,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -11212,6 +11275,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "head",
+            "equipment_type": "hat",
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -11303,11 +11367,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Cutthroat_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:guilded_smile_flag": {
         "cache": {
@@ -11341,6 +11420,44 @@
                 "male_offset": 0,
                 "female_offset": 6
             }
+        },
+        "examine": "The flag of The Gilded Smile.",
+        "tradable": false,
+        "weight": 2.267,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand",
+            "flag"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "one_handed",
+            "offensive_bonuses": {
+                "speed": 4,
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Gilded_smile_flag"
         }
     },
     "rs:bronze_fist_flag": {
@@ -11409,11 +11526,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Bronze_fist_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:lucky_shot_flag": {
         "cache": {
@@ -11481,11 +11613,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Lucky_shot_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:treasure_flag": {
         "cache": {
@@ -11553,11 +11700,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Treasure_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:phasmatys_flag": {
         "cache": {
@@ -11625,11 +11787,26 @@
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
+            },
+            "weapon_info": {
+                "style": "banner",
+                "animations": {
+                    "attack": {
+                        "stab": 1428,
+                        "slash": 1428,
+                        "crush": 1428
+                    },
+                    "block": 1429,
+                    "stand": 1421,
+                    "walk": 1422,
+                    "run": 1427
+                }
             }
         },
         "metadata": {
             "wikiId": "Phasmatys_flag"
-        }
+        },
+        "___animations": "not yet watched"
     },
     "rs:bowl_of_red_water": {
         "cache": {

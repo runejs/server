@@ -1,15 +1,15 @@
+import type { ItemConfig } from '@engine/cache/item-codec';
+import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import type { ItemCacheConfiguration } from '@engine/config/item-cache-config';
 import { NOTED_SUFFIX, NOTE_TEMPLATE_KEY, definitionFromCacheBlock, noteDefinition } from '@engine/config/item-cache-config';
+import { type ItemEdit, applyItemEdit } from '@engine/config/item-edits';
 import type { ItemRegistry } from '@engine/config/item-registry';
-import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
-import { type ItemEdit, overlayConfig } from '@engine/config/item-edits';
+import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
+import { ModError } from '@engine/mods/manifest';
 import { deepMerge } from '@engine/util/objects';
 import type { SkillName } from '@engine/world/actor/skills';
 import { logger } from '@runejs/common';
-import type { ItemConfig } from '@engine/cache/item-codec';
 import { loadConfigurationFiles } from '@runejs/common/fs';
-import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
-import { ModError } from '@engine/mods/manifest';
 import _ from 'lodash';
 
 export type WeaponStyle =
@@ -26,6 +26,7 @@ export type WeaponStyle =
     | 'polestaff'
     | 'scythe'
     | 'spear'
+    | 'banner'
     | 'mace'
     | 'dagger'
     | 'magical_staff'
@@ -65,7 +66,21 @@ export const equipmentIndex = (equipmentSlot: EquipmentSlot): number => equipmen
 export const getEquipmentSlot = (index: number): EquipmentSlot =>
     Object.keys(equipmentIndices).find(key => equipmentIndices[key] === index) as EquipmentSlot;
 
-export type EquipmentType = 'hat' | 'helmet' | 'torso' | 'full_top' | 'one_handed' | 'two_handed';
+/**
+ * How an item is worn, where its slot has more than one way. Head items hide some of the wearer's own head: a `hat`
+ * nothing, a `medium_helmet` the hair, a `helmet` hair and beard, a `mask` the beard (the cache says which, as the
+ * hair and jaw slots an item takes). Torso: a `full_top` hides the arms. Main hand: a `two_handed` weapon takes the shield.
+ */
+export type EquipmentType = 'hat' | 'medium_helmet' | 'helmet' | 'mask' | 'torso' | 'full_top' | 'one_handed' | 'two_handed';
+
+/** What of the wearer's own head shows under a head item of `type` (none: nothing worn). */
+export const headShows = (worn: boolean, type: EquipmentType | undefined): { hair: boolean; beard: boolean } => {
+    if (!worn) {
+        return { hair: true, beard: true };
+    }
+    // An item of no type is read as a medium helmet, as it always was: hair hidden, beard shown
+    return { hair: type === 'hat' || type === 'mask', beard: type !== 'helmet' && type !== 'mask' };
+};
 
 export interface ItemRequirements {
     skills?: { [key: string]: number };
@@ -435,7 +450,7 @@ export async function loadItemConfigurations(
         if (!itemConfigurations[key]) {
             throw new Error(`An edit names ${key}, which is not an item's own entry in the configs.`);
         }
-        itemConfigurations[key] = overlayConfig(itemConfigurations[key], edit);
+        itemConfigurations[key] = applyItemEdit(itemConfigurations[key], edit);
     }
 
     const entries: ResolvedEntry[] = [];
