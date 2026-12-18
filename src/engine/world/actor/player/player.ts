@@ -146,7 +146,6 @@ export class Player extends Actor {
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
     public readonly numericInputEvent: Subject<number>;
-    public readonly dialogueInteractionEvent: Subject<number>;
     public readonly personalInstance = new WorldInstance(v4());
     public readonly interfaceState = new InterfaceState(this);
     /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */
@@ -234,7 +233,6 @@ export class Player extends Actor {
         this.queuedWidgets = [];
         this._carryWeight = 0;
         this._equipment = new ItemContainer(14);
-        this.dialogueInteractionEvent = new Subject<number>();
         this.numericInputEvent = new Subject<number>();
         this._nearbyChunks = [];
         this.friendsList = [];
@@ -913,8 +911,8 @@ export class Player extends Actor {
      * @param volume The volume to play the sound at; defaults to 10 (max).
      * @param delay The delay after which to play the sound; defaults to 0 (no delay).
      */
-    public playSound(soundId: number, volume: number = 10, delay: number = 0): void {
-        this.outgoingPackets.playSound(soundId, volume, delay);
+    public playSound(soundId: number, plays: number = 1, delay: number = 0): void {
+        this.outgoingPackets.playSound(soundId, plays, delay);
     }
 
     /**

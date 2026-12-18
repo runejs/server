@@ -23,7 +23,7 @@ export const action: itemOnObjectActionHandler = async details => {
     }
 
     player.playAnimation(FILL_ANIMATION);
-    player.playSound(FILL_SOUND, 5);
+    player.playSound(FILL_SOUND);
     await player.delayManager.applyDelay(FILL_TICKS);
 
     if (player.removeFirstItem(gameId('rs:grain')) === -1) {

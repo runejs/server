@@ -110,7 +110,7 @@ const endDuel = (player: Player): void => {
 const sendsWithTeleport = (player: Player, delay: number): void => {
     player.playAnimation({ id: TELEPORT_ANIMATION, delay });
     player.playGraphics({ id: TELEPORT_GRAPHIC, height: 92, delay });
-    player.playSound(TELEPORT_SOUND, 10);
+    player.playSound(TELEPORT_SOUND);
 };
 
 const appear = (npc: Npc, form: Form): void => {
@@ -154,7 +154,7 @@ export const startDuel = async (player: Player, kolodion: Npc): Promise<void> =>
     }
     await schedule(3);
     player.instance.playGraphic(FORM_SPAWN, SMOKE, 124, 40);
-    player.playSound(SMOKE_SOUND, 10);
+    player.playSound(SMOKE_SOUND);
     await schedule(2);
     const npc = await activeWorld.spawnNpc(form.key, FORM_SPAWN.clone(), 'WEST', 0, player.instance, { respawn: false });
     duels.set(player, npc);

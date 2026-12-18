@@ -61,7 +61,7 @@ const castCharge = (player: Player): void => {
     player.sendMessage('You feel charged with magic power.');
     player.playAnimation(CAST_ANIMATION);
     player.playGraphics({ id: CAST_GRAPHIC, height: 128, delay: 32 });
-    player.playSound(CHARGE_SOUND, 10);
+    player.playSound(CHARGE_SOUND);
     consumeRunes(player, CHARGE);
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
     player.skills.addExp(Skill.MAGIC, CHARGE.experience);
@@ -100,7 +100,7 @@ const followCharges = (world: World): void => {
             }
             delete mageArenaOf(player).charge;
             player.sendMessage('Your magical charge fades away.');
-            player.playSound(CHARGE_GONE_SOUND, 10);
+            player.playSound(CHARGE_GONE_SOUND);
         }
     });
 };

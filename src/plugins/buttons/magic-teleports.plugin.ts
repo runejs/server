@@ -294,7 +294,7 @@ const homeTeleport = async (player: Player): Promise<void> => {
             player.playAnimation(stage.animation);
             player.playGraphics({ id: stage.graphic, delay: 0, height: 0 });
             if (stage.sound !== undefined) {
-                player.outgoingPackets.playSound(stage.sound, 10);
+                player.outgoingPackets.playSound(stage.sound);
             }
         }
         await player.tickQueue.requestTicks({ ticks: HOME_TELEPORT_TICKS - tick, type: QueueType.WEAK });
@@ -337,7 +337,7 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
 
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
     player.playAnimation(animationIds.teleport);
-    player.outgoingPackets.playSound(soundIds.teleport, 10);
+    player.outgoingPackets.playSound(soundIds.teleport);
     player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
 
     try {

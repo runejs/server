@@ -102,5 +102,5 @@ export const walkThroughDoor = async (player: Player, door: LandscapeObject, lea
     }
     player.teleport(destination);
     void swingDoor(player.instance, door, leafId);
-    player.playSound(soundIds.openDoor, 7);
+    player.playSound(soundIds.openDoor);
 };

@@ -59,7 +59,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
         player.giveItem(bar.barId);
         player.skills.addExp(Skill.SMITHING, bar.experience);
         player.playAnimation(animationIds.smelting);
-        player.outgoingPackets.playSound(soundIds.smelting, 5);
+        player.outgoingPackets.playSound(soundIds.smelting);
 
         if (smelted + 1 < amount) {
             try {

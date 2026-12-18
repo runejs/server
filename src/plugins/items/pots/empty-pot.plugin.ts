@@ -16,7 +16,7 @@ export const action: itemInteractionActionHandler = details => {
     }
 
     inventory.remove(itemSlot);
-    player.playSound(soundIds.potContentModified, 5);
+    player.playSound(soundIds.potContentModified);
     player.giveItem(gameId('rs:pot'));
 };
 
