@@ -1,8 +1,9 @@
 {
     "next_id": 234,
-    "versions": {
-        "jingles": 0
+    "builds": {
+        "jingles": {
+            "seeded": 0
+        }
     },
-    "hash": {},
     "ids": {}
 }

@@ -1,9 +1,10 @@
 {
     "next_id": 28185,
-    "versions": {
-        "models": 0
+    "builds": {
+        "models": {
+            "seeded": 0
+        }
     },
-    "hash": {},
     "ids": {
         "gwd:bandos_boots_3": 19951,
         "gwd:ogre_2": 20368,

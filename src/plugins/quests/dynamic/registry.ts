@@ -93,11 +93,26 @@ export interface LoadedQuest {
  * Reads and validates every dynamic quest. A quest with a schema problem or a validation error is left out, with
  * every problem logged; warnings are logged and the quest loads.
  */
-export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: QuestCatalog = configCatalog): LoadedQuest[] => {
+export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: QuestCatalog = configCatalog): LoadedQuest[] =>
+    readDynamicQuests(root, catalog).quests;
+
+/** A quest folder that did not load, and why: the quest's id where its saga could be read, else the folder. */
+export interface UnloadedQuest {
+    where: string;
+    problems: string[];
+}
+
+/** The quests that load, and those that do not with the reasons, logged as `loadDynamicQuests` logs them. */
+export const readDynamicQuests = (
+    root: string = dynamicQuestRoot(),
+    catalog: QuestCatalog = configCatalog,
+): { quests: LoadedQuest[]; unloaded: UnloadedQuest[] } => {
     const quests: LoadedQuest[] = [];
+    const unloaded: UnloadedQuest[] = [];
     for (const loaded of readQuestDirectories(root)) {
         if (!loaded.quest) {
             logger.error(`[dynamic quests] ${loaded.directory} was not loaded:\n  ${loaded.problems.join('\n  ')}`);
+            unloaded.push({ where: loaded.directory, problems: loaded.problems });
             continue;
         }
 
@@ -108,14 +123,14 @@ export const loadDynamicQuests = (root: string = dynamicQuestRoot(), catalog: Qu
         }
 
         if (errors.length > 0) {
-            logger.error(
-                `[dynamic quests] ${loaded.quest.id} was not loaded:\n  ${errors.map(e => `${e.where}: ${e.message}`).join('\n  ')}`,
-            );
+            const problems = errors.map(e => `${e.where}: ${e.message}`);
+            logger.error(`[dynamic quests] ${loaded.quest.id} was not loaded:\n  ${problems.join('\n  ')}`);
+            unloaded.push({ where: loaded.quest.id, problems });
             continue;
         }
 
         quests.push({ quest: loaded.quest, directory: loaded.directory, world: loaded.world });
     }
 
-    return quests;
+    return { quests, unloaded };
 };

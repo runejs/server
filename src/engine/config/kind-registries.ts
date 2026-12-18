@@ -3,8 +3,9 @@ import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRule
 
 /**
  * The registries of the cache kinds a mod brings as raw files (docs/MODS.md#numbering): models, frame groups, framemaps,
- * sequences, songs and jingles (archives 6 and 11), and varbits and varps (config groups 14 and 16). The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its
- * namespace and numbered from the source's number where it is free, else the counter's next above the 435's.
+ * sequences, songs and jingles (archives 6 and 11), varbits and varps (config groups 14 and 16) and spot anims (13).
+ * The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its namespace and
+ * take the lowest number free past the 435's.
  */
 export type CacheKind = 'models' | 'frames' | 'framemaps' | 'sequences' | 'songs' | 'jingles' | 'varbits' | 'varps' | 'spotanims';
 
@@ -35,9 +36,9 @@ export const CACHE_KINDS: Record<CacheKind, KindRules> = {
 const rules = (kind: CacheKind): RegistryRules<CacheKind> => ({
     kind: `${kind.charAt(0).toUpperCase()}${kind.slice(1, -1)}`,
     group: kind,
-    counterEnd: CACHE_KINDS[kind].end,
-    counterEndFor: `nothing: a ${kind.slice(0, -1)} id is 16 bits`,
-    seedEnd: CACHE_KINDS[kind].end,
+    firstNew: CACHE_KINDS[kind].native,
+    idEnd: CACHE_KINDS[kind].end,
+    idEndWhy: kind === 'varps' ? 'the 435 client keeps 2000 varps' : `a ${kind.slice(0, -1)} id is 16 bits`,
     seededBy: `Write one with next_id ${CACHE_KINDS[kind].native} and no ids: the 435's are named by number.`,
 });
 
@@ -76,13 +77,4 @@ export class KindRegistry extends KeyRegistry<CacheKind> {
         return key.startsWith(prefix) ? Number(key.slice(prefix.length)) : this.idOf(key);
     }
 
-    /** The key's id, keeping its source's number where free (KeyRegistry.assignKeeping) past the 435's. */
-    public assignKeeping(key: string, proposed: number | undefined): number {
-        return super.assignKeeping(key, proposed, CACHE_KINDS[this.cacheKind].native);
-    }
-
-    /** Every key its id, the ones keeping their source number first (KeyRegistry.assignAllKeeping). */
-    public assignAllKeepingKind(entries: { key: string; proposed: number | undefined }[]): void {
-        super.assignAllKeeping(entries, CACHE_KINDS[this.cacheKind].native);
-    }
 }

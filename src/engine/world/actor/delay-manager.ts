@@ -97,9 +97,14 @@ export class DelayManager {
             return Promise.resolve();
         }
 
-        return new Promise<void>((resolve, reject) => {
+        const free = new Promise<void>((resolve, reject) => {
             this.waiters.push({ resolve, reject });
         });
+        // Many hold an actor without waiting for the hold to end (a death, a guard's catch): the rejection a world
+        // shutting down sends is theirs to ignore, and must not surface as unhandled. A caller that awaits still
+        // gets it
+        free.catch(() => undefined);
+        return free;
     }
 
     /**

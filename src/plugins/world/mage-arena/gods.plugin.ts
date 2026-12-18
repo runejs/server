@@ -255,7 +255,7 @@ const statue: objectInteractionActionHandler = ({ player, object }) => void pray
 const plugin: ContentPlugin = {
     pluginId: 'rs:mage_arena_gods',
     hooks: [
-        { type: 'object_interaction', objectIds: [2878, 2879], options: 'step-into', walkTo: true, handler: pool },
+        { type: 'object_interaction', objectIds: ['rs:object/2878', 'rs:object/2879'], options: 'step-into', walkTo: true, handler: pool },
         { type: 'object_interaction', objectIds: GODS.map(god => god.statue), options: 'pray at', walkTo: true, handler: statue },
         { type: 'npc_interaction', npcs: 'rs:chamber_guardian', options: 'talk-to', walkTo: true, handler: talkToGuardian },
         { type: 'npc_interaction', npcs: 'rs:chamber_guardian', options: 'trade', walkTo: true, handler: tradeWithGuardian },

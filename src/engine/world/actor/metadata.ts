@@ -21,11 +21,6 @@ export type ActorMetadata = {
     customMap: ConstructedRegion;
 
     /**
-     * The actor currently being followed by this actor.
-     */
-    following: Actor;
-
-    /**
      * The actor which the local actor is facing towards.
      */
     faceActor: Actor;

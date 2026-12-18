@@ -3,8 +3,8 @@ import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRule
 /** The 435 cache's objects: 0 - 19121, named by number (docs/MODS.md#numbering); the registry holds no keys for them. */
 export const NATIVE_OBJECT_COUNT = 19122;
 
-/** Ids below this are static objects (the 435's, and mods' after them); from it up, objects a running server adds. */
-export const STATIC_OBJECT_ID_LIMIT = 40000;
+/** Object ids are 16 bits on the wire. */
+export const OBJECT_ID_END = 65535;
 
 /** The object registry's file (data/config/object-registry.json): see key-registry.ts. */
 export type ObjectRegistryData = RegistryData<'objects'>;
@@ -12,9 +12,9 @@ export type ObjectRegistryData = RegistryData<'objects'>;
 const OBJECT_RULES: RegistryRules<'objects'> = {
     kind: 'Object',
     group: 'objects',
-    counterEnd: STATIC_OBJECT_ID_LIMIT,
-    counterEndFor: 'objects a running server adds',
-    seedEnd: STATIC_OBJECT_ID_LIMIT,
+    firstNew: NATIVE_OBJECT_COUNT,
+    idEnd: OBJECT_ID_END,
+    idEndWhy: 'object ids are 16 bits',
     seededBy: `Write one with next_id ${NATIVE_OBJECT_COUNT} and no ids: the 435 objects are named by number.`,
 };
 

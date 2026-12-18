@@ -3,7 +3,7 @@ import 'json5/lib/register';
 import type { ItemPresetConfiguration } from '@engine/config/item-config';
 import { type ItemDetails, type LoadedItems, loadItemConfigurations, resolveItem } from '@engine/config/item-config';
 import { dataPath } from '@engine/config/data-dir';
-import { DynamicItemLedger, DynamicItems, ProvisionalItemIds } from '@engine/config/dynamic-items';
+import { DynamicItemLedger, DynamicItems, type ItemNumbers, ProvisionalItemIds } from '@engine/config/dynamic-items';
 import type { Item } from '@engine/world/items/item';
 import { ItemFamilies, loadItemFamilies } from '@engine/world/items/item-families';
 import { type ItemEdit, ItemEdits, overlayConfig } from '@engine/config/item-edits';
@@ -11,7 +11,10 @@ import { type ItemAddition, ItemAdditions } from '@engine/config/item-additions'
 import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
 import { Js5Store } from '@engine/cache/js5';
 import { useItemRegistry } from '@engine/config/item-keys';
-import { ItemRegistry, LIVE_STATIC_ITEM_IDS, registryOptionsFromEnv } from '@engine/config/item-registry';
+import { ItemRegistry, registryOptionsFromEnv } from '@engine/config/item-registry';
+import { join } from 'path';
+import { canonRoot } from '@engine/config/canon-root';
+import { LiveRegistry, hoursSincePull, liveRegistryPath, settleLiveNumbers } from '@engine/config/live-registry';
 import { NpcRegistry, npcRegistryOptionsFromEnv } from '@engine/config/npc-registry';
 import { ObjectRegistry, objectRegistryOptionsFromEnv } from '@engine/config/object-registry';
 import { loadObjectConfigurations } from '@engine/config/object-config';
@@ -80,8 +83,8 @@ export let dynamicItems: DynamicItems | null = null;
 export const useDynamicItems = (path: string): DynamicItems => {
     if (!dynamicItems || dynamicItemLedgerPath !== path) {
         dynamicItems = new DynamicItems(
-            DynamicItemLedger.load(path),
-            new ProvisionalItemIds(),
+            DynamicItemLedger.load(path, itemNumbers),
+            new ProvisionalItemIds(itemNumbers),
             () => ({ items: itemMap, itemIds: itemIdMap }),
             equipmentLimits,
         );
@@ -203,7 +206,6 @@ export const loadLiveItems = async (change: LiveItemChange = {}): Promise<Loaded
             edits,
             configs,
             modSources(activeMods, 'items'),
-            key => modSourceNumbers('items', key),
             cacheRef,
         );
     } catch (error) {
@@ -218,7 +220,7 @@ export const loadLiveItems = async (change: LiveItemChange = {}): Promise<Loaded
 export const applyItems = (loaded: LoadedItems): string[] => {
     const families = loadItemFamilies(dataPath('config', 'item-families.json'), loaded.items);
     // An item added live that no longer loads under its key was renamed: its old key goes (its id stays, under the new).
-    for (const key of Object.keys(itemMap).filter(key => !loaded.items[key] && isLiveStaticId(itemMap[key].gameId))) {
+    for (const key of Object.keys(itemMap).filter(key => !loaded.items[key] && isLiveAddition(key))) {
         if (itemIdMap[itemMap[key].gameId] === key) {
             delete itemIdMap[itemMap[key].gameId];
         }
@@ -252,7 +254,56 @@ export const applyItems = (loaded: LoadedItems): string[] => {
     return changed;
 };
 
-const isLiveStaticId = (id: number): boolean => id >= LIVE_STATIC_ITEM_IDS.first && id < LIVE_STATIC_ITEM_IDS.end;
+/** Whether a key is an item added live, or was one before a rename. */
+const isLiveAddition = (key: string): boolean => itemAdditions?.idOf(key) !== undefined || itemAdditions?.current(key) !== key;
+
+/** The item numbers a running server gave, beside the canon: items added live and canon quest items, number to key. */
+const readLiveItemNumbers = (): Map<number, string> => {
+    const numbers = new Map<number, string>();
+    for (const [key, id] of Object.entries(ItemAdditions.load(join(canonRoot(), 'item-additions.json')).ids())) {
+        numbers.set(id, key);
+    }
+    for (const [key, id] of Object.entries(DynamicItemLedger.load(join(canonRoot(), 'ids.json')).toJSON().items)) {
+        numbers.set(id, key);
+    }
+    return numbers;
+};
+
+/** The item registry's live layer, beside the canon (live-registry). */
+export let itemLiveLayer: LiveRegistry = LiveRegistry.inMemory();
+
+/**
+ * Settles the item registry against the numbers a running server gave, before any new key is numbered: a committed
+ * key whose number a live item holds moves (recorded beside the canon on the deployed server, folded and saved on a
+ * writable one), and from here no key is given a number a live or quest item holds (docs/MODS.md#numbering).
+ */
+const settleLiveItemNumbers = (registry: ItemRegistry): void => {
+    const live = readLiveItemNumbers();
+    itemLiveLayer = LiveRegistry.load(liveRegistryPath(canonRoot(), 'items'));
+    const moved = settleLiveNumbers(registry, live, itemLiveLayer);
+    if (moved.length) {
+        logger.warn(
+            `${moved.length} committed item(s) held numbers a running server gave live or quest items, and moved: ${moved.join(', ')}.`,
+        );
+    }
+    registry.holdElsewhere(id => live.has(id) || (itemAdditions?.holdsId(id) ?? false) || (dynamicItems?.holdsId(id) ?? false));
+    registry.attachLive(itemLiveLayer);
+    if (!registry.readonly && live.size) {
+        const hours = hoursSincePull(canonRoot());
+        if (hours === null || hours > PULL_HINT_HOURS) {
+            logger.warn(
+                `The canon here was ${hours === null ? 'never pulled' : `last pulled ${Math.floor(hours)} hours ago`}: ` +
+                    'run deploy/host/canon.sh pull before numbering new items, or a number may collide with one the server gave.',
+            );
+        }
+    }
+};
+
+/** How old a canon pull may be before a writable build says to pull again. */
+const PULL_HINT_HOURS = 12;
+
+/** The one item allocator: the lowest number no item holds, committed, live or a quest's (docs/MODS.md#numbering). */
+const itemNumbers: ItemNumbers = skip => itemRegistry.lowestFree(undefined, skip);
 
 /** Reads the item configs again, with the live additions and edits, and puts what came out new or different in place. */
 export const reloadItems = async (): Promise<string[]> => applyItems(await loadLiveItems());
@@ -303,21 +354,8 @@ export let bossOverlays = new Map<string, BossOverlay>();
 export let kindRegistries: Record<CacheKind, KindRegistry>;
 /** Every mod's raw cache files, numbered and their references rewritten: what the build writes for them. */
 export let modCacheGroups: ModCacheGroups = emptyModCacheGroups();
-/**
- * The source number a mod's numbers.json gives one of its NPCs, objects or items: the registries keep it where it is
- * free (docs/MODS.md#numbering), as they do for the raw kinds.
- */
 /** Resolves a config's model, sequence, varbit or varp references (cache-refs), once the kinds are numbered. */
 let cacheRef: RefResolver = nativeRefsOnly;
-
-export let modSourceNumbers: (kind: 'npcs' | 'objects' | 'items', key: string) => number | undefined = () => undefined;
-
-const sourceNumbersOf =
-    (files: ModCacheFiles[]): typeof modSourceNumbers =>
-    (kind, key) => {
-        const namespace = key.slice(0, key.indexOf(':'));
-        return files.find(file => file.namespace === namespace)?.numbers[kind]?.[key.slice(namespace.length + 1)];
-    };
 
 export function saveKindRegistriesIfDirty(): void {
     for (const registry of Object.values(kindRegistries ?? {})) {
@@ -427,12 +465,12 @@ export async function loadGameConfigurations(): Promise<void> {
         .map(readModCacheFiles)
         .filter((files): files is ModCacheFiles => files !== null);
     modCacheGroups = numberModCacheFiles(modCacheFiles, kindRegistries);
-    modSourceNumbers = sourceNumbersOf(modCacheFiles);
     saveKindRegistriesIfDirty();
     cacheRef = kindRefResolver(kindRegistries);
 
     // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
     itemRegistry = ItemRegistry.load(itemRegistryPath(), registryOptionsFromEnv());
+    settleLiveItemNumbers(itemRegistry);
     useItemRegistry(itemRegistry);
     const registered = itemRegistry.size;
     const { items, itemIds, itemPresets, itemGroups } = await loadItemConfigurations(
@@ -441,7 +479,6 @@ export async function loadGameConfigurations(): Promise<void> {
         {},
         {},
         modSources(activeMods, 'items'),
-        key => modSourceNumbers('items', key),
         cacheRef,
     );
     if (itemRegistry.size !== registered) {
@@ -471,7 +508,6 @@ export async function loadGameConfigurations(): Promise<void> {
         npcRegistry,
         modSources(activeMods, 'npcs'),
         cacheRef,
-        key => modSourceNumbers('npcs', key),
     );
     saveNpcRegistryIfDirty();
     npcMap = npcs;
@@ -543,7 +579,6 @@ export async function loadGameConfigurations(): Promise<void> {
         objectRegistry,
         modSources(activeMods, 'objects'),
         cacheRef,
-        key => modSourceNumbers('objects', key),
     );
     saveObjectRegistryIfDirty();
     objectDefinitions = objects.definitions;

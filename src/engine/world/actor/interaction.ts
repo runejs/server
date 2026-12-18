@@ -1,8 +1,10 @@
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
+import { objectFootprint } from '@engine/world/map/object-footprint';
 import { reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
@@ -26,6 +28,12 @@ export interface InteractionRequest {
      */
     run: () => InteractionOutcome | Promise<InteractionOutcome>;
     /**
+     * Whether the actor still has the target, asked every turn it is not delayed, before reach and before any
+     * step (2004Scape's validateTarget): an NPC's leash from its spawn, which lets go of a target out of its range
+     * whether or not it can get at it. False ends the interaction.
+     */
+    holds?: () => boolean;
+    /**
      * How many tiles away still counts as reached. Defaults to one, adjacent.
      */
     distance?: number;
@@ -42,9 +50,11 @@ export interface InteractionRequest {
     /**
      * How the actor goes after another actor. `route` finds a way, as a player's click does. `direct` steps
      * straight at the target one tile a tick and stops when something is in the way, which is how the game's
-     * NPCs pursue and why a fence is a safe spot from them. Defaults to `route`.
+     * NPCs pursue and why a fence is a safe spot from them. `follow` walks naively onto the tile the target last
+     * stepped from, every turn, as a player follows another (2004Scape's op3 and followX): it never reaches the
+     * target and never gives up for being blocked. Defaults to `route`.
      */
-    pursuit?: 'route' | 'direct';
+    pursuit?: 'route' | 'direct' | 'follow';
     /**
      * Whether arriving delays the actor for a tick when they moved on the way, which is what lines an
      * action's animation up with the last step. Defaults to true; combat passes false.
@@ -84,13 +94,15 @@ type ActiveInteraction = InteractionRequest & {
     arriveDelay: boolean;
     arriveDelayTicks: number;
     repeat: boolean;
-    pursuit: 'route' | 'direct';
+    pursuit: 'route' | 'direct' | 'follow';
 };
 
 /**
- * How many ticks an interaction with a moving target may spend not moving and not in reach before it is given up.
+ * How far a route to an object may stray from the player, each way: rsmod's pathfinder, which 2004Scape's engine
+ * routes with, searches a 128-tile square around the player, and the client a 104-tile scene. The Magic Guild's door
+ * is 53 steps from the far side of its garden fence, 21 tiles out at the farthest.
  */
-const STALLED_TICKS = 10;
+const OBJECT_SEARCH_RADIUS = 64;
 
 const CARDINAL_STEPS: [number, number][] = [
     [-1, 0],
@@ -117,7 +129,6 @@ export class Interaction {
     private current: ActiveInteraction | null = null;
     private lastMovedTick: number = Number.NEGATIVE_INFINITY;
     private lastRunTick: number = Number.NEGATIVE_INFINITY;
-    private stalledTicks: number = 0;
     private reached: boolean = false;
     /**
      * Where a moving target stood when the route to it was planned; a move since means a new route.
@@ -151,7 +162,6 @@ export class Interaction {
             pursuit: 'route',
             ...request,
         };
-        this.stalledTicks = 0;
         this.reached = false;
         this.plannedFor = null;
         this.lastRunTick = Number.NEGATIVE_INFINITY;
@@ -212,7 +222,7 @@ export class Interaction {
             return;
         }
 
-        if (!this.targetPresent(current.target)) {
+        if (!this.targetPresent(current.target) || (current.holds && !current.holds())) {
             this.cancel();
             this.actor.walkingQueue.process();
             return;
@@ -340,40 +350,36 @@ export class Interaction {
      * when the old one has run out short, and giving up after a while when there is no way there at all.
      */
     private keepWalking(current: ActiveInteraction): void {
-        // Planning happens before this turn's step, so the last step to look at is the previous turn's
-        const movedThisTick = this.lastMovedTick === this.actor.tickQueue.currentTick - 1;
-        if (movedThisTick) {
-            this.stalledTicks = 0;
-        }
-
         const chasing = current.target.kind === 'actor';
+        if (current.target.kind === 'actor' && current.pursuit === 'follow') {
+            this.followStep(current.target.actor);
+            return;
+        }
         if (chasing && current.pursuit === 'direct') {
             // Straight at the target, every tick, for as long as the target is worth pursuing: whoever started
             // the pursuit decides when it ends, and standing blocked is not a reason
             this.walkTowards();
             return;
         }
-        if (chasing && this.targetMovedSincePlanned(current.target)) {
+        // A target that has moved is planned for again only once the actor is on the last leg of its route, as
+        // 2004Scape's engine re-plans a player's chase (isLastOrNoWaypoint): until then the old route is walked on
+        if (chasing && this.targetMovedSincePlanned(current.target) && this.actor.walkingQueue.onLastLeg()) {
             this.walkTowards();
-            if (!movedThisTick && !this.actor.walkingQueue.moving() && ++this.stalledTicks >= STALLED_TICKS) {
+        } else if (!this.actor.walkingQueue.moving()) {
+            // The route ran out short of reach. Something that does not move has no better route; a moving target
+            // is planned for again from where it stands now
+            if (!chasing) {
                 this.giveUp();
+                return;
             }
-            return;
+            this.walkTowards();
         }
 
-        // Still on a route: the turn's step is the next of it
-        if (this.actor.walkingQueue.moving()) {
-            return;
-        }
-
-        // The route ran out short. Something that does not move has no better route; a moving target is
-        // re-routed to for a while
-        if (!chasing || ++this.stalledTicks >= STALLED_TICKS) {
+        // Out of reach with no route left and no step to take this turn: the game gives up on the spot, as near as
+        // the actor could get (2004Scape's processInteraction)
+        if (chasing && !this.actor.walkingQueue.moving()) {
             this.giveUp();
-            return;
         }
-
-        this.walkTowards();
     }
 
     private targetMovedSincePlanned(target: InteractionTarget): boolean {
@@ -431,6 +437,16 @@ export class Interaction {
             }
             this.actor.walkingQueue.clear();
             this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius, ignoreDestination: true });
+            if (!this.actor.walkingQueue.moving()) {
+                // No way to them: as near to them as the actor can get
+                const size = isNpc(target.actor) ? (target.actor as Npc).size : 1;
+                this.actor.pathfinding.walkToReach(() => false, searchRadius, {
+                    x: destination.x,
+                    y: destination.y,
+                    width: size,
+                    length: size,
+                });
+            }
             return;
         }
 
@@ -438,9 +454,12 @@ export class Interaction {
         if (target.kind === 'object' && current.distance === 1) {
             // To the nearest tile the object is used from, as the game routes a click on it
             const { object } = target;
+            const footprint = objectFootprint(object);
             this.actor.pathfinding.walkToReach(
                 (x, y) => reachesObject((fromX, fromY) => this.actor.pathfinding.tileFlags(fromX, fromY, object.level), { x, y }, object),
-                searchRadius,
+                Math.max(OBJECT_SEARCH_RADIUS, searchRadius),
+                // Out of reach altogether: as near to it as the actor can get, and "I can't reach that!" there
+                { x: footprint.x, y: footprint.y, width: footprint.width, length: footprint.height },
             );
             return;
         }
@@ -459,20 +478,30 @@ export class Interaction {
     }
 
     /**
-     * One tile straight at the target: the diagonal when both axes differ, else along whichever axis does,
-     * never onto the target's own tile, and only where the step is open. Beside the target on a diagonal, the
-     * actor squares up to an orthogonal tile instead.
+     * One tile straight at the target: the diagonal when both axes differ, else along whichever axis does, never
+     * onto the target, and only where the step may be taken. Beside the target on a diagonal, the actor squares up
+     * to an orthogonal tile instead. Footprints count, as the game counts them: a big NPC goes for the target's
+     * nearest side and never steps on top of it.
      */
     private stepTowards(target: Actor): void {
         const from = this.actor.position;
         const to = target.position;
-        const dx = Math.sign(to.x - from.x);
-        const dy = Math.sign(to.y - from.y);
-        const besideOnDiagonal = Math.abs(to.x - from.x) === 1 && Math.abs(to.y - from.y) === 1;
+        const size = this.actor.size;
+        const targetSize = target.size;
+        // Which way the target's footprint lies from the actor's, on each axis: none where they overlap on it
+        const side = (start: number, length: number, otherStart: number, otherLength: number): number =>
+            otherStart > start + length - 1 ? 1 : otherStart + otherLength - 1 < start ? -1 : 0;
+        const dx = side(from.x, size, to.x, targetSize);
+        const dy = side(from.y, size, to.y, targetSize);
+        const gapX = dx > 0 ? to.x - (from.x + size - 1) : dx < 0 ? from.x - (to.x + targetSize - 1) : 0;
+        const gapY = dy > 0 ? to.y - (from.y + size - 1) : dy < 0 ? from.y - (to.y + targetSize - 1) : 0;
+        const besideOnDiagonal = gapX === 1 && gapY === 1;
+        const onTop = (x: number, y: number): boolean =>
+            x <= to.x + targetSize - 1 && to.x <= x + size - 1 && y <= to.y + targetSize - 1 && to.y <= y + size - 1;
 
         const steps: [number, number][] = [];
         if (dx === 0 && dy === 0) {
-            // On the target's own tile: any way off it
+            // On the target: any way off it
             const [offX, offY] = CARDINAL_STEPS[Math.floor(random() * CARDINAL_STEPS.length)];
             steps.push([offX, offY]);
         }
@@ -489,12 +518,33 @@ export class Interaction {
         this.actor.walkingQueue.clear();
         for (const [stepX, stepY] of steps) {
             const step = new Position(from.x + stepX, from.y + stepY, from.level);
-            if (step.equals(to) || !this.actor.pathfinding.canMoveTo(from, step)) {
+            if ((onTop(step.x, step.y) && !onTop(from.x, from.y)) || !this.actor.pathfinding.canStep(from, step)) {
                 continue;
             }
             this.actor.walkingQueue.valid = true;
             this.actor.walkingQueue.add(step.x, step.y);
             return;
+        }
+    }
+
+    /**
+     * Walks a step (two when running) towards the tile the leader last stepped from, or the tile west of them when
+     * they have not stepped since they appeared, as 2004Scape's engine sets lastStepX. Each step is the game's naive
+     * one: straight at the tile, or along one axis when that is blocked, or no step at all.
+     */
+    private followStep(leader: Actor): void {
+        const to = leader.lastMovementPosition ?? new Position(leader.position.x - 1, leader.position.y, leader.position.level);
+        this.actor.walkingQueue.clear();
+        const steps = isPlayer(this.actor) && this.actor.settings.runEnabled ? 2 : 1;
+        let from = this.actor.position;
+        for (let i = 0; i < steps; i++) {
+            const step = this.actor.pathfinding.naiveStep(from, to);
+            if (!step) {
+                return;
+            }
+            this.actor.walkingQueue.valid = true;
+            this.actor.walkingQueue.add(step.x, step.y);
+            from = step;
         }
     }
 

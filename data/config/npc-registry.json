@@ -1,10 +1,9 @@
 {
     "next_id": 6479,
-    "versions": {
-        "npcs": 147
-    },
-    "hash": {
-        "npcs": "2344d2068061bc41b7acc2e83dd8e4276d2befd6"
+    "builds": {
+        "npcs": {
+            "2344d2068061bc41b7acc2e83dd8e4276d2befd6": 147
+        }
     },
     "ids": {
         "rs:hans": 0,

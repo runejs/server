@@ -16,7 +16,7 @@ import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import { projectileLockOn } from '@engine/world/actor/util';
-import { cutsceneLength, cutsceneProblems, isActorStep } from './problems';
+import { cutsceneLength, cutsceneProblems, isActorStep, stageLevel } from './problems';
 import { type ActorStep, type Cutscene, type DialogueLine, PLAYER, type Step, type Tile, type WorldStep } from './schema';
 
 /**
@@ -95,7 +95,8 @@ class CutsceneRun {
         private readonly options: CutsceneOptions,
     ) {
         this.start = player.position.copy();
-        this.level = cutscene.stage === 'shared' ? player.position.level : (cutscene.stage.around.level ?? 0);
+        // The floor the checks gave the cutscene's tiles; a shared stage plays where the player is when it names none
+        this.level = stageLevel(cutscene) ?? player.position.level;
         this.fades = cutscene.fade ?? true;
         this.aborted = new Promise(resolve => (this.signalAbort = resolve));
         this.hold = player.lock.hold('cutscene');
@@ -306,6 +307,8 @@ class CutsceneRun {
         queue.clear();
         queue.valid = true;
         queue.speed = running ? 'run' : 'walk';
+        // A cutscene's walk goes where it is told: nobody standing in the way holds it up
+        queue.scripted = true;
         let tiles = 0;
         let from: Tile = actor.position;
         for (const tile of path) {

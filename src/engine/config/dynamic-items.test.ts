@@ -2,18 +2,13 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { decodeItemFile } from '@engine/cache/item-codec';
-import {
-    DYNAMIC_ITEM_IDS,
-    DynamicItemLedger,
-    DynamicItems,
-    PROVISIONAL_ITEM_IDS,
-    ProvisionalItemIds,
-    encodeDynamicItem,
-    resolveDynamicItem,
-} from './dynamic-items';
 import { readSaveItems, writeSaveItems } from '@engine/world/actor/player/saved-items';
+import { DynamicItemLedger, DynamicItems, ProvisionalItemIds, encodeDynamicItem, resolveDynamicItem } from './dynamic-items';
 import { type ItemDetails, loadItemConfigurations } from './item-config';
-import { ItemRegistry } from './item-registry';
+import { ItemRegistry, NATIVE_ITEM_COUNT } from './item-registry';
+
+/** The first number the one item allocator gives, with no other item past the game's. */
+const FIRST = NATIVE_ITEM_COUNT;
 
 const GRAIL = {
     key: 'dq:test/lancelot_grail',
@@ -80,12 +75,12 @@ describe('items added while the server runs', () => {
         it('gives a key the next id once, writes it, and gives it the same id after a restart', () => {
             const path = join(dir, 'ids.json');
             const ledger = DynamicItemLedger.load(path);
-            expect(ledger.allocate('dq:a/one')).toBe(DYNAMIC_ITEM_IDS.first);
-            expect(ledger.allocate('dq:a/two')).toBe(DYNAMIC_ITEM_IDS.first + 1);
-            expect(ledger.allocate('dq:a/one')).toBe(DYNAMIC_ITEM_IDS.first);
+            expect(ledger.allocate('dq:a/one')).toBe(FIRST);
+            expect(ledger.allocate('dq:a/two')).toBe(FIRST + 1);
+            expect(ledger.allocate('dq:a/one')).toBe(FIRST);
             const again = DynamicItemLedger.load(path);
-            expect(again.idOf('dq:a/two')).toBe(DYNAMIC_ITEM_IDS.first + 1);
-            expect(again.allocate('dq:a/three')).toBe(DYNAMIC_ITEM_IDS.first + 2);
+            expect(again.idOf('dq:a/two')).toBe(FIRST + 1);
+            expect(again.allocate('dq:a/three')).toBe(FIRST + 2);
         });
 
         it('loses nothing when an older copy is written over it (a canon push from a stale checkout)', () => {
@@ -96,25 +91,29 @@ describe('items added while the server runs', () => {
             ledger.allocate('dq:a/two');
             writeFileSync(path, older);
             ledger.reload();
-            expect(ledger.idOf('dq:a/two')).toBe(DYNAMIC_ITEM_IDS.first + 1);
-            expect(ledger.allocate('dq:a/three')).toBe(DYNAMIC_ITEM_IDS.first + 2);
-            expect(JSON.parse(readFileSync(path, 'utf8')).items['dq:a/two']).toBe(DYNAMIC_ITEM_IDS.first + 1);
+            expect(ledger.idOf('dq:a/two')).toBe(FIRST + 1);
+            expect(ledger.allocate('dq:a/three')).toBe(FIRST + 2);
+            expect(JSON.parse(readFileSync(path, 'utf8')).items['dq:a/two']).toBe(FIRST + 1);
         });
 
         it('refuses a copy that gives a key another id, or an id another key', () => {
             const path = join(dir, 'ids.json');
             const ledger = DynamicItemLedger.load(path);
             ledger.allocate('dq:a/one');
-            writeFileSync(path, JSON.stringify({ next: { item: 30005 }, items: { 'dq:a/other': DYNAMIC_ITEM_IDS.first } }));
+            writeFileSync(path, JSON.stringify({ next: { item: 30005 }, items: { 'dq:a/other': FIRST } }));
             expect(() => ledger.reload()).toThrow(/disagrees/);
             expect(() => ledger.allocate('dq:a/new')).toThrow(/disagrees/);
         });
 
-        it('continues from wherever its file says, so nothing depends on where the range starts', () => {
+        it('gives the lowest number no item holds, skipping its own and those it is told are taken, wherever they are', () => {
             const path = join(dir, 'ids.json');
-            const start = DYNAMIC_ITEM_IDS.first + 1 + Math.floor(Math.random() * 20000);
-            writeFileSync(path, JSON.stringify({ next: { item: start }, items: {} }));
-            expect(DynamicItemLedger.load(path).allocate('dq:a/one')).toBe(start);
+            // An id from before the one allocator, far up, is kept; the next is the lowest free, not one past it
+            writeFileSync(path, JSON.stringify({ next: { item: 30001 }, items: { 'dq:a/old': 30000 } }));
+            const ledger = DynamicItemLedger.load(path, skip => {
+                for (let id = FIRST; ; id++) if (id !== FIRST && !skip(id)) return id;
+            });
+            expect(ledger.idOf('dq:a/old')).toBe(30000);
+            expect(ledger.allocate('dq:a/one', id => id === FIRST + 1)).toBe(FIRST + 2);
         });
     });
 
@@ -138,22 +137,39 @@ describe('items added while the server runs', () => {
             expect(problems).toEqual([]);
             expect(copyItems[GRAIL.key]).toBe(item);
             expect(copyIds[item!.gameId]).toBe(GRAIL.key);
-            expect(item!.gameId).toBe(DYNAMIC_ITEM_IDS.first);
+            expect(item!.gameId).toBe(FIRST);
+        });
+
+        it('are for the players whose staged beats bring them in while not canon, for everyone once canon', () => {
+            const { dynamic } = fresh();
+            const heard: string[] = [];
+            dynamic.onChange(item => heard.push(item.key));
+            dynamic.declare(GRAIL, false, ['alice']);
+            expect([...(dynamic.playersFor(GRAIL.key) ?? [])]).toEqual(['alice']);
+            // Another player staging the same item is told of it, though the item itself is unchanged
+            dynamic.declare(GRAIL, false, ['alice', 'bob']);
+            expect([...(dynamic.playersFor(GRAIL.key) ?? [])].sort()).toEqual(['alice', 'bob']);
+            dynamic.declare(GRAIL, false, ['alice', 'bob']);
+            expect(heard).toHaveLength(2);
+            dynamic.declare(GRAIL, true);
+            expect(dynamic.playersFor(GRAIL.key)).toBeNull();
+            expect(dynamic.playersFor('rs:steel_med_helm')).toBeNull();
         });
 
         it('get a provisional id while not canon, and their permanent one, with the old id gone, at merge', () => {
             const { dynamic, copyIds } = fresh();
             const moves: [number, number | undefined][] = [];
             dynamic.onChange((item, previous) => moves.push([item.gameId, previous]));
+            // One allocator for both: the staged item's number is held while it runs, so the canon one is the next
             const staged = dynamic.declare(GRAIL, false).item!;
-            expect(staged.gameId).toBe(PROVISIONAL_ITEM_IDS.first);
+            expect(staged.gameId).toBe(FIRST);
             expect(dynamic.ledger.idOf(GRAIL.key)).toBeUndefined();
             const merged = dynamic.declare(GRAIL, true).item!;
-            expect(merged.gameId).toBe(DYNAMIC_ITEM_IDS.first);
-            expect(copyIds[PROVISIONAL_ITEM_IDS.first]).toBeUndefined();
+            expect(merged.gameId).toBe(FIRST + 1);
+            expect(copyIds[FIRST]).toBeUndefined();
             expect(moves).toEqual([
-                [PROVISIONAL_ITEM_IDS.first, undefined],
-                [DYNAMIC_ITEM_IDS.first, PROVISIONAL_ITEM_IDS.first],
+                [FIRST, undefined],
+                [FIRST + 1, FIRST],
             ]);
         });
 
@@ -191,10 +207,10 @@ describe('items added while the server runs', () => {
                 { inventory: [{ itemId: staged.gameId, amount: 1 }], bank: [], equipment: [], savedMetadata: {} },
                 identity,
             );
-            expect(saved.inventory[0]).toEqual({ itemId: PROVISIONAL_ITEM_IDS.first, amount: 1, key: GRAIL.key });
+            expect(saved.inventory[0]).toEqual({ itemId: FIRST, amount: 1, key: GRAIL.key });
 
             dynamic.declare(GRAIL, true);
-            expect(readSaveItems(saved, identity).inventory).toEqual([{ itemId: DYNAMIC_ITEM_IDS.first, amount: 1 }]);
+            expect(readSaveItems(saved, identity).inventory).toEqual([{ itemId: FIRST + 1, amount: 1 }]);
         });
 
         it('withdrawn before the merge, are kept in the save as unmapped, not lost', () => {

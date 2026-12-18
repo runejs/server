@@ -16,13 +16,13 @@ export default {
             type: 'equipment_change',
             eventType: 'equip',
             handler: equip,
-            itemIds: 5527,
+            itemIds: 'rs:air_tiara',
         },
         {
             type: 'equipment_change',
             eventType: 'unequip',
             handler: unequip,
-            itemIds: 5527,
+            itemIds: 'rs:air_tiara',
         },
     ],
 };

@@ -5,6 +5,7 @@ import type { Item } from '@engine/world/items/item';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { SURROUNDING_CHUNK_RADIUS } from '@engine/world/map/chunk-manager';
 import { CollisionMap } from '@engine/world/map/collision-map';
+import { Occupancy } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { World } from '@engine/world/world';
@@ -91,6 +92,11 @@ export class WorldInstance {
      * A list of game world chunks that have modifications made to them in this instance.
      */
     public readonly chunkModifications = new Map<string, InstancedChunk>();
+
+    /**
+     * The tiles the instance's NPCs and players stand on (2004Scape's entity collision).
+     */
+    public readonly occupancy = new Occupancy();
 
     /**
      * A list of players currently in this instance.

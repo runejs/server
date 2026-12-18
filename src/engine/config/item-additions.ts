@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import { dirname, join, relative, sep } from 'path';
 import type { ItemConfiguration, ItemDetails } from '@engine/config/item-config';
 import { type ItemEdit, NOT_LIVE_CACHE, editProblems, modelProblems, overlayConfig } from '@engine/config/item-edits';
-import { LIVE_STATIC_ITEM_IDS } from '@engine/config/item-registry';
+import { NATIVE_ITEM_COUNT } from '@engine/config/item-registry';
 
 /**
  * Static (`rs:`) items added on a running server (`item_add`, docs/LIVE-ITEMS.md#items-added-live), kept beside the quest
@@ -26,6 +26,7 @@ export interface ItemAddition {
 }
 
 export interface ItemAdditionsData {
+    /** One past the highest id given here: a record only, numbers come from the item registry's allocator. */
     next: number;
     ids: Record<string, number>;
     items: Record<string, ItemAddition>;
@@ -39,14 +40,14 @@ export interface ItemAdditionsData {
 /** The note a noted item brings, with an id of its own. */
 export const NOTED_SUFFIX = ':noted';
 
-const empty = (): ItemAdditionsData => ({ next: LIVE_STATIC_ITEM_IDS.first, ids: {}, items: {}, aliases: {} });
+const empty = (): ItemAdditionsData => ({ next: 0, ids: {}, items: {}, aliases: {} });
 
 export class ItemAdditions {
     private readonly byKey = new Map<string, number>();
     private readonly byId = new Map<number, string>();
     private items: Record<string, ItemAddition> = {};
     private readonly aliasOf = new Map<string, string>();
-    private next = LIVE_STATIC_ITEM_IDS.first;
+    private next = 0;
 
     private constructor(private readonly path: string | null) {}
 
@@ -85,6 +86,9 @@ export class ItemAdditions {
         const ids = Object.entries(data.ids ?? {}).map(([key, id]) => [current(key), id] as [string, number]);
         const items = Object.fromEntries(Object.entries(data.items ?? {}).map(([key, item]) => [current(key), item]));
         for (const [key, id] of ids) {
+            if (id < NATIVE_ITEM_COUNT) {
+                throw new Error(`The item additions give ${key} id ${id}, one of the game's own items (below ${NATIVE_ITEM_COUNT}).`);
+            }
             const known = this.byKey.get(key);
             const owner = this.byId.get(id);
             if ((known !== undefined && known !== id) || (owner !== undefined && owner !== key)) {
@@ -93,17 +97,12 @@ export class ItemAdditions {
                         `and ${id} is ${owner ?? '(none)'} here. Find which copy is right before anything else loads.`,
                 );
             }
-            if (id < LIVE_STATIC_ITEM_IDS.first || id >= LIVE_STATIC_ITEM_IDS.end) {
-                throw new Error(
-                    `The item additions give ${key} id ${id}, outside ${LIVE_STATIC_ITEM_IDS.first} to ${LIVE_STATIC_ITEM_IDS.end - 1}.`,
-                );
-            }
             this.byKey.set(key, id);
             this.byId.set(id, key);
             this.next = Math.max(this.next, id + 1);
         }
         this.items = { ...this.items, ...items };
-        this.next = Math.max(this.next, data.next ?? LIVE_STATIC_ITEM_IDS.first);
+        this.next = Math.max(this.next, data.next ?? 0);
     }
 
     /** The key an item has now: `key` itself, or what it was renamed to (through any number of renames). */
@@ -142,6 +141,11 @@ export class ItemAdditions {
         return this.byKey.get(key);
     }
 
+    /** Whether an id is held here: given to an item added live, kept for good. */
+    public holdsId(id: number): boolean {
+        return this.byId.has(id);
+    }
+
     /** Every key ever given an id here, notes included, with its id. */
     public ids(): Record<string, number> {
         return Object.fromEntries(this.byKey);
@@ -153,20 +157,17 @@ export class ItemAdditions {
     }
 
     /**
-     * The ids `key` (and its note, when `noted`) would get, skipping any `taken` says is in use: what `add` gives, for
-     * judging the item before anything is written.
+     * The ids `key` (and its note, when `noted`) would get from `lowestFree`, the item registry's allocator: the lowest
+     * number no item holds, past every one this asks it to skip. What `add` gives, for judging the item before anything
+     * is written.
      */
-    public peek(key: string, noted: boolean, taken: (id: number) => boolean): Record<string, number> {
+    public peek(key: string, noted: boolean, lowestFree: (skip: (id: number) => boolean) => number): Record<string, number> {
         const out: Record<string, number> = {};
-        let next = this.next;
+        const given = new Set<number>();
         for (const each of noted ? [key, `${key}${NOTED_SUFFIX}`] : [key]) {
-            while (taken(next) || this.byId.has(next)) {
-                next++;
-            }
-            if (next >= LIVE_STATIC_ITEM_IDS.end) {
-                throw new Error(`No ids are left for items added live (${LIVE_STATIC_ITEM_IDS.first} to ${LIVE_STATIC_ITEM_IDS.end - 1}).`);
-            }
-            out[each] = next++;
+            const id = lowestFree(id => given.has(id) || this.byId.has(id));
+            given.add(id);
+            out[each] = id;
         }
         return out;
     }

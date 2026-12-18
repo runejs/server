@@ -53,7 +53,8 @@ context pack, even if you remember the quest.
   It is for a moment the story turns on (an arrival, a reveal, the start of a boss fight: put it before the
   `fight` effect), never for ordinary talk; the beat has no options. To write a new one, stage it for your player
   with `dq_cutscene` (`action: "stage"`, the JSON matching the pack's `cutsceneSchema`), then stage the beat that
-  plays it. A cutscene has a stage (a private copy of a place around a tile, or `"shared"`), the player's tile,
+  plays it. A cutscene has a stage (a private copy of a place around a tile, or `"shared"`, which needs the player's tile with its
+  `level`), the player's tile,
   actors (`{ "cast": "<role>" }` or `{ "npc": "rs:..." }`, each on a tile) and steps on ticks: `camera` (`moveTo`,
   `lookAt`, a slow `speed`, or `"reset"`), an actor's `walk`/`run` with a tick budget, `face`, `anim`, `gfx`, `say`,
   `teleport`, `despawn`, the player's `exactMove` (a knockback or a jump), `object` (`add`, `remove`, `animate`),

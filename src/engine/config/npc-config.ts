@@ -4,7 +4,7 @@ import { type NpcDefinition, npcConfigFromDefinition } from '@engine/cache/npc-c
 import { type CacheRef, type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import type { DefensiveBonuses } from '@engine/config/item-config';
 import { type NpcCacheBlock, npcDefinitionFromBlock } from '@engine/config/npc-cache-config';
-import { NATIVE_NPC_COUNT, type NpcRegistry } from '@engine/config/npc-registry';
+import type { NpcRegistry } from '@engine/config/npc-registry';
 import {
     PROJECTILE_ORIGINS,
     type ProjectileOrigin,
@@ -248,8 +248,17 @@ export interface NpcCombatConfig {
     huntsAnyLevel: boolean;
 }
 
+/**
+ * How an NPC takes part in what stands on tiles, named as 2004Scape's blockwalk: `npc` (the default) marks the
+ * tiles it stands on and is stopped by marked tiles; `all` also stops players; `none` takes no part at all, neither
+ * marking tiles nor being stopped by them, as most bosses (the God Wars generals and their minions among them).
+ */
+export type BlockWalk = 'none' | 'npc' | 'all';
+
 export interface NpcServerConfig {
     extends?: string | string[];
+    /** See {@link BlockWalk}. */
+    block_walk?: BlockWalk;
     /** What the client is told of this NPC (docs/MODS.md#config): it owns an id, from the NPC registry. */
     cache?: NpcCacheBlock;
     /** Instead of a cache block: this NPC *is* the one with that key (same id, same look), with server facts of its own. */
@@ -284,6 +293,7 @@ export interface NpcServerConfig {
  */
 export class NpcDetails extends NpcConfig {
     extends?: string | string[];
+    blockWalk?: BlockWalk;
     key?: string;
     skills?: NpcSkills;
     killable?: boolean;
@@ -423,6 +433,7 @@ export function translateNpcServerConfig(
     return new NpcDetails({
         key: npcKey,
         extends: config.extends || undefined,
+        blockWalk: config.block_walk,
         skills: config.skills || {},
         killable: config.killable || false,
         respawnTime: config.respawn_time,
@@ -533,8 +544,6 @@ export async function loadNpcConfigurations(
     registry: NpcRegistry,
     mods: ModSource[] = [],
     ref: RefResolver = nativeRefsOnly,
-    /** A mod's NPC's source number, kept where free (docs/MODS.md#numbering). */
-    sourceNumber: (key: string) => number | undefined = () => undefined,
 ): Promise<{
     npcs: { [key: string]: NpcDetails };
     npcIds: { [key: number]: string };
@@ -607,10 +616,9 @@ export async function loadNpcConfigurations(
     }
 
     // Ids first, for every NPC that owns one, so a transform may name an NPC defined later.
-    registry.assignAllKeeping(
-        entries.filter(({ config }) => config.cache).map(({ key }) => ({ key, proposed: sourceNumber(key) })),
-        NATIVE_NPC_COUNT,
-    );
+    for (const { key } of entries.filter(({ config }) => config.cache)) {
+        registry.assign(key);
+    }
     const owners = new Map(entries.filter(entry => entry.config.cache).map(entry => [entry.key, entry]));
     const definitions = new Map<number, NpcDefinition>();
     // Where each NPC's projectiles leave from and how they fly, native and mod NPCs alike

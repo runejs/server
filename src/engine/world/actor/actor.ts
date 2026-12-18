@@ -14,7 +14,6 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { logger } from '@runejs/common';
 import { type Observable, Subject } from 'rxjs';
-import { take } from 'rxjs/operators';
 import type { ActorMetadata } from './metadata';
 import { Pathfinding } from './pathfinding';
 import { Skills } from './skills';
@@ -171,49 +170,19 @@ export abstract class Actor {
         };
     }
 
-    public moveBehind(target: Actor): boolean {
-        if (this.position.level !== target.position.level) {
-            return false;
-        }
-
-        const distance = Math.floor(this.position.distanceBetween(target.position));
-        if (distance > 16) {
-            this.clearFaceActor();
-            return false;
-        }
-
-        let ignoreDestination = true;
-        let desiredPosition = target.position;
-        if (target.lastMovementPosition) {
-            desiredPosition = target.lastMovementPosition;
-            ignoreDestination = false;
-        }
-
-        this.pathfinding.walkTo(desiredPosition, {
-            pathingSearchRadius: distance + 2,
-            ignoreDestination,
-        });
-
-        return true;
-    }
-
+    /**
+     * Follows the other actor until something else is done: every turn a step towards the tile they last stepped
+     * from, walked as the game walks a follow (2004Scape's op3), facing them throughout.
+     */
     public follow(target: Actor): void {
-        this.face(target, false, false, false);
-        this.metadata.following = target;
-
-        this.moveBehind(target);
-        const stop = (): void => {
-            subscription.unsubscribe();
-            interrupted.unsubscribe();
-            this.face(null);
-            delete this.metadata.following;
-        };
-        const subscription = target.walkingQueue.movementEvent.subscribe(() => {
-            if (!this.moveBehind(target)) {
-                stop();
-            }
+        this.interact({
+            target: { kind: 'actor', actor: target },
+            pursuit: 'follow',
+            repeat: true,
+            arriveDelay: false,
+            reach: () => false,
+            run: () => undefined,
         });
-        const interrupted = this.interrupted$.pipe(take(1)).subscribe(stop);
     }
 
     public walkTo(target: Actor): boolean;
@@ -508,6 +477,54 @@ export abstract class Actor {
      */
     protected init() {
         this.active = true;
+        this.occupy();
+    }
+
+    /** How many tiles across the actor stands: one, and more for big NPCs. */
+    public get size(): number {
+        return 1;
+    }
+
+    /**
+     * The flags the actor puts on the tiles it stands on ({@link Occupancy}): none by default. Read when it takes
+     * them, so a change in what an NPC is takes effect at its next step.
+     */
+    protected get occupancyFlags(): number {
+        return 0;
+    }
+
+    /** The flags that stop the actor stepping onto a tile ({@link Occupancy}): none by default. */
+    public get stoppedByFlags(): number {
+        return 0;
+    }
+
+    /** What the actor has marked, to clear exactly that when it leaves, whatever has changed about it since. */
+    private occupied: { instance: WorldInstance; x: number; y: number; level: number; size: number; flags: number } | null = null;
+
+    /** Marks the tiles under the actor, when it is in the world. */
+    protected occupy(): void {
+        if (!this.active || !this._position) {
+            return;
+        }
+        const flags = this.occupancyFlags;
+        if (flags === 0) {
+            return;
+        }
+        const { x, y, level } = this._position;
+        const instance = this.instance;
+        const size = this.size;
+        instance.occupancy.mark(x, y, level, size, flags);
+        this.occupied = { instance, x, y, level, size, flags };
+    }
+
+    /** Clears what the actor marked. */
+    protected vacate(): void {
+        const occupied = this.occupied;
+        if (!occupied) {
+            return;
+        }
+        occupied.instance.occupancy.clear(occupied.x, occupied.y, occupied.level, occupied.size, occupied.flags);
+        this.occupied = null;
     }
 
     /**
@@ -516,6 +533,7 @@ export abstract class Actor {
      * This will stop the processing of its action queue.
      */
     protected destroy() {
+        this.vacate();
         this.active = false;
 
         this.tickQueue.destroy();
@@ -557,7 +575,10 @@ export abstract class Actor {
             this._lastMapRegionUpdatePosition = value;
         }
 
+        // Off the tiles it stood on and onto the new ones, a step at a time as the game does it
+        this.vacate();
         this._position = value;
+        this.occupy();
     }
 
     public get lastMapRegionUpdatePosition(): Position {
@@ -605,7 +626,9 @@ export abstract class Actor {
     }
 
     public set instance(value: WorldInstance | null) {
+        this.vacate();
         this._instance = value;
+        this.occupy();
     }
 
     public get bonuses(): { offensive: OffensiveBonuses; defensive: DefensiveBonuses; skill: SkillBonuses } {

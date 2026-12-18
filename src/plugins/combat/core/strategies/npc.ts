@@ -257,9 +257,10 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
 
         pursuit: 'direct',
 
-        check: (attacker: Actor, target: Actor): 'attack' | 'wait' | 'end' => {
-            // The target has led the NPC too far from home: it lets go and goes back to what it was doing. One
-            // that shoots keeps a target as far as its max range and its attack range together, as the game does
+        holds: (_attacker: Actor, target: Actor): boolean => {
+            // The target has led the NPC too far from home: it lets go and goes back to what it was doing, asked
+            // every tick whether it can get at the target or not, so one held off behind a fence gives up too. One
+            // that shoots keeps a target as far as its max range and its attack range together, as the game does.
             // A fight content started carries a leash of its own, from where it began
             const leash = combatStateOf(npc).leash;
             const home = leash ?? npc.initialPosition;
@@ -269,12 +270,12 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             // A dragon keeping its distance reaches as far as its breath
             const reach = keepingDistance() ? (breathRange ?? range) : range;
             if (reach > 1) {
-                if (Math.max(dx, dy) > reachFromHome + reach) {
-                    return 'end';
-                }
-            } else if (Math.max(dx, dy) > reachFromHome + 1 || (dx === reachFromHome + 1 && dy === reachFromHome + 1)) {
-                return 'end';
+                return Math.max(dx, dy) <= reachFromHome + reach;
             }
+            return Math.max(dx, dy) <= reachFromHome + 1 && !(dx === reachFromHome + 1 && dy === reachFromHome + 1);
+        },
+
+        check: (attacker: Actor, target: Actor): 'attack' | 'wait' | 'end' => {
             // Hurt enough, it runs rather than fights
             if (shouldRetreat(npc)) {
                 retreat(npc, target);

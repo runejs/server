@@ -40,7 +40,7 @@ const stepAway = (npc: Npc, from: Actor, maxRange: number): boolean => {
     ];
     for (const [stepX, stepY] of candidates) {
         const step = new Position(npc.position.x + stepX, npc.position.y + stepY, npc.position.level);
-        if (!withinHome(step.x, step.y) || !npc.pathfinding.canMoveTo(npc.position, step)) {
+        if (!withinHome(step.x, step.y) || !npc.pathfinding.canStep(npc.position, step)) {
             continue;
         }
         npc.walkingQueue.clear();

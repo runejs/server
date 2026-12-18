@@ -55,7 +55,8 @@ describe('an item written in config reaches the client', () => {
         expect(findItem('rs:harness_test_item')!.gameId).toBeGreaterThanOrEqual(9932);
         const registry = JSON.parse(readFileSync(join(dataDir, 'config', 'item-registry.json'), 'utf8'));
         expect(registry.ids['rs:harness_test_item']).toBe(findItem('rs:harness_test_item')!.gameId);
-        expect(registry.versions.items).toBeGreaterThan(130);
+        // Its build recorded, past the committed ones
+        expect(Math.max(...Object.values(registry.builds.items as Record<string, number>))).toBeGreaterThan(130);
     });
 
     it('is shown by the client under the name config gave it, and so is its note', () => {

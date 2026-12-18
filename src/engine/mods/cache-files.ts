@@ -193,13 +193,13 @@ export const numberModCacheFiles = (mods: ModCacheFiles[], registries: Record<Ca
             ['songs', [...mod.music].filter(([, music]) => music.archive === 'song').map(([slug]) => slug)],
             ['jingles', [...mod.music].filter(([, music]) => music.archive === 'jingle').map(([slug]) => slug)],
         ];
+        // A new key takes the lowest number free (docs/MODS.md#numbering), in the order the mod lists its files
         for (const [kind, kindSlugs] of slugs) {
-            registries[kind].assignAllKeepingKind(
-                [...kindSlugs].map(slug => ({ key: `${mod.namespace}:${slug}`, proposed: mod.numbers[kind]?.[slug] })),
-            );
+            for (const slug of kindSlugs) {
+                registries[kind].assign(`${mod.namespace}:${slug}`);
+            }
         }
-        const assign = (kind: CacheKind, slug: string) =>
-            registries[kind].assignKeeping(`${mod.namespace}:${slug}`, mod.numbers[kind]?.[slug]);
+        const assign = (kind: CacheKind, slug: string) => registries[kind].assign(`${mod.namespace}:${slug}`);
         /** Source number to registered number, for the kind's slugs this mod brings. */
         const moved = (kind: CacheKind, slugs: Iterable<string>) => {
             const map = new Map<number, number>();

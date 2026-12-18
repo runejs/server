@@ -64,6 +64,17 @@ export interface PathingOptions {
     ignoreDestination?: boolean;
 }
 
+/** The area a walk that cannot reach its target goes as near to as it can: its south-west tile and its size. */
+export interface TargetArea {
+    x: number;
+    y: number;
+    width: number;
+    length: number;
+}
+
+/** How far from the target's area the nearest tile a walk can reach is looked for (rsmod's alternative range). */
+const NEAR_RANGE = 10;
+
 export class Pathfinding {
     public stopped = false;
     private currentPoint: Point;
@@ -265,11 +276,15 @@ export class Pathfinding {
      * Walks to the nearest tile `isReached` accepts, other than the one the actor stands on, by the route the
      * client plans for a click on an object: breadth first, a diagonal counting as one step, trying west, east,
      * south, north, then the diagonals, and stopping at the first tile taken off the queue that is accepted. The
-     * server planning the same route is what has a player stop where the client showed them going. Whether a walk
-     * was set.
+     * server planning the same route is what has a player stop where the client showed them going.
+     *
+     * When no accepted tile can be reached and `near` names the target's area, the walk goes as near to it as it can
+     * instead (rsmod's alternative route, which 2004Scape's engine asks for): to the reachable tile within ten of the
+     * area that is closest to it, by squared distance, and the shortest way there among equals. Whether a walk was
+     * set; none when the actor already stands as near as it gets.
      */
-    public walkToReach(isReached: (x: number, y: number) => boolean, searchRadius: number = 16): boolean {
-        const path = this.routeToReach(isReached, searchRadius);
+    public walkToReach(isReached: (x: number, y: number) => boolean, searchRadius: number = 16, near?: TargetArea): boolean {
+        const path = this.routeToReach(isReached, searchRadius, near);
         if (!path) {
             return false;
         }
@@ -301,7 +316,11 @@ export class Pathfinding {
      * The tiles from the actor to the first accepted tile, the actor's own excluded, or null when none can be reached
      * within the search square.
      */
-    private routeToReach(isReached: (x: number, y: number) => boolean, searchRadius: number): { x: number; y: number }[] | null {
+    private routeToReach(
+        isReached: (x: number, y: number) => boolean,
+        searchRadius: number,
+        near?: TargetArea,
+    ): { x: number; y: number }[] | null {
         const { x: originX, y: originY, level } = this.actor.position;
         const size = searchRadius * 2 + 1;
         const lowestX = originX - searchRadius;
@@ -310,9 +329,17 @@ export class Pathfinding {
         const inside = (x: number, y: number): boolean => x >= lowestX && x < lowestX + size && y >= lowestY && y < lowestY + size;
 
         const cameFrom = new Int32Array(size * size).fill(-1);
+        const depth = new Int32Array(size * size);
         const start = indexOf(originX, originY);
         cameFrom[start] = start;
         const queue: number[] = [start];
+        const pathTo = (end: number): { x: number; y: number }[] => {
+            const path: { x: number; y: number }[] = [];
+            for (let index = end; index !== start; index = cameFrom[index]) {
+                path.push({ x: lowestX + Math.floor(index / size), y: lowestY + (index % size) });
+            }
+            return path.reverse();
+        };
 
         // The client's order, with the masks it tests the step against
         const steps: [number, number, (x: number, y: number) => boolean][] = [
@@ -336,11 +363,7 @@ export class Pathfinding {
             const y = lowestY + (current % size);
 
             if (current !== start && isReached(x, y)) {
-                const path: { x: number; y: number }[] = [];
-                for (let index = current; index !== start; index = cameFrom[index]) {
-                    path.push({ x: lowestX + Math.floor(index / size), y: lowestY + (index % size) });
-                }
-                return path.reverse();
+                return pathTo(current);
             }
 
             for (const [dx, dy, open] of steps) {
@@ -352,12 +375,108 @@ export class Pathfinding {
                 const next = indexOf(nextX, nextY);
                 if (cameFrom[next] === -1 && open(x, y)) {
                     cameFrom[next] = current;
+                    depth[next] = depth[current] + 1;
                     queue.push(next);
                 }
             }
         }
 
+        if (!near) {
+            return null;
+        }
+        // As near as it gets: the reached tile within ten of the area closest to it, the shortest way there among equals
+        let best = -1;
+        let bestCost = Number.POSITIVE_INFINITY;
+        for (let x = near.x - NEAR_RANGE; x <= near.x + near.width - 1 + NEAR_RANGE; x++) {
+            for (let y = near.y - NEAR_RANGE; y <= near.y + near.length - 1 + NEAR_RANGE; y++) {
+                if (!inside(x, y)) {
+                    continue;
+                }
+                const index = indexOf(x, y);
+                if (cameFrom[index] === -1) {
+                    continue;
+                }
+                const dx = x < near.x ? near.x - x : x > near.x + near.width - 1 ? x - (near.x + near.width - 1) : 0;
+                const dy = y < near.y ? near.y - y : y > near.y + near.length - 1 ? y - (near.y + near.length - 1) : 0;
+                const cost = dx * dx + dy * dy;
+                if (cost < bestCost || (cost === bestCost && depth[index] < depth[best])) {
+                    best = index;
+                    bestCost = cost;
+                }
+            }
+        }
+        return best === -1 ? null : pathTo(best);
+    }
+
+    /**
+     * 2004Scape's takeStep for a single-tile walker: the step straight towards the tile, diagonal if it is, then the
+     * step along x alone, then along y alone; none when all are blocked or the walker is already there. NPCs and
+     * followers walk this way, never round anything.
+     */
+    public naiveStep(from: Position, to: Position): Position | null {
+        const dx = Math.sign(to.x - from.x);
+        const dy = Math.sign(to.y - from.y);
+        if (dx === 0 && dy === 0) {
+            return null;
+        }
+        const tries: [number, number][] = [[dx, dy]];
+        if (dx !== 0 && dy !== 0) {
+            tries.push([dx, 0], [0, dy]);
+        }
+        for (const [stepX, stepY] of tries) {
+            const step = new Position(from.x + stepX, from.y + stepY, from.level);
+            if (this.canStep(from, step)) {
+                return step;
+            }
+        }
         return null;
+    }
+
+    /**
+     * Whether the actor may take the step, as the game checks a step when it is taken (rsmod's canTravel): the map
+     * lets every tile of its footprint through, and nothing that stops it stands where it is stepping
+     * ({@link Occupancy}). A big NPC checks the edge it steps across, a tile per row, and steps diagonally only where
+     * it could have gone either way round in two straight steps (live OSRS's blue dragons, King Scorpion and
+     * hellhounds step diagonally, against 2004Scape's straight-only rule); a single tile's diagonal is stopped by
+     * something on either corner as well. The route a player plans ignores who stands where; only the steps are
+     * checked.
+     */
+    public canStep(from: Position, to: Position): boolean {
+        const dx = Math.sign(to.x - from.x);
+        const dy = Math.sign(to.y - from.y);
+        const size = this.actor.size;
+        const stoppedBy = this.actor.stoppedByFlags;
+        const occupancy = this.instance.occupancy;
+        const stopped = (x: number, y: number): boolean => stoppedBy !== 0 && (occupancy.flags(x, y, from.level) & stoppedBy) !== 0;
+
+        if (size > 1) {
+            if (dx !== 0 && dy !== 0) {
+                const across = new Position(from.x + dx, from.y, from.level);
+                const up = new Position(from.x, from.y + dy, from.level);
+                return (
+                    this.canStep(from, across) &&
+                    this.canStep(across, new Position(across.x, across.y + dy, from.level)) &&
+                    this.canStep(from, up) &&
+                    this.canStep(up, new Position(up.x + dx, up.y, from.level))
+                );
+            }
+            for (let i = 0; i < size; i++) {
+                // The tile on the leading edge in this row (or column), and the one beyond it
+                const edgeX = dx > 0 ? from.x + size - 1 : dx < 0 ? from.x : from.x + i;
+                const edgeY = dy > 0 ? from.y + size - 1 : dy < 0 ? from.y : from.y + i;
+                const edge = new Position(dx !== 0 ? edgeX : from.x + i, dy !== 0 ? edgeY : from.y + i, from.level);
+                const beyond = new Position(edge.x + dx, edge.y + dy, from.level);
+                if (!this.canMoveTo(edge, beyond) || stopped(beyond.x, beyond.y)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        if (!this.canMoveTo(from, to) || stopped(to.x, to.y)) {
+            return false;
+        }
+        return dx === 0 || dy === 0 || (!stopped(to.x, from.y) && !stopped(from.x, to.y));
     }
 
     public canMoveTo(origin: Position, destination: Position): boolean {
@@ -632,7 +751,11 @@ export class Pathfinding {
         );
     }
 
+    /**
+     * The instance whose map the actor walks on: its own, NPCs' as well as players', so that an NPC in an instance is
+     * stopped by what that instance has put up.
+     */
     private get instance(): WorldInstance {
-        return isPlayer(this.actor) ? this.actor.instance : activeWorld.globalInstance;
+        return this.actor.instance;
     }
 }

@@ -450,6 +450,7 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[920, 0], [11200, 50105], [960, 41], [4550, 41], [39145, 0], [955, 33]]
-        }
+        },
+        "block_walk": "all"
     }
 }

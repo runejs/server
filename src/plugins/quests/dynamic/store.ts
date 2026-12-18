@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { basename, join } from 'path';
+import { canonRoot } from '@engine/config/canon-root';
 import type { DynamicItemDeclaration } from '@engine/config/dynamic-items';
 import type { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import {
@@ -254,7 +255,7 @@ const bySpecificity = (a: Beat, b: Beat): number => {
 };
 
 /** Where quests are read from: `RUNEJS_DYNAMIC_QUESTS` when set (scene tests point it at fixtures), else the data folder. */
-export const dynamicQuestRoot = (): string => process.env.RUNEJS_DYNAMIC_QUESTS || join('data', 'quests', 'dynamic');
+export const dynamicQuestRoot = canonRoot;
 
 export interface LoadedQuestFiles {
     directory: string;

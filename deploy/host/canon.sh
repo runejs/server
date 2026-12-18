@@ -14,6 +14,8 @@ case "${1:-}" in
         trap 'rm -rf "$staging"' EXIT
         ssh "$RUNEJS_HOST" "docker cp '$id:/usr/src/app/data/quests/dynamic/.' -" | tar -x -C "$staging"
         rsync -a --delete "$staging/" "$repo/data/quests/dynamic/"
+        # When this checkout last had the server's numbers: a writable build warns when it is old (live-registry)
+        touch "$repo/data/quests/dynamic/.pulled"
         git -C "$repo" status --short -- data/quests/dynamic
         ;;
     push)
@@ -44,7 +46,7 @@ case "${1:-}" in
                 exit 1
             fi
         done
-        tar -C "$repo/data/quests/dynamic" -c . | ssh "$RUNEJS_HOST" "docker cp - '$id:/usr/src/app/data/quests/dynamic/'"
+        tar -C "$repo/data/quests/dynamic" --exclude=./.pulled -c . | ssh "$RUNEJS_HOST" "docker cp - '$id:/usr/src/app/data/quests/dynamic/'"
         # docker cp keeps this Mac's owner on the files; the server runs as node and must be able to write merges.
         ssh "$RUNEJS_HOST" "docker exec -u 0 '$id' chown -R node:node /usr/src/app/data/quests/dynamic"
         echo "Pushed. Reload it on the server with the dq_reload and items_reload admin ops (runejs-quests MCP tools of the same names)."

@@ -3,23 +3,31 @@ import { dirname } from 'path';
 import { encodeItemFile } from '@engine/cache/item-codec';
 import { type EquipmentLimits, bonusTotal, bonusesOf } from '@engine/config/equipment-limits';
 import { type EquipmentData, ItemDetails, type WeaponStyle } from '@engine/config/item-config';
-import { STATIC_ITEM_ID_LIMIT } from '@engine/config/item-registry';
+import { ITEM_ID_END, NATIVE_ITEM_COUNT } from '@engine/config/item-registry';
 
 /**
  * Items a running server adds: a quest's own grail, cloned from an existing item with its own name, examine and
  * colours. They never enter the JS5 cache; the client is sent their definitions (see the definition packet), so they
- * can appear while the game runs. Their ids come from a ledger kept with the content that declares them, in a range
- * of their own above every static item.
+ * can appear while the game runs.
+ *
+ * Their ids come from the one item allocator (docs/MODS.md#numbering): the lowest number no item holds. A canon
+ * item's is permanent, recorded in a ledger kept with the content that declares it; a staged item's (content not
+ * canon yet) is provisional, held in memory, possibly different after a restart, which saves never notice: they name
+ * items by key.
  */
 
-/** Permanent ids: declared in canon, recorded in the ledger, never reused. */
-export const DYNAMIC_ITEM_IDS = { first: STATIC_ITEM_ID_LIMIT, end: 60000 };
-/**
- * Provisional ids: for items in content that is not canon yet (a game master's staged beat). Handed out in memory,
- * never recorded, possibly different after a restart. Saves name items by key, so a provisional id never matters
- * beyond the session.
- */
-export const PROVISIONAL_ITEM_IDS = { first: 60000, end: 65535 };
+/** Gives a number: the lowest no item holds, skipping what `skip` says is taken (the item registry's `lowestFree`). */
+export type ItemNumbers = (skip: (id: number) => boolean) => number;
+
+/** The lowest number past the game's items that `skip` leaves: the allocator without a registry (a test, a tool). */
+export const standaloneItemNumbers: ItemNumbers = skip => {
+    for (let id = NATIVE_ITEM_COUNT; id < ITEM_ID_END; id++) {
+        if (!skip(id)) {
+            return id;
+        }
+    }
+    throw new Error('No item ids are left: item ids are 16 bits.');
+};
 
 /** What content says about an item it adds. Only what recolouring an existing model allows: no new models. */
 export interface DynamicItemDeclaration {
@@ -332,20 +340,21 @@ export interface LedgerData {
 export class DynamicItemLedger {
     private readonly byKey = new Map<string, number>();
     private readonly byId = new Map<number, string>();
-    private next: number = DYNAMIC_ITEM_IDS.first;
+    private next = 0;
 
-    public constructor(private readonly path: string | null) {}
+    public constructor(
+        private readonly path: string | null,
+        private readonly numbers: ItemNumbers = standaloneItemNumbers,
+    ) {}
 
-    public static load(path: string): DynamicItemLedger {
-        const ledger = new DynamicItemLedger(path);
+    public static load(path: string, numbers: ItemNumbers = standaloneItemNumbers): DynamicItemLedger {
+        const ledger = new DynamicItemLedger(path, numbers);
         ledger.merge(DynamicItemLedger.read(path));
         return ledger;
     }
 
     private static read(path: string): LedgerData {
-        return existsSync(path)
-            ? (JSON.parse(readFileSync(path, 'utf8')) as LedgerData)
-            : { next: { item: DYNAMIC_ITEM_IDS.first }, items: {} };
+        return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as LedgerData) : { next: { item: 0 }, items: {} };
     }
 
     /**
@@ -363,14 +372,14 @@ export class DynamicItemLedger {
                         `and ${id} is ${owner ?? '(none)'} here. Find which copy is right before anything else loads.`,
                 );
             }
-            if (id < DYNAMIC_ITEM_IDS.first || id >= DYNAMIC_ITEM_IDS.end) {
-                throw new Error(`The item ledger gives ${key} id ${id}, outside ${DYNAMIC_ITEM_IDS.first} to ${DYNAMIC_ITEM_IDS.end - 1}.`);
+            if (id < NATIVE_ITEM_COUNT) {
+                throw new Error(`The item ledger gives ${key} id ${id}, one of the game's own items (below ${NATIVE_ITEM_COUNT}).`);
             }
             this.byKey.set(key, id);
             this.byId.set(id, key);
             this.next = Math.max(this.next, id + 1);
         }
-        this.next = Math.max(this.next, data.next?.item ?? DYNAMIC_ITEM_IDS.first);
+        this.next = Math.max(this.next, data.next?.item ?? 0);
     }
 
     /** Reads the file again and merges it in. */
@@ -384,20 +393,26 @@ export class DynamicItemLedger {
         return this.byKey.get(key);
     }
 
-    /** The key's permanent id, giving it the next one, and writing the ledger, when it has none. */
-    public allocate(key: string): number {
+    /** Whether an id is held here: a canon quest item's, kept for good. */
+    public holdsId(id: number): boolean {
+        return this.byId.has(id);
+    }
+
+    /**
+     * The key's permanent id, giving it the lowest free one, and writing the ledger, when it has none; `skip` names
+     * numbers held elsewhere that the allocator may not see (a staged item's).
+     */
+    public allocate(key: string, skip: (id: number) => boolean = () => false): number {
         // What is on disk first: another writer's entries are kept, and a disagreement stops this before any id is spent.
         this.reload();
         const existing = this.byKey.get(key);
         if (existing !== undefined) {
             return existing;
         }
-        if (this.next >= DYNAMIC_ITEM_IDS.end) {
-            throw new Error(`No dynamic item ids are left for ${key}.`);
-        }
-        const id = this.next++;
+        const id = this.numbers(other => this.byId.has(other) || skip(other));
         this.byKey.set(key, id);
         this.byId.set(id, key);
+        this.next = Math.max(this.next, id + 1);
         this.save();
         return id;
     }
@@ -417,25 +432,30 @@ export class DynamicItemLedger {
     }
 }
 
-/** Hands out provisional ids in memory; a key keeps its id for as long as this server runs. */
+/** Hands out provisional ids in memory, from the one allocator; a key keeps its id for as long as this server runs. */
 export class ProvisionalItemIds {
     private readonly byKey = new Map<string, number>();
-    private next = PROVISIONAL_ITEM_IDS.first;
+    private readonly ids = new Set<number>();
+
+    public constructor(private readonly numbers: ItemNumbers = standaloneItemNumbers) {}
 
     public idOf(key: string): number | undefined {
         return this.byKey.get(key);
     }
 
-    public allocate(key: string): number {
+    /** Whether an id is held here, for as long as this server runs. */
+    public holdsId(id: number): boolean {
+        return this.ids.has(id);
+    }
+
+    public allocate(key: string, skip: (id: number) => boolean = () => false): number {
         const existing = this.byKey.get(key);
         if (existing !== undefined) {
             return existing;
         }
-        if (this.next >= PROVISIONAL_ITEM_IDS.end) {
-            throw new Error(`No provisional item ids are left for ${key}.`);
-        }
-        const id = this.next++;
+        const id = this.numbers(other => this.ids.has(other) || skip(other));
         this.byKey.set(key, id);
+        this.ids.add(id);
         return id;
     }
 }
@@ -448,6 +468,8 @@ export class ProvisionalItemIds {
  */
 export class DynamicItems {
     private readonly declared = new Map<string, DynamicItemDeclaration>();
+    /** For an item not yet canon: the players whose staged beats bring it in, who alone are sent it. */
+    private readonly stagedFor = new Map<string, Set<string>>();
     private readonly listeners: ((item: ItemDetails, previousId?: number) => void)[] = [];
 
     /**
@@ -466,6 +488,11 @@ export class DynamicItems {
         return equipmentProblems(declaration, this.items[declaration.clone] ?? null, this.limits()).warnings;
     }
 
+    /** Whether an id is held by a quest item, canon or staged. */
+    public holdsId(id: number): boolean {
+        return this.ledger.holdsId(id) || this.provisional.holdsId(id);
+    }
+
     private get items(): Record<string, ItemDetails> {
         return this.maps().items;
     }
@@ -481,6 +508,14 @@ export class DynamicItems {
 
     public onChange(listener: (item: ItemDetails, previousId?: number) => void): void {
         this.listeners.push(listener);
+    }
+
+    /**
+     * Who an item is for: null when everyone (canon, or not a declared item), otherwise the players whose staged
+     * beats bring it in. A client is sent only the items it is for, and any it holds.
+     */
+    public playersFor(key: string): ReadonlySet<string> | null {
+        return this.stagedFor.get(key) ?? null;
     }
 
     /** Every item declared so far, as the server has it now. */
@@ -513,18 +548,31 @@ export class DynamicItems {
     /**
      * Registers (or updates) a declared item. Canon declarations get the ledger's permanent id, given now if the key
      * has none; others keep a permanent id they already have, or get a provisional one.
+     * @param stagedFor for a declaration not canon, the players whose staged beats bring it in: only they are sent it.
      * @returns the item, or the problems that kept it out.
      */
-    public declare(declaration: DynamicItemDeclaration, canon: boolean): { item?: ItemDetails; problems: string[] } {
+    public declare(
+        declaration: DynamicItemDeclaration,
+        canon: boolean,
+        stagedFor: Iterable<string> = [],
+    ): { item?: ItemDetails; problems: string[] } {
         const problems = this.problems(declaration);
         if (problems.length) {
             return { problems };
         }
         const id = canon
-            ? this.ledger.allocate(declaration.key)
-            : (this.ledger.idOf(declaration.key) ?? this.provisional.allocate(declaration.key));
+            ? this.ledger.allocate(declaration.key, id => this.holdsId(id))
+            : (this.ledger.idOf(declaration.key) ?? this.provisional.allocate(declaration.key, id => this.holdsId(id)));
+        const players = canon ? null : new Set(stagedFor);
+        const before = this.stagedFor.get(declaration.key) ?? null;
+        const sameAudience = JSON.stringify(before && [...before].sort()) === JSON.stringify(players && [...players].sort());
+        if (players) {
+            this.stagedFor.set(declaration.key, players);
+        } else {
+            this.stagedFor.delete(declaration.key);
+        }
         const current = this.items[declaration.key];
-        if (current?.gameId === id && JSON.stringify(this.declared.get(declaration.key)) === JSON.stringify(declaration)) {
+        if (current?.gameId === id && sameAudience && JSON.stringify(this.declared.get(declaration.key)) === JSON.stringify(declaration)) {
             return { item: current, problems: [] };
         }
         const previousId = current?.gameId;
@@ -555,5 +603,6 @@ export class DynamicItems {
             delete this.itemIds[id];
         }
         this.declared.delete(key);
+        this.stagedFor.delete(key);
     }
 }

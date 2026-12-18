@@ -1,9 +1,10 @@
 {
     "next_id": 3969,
-    "versions": {
-        "varbits": 56
+    "builds": {
+        "varbits": {
+            "seeded": 56
+        }
     },
-    "hash": {},
     "ids": {
         "gwd:object_26371": 3967,
         "gwd:object_26375": 3968

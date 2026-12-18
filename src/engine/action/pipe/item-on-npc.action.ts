@@ -1,3 +1,4 @@
+import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
@@ -16,7 +17,7 @@ export interface ItemOnNpcActionHook extends ActionHook<ItemOnNpcAction, itemOnN
     // A single npc key or a list of npc keys that this action applies to.
     npcs: string | string[];
     // A single game item ID or a list of item IDs that this action applies to.
-    itemIds: number | number[];
+    itemIds: ItemRef | ItemRef[];
     // Whether or not the player needs to walk to this NPC before performing the action.
     walkTo: boolean;
 }
@@ -68,7 +69,7 @@ const itemOnNpcActionPipe = (
         plugin =>
             questHookFilter(player, plugin) &&
             stringHookFilter(plugin.npcs, morphedNpc?.key || npc.key) &&
-            advancedNumberHookFilter(plugin.itemIds, item.itemId),
+            advancedNumberHookFilter(itemNumbers(plugin.itemIds), item.itemId),
     );
     const questActions = matchingHooks.filter(plugin => plugin.questRequirement !== undefined);
 

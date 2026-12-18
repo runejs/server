@@ -1,25 +1,27 @@
-import { mkdtempSync, rmSync } from 'fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { findItem, useDynamicItems } from '@engine/config/config-handler';
-import { PROVISIONAL_ITEM_IDS } from '@engine/config/dynamic-items';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * Item ids run past 32767: quest items from 30000, items in a staged beat from 60000. Every inbound packet must read
- * them as the client sent them; the examine packet and one item option read a signed short until phase 6. A staged
- * (provisional) quest item, through every action a player has on it, in a client that can show it.
+ * Item ids run past 32767: an item a running server numbered before there was one allocator keeps its number, and
+ * the wire carries 16 bits. Every inbound packet must read them as the client sent them; the examine packet and one
+ * item option read a signed short until phase 6. A quest item whose ledger holds such a number, through every action
+ * a player has on it, in a client that can show it.
  */
 describe('an item with an id above 32767', () => {
     const SEED = 17;
+    /** Past a signed short's 32767. */
+    const HIGH = 60000;
     const AT = { x: 3222, y: 3218 };
     const CUP = {
-        key: 'dq:harness/staged_cup',
+        key: 'dq:harness/high_cup',
         clone: 'rs:bowl',
-        name: 'A staged cup',
-        examine: 'Written into a beat nobody has merged yet.',
+        name: 'A high cup',
+        examine: 'Numbered long ago, far up.',
         options: ['Admire', null, null, null, 'Drop'],
     };
 
@@ -34,7 +36,9 @@ describe('an item with an id above 32767', () => {
     beforeAll(async () => {
         ledgerDir = mkdtempSync(join(tmpdir(), 'runejs-items-'));
         scene = await Scene.create({ seed: SEED });
-        id = useDynamicItems(join(ledgerDir, 'ids.json')).declare(CUP, false).item!.gameId;
+        // Its ledger holds a number past 32767, as one written before the one allocator would
+        writeFileSync(join(ledgerDir, 'ids.json'), JSON.stringify({ next: { item: HIGH + 1 }, items: { [CUP.key]: HIGH } }));
+        id = useDynamicItems(join(ledgerDir, 'ids.json')).declare(CUP, true).item!.gameId;
         scene.placePlayer({ at: AT, inventory: [id] });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -46,12 +50,12 @@ describe('an item with an id above 32767', () => {
     });
 
     it('is one, given to the player', () => {
-        expect(id).toBeGreaterThanOrEqual(PROVISIONAL_ITEM_IDS.first);
+        expect(id).toBe(HIGH);
         expect(findItem(CUP.key)?.gameId).toBe(id);
     });
 
     it('is drawn, named and offered with its own options', async () => {
-        expect((await player.look()).inventory.map(item => [item.id, item.name])).toEqual([[id, 'A staged cup']]);
+        expect((await player.look()).inventory.map(item => [item.id, item.name])).toEqual([[id, 'A high cup']]);
         expect((await player.menuFor('item:0')).options).toEqual(expect.arrayContaining(['Admire', 'Drop', 'Examine']));
     });
 
@@ -84,7 +88,7 @@ describe('an item with an id above 32767', () => {
         await player.click('item:0', 'Drop');
         await time.advance(2);
         const floor = (await player.look()).groundItems.find(item => item.id === id);
-        expect(floor?.name).toBe('A staged cup');
+        expect(floor?.name).toBe('A high cup');
         await player.click(floor!.ref, 'Take');
         await time.advance(4);
         expect((await player.look()).inventory.map(item => item.id)).toEqual([id]);

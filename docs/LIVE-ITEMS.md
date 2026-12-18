@@ -16,9 +16,9 @@ equipment slot's range is an error, a bonus above the best of its slot a warning
 
 Additions are kept beside the quest canon in `item-additions.json`, not in the item files: they survive restarts and
 travel with the canon, and stay live-only until someone runs `items fold-additions` on a copy, which moves their
-configs into `data/config/items/added/`. Their numbers come from the live range, 20000 to 29999, above every number
-the item registry hands out; a number once given is its key's for good, as saves and clients may hold it, and a
-renamed item keeps its old key as an alias, so a save that names it still loads.
+configs into `data/config/items/added/`. Their numbers come from the item registry, as every item's does: the lowest
+no item holds (see [MODS.md](MODS.md#numbering)). A number once given is its key's for good, as saves and clients may
+hold it, and a renamed item keeps its old key as an alias, so a save that names it still loads.
 
 ## Items edited live
 

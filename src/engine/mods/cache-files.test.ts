@@ -59,17 +59,18 @@ describe("a mod's raw cache files", () => {
 
     const mod = (): Mod => ({ namespace: 'gwd', dir: join(dir, 'gwd'), manifest: {} as Mod['manifest'] });
 
-    it('keep their source numbers where free, and only the clashes renumber, their references with them', () => {
+    it("take the lowest numbers past the 435's, whatever their source's, their references with them", () => {
         const files = readModCacheFiles(mod())!;
         const numbered = numberModCacheFiles([files], registries());
-        expect([...numbered.models.keys()]).toEqual([27660]);
-        // 1003 and 1124 are the 435's own: the next free numbers above them
+        // The first free past the 435's 19340 models, 1202 framemaps, 1341 frame groups and 5108 sequences
+        expect([...numbered.models.keys()]).toEqual([19340]);
         expect([...numbered.framemaps.keys()]).toEqual([1202]);
         expect([...numbered.frames.keys()]).toEqual([1341]);
         const frames = numbered.frames.get(1341)!;
         expect([...frames.keys()]).toEqual([0, 3]);
+        // The frames named the framemap by its source's 1003, the walk its frames by 1124: both follow
         expect([...frames.values()].map(frameFramemap)).toEqual([1202, 1202]);
-        const walk = numbered.sequences.get(7016)!;
+        const walk = numbered.sequences.get(5108)!;
         expect(walk.frames).toEqual([
             { length: 4, frame: 1341 * 65536 + 0 },
             { length: 4, frame: 1341 * 65536 + 3 },
@@ -82,7 +83,7 @@ describe("a mod's raw cache files", () => {
         expect(readModCacheFiles({ ...mod(), dir: join(dir, 'none') })).toBeNull();
     });
 
-    it('number its songs and jingles in their archives, keeping a free source number, and refuse an unlisted file', () => {
+    it('number its songs and jingles in their archives, past the 435s, and refuse an unlisted file', () => {
         const music = join(dir, 'gwd', 'cache', 'music');
         mkdirSync(music, { recursive: true });
         writeFileSync(join(music, 'armadyl_theme.mid'), Buffer.from('MThd'));
@@ -98,7 +99,7 @@ describe("a mod's raw cache files", () => {
         writeFileSync(join(dir, 'gwd', 'cache', 'numbers.json'), JSON.stringify({ ...numbers, songs: { armadyl_theme: 700 } }));
         const numbered = numberModCacheFiles([readModCacheFiles(mod())!], registries());
         expect(numbered.songs).toEqual([
-            { key: 'gwd:armadyl_theme', name: 'Armadyl Alliance', archive: 'song', id: 700, file: join(music, 'armadyl_theme.mid') },
+            { key: 'gwd:armadyl_theme', name: 'Armadyl Alliance', archive: 'song', id: 647, file: join(music, 'armadyl_theme.mid') },
             { key: 'gwd:victory', name: 'Victory', archive: 'jingle', id: 234, file: join(music, 'victory.mid') },
         ]);
         writeFileSync(join(music, 'stray.mid'), Buffer.from('MThd'));
@@ -110,7 +111,7 @@ describe("a mod's raw cache files", () => {
         mkdirSync(join(cache, 'varps'), { recursive: true });
         mkdirSync(join(cache, 'varbits'), { recursive: true });
         writeFileSync(join(cache, 'varps', 'kill_count.dat'), encodeVarpFile({ gameId: 0 }));
-        // Source varp 900 is one of the 435's (it has 911), so it moves; the varbit names it by 900
+        // The varp moves to the first past the 435's 911; the varbit names it by its source's 900, and follows
         writeFileSync(join(cache, 'varbits', 'bandos_kills.dat'), encodeVarbitFile({ gameId: 0, varp: 900, lowBit: 0, highBit: 7 }));
         writeFileSync(join(cache, 'varbits', 'ours.dat'), encodeVarbitFile({ gameId: 0, varp: 12, lowBit: 0, highBit: 1 }));
         const numbers = JSON.parse(readFileSync(join(cache, 'numbers.json'), 'utf8'));
@@ -121,7 +122,9 @@ describe("a mod's raw cache files", () => {
         const kinds = registries();
         const numbered = numberModCacheFiles([readModCacheFiles(mod())!], kinds);
         expect([...numbered.varps.keys()]).toEqual([911]);
-        expect(decodeVarbitFile(3500, numbered.varbits.get(3500)!)).toMatchObject({ varp: 911, lowBit: 0, highBit: 7 });
+        const kills = kinds.varbits.idOf('gwd:bandos_kills')!;
+        expect(kills).toBeGreaterThanOrEqual(2866);
+        expect(decodeVarbitFile(kills, numbered.varbits.get(kills)!)).toMatchObject({ varp: 911, lowBit: 0, highBit: 7 });
         // A varbit on a varp the mod does not bring keeps it: that varp is the 435's
         const ours = kinds.varbits.idOf('gwd:ours')!;
         expect(decodeVarbitFile(ours, numbered.varbits.get(ours)!)).toMatchObject({ varp: 12 });
@@ -130,18 +133,21 @@ describe("a mod's raw cache files", () => {
     it('number its spot anims, their model and sequence following them where they moved', () => {
         const cache = join(dir, 'gwd', 'cache');
         mkdirSync(join(cache, 'spotanims'), { recursive: true });
-        // On the mod's model (27660, kept) and on a 435 model, with a sequence the mod does not bring
+        // On the mod's model (its source's 27660) and walk (7016), and on a 435 model with a 435 sequence
         writeFileSync(join(cache, 'spotanims', 'smash.dat'), encodeSpotAnimFile({ gameId: 0, model: 27660, sequence: 7016 }));
         writeFileSync(join(cache, 'spotanims', 'dust.dat'), encodeSpotAnimFile({ gameId: 0, model: 100, sequence: 808 }));
         const numbers = JSON.parse(readFileSync(join(cache, 'numbers.json'), 'utf8'));
         writeFileSync(join(cache, 'numbers.json'), JSON.stringify({ ...numbers, spotanims: { smash: 1202, dust: 50 } }));
         const kinds = registries();
         const numbered = numberModCacheFiles([readModCacheFiles(mod())!], kinds);
-        expect(kinds.spotanims.idOf('gwd:smash')).toBe(1202);
-        // 50 is one of the 435's: the dust moves past them
-        expect(kinds.spotanims.idOf('gwd:dust')).toBeGreaterThanOrEqual(877);
-        // The walk sequence is the mod's (7016, kept); the model stays 27660
-        expect(decodeSpotAnimFile(1202, numbered.spotanims.get(1202)!)).toMatchObject({ model: 27660, sequence: 7016 });
+        const smash = kinds.spotanims.idOf('gwd:smash')!;
+        // Both past the 435's 877 spot anims
+        expect(new Set([smash, kinds.spotanims.idOf('gwd:dust')])).toEqual(new Set([877, 878]));
+        // The mod's model and walk moved, and the graphic names them where they went
+        expect(decodeSpotAnimFile(smash, numbered.spotanims.get(smash)!)).toMatchObject({
+            model: kinds.models.idOf('gwd:general_graardor'),
+            sequence: kinds.sequences.idOf('gwd:general_graardor_walk'),
+        });
         const dust = kinds.spotanims.idOf('gwd:dust')!;
         expect(decodeSpotAnimFile(dust, numbered.spotanims.get(dust)!)).toMatchObject({ model: 100, sequence: 808 });
     });

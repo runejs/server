@@ -89,6 +89,8 @@ describe.each([
     let scene: Scene;
     let titan: Npc;
     let seen: Observation[];
+    /** The titan as the killing blow left it, before the player's next swing can land */
+    let afterTheBlow: { dying: boolean; hitpoints: number; maxHitpoints: number } | undefined;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 73 });
@@ -103,6 +105,7 @@ describe.each([
         setHitpoints(titan, 1);
         await player.click((await npcNamed(player, 'Black Knight Titan')).ref, 'Attack');
         seen = (await time.until({ observation: 'npc.hit', where: { hitpoints: 0 }, maxTicks: 60 })).observations;
+        afterTheBlow = scene.truth().npcs.find(npc => npc.index === titan.worldIndex);
         seen = seen.concat((await time.advance(4)).observations);
     }, 180_000);
 
@@ -115,8 +118,9 @@ describe.each([
         if (dies) {
             expect(state?.dying ?? true).toBe(true);
         } else {
+            // Read as the blow left it: the fight goes on, and a later swing may land before the end of the scene
             expect(state?.dying).toBe(false);
-            expect(state?.hitpoints).toBe(state?.maxHitpoints);
+            expect(afterTheBlow?.hitpoints).toBe(afterTheBlow?.maxHitpoints);
             expect(messages(seen)).toContain('Maybe you need something more to beat the titan?');
         }
     });

@@ -44,6 +44,15 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
         reach: actor => strategy.reach(actor, target),
         approach: actor => strategy.approach?.(actor, target) ?? [],
         pursuit: strategy.pursuit ?? 'route',
+        holds: strategy.holds
+            ? () => {
+                  if (strategy.holds?.(attacker, target)) {
+                      return true;
+                  }
+                  end();
+                  return false;
+              }
+            : undefined,
         run: () => {
             if (state.target !== target || isDying(target) || untouchable(target)) {
                 end();

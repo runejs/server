@@ -1,13 +1,10 @@
 import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRules, readRegistryData } from '@engine/config/key-registry';
 
-/**
- * Ids below this are the static NPCs in data/config/npcs (the 435 cache's 0 - 5045, and mods' after them). From it
- * up to 8191, the most NPC sync's 13 bits can carry, belong to NPCs a running server adds.
- */
 /** The 435 cache's NPCs, 0 to 5045, every one keyed in the registry. */
 export const NATIVE_NPC_COUNT = 5046;
 
-export const STATIC_NPC_ID_LIMIT = 7000;
+/** NPC sync gives an NPC's id 13 bits: 8191 is the last. */
+export const NPC_ID_END = 8192;
 
 /** The NPC registry's file (data/config/npc-registry.json): see key-registry.ts. */
 export type NpcRegistryData = RegistryData<'npcs'>;
@@ -15,9 +12,9 @@ export type NpcRegistryData = RegistryData<'npcs'>;
 const NPC_RULES: RegistryRules<'npcs'> = {
     kind: 'NPC',
     group: 'npcs',
-    counterEnd: STATIC_NPC_ID_LIMIT,
-    counterEndFor: 'NPCs a running server adds',
-    seedEnd: STATIC_NPC_ID_LIMIT,
+    firstNew: NATIVE_NPC_COUNT,
+    idEnd: NPC_ID_END,
+    idEndWhy: "NPC sync gives an NPC's id 13 bits",
     seededBy: "Run 'npm run npcs -- import-cache' to seed it from the cache.",
 };
 

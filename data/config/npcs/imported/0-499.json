@@ -9220,6 +9220,7 @@
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[57, 36133], [41, 37270], [61, 36133], [8741, 127], [8078, 103], [926, 35051]]
         },
+        "block_walk": "all",
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -9280,6 +9281,7 @@
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[57, 36133], [41, 37270], [61, 36133], [8741, 127], [8078, 103], [926, 35051]]
         },
+        "block_walk": "all",
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -9358,6 +9360,7 @@
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[4550, 689], [8741, 2989], [61, 5652], [41, 5652], [57, 5652], [11200, 2989]]
         },
+        "block_walk": "all",
         "killable": true,
         "respawn_time": 100,
         "skills": {

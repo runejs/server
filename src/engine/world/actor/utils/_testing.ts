@@ -23,6 +23,7 @@ export function createMockActor(type: ActorType = 'player') {
 
     const actor = {
         type,
+        size: 1,
         walkingQueue: { movementEvent, clear: () => undefined, resetDirections: () => undefined },
         interrupted$: interrupted.asObservable(),
         interrupt: (reason: Interruption) => interrupted.next(reason),
