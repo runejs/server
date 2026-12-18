@@ -211,4 +211,24 @@ describe('DelayManager', () => {
             expect(delayManager.getRemainingTicks()).toBe(0);
         });
     });
+
+    describe('when destroyed with a hold nobody waits on', () => {
+        it('should leave no unhandled rejection, and still reject for one who waits', async () => {
+            const unhandled: unknown[] = [];
+            const onUnhandled = (reason: unknown): void => {
+                unhandled.push(reason);
+            };
+            process.on('unhandledRejection', onUnhandled);
+            try {
+                delayManager.applyDelay(3);
+                const awaited = delayManager.whenFree();
+                delayManager.destroy();
+                await expect(awaited).rejects.toBe('Actor destroyed');
+                await new Promise(resolve => setImmediate(resolve));
+                expect(unhandled).toEqual([]);
+            } finally {
+                process.off('unhandledRejection', onUnhandled);
+            }
+        });
+    });
 });
