@@ -69,12 +69,13 @@ describeWithCache('buildCache', () => {
         expect(again.changed).toBe(false);
         expect(again.version).toBe(first.version);
 
-        // A changed definition: a new version, a new CRC.
+        // A changed definition: a new version, past every build recorded, and a new CRC.
+        const latestBefore = registry.latestVersion('items');
         const dagger = items['rs:bronze_dagger'];
         dagger.definition.name = 'Bronze dagger (built)';
         const changed = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: builtDir, items, registry });
         expect(changed.changed).toBe(true);
-        expect(changed.version).toBe(first.version + 1);
+        expect(changed.version).toBe(latestBefore + 1);
         expect(changed.crc).not.toBe(first.crc);
         expect(decodeItemFile(1205, Js5Store.open(builtDir).groupFiles(2, 10).get(1205)!).name).toBe('Bronze dagger (built)');
     });
