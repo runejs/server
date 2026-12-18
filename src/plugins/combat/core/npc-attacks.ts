@@ -2,6 +2,7 @@ import type { NpcAttackConfig } from '@engine/config/npc-config';
 import { random } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
+import { isDrained } from './effects';
 import { npcDetailsOf } from './npc-details';
 import { withinMeleeReach } from './reach';
 
@@ -24,15 +25,22 @@ export const npcAttacksOf = (npc: Npc): NpcAttackConfig[] => {
 export const farthestReach = (attacks: NpcAttackConfig[]): number => Math.max(...attacks.map(attack => attack.attackRange));
 
 /**
- * The attack the NPC makes this turn: one of those that reach the target, picked by weight. Nothing is rolled when
- * only one can, so an NPC with one way of attacking draws no random number for it. Null when none of several reaches.
+ * Whether an attack that lowers stats could take: none of them is lowered already (2004scape's npc_debuff_allowed).
+ */
+export const drainsAllowed = (attack: NpcAttackConfig, target: Actor): boolean =>
+    !attack.drains?.some(drain => isDrained(target, drain.skill));
+
+/**
+ * The attack the NPC makes this turn: one of those that reach the target, picked by weight, leaving out one that
+ * lowers stats while any of them is lowered already (the skeleton mage swings instead). Nothing is rolled when only
+ * one can, so an NPC with one way of attacking draws no random number for it. Null when none of several reaches.
  */
 export const chooseAttack = (npc: Npc, target: Actor, attacks: NpcAttackConfig[]): NpcAttackConfig | null => {
     // One way of attacking needs no choosing: the fight's own reach check is what let the turn through
     if (attacks.length === 1) {
         return attacks[0];
     }
-    const reaching = attacks.filter(attack => withinMeleeReach(npc, target, attack.attackRange));
+    const reaching = attacks.filter(attack => withinMeleeReach(npc, target, attack.attackRange) && drainsAllowed(attack, target));
     if (reaching.length <= 1) {
         return reaching[0] ?? null;
     }

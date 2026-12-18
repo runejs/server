@@ -282,3 +282,52 @@ describe('a Skeletal Wyvern', () => {
         expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
     });
 });
+
+/**
+ * A skeleton mage (2004scape's skeleton_mage.rs2), which had no combat: struck, it fights back with its swing, and one
+ * turn in four, while none of the three is lowered, says "I infect your body with rot..." and casts its rot (717,
+ * Weaken's cast), which does no damage and lowers the player's attack, strength and defence by 5% of each base level.
+ * Once they are lowered it only swings.
+ */
+describe('a skeleton mage', () => {
+    const ROT = 717;
+    const SWING = 422;
+    let scene: Scene;
+    let cast: Observation[];
+    let after: Observation[];
+    let lowered: Record<'attack' | 'strength' | 'defence', number>;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 157 });
+        // Strength 20, so the player's blows are small and 5% of it is a point; magic 1, so the rot lands
+        scene.placePlayer({ at: AT, skills: { attack: 60, strength: 20, defence: 60, hitpoints: 99, magic: 1 } });
+        await scene.spawnNpc('rs:skeleton_mage', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const mage = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Skeleton Mage')!;
+        await player.click(mage.ref, 'Attack');
+        cast = (await time.until({ observation: 'npc.animation', where: { animation: ROT }, maxTicks: 120 })).observations;
+        // Its flight, then the rot has taken
+        cast.push(...(await time.advance(5)).observations);
+        const { skills } = scene.truth().player;
+        lowered = { attack: skills.attack.level, strength: skills.strength.level, defence: skills.defence.level };
+        after = (await time.advance(40)).observations;
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('casts its rot, saying so, and it lowers attack, strength and defence by 5% each', () => {
+        expect(npcAnimations(cast)).toContain(ROT);
+        expect(cast.filter(o => o.type === 'npc.chat').map(o => String((o as { text?: unknown }).text))).toContain(
+            'I infect your body with rot...',
+        );
+        expect(messages(cast).filter(message => message === 'You feel weakened.')).toHaveLength(1);
+        expect(lowered).toEqual({ attack: 57, strength: 19, defence: 57 });
+    });
+
+    it('only swings while they are lowered', () => {
+        expect(npcAnimations(after)).not.toContain(ROT);
+        expect(npcAnimations(after)).toContain(SWING);
+    });
+});

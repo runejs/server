@@ -10,9 +10,9 @@ import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
-import { applySpellEffects, isDrained } from '../effects';
+import { applySpellEffects, drainStat, isDrained } from '../effects';
 import { queueHit, showBlock } from '../hits';
-import { chooseAttack, farthestReach, npcAttacksOf } from '../npc-attacks';
+import { chooseAttack, drainsAllowed, farthestReach, npcAttacksOf } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import {
     type ProjectileProfile,
@@ -138,9 +138,13 @@ const IMPACT_HEIGHT = 124;
 const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const spell = attack.spell ? spellByKey(attack.spell) : undefined;
     if (!spell) {
-        // A caster of its own, no spell of the player's book (Steelwill's sonic blast): its own graphics, if it has
-        // them, and a magic hit of up to its max hit, splashing when it misses
-        if (attack.maxHit !== undefined) {
+        // A caster of its own, no spell of the player's book (Steelwill's sonic blast, the skeleton mage's rot): its
+        // own graphics, if it has them, and a magic hit of up to its max hit, splashing when it misses; one that lowers
+        // stats lowers them as it lands, and without a max hit does no damage and shows no splat
+        if (attack.maxHit !== undefined || attack.drains) {
+            if (!drainsAllowed(attack, target)) {
+                return;
+            }
             const distance = flightDistance(npc, target);
             const profile = attack.projectile?.profile ?? SPELL;
             const landing = flightCycles(profile, distance);
@@ -148,9 +152,20 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             if (attack.projectile?.travel !== undefined) {
                 fireProjectile(npc, target, attack.projectile.travel, distance, profile);
             }
-            const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit), attack), 'magic', delay);
+            const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit ?? 0), attack), 'magic', delay);
             playLanding(target, attack, hit.accurate === true, landing, SPLASH_GRAPHIC);
-            if (!hit.accurate) {
+            if (hit.accurate && attack.drains) {
+                // As 2004scape's npc_spell_success and npc_stat_change_effect: the sound at once, one message however
+                // many stats it lowers
+                playFightSound([target], attack.impactSound);
+                for (const drain of attack.drains) {
+                    drainStat(target, drain.skill, drain.constant, drain.percent);
+                }
+                if (isPlayer(target)) {
+                    target.sendMessage('You feel weakened.');
+                }
+            }
+            if (!hit.accurate || attack.maxHit === undefined) {
                 hit.splat = false;
             }
             queueHit(target, hit);
@@ -316,6 +331,9 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             }
             // Of the ways it attacks, one that reaches: the reach check that let this turn through found one
             const attack = chooseAttack(npc, target, attacks) ?? attacks[0];
+            if (attack.say) {
+                npc.say(attack.say);
+            }
             if (attack.type === 'magic') {
                 attacker.playAnimation(attack.animation ?? (animations.length > 0 ? animations[0] : CAST_ANIMATION));
                 playLaunch(npc, attack, attack.projectile?.profile ?? SPELL, CAST_HEIGHT);

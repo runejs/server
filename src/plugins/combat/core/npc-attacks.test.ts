@@ -15,6 +15,9 @@ jest.mock('@engine/util/rng', () => ({
 let distance = 1;
 jest.mock('./reach', () => ({ withinMeleeReach: (_npc: unknown, _target: unknown, range: number) => range >= distance }));
 jest.mock('./npc-details', () => ({ npcDetailsOf: () => null }));
+// The skills the target has lowered
+const drained = new Set<string>();
+jest.mock('./effects', () => ({ isDrained: (_actor: unknown, skill: string) => drained.has(skill) }));
 
 const npc = {} as Npc;
 const target = {} as Actor;
@@ -47,5 +50,36 @@ describe('an NPC with more than one way to attack', () => {
     it('has nothing when no attack reaches', () => {
         distance = 9;
         expect(chooseAttack(npc, target, [bite, bolt])).toBeNull();
+    });
+});
+
+describe('an NPC whose attack lowers stats', () => {
+    const swing: NpcAttackConfig = { type: 'melee', attackType: 'crush', attackRange: 1, weight: 3 };
+    const rot: NpcAttackConfig = {
+        type: 'magic',
+        attackType: 'magic',
+        attackRange: 1,
+        weight: 1,
+        drains: [
+            { skill: 'attack', constant: 0, percent: 5 },
+            { skill: 'defence', constant: 0, percent: 5 },
+        ],
+    };
+
+    beforeEach(() => {
+        rolls.length = 0;
+        drained.clear();
+        distance = 1;
+    });
+
+    it('may cast it while none of its stats is lowered', () => {
+        roll = 0.9;
+        expect(chooseAttack(npc, target, [swing, rot])).toBe(rot);
+    });
+
+    it('swings instead while any of them is lowered, without rolling for it', () => {
+        drained.add('defence');
+        expect(chooseAttack(npc, target, [swing, rot])).toBe(swing);
+        expect(rolls).toEqual([]);
     });
 });

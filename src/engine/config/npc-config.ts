@@ -138,6 +138,23 @@ export interface NpcAttackServerConfig {
     max_hit?: number;
     /** The least a successful hit does (Graardor's smash, 15 to 35): damage is rolled evenly between the two. */
     min_hit?: number;
+    /**
+     * The stats a magic attack of its own (no spell) lowers when it lands, each by a constant plus a percentage of
+     * the target's base level, as a curse does (the skeleton mage's rot: attack, strength and defence by 5%). Without
+     * a max hit it does no damage. It is not made while any of them is already lowered: the NPC attacks another way.
+     */
+    drains?: NpcStatDrain[];
+    /** The sound the target hears when the attack lands (the spell's success sound, at the cast). */
+    impact_sound?: number;
+    /** What the NPC says as it makes the attack ("I infect your body with rot..."). */
+    say?: string;
+}
+
+/** A stat an attack lowers: by `constant` plus `percent` of the target's base level. */
+export interface NpcStatDrain {
+    skill: 'attack' | 'strength' | 'defence' | 'ranged' | 'magic' | 'prayer';
+    constant: number;
+    percent: number;
 }
 
 export interface NpcAttackConfig {
@@ -156,6 +173,9 @@ export interface NpcAttackConfig {
     area?: number | NpcAttackArea;
     maxHit?: number;
     minHit?: number;
+    drains?: NpcStatDrain[];
+    impactSound?: number;
+    say?: string;
 }
 
 export interface NpcCombatServerConfig {
@@ -397,6 +417,9 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         maxHit: attack.max_hit,
         minHit: attack.min_hit,
         missSound: attack.miss_sound,
+        drains: attack.drains,
+        impactSound: attack.impact_sound,
+        say: attack.say,
     }));
 };
 

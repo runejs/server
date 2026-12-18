@@ -123,7 +123,31 @@ const RENAMED: Record<string, string> = {
  * skeleton mage's three-stat rot, Melzar's cabbage and zap, Nezikchened's quest fight; Kolodion's forms are
  * configured by hand) are not here and stay reported.
  */
-const CASTER_ATTACKS: Record<string, { spell: string; weight?: number; maxHit?: number }[]> = {
+/**
+ * One of a scripted caster's ways of attacking: a spell of the player's book; its ordinary swing (`melee`, the
+ * script's npc_default_attack); or a spell of its own, by 2004scape's names for its animation, graphics and sound, its
+ * flight profile (start and end heights, delay, slope, length, offset, step, as its spotanim_proj) and the stats it
+ * lowers.
+ */
+type CasterAttack =
+    | { spell: string; weight?: number; maxHit?: number }
+    | { melee: true; weight: number }
+    | {
+          own: {
+              anim: string;
+              launch: string;
+              travel: string;
+              profile: [number, number, number, number, number, number, number];
+              impact: string;
+              impactHeight: number;
+              sound: string;
+              drains: { skill: 'attack' | 'strength' | 'defence'; constant: number; percent: number }[];
+              say?: string;
+          };
+          weight: number;
+      };
+
+const CASTER_ATTACKS: Record<string, CasterAttack[]> = {
     // wizard.rs2: Fire Strike, forced to 4
     wizard: [{ spell: 'rs:fire_strike', maxHit: 4 }],
     // witch.rs2: Weaken while the target is not weakened, else Earth Strike; here half and half (a weakened target
@@ -133,6 +157,29 @@ const CASTER_ATTACKS: Record<string, { spell: string; weight?: number; maxHit?: 
     ikov_firewarrior: [{ spell: 'rs:fire_blast', maxHit: 8 }],
     // zamorak_wizard.rs2 (the hard clue's): Flames of Zamorak
     trail_hard: [{ spell: 'rs:flames_of_zamorak' }],
+    // skeleton_mage.rs2: one turn in four (2004scape's estimate from 100 attacks), while none of the three is lowered,
+    // its rot (magic_spell_skeleton_mage); its swing otherwise
+    skeletonmage: [
+        { melee: true, weight: 3 },
+        {
+            own: {
+                anim: 'human_castweaken',
+                launch: 'weaken_casting',
+                travel: 'earthblast_travel',
+                profile: [43, 31, 51, 16, -5, 64, 10],
+                impact: 'curse_impact',
+                impactHeight: 124,
+                sound: 'undead_rot',
+                drains: [
+                    { skill: 'attack', constant: 0, percent: 5 },
+                    { skill: 'strength', constant: 0, percent: 5 },
+                    { skill: 'defence', constant: 0, percent: 5 },
+                ],
+                say: 'I infect your body with rot...',
+            },
+            weight: 1,
+        },
+    ],
 };
 
 const STYLES = ['stab', 'slash', 'crush', 'ranged', 'magic'] as const;
@@ -269,19 +316,54 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
             Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined)) as T;
 
         const huntmode = props.huntmode;
+        // A caster that also swings fights as a melee NPC whose attacks include its spells
+        const swings = casts?.some(cast => 'melee' in cast) ?? false;
+        const spot = (name: string): number | undefined => {
+            const id = spotanims.get(name);
+            if (id === undefined) report.unmappedSounds.push(`spotanim ${name} (${key})`);
+            return id;
+        };
         const combat = prune({
-            type: casts ? 'magic' : style === 'ranged' ? 'ranged' : 'melee',
-            attack_type: casts ? 'magic' : style,
+            type: casts && !swings ? 'magic' : style === 'ranged' ? 'ranged' : 'melee',
+            attack_type: casts && !swings ? 'magic' : style,
             // A caster's spells, each cast with the spell's own animation (the book's when it has none)
-            attacks: casts?.map(cast =>
-                prune({
+            attacks: casts?.map(cast => {
+                if ('melee' in cast) {
+                    return prune({
+                        type: 'melee',
+                        attack_type: style,
+                        weight: cast.weight,
+                        animation: seqs.get(params.attack_anim ?? DEFAULTS.attackAnim),
+                    });
+                }
+                if ('own' in cast) {
+                    const { own } = cast;
+                    const [start_height, end_height, delay, slope, length, offset, step] = own.profile;
+                    return prune({
+                        type: 'magic',
+                        attack_type: 'magic',
+                        weight: cast.weight,
+                        animation: seqs.get(own.anim),
+                        projectile: {
+                            launch: spot(own.launch),
+                            travel: spot(own.travel),
+                            profile: { start_height, end_height, delay, slope, length, offset, step },
+                        },
+                        impact: spot(own.impact),
+                        impact_height: own.impactHeight,
+                        impact_sound: sound(own.sound, key),
+                        drains: own.drains,
+                        say: own.say,
+                    });
+                }
+                return prune({
                     type: 'magic',
                     spell: cast.spell,
                     weight: cast.weight ?? 1,
                     max_hit: cast.maxHit,
                     animation: spellAnimations.get(cast.spell),
-                }),
-            ),
+                });
+            }),
             attack_range: props.attackrange !== undefined ? Math.max(1, Number(props.attackrange)) : undefined,
             max_range: props.maxrange !== undefined ? Number(props.maxrange) : DEFAULTS.maxrange,
             aggressive: huntmode ? true : undefined,
@@ -330,7 +412,7 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
                 ranged: bonus('rangedefence'),
             }),
             animations: prune({
-                // A caster's attack animation is each spell's own
+                // A caster's attack animation is each spell's own (and its swing's, written on the swing)
                 attack: casts ? undefined : seqs.get(params.attack_anim ?? DEFAULTS.attackAnim),
                 defend: seqs.get(params.defend_anim ?? DEFAULTS.defendAnim),
                 death: seqs.get(params.death_anim ?? DEFAULTS.deathAnim),

@@ -6816,7 +6816,90 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 10508], [6798, 10508]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 17,
+            "attack": 14,
+            "strength": 14,
+            "defence": 14,
+            "magic": 18
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {},
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "weight": 3,
+                    "animation": 422
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "weight": 1,
+                    "animation": 717,
+                    "projectile": {
+                        "launch": 105,
+                        "travel": 139,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "impact": 110,
+                    "impact_height": 124,
+                    "impact_sound": 205,
+                    "drains": [
+                        {
+                            "skill": "attack",
+                            "constant": 0,
+                            "percent": 5
+                        },
+                        {
+                            "skill": "strength",
+                            "constant": 0,
+                            "percent": 5
+                        },
+                        {
+                            "skill": "defence",
+                            "constant": 0,
+                            "percent": 5
+                        }
+                    ],
+                    "say": "I infect your body with rot..."
+                }
+            ],
+            "max_range": 7,
+            "undead": true,
+            "sounds": {
+                "attack": 776,
+                "defend": 779,
+                "death": 777
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:wolf": {
         "cache": {
