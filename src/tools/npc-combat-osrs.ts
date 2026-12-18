@@ -367,6 +367,16 @@ const CAPTURED: Record<string, CapturedNpc> = {
             },
         ],
     },
+    // cap3275: Water Strike and Confuse, the book's own spells. OSRS casts them with later "walkmerge" sequences that
+    // are not in 435; ours are the strike and confuse casts (711, 716), an inference from Jagex's names
+    'dark wizard': {
+        attacks: [
+            { style: 'magic', attack_type: 'magic', animation: 711, spell: 'rs:water_strike', attack_range: 8 },
+            { style: 'magic', attack_type: 'magic', animation: 716, spell: 'rs:confuse', attack_range: 8 },
+        ],
+        defend: 425,
+        death: 836,
+    },
     // cap4155: 3968, the wyvern's iceball 500, 41 then 46+5 per tile
     'gnome mage': {
         attacks: [
@@ -595,7 +605,9 @@ export const importOsrsCombat = (
                 attack_type: captured ? captured.attacks[0].attack_type : MELEE[meleeStyles[0]],
                 attack_range: captured ? Math.max(...captured.attacks.map(attack => attack.attack_range ?? 1)) : undefined,
                 attacks: captured?.attacks.map(({ style, weight, ...attack }) =>
-                    prune({ type: style, ...attack, weight: weight ?? 1, max_hit: attack.spell ? undefined : maxHitFor(row, style) }),
+                    // The wiki's max hit for its style, over a spell's own where it gives one (a low dark wizard's
+                    // Water Strike hits up to 2)
+                    prune({ type: style, ...attack, weight: weight ?? 1, max_hit: maxHitFor(row, style) }),
                 ),
                 aggressive: aggressive ? true : undefined,
                 aggression_radius: aggressive ? 1 : undefined,

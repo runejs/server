@@ -191,18 +191,21 @@ describe("a goblin's later copy", () => {
 
 /**
  * NPCs given their ranged and magic attacks from live OSRS recordings (research/NPC-ATTACKS.md): a Thrower Troll
- * throws its rock (1142) and a Ket-Zek casts its fire (2647) at a player in reach.
+ * throws its rock (1142), a Ket-Zek casts its fire (2647) and a later dark wizard its strike (711) at a player in
+ * reach.
  */
 describe.each([
-    ['a Thrower Troll', 'rs:thrower_troll', 1142],
-    ['a Ket-Zek', 'rs:ket_zek', 2647],
-])('%s', (_name, key, attack) => {
+    ['a Thrower Troll', 'rs:thrower_troll', 1142, 99],
+    ['a Ket-Zek', 'rs:ket_zek', 2647, 99],
+    // Weak enough to be set upon by a level-23 wizard (an aggressive NPC leaves alone players over twice its level)
+    ['a later dark wizard', 'rs:dark_wizard:3242', 711, 40],
+])('%s', (_name, key, attack, defence) => {
     let scene: Scene;
     let seen: Observation[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 149 });
-        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
+        scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99 } });
         await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();
         seen = (await time.until({ observation: 'npc.animation', where: { animation: attack }, maxTicks: 40 })).observations;
