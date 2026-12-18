@@ -49,13 +49,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:bartender:733",
-        "spawn_x": 3226,
-        "spawn_y": 3399,
-        "movement_radius": 2,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:lowe",
         "spawn_x": 3232,
         "spawn_y": 3423,

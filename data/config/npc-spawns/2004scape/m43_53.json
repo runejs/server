@@ -14,34 +14,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:giant_bat",
-        "spawn_x": 2759,
-        "spawn_y": 3401,
-        "movement_radius": 8,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:renegade_knight",
-        "spawn_x": 2766,
-        "spawn_y": 3397,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:renegade_knight",
-        "spawn_x": 2767,
-        "spawn_y": 3399,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:renegade_knight",
-        "spawn_x": 2773,
-        "spawn_y": 3399,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:candle_maker",
         "spawn_x": 2800,
         "spawn_y": 3439,
@@ -81,46 +53,6 @@
         "spawn_x": 2811,
         "spawn_y": 3444,
         "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:renegade_knight",
-        "spawn_x": 2766,
-        "spawn_y": 3406,
-        "spawn_level": 1,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:renegade_knight",
-        "spawn_x": 2767,
-        "spawn_y": 3400,
-        "spawn_level": 1,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:renegade_knight",
-        "spawn_x": 2770,
-        "spawn_y": 3396,
-        "spawn_level": 1,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:renegade_knight",
-        "spawn_x": 2771,
-        "spawn_y": 3402,
-        "spawn_level": 1,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:renegade_knight",
-        "spawn_x": 2774,
-        "spawn_y": 3405,
-        "spawn_level": 1,
-        "movement_radius": 5,
         "face": "SOUTH"
     }
 ]

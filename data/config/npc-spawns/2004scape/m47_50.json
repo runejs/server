@@ -84,6 +84,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:rusty_anchor_bartender",
+        "spawn_x": 3045,
+        "spawn_y": 3257,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:monk_of_entrana",
         "spawn_x": 3046,
         "spawn_y": 3234,

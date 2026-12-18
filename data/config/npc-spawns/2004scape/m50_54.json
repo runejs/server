@@ -35,6 +35,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:unnamed_647",
+        "spawn_x": 3209,
+        "spawn_y": 3495,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:guard:0",
         "spawn_x": 3211,
         "spawn_y": 3463,

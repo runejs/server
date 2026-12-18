@@ -98,6 +98,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:unnamed_335",
+        "spawn_x": 2592,
+        "spawn_y": 3336,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:farmer_brumty",
         "spawn_x": 2600,
         "spawn_y": 3358,

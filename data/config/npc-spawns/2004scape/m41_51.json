@@ -126,6 +126,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:unnamed_381",
+        "spawn_x": 2679,
+        "spawn_y": 3275,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:wizard_cromperty",
         "spawn_x": 2683,
         "spawn_y": 3326,
