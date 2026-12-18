@@ -1,11 +1,12 @@
 import { findNpc, npcDefinition } from '@engine/config/config-handler';
-import type { NpcDetails } from '@engine/config/npc-config';
+import type { BlockWalk, NpcDetails } from '@engine/config/npc-config';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
+import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import type { Position } from '@engine/world/position';
 import type { QuadtreeKey } from '@engine/world/world';
 import { v4 } from 'uuid';
@@ -384,9 +385,54 @@ export class Npc extends Actor {
         return this._movementRadius;
     }
 
-    /** How many tiles across the NPC stands, as its cache definition has it: one for most, more for the big ones. */
+    /**
+     * The NPC's size and blockwalk, read from its config once per id rather than on every step: what it is changes
+     * them (a transform), so they are read again when its id does.
+     */
+    private movementFacts: { id: number; size: number; blockWalk: BlockWalk } | null = null;
+
+    private get facts(): { id: number; size: number; blockWalk: BlockWalk } {
+        if (this.movementFacts !== null && this.movementFacts.id === this.id) {
+            return this.movementFacts;
+        }
+        let details: NpcDetails | null = null;
+        try {
+            details = findNpc(this.key) ?? null;
+        } catch {
+            details = null;
+        }
+        this.movementFacts = {
+            id: this.id,
+            size: details?.rendering?.boundary || npcDefinition(this.id)?.rendering?.boundary || 1,
+            blockWalk: details?.blockWalk ?? 'npc',
+        };
+        return this.movementFacts;
+    }
+
+    /** How many tiles across the NPC stands, as its config (or else its cache definition) has it: one for most. */
     public get size(): number {
-        return npcDefinition(this.id)?.rendering?.boundary || 1;
+        return this.facts.size;
+    }
+
+    /** How the NPC takes part in what stands on tiles ({@link BlockWalk}): as its config says, `npc` by default. */
+    public get blockWalk(): BlockWalk {
+        return this.facts.blockWalk;
+    }
+
+    /** An NPC does not step onto a tile another NPC or a player stands on, unless it takes no part. */
+    public get stoppedByFlags(): number {
+        return this.blockWalk === 'none' ? 0 : OCCUPIED_BY_ACTOR;
+    }
+
+    protected get occupancyFlags(): number {
+        switch (this.blockWalk) {
+            case 'none':
+                return 0;
+            case 'all':
+                return OCCUPIED_BY_ACTOR | BLOCKS_PLAYERS;
+            default:
+                return OCCUPIED_BY_ACTOR;
+        }
     }
 
     public get exists(): boolean {

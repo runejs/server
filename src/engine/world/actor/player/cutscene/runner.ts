@@ -306,6 +306,8 @@ class CutsceneRun {
         queue.clear();
         queue.valid = true;
         queue.speed = running ? 'run' : 'walk';
+        // A cutscene's walk goes where it is told: nobody standing in the way holds it up
+        queue.scripted = true;
         let tiles = 0;
         let from: Tile = actor.position;
         for (const tile of path) {

@@ -14,7 +14,7 @@ jest.mock('@engine/world', () => ({ activeWorld: { findNearbyPlayers: () => near
 describe("an NPC's area attack", () => {
     const boss = () => {
         const built = createCombatActor('npc', 'gwd:general_graardor');
-        Object.assign(built.actor, { instance: { instanceId: 'global' }, position: new Position(2868, 5360, 2) });
+        Object.assign(built.actor, { instance: { instanceId: 'global' }, position: new Position(2868, 5360, 2), size: 4 });
         return built.actor as unknown as Npc;
     };
     const player = (x: number, y: number, level = 2) => {

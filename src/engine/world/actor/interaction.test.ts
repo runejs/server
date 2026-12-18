@@ -67,7 +67,8 @@ function createInteractionHarness() {
 
     const actor = Object.assign(harness.actor, {
         position: new Position(3200, 3200, 0),
-        pathfinding: { walkTo, walkToReach, tileFlags, canMoveTo },
+        // Nobody stands in the way here: a step may be taken wherever the map lets it
+        pathfinding: { walkTo, walkToReach, tileFlags, canMoveTo, canStep: canMoveTo },
         face,
         clearFaceActor,
         sendMessage,

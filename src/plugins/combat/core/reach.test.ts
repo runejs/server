@@ -3,10 +3,6 @@ import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { meleeApproachTiles, withinMeleeReach } from './reach';
 
-jest.mock('./npc-details', () => ({
-    npcDetailsOf: (npc: { key: string }) => (npc.key === 'rs:giant' ? { rendering: { boundary: 2 } } : { rendering: { boundary: 1 } }),
-}));
-
 jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: jest.fn(() => true) }));
 
 const actor = (x: number, y: number, overrides: Partial<Actor> & { key?: string } = {}) => {
@@ -17,6 +13,8 @@ const actor = (x: number, y: number, overrides: Partial<Actor> & { key?: string 
         position: new Position(x, y, 0),
         pathfinding: { canMoveTo },
         ...overrides,
+        // A giant stands on two tiles square, a goblin and a player on one
+        size: overrides.key === 'rs:giant' ? 2 : 1,
     } as unknown as Actor;
     return { actor: built, canMoveTo };
 };

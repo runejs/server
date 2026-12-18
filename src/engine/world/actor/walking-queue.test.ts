@@ -17,7 +17,10 @@ function createWalker() {
         metadata: {},
         delayManager: { isDelayed: () => false },
         isFrozen: () => false,
-        pathfinding: { canMoveTo: (_from: Position, to: Position) => to.x !== WALL_X },
+        pathfinding: {
+            canMoveTo: (_from: Position, to: Position) => to.x !== WALL_X,
+            canStep: (_from: Position, to: Position) => to.x !== WALL_X,
+        },
     } as unknown as Actor & { position: Position };
     const queue = new WalkingQueue(actor);
     Object.assign(actor, { walkingQueue: queue });

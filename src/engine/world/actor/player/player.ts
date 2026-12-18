@@ -48,6 +48,7 @@ import type { Item } from '@engine/world/items/item';
 import type { ContainerUpdateEvent } from '@engine/world/items/item-container';
 import { ItemContainer, getItemFromContainer } from '@engine/world/items/item-container';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
+import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
 import { PlayerMusic } from '@engine/world/sound/player-music';
@@ -1791,6 +1792,18 @@ export class Player extends Actor {
             value.addPlayer(this);
         }
 
+        this.vacate();
         this._instance = value;
+        this.occupy();
+    }
+
+    /** A player walks through NPCs and players, and is stopped only by the NPCs that block everyone. */
+    public get stoppedByFlags(): number {
+        return BLOCKS_PLAYERS;
+    }
+
+    /** A player marks its tile for NPCs, which do not step onto it, as 2004Scape's players do (blockwalk npc). */
+    protected get occupancyFlags(): number {
+        return OCCUPIED_BY_ACTOR;
     }
 }

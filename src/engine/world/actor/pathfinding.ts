@@ -419,17 +419,59 @@ export class Pathfinding {
         if (dx === 0 && dy === 0) {
             return null;
         }
-        const tries: [number, number][] = [[dx, dy]];
-        if (dx !== 0 && dy !== 0) {
-            tries.push([dx, 0], [0, dy]);
+        // A big NPC never steps diagonally: along x, then along y (2004Scape's takeStep for width > 1)
+        const tries: [number, number][] = this.actor.size > 1 ? [] : [[dx, dy]];
+        if (dx !== 0 && (dy !== 0 || this.actor.size > 1)) {
+            tries.push([dx, 0]);
+        }
+        if (dy !== 0 && (dx !== 0 || this.actor.size > 1)) {
+            tries.push([0, dy]);
         }
         for (const [stepX, stepY] of tries) {
             const step = new Position(from.x + stepX, from.y + stepY, from.level);
-            if (this.canMoveTo(from, step)) {
+            if (this.canStep(from, step)) {
                 return step;
             }
         }
         return null;
+    }
+
+    /**
+     * Whether the actor may take the step, as the game checks a step when it is taken (rsmod's canTravel): the map
+     * lets every tile of its footprint through, and nothing that stops it stands where it is stepping
+     * ({@link Occupancy}). A big NPC checks the edge it steps across, a tile per row, and never steps diagonally; a
+     * single tile's diagonal is stopped by something on either corner as well. The route a player plans ignores who
+     * stands where; only the steps are checked.
+     */
+    public canStep(from: Position, to: Position): boolean {
+        const dx = Math.sign(to.x - from.x);
+        const dy = Math.sign(to.y - from.y);
+        const size = this.actor.size;
+        const stoppedBy = this.actor.stoppedByFlags;
+        const occupancy = this.instance.occupancy;
+        const stopped = (x: number, y: number): boolean => stoppedBy !== 0 && (occupancy.flags(x, y, from.level) & stoppedBy) !== 0;
+
+        if (size > 1) {
+            if (dx !== 0 && dy !== 0) {
+                return false;
+            }
+            for (let i = 0; i < size; i++) {
+                // The tile on the leading edge in this row (or column), and the one beyond it
+                const edgeX = dx > 0 ? from.x + size - 1 : dx < 0 ? from.x : from.x + i;
+                const edgeY = dy > 0 ? from.y + size - 1 : dy < 0 ? from.y : from.y + i;
+                const edge = new Position(dx !== 0 ? edgeX : from.x + i, dy !== 0 ? edgeY : from.y + i, from.level);
+                const beyond = new Position(edge.x + dx, edge.y + dy, from.level);
+                if (!this.canMoveTo(edge, beyond) || stopped(beyond.x, beyond.y)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        if (!this.canMoveTo(from, to) || stopped(to.x, to.y)) {
+            return false;
+        }
+        return dx === 0 || dy === 0 || (!stopped(to.x, from.y) && !stopped(from.x, to.y));
     }
 
     public canMoveTo(origin: Position, destination: Position): boolean {

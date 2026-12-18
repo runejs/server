@@ -232,8 +232,17 @@ export interface NpcCombatConfig {
     ignoresTolerance: boolean;
 }
 
+/**
+ * How an NPC takes part in what stands on tiles, named as 2004Scape's blockwalk: `npc` (the default) marks the
+ * tiles it stands on and is stopped by marked tiles; `all` also stops players; `none` takes no part at all, neither
+ * marking tiles nor being stopped by them, as most bosses (the God Wars generals and their minions among them).
+ */
+export type BlockWalk = 'none' | 'npc' | 'all';
+
 export interface NpcServerConfig {
     extends?: string | string[];
+    /** See {@link BlockWalk}. */
+    block_walk?: BlockWalk;
     /** What the client is told of this NPC (docs/MODS.md#config): it owns an id, from the NPC registry. */
     cache?: NpcCacheBlock;
     /** Instead of a cache block: this NPC *is* the one with that key (same id, same look), with server facts of its own. */
@@ -268,6 +277,7 @@ export interface NpcServerConfig {
  */
 export class NpcDetails extends NpcConfig {
     extends?: string | string[];
+    blockWalk?: BlockWalk;
     key?: string;
     skills?: NpcSkills;
     killable?: boolean;
@@ -400,6 +410,7 @@ export function translateNpcServerConfig(
     return new NpcDetails({
         key: npcKey,
         extends: config.extends || undefined,
+        blockWalk: config.block_walk,
         skills: config.skills || {},
         killable: config.killable || false,
         respawnTime: config.respawn_time,

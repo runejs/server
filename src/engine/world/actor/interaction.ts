@@ -478,24 +478,34 @@ export class Interaction {
     }
 
     /**
-     * One tile straight at the target: the diagonal when both axes differ, else along whichever axis does,
-     * never onto the target's own tile, and only where the step is open. Beside the target on a diagonal, the
-     * actor squares up to an orthogonal tile instead.
+     * One tile straight at the target: the diagonal when both axes differ, else along whichever axis does, never
+     * onto the target, and only where the step may be taken. Beside the target on a diagonal, the actor squares up
+     * to an orthogonal tile instead. Footprints count, as the game counts them: a big NPC goes for the target's
+     * nearest side, never steps diagonally, and never steps on top of it.
      */
     private stepTowards(target: Actor): void {
         const from = this.actor.position;
         const to = target.position;
-        const dx = Math.sign(to.x - from.x);
-        const dy = Math.sign(to.y - from.y);
-        const besideOnDiagonal = Math.abs(to.x - from.x) === 1 && Math.abs(to.y - from.y) === 1;
+        const size = this.actor.size;
+        const targetSize = target.size;
+        // Which way the target's footprint lies from the actor's, on each axis: none where they overlap on it
+        const side = (start: number, length: number, otherStart: number, otherLength: number): number =>
+            otherStart > start + length - 1 ? 1 : otherStart + otherLength - 1 < start ? -1 : 0;
+        const dx = side(from.x, size, to.x, targetSize);
+        const dy = side(from.y, size, to.y, targetSize);
+        const gapX = dx > 0 ? to.x - (from.x + size - 1) : dx < 0 ? from.x - (to.x + targetSize - 1) : 0;
+        const gapY = dy > 0 ? to.y - (from.y + size - 1) : dy < 0 ? from.y - (to.y + targetSize - 1) : 0;
+        const besideOnDiagonal = gapX === 1 && gapY === 1;
+        const onTop = (x: number, y: number): boolean =>
+            x <= to.x + targetSize - 1 && to.x <= x + size - 1 && y <= to.y + targetSize - 1 && to.y <= y + size - 1;
 
         const steps: [number, number][] = [];
         if (dx === 0 && dy === 0) {
-            // On the target's own tile: any way off it
+            // On the target: any way off it
             const [offX, offY] = CARDINAL_STEPS[Math.floor(random() * CARDINAL_STEPS.length)];
             steps.push([offX, offY]);
         }
-        if (dx !== 0 && dy !== 0 && !besideOnDiagonal) {
+        if (dx !== 0 && dy !== 0 && !besideOnDiagonal && size === 1) {
             steps.push([dx, dy]);
         }
         if (dx !== 0) {
@@ -508,7 +518,7 @@ export class Interaction {
         this.actor.walkingQueue.clear();
         for (const [stepX, stepY] of steps) {
             const step = new Position(from.x + stepX, from.y + stepY, from.level);
-            if (step.equals(to) || !this.actor.pathfinding.canMoveTo(from, step)) {
+            if ((onTop(step.x, step.y) && !onTop(from.x, from.y)) || !this.actor.pathfinding.canStep(from, step)) {
                 continue;
             }
             this.actor.walkingQueue.valid = true;

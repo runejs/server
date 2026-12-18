@@ -1,17 +1,24 @@
 import type { Actor } from '@engine/world/actor/actor';
-import { isNpc } from '@engine/world/actor/util';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
-import { npcDetailsOf } from './npc-details';
 
 /**
  * How many tiles square an actor stands on: players one, NPCs whatever the cache says.
  */
-export const footprintOf = (actor: Actor): number => {
-    if (!isNpc(actor)) {
-        return 1;
-    }
-    return npcDetailsOf(actor)?.rendering?.boundary || 1;
+export const footprintOf = (actor: Actor): number => actor.size;
+
+/**
+ * The tiles between two footprints on each axis: zero where they overlap on it, one where they touch.
+ */
+const gapsBetween = (attacker: Actor, target: Actor): { dx: number; dy: number } => {
+    const a = attacker.position;
+    const t = target.position;
+    const as = footprintOf(attacker);
+    const ts = footprintOf(target);
+    return {
+        dx: Math.max(t.x - (a.x + as - 1), 0, a.x - (t.x + ts - 1)),
+        dy: Math.max(t.y - (a.y + as - 1), 0, a.y - (t.y + ts - 1)),
+    };
 };
 
 /**
@@ -26,10 +33,9 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
     }
 
     const size = footprintOf(target);
-    const { x, y } = attacker.position;
-    // Distance from the attacker to the nearest tile of the footprint, on each axis
-    const dx = Math.max(target.position.x - x, 0, x - (target.position.x + size - 1));
-    const dy = Math.max(target.position.y - y, 0, y - (target.position.y + size - 1));
+    const attackerSize = footprintOf(attacker);
+    // Distance between the two footprints, the attacker's as well as the target's, on each axis
+    const { dx, dy } = gapsBetween(attacker, target);
 
     if (dx === 0 && dy === 0) {
         // Standing on the target
@@ -39,13 +45,31 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
         if (dx + dy !== 1) {
             return false;
         }
-        // Beside the target is not enough: nothing may stand between the two tiles, or a fence is a safe spot
-        const beside = new Position(
-            clamp(x, target.position.x, target.position.x + size - 1),
-            clamp(y, target.position.y, target.position.y + size - 1),
-            attacker.position.level,
-        );
-        return attacker.pathfinding.canMoveTo(attacker.position, beside);
+        // Beside the target is not enough: nothing may stand between the two footprints where they touch, or a
+        // fence is a safe spot. Any facing pair of tiles along the touching edge will do
+        const { x, y, level } = attacker.position;
+        const t = target.position;
+        const overlapStart = (a: number, as: number, b: number, bs: number) => [Math.max(a, b), Math.min(a + as - 1, b + bs - 1)];
+        if (dx === 1) {
+            const [from, to] = overlapStart(y, attackerSize, t.y, size);
+            const attackerX = t.x > x ? x + attackerSize - 1 : x;
+            const targetX = t.x > x ? t.x : t.x + size - 1;
+            for (let row = from; row <= to; row++) {
+                if (attacker.pathfinding.canMoveTo(new Position(attackerX, row, level), new Position(targetX, row, level))) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        const [from, to] = overlapStart(x, attackerSize, t.x, size);
+        const attackerY = t.y > y ? y + attackerSize - 1 : y;
+        const targetY = t.y > y ? t.y : t.y + size - 1;
+        for (let column = from; column <= to; column++) {
+            if (attacker.pathfinding.canMoveTo(new Position(column, attackerY, level), new Position(column, targetY, level))) {
+                return true;
+            }
+        }
+        return false;
     }
     return Math.max(dx, dy) <= range && hasLineOfSight(attacker.position, target.position, footprintOf(attacker), size, attacker.instance);
 };
@@ -60,14 +84,9 @@ export const withinReach = withinMeleeReach;
  * counting: what a projectile's flight is measured by.
  */
 export const distanceToFootprint = (attacker: Actor, target: Actor): number => {
-    const size = footprintOf(target);
-    const { x, y } = attacker.position;
-    const dx = Math.max(target.position.x - x, 0, x - (target.position.x + size - 1));
-    const dy = Math.max(target.position.y - y, 0, y - (target.position.y + size - 1));
+    const { dx, dy } = gapsBetween(attacker, target);
     return Math.max(dx, dy);
 };
-
-const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(value, max));
 
 /**
  * The tiles a melee attacker can swing from: those orthogonally beside the target's footprint with nothing

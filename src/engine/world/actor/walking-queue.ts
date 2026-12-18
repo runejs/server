@@ -40,6 +40,18 @@ export class WalkingQueue {
     public clear(): void {
         this.queue = [];
         this.blocked = false;
+        this.scripted = false;
+    }
+
+    /**
+     * Whether the walk is a script's (a cutscene's): its steps are checked against the map alone, not against who
+     * stands where, so that nobody standing in the way can jam it. Cleared with the walk.
+     */
+    public scripted = false;
+
+    /** Whether the step may be taken: the map's say for a scripted walk, the game's step check otherwise. */
+    private stepAllowed(from: Position, to: Position): boolean {
+        return this.scripted ? this.actor.pathfinding.canMoveTo(from, to) : this.actor.pathfinding.canStep(from, to);
     }
 
     /**
@@ -179,7 +191,7 @@ export class WalkingQueue {
             return;
         }
 
-        if (this.actor.pathfinding.canMoveTo(originalPosition, walkPosition)) {
+        if (this.stepAllowed(originalPosition, walkPosition)) {
             const oldChunk = activeWorld.chunkManager.getChunkForWorldPosition(originalPosition);
             const lastMapRegionUpdatePosition = this.actor.lastMapRegionUpdatePosition;
 
@@ -204,7 +216,7 @@ export class WalkingQueue {
             const running = this.speed !== null ? this.speed === 'run' : isPlayer(this.actor) && this.actor.settings.runEnabled;
             if (running && this.queue.length !== 0) {
                 const runPosition = this.queue.shift();
-                if (runPosition && this.mayStepOnto(runPosition) && this.actor.pathfinding.canMoveTo(walkPosition, runPosition)) {
+                if (runPosition && this.mayStepOnto(runPosition) && this.stepAllowed(walkPosition, runPosition)) {
                     const runDiffX = runPosition.x - walkPosition.x;
                     const runDiffY = runPosition.y - walkPosition.y;
                     runDir = this.calculateDirection(runDiffX, runDiffY);
