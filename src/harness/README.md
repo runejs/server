@@ -12,7 +12,10 @@ npm run build                                   # the plugin loader lists dist/p
 npm run test:scene                              # *.scene.test.ts, one scene per test
 ```
 
-Set `RUNEJS_CLIENT_DIR` if the client checkout is not a sibling of this one. Nothing touches the checked-in
+Set `RUNEJS_CLIENT_DIR` if the client checkout is not a sibling of this one. Every scene runs on one client: a build of
+client master 19cfb4d3 or later, which reads group 64 (feature bit 2) and has the harness op `release` that has it
+present a release id at login (docs/CLIENT-RELEASES.md). A few scenes take an older client besides, to prove it is
+turned away or served differently: `RUNEJS_LEGACY_CLIENT_DIR`, one from before the definitions feature and group 64. Nothing touches the checked-in
 config, `data/saves`, `~/client-435.conf.yaml` or `~/.filestore_435`: each scene gets a temporary directory, and the
 client cache is built once from `cache/` into `.harness/client-cache`.
 
@@ -23,7 +26,7 @@ client cache is built once from `cache/` into `.harness/client-cache`.
 | `Scene` | `scene.ts` | Director: boots a world with a seed and a manual tick driver, spawns NPCs and objects, writes the harness account's save, launches and logs in the client, hands back `player` and `time`, answers `truth()` |
 | `Lockstep` | `time.ts` | The clock. `advance(n)` and `until({observation, where, maxTicks})` |
 | `PlayerChannel` | `player.ts` | `look()`, `map(radius?)`, `walkTo(x, y)`, `menuFor(ref)`, `click(ref, option?)`, `clickTile(x, y)`, `interfaces()`, `openTab(tab)`, `screenshot(path)` |
-| `bootHarnessWorld` | `server/harness-world.ts` | World in-process on free ports; login and update servers as child processes |
+| `bootHarnessWorld` | `server/harness-world.ts` | World, gateway, login and update servers in-process, each on a free port |
 | `ClientProcess` | `client/client-process.ts` | Spawns the headless client and speaks its JSON-lines protocol |
 | `HeadlessShell` and friends | `refactored-client-435/src/main/java/org/runejs/harness/` | The real `Game` without `GameShell`; perception, menus, clicks |
 
