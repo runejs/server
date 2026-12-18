@@ -2,8 +2,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { decodeItemFile } from '@engine/cache/item-codec';
-import { DynamicItemLedger, DynamicItems, ProvisionalItemIds, encodeDynamicItem, resolveDynamicItem } from './dynamic-items';
 import { readSaveItems, writeSaveItems } from '@engine/world/actor/player/saved-items';
+import { DynamicItemLedger, DynamicItems, ProvisionalItemIds, encodeDynamicItem, resolveDynamicItem } from './dynamic-items';
 import { type ItemDetails, loadItemConfigurations } from './item-config';
 import { ItemRegistry, NATIVE_ITEM_COUNT } from './item-registry';
 
@@ -138,6 +138,22 @@ describe('items added while the server runs', () => {
             expect(copyItems[GRAIL.key]).toBe(item);
             expect(copyIds[item!.gameId]).toBe(GRAIL.key);
             expect(item!.gameId).toBe(FIRST);
+        });
+
+        it('are for the players whose staged beats bring them in while not canon, for everyone once canon', () => {
+            const { dynamic } = fresh();
+            const heard: string[] = [];
+            dynamic.onChange(item => heard.push(item.key));
+            dynamic.declare(GRAIL, false, ['alice']);
+            expect([...(dynamic.playersFor(GRAIL.key) ?? [])]).toEqual(['alice']);
+            // Another player staging the same item is told of it, though the item itself is unchanged
+            dynamic.declare(GRAIL, false, ['alice', 'bob']);
+            expect([...(dynamic.playersFor(GRAIL.key) ?? [])].sort()).toEqual(['alice', 'bob']);
+            dynamic.declare(GRAIL, false, ['alice', 'bob']);
+            expect(heard).toHaveLength(2);
+            dynamic.declare(GRAIL, true);
+            expect(dynamic.playersFor(GRAIL.key)).toBeNull();
+            expect(dynamic.playersFor('rs:steel_med_helm')).toBeNull();
         });
 
         it('get a provisional id while not canon, and their permanent one, with the old id gone, at merge', () => {

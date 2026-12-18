@@ -61,20 +61,20 @@ describeWithCache('buildCache', () => {
             );
         const mismatches = Object.values(items).filter(item => canonical(decoded[item.gameId]) !== canonical(item.definition));
         expect(mismatches.map(item => item.key)).toEqual([]);
-        expect(built.referenceTable(2).groups.get(10)!.version).toBe(recorded);
+        expect(built.referenceTable(2).groups.get(10)!.version).toBe(first.version);
         expect(built.referenceTable(2).groups.get(10)!.crc).toBe(first.crc);
 
         // The same config again: nothing changes and the version stays.
         const again = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: builtDir, items, registry });
         expect(again.changed).toBe(false);
-        expect(again.version).toBe(recorded);
+        expect(again.version).toBe(first.version);
 
         // A changed definition: a new version, a new CRC.
         const dagger = items['rs:bronze_dagger'];
         dagger.definition.name = 'Bronze dagger (built)';
         const changed = buildCache({ sourceCacheDir: cacheDir, builtCacheDir: builtDir, items, registry });
         expect(changed.changed).toBe(true);
-        expect(changed.version).toBe(recorded + 1);
+        expect(changed.version).toBe(first.version + 1);
         expect(changed.crc).not.toBe(first.crc);
         expect(decodeItemFile(1205, Js5Store.open(builtDir).groupFiles(2, 10).get(1205)!).name).toBe('Bronze dagger (built)');
     });

@@ -59,10 +59,10 @@ export const createQuestServer = (adminCall: AdminCall): McpServer => {
         'dq_defer',
         {
             description:
-                'Gives a frontier back without a beat, with the reason: for example the story needs a mechanic the beat vocabulary lacks (say which), or it cannot be answered without contradicting the saga. The cast member keeps deflecting until someone answers it.',
-            inputSchema: { frontier: z.string(), reason: z.string() },
+                'Gives a frontier back without a beat, with the reason: for example the story needs a mechanic the beat vocabulary lacks (say which), or it cannot be answered without contradicting the saga. The cast member keeps deflecting until someone answers it. It comes back to a game master after 30 minutes, then 2 hours, 8 hours and a day each time it is given back again, and at once when the quest changes (a merge, a superseded beat, an item, a reload that changed it) or the player moves on in the quest. If you know what it waits for, say so with until: "after act 2" (it comes back only once the player is in act 2) or a time (an ISO date), which replaces the wait.',
+            inputSchema: { frontier: z.string(), reason: z.string(), until: z.string().optional() },
         },
-        ({ frontier, reason }) => call('dq_defer', { frontier, reason }),
+        ({ frontier, reason, until }) => call('dq_defer', until ? { frontier, reason, until } : { frontier, reason }),
     );
 
     server.registerTool(

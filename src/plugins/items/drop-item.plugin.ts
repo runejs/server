@@ -5,6 +5,7 @@ import { Rights } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 import { serverConfig } from '@server/game/game-server';
+import { dropTakenOver } from './item-rules';
 
 export const handler: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     const inventory = player.inventory;
@@ -40,6 +41,11 @@ export const handler: itemInteractionActionHandler = ({ player, itemId, itemSlot
             ],
         );
 
+        return;
+    }
+
+    // An item whose content takes over its drop (a god's cape, reclaimed as it falls)
+    if (dropTakenOver(player, item, itemSlot)) {
         return;
     }
 

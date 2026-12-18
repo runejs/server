@@ -1,6 +1,6 @@
 import { dynamicItems, findItem, liveAddedKeys, liveItemKeys, onDynamicItem, onItemChanged, widgets } from '@engine/config/config-handler';
-import type { ItemDetails } from '@engine/config/item-config';
 import { encodeDynamicItem } from '@engine/config/dynamic-items';
+import type { ItemDetails } from '@engine/config/item-config';
 import { activeWorld } from '@engine/world';
 import { CLIENT_FEATURE_DEFINITIONS, hasClientFeature, onClientReport } from '@engine/world/actor/player/client-features';
 import type { Player } from '@engine/world/actor/player/player';
@@ -10,7 +10,8 @@ import { serverConfig } from '@server/game/game-server';
 /**
  * Items a running server adds (a quest's own items, static items added live) are not in any client's cache, and
  * static items edited live are not as the cache has them, so each client is sent their
- * definitions: all of them once it has said, after logging in, that it can take them, and each one again whenever
+ * definitions (a quest item still staged only to the players it is staged for, or who hold it): all of them once it
+ * has said, after logging in, that it can take them, and each one again whenever
  * one appears or changes. A client that cannot take them is sent nothing (it would be logged out by the packet).
  */
 
@@ -23,6 +24,18 @@ const redraw = (player: Player): void => {
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.equipment, player.equipment);
     player.updateFlags.appearanceUpdateRequired = true;
+};
+
+const holds = (player: Player, item: ItemDetails): boolean =>
+    [player.inventory, player.equipment, player.bank].some(container => container.has(item.gameId));
+
+/**
+ * Whether a player is sent an item's definition: every item, but a quest item still staged only to the players whose
+ * staged beats bring it in, and to anyone who has come to hold it, so no client draws one it has not been sent.
+ */
+const isFor = (player: Player, item: ItemDetails): boolean => {
+    const players = dynamicItems?.playersFor(item.key) ?? null;
+    return !players || players.has(player.username) || holds(player, item);
 };
 
 /** Moves every stack of an item from its old id to its new one (a staged item merged into canon). */
@@ -47,7 +60,7 @@ onClientReport(player => {
     const edited = liveItemKeys()
         .map(key => findItem(key))
         .filter((item): item is ItemDetails => !!item);
-    const items = [...(dynamicItems?.all() ?? []), ...edited];
+    const items = [...(dynamicItems?.all() ?? []).filter(item => isFor(player, item)), ...edited];
     for (const item of items) {
         send(player, item);
     }
@@ -79,7 +92,7 @@ onDynamicItem((item, previousId) => {
             continue;
         }
         const moved = previousId !== undefined && moveHeld(player, previousId, item.gameId);
-        if (!hasClientFeature(player, CLIENT_FEATURE_DEFINITIONS)) {
+        if (!hasClientFeature(player, CLIENT_FEATURE_DEFINITIONS) || !isFor(player, item)) {
             continue;
         }
         send(player, item);

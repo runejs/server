@@ -1,0 +1,56 @@
+[
+    {
+        "npc": "rs:battle_mage_saradomin",
+        "spawn_x": 3098,
+        "spawn_y": 3925,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:battle_mage_guthix",
+        "spawn_x": 3098,
+        "spawn_y": 3942,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:battle_mage_zamorak",
+        "spawn_x": 3100,
+        "spawn_y": 3927,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:battle_mage_saradomin",
+        "spawn_x": 3100,
+        "spawn_y": 3940,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:battle_mage_guthix",
+        "spawn_x": 3102,
+        "spawn_y": 3929,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:battle_mage_zamorak",
+        "spawn_x": 3102,
+        "spawn_y": 3938,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:battle_mage_saradomin",
+        "spawn_x": 3110,
+        "spawn_y": 3934,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:battle_mage_guthix",
+        "spawn_x": 3113,
+        "spawn_y": 3934,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:battle_mage_zamorak",
+        "spawn_x": 3116,
+        "spawn_y": 3934,
+        "movement_radius": 5
+    }
+]

@@ -417,7 +417,10 @@ follows yet (a frontier); a cutscene no beat plays.
 
 The plugin registers hooks for every cast member's NPC: Talk-to, items used on them, their death, and their defeat
 in a fight; and for every planted object, pinned to its tile and option. What they listen for is refilled from canon
-and staged beats whenever canon changes, without a restart.
+and staged beats whenever what can play changes (a beat staged, rejected, merged, superseded or planted, an item or
+the world changed, a reload), without a restart. Items used on a cast member are heard when some beat answers them,
+and so are all of a quest's own items, canon or staged, so that using one a beat has just handed out reaches a
+frontier a game master can answer.
 
 ### Choosing the beat
 
@@ -428,8 +431,9 @@ order. Only the newest version of a superseded beat is looked up.
 Each player plays a quest as canon plus the beats staged for them that the keeper has not rejected.
 
 When an NPC is cast in more than one quest, its quests are tried in order: those the player is in the middle of,
-then those not started, then finished ones. The first quest with a beat for the trigger plays it; when none has,
-the first quest answers (its idle line or a frontier).
+then those not started, then finished ones. The first quest with a beat that plays for the player now (the act and
+every condition checked, as playing it checks them) plays it; when none has, one quest answers with its idle line
+or a frontier: the quest whose own item was used, if one was, else the first.
 
 ### Lines, effects and options
 
@@ -519,13 +523,32 @@ for a trigger, the act and flags). The same frontier reached twice by one player
 | Status | Meaning |
 | --- | --- |
 | `queued` | Waiting for a game master. |
-| `claimed` | Taken by `dq_next`; back in play if not answered within 10 minutes. |
+| `claimed` | Taken by `dq_next`; queued again if not answered within 10 minutes. |
 | `staged` | Answered by a beat (staged for this player, or merged from another's). |
-| `deferred` | Given back by a game master, with a reason. |
+| `deferred` | Given back by a game master, with a reason; queued again later ([Deferrals](#deferrals)), the reason kept (`deferred earlier: …`). |
 | `ruling` | Another player's staged beat already answers it; it waits for the keeper to merge that beat (which answers it) or reject it (which queues it). |
 
-`dq_next` claims the most urgent open frontier, for one player or any: a waiting player before a prefetch, then the
-oldest.
+`dq_next` claims the most urgent queued frontier, for one player or any: a waiting player before a prefetch, then
+the oldest. Claims and deferrals whose time is up are queued again whenever the queue is read, so `dq_next` and the
+director (which wakes on queued frontiers) see them.
+
+### Deferrals
+
+A frontier a game master gives back (`dq_defer`) is queued again, and wakes a game master, when one of these comes
+first:
+
+- Its wait is over. The wait backs off each time the frontier is given back again: 30 minutes, 2 hours, 8 hours,
+  then a day each time (`DEFER_BACKOFF_MS`). The record counts the deferrals (`deferrals`).
+- Something it may have waited for happened, which queues it at once and starts the backoff over: in its quest a
+  beat is merged or superseded, an item added or changed, a cutscene merged, or a reload changed the quest's files;
+  or its player moved on in the quest (an act started, or the quest completed). A merged beat that answers the
+  frontier answers it outright. The reason then says what happened (`…; queued again: beat x was merged`).
+- The game master said what it waits for, with `until`, which replaces the wait. `"after act 2"` (or `{ "act": 2 }`)
+  brings it back only once its player is in act 2, and nothing else wakes it; a time (`{ "at": … }`, an ISO date)
+  brings it back then, or earlier on a change as above.
+
+Records deferred before deferrals were counted wait as a first deferral, timed from when they were deferred (or
+reached).
 
 ### Staging a beat
 
@@ -539,19 +562,23 @@ oldest.
 3. It grows a branch, not the spine: an `act` effect moves at most one act forward, and `complete` only from the
    last act.
 4. Its id is not used in canon or any player's staging.
-5. The player's quest with the beat added still validates.
+5. No own item it brings in has the id of one another player's staged beat brings in as something else (a quest
+   item's key is the quest's and the id, the same for every player). The same declaration may be staged by two.
+6. The player's quest with the beat added still validates.
 
 Otherwise nothing is staged and the errors say what to fix. A staged beat plays for its player from their next
-click.
+click: the items it brings in exist, and what it listens for is heard, as soon as it is staged.
 
 ### Merging and rejecting
 
 `dq_staged` lists every staged beat not yet ruled on: those other players are waiting on (`wantedBy`) first, then
 the oldest.
 
-`dq_merge` makes a staged beat canon: it must validate against canon alone (so a beat that follows another staged
-beat can be merged only after it), is written to `beats/grown-<id>.json`, and leaves staging. Every other player's
-open frontier it answers (queued, claimed, or ruling on it) is answered, and waiting players are hailed.
+`dq_merge` makes a staged beat canon: it must keep the act order (rule 3, against the frontier it answered, or for a
+planted beat every act its entry can play in) and validate against canon alone (so a beat that follows another
+staged beat can be merged only after it), is written to `beats/grown-<id>.json`, and leaves staging. Every other
+player's open frontier it answers (queued, claimed, deferred, or ruling on it) is answered, and waiting players are
+hailed.
 
 `dq_reject` takes a staged beat out of play with a reason. It stays readable for its player (their journal and
 history may name it) but no longer plays; its own frontier, and every frontier ruling on it, goes back to the queue
@@ -568,8 +595,8 @@ version. A beat can be superseded by one version only.
 
 `dq_plant` stages, for one player, a beat whose entry is an object trigger: one map object, on its tile, with one
 option (usually one listed in the context pack's `nearby`). It answers no frontier and goes to the keeper like any
-staged beat. Only objects a beat names this way take part in a quest; every other object keeps its ordinary
-behaviour.
+staged beat, and keeps the act order in every act its entry can play in: one that moves the act must name its
+`acts`. Only objects a beat names this way take part in a quest; every other object keeps its ordinary behaviour.
 
 ### Staged cutscenes
 
@@ -635,7 +662,7 @@ configured. A request is one JSON line `{ id, op, ...params }`.
 | `dq_next` | `player?` | Claims the most urgent open frontier; returns `{ record, context }` or null. |
 | `dq_context` | `frontier` | The record and context pack, without claiming. |
 | `dq_stage` | `frontier`, `beat` | [Stages a beat](#staging-a-beat); returns `{ staged, beat?, errors }`. |
-| `dq_defer` | `frontier`, `reason` | Marks a frontier deferred. |
+| `dq_defer` | `frontier`, `reason`, `until?` | Marks a frontier deferred; see [Deferrals](#deferrals) for when it comes back. `until` is `"after act N"`, a time, `{ act }` or `{ at }`. |
 | `dq_staged` | | Staged beats awaiting the keeper. |
 | `dq_merge` | `quest`, `player`, `beat` | Merges a staged beat; returns `{ errors }`. |
 | `dq_reject` | `quest`, `player`, `beat`, `reason` | Rejects a staged beat. |
@@ -649,7 +676,7 @@ configured. A request is one JSON line `{ id, op, ...params }`.
 | `dq_observations` | `quest`, `limit?` (40) | The world, the signals, and the busiest recorded entries. |
 | `dq_settle` | `quest`, `key`, `verdict`, `note` | Settles an observation. |
 | `dq_signals` | | Per quest, how many signals wait (for the director). |
-| `dq_reload` | | Reads the quest folders, the item ledger and the boss files again. |
+| `dq_reload` | | Reads the quest folders, the item ledger and the boss files again; canon becomes exactly what loads. Returns `{ reloaded, dropped, unloaded }`: a quest whose folder is gone or fails validation is dropped from canon (its frontiers and staging stay on disk), and `unloaded` says why each folder did not load. |
 
 Keeper changes (`dq_merge`, `dq_supersede`, `dq_item`, `dq_area`, `dq_home`, cutscene merges) are written to the
 canon root at once and take effect without a restart.
@@ -669,7 +696,7 @@ claude mcp add runejs-quests -e RUNEJS_ADMIN_PORT=43590 -- npm --prefix /path/to
 | `dq_next_frontier` | `dq_next` | Game master: claim the next frontier with its context pack. |
 | `dq_context` | `dq_context` | Game master: a frontier's context pack without claiming it. |
 | `dq_stage_beat` | `dq_stage` | Game master: answer a frontier with a beat. |
-| `dq_defer` | `dq_defer` | Game master: give a frontier back with a reason. |
+| `dq_defer` | `dq_defer` | Game master: give a frontier back with a reason, and optionally what it waits for (`until`). |
 | `dq_frontiers` | `dq_frontiers` | List frontiers by player or status. |
 | `dq_plant` | `dq_plant` | Game master: plant a beat in an object. |
 | `dq_cutscene` | `dq_cutscene` | Game master stages; keeper merges or rejects; either lists. |
@@ -732,8 +759,8 @@ only on a wearable clone, each bonus within the range the game's own items in th
 of the slot is a warning); weapon data only on a weapon, with a known style, its attack animations and a block
 animation. An item's clone cannot change once it has a permanent id: declare a new item instead.
 
-Which items exist is resynchronised on every canon change: every own item in canon, every own item a staged beat
-brings in, and none that nothing declares any more (a rejected beat's items are withdrawn).
+Which items exist is resynchronised whenever what can play changes: every own item in canon, every own item a
+staged beat brings in, and none that nothing declares any more (a rejected beat's items are withdrawn).
 
 ### Item ids
 
@@ -756,7 +783,9 @@ equipment, bank) moves with it. A withdrawn item's key and id stop resolving.
 Clients learn quest items from definitions, not from their cache. A client that reports the definitions feature
 (value 1 in the feature bits of the release report it sends after login, opcode 200) is sent every quest item's
 definition (packet 86: a type byte, the item id, and the item's cache-file opcode stream), and each item again
-whenever one appears, changes or moves id; its inventory and equipment are redrawn. A client without the feature is
+whenever one appears, changes or moves id; its inventory and equipment are redrawn. An item only staged beats bring
+in is sent to the players they are staged for (and to anyone holding it), not to everyone; once merged it is sent
+to all. A client without the feature is
 sent nothing: once the world has items no cache has, it is told to update and logged out a few seconds later. See
 [docs/LIVE-ITEMS.md](LIVE-ITEMS.md#what-the-client-is-sent).
 

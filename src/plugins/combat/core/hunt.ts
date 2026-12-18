@@ -24,10 +24,24 @@ const peacefulItemIds = (npc: Npc): Set<number> =>
  * anyone else, since combat is single-way. The game rolls the same
  * checks every tick for every NPC with a hunt mode.
  */
+/**
+ * Content's own say over whom an aggressive NPC sets upon: false leaves the player alone (the Mage Arena's battle
+ * mages hunt only those who have beaten Kolodion).
+ */
+export type HuntRule = (npc: Npc, player: Player) => boolean;
+
+const huntRules = new Map<string, HuntRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setHuntRule = (name: string, rule: HuntRule): void => {
+    huntRules.set(name, rule);
+};
+
 export const huntTargets = (npc: Npc, radius: number): Player[] => {
     const box = radius * 2 + 1;
     const peaceful = peacefulItemIds(npc);
-    const ignoresTolerance = npcDetailsOf(npc)?.combat?.ignoresTolerance ?? false;
+    const combat = npcDetailsOf(npc)?.combat;
+    const ignoresTolerance = combat?.ignoresTolerance ?? false;
     return activeWorld.findNearbyPlayers(npc.position, box, npc.instance.instanceId).filter(player => {
         if (player.position.level !== npc.position.level || isDying(player) || player.lock.untouchable) {
             return false;
@@ -37,7 +51,10 @@ export const huntTargets = (npc: Npc, radius: number): Player[] => {
         if (Math.max(dx, dy) > radius) {
             return false;
         }
-        if (player.skills.getCombatLevel() > npc.combatLevel * 2) {
+        if (!combat?.huntsAnyLevel && player.skills.getCombatLevel() > npc.combatLevel * 2) {
+            return false;
+        }
+        if ([...huntRules.values()].some(rule => !rule(npc, player))) {
             return false;
         }
         // Ten minutes in the area and the NPCs there are used to the player, unless this one never is

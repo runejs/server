@@ -58,16 +58,21 @@ describe('Tele Block on another player in the Wilderness', () => {
             settings: { autoRetaliateEnabled: false },
         });
         const begun = await scene.begin();
+        const player = begun.player;
         second = begun.second!;
         time = begun.time;
 
         // A spell can splash; cast until one lands, a cast each five ticks as the spell timer allows. Tele Block sits
-        // below the fold of the scrolling spellbook and the harness client cannot scroll it, so the cast is handed to
-        // the server as the client's magic-on-player packet hands it: everything after is the game's own
-        const caster = scene.world.findPlayer(scene.username)!;
-        const target = scene.world.findPlayer(scene.secondUsername)!;
+        // below the fold of the spellbook, so the client scrolls it into view first, as a player does
         for (let casts = 0; casts < 10 && !(await secondChat()).includes(blockedMessage()); casts++) {
-            caster.actionPipeline.call('magic_on_player', caster, target, SPELLBOOK, TELE_BLOCK);
+            const other = (await player.look(6)).entities.find(
+                entity => entity.type === 'player' && entity.name?.toLowerCase() === scene.secondUsername,
+            )!;
+            await player.openTab(6);
+            await time.advance(1);
+            await player.scroll(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
+            await player.click(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
+            await player.click(other.ref, 'Cast');
             seen.push(...(await time.advance(5)).observations);
         }
     }, 300_000);

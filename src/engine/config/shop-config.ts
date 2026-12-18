@@ -203,9 +203,9 @@ export function shopFactory(key: string, config: ShopConfiguration): Shop {
         config.name,
         config.general_store || false,
         config.stock,
-        config.shop_sell_rate || 1.0,
-        config.shop_buy_rate || 0.65,
-        config.rate_modifier || 0.2,
+        config.shop_sell_rate ?? 1.0,
+        config.shop_buy_rate ?? 0.65,
+        config.rate_modifier ?? 0.2,
     );
 }
 

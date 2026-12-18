@@ -1,0 +1,132 @@
+import { findItem } from '@engine/config/config-handler';
+import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * NPCs given their combat from 2004scape by `npm run npcs:combat-2004scape`: a hill giant, which had none and was
+ * "You can't attack that.", now fights with its own swing, block and death, and leaves big bones; a lesser demon,
+ * aggressive within two tiles, comes for a player who stands near it.
+ */
+const id = (key: string): number => findItem(key)!.gameId;
+const AT = { x: 3222, y: 3218 };
+
+const npcAnimations = (observations: Observation[]): number[] =>
+    observations.filter(observation => observation.type === 'npc.animation').map(observation => Number(observation.animation));
+const messages = (observations: Observation[]): string[] =>
+    observations
+        .filter(observation => observation.type === 'message.ReceiveChatboxMessage')
+        .map(observation => String(observation.message));
+
+describe('a hill giant', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let fight: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 131 });
+        scene.placePlayer({
+            at: AT,
+            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 },
+            equipment: { main_hand: id('rs:rune_scimitar') },
+        });
+        await scene.spawnNpc('rs:hill_giant', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        ({ player, time } = await scene.begin());
+        const giant = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Hill Giant')!;
+        await player.click(giant.ref, 'Attack');
+        fight = (await time.until({ observation: 'npc.animation', where: { animation: 131 }, maxTicks: 120 })).observations;
+        fight.push(...(await time.advance(6)).observations);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it("is fought, swinging and blocking with the giant's own animations", () => {
+        expect(messages(fight)).not.toContain("You can't attack that.");
+        expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
+        expect(npcAnimations(fight)).toEqual(expect.arrayContaining([129]));
+    });
+
+    it('dies as a giant does, and leaves big bones', async () => {
+        expect(npcAnimations(fight)).toContain(131);
+        const floor = (await player.look(3)).groundItems.map(item => item.id);
+        expect(floor).toContain(id('rs:bones_big'));
+    });
+});
+
+describe('a lesser demon', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 133 });
+        scene.placePlayer({ at: AT, skills: { attack: 40, strength: 40, defence: 40, hitpoints: 99 } });
+        await scene.spawnNpc('rs:lesser_demon', { x: AT.x + 2, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.advance(15)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('comes for a player standing near it, with its own swing', () => {
+        expect(npcAnimations(seen)).toContain(64);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+    });
+});
+
+/**
+ * An NPC from after 2004, given its combat from the OSRS wiki by `npm run npcs:combat-osrs`: an ice troll, with the
+ * troll's own fighting animations (2004scape's trolls stand and walk as it does), sets upon a player beside it.
+ */
+describe('an ice troll', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 137 });
+        scene.placePlayer({ at: AT, skills: { attack: 40, strength: 40, defence: 40, hitpoints: 99 } });
+        await scene.spawnNpc('rs:ice_troll', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.advance(15)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('comes for a player beside it, swinging as a troll', () => {
+        expect(npcAnimations(seen)).toContain(284);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+    });
+});
+
+/**
+ * A red dragon, given its colour's preset (2004scape's dragon script: a breath one turn in four, melee with its bite
+ * and its head): it breathes fire at a player beside it, as the green dragon does.
+ */
+describe('a red dragon', () => {
+    const BREATH = 84;
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 139 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
+        await scene.spawnNpc('rs:red_dragon', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.until({ observation: 'npc.animation', where: { animation: BREATH }, maxTicks: 80 })).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('breathes fire at a player beside it', () => {
+        expect(npcAnimations(seen)).toContain(BREATH);
+    });
+});

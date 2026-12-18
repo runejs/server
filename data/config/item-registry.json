@@ -1,8 +1,9 @@
 {
-    "next_id": 11837,
+    "next_id": 11838,
     "builds": {
         "items": {
-            "356bfbafa0292c2aecad952993e716b48eed5e68": 131
+            "356bfbafa0292c2aecad952993e716b48eed5e68": 131,
+            "b7930812bfd82d8f6348e8ffa12761df75ac2593": 132
         }
     },
     "ids": {
@@ -9944,6 +9945,7 @@
         "gwd:godsword_shard_3": 11822,
         "gwd:bandos_chestplate": 11832,
         "gwd:bandos_tassets": 11834,
-        "gwd:bandos_boots": 11836
+        "gwd:bandos_boots": 11836,
+        "promises:level_lamp": 11837
     }
 }
