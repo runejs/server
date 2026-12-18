@@ -1,0 +1,95 @@
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { soundIds } from '@engine/world/config/sound-ids';
+import type { WorldInstance } from '@engine/world/instances';
+import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
+import type { LandscapeObject } from '@runejs/filestore';
+
+/**
+ * Trapdoors, as 2004Scape's trapdoors.rs2 has them: Open swings the trapdoor open for {@link TRAPDOOR_OPEN_TICKS},
+ * Close shuts it, and Climb-down takes the player into the dungeon below where they stand, the tick after they bend
+ * to it. None waits the arrive delay: each answers the tick after the player's last step, as live OSRS opens a
+ * trapdoor (+1). Edgeville's, over the dungeon, is one.
+ *
+ * Only the plain trapdoor has a script in 2004Scape; the quests' trapdoors are their quests' to give.
+ */
+const TRAPDOOR = 1568;
+const TRAPDOOR_OPEN = 1570;
+
+/** How long a trapdoor stays open before the map has it shut again (2004Scape's 500). */
+export const TRAPDOOR_OPEN_TICKS = 500;
+
+/** human_pickupfloor, the player bending down to climb in. */
+const CLIMB_DOWN_ANIMATION = 827;
+/** The bend takes a tick (p_delay(0)) before the player drops through. */
+const CLIMB_TICKS = 1;
+
+/** The dungeons lie 6400 tiles north of the land above them. */
+const DUNGEON_OFFSET = 6400;
+
+interface Opened {
+    /** The latest opening, so that only its timer shuts the trapdoor. */
+    opening: number;
+    original: LandscapeObject;
+    open: LandscapeObject;
+}
+
+/** Each trapdoor that stands open, by its tile. */
+const opened = new Map<string, Opened>();
+let lastOpening = 0;
+
+const keyOf = (instance: WorldInstance, object: LandscapeObject): string =>
+    `${instance.instanceId}:${object.x},${object.y},${object.level}`;
+
+const shut = (instance: WorldInstance, key: string): void => {
+    const trapdoor = opened.get(key);
+    if (!trapdoor) {
+        return;
+    }
+    opened.delete(key);
+    // The open trapdoor first: on the shut one's tile and slot, removing it after would remove the shut one too
+    instance.despawnGameObject(trapdoor.open);
+    instance.showGameObject(trapdoor.original);
+};
+
+const open: objectInteractionActionHandler = async ({ player, object, cacheOriginal }) => {
+    const instance = player.instance;
+    const key = keyOf(instance, object);
+    if (!cacheOriginal || opened.has(key)) {
+        return;
+    }
+    player.sendMessage('The trapdoor opens...');
+    player.playSound(soundIds.openDoor, 7);
+    const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: TRAPDOOR_OPEN } };
+    opened.set(key, trapdoor);
+    instance.hideGameObject(object);
+    instance.spawnGameObject(trapdoor.open);
+
+    await schedule(TRAPDOOR_OPEN_TICKS);
+    if (opened.get(key)?.opening === trapdoor.opening) {
+        shut(instance, key);
+    }
+};
+
+const close: objectInteractionActionHandler = ({ player, object }) => {
+    player.sendMessage('You close the trapdoor.');
+    player.playSound(soundIds.closeDoor, 7);
+    shut(player.instance, keyOf(player.instance, object));
+};
+
+const climbDown: objectInteractionActionHandler = async ({ player }) => {
+    player.sendMessage('You climb down through the trapdoor...');
+    player.playAnimation(CLIMB_DOWN_ANIMATION);
+    await player.delayManager.applyDelay(CLIMB_TICKS);
+    const { x, y, level } = player.position;
+    player.teleport(new Position(x, y + DUNGEON_OFFSET, level));
+};
+
+export default {
+    pluginId: 'rs:trapdoors',
+    hooks: [
+        { type: 'object_interaction', objectIds: TRAPDOOR, options: 'open', walkTo: true, handler: open },
+        { type: 'object_interaction', objectIds: TRAPDOOR_OPEN, options: 'climb-down', walkTo: true, handler: climbDown },
+        { type: 'object_interaction', objectIds: TRAPDOOR_OPEN, options: 'close', walkTo: true, handler: close },
+    ],
+};

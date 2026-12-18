@@ -10354,6 +10354,47 @@
                     10512
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's armoured robe top.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 52,
+                "slash": 37,
+                "crush": 63,
+                "magic": 30,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robetop"
         }
     },
     "rs:ahrims_top_75": {
@@ -10398,6 +10439,47 @@
                     10512
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's armoured robe top.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 52,
+                "slash": 37,
+                "crush": 63,
+                "magic": 30,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robetop"
         }
     },
     "rs:ahrims_top_50": {
@@ -10442,6 +10524,47 @@
                     10512
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's armoured robe top.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 52,
+                "slash": 37,
+                "crush": 63,
+                "magic": 30,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robetop"
         }
     },
     "rs:ahrims_top_25": {
@@ -10486,6 +10609,47 @@
                     10512
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's armoured robe top.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 52,
+                "slash": 37,
+                "crush": 63,
+                "magic": 30,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robetop"
         }
     },
     "rs:ahrims_top_0": {
@@ -10568,6 +10732,46 @@
                     43840
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's armoured robe skirt.",
+        "tradable": false,
+        "weight": 11.339,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 22,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 30,
+                "crush": 36,
+                "magic": 22,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robeskirt"
         }
     },
     "rs:ahrims_skirt_75": {
@@ -10612,6 +10816,46 @@
                     43840
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's armoured robe skirt.",
+        "tradable": false,
+        "weight": 11.339,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 22,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 30,
+                "crush": 36,
+                "magic": 22,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robeskirt"
         }
     },
     "rs:ahrims_skirt_50": {
@@ -10656,6 +10900,46 @@
                     43840
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's armoured robe skirt.",
+        "tradable": false,
+        "weight": 11.339,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 22,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 30,
+                "crush": 36,
+                "magic": 22,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robeskirt"
         }
     },
     "rs:ahrims_skirt_25": {
@@ -10700,6 +10984,46 @@
                     43840
                 ]
             ]
+        },
+        "examine": "Ahrim the Blighted's armoured robe skirt.",
+        "tradable": false,
+        "weight": 11.339,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "magic": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 22,
+                "ranged": -7
+            },
+            "defensive_bonuses": {
+                "stab": 33,
+                "slash": 30,
+                "crush": 36,
+                "magic": 22,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 1
+            }
+        },
+        "metadata": {
+            "wikiId": "Ahrim's_robeskirt"
         }
     },
     "rs:ahrims_skirt_0": {
@@ -11207,6 +11531,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platebody"
         }
     },
     "rs:dharoks_body_75": {
@@ -11252,6 +11616,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platebody"
         }
     },
     "rs:dharoks_body_50": {
@@ -11297,6 +11701,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platebody"
         }
     },
     "rs:dharoks_body_25": {
@@ -11342,6 +11786,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platebody"
         }
     },
     "rs:dharoks_body_0": {
@@ -11426,6 +11910,45 @@
                     10760
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's plate leg armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platelegs"
         }
     },
     "rs:dharoks_legs_75": {
@@ -11471,6 +11994,45 @@
                     10760
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's plate leg armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platelegs"
         }
     },
     "rs:dharoks_legs_50": {
@@ -11516,6 +12078,45 @@
                     10760
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's plate leg armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platelegs"
         }
     },
     "rs:dharoks_legs_25": {
@@ -11561,6 +12162,45 @@
                     10760
                 ]
             ]
+        },
+        "examine": "Dharok the Wretched's plate leg armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Dharok's_platelegs"
         }
     },
     "rs:dharoks_legs_0": {
@@ -12347,6 +12987,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Guthan the Infested's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Guthan's_platebody"
         }
     },
     "rs:guthans_body_75": {
@@ -12391,6 +13071,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Guthan the Infested's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Guthan's_platebody"
         }
     },
     "rs:guthans_body_50": {
@@ -12435,6 +13155,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Guthan the Infested's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Guthan's_platebody"
         }
     },
     "rs:guthans_body_25": {
@@ -12479,6 +13239,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Guthan the Infested's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Guthan's_platebody"
         }
     },
     "rs:guthans_body_0": {
@@ -13554,6 +14354,47 @@
                     10760
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's leather body armour.",
+        "tradable": false,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 30
+            },
+            "defensive_bonuses": {
+                "stab": 47,
+                "slash": 42,
+                "crush": 50,
+                "magic": 65,
+                "ranged": 57
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Karil's_leathertop"
         }
     },
     "rs:karils_top_75": {
@@ -13610,6 +14451,47 @@
                     10760
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's leather body armour.",
+        "tradable": false,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 30
+            },
+            "defensive_bonuses": {
+                "stab": 47,
+                "slash": 42,
+                "crush": 50,
+                "magic": 65,
+                "ranged": 57
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Karil's_leathertop"
         }
     },
     "rs:karils_top_50": {
@@ -13666,6 +14548,47 @@
                     10760
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's leather body armour.",
+        "tradable": false,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 30
+            },
+            "defensive_bonuses": {
+                "stab": 47,
+                "slash": 42,
+                "crush": 50,
+                "magic": 65,
+                "ranged": 57
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Karil's_leathertop"
         }
     },
     "rs:karils_top_25": {
@@ -13722,6 +14645,47 @@
                     10760
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's leather body armour.",
+        "tradable": false,
+        "weight": 6.803,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -15,
+                "ranged": 30
+            },
+            "defensive_bonuses": {
+                "stab": 47,
+                "slash": 42,
+                "crush": 50,
+                "magic": 65,
+                "ranged": 57
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Karil's_leathertop"
         }
     },
     "rs:karils_top_0": {
@@ -13831,6 +14795,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's leather skirt.",
+        "tradable": false,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 17
+            },
+            "defensive_bonuses": {
+                "stab": 26,
+                "slash": 20,
+                "crush": 28,
+                "magic": 35,
+                "ranged": 33
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_leatherskirt"
         }
     },
     "rs:karils_skirt_75": {
@@ -13890,6 +14894,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's leather skirt.",
+        "tradable": false,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 17
+            },
+            "defensive_bonuses": {
+                "stab": 26,
+                "slash": 20,
+                "crush": 28,
+                "magic": 35,
+                "ranged": 33
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_leatherskirt"
         }
     },
     "rs:karils_skirt_50": {
@@ -13949,6 +14993,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's leather skirt.",
+        "tradable": false,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 17
+            },
+            "defensive_bonuses": {
+                "stab": 26,
+                "slash": 20,
+                "crush": 28,
+                "magic": 35,
+                "ranged": 33
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_leatherskirt"
         }
     },
     "rs:karils_skirt_25": {
@@ -14008,6 +15092,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Karil the Tainted's leather skirt.",
+        "tradable": false,
+        "weight": 5.443,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "ranged": 70,
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -10,
+                "ranged": 17
+            },
+            "defensive_bonuses": {
+                "stab": 26,
+                "slash": 20,
+                "crush": 28,
+                "magic": 35,
+                "ranged": 33
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Karil's_leatherskirt"
         }
     },
     "rs:karils_skirt_0": {
@@ -14693,6 +15817,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Torag's_platebody"
         }
     },
     "rs:torags_body_75": {
@@ -14737,6 +15901,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Torag's_platebody"
         }
     },
     "rs:torags_body_50": {
@@ -14781,6 +15985,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Torag's_platebody"
         }
     },
     "rs:torags_body_25": {
@@ -14825,6 +16069,46 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's platebody armour.",
+        "tradable": false,
+        "weight": 9.979,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -30,
+                "ranged": -10
+            },
+            "defensive_bonuses": {
+                "stab": 122,
+                "slash": 120,
+                "crush": 107,
+                "magic": -6,
+                "ranged": 132
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Torag's_platebody"
         }
     },
     "rs:torags_body_0": {
@@ -14903,6 +16187,45 @@
                     10388
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's plate leg armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_platelegs"
         }
     },
     "rs:torags_legs_75": {
@@ -14943,6 +16266,45 @@
                     10388
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's plate leg armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_platelegs"
         }
     },
     "rs:torags_legs_50": {
@@ -14983,6 +16345,45 @@
                     10388
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's plate leg armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_platelegs"
         }
     },
     "rs:torags_legs_25": {
@@ -15023,6 +16424,45 @@
                     10388
                 ]
             ]
+        },
+        "examine": "Torag the Corrupted's plate leg armour.",
+        "tradable": false,
+        "weight": 9.071,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": -4,
+                "ranged": 92
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Torag's_platelegs"
         }
     },
     "rs:torags_legs_0": {
@@ -16000,6 +17440,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's brassard.",
+        "tradable": false,
+        "weight": 4.989,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 81,
+                "slash": 95,
+                "crush": 85,
+                "magic": 0,
+                "ranged": 81
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Verac's_brassard"
         }
     },
     "rs:veracs_top_75": {
@@ -16058,6 +17538,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's brassard.",
+        "tradable": false,
+        "weight": 4.989,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 81,
+                "slash": 95,
+                "crush": 85,
+                "magic": 0,
+                "ranged": 81
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Verac's_brassard"
         }
     },
     "rs:veracs_top_50": {
@@ -16116,6 +17636,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's brassard.",
+        "tradable": false,
+        "weight": 4.989,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 81,
+                "slash": 95,
+                "crush": 85,
+                "magic": 0,
+                "ranged": 81
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Verac's_brassard"
         }
     },
     "rs:veracs_top_25": {
@@ -16174,6 +17734,46 @@
                     11140
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's brassard.",
+        "tradable": false,
+        "weight": 4.989,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "torso"
+        ],
+        "equipment_data": {
+            "equipment_slot": "torso",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -6,
+                "ranged": -2
+            },
+            "defensive_bonuses": {
+                "stab": 81,
+                "slash": 95,
+                "crush": 85,
+                "magic": 0,
+                "ranged": 81
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 5,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            },
+            "equipment_type": "full_top"
+        },
+        "metadata": {
+            "wikiId": "Verac's_brassard"
         }
     },
     "rs:veracs_top_0": {
@@ -16275,6 +17875,45 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's plate skirt.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": 0,
+                "ranged": 84
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_plateskirt"
         }
     },
     "rs:veracs_skirt_75": {
@@ -16324,6 +17963,45 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's plate skirt.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": 0,
+                "ranged": 84
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_plateskirt"
         }
     },
     "rs:veracs_skirt_50": {
@@ -16373,6 +18051,45 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's plate skirt.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": 0,
+                "ranged": 84
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_plateskirt"
         }
     },
     "rs:veracs_skirt_25": {
@@ -16422,6 +18139,45 @@
                     10508
                 ]
             ]
+        },
+        "examine": "Verac the Defiled's plate skirt.",
+        "tradable": false,
+        "weight": 4.535,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "legs"
+        ],
+        "equipment_data": {
+            "equipment_slot": "legs",
+            "requirements": {
+                "skills": {
+                    "defence": 70
+                }
+            },
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": -21,
+                "ranged": -11
+            },
+            "defensive_bonuses": {
+                "stab": 85,
+                "slash": 82,
+                "crush": 83,
+                "magic": 0,
+                "ranged": 84
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 4,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        },
+        "metadata": {
+            "wikiId": "Verac's_plateskirt"
         }
     },
     "rs:veracs_skirt_0": {
