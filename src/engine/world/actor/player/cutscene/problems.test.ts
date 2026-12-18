@@ -1,4 +1,4 @@
-import { cutsceneLength, cutsceneProblems, stageBounds } from './problems';
+import { cutsceneLength, cutsceneProblems, stageBounds, stageLevel } from './problems';
 import { Cutscene } from './schema';
 
 const base = {
@@ -116,5 +116,54 @@ describe('cutscene data', () => {
     it('covers whole chunks around the middle of a private stage', () => {
         expect(stageBounds(parse({ steps: [{ at: 0, message: 'x' }] }))).toEqual({ x: 2744, y: 3488, w: 24, h: 24, level: 0 });
         expect(stageBounds(Cutscene.parse({ ...base, stage: 'shared', steps: [{ at: 0, message: 'x' }] }))).toBeNull();
+    });
+
+    it('names an actor used where it is not on stage: not entered yet, or gone, as a face, a projectile end or a speaker', () => {
+        const cutscene = parse({
+            actors: { ...base.actors, merlin: { npc: 'rs:merlin', at: { x: 2760, y: 3497 }, enters: 5 } },
+            steps: [
+                { at: 1, actor: 'knight', face: 'merlin' },
+                { at: 2, projectile: { from: 'merlin', to: 'knight', gfx: 91 } },
+                { at: 3, dialogue: [{ who: 'npc', actor: 'merlin', text: 'Not yet here.' }] },
+                { at: 5, actor: 'merlin', face: 'knight' },
+                { at: 6, actor: 'knight', despawn: true },
+                { at: 7, actor: 'merlin', face: 'knight' },
+                { at: 8, projectile: { from: 'merlin', to: 'knight', gfx: 91 } },
+                { at: 9, dialogue: [{ who: 'npc', actor: 'knight', text: 'Gone.' }] },
+            ],
+        });
+        expect(cutsceneProblems(cutscene)).toEqual([
+            'steps.0.face: merlin enters on tick 5, after this step',
+            'steps.1.projectile: merlin enters on tick 5, after this step',
+            'steps.2.dialogue.0: merlin enters on tick 5, after this step',
+            'steps.5.face: knight has already left the stage',
+            'steps.6.projectile: knight has already left the stage',
+            'steps.7.dialogue.0: knight has already left the stage',
+        ]);
+    });
+
+    it('names an actor that would enter after the cutscene has ended', () => {
+        const cutscene = parse({
+            actors: { ...base.actors, late: { npc: 'rs:merlin', at: { x: 2760, y: 3497 }, enters: 4 } },
+            steps: [{ at: 0, message: 'Wait.' }],
+            length: 4,
+        });
+        expect(cutsceneProblems(cutscene)).toEqual(['actors.late.enters: late would enter on tick 4, but the cutscene ends on tick 4']);
+    });
+
+    it("puts a tile without a level on the stage's floor, which a shared stage names through player.at", () => {
+        const steps = [{ at: 0, message: 'x' }];
+        expect(
+            stageLevel(parse({ stage: { around: { x: 2758, y: 3500, level: 1 } }, player: { at: { x: 2758, y: 3497, level: 1 } }, steps })),
+        ).toBe(1);
+        expect(stageLevel(parse({ steps }))).toBe(0);
+        const shared = Cutscene.parse({ ...base, stage: 'shared', player: { at: { x: 2758, y: 3497, level: 2 } }, steps });
+        expect(stageLevel(shared)).toBe(2);
+        expect(cutsceneProblems(shared)).toEqual([]);
+        const unnamed = Cutscene.parse({ ...base, stage: 'shared', steps });
+        expect(stageLevel(unnamed)).toBeNull();
+        expect(cutsceneProblems(unnamed)).toEqual([
+            'player.at.level: a shared-stage cutscene names the floor it plays on: give player.at a level',
+        ]);
     });
 });

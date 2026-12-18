@@ -18,7 +18,7 @@ describe('a cutscene cut short', () => {
     const KNIGHT = 'rs:white_knight';
     const AWAY = new Position(2757, 3478, 0);
 
-    const long = (id: string, stage: Cutscene['stage'], playerAt: { x: number; y: number }) =>
+    const long = (id: string, stage: Cutscene['stage'], playerAt: { x: number; y: number; level?: number }) =>
         Cutscene.parse({
             id,
             stage,
@@ -86,7 +86,7 @@ describe('a cutscene cut short', () => {
         await time.advance(3);
 
         // Logging out of a shared-stage cutscene that moved the player saves them where they stood before it
-        const loggingOut = await startAndReach(long('harness_logout', 'shared', { x: 2760, y: 3500 }), 4);
+        const loggingOut = await startAndReach(long('harness_logout', 'shared', { x: 2760, y: 3500, level: 0 }), 4);
         seen.logout.movedTo = { x: owner().position.x, y: owner().position.y };
         seen.logout.knightsDuring = knightsOnStage();
         const leaving = owner();
