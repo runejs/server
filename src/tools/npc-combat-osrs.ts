@@ -450,7 +450,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
         attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:fire_blast', attack_range: 8 }],
         defend: 415,
     },
-    // r227 (few samples): 676 from its head; the flight's end was not measured, so it flies as a thrown weapon does
+    // r227: 676 from its head; its one recorded flight (r227 91: 52 at six tiles) fitted to 5 a tile, which one point
+    // cannot settle
     'giant sea snake': {
         attacks: [
             {
@@ -460,7 +461,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 attack_range: 8,
                 projectile: {
                     travel: 676,
-                    profile: { start_height: 23, end_height: 31, delay: 32, slope: 15, length: 0, offset: 11, step: 5 },
+                    profile: { start_height: 23, end_height: 31, delay: 32, slope: 15, length: -10, offset: 11, step: 5 },
                 },
             },
             melee('crush', 4040),
@@ -468,13 +469,53 @@ const CAPTURED: Record<string, CapturedNpc> = {
         defend: 4038,
         death: 4039,
     },
-    // r227: mostly the dagger's lunge, sometimes Saradomin Strike ("mostly": three to one, a guess)
+    // r227: the dagger's lunge 54 times to 14 Saradomin Strikes, so four to one
     'saradomin wizard': {
         attacks: [
-            melee('stab', 376, 3),
+            melee('stab', 376, 4),
             { style: 'magic', attack_type: 'magic', animation: 811, spell: 'rs:saradomin_strike', attack_range: 8 },
         ],
         defend: 378,
+    },
+    // r233 (about 135 attacks): bite 2985, tail 2986, and the iceball 2989 whose impact 502 lands at once (its
+    // projectile carries an end before its start, so its flight is never drawn); 6 ticks for every style. Its icy
+    // breath (2988) is left out: it wants the elemental shield's rules, which are not built
+    'skeletal wyvern': {
+        attacks: [
+            melee('stab', 2985),
+            melee('slash', 2986),
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2989,
+                attack_range: 8,
+                projectile: { profile: { start_height: 0, end_height: 0, delay: 0, slope: 0, length: 0, offset: 0, step: 0 } },
+                impact: 502,
+                impact_height: 0,
+            },
+        ],
+        defend: 2983,
+        death: 2987,
+    },
+    // r233 (one to three casts each): each its element's Strike, cast with our staff strike 1162 (OSRS casts with a
+    // later sequence; an inference from Jagex's names). Weaken was seen once each from Fire and Air, too thin to weigh,
+    // and is left out
+    'fire wizard': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:fire_strike', attack_range: 8 }],
+        defend: 415,
+    },
+    'water wizard': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:water_strike', attack_range: 8 }],
+        defend: 415,
+    },
+    'earth wizard': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:earth_strike', attack_range: 8 }],
+        defend: 415,
+    },
+    // Air Strike was not caught; the air wizard is taken to cast its element's as the others do theirs
+    'air wizard': {
+        attacks: [{ style: 'magic', attack_type: 'magic', animation: 1162, spell: 'rs:wind_strike', attack_range: 8 }],
+        defend: 415,
     },
     // r227, cap3275 and earlier: the slayer monsters' magical melee, their recorded blows, blocks and deaths
     'cave horror': { attacks: [melee('magic', 4234), melee('magic', 4235)], defend: 4232, death: 4233 },

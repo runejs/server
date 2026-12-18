@@ -203,6 +203,7 @@ describe.each([
     ['a Defiler', 'rs:defiler', 3920, 99],
     // Not aggressive: the player strikes first, and it fights back
     ['a pyrefiend', 'rs:pyrefiend', 1582, 99, 'Pyrefiend'],
+    ['a fire wizard', 'rs:fire_wizard', 1162, 99, 'Fire Wizard'],
 ])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];
@@ -253,5 +254,31 @@ describe('an iron dragon', () => {
 
     it('breathes its own fire at a player out of its reach', () => {
         expect(npcAnimations(seen)).toContain(FAR_BREATH);
+    });
+});
+
+/**
+ * A Skeletal Wyvern (r233 recordings): beside a player it bites (2985), swipes its tail (2986) or looses its iceball
+ * (2989), one of the three each turn, and they land.
+ */
+describe('a Skeletal Wyvern', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 153 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
+        await scene.spawnNpc('rs:skeletal_wyvern', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.advance(30)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('fights with its recorded bite, tail and iceball, and they land', () => {
+        expect(npcAnimations(seen).some(animation => [2985, 2986, 2989].includes(animation))).toBe(true);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
     });
 });

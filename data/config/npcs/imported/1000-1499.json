@@ -6360,7 +6360,7 @@
                     "attack_type": "stab",
                     "animation": 376,
                     "attack_range": 1,
-                    "weight": 3,
+                    "weight": 4,
                     "max_hit": 14
                 },
                 {

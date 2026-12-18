@@ -9414,7 +9414,7 @@
                             "end_height": 31,
                             "delay": 32,
                             "slope": 15,
-                            "length": 0,
+                            "length": -10,
                             "offset": 11,
                             "step": 5
                         }

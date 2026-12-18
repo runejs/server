@@ -1093,6 +1093,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 125,
+            "strength": 116,
+            "defence": 120,
+            "ranged": 120,
+            "magic": 125
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 140,
+            "slash": 90,
+            "crush": 90,
+            "magic": 80
+        },
+        "animations": {
+            "defend": 2983,
+            "death": 2987
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2985,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2986,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2989,
+                    "attack_range": 8,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "impact": 502,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:skeletal_wyvern:3069": {
@@ -1107,6 +1178,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 125,
+            "strength": 116,
+            "defence": 120,
+            "ranged": 120,
+            "magic": 125
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 140,
+            "slash": 90,
+            "crush": 90,
+            "magic": 80
+        },
+        "animations": {
+            "defend": 2983,
+            "death": 2987
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2985,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2986,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2989,
+                    "attack_range": 8,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "impact": 502,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:skeletal_wyvern:3070": {
@@ -1121,6 +1263,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 125,
+            "strength": 116,
+            "defence": 120,
+            "ranged": 120,
+            "magic": 125
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 140,
+            "slash": 90,
+            "crush": 90,
+            "magic": 80
+        },
+        "animations": {
+            "defend": 2983,
+            "death": 2987
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2985,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2986,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2989,
+                    "attack_range": 8,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "impact": 502,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:skeletal_wyvern:3071": {
@@ -1135,6 +1348,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 125,
+            "strength": 116,
+            "defence": 120,
+            "ranged": 120,
+            "magic": 125
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 140,
+            "slash": 90,
+            "crush": 90,
+            "magic": 80
+        },
+        "animations": {
+            "defend": 2983,
+            "death": 2987
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2985,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2986,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2989,
+                    "attack_range": 8,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "impact": 502,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:ice_giant:3072": {
