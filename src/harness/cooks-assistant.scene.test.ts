@@ -42,7 +42,11 @@ describe("Cook's Assistant", () => {
         let said: string;
 
         beforeAll(async () => {
-            said = await talkToCook(["What's wrong?", "I'm always happy to help a cook in distress."]);
+            said = await talkToCook([
+                "What's wrong?",
+                "I'm always happy to help a cook in distress.",
+                'Actually, I know where to find this stuff.',
+            ]);
         }, 120_000);
 
         it('offers the four 2006 options, the cake one worded as it is spoken', () => {
@@ -57,6 +61,11 @@ describe("Cook's Assistant", () => {
                 "Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful if you can get them for me.",
             );
             expect(server().getQuest(QUEST).progress).toBe(50);
+        });
+
+        it('asks where the ingredients are, and can be told they are known', () => {
+            expect(said).toContain('So where do I find these ingredients then?');
+            expect(said).toContain("I've got all the information I need. Thanks.");
         });
     });
 
