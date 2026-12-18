@@ -21,6 +21,16 @@ export enum ArenaStage {
 export const GOD_SPELLS = ['rs:saradomin_strike', 'rs:claws_of_guthix', 'rs:flames_of_zamorak'] as const;
 export type GodSpell = (typeof GOD_SPELLS)[number];
 
+export const isGodSpell = (key: string): key is GodSpell => (GOD_SPELLS as readonly string[]).includes(key);
+
+/**
+ * The casts of a god spell in the arena that free it for use anywhere: 2004scape counts 98 and frees it on the next
+ * (`^mage_arena_spell_last_cast` 98, `^mage_arena_spell_finished` 99). The live recordings say about a hundred.
+ */
+export const CASTS_TO_LEARN = 99;
+
+export const godSpellLearned = (player: Player, spell: GodSpell): boolean => (mageArenaOf(player).casts[spell] ?? 0) >= CASTS_TO_LEARN;
+
 export interface MageArenaSave {
     stage: ArenaStage;
     // Casts of each god spell inside the arena, up to the hundred that free it

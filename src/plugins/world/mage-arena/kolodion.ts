@@ -212,7 +212,8 @@ export const formBeaten = async (npc: Npc, player: Player): Promise<void> => {
  * The demon falls: Kolodion leaves in a puff of smoke and the player is sent back to the cave a worthy battle mage.
  */
 const duelWon = async (npc: Npc, player: Player): Promise<void> => {
-    setArenaStage(player, ArenaStage.Complete);
+    // The duel is won as the player reaches the cave, not as the demon falls (2004scape's moment), so the battle
+    // mages, who set upon those who have beaten Kolodion, do not catch the player in the ticks before they go
     await schedule(1);
     npc.playAnimation({ id: FORMS[ArenaStage.Demon].exit, delay: 30 });
     npc.instance.playGraphic(npc.position, SMOKE, 124, 90);
@@ -224,6 +225,7 @@ const duelWon = async (npc: Npc, player: Player): Promise<void> => {
     await schedule(2);
     player.teleport(CAVE_RETURN);
     player.stopAnimation();
+    setArenaStage(player, ArenaStage.Complete);
     await welcomeBack(player);
 };
 

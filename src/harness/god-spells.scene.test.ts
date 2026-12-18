@@ -1,5 +1,6 @@
-import type { Npc } from '@engine/world/actor/npc';
 import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
+import { ArenaStage, CASTS_TO_LEARN, GOD_SPELLS } from '@plugins/world/mage-arena/state';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -24,6 +25,8 @@ const RUNES = [
     { itemId: 562, amount: 100 }, // chaos
     { itemId: 557, amount: 100 }, // earth
 ];
+
+const LEARNED = Object.fromEntries(GOD_SPELLS.map(spell => [spell, CASTS_TO_LEARN]));
 
 const messages = (observations: Observation[]): string[] =>
     observations
@@ -132,6 +135,8 @@ describe.each([
         });
         knight = await scene.spawnNpc('rs:black_knight', KNIGHT_TILE, 'WEST', { respawn: false });
         ({ player, time } = await scene.begin());
+        // A player who has learned the god spells in the Mage Arena, so may cast them here
+        scene.world.findPlayer(scene.username)!.savedMetadata.mageArena = { stage: ArenaStage.StaffGiven, casts: LEARNED };
         cast = await castUntilHit(time, knight, spell.button);
         afterCast = scene.truth().npcs.find(npc => npc.index === knight.worldIndex)!.skills;
         // The same spell with the wrong staff in hand
@@ -190,5 +195,41 @@ describe('Crumble Undead on a knight', () => {
 
     it('is refused: the knight is not undead', () => {
         expect(messages(refused)).toContain('This spell only affects skeletons, zombies, ghosts and shades.');
+    });
+});
+
+/**
+ * A god spell not yet learned in the Mage Arena is refused outside it, in 2004scape's words, before any runes go.
+ */
+describe('a god spell not yet learned, outside the Mage Arena', () => {
+    let scene: Scene;
+    let said: string[];
+    let runesLeft: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 153 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { magic: 99, hitpoints: 99 },
+            equipment: { main_hand: 2415 },
+            inventory: RUNES,
+            settings: { autoRetaliateEnabled: false },
+        });
+        const knight = await scene.spawnNpc('rs:black_knight', KNIGHT_TILE, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        const self = scene.world.findPlayer(scene.username)!;
+        self.savedMetadata.mageArena = { stage: ArenaStage.StaffGiven, casts: { 'rs:saradomin_strike': CASTS_TO_LEARN - 1 } };
+        await self.actionPipeline.call('magic_on_npc', knight, self, SPELLBOOK, 38);
+        said = messages((await time.advance(4)).observations);
+        runesLeft = self.inventory.amount(565);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is refused, and costs nothing', () => {
+        expect(said).toEqual(expect.arrayContaining(['You are not yet experienced enough to use this spell outside the', 'Mage Arena.']));
+        expect(runesLeft).toBe(100);
     });
 });

@@ -9,7 +9,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { FORMS, followDuels, formBeaten, formStageOf, onDuelWon, startDuel } from './kolodion';
-import { ArenaStage, GOD_SPELLS, type GodSpell, arenaStageOf, inMageArena, mageArenaOf, setArenaStage } from './state';
+import { ArenaStage, GOD_SPELLS, type GodSpell, arenaStageOf, godSpellLearned, inMageArena, setArenaStage } from './state';
 
 /**
  * Kolodion in the cave, with 2004scape's lines (`kolodion.rs2`): the start of the duel, the return to it, and what
@@ -18,8 +18,6 @@ import { ArenaStage, GOD_SPELLS, type GodSpell, arenaStageOf, inMageArena, mageA
  */
 const KOLODION = 'rs:kolodion';
 const MAGIC_TO_ENTER = 60;
-// The casts of a god spell in the arena that free it for use anywhere (step 4 counts them)
-export const CASTS_TO_LEARN = 100;
 
 const SPELL_WORD: Record<GodSpell, string> = {
     'rs:saradomin_strike': 'strike',
@@ -90,9 +88,8 @@ const whatNow = [
 ];
 
 const howAmIDoing = (player: Player) => {
-    const casts = mageArenaOf(player).casts;
     return GOD_SPELLS.map(spell =>
-        (casts[spell] ?? 0) >= CASTS_TO_LEARN
+        godSpellLearned(player, spell)
             ? ((kolodion => [Emote.HAPPY, `You're experienced enough to use the ${SPELL_WORD[spell]} spell anywhere.`]) as Function)
             : ((kolodion => [
                   Emote.GENERIC,

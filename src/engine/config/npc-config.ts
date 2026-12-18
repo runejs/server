@@ -203,6 +203,9 @@ export interface NpcCombatServerConfig {
     peaceful_to_wearers?: string[];
     // Never gets used to a player: stays aggressive however long they stay (bosses, dark beasts, as OSRS)
     ignores_tolerance?: boolean;
+    // Hunts players however much stronger than it they are (2004scape's check_nottoostrong=off: the Mage Arena's
+    // battle mages); an aggressive NPC otherwise leaves alone those over twice its level
+    hunts_any_level?: boolean;
 }
 
 export interface NpcCombatConfig {
@@ -230,6 +233,7 @@ export interface NpcCombatConfig {
     attacks: NpcAttackConfig[];
     peacefulToWearers?: string[];
     ignoresTolerance: boolean;
+    huntsAnyLevel: boolean;
 }
 
 export interface NpcServerConfig {
@@ -428,6 +432,7 @@ export function translateNpcServerConfig(
                   attacks: translateNpcAttacks(config.combat, ref, npcKey ?? 'An NPC'),
                   peacefulToWearers: config.combat.peaceful_to_wearers,
                   ignoresTolerance: config.combat.ignores_tolerance ?? false,
+                  huntsAnyLevel: config.combat.hunts_any_level ?? false,
               }
             : undefined,
         offensiveStats: config.offensive_stats

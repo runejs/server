@@ -1,4 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import * as table from '../../../../data/config/combat-spells.json';
@@ -138,7 +139,43 @@ export const canCast = (player: Player, spell: CombatSpell): boolean => {
             return false;
         }
     }
+    for (const rule of castRules.values()) {
+        const refusal = rule(player, spell);
+        if (refusal) {
+            refusal.forEach(line => player.sendMessage(line));
+            return false;
+        }
+    }
     return true;
+};
+
+/**
+ * Content's own rule on casting a spell, after its level, staff and runes: the lines that refuse it, or undefined to
+ * let it be (the Mage Arena's god spells, cast outside the arena before they are learned).
+ */
+export type CastRule = (player: Player, spell: CombatSpell) => string[] | undefined;
+
+/** What content does when a combat spell is cast, its runes spent (the Mage Arena counts its god spells' casts). */
+export type CastListener = (player: Player, spell: CombatSpell, target: Actor) => void;
+
+const castRules = new Map<string, CastRule>();
+const castListeners = new Map<string, CastListener>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setCastRule = (name: string, rule: CastRule): void => {
+    castRules.set(name, rule);
+};
+
+/** Sets the listener kept under this name, replacing any earlier one of that name. */
+export const onSpellCast = (name: string, listener: CastListener): void => {
+    castListeners.set(name, listener);
+};
+
+/** Tells every listener the spell was cast. */
+export const spellCast = (player: Player, spell: CombatSpell, target: Actor): void => {
+    for (const listener of castListeners.values()) {
+        listener(player, spell, target);
+    }
 };
 
 /**

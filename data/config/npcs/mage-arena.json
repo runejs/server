@@ -1,5 +1,25 @@
 {
     "presets": {
+        "rs:battle_mage_base": {
+            "killable": true,
+            "respawn_time": 300,
+            "combat": {
+                "type": "magic",
+                "attack_type": "magic",
+                "aggressive": true,
+                "aggression_radius": 3,
+                "attack_range": 5,
+                "max_range": 10,
+                "ignores_tolerance": true,
+                "hunts_any_level": true
+            },
+            "offensive_stats": {
+                "speed": 5
+            },
+            "skills": { "hitpoints": 120, "magic": 50 },
+            "animations": { "attack": 811, "defend": 415, "death": 836 },
+            "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }]
+        },
         "rs:kolodion_form": {
             "killable": true,
             "respawn_time": 0,
@@ -73,5 +93,24 @@
         },
         "skills": { "hitpoints": 107, "attack": 85, "strength": 98, "defence": 105, "magic": 80 },
         "animations": { "attack": 69, "defend": 65 }
+    },
+    "rs:battle_mage_zamorak": {
+        "as": "rs:battle_mage",
+        "extends": "rs:battle_mage_base",
+        "combat": { "spell": "rs:flames_of_zamorak" }
+    },
+    "rs:battle_mage_saradomin": {
+        "as": "rs:battle_mage:913",
+        "extends": "rs:battle_mage_base",
+        "combat": { "spell": "rs:saradomin_strike" }
+    },
+    "rs:battle_mage_guthix": {
+        "as": "rs:battle_mage:914",
+        "extends": "rs:battle_mage_base",
+        "combat": {
+            "spell": "rs:claws_of_guthix",
+            "sounds": { "attack": 453, "defend": 455, "death": 454 }
+        },
+        "animations": { "attack": 197, "defend": 193, "death": 196 }
     }
 }
