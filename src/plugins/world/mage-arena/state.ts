@@ -35,6 +35,8 @@ export interface MageArenaSave {
     stage: ArenaStage;
     // Casts of each god spell inside the arena, up to the hundred that free it
     casts: Partial<Record<GodSpell, number>>;
+    // Ticks left on the player's Charge, while one lasts
+    charge?: number;
 }
 
 const SAVED = 'mageArena';

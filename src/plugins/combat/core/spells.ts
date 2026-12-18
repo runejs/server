@@ -181,10 +181,25 @@ export const spellCast = (player: Player, spell: CombatSpell, target: Actor): vo
 /**
  * The most the spell can hit for this caster.
  */
-export const spellMaxHit = (caster: Player, spell: CombatSpell): number =>
-    spell.maxHitFromLevel
+export const spellMaxHit = (caster: Player, spell: CombatSpell): number => {
+    const base = spell.maxHitFromLevel
         ? spell.maxHitFromLevel.base + Math.floor(caster.skills.magic.level / spell.maxHitFromLevel.divisor)
         : (spell.maxHit ?? 0);
+    return [...maxHitModifiers.values()].reduce((maxHit, modify) => modify(caster, spell, maxHit), base);
+};
+
+/**
+ * Content's own change to a spell's max hit for this caster (Charge, which takes the god spells half again higher in
+ * their god's cape and staff).
+ */
+export type MaxHitModifier = (caster: Player, spell: CombatSpell, maxHit: number) => number;
+
+const maxHitModifiers = new Map<string, MaxHitModifier>();
+
+/** Sets the modifier kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setMaxHitModifier = (name: string, modifier: MaxHitModifier): void => {
+    maxHitModifiers.set(name, modifier);
+};
 
 /**
  * Whether the spell does damage, and so shows a splat.
