@@ -180,6 +180,17 @@ const CASTER_ATTACKS: Record<string, CasterAttack[]> = {
             weight: 1,
         },
     ],
+    // melzar_the_mad.rs2, his turns beside the player (ai_opplayer2), out of 128: Weaken 20 while strength is not
+    // lowered, Curse 20 while defence is not, Fire Strike 20, his cabbage 20 (melzar.plugin.ts, which also says his
+    // lines), and the kick otherwise. Where a curse cannot take, its share goes among the rest by weight, where the
+    // script passes Weaken's to Curse. His turns from afar (ai_applayer2: a quarter of them casts, the Zap among
+    // them; the rest close in) are not written: he closes in to fight
+    melzar_the_mad: [
+        { melee: true, weight: 48 },
+        { spell: 'rs:weaken', weight: 20 },
+        { spell: 'rs:curse', weight: 20 },
+        { spell: 'rs:fire_strike', weight: 20 },
+    ],
 };
 
 const STYLES = ['stab', 'slash', 'crush', 'ranged', 'magic'] as const;
@@ -332,6 +343,8 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
                     return prune({
                         type: 'melee',
                         attack_type: style,
+                        // A swing reaches a tile, whatever the caster's attackrange its spells are cast from
+                        attack_range: 1,
                         weight: cast.weight,
                         animation: seqs.get(params.attack_anim ?? DEFAULTS.attackAnim),
                     });

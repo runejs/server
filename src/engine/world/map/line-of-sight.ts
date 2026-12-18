@@ -36,6 +36,15 @@ const flaggedAt = (instance: WorldInstance, x: number, y: number, level: number,
     return (flags & mask) !== 0;
 };
 
+// The collision bits that keep anyone from standing on a tile: an object on it, or a floor marked blocked
+const STAND_BLOCKED = 0x100 | 0x200000;
+
+/**
+ * Whether a tile can be stood on: no object on it and its floor not blocked, in the instance (or the world).
+ */
+export const standable = (at: Position, instance: WorldInstance = activeWorld.globalInstance): boolean =>
+    !flaggedAt(instance, at.x, at.y, at.level, STAND_BLOCKED);
+
 /**
  * The edge of a footprint nearest the other: the anchor when the other lies that way, else the far edge.
  */

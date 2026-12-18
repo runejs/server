@@ -18,6 +18,9 @@ jest.mock('./npc-details', () => ({ npcDetailsOf: () => null }));
 // The skills the target has lowered
 const drained = new Set<string>();
 jest.mock('./effects', () => ({ isDrained: (_actor: unknown, skill: string) => drained.has(skill) }));
+jest.mock('./spells', () => ({
+    spellByKey: (key: string) => (key === 'rs:weaken' ? { drain: { skill: 'strength', constant: 1, percent: 5 } } : undefined),
+}));
 
 const npc = {} as Npc;
 const target = {} as Actor;
@@ -81,5 +84,24 @@ describe('an NPC whose attack lowers stats', () => {
         drained.add('defence');
         expect(chooseAttack(npc, target, [swing, rot])).toBe(swing);
         expect(rolls).toEqual([]);
+    });
+});
+
+describe('an NPC that casts a curse of the spellbook', () => {
+    const kick: NpcAttackConfig = { type: 'melee', attackType: 'crush', attackRange: 1, weight: 1 };
+    const weaken: NpcAttackConfig = { type: 'magic', attackType: 'magic', attackRange: 1, spell: 'rs:weaken', weight: 1 };
+
+    beforeEach(() => {
+        rolls.length = 0;
+        drained.clear();
+        distance = 1;
+    });
+
+    it('does not cast it on a target whose stat it lowers is lowered already', () => {
+        drained.add('strength');
+        expect(chooseAttack(npc, target, [kick, weaken])).toBe(kick);
+        drained.clear();
+        roll = 0.9;
+        expect(chooseAttack(npc, target, [kick, weaken])).toBe(weaken);
     });
 });

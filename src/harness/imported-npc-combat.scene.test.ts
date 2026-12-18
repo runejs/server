@@ -331,3 +331,62 @@ describe('a skeleton mage', () => {
         expect(npcAnimations(after)).toContain(SWING);
     });
 });
+
+/**
+ * Melzar the Mad (2004scape's melzar_the_mad.rs2), who had no combat: beside a player he sets upon, he kicks (423),
+ * casts Weaken, Curse or Fire Strike (717, 718, 711), says his lines, and conjures a cabbage onto the ground near him
+ * (melzar.plugin.ts).
+ */
+describe('Melzar the Mad', () => {
+    const KICK = 423;
+    const SPELLS = [717, 718, 711];
+    const LINES = [
+        'Feel the wrath of my feet!',
+        'Let me drink my tea in peace!',
+        'By the power of custard!',
+        'Leave me alone, I need to feed my pet rock!',
+    ];
+    let scene: Scene;
+    let seen: Observation[];
+    let cabbages: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 163 });
+        scene.placePlayer({ at: AT, skills: { defence: 70, hitpoints: 99 } });
+        const melzar = await scene.spawnNpc('rs:melzar_the_mad', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.advance(100)).observations;
+        // What lies within his reach, as the server keeps it (the client shows one item a tile)
+        const cabbage = id('rs:cabbage');
+        cabbages = 0;
+        for (let dx = -7; dx <= 7; dx++) {
+            for (let dy = -7; dy <= 7; dy++) {
+                const at = melzar.position.clone();
+                at.x += dx;
+                at.y += dy;
+                cabbages += melzar.instance
+                    .getTileModifications(at)
+                    .mods.worldItems.filter(item => item.itemId === cabbage && !item.removed).length;
+            }
+        }
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('kicks, and casts his spells', () => {
+        expect(npcAnimations(seen)).toContain(KICK);
+        expect(npcAnimations(seen).some(animation => SPELLS.includes(animation))).toBe(true);
+    });
+
+    it('says only his own lines, and some of them', () => {
+        const said = seen.filter(o => o.type === 'npc.chat').map(o => String((o as { text?: unknown }).text));
+        expect(said.length).toBeGreaterThan(0);
+        expect(said.filter(line => !LINES.includes(line))).toEqual([]);
+    });
+
+    it('conjures cabbages onto the ground near him', () => {
+        expect(cabbages).toBeGreaterThan(0);
+    });
+});

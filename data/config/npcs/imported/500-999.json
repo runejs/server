@@ -5818,7 +5818,72 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 10508], [6798, 10508]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 44,
+            "attack": 37,
+            "strength": 37,
+            "defence": 34,
+            "magic": 40
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {},
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "weight": 48,
+                    "animation": 423
+                },
+                {
+                    "type": "magic",
+                    "spell": "rs:weaken",
+                    "weight": 20,
+                    "animation": 717
+                },
+                {
+                    "type": "magic",
+                    "spell": "rs:curse",
+                    "weight": 20,
+                    "animation": 718
+                },
+                {
+                    "type": "magic",
+                    "spell": "rs:fire_strike",
+                    "weight": 20,
+                    "animation": 711
+                }
+            ],
+            "attack_range": 8,
+            "max_range": 7,
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 2565,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:cabin_boy_jenkins": {
         "cache": {

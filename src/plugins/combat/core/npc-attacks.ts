@@ -5,6 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { isDrained } from './effects';
 import { npcDetailsOf } from './npc-details';
 import { withinMeleeReach } from './reach';
+import { spellByKey } from './spells';
 
 /**
  * The one way an NPC with no combat block would attack, were it made to: a crush at arm's length.
@@ -25,10 +26,13 @@ export const npcAttacksOf = (npc: Npc): NpcAttackConfig[] => {
 export const farthestReach = (attacks: NpcAttackConfig[]): number => Math.max(...attacks.map(attack => attack.attackRange));
 
 /**
- * Whether an attack that lowers stats could take: none of them is lowered already (2004scape's npc_debuff_allowed).
+ * Whether an attack that lowers stats could take: none of them is lowered already (2004scape's npc_debuff_allowed),
+ * whether it is an attack of the NPC's own or a curse of the spellbook (Melzar's Weaken and Curse).
  */
-export const drainsAllowed = (attack: NpcAttackConfig, target: Actor): boolean =>
-    !attack.drains?.some(drain => isDrained(target, drain.skill));
+export const drainsAllowed = (attack: NpcAttackConfig, target: Actor): boolean => {
+    const curse = attack.spell ? spellByKey(attack.spell)?.drain : undefined;
+    return !attack.drains?.some(drain => isDrained(target, drain.skill)) && !(curse && isDrained(target, curse.skill));
+};
 
 /**
  * The attack the NPC makes this turn: one of those that reach the target, picked by weight, leaving out one that
