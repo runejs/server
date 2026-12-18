@@ -25,12 +25,12 @@ import { endFight, onBossWon } from './fights';
 import { renderJournal } from './journal';
 import { observationOf } from './listen';
 import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe';
-import { type FrontierSink, beatFor, playerActor, runTrigger } from './play';
+import { type FrontierSink, beatFor, onQuestProgress, playerActor, runTrigger } from './play';
 import { configCatalog, loadDynamicQuests, readDynamicQuests } from './registry';
 import { owedSwaps } from './replaced-items';
 import { conditionHolds } from './rules';
 import { type Beat, type Home, type Trigger, isOwnItem } from './schema';
-import { type FrontierRecord, QuestService, questFolder } from './service';
+import { type FrontierRecord, QuestService, parseDeferUntil, questFolder } from './service';
 import { currentAct, questState } from './state';
 import { type DynamicQuest, dynamicQuestRoot } from './store';
 import { turnedCastMember } from './turned';
@@ -73,6 +73,12 @@ const service = new QuestService(loadDynamicQuests(), stagingRoot(), configCatal
     answered: record => hail(record),
     // Read at the time of a change, long after this module has loaded.
     playChanged: () => refreshHooks(),
+});
+
+// A player moving on in a quest wakes the frontiers given back until then; completing it counts as every act reached.
+onQuestProgress((player, questId, progress) => {
+    const acts = service.quests().find(quest => quest.id === questId)?.saga.acts.length ?? 0;
+    service.progressed(player.username, questId, progress === 'complete' ? acts + 1 : progress);
 });
 
 /** Tells a waiting player that the cast member has thought of an answer. */
@@ -515,7 +521,7 @@ registerAdminOp('dq_next', request => {
 });
 registerAdminOp('dq_context', request => withContext(requireFrontier(request)));
 registerAdminOp('dq_stage', request => service.stage(requireFrontier(request).id, request.beat));
-registerAdminOp('dq_defer', request => service.defer(requireFrontier(request).id, text(request, 'reason')));
+registerAdminOp('dq_defer', request => service.defer(requireFrontier(request).id, text(request, 'reason'), parseDeferUntil(request.until)));
 registerAdminOp('dq_staged', () => service.staged());
 registerAdminOp('dq_merge', request => ({ errors: service.merge(text(request, 'quest'), text(request, 'player'), text(request, 'beat')) }));
 registerAdminOp('dq_reject', request => {

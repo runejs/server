@@ -4,7 +4,7 @@ import { join } from 'path';
 import { findItem } from '@engine/config/config-handler';
 import { handleAdminRequest } from '@server/admin/admin-server';
 import type { ContextPack } from '../plugins/quests/dynamic/context';
-import { DEFER_RETRY_MS, type FrontierRecord } from '../plugins/quests/dynamic/service';
+import { DEFER_BACKOFF_MS, type FrontierRecord } from '../plugins/quests/dynamic/service';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -186,7 +186,7 @@ describe('staging dynamic quest beats on a running server', () => {
         const deferred = ((await handleAdminRequest({ op: 'dq_frontiers', status: 'deferred' })) as FrontierRecord[]).find(
             each => each.id === record.id,
         )!;
-        deferred.deferredAt = Date.now() - DEFER_RETRY_MS - 1;
+        deferred.deferredAt = Date.now() - DEFER_BACKOFF_MS[0] - 1;
         expect(await queued()).toEqual(
             expect.arrayContaining([expect.objectContaining({ id: record.id, reason: 'deferred earlier: the bell needs the keeper' })]),
         );

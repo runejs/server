@@ -32,6 +32,15 @@ export const loggingFrontierSink: FrontierSink = {
     prefetch: () => undefined,
 };
 
+/** Told whenever a beat moves a player on in a quest: an act started, or the quest completed. */
+export type QuestProgressListener = (player: Player, questId: string, progress: number | 'complete') => void;
+let progressListener: QuestProgressListener | null = null;
+
+/** Sets what hears a player move on in a quest (the quest service, which wakes frontiers deferred until then). */
+export const onQuestProgress = (listener: QuestProgressListener | null): void => {
+    progressListener = listener;
+};
+
 /** What a planted object answers when none of its beats is for this player now. */
 const NOTHING_HERE = 'You find nothing of interest.';
 
@@ -256,7 +265,10 @@ export const playerActor = (player: Player, quest: DynamicQuest, counterpart?: C
                 player.removeFirstItem(id);
             }
         },
-        setProgress: progress => player.setQuestProgress(quest.id, progress),
+        setProgress: progress => {
+            player.setQuestProgress(quest.id, progress);
+            progressListener?.(player, quest.id, progress);
+        },
         fight: options => {
             if (!counterpart) {
                 logger.warn(`[dynamic quests] a fight effect in ${quest.id} with no cast member present`);

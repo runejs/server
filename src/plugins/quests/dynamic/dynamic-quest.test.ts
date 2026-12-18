@@ -5,7 +5,7 @@ import { contextFor } from './context';
 import { renderJournal } from './journal';
 import { type QuestActor, applyEffects, conditionHolds, effectsBlocked } from './rules';
 import { type Beat, type Condition, Line, OwnSagaItem, QuestCutscene, type Saga } from './schema';
-import { DEFER_RETRY_MS, QuestService, type QuestServiceHooks, questFolder } from './service';
+import { DEFER_BACKOFF_MS, QuestService, type QuestServiceHooks, parseDeferUntil, questFolder } from './service';
 import type { DynamicQuestState } from './state';
 import { DynamicQuest, emptyWorld, readQuestDirectory } from './store';
 import { type QuestCatalog, validateQuest, validateWorld } from './validate';
@@ -443,7 +443,7 @@ describe('the quest service', () => {
         expect(service.next('bob')?.id).toBe(claimed.id);
         expect(service.next()).toBeNull();
 
-        advance(DEFER_RETRY_MS + 1);
+        advance(DEFER_BACKOFF_MS[0] + 1);
         expect(
             service
                 .list({ status: 'queued' })
@@ -452,6 +452,94 @@ describe('the quest service', () => {
         ).toEqual([deferred.id, claimed.id].sort());
         expect(service.frontier(deferred.id)?.reason).toBe('deferred earlier: the saga needs a horse first');
         expect(service.next('alice')?.id).toBe(deferred.id);
+    });
+
+    test('a frontier given back again waits longer each time: 30 minutes, 2 hours, 8 hours, then a day', () => {
+        const { service, advance } = setup();
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        const status = () => service.frontier(record.id)?.status;
+        const HOUR = 60 * 60 * 1000;
+        for (const wait of [0.5 * HOUR, 2 * HOUR, 8 * HOUR, 24 * HOUR, 24 * HOUR]) {
+            service.defer(record.id, 'still waiting on the keeper');
+            advance(wait - 1000);
+            expect(status()).toBe('deferred');
+            advance(2000);
+            expect(status()).toBe('queued');
+        }
+        expect(service.frontier(record.id)).toMatchObject({ deferrals: 5, reason: 'deferred earlier: still waiting on the keeper' });
+    });
+
+    test('a deferral is queued again at once when its quest changes or its player moves on, and starts over', () => {
+        const { service, questDirectory } = setup();
+        const alice = service.reached('alice', offerHorse, act1(), 'waiting');
+        const bob = service.reached(
+            'bob',
+            { quest: saga.id, kind: 'trigger', act: 1, trigger: { talk: 'thief' }, flags: [] },
+            act1(),
+            'waiting',
+        );
+        const carol = service.reached('carol', offerHorse, act1(), 'waiting');
+        service.defer(bob.id, 'needs a thief beat first');
+        service.defer(bob.id, 'needs a thief beat first');
+        service.defer(carol.id, 'carol is nowhere near it');
+
+        // A merge in the quest wakes every deferral in it that the merged beat does not answer
+        expect(service.stage(alice.id, horseBeat()).staged).toBe(true);
+        expect(service.merge(saga.id, 'alice', 'horse_answer')).toEqual([]);
+        expect(service.frontier(bob.id)).toMatchObject({
+            status: 'queued',
+            reason: 'deferred earlier: needs a thief beat first; queued again: beat horse_answer was merged',
+        });
+        expect(service.frontier(bob.id)?.deferrals).toBeUndefined();
+        // Carol's frontier was the one the merged beat answers
+        expect(service.frontier(carol.id)?.status).toBe('staged');
+
+        // A reload wakes them only when it changed the quest
+        service.defer(bob.id, 'again');
+        const loaded = { quest: service.quests()[0], directory: questDirectory, world: emptyWorld() };
+        service.reload([loaded]);
+        expect(service.frontier(bob.id)?.status).toBe('deferred');
+        service.reload([{ ...loaded, quest: new DynamicQuest({ ...saga, premise: 'A knight has lost two cups.' }, [...loaded.quest.list]) }]);
+        expect(service.frontier(bob.id)?.status).toBe('queued');
+
+        // The player moving on wakes their own deferrals in the quest, nobody else's
+        service.defer(bob.id, 'later');
+        service.progressed('alice', saga.id, 2);
+        expect(service.frontier(bob.id)?.status).toBe('deferred');
+        service.progressed('bob', saga.id, 2);
+        expect(service.frontier(bob.id)?.status).toBe('queued');
+    });
+
+    test('a game master may say what a deferral waits for: an act, or a time, in place of the wait', () => {
+        const { service, advance } = setup();
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        const status = () => service.frontier(record.id)?.status;
+
+        service.defer(record.id, 'only makes sense once the shard is found', parseDeferUntil('after act 2'));
+        advance(3 * 24 * 60 * 60 * 1000);
+        expect(status()).toBe('deferred');
+        service.progressed('alice', saga.id, 1);
+        expect(status()).toBe('deferred');
+        service.progressed('alice', saga.id, 2);
+        expect(status()).toBe('queued');
+
+        const now = service.frontier(record.id)!.createdAt + 3 * 24 * 60 * 60 * 1000;
+        service.defer(record.id, 'after the weekend event', { at: now + 5 * 60 * 60 * 1000 });
+        advance(DEFER_BACKOFF_MS[0] + 1);
+        expect(status()).toBe('deferred');
+        advance(5 * 60 * 60 * 1000);
+        expect(status()).toBe('queued');
+    });
+
+    test('reads a game master\'s "until": an act, a time, or an error', () => {
+        expect(parseDeferUntil('after act 2')).toEqual({ act: 2 });
+        expect(parseDeferUntil('Act 3')).toEqual({ act: 3 });
+        expect(parseDeferUntil({ act: 1 })).toEqual({ act: 1 });
+        expect(parseDeferUntil('2026-12-19T12:00:00Z')).toEqual({ at: Date.parse('2026-12-19T12:00:00Z') });
+        expect(parseDeferUntil(1_800_000_000_000)).toEqual({ at: 1_800_000_000_000 });
+        expect(parseDeferUntil(undefined)).toBeUndefined();
+        expect(() => parseDeferUntil('when the moon is full')).toThrow(/neither/);
+        expect(() => parseDeferUntil({ act: 0 })).toThrow(/act number/);
     });
 
     test("a merged beat answers another player's deferred frontier too", () => {
