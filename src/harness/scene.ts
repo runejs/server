@@ -176,6 +176,20 @@ export class Scene {
         return this.harness.world.spawnNpc(npcKey, new Position(at.x, at.y, at.level ?? 0), face, 0, null, options);
     }
 
+    /**
+     * Takes the world's NPCs within view of a tile out of the world, for good: for a scene that compares pictures of
+     * its own NPCs there, where a passer-by wandering through one shot and not the next would tell them apart.
+     * @returns how many were taken out.
+     */
+    public removeNpcsInView(at: { x: number; y: number; level?: number }): number {
+        const centre = new Position(at.x, at.y, at.level ?? 0);
+        const near = this.harness.world.npcList.filter(npc => npc?.exists && npc.position.withinViewDistance(centre));
+        for (const npc of near) {
+            this.harness.world.deregisterNpc(npc);
+        }
+        return near.length;
+    }
+
     public spawnObject(object: {
         id: number;
         at: { x: number; y: number; level?: number };

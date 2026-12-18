@@ -108,6 +108,8 @@ describe("a mod's model, frames and sequence", () => {
         scene = await Scene.create({ seed: SEED, dataDir, builtCacheDir: join(work, 'build'), modsDir, sequenceFormat: 'newer' });
         scene.placePlayer({ at: AT });
         ({ player, time } = await scene.begin());
+        // Only the rats drawn here: Lumbridge's own NPCs wander, and one passing through a crop would differ
+        scene.removeNpcsInView(RAT_AT);
         await time.advance(2);
     }, 240_000);
 
