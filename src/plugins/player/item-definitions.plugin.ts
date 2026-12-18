@@ -15,8 +15,39 @@ import { serverConfig } from '@server/game/game-server';
  * one appears or changes. A client that cannot take them is sent nothing (it would be logged out by the packet).
  */
 
+/** The staged quest items each client has been sent, by id: those not for its player reach it only by being held. */
+const sentStaged = new WeakMap<Player, Set<number>>();
+
 const send = (player: Player, item: ItemDetails): void => {
     player.outgoingPackets.sendDefinition('item', item.gameId, encodeDynamicItem(item));
+    if (dynamicItems?.playersFor(item.key)) {
+        const sent = sentStaged.get(player) ?? new Set<number>();
+        sent.add(item.gameId);
+        sentStaged.set(player, sent);
+    }
+};
+
+const watched = new WeakSet<Player>();
+
+/**
+ * A staged quest item that comes into a player's containers mid-session (picked up after another player dropped it)
+ * is sent to their client then, if it has not been, and the containers redrawn, so it is never drawn as "null".
+ */
+const watchHeld = (player: Player): void => {
+    if (watched.has(player)) {
+        return;
+    }
+    watched.add(player);
+    for (const container of [player.inventory, player.equipment, player.bank]) {
+        container.containerUpdated.subscribe(event => {
+            const item = event.item ? findItem(event.item.itemId) : null;
+            if (!item || !dynamicItems?.playersFor(item.key) || sentStaged.get(player)?.has(item.gameId)) {
+                return;
+            }
+            send(player, item);
+            redraw(player);
+        });
+    }
 };
 
 /** The containers again, so slots drawn before the definitions arrived are drawn from them. */
@@ -67,6 +98,7 @@ onClientReport(player => {
     if (items.length > 0) {
         redraw(player);
     }
+    watchHeld(player);
 });
 
 // A static item edited or added live: whoever can take it is sent its definition; who cannot, once an item exists

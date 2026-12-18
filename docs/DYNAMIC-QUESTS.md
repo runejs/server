@@ -785,8 +785,8 @@ Clients learn quest items from definitions, not from their cache. A client that 
 (value 1 in the feature bits of the release report it sends after login, opcode 200) is sent every quest item's
 definition (packet 86: a type byte, the item id, and the item's cache-file opcode stream), and each item again
 whenever one appears, changes or moves id; its inventory and equipment are redrawn. An item only staged beats bring
-in is sent to the players they are staged for (and to anyone holding it), not to everyone; once merged it is sent
-to all. A client without the feature is
+in is sent to the players they are staged for, and to anyone else the moment it comes into their inventory,
+equipment or bank (picked up after another player dropped it), not to everyone; once merged it is sent to all. A client without the feature is
 sent nothing: once the world has items no cache has, it is told to update and logged out a few seconds later. See
 [docs/LIVE-ITEMS.md](LIVE-ITEMS.md#what-the-client-is-sent).
 
