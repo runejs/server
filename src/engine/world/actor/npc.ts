@@ -170,6 +170,13 @@ export class Npc extends Actor {
      * somewhere other than its spawn, is put back on it.
      */
     public moveSomewhere(): void {
+        if (this.interaction.active) {
+            // Busy with something (a fight, a conversation): not wandering, and not idle either, as 2004Scape's
+            // aiMode resets the wander counter every tick
+            this.wanderIdleTicks = 0;
+            this.wanderLastAt = null;
+            return;
+        }
         if (!this.canMove()) {
             return;
         }
