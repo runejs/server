@@ -65,6 +65,11 @@ export interface SceneOptions {
      */
     clientRelease?: { id: number; downloadUrl?: string };
     /**
+     * Folders of data/config/npc-spawns the world leaves out: the 2004scape import's unless given (harness-world's
+     * DEFAULT_LEFT_OUT_NPC_SPAWNS). [] spawns everything, as the server does.
+     */
+    leaveOutNpcSpawns?: string[];
+    /**
      * A WAV file for the first player's client to play its music into: the client starts its real MIDI player on
      * Java's software synthesizer, headless, and records what it plays at the pace of the wall clock.
      */
@@ -136,6 +141,7 @@ export class Scene {
     public static async create(options: SceneOptions): Promise<Scene> {
         const harness = await bootHarnessWorld({
             seed: options.seed,
+            leaveOutNpcSpawns: options.leaveOutNpcSpawns,
             dataDir: options.dataDir,
             builtCacheDir: options.builtCacheDir,
             modsDir: options.modsDir,

@@ -1,6 +1,9 @@
+import { readFileSync } from 'fs';
+import { relative, sep } from 'path';
 import type { Direction } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
-import { loadConfigurationFiles } from '@runejs/common/fs';
+import { logger } from '@runejs/common';
+import { getFiles } from '@runejs/common/fs';
 
 export interface NpcSpawnConfiguration {
     npc: string;
@@ -21,6 +24,8 @@ export class NpcSpawn {
      * once stays beaten and the quest can remove it when it is done.
      */
     public respawns: boolean;
+    /** The file the spawn was read from, relative to the spawns' folder (`varrock/blue-moon-inn.json`); none when placed by code. */
+    public source?: string;
     /** Where the game first spawned the NPC, and how far it wandered, before content gave it a new home. */
     public original?: { position: Position; movementRadius: number };
     /**
@@ -57,8 +62,24 @@ export function translateNpcSpawnConfig(config: NpcSpawnConfiguration): NpcSpawn
 export async function loadNpcSpawnConfigurations(path: string): Promise<NpcSpawn[]> {
     const npcSpawns: NpcSpawn[] = [];
 
-    const files = await loadConfigurationFiles<NpcSpawnConfiguration[]>(path);
-    files.forEach(spawns => spawns.forEach(npcSpawn => npcSpawns.push(translateNpcSpawnConfig(npcSpawn))));
+    for await (const file of getFiles(path)) {
+        if (!file.endsWith('.json')) {
+            continue;
+        }
+        let spawns: NpcSpawnConfiguration[];
+        try {
+            spawns = JSON.parse(readFileSync(file, 'utf8'));
+        } catch (error) {
+            logger.error(`Error loading configuration file at ${file}:`, error);
+            continue;
+        }
+        const source = relative(path, file).split(sep).join('/');
+        for (const config of spawns ?? []) {
+            const spawn = translateNpcSpawnConfig(config);
+            spawn.source = source;
+            npcSpawns.push(spawn);
+        }
+    }
 
     return npcSpawns;
 }

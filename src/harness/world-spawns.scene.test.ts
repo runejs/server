@@ -51,7 +51,8 @@ describe("the world's NPCs from 2004scape", () => {
         );
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 71 });
+        // The whole world, as the server spawns it
+        scene = await Scene.create({ seed: 71, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: LUMBRIDGE, skills: { hitpoints: 99, defence: 99 } });
         ({ player, time } = await scene.begin());
     }, 300_000);
