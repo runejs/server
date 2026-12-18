@@ -77,6 +77,12 @@ export const fetchItems = (): Promise<ItemRow[]> => fetchBucket<ItemRow>('infobo
 
 // Dropped once on their own roll, apart from the main table
 const TERTIARY = /^(champion scroll|long bone|curved bone)/i;
+// Drops the wiki gives without a condition that are taken to be a quest stage's (quests we do not run), by the
+// wiki variant and item, each with what its drop_source says
+const QUEST_DROPS: Record<string, string> = {
+    // An always-drop from every scorpion: almost certainly a quest stage's that the wiki does not annotate
+    'scorpion|book page 1': 'its "Book page 1" left out: a quest page',
+};
 // Left out: there are no treasure trails
 const CLUE = /^clue scroll/i;
 
@@ -194,6 +200,7 @@ export const importOsrsDrops = (
         const notInCache = new Set<string>();
         let clues = false;
         let freeOnly = false;
+        const questDrops = new Set<string>();
         let approximate = false;
         let rolls = 1;
         for (const drop of rows.filter(row => row['Dropped from'] === chosen)) {
@@ -206,6 +213,11 @@ export const importOsrsDrops = (
             }
             if (CLUE.test(item)) {
                 clues = true;
+                continue;
+            }
+            const quest = QUEST_DROPS[`${chosen.toLowerCase()}|${item.toLowerCase()}`];
+            if (quest) {
+                questDrops.add(quest);
                 continue;
             }
             const frequency = frequencyOf(drop.Rarity);
@@ -249,6 +261,7 @@ export const importOsrsDrops = (
             ...(approximate ? ['some rates the wiki marks approximate'] : []),
             ...(clues ? ['its clue scrolls left out: there are no treasure trails'] : []),
             ...(freeOnly ? ['its free-to-play-only drops left out: ours is a members world'] : []),
+            ...questDrops,
             ...(notInCache.size ? [`left out, not in the 435 cache: ${[...notInCache].join(', ')}`] : []),
         ].join('; ');
         return { drops, source };
