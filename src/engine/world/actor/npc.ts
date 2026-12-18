@@ -377,6 +377,11 @@ export class Npc extends Actor {
         return this._movementRadius;
     }
 
+    /** How many tiles across the NPC stands, as its cache definition has it: one for most, more for the big ones. */
+    public get size(): number {
+        return npcDefinition(this.id)?.rendering?.boundary || 1;
+    }
+
     public get exists(): boolean {
         return this._exists;
     }

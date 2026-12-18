@@ -287,23 +287,27 @@ describe('an interaction', () => {
             harness.walkTo.mockImplementation(() => undefined);
         });
 
-        it('should keep trying for a while, since they may come closer', async () => {
-            harness.start({ target: { kind: 'actor', actor: other } });
-
-            await harness.advance(5);
-
-            expect(harness.interaction.active).toBe(true);
-            expect(harness.sendMessage).not.toHaveBeenCalled();
-        });
-
-        it('should give up and say so', async () => {
+        it('should give up on the first turn with no route and no step, and say so, as 2004Scape does', async () => {
             const run = harness.start({ target: { kind: 'actor', actor: other } });
 
-            await harness.advance(10);
+            await harness.advance(1);
 
             expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
             expect(harness.sendMessage).toHaveBeenCalledWith("I can't reach that!");
+        });
+
+        it('should look for the nearest tile it can get to before giving up', async () => {
+            harness.start({ target: { kind: 'actor', actor: other } });
+
+            await harness.advance(1);
+
+            expect(harness.walkToReach).toHaveBeenCalledWith(expect.any(Function), expect.any(Number), {
+                x: 3200,
+                y: 3204,
+                width: 1,
+                length: 1,
+            });
         });
     });
 

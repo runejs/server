@@ -1,8 +1,10 @@
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
+import { objectFootprint } from '@engine/world/map/object-footprint';
 import { reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
@@ -96,11 +98,6 @@ type ActiveInteraction = InteractionRequest & {
 };
 
 /**
- * How many ticks an interaction with a moving target may spend not moving and not in reach before it is given up.
- */
-const STALLED_TICKS = 10;
-
-/**
  * How far a route to an object may stray from the player, each way: rsmod's pathfinder, which 2004Scape's engine
  * routes with, searches a 128-tile square around the player, and the client a 104-tile scene. The Magic Guild's door
  * is 53 steps from the far side of its garden fence, 21 tiles out at the farthest.
@@ -132,7 +129,6 @@ export class Interaction {
     private current: ActiveInteraction | null = null;
     private lastMovedTick: number = Number.NEGATIVE_INFINITY;
     private lastRunTick: number = Number.NEGATIVE_INFINITY;
-    private stalledTicks: number = 0;
     private reached: boolean = false;
     /**
      * Where a moving target stood when the route to it was planned; a move since means a new route.
@@ -166,7 +162,6 @@ export class Interaction {
             pursuit: 'route',
             ...request,
         };
-        this.stalledTicks = 0;
         this.reached = false;
         this.plannedFor = null;
         this.lastRunTick = Number.NEGATIVE_INFINITY;
@@ -355,12 +350,6 @@ export class Interaction {
      * when the old one has run out short, and giving up after a while when there is no way there at all.
      */
     private keepWalking(current: ActiveInteraction): void {
-        // Planning happens before this turn's step, so the last step to look at is the previous turn's
-        const movedThisTick = this.lastMovedTick === this.actor.tickQueue.currentTick - 1;
-        if (movedThisTick) {
-            this.stalledTicks = 0;
-        }
-
         const chasing = current.target.kind === 'actor';
         if (current.target.kind === 'actor' && current.pursuit === 'follow') {
             this.followStep(current.target.actor);
@@ -376,25 +365,21 @@ export class Interaction {
         // 2004Scape's engine re-plans a player's chase (isLastOrNoWaypoint): until then the old route is walked on
         if (chasing && this.targetMovedSincePlanned(current.target) && this.actor.walkingQueue.onLastLeg()) {
             this.walkTowards();
-            if (!movedThisTick && !this.actor.walkingQueue.moving() && ++this.stalledTicks >= STALLED_TICKS) {
+        } else if (!this.actor.walkingQueue.moving()) {
+            // The route ran out short of reach. Something that does not move has no better route; a moving target
+            // is planned for again from where it stands now
+            if (!chasing) {
                 this.giveUp();
+                return;
             }
-            return;
+            this.walkTowards();
         }
 
-        // Still on a route: the turn's step is the next of it
-        if (this.actor.walkingQueue.moving()) {
-            return;
-        }
-
-        // The route ran out short. Something that does not move has no better route; a moving target is
-        // re-routed to for a while
-        if (!chasing || ++this.stalledTicks >= STALLED_TICKS) {
+        // Out of reach with no route left and no step to take this turn: the game gives up on the spot, as near as
+        // the actor could get (2004Scape's processInteraction)
+        if (chasing && !this.actor.walkingQueue.moving()) {
             this.giveUp();
-            return;
         }
-
-        this.walkTowards();
     }
 
     private targetMovedSincePlanned(target: InteractionTarget): boolean {
@@ -452,6 +437,16 @@ export class Interaction {
             }
             this.actor.walkingQueue.clear();
             this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius, ignoreDestination: true });
+            if (!this.actor.walkingQueue.moving()) {
+                // No way to them: as near to them as the actor can get
+                const size = isNpc(target.actor) ? (target.actor as Npc).size : 1;
+                this.actor.pathfinding.walkToReach(() => false, searchRadius, {
+                    x: destination.x,
+                    y: destination.y,
+                    width: size,
+                    length: size,
+                });
+            }
             return;
         }
 
@@ -459,9 +454,12 @@ export class Interaction {
         if (target.kind === 'object' && current.distance === 1) {
             // To the nearest tile the object is used from, as the game routes a click on it
             const { object } = target;
+            const footprint = objectFootprint(object);
             this.actor.pathfinding.walkToReach(
                 (x, y) => reachesObject((fromX, fromY) => this.actor.pathfinding.tileFlags(fromX, fromY, object.level), { x, y }, object),
                 Math.max(OBJECT_SEARCH_RADIUS, searchRadius),
+                // Out of reach altogether: as near to it as the actor can get, and "I can't reach that!" there
+                { x: footprint.x, y: footprint.y, width: footprint.width, length: footprint.height },
             );
             return;
         }
