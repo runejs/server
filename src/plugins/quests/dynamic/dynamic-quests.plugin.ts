@@ -288,6 +288,9 @@ const requireFrontier = (request: AdminRequest): FrontierRecord => {
     if (!record) {
         throw new Error(`no frontier ${request.frontier}`);
     }
+    if (service.isParked(record)) {
+        throw new Error(`quest ${record.quest} is not loaded (dropped at a reload); its frontier waits for it to load again`);
+    }
     return record;
 };
 
@@ -513,7 +516,12 @@ const loggedIn = ({ player }: { player: Player }): void => {
 
 /** The game-master and keeper surface, served on the admin channel and wrapped as MCP tools by `runejs-quests`. */
 registerAdminOp('dq_frontiers', request =>
-    service.list({ player: optionalText(request, 'player'), status: optionalText(request, 'status') as FrontierRecord['status'] }),
+    service.list({
+        player: optionalText(request, 'player'),
+        status: optionalText(request, 'status') as FrontierRecord['status'],
+        // Those of quests not loaded now, out of every queue until they are
+        parked: request.parked === true,
+    }),
 );
 registerAdminOp('dq_next', request => {
     const record = service.next(optionalText(request, 'player'));
@@ -652,7 +660,10 @@ const syncQuestItems = (quests: DynamicQuest[], staged: { quest: DynamicQuest; b
     }
 };
 
-/** Refills what the hooks listen for from canon and staged beats, and registers sagas that arrived since boot. */
+/** The quests this plugin has put in the quest map, so it can take back those no longer loaded. */
+const inQuestMap = new Set<string>();
+
+/** Refills what the hooks listen for from canon and staged beats, and puts canon's quests in the quest map. */
 const refreshHooks = (): void => {
     applyHomes();
     const quests = service.quests();
@@ -707,10 +718,16 @@ const refreshHooks = (): void => {
     refill(plantedOptions, options);
     refill(plantedTiles, tiles.values());
 
+    // The quest tab and quest points follow canon: a quest a reload changed is its new self there, one it dropped is
+    // gone from both, as after a restart, and comes back when it loads again.
+    const loaded = new Set(quests.map(quest => quest.id));
+    for (const questId of [...inQuestMap].filter(questId => !loaded.has(questId))) {
+        delete questMap[questId];
+        inQuestMap.delete(questId);
+    }
     for (const quest of quests) {
-        if (!questMap[quest.id]) {
-            questMap[quest.id] = toQuest(quest);
-        }
+        questMap[quest.id] = toQuest(quest);
+        inQuestMap.add(quest.id);
     }
 };
 

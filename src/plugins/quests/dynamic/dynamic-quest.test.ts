@@ -499,7 +499,9 @@ describe('the quest service', () => {
         const loaded = { quest: service.quests()[0], directory: questDirectory, world: emptyWorld() };
         service.reload([loaded]);
         expect(service.frontier(bob.id)?.status).toBe('deferred');
-        service.reload([{ ...loaded, quest: new DynamicQuest({ ...saga, premise: 'A knight has lost two cups.' }, [...loaded.quest.list]) }]);
+        service.reload([
+            { ...loaded, quest: new DynamicQuest({ ...saga, premise: 'A knight has lost two cups.' }, [...loaded.quest.list]) },
+        ]);
         expect(service.frontier(bob.id)?.status).toBe('queued');
 
         // The player moving on wakes their own deferrals in the quest, nobody else's
@@ -573,6 +575,22 @@ describe('the quest service', () => {
         const other = service.stage(bob.id, { ...horseBeat('bob_cup'), items: [{ ...cup, clone: 'rs:test_shard' }] });
         expect(other.errors).toEqual([expect.objectContaining({ where: 'beat.items', message: expect.stringContaining('alice_cup') })]);
         expect(service.stage(carol.id, { ...horseBeat('carol_cup'), items: [cup] }).staged).toBe(true);
+    });
+
+    test("a dropped quest's frontiers leave every queue, and come back when it loads again", () => {
+        const { service, questDirectory } = setup();
+        const loaded = { quest: new DynamicQuest(saga, beats), directory: questDirectory, world: emptyWorld() };
+        const record = service.reached('alice', offerHorse, act1(), 'waiting');
+        service.reload([]);
+        expect(service.next()).toBeNull();
+        expect(service.list({ status: 'queued' })).toEqual([]);
+        expect(service.list({ parked: true }).map(each => each.id)).toEqual([record.id]);
+        expect(service.stage(record.id, horseBeat()).errors[0].message).toContain('is not loaded');
+        expect(() => service.defer(record.id, 'no')).toThrow(/is not loaded/);
+
+        service.reload([loaded]);
+        expect(service.list({ parked: true })).toEqual([]);
+        expect(service.next()?.id).toBe(record.id);
     });
 
     test('a reload drops from canon a quest that no longer loads', () => {
