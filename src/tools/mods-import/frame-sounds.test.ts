@@ -1,4 +1,5 @@
-import { checkedFrameSounds } from './importer';
+import { SequenceDefinition, decodeSequenceFile, encodeSequenceFile } from '@engine/cache/sequence-codec';
+import { checkedFrameSounds, sequenceFileFor } from './importer';
 
 describe("an imported sequence's frame sounds", () => {
     // Source synth 100 is our 100; source 200 is our 150; source 300 is none of ours
@@ -10,5 +11,43 @@ describe("an imported sequence's frame sounds", () => {
         expect(checked.sounds).toEqual([0, (100 << 8) | 0x12, (150 << 8) | 0x34, 0]);
         expect(checked.moved).toEqual([[200, 150]]);
         expect(checked.removed).toEqual([300]);
+    });
+});
+
+describe("an imported sequence's written file", () => {
+    const ID = 4000;
+    // A source sequence of two frames, a sound on each: 100 is ours, 300 is not
+    const source = (): Buffer => {
+        const sequence = new SequenceDefinition();
+        sequence.gameId = ID;
+        sequence.frames = [
+            { length: 4, frame: 65536 * 7 + 1 },
+            { length: 5, frame: 65536 * 7 + 2 },
+        ];
+        sequence.frameSounds = [(100 << 8) | 0x12, (300 << 8) | 0x34];
+        return encodeSequenceFile(sequence, 'newer');
+    };
+    const checkedOf = (raw: Buffer): SequenceDefinition => {
+        const sequence = decodeSequenceFile(ID, raw, 'newer');
+        sequence.frameSounds = checkedFrameSounds(sequence.frameSounds!, id => (id === 100 ? 100 : null)).sounds;
+        return sequence;
+    };
+
+    it('loses the dropped sound, and keeps the rest, where the check changed it', () => {
+        const raw = source();
+        const written = decodeSequenceFile(ID, sequenceFileFor(ID, raw, checkedOf(raw), true), 'newer');
+        expect(written.frameSounds).toEqual([(100 << 8) | 0x12, 0]);
+        expect(written.frames).toEqual(decodeSequenceFile(ID, raw, 'newer').frames);
+    });
+
+    it("is the source's own bytes where the check changed nothing", () => {
+        const raw = source();
+        expect(sequenceFileFor(ID, raw, checkedOf(raw), false)).toBe(raw);
+    });
+
+    it('refuses to re-encode a sequence the codec cannot give back byte for byte', () => {
+        // Bytes past its end the decoder never reads: re-encoding would lose them
+        const raw = Buffer.concat([source(), Buffer.from([0x7f])]);
+        expect(() => sequenceFileFor(ID, raw, checkedOf(raw), true)).toThrow('without loss');
     });
 });
