@@ -632,7 +632,11 @@ export class Pathfinding {
         );
     }
 
+    /**
+     * The instance whose map the actor walks on: its own, NPCs' as well as players', so that an NPC in an instance is
+     * stopped by what that instance has put up.
+     */
     private get instance(): WorldInstance {
-        return isPlayer(this.actor) ? this.actor.instance : activeWorld.globalInstance;
+        return this.actor.instance;
     }
 }
