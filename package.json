@@ -69,7 +69,6 @@
     "dependencies": {
         "@runejs/common": "2.0.2-beta.3",
         "@runejs/filestore": "0.17.0",
-        "@runejs/login-server": "2.1.0",
         "chokidar": "^5.0.0",
         "js-yaml": "^4.1.0",
         "json5": "^2.2.3",

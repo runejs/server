@@ -4,7 +4,7 @@ import { createConnection } from 'net';
 import { logger } from '@runejs/common';
 import { ByteBuffer } from '@runejs/common';
 import { SocketServer } from '@runejs/common/net';
-import { LoginResponseCode } from '@runejs/login-server';
+import { LoginResponseCode } from '@server/login/login-server';
 
 import { Isaac } from '@engine/net/isaac';
 import { activeWorld } from '@engine/world';

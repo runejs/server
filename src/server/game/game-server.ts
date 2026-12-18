@@ -5,7 +5,7 @@ import { logger } from '@runejs/common';
 import { SocketServer, parseServerConfig } from '@runejs/common/net';
 import { Filestore } from '@runejs/filestore';
 
-import { buildCache, referenceTableCrcs } from '@engine/cache/build-cache';
+import { buildCache, dataFileLimit, referenceTableCrcs } from '@engine/cache/build-cache';
 import {
     itemMap,
     songRegistry,
@@ -94,6 +94,7 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         builtCacheDir,
         items: itemMap,
         registry: itemRegistry,
+        maxDataFile: dataFileLimit(serverConfig.minimumClientVersion, serverConfig.minimumClientRelease),
         settings: `mods ${activeMods.map(mod => mod.namespace).join(', ') || '(none)'} and sequenceFormat '${serverConfig.sequenceFormat ?? '435'}'`,
         songs: songRegistry
             .added()
