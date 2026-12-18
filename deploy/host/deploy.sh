@@ -26,6 +26,12 @@ host_config=$(ssh "$RUNEJS_HOST" "cat '$RUNEJS_HOST_DIR/config/server-config.jso
     || { echo "Cannot read config/server-config.json on the host." >&2; exit 1; }
 mkdir -p .cache/mods
 fetched=$(printf '%s' "$host_config" | node dist/tools/mods-remote/cli.js fetch --config - --compile)
+# The host's registries are read-only: a cache build they do not record stops it from starting. Build here as it
+# will, read-only with its mods, sequence format and client minimums, and stop before anything is synced.
+if ! printf '%s' "$host_config" | node dist/tools/host-build-check.js --config - ${RUNEJS_LOCAL_SOUNDBANK:+--soundbank "$RUNEJS_LOCAL_SOUNDBANK"}; then
+    echo "Refusing to deploy: commit the host's builds first (docs/MODS.md#numbering)." >&2
+    exit 1
+fi
 unset host_config
 mod_filters=()
 while IFS= read -r dir; do
