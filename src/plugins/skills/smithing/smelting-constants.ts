@@ -14,7 +14,7 @@ const BRONZE: Bar = {
 
 const BLURITE: Bar = {
     barId: gameId('rs:blurite_bar'),
-    quest: 'theKnightsSword',
+    quest: 'rs:the_knights_sword',
     requiredLevel: 8,
     experience: 8,
     ingredients: [{ itemId: gameId('rs:blurite_ore'), amount: 1 }],
