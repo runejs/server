@@ -27,4 +27,11 @@ describe('a projectile flight', () => {
         expect(flightCycles(spellProfile('rs:crumble_undead'), 2)).toBe(56);
         expect(spellProfile('rs:ice_barrage')).toBe(SPELL);
     });
+
+    it('flies Tele Block the same 85 cycles at any distance, as five live casts at one, five and six tiles did', () => {
+        for (const distance of [1, 5, 6, 10]) {
+            expect(flightCycles(spellProfile('rs:tele_block'), distance)).toBe(85);
+        }
+        expect(flightTicks(85)).toBe(2);
+    });
 });

@@ -34,6 +34,14 @@
             "plain_staff"
         ],
         "equipment_data": {
+            "weapon_info": {
+                "animations": {
+                    "attack": {
+                        "crush": 414
+                    },
+                    "block": 415
+                }
+            },
             "requirements": {
                 "skills": {
                     "attack": 30,
@@ -109,6 +117,14 @@
             "plain_staff"
         ],
         "equipment_data": {
+            "weapon_info": {
+                "animations": {
+                    "attack": {
+                        "crush": 414
+                    },
+                    "block": 415
+                }
+            },
             "offensive_bonuses": {
                 "speed": 5,
                 "stab": 0,
