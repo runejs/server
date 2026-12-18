@@ -48,6 +48,11 @@ export interface CombatModifierAction {
     attacker: Actor;
     defender: Actor;
     multipliers: number[];
+    /**
+     * The swing lands whatever the defender rolls and whatever protects them (Verac's set): set by a hook at the
+     * accuracy stage, and seen by the later stages of the same swing, so a protection prayer leaves it alone.
+     */
+    throughDefence?: boolean;
 }
 
 const combatModifierActionPipe = async (action: CombatModifierAction): Promise<void> => {

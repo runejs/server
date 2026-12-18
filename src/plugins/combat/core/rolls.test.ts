@@ -42,3 +42,37 @@ describe('a successful swing', () => {
         expect(rolled).toEqual([[10, 10]]);
     });
 });
+
+describe('a swing a hook sends through defence', () => {
+    beforeEach(() => {
+        rolled.length = 0;
+    });
+
+    it('lands without the two sides being rolled, and the later stages are told', async () => {
+        const stages: [string, boolean | undefined][] = [];
+        // Verac's, at the accuracy stage; the later stages only look
+        const verac = {
+            ...npc,
+            actionPipeline: {
+                call: async (_name: string, action: { stage: string; throughDefence?: boolean; multipliers: number[] }) => {
+                    if (action.stage === 'accuracy') {
+                        action.throughDefence = true;
+                        // A protection prayer's nothing, which must not matter
+                        action.multipliers.push(0);
+                    }
+                    stages.push([action.stage, action.throughDefence]);
+                },
+            },
+        } as unknown as Actor;
+        const hit = await resolveSwing(verac, npc, { attackRoll: 100, maxHit: 20, attackType: 'crush' }, 'melee');
+        expect(hit.accurate).toBe(true);
+        // Only the damage was rolled
+        expect(rolled).toEqual([[0, 20]]);
+        expect(stages).toEqual([
+            ['accuracy', true],
+            ['defence', true],
+            ['maxHit', true],
+            ['damage', true],
+        ]);
+    });
+});
