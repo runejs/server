@@ -1093,6 +1093,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 125,
+            "strength": 116,
+            "defence": 120,
+            "ranged": 120,
+            "magic": 125
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 140,
+            "slash": 90,
+            "crush": 90,
+            "magic": 80
+        },
+        "animations": {
+            "defend": 2983,
+            "death": 2987
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2985,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2986,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2989,
+                    "attack_range": 8,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "impact": 502,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:skeletal_wyvern:3069": {
@@ -1107,6 +1178,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 125,
+            "strength": 116,
+            "defence": 120,
+            "ranged": 120,
+            "magic": 125
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 140,
+            "slash": 90,
+            "crush": 90,
+            "magic": 80
+        },
+        "animations": {
+            "defend": 2983,
+            "death": 2987
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2985,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2986,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2989,
+                    "attack_range": 8,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "impact": 502,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:skeletal_wyvern:3070": {
@@ -1121,6 +1263,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 125,
+            "strength": 116,
+            "defence": 120,
+            "ranged": 120,
+            "magic": 125
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 140,
+            "slash": 90,
+            "crush": 90,
+            "magic": 80
+        },
+        "animations": {
+            "defend": 2983,
+            "death": 2987
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2985,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2986,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2989,
+                    "attack_range": 8,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "impact": 502,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:skeletal_wyvern:3071": {
@@ -1135,6 +1348,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 125,
+            "strength": 116,
+            "defence": 120,
+            "ranged": 120,
+            "magic": 125
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 140,
+            "slash": 90,
+            "crush": 90,
+            "magic": 80
+        },
+        "animations": {
+            "defend": 2983,
+            "death": 2987
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2985,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2986,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2989,
+                    "attack_range": 8,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "impact": 502,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:ice_giant:3072": {
@@ -1149,7 +1433,48 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[32999, 32993], [33112, 29908], [33228, 33094], [33088, 33081]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 70,
+            "attack": 40,
+            "strength": 40,
+            "defence": 40
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 29,
+            "strength": 31
+        },
+        "defensive_stats": {
+            "slash": 3,
+            "crush": 2
+        },
+        "animations": {
+            "attack": 128,
+            "defend": 129,
+            "death": 131
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "max_range": 7,
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 448,
+                "defend": 451,
+                "death": 450
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:ice_warrior:3073": {
         "cache": {
@@ -3603,7 +3928,63 @@
                 "walk": 3145
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 14,
+        "skills": {
+            "hitpoints": 250,
+            "attack": 270,
+            "strength": 270,
+            "defence": 270,
+            "ranged": 270,
+            "magic": 270
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 70,
+            "slash": 70,
+            "crush": 70,
+            "magic": 70
+        },
+        "animations": {},
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3149,
+                    "attack_range": 10,
+                    "projectile": {
+                        "launch": 556,
+                        "travel": 557,
+                        "profile": {
+                            "start_height": 80,
+                            "end_height": 32,
+                            "delay": 40,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 320
+                        }
+                    },
+                    "impact": 558,
+                    "impact_height": 128,
+                    "weight": 1,
+                    "max_hit": 28
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
+        },
+        "block_walk": "none"
     },
     "rs:killerwatt": {
         "cache": {
@@ -3944,7 +4325,45 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43055, 32858]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 16,
+            "attack": 8,
+            "strength": 8,
+            "defence": 6
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 5,
+            "strength": 7
+        },
+        "defensive_stats": {
+            "magic": 5
+        },
+        "animations": {
+            "attack": 99,
+            "defend": 100,
+            "death": 102
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "max_range": 15,
+            "sounds": {
+                "attack": 2497,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:drunken_man": {
         "cache": {
@@ -4031,7 +4450,44 @@
             },
             "options": ["Talk-to", "Attack", "Pickpocket", null, null],
             "colours": [[25238, 33300], [8741, 231], [43072, 4550], [6798, 5045]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 7
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "stab": -21,
+            "slash": -21,
+            "crush": -21,
+            "magic": -21,
+            "ranged": -21
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 7,
+            "sounds": {
+                "attack": 2566,
+                "defend": 506,
+                "death": 505
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:woman:3227": {
         "cache": {
@@ -4049,7 +4505,44 @@
             },
             "options": ["Talk-to", "Attack", "Pickpocket", null, null],
             "colours": [[8741, 7269], [6798, 7869], [23077, 792], [25238, 792], [17294, 792], [15252, 792]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 7
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "stab": -21,
+            "slash": -21,
+            "crush": -21,
+            "magic": -21,
+            "ranged": -21
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 7,
+            "sounds": {
+                "attack": 2566,
+                "defend": 506,
+                "death": 505
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:guard:3228": {
         "cache": {
@@ -4066,7 +4559,47 @@
             },
             "options": [null, "Attack", "Pickpocket", null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 19,
+            "strength": 18,
+            "defence": 14
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 25,
+            "crush": 19,
+            "magic": -4,
+            "ranged": 20
+        },
+        "animations": {
+            "attack": 412,
+            "defend": 404,
+            "death": 836
+        },
+        "combat": {
+            "sounds": {
+                "defend": 1979,
+                "attack": 2549
+            },
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:guard:3229": {
         "cache": {
@@ -4083,7 +4616,56 @@
             },
             "options": [null, "Attack", "Pickpocket", null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 15,
+            "strength": 15,
+            "defence": 16,
+            "ranged": 15
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 6,
+            "strength": 10,
+            "ranged": 6,
+            "ranged_strength": 10
+        },
+        "defensive_stats": {
+            "stab": 13,
+            "slash": 17,
+            "crush": 14,
+            "magic": -4,
+            "ranged": 15
+        },
+        "animations": {
+            "attack": 426,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "sounds": {
+                "defend": 1979,
+                "attack": 2549
+            },
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "projectile": {
+                "launch": 19,
+                "travel": 10
+            },
+            "ammunition": "rs:bronze_arrow"
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:guard:3230": {
         "cache": {
@@ -4117,7 +4699,56 @@
             },
             "options": [null, "Attack", "Pickpocket", null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 15,
+            "strength": 15,
+            "defence": 16,
+            "ranged": 15
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 6,
+            "strength": 10,
+            "ranged": 6,
+            "ranged_strength": 10
+        },
+        "defensive_stats": {
+            "stab": 13,
+            "slash": 17,
+            "crush": 14,
+            "magic": -4,
+            "ranged": 15
+        },
+        "animations": {
+            "attack": 426,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "sounds": {
+                "defend": 1979,
+                "attack": 2549
+            },
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "projectile": {
+                "launch": 19,
+                "travel": 10
+            },
+            "ammunition": "rs:bronze_arrow"
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:guard:3232": {
         "cache": {
@@ -4134,7 +4765,56 @@
             },
             "options": [null, "Attack", "Pickpocket", null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 15,
+            "strength": 15,
+            "defence": 16,
+            "ranged": 15
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 6,
+            "strength": 10,
+            "ranged": 6,
+            "ranged_strength": 10
+        },
+        "defensive_stats": {
+            "stab": 13,
+            "slash": 17,
+            "crush": 14,
+            "magic": -4,
+            "ranged": 15
+        },
+        "animations": {
+            "attack": 426,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "sounds": {
+                "defend": 1979,
+                "attack": 2549
+            },
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "projectile": {
+                "launch": 19,
+                "travel": 10
+            },
+            "ammunition": "rs:bronze_arrow"
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:guard:3233": {
         "cache": {
@@ -4151,7 +4831,56 @@
             },
             "options": [null, "Attack", "Pickpocket", null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 15,
+            "strength": 15,
+            "defence": 16,
+            "ranged": 15
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 6,
+            "strength": 10,
+            "ranged": 6,
+            "ranged_strength": 10
+        },
+        "defensive_stats": {
+            "stab": 13,
+            "slash": 17,
+            "crush": 14,
+            "magic": -4,
+            "ranged": 15
+        },
+        "animations": {
+            "attack": 426,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "sounds": {
+                "defend": 1979,
+                "attack": 2549
+            },
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "projectile": {
+                "launch": 19,
+                "travel": 10
+            },
+            "ammunition": "rs:bronze_arrow"
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:gardener:3234": {
         "cache": {
@@ -4444,6 +5173,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 262], [8741, 262], [6798, 103]]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 20,
+            "strength": 10,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 25
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:water_strike",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 5
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 716,
+                    "spell": "rs:confuse",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 5
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:dark_wizard:3243": {
@@ -4460,6 +5246,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 262], [8741, 262], [6798, 103]]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 20,
+            "strength": 10,
+            "defence": 15,
+            "ranged": 1,
+            "magic": 25
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:water_strike",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 5
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 716,
+                    "spell": "rs:confuse",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 5
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:dark_wizard:3244": {
@@ -4476,6 +5319,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 262], [8741, 262], [6798, 10508]]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 15,
+            "attack": 5,
+            "strength": 5,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 10
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:water_strike",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 5
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 716,
+                    "spell": "rs:confuse",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 5
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:dark_wizard:3245": {
@@ -4492,6 +5392,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 262], [8741, 262], [6798, 10508]]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 15,
+            "attack": 5,
+            "strength": 5,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 10
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:water_strike",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 5
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 716,
+                    "spell": "rs:confuse",
+                    "attack_range": 8,
+                    "weight": 1,
+                    "max_hit": 5
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:barbarian:3246": {
@@ -4810,7 +5767,49 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[14238, 14883], [41, 5289], [12500, 5305], [0, 15250], [2974, 2718], [8086, 8598]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 5
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -21,
+            "strength": -15,
+            "magic": 0,
+            "magic_strength": 0,
+            "ranged": 0,
+            "ranged_strength": 0
+        },
+        "defensive_stats": {
+            "stab": -15,
+            "slash": -15,
+            "crush": -15,
+            "magic": -15,
+            "ranged": -15
+        },
+        "animations": {
+            "attack": [310, 309],
+            "defend": 312,
+            "death": 313
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 469,
+                "defend": 472,
+                "death": 471
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:goblin:3265": {
         "cache": {
@@ -4823,7 +5822,49 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[14238, 14878], [41, 5285], [12500, 5305], [0, 15248], [2974, 2842], [8086, 8598]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 5
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -21,
+            "strength": -15,
+            "magic": 0,
+            "magic_strength": 0,
+            "ranged": 0,
+            "ranged_strength": 0
+        },
+        "defensive_stats": {
+            "stab": -15,
+            "slash": -15,
+            "crush": -15,
+            "magic": -15,
+            "ranged": -15
+        },
+        "animations": {
+            "attack": [310, 309],
+            "defend": 312,
+            "death": 313
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 469,
+                "defend": 472,
+                "death": 471
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:goblin:3266": {
         "cache": {
@@ -4836,7 +5877,49 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[14238, 14883], [41, 7335], [12500, 5305], [0, 15248], [2974, 3862], [8086, 8598]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 5
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -21,
+            "strength": -15,
+            "magic": 0,
+            "magic_strength": 0,
+            "ranged": 0,
+            "ranged_strength": 0
+        },
+        "defensive_stats": {
+            "stab": -15,
+            "slash": -15,
+            "crush": -15,
+            "magic": -15,
+            "ranged": -15
+        },
+        "animations": {
+            "attack": [310, 309],
+            "defend": 312,
+            "death": 313
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 469,
+                "defend": 472,
+                "death": 471
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:goblin:3267": {
         "cache": {
@@ -4849,7 +5932,49 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[14238, 17052], [41, 7335], [12500, 6331], [0, 15248], [2974, 3740], [8086, 8598]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 5
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -21,
+            "strength": -15,
+            "magic": 0,
+            "magic_strength": 0,
+            "ranged": 0,
+            "ranged_strength": 0
+        },
+        "defensive_stats": {
+            "stab": -15,
+            "slash": -15,
+            "crush": -15,
+            "magic": -15,
+            "ranged": -15
+        },
+        "animations": {
+            "attack": [310, 309],
+            "defend": 312,
+            "death": 313
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 469,
+                "defend": 472,
+                "death": 471
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:dwarf:3268": {
         "cache": {
@@ -4918,7 +6043,45 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[61, 21543]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 16,
+            "attack": 8,
+            "strength": 8,
+            "defence": 6
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 5,
+            "strength": 7
+        },
+        "defensive_stats": {
+            "magic": 5
+        },
+        "animations": {
+            "attack": 99,
+            "defend": 100,
+            "death": 102
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "max_range": 15,
+            "sounds": {
+                "attack": 2497,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:dwarf:3273": {
         "cache": {
@@ -5344,7 +6507,52 @@
             "scale_x": 142,
             "scale_y": 142,
             "ambient": 5
-        }
+        },
+        "killable": true,
+        "respawn_time": 70,
+        "skills": {
+            "hitpoints": 17,
+            "attack": 24,
+            "strength": 24,
+            "defence": 24
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 15,
+            "strength": 14
+        },
+        "defensive_stats": {
+            "stab": 9,
+            "slash": 11,
+            "crush": -2,
+            "magic": 1,
+            "ranged": 4
+        },
+        "animations": {
+            "attack": 260,
+            "defend": 261,
+            "death": 263
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "max_range": 11,
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 776,
+                "defend": 779,
+                "death": 777
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:witch:3292": {
         "cache": {

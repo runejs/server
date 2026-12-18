@@ -200,6 +200,76 @@
                     "amount": 1
                 }
             ]
+        },
+        "rs:metal_dragon_base": {
+            "extends": "rs:dragon_base",
+            "respawn_time": 30,
+            "defensive_stats": {
+                "stab": 0,
+                "slash": 70,
+                "crush": 70,
+                "magic": 30,
+                "ranged": 0
+            },
+            "combat": {
+                "aggressive": true,
+                "aggression_radius": 8,
+                "dragonfire": {
+                    "chance": 0.25,
+                    "range": 8,
+                    "far_breath": {
+                        "animation": 81,
+                        "launch": 1,
+                        "travel": 54,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 32,
+                            "length": -15,
+                            "offset": 127,
+                            "step": 10
+                        }
+                    }
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones_dragon",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ]
+        },
+        "rs:bronze_dragon_base": {
+            "extends": "rs:metal_dragon_base",
+            "skills": {
+                "hitpoints": 122,
+                "attack": 112,
+                "strength": 112,
+                "defence": 112,
+                "magic": 100
+            }
+        },
+        "rs:iron_dragon_base": {
+            "extends": "rs:metal_dragon_base",
+            "skills": {
+                "hitpoints": 165,
+                "attack": 165,
+                "strength": 165,
+                "defence": 165,
+                "magic": 100
+            }
+        },
+        "rs:steel_dragon_base": {
+            "extends": "rs:metal_dragon_base",
+            "skills": {
+                "hitpoints": 210,
+                "attack": 215,
+                "strength": 215,
+                "defence": 215,
+                "magic": 100
+            }
         }
     },
     "rs:green_dragon": {

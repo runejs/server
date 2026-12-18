@@ -1806,7 +1806,49 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[68, 43076], [9152, 8125], [5231, 7386]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 140,
+        "skills": {
+            "hitpoints": 24,
+            "attack": 17,
+            "strength": 17,
+            "defence": 17
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": -5,
+            "ranged": 5
+        },
+        "animations": {
+            "attack": 260,
+            "defend": 261,
+            "death": 263
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 7,
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 776,
+                "defend": 779,
+                "death": 777
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:guard_dog:3582": {
         "cache": {
@@ -1819,7 +1861,43 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[45, 5272], [16, 5392], [8, 3594], [9137, 5272]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 49,
+            "attack": 35,
+            "strength": 36,
+            "defence": 37
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {},
+        "animations": {
+            "attack": 75,
+            "defend": 76,
+            "death": 78
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 5,
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 909,
+                "defend": 912,
+                "death": 911
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:hobgoblin:3583": {
         "cache": {
@@ -1940,7 +2018,43 @@
                 "walk": 157
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 178,
+        "skills": {
+            "hitpoints": 116,
+            "attack": 105,
+            "strength": 104,
+            "defence": 102
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {},
+        "animations": {
+            "attack": 158,
+            "defend": 159,
+            "death": 161
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "max_range": 5,
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 488,
+                "defend": 487,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:ogre:3587": {
         "cache": {
@@ -2061,6 +2175,7 @@
         }
     },
     "rs:steel_dragon:3590": {
+        "extends": "rs:steel_dragon_base",
         "cache": {
             "name": "Steel dragon",
             "models": [14295, 14299, 14301, 14303],
@@ -2103,6 +2218,67 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 120,
+            "strength": 180,
+            "defence": 90,
+            "ranged": 180,
+            "magic": 90
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2629,
+            "death": 2630
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2633,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 443,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 32,
+                            "step": 8
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 19
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2628,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 19
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:demon:3593": {
@@ -4872,6 +5048,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43072, 4550], [43059, 4537]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 18,
+            "attack": 0,
+            "strength": 0,
+            "defence": 25,
+            "ranged": 0,
+            "magic": 46
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:torcher:3753": {
@@ -4886,6 +5119,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43072, 4550], [43059, 4537]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 18,
+            "attack": 0,
+            "strength": 0,
+            "defence": 25,
+            "ranged": 0,
+            "magic": 46
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:torcher:3754": {
@@ -4900,6 +5190,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43072, 41397], [43059, 43437]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 30,
+            "attack": 0,
+            "strength": 0,
+            "defence": 41,
+            "ranged": 0,
+            "magic": 66
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:torcher:3755": {
@@ -4914,6 +5261,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43072, 41397], [43059, 43437]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 30,
+            "attack": 0,
+            "strength": 0,
+            "defence": 41,
+            "ranged": 0,
+            "magic": 66
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:torcher:3756": {
@@ -5009,6 +5413,61 @@
                 "walk": 3919
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 27,
+            "attack": 0,
+            "strength": 0,
+            "defence": 17,
+            "ranged": 46,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:defiler:3763": {
@@ -5022,6 +5481,61 @@
                 "walk": 3919
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 27,
+            "attack": 0,
+            "strength": 0,
+            "defence": 17,
+            "ranged": 46,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:defiler:3764": {
@@ -5036,6 +5550,61 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[49189, 54558], [47275, 54695], [5557, 7236], [5547, 6327], [117, 9152]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 0,
+            "strength": 0,
+            "defence": 29,
+            "ranged": 66,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:defiler:3765": {
@@ -5050,6 +5619,61 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[49189, 54558], [47275, 54695], [5557, 7236], [5547, 6327], [117, 9152]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 0,
+            "strength": 0,
+            "defence": 29,
+            "ranged": 66,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:defiler:3766": {
@@ -5064,6 +5688,61 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[49189, 2479], [47275, 1820], [117, 10584]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 62,
+            "attack": 0,
+            "strength": 0,
+            "defence": 41,
+            "ranged": 85,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:defiler:3767": {
@@ -5078,6 +5757,61 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[49189, 2479], [47275, 1820], [117, 10584]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 62,
+            "attack": 0,
+            "strength": 0,
+            "defence": 41,
+            "ranged": 85,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:defiler:3768": {
@@ -5811,6 +6545,56 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[22422, 6942]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 3,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 5,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": -30,
+            "slash": -30,
+            "crush": -30,
+            "magic": -30
+        },
+        "animations": {},
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3968,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 500,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 37,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 0,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:lieutenant_schepbur": {
@@ -8588,6 +9372,67 @@
             "scale_y": 71,
             "ambient": 10,
             "render_priority": true
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 170,
+            "strength": 90,
+            "defence": 160,
+            "ranged": 130,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4038,
+            "death": 4039
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 4041,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 676,
+                        "profile": {
+                            "start_height": 23,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 15,
+                            "length": -10,
+                            "offset": 11,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 14
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 4040,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 14
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:hangman_game": {
