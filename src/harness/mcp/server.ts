@@ -268,10 +268,17 @@ export const createHarnessServer = (): McpServer => {
     server.registerTool(
         'admin_spawn_npc',
         {
-            description: 'Admin. Spawn an NPC by key or game id at a tile on the live server.',
-            inputSchema: { npc: z.union([z.string(), z.number().int()]), at: position, face: z.string().optional() },
+            description:
+                "Admin. Spawn an NPC by key or game id at a tile on the live server. Give instance (an admin_instance_create id) to spawn it in that private copy only, as a test should. A tile the NPC can't stand on for its size (a tree, a rock, water) is refused unless force.",
+            inputSchema: {
+                npc: z.union([z.string(), z.number().int()]),
+                at: position,
+                face: z.string().optional(),
+                instance: z.string().optional(),
+                force: z.boolean().optional(),
+            },
         },
-        async ({ npc, at, face }) => json(await session.admin.spawnNpc(npc, at, face)),
+        async ({ npc, at, face, instance, force }) => json(await session.admin.spawnNpc(npc, at, face, { instance, force })),
     );
 
     server.registerTool(
@@ -313,10 +320,49 @@ export const createHarnessServer = (): McpServer => {
     server.registerTool(
         'admin_teleport',
         {
-            description: 'Admin. Teleport a player to a tile; defaults to the harness player.',
-            inputSchema: { username: z.string().optional(), at: position },
+            description:
+                "Admin. Teleport a player to a tile; defaults to the harness player. With instance, within the player's own private instance (it stays open); without, a player in one leaves it.",
+            inputSchema: { username: z.string().optional(), at: position, instance: z.string().optional() },
         },
-        async ({ username, at }) => json(await session.admin.teleport(username ?? session.liveUsername, at)),
+        async ({ username, at, instance }) => json(await session.admin.teleport(username ?? session.liveUsername, at, instance)),
+    );
+
+    server.registerTool(
+        'admin_instance_create',
+        {
+            description:
+                'Admin. Open a private copy of the map around a tile for a player (defaults to the harness player) and put them in it there: a separate instance for a live test, so nothing it spawns leaks into the shared world. chunks: how many 8-tile chunks it reaches past the middle one (default 1, a 24-tile square), or width/height in tiles. Returns the instance id for admin_spawn_npc and admin_teleport. It closes when the player walks or teleports out, dies or logs out, or on admin_instance_close.',
+            inputSchema: {
+                username: z.string().optional(),
+                around: position,
+                chunks: z.number().int().min(0).optional(),
+                width: z.number().int().min(1).optional(),
+                height: z.number().int().min(1).optional(),
+            },
+        },
+        async ({ username, around, chunks, width, height }) =>
+            json(
+                await session.admin.instanceCreate(username ?? session.liveUsername, around, {
+                    ...(chunks === undefined ? {} : { chunks }),
+                    ...(width === undefined ? {} : { width }),
+                    ...(height === undefined ? {} : { height }),
+                }),
+            ),
+    );
+
+    server.registerTool(
+        'admin_instance_close',
+        {
+            description: 'Admin. Close a private instance: its owner goes back where they stood when it opened, and its NPCs go.',
+            inputSchema: { id: z.string() },
+        },
+        async ({ id }) => json(await session.admin.instanceClose(id)),
+    );
+
+    server.registerTool(
+        'admin_instance_list',
+        { description: 'Admin. The private instances open on the live server, with their owners.', inputSchema: {} },
+        async () => json(await session.admin.instanceList()),
     );
 
     server.registerTool(
