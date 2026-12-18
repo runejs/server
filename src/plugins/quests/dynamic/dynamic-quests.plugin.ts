@@ -25,8 +25,8 @@ import { endFight, onBossWon } from './fights';
 import { renderJournal } from './journal';
 import { observationOf } from './listen';
 import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe';
-import { type FrontierSink, playerActor, runTrigger } from './play';
-import { configCatalog, loadDynamicQuests } from './registry';
+import { type FrontierSink, beatFor, playerActor, runTrigger } from './play';
+import { configCatalog, loadDynamicQuests, readDynamicQuests } from './registry';
 import { owedSwaps } from './replaced-items';
 import { conditionHolds } from './rules';
 import { type Beat, type Home, type Trigger, isOwnItem } from './schema';
@@ -72,7 +72,7 @@ const service = new QuestService(loadDynamicQuests(), stagingRoot(), configCatal
     },
     answered: record => hail(record),
     // Read at the time of a change, long after this module has loaded.
-    canonChanged: () => refreshHooks(),
+    playChanged: () => refreshHooks(),
 });
 
 /** Tells a waiting player that the cast member has thought of an answer. */
@@ -109,7 +109,7 @@ const frontierSink: FrontierSink = {
 
 /**
  * What the hooks listen for. The hooks hold these arrays and read them on every action, so refilling them in place
- * (`refreshHooks`, on every merge, supersede, plant and reload) changes what the server answers without a restart:
+ * (`refreshHooks`, whenever the service says what can play changed: a stage, reject, merge, supersede, plant, reload) changes what the server answers without a restart:
  * a cast member a new saga brings, an item a new beat names, an object a game master planted.
  */
 const castKeys: string[] = [];
@@ -145,20 +145,28 @@ const standing = (player: Player, quest: DynamicQuest): number => {
     return state.act > 0 ? 0 : 1;
 };
 
-/** Plays the first quest that has a beat for this, or the first quest's answer (idle line or frontier) when none has. */
+/**
+ * Plays the first quest that has a beat for this as the player stands now (its act and conditions). When none has,
+ * one quest answers with its idle line or a frontier: the one whose own item was used, else the first.
+ */
 const answer = async (player: Player, npcKey: string, build: (role: string) => Trigger, npc: Npc | null) => {
     const casting = questsCasting(player, npcKey);
     for (const { quest, role } of casting) {
         const trigger = build(role);
-        const state = questState(player, quest.id);
-        if (quest.triggerBeat(state.act, trigger, () => true)) {
+        if (beatFor(quest, player, npc, trigger)) {
             await runTrigger(quest, player, npc, trigger, frontierSink);
             return;
         }
     }
 
-    if (casting.length > 0) {
-        await runTrigger(casting[0].quest, player, npc, build(casting[0].role), frontierSink);
+    // Nothing answers: the frontier is the quest's whose own item this is, else the one that matters most now
+    const owner = casting.find(({ quest, role }) => {
+        const trigger = build(role);
+        return 'use' in trigger && trigger.use.startsWith(`${quest.id}/`);
+    });
+    const asked = owner ?? casting[0];
+    if (asked) {
+        await runTrigger(asked.quest, player, npc, build(asked.role), frontierSink);
     }
 };
 
@@ -192,7 +200,7 @@ const defeat: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
     if (casting.length === 0) {
         return;
     }
-    const answered = casting.some(({ quest, role }) => quest.triggerBeat(questState(killer, quest.id).act, { defeat: role }, () => true));
+    const answered = casting.some(({ quest, role }) => beatFor(quest, killer, npc, { defeat: role }));
     if (!turned && !answered) {
         return;
     }
@@ -216,7 +224,7 @@ onBossWon(async (player, party, speaker) => {
 const search: objectInteractionActionHandler = async ({ player, object, position, option }) => {
     const trigger: Trigger = { object: object.objectId, at: { x: position.x, y: position.y, level: position.level }, option };
     const quests = service.quests().map(quest => service.questFor(player.username, quest.id));
-    const planted = quests.find(quest => quest.triggerBeat(questState(player, quest.id).act, trigger, () => true));
+    const planted = quests.find(quest => beatFor(quest, player, null, trigger));
     await runTrigger(planted ?? quests[0], player, null, trigger, frontierSink);
 };
 
@@ -512,8 +520,6 @@ registerAdminOp('dq_staged', () => service.staged());
 registerAdminOp('dq_merge', request => ({ errors: service.merge(text(request, 'quest'), text(request, 'player'), text(request, 'beat')) }));
 registerAdminOp('dq_reject', request => {
     service.reject(text(request, 'quest'), text(request, 'player'), text(request, 'beat'), text(request, 'reason'));
-    // Items only the rejected beat brought in stop existing.
-    refreshHooks();
     return { rejected: request.beat };
 });
 /**
@@ -585,7 +591,9 @@ registerAdminOp('dq_reload', () => {
     questItems.ledger.reload();
     reloadBosses();
     bossSummaries = null;
-    return { reloaded: service.reload(loadDynamicQuests()) };
+    const read = readDynamicQuests();
+    // What did not load says why: a quest dropped from canon is one of these, or its folder is gone
+    return { ...service.reload(read.quests), unloaded: read.unloaded };
 });
 
 /**
@@ -593,18 +601,25 @@ registerAdminOp('dq_reload', () => {
  * permanent id, every one a staged beat brings in with a provisional id until it is merged, and none that no saga or
  * staged beat declares any more (a rejected draft's).
  */
-const syncQuestItems = (quests: DynamicQuest[], staged: { quest: DynamicQuest; beat: Beat }[]): void => {
-    const wanted = new Map<string, { quest: DynamicQuest; declaration: ReturnType<DynamicQuest['itemDeclaration']>; canon: boolean }>();
+const syncQuestItems = (quests: DynamicQuest[], staged: { quest: DynamicQuest; beat: Beat; player: string }[]): void => {
+    const wanted = new Map<
+        string,
+        { quest: DynamicQuest; declaration: ReturnType<DynamicQuest['itemDeclaration']>; canon: boolean; players: Set<string> }
+    >();
     for (const quest of quests) {
         for (const item of quest.items().filter(isOwnItem)) {
-            wanted.set(quest.ownItemKey(item.id), { quest, declaration: quest.itemDeclaration(item), canon: true });
+            wanted.set(quest.ownItemKey(item.id), { quest, declaration: quest.itemDeclaration(item), canon: true, players: new Set() });
         }
     }
-    for (const { quest, beat } of staged) {
+    // A staged item is for the players whose staged beats bring it in (staging refuses one declared differently)
+    for (const { quest, beat, player } of staged) {
         for (const item of beat.items ?? []) {
             const key = quest.ownItemKey(item.id);
-            if (!wanted.has(key)) {
-                wanted.set(key, { quest, declaration: quest.itemDeclaration(item), canon: false });
+            const known = wanted.get(key);
+            if (!known) {
+                wanted.set(key, { quest, declaration: quest.itemDeclaration(item), canon: false, players: new Set([player]) });
+            } else if (!known.canon) {
+                known.players.add(player);
             }
         }
     }
@@ -612,10 +627,12 @@ const syncQuestItems = (quests: DynamicQuest[], staged: { quest: DynamicQuest; b
     // nothing more can.
     let pending = [...wanted.values()];
     while (pending.length > 0) {
-        const left = pending.filter(({ declaration, canon }) => questItems.declare(declaration, canon).problems.length > 0);
+        const left = pending.filter(
+            ({ declaration, canon, players }) => questItems.declare(declaration, canon, players).problems.length > 0,
+        );
         if (left.length === pending.length) {
-            for (const { quest, declaration, canon } of left) {
-                const problems = questItems.declare(declaration, canon).problems;
+            for (const { quest, declaration, canon, players } of left) {
+                const problems = questItems.declare(declaration, canon, players).problems;
                 logger.warn(`[dynamic quests] ${quest.id}: ${declaration.key} does not exist: ${problems.join('; ')}`);
             }
             break;
@@ -645,7 +662,9 @@ const refreshHooks = (): void => {
     refill(castKeys, new Set(quests.flatMap(quest => quest.saga.cast.map(member => member.npc))));
     syncQuestItems(
         quests,
-        service.staged().flatMap(file => (byId.get(file.quest) ? [{ quest: byId.get(file.quest)!, beat: file.beat }] : [])),
+        service
+            .staged()
+            .flatMap(file => (byId.get(file.quest) ? [{ quest: byId.get(file.quest)!, beat: file.beat, player: file.player }] : [])),
     );
 
     const items = new Set<number>();
@@ -667,6 +686,14 @@ const refreshHooks = (): void => {
             objects.add(entry.on.object);
             options.add(entry.on.option.toLowerCase());
             tiles.set(`${at.x},${at.y},${at.level}`, at);
+        }
+    }
+    // A quest's own items, canon or staged, are heard when used on a cast member whether or not a beat answers them
+    // yet: using one reaches a frontier, so a game master can write what it does.
+    for (const key of questItems.keys()) {
+        const id = findItem(key)?.gameId;
+        if (id !== undefined) {
+            items.add(id);
         }
     }
     refill(usedItemIds, items);

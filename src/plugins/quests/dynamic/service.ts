@@ -36,6 +36,8 @@ export interface FrontierRecord {
     status: FrontierStatus;
     createdAt: number;
     claimedAt?: number;
+    /** When a game master gave it back; it is queued again `DEFER_RETRY_MS` later. */
+    deferredAt?: number;
     beat?: string;
     /** For a ruling: the player whose staged beat answers it. */
     stagedBy?: string;
@@ -77,13 +79,21 @@ export interface QuestServiceHooks {
     conditionsFor?(player: string, quest: DynamicQuest): ((condition: Condition) => boolean) | null;
     /** A beat was staged for a frontier the player was waiting at. */
     answered?(record: FrontierRecord, beat: Beat): void;
-    /** What can play changed: a merge, a supersede, a plant or a reload. The plugin refreshes its hooks. */
-    canonChanged?(): void;
+    /**
+     * What can play changed: a beat staged, rejected, merged, superseded or planted, an item or a world changed, or a
+     * reload. The plugin refreshes its hooks: the items staged beats bring, the items and objects they listen for.
+     */
+    playChanged?(): void;
     now?(): number;
 }
 
 /** A claim not answered within this long goes back to the queue. */
 export const CLAIM_TIMEOUT_MS = 10 * 60 * 1000;
+/**
+ * A frontier a game master gave back is queued again after this long: whatever kept it from being answered (a saga
+ * the keeper had to change, a beat another had to write first) has had time to change, and the player still waits.
+ */
+export const DEFER_RETRY_MS = 30 * 60 * 1000;
 
 export class QuestService {
     private readonly canon = new Map<string, LoadedQuest>();
@@ -169,6 +179,7 @@ export class QuestService {
     }
 
     public list(filter: { player?: string; status?: FrontierStatus } = {}): FrontierRecord[] {
+        this.reopenDue();
         return [...this.frontiers.values()].filter(
             record => (!filter.player || record.player === filter.player) && (!filter.status || record.status === filter.status),
         );
@@ -180,9 +191,7 @@ export class QuestService {
      */
     public next(player?: string): FrontierRecord | null {
         const now = this.now();
-        const open = this.list({ player }).filter(
-            record => record.status === 'queued' || (record.status === 'claimed' && now - (record.claimedAt ?? 0) > CLAIM_TIMEOUT_MS),
-        );
+        const open = this.list({ player, status: 'queued' });
         open.sort((a, b) => Number(b.priority === 'waiting') - Number(a.priority === 'waiting') || a.createdAt - b.createdAt);
 
         const record = open[0];
@@ -231,12 +240,16 @@ export class QuestService {
         if (entryProblem) {
             return failure('beat.entry', entryProblem);
         }
-        const spine = spineProblem(record, quest, beat);
+        const spine = spineProblem(actsOf(quest, beat, record), quest, beat);
         if (spine) {
             return failure('beat.effects', spine);
         }
         if (this.beatIdTaken(record.quest, beat.id)) {
             return failure('beat.id', `${beat.id} is already used in this quest; choose another`);
+        }
+        const clash = this.itemClash(record.quest, record.player, beat);
+        if (clash) {
+            return failure('beat.items', clash);
         }
 
         const withBeat = new DynamicQuest(quest.saga, [...quest.list, beat], [], quest.cutscenes);
@@ -255,6 +268,8 @@ export class QuestService {
         record.beat = beat.id;
         delete record.reason;
         this.writeQueue();
+        // Before the player is hailed: the beat's items exist and what it listens for is heard from their next click
+        this.hooks.playChanged?.();
 
         if (record.priority === 'waiting') {
             this.hooks.answered?.(record, beat);
@@ -270,8 +285,36 @@ export class QuestService {
         }
         record.status = 'deferred';
         record.reason = reason;
+        record.deferredAt = this.now();
         this.writeQueue();
         return record;
+    }
+
+    /**
+     * Puts back in the queue what has waited long enough elsewhere: a claim nobody answered within `CLAIM_TIMEOUT_MS`
+     * and a frontier given back `DEFER_RETRY_MS` ago, so that `dq_next` and the director, who wake on queued
+     * frontiers, see them again. A deferral keeps its reason, for the next game master to read. Records from before
+     * deferrals were timed count from when they were reached.
+     */
+    private reopenDue(): void {
+        const now = this.now();
+        let reopened = false;
+        for (const record of this.frontiers.values()) {
+            const claimExpired = record.status === 'claimed' && now - (record.claimedAt ?? 0) > CLAIM_TIMEOUT_MS;
+            const deferralOver = record.status === 'deferred' && now - (record.deferredAt ?? record.createdAt) > DEFER_RETRY_MS;
+            if (claimExpired || deferralOver) {
+                if (deferralOver) {
+                    record.reason = `deferred earlier: ${record.reason ?? 'no reason given'}`;
+                    delete record.deferredAt;
+                }
+                record.status = 'queued';
+                delete record.claimedAt;
+                reopened = true;
+            }
+        }
+        if (reopened) {
+            this.writeQueue();
+        }
     }
 
     /**
@@ -300,6 +343,11 @@ export class QuestService {
         const loaded = this.requireQuest(questId);
         const file = this.requireStaged(questId, player, beatId);
         const merged = new DynamicQuest(loaded.quest.saga, [...loaded.quest.list, file.beat], [], loaded.quest.cutscenes);
+        // The act order as staging checked it, against the frontier it answered; a planted beat against its entry
+        const spine = spineProblem(actsOf(merged, file.beat, this.frontiers.get(file.frontier)), merged, file.beat);
+        if (spine) {
+            return [error('beat.effects', spine)];
+        }
         const errors = validateQuest(merged, this.catalog).filter(finding => finding.severity === 'error');
         if (errors.length > 0) {
             return errors;
@@ -313,7 +361,7 @@ export class QuestService {
         this.canon.set(questId, { ...loaded, quest: merged });
         this.forget(questId);
         this.resolveWith(questId, player, file.beat);
-        this.hooks.canonChanged?.();
+        this.hooks.playChanged?.();
         return [];
     }
 
@@ -350,7 +398,7 @@ export class QuestService {
         writeFileSync(join(beats, `grown-${beat.id}.json`), `${JSON.stringify(beat, null, 4)}\n`);
         this.canon.set(questId, { ...loaded, quest: updated });
         this.forget(questId);
-        this.hooks.canonChanged?.();
+        this.hooks.playChanged?.();
         return [];
     }
 
@@ -384,7 +432,15 @@ export class QuestService {
         if (this.beatIdTaken(questId, beat.id)) {
             return failure('beat.id', `${beat.id} is already used in this quest; choose another`);
         }
+        const clash = this.itemClash(questId, player, beat);
+        if (clash) {
+            return failure('beat.items', clash);
+        }
         const quest = this.questFor(player, questId);
+        const spine = spineProblem(actsOf(quest, beat), quest, beat);
+        if (spine) {
+            return failure('beat.effects', `${spine}; name the acts it plays in with "acts"`);
+        }
         const errors = validateQuest(new DynamicQuest(quest.saga, [...quest.list, beat], [], quest.cutscenes), this.catalog).filter(
             finding => finding.severity === 'error',
         );
@@ -397,11 +453,10 @@ export class QuestService {
         mkdirSync(directory, { recursive: true });
         writeFileSync(join(directory, `${beat.id}.json`), `${JSON.stringify(file, null, 4)}\n`);
         this.perPlayer.delete(`${player}|${questId}`);
-        this.hooks.canonChanged?.();
+        this.hooks.playChanged?.();
         return { staged: true, beat: beat.id, errors: [] };
     }
 
-    /** Reads every quest's folder again (a hand edit, a pulled commit) and replaces canon with what loads. */
     /** Where the quest listens. */
     public world(questId: string): World {
         return this.requireQuest(questId).world;
@@ -436,7 +491,7 @@ export class QuestService {
 
         writeFileSync(join(loaded.directory, 'world.json'), `${JSON.stringify(world, null, 4)}\n`);
         this.canon.set(loaded.quest.id, { ...loaded, world });
-        this.hooks.canonChanged?.();
+        this.hooks.playChanged?.();
         return [];
     }
 
@@ -497,19 +552,29 @@ export class QuestService {
         writeFileSync(join(loaded.directory, 'saga.json'), `${JSON.stringify(saga, null, 4)}\n`);
         this.canon.set(questId, { ...loaded, quest });
         this.forget(questId);
-        this.hooks.canonChanged?.();
+        this.hooks.playChanged?.();
         return [];
     }
 
-    public reload(quests: LoadedQuest[]): string[] {
-        const reloaded: string[] = [];
+    /**
+     * Replaces canon with the quests as their folders now load (a hand edit, a pulled commit). A quest that no longer
+     * loads, its folder gone or failing validation, leaves canon: nothing of it plays from memory once the files say
+     * otherwise. Its frontiers and staged beats stay on disk for when it loads again.
+     * @returns the quests reloaded, and those dropped from canon.
+     */
+    public reload(quests: LoadedQuest[]): { reloaded: string[]; dropped: string[] } {
+        const loadedIds = new Set(quests.map(loaded => loaded.quest.id));
+        const dropped = [...this.canon.keys()].filter(questId => !loadedIds.has(questId));
+        for (const questId of dropped) {
+            this.canon.delete(questId);
+            this.forget(questId);
+        }
         for (const loaded of quests) {
             this.canon.set(loaded.quest.id, loaded);
             this.forget(loaded.quest.id);
-            reloaded.push(loaded.quest.id);
         }
-        this.hooks.canonChanged?.();
-        return reloaded;
+        this.hooks.playChanged?.();
+        return { reloaded: [...loadedIds], dropped };
     }
 
     /**
@@ -580,7 +645,7 @@ export class QuestService {
         rmSync(join(this.cutsceneStagingDirectory(questId, player), `${cutsceneId}.json`));
         this.canon.set(questId, { ...loaded, quest: merged });
         this.forget(questId);
-        this.hooks.canonChanged?.();
+        this.hooks.playChanged?.();
         return [];
     }
 
@@ -642,15 +707,22 @@ export class QuestService {
         }
         this.writeQueue();
         this.perPlayer.delete(`${player}|${questId}`);
+        // Items only the rejected beat brought in stop existing
+        this.hooks.playChanged?.();
     }
 
     /**
      * After a merge, every other player's open frontier the merged beat answers is answered: those waiting on the
-     * keeper's ruling, and those queued before the beat was staged. A player waiting at one is told.
+     * keeper's ruling, and those queued, claimed or deferred before the beat was staged. A player waiting at one is
+     * told.
      */
     private resolveWith(questId: string, author: string, beat: Beat): void {
         for (const record of this.list()) {
-            if (record.quest !== questId || record.player === author || !['queued', 'claimed', 'ruling'].includes(record.status)) {
+            if (
+                record.quest !== questId ||
+                record.player === author ||
+                !['queued', 'claimed', 'deferred', 'ruling'].includes(record.status)
+            ) {
                 continue;
             }
             const answers =
@@ -681,7 +753,7 @@ export class QuestService {
                 if (
                     file.status === 'staged' &&
                     this.entryProblem(record, quest, file.beat) === null &&
-                    !spineProblem(record, quest, file.beat)
+                    !spineProblem(actsOf(quest, file.beat, record), quest, file.beat)
                 ) {
                     return { player, beat: file.beat };
                 }
@@ -724,6 +796,25 @@ export class QuestService {
         const failing = (entry.when ?? []).filter(condition => !(live ?? flagsOnly)(condition));
         if (failing.length > 0) {
             return `entry.when does not hold for the player who reached this frontier: ${JSON.stringify(failing)}`;
+        }
+        return null;
+    }
+
+    /**
+     * An item the beat brings in that another player's staged beat already brings in as something else. A quest
+     * item's key is the quest's and its id, the same for every player, so one id is one item: the same declaration
+     * may be staged by two, a different one is refused, as a beat id is.
+     */
+    private itemClash(questId: string, player: string, beat: Beat): string | null {
+        for (const other of this.stagingPlayers(questId).filter(candidate => candidate !== player)) {
+            for (const file of this.stagedFiles(questId, other).filter(candidate => candidate.status === 'staged')) {
+                for (const item of beat.items ?? []) {
+                    const theirs = file.beat.items?.find(candidate => candidate.id === item.id);
+                    if (theirs && JSON.stringify(theirs) !== JSON.stringify(item)) {
+                        return `item ${item.id} is staged for another player as something else (beat ${file.beat.id}); choose another id`;
+                    }
+                }
+            }
         }
         return null;
     }
@@ -835,17 +926,40 @@ export const frontierId = (player: string, frontier: Frontier): string => {
 };
 
 /**
- * A game master grows branches, not the spine: a beat may move the quest at most one act forward, and may end it
- * only from the last act.
+ * The acts a beat can play in: the one its frontier was reached in, when it answers one; otherwise those its entry
+ * names, an option's being its parent's (all of them, the not-started act 0 included, where nothing narrows them).
  */
-const spineProblem = (record: FrontierRecord, quest: DynamicQuest, beat: Beat): string | null => {
-    const act = record.state.act;
-    for (const effect of beat.effects ?? []) {
-        if ('act' in effect && effect.act !== act && effect.act !== act + 1) {
-            return `the player is in act ${act}; a beat may move the quest to act ${act + 1} at most, not ${effect.act}`;
-        }
-        if ('complete' in effect && act !== quest.saga.acts.length) {
-            return `the quest can only be completed from its last act (${quest.saga.acts.length}); the player is in act ${act}`;
+const actsOf = (quest: DynamicQuest, beat: Beat, record?: FrontierRecord, seen: Set<string> = new Set()): number[] => {
+    if (record) {
+        return [record.state.act];
+    }
+    const every = Array.from({ length: quest.saga.acts.length + 1 }, (_, act) => act);
+    const entry = beat.entry;
+    if ('on' in entry) {
+        return entry.acts ?? every;
+    }
+    const parent = quest.beat(entry.after.beat);
+    if (!parent || seen.has(parent.id)) {
+        return every;
+    }
+    seen.add(beat.id);
+    return actsOf(quest, parent, undefined, seen);
+};
+
+/**
+ * A game master grows branches, not the spine: in any act it can play in, a beat may move the quest at most one act
+ * forward, and may end it only from the last act.
+ */
+const spineProblem = (acts: number[], quest: DynamicQuest, beat: Beat): string | null => {
+    const where = (act: number) => (acts.length === 1 ? `the player is in act ${act}` : `this beat can play in act ${act}`);
+    for (const act of acts) {
+        for (const effect of beat.effects ?? []) {
+            if ('act' in effect && effect.act !== act && effect.act !== act + 1) {
+                return `${where(act)}; a beat may move the quest to act ${act + 1} at most, not ${effect.act}`;
+            }
+            if ('complete' in effect && act !== quest.saga.acts.length) {
+                return `the quest can only be completed from its last act (${quest.saga.acts.length}); ${where(act)}`;
+            }
         }
     }
     return null;

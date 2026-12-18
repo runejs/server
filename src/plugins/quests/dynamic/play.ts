@@ -53,10 +53,9 @@ export const runTrigger = async (
     frontiers: FrontierSink = loggingFrontierSink,
 ): Promise<void> => {
     const state = questState(player, quest.id);
-    const role = triggerRole(trigger);
     const member = castFor(quest, trigger);
-    const actor = playerActor(player, quest, npc && member && role ? { npc, role, castKey: member.npc } : undefined);
-    const beat = quest.triggerBeat(state.act, trigger, condition => conditionHolds(quest, state, actor, condition));
+    const actor = triggerActor(quest, player, npc, trigger);
+    const beat = beatFor(quest, player, npc, trigger);
 
     if (!beat && 'object' in trigger) {
         // A planted object with nothing for this player now is just an object: no frontier, nobody is asked.
@@ -179,6 +178,23 @@ const toDialogueLine = (quest: DynamicQuest, line: Line) => {
 };
 
 const speaker = (npc: Npc, member: CastMember) => ({ npc, key: 'npc', name: member.name });
+
+/** The player as the quest's conditions and effects see them, dealing with the cast member the trigger names. */
+const triggerActor = (quest: DynamicQuest, player: Player, npc: Npc | null, trigger: Trigger): QuestActor => {
+    const role = triggerRole(trigger);
+    const member = castFor(quest, trigger);
+    return playerActor(player, quest, npc && member && role ? { npc, role, castKey: member.npc } : undefined);
+};
+
+/**
+ * The beat a quest plays for this, as the player stands now: the act they are in and every condition checked. What
+ * `runTrigger` plays, so a cast member in several quests can ask each which would answer before choosing one.
+ */
+export const beatFor = (quest: DynamicQuest, player: Player, npc: Npc | null, trigger: Trigger): Beat | null => {
+    const state = questState(player, quest.id);
+    const actor = triggerActor(quest, player, npc, trigger);
+    return quest.triggerBeat(state.act, trigger, condition => conditionHolds(quest, state, actor, condition));
+};
 
 const castFor = (quest: DynamicQuest, trigger: Trigger): CastMember | undefined => {
     const role = triggerRole(trigger);

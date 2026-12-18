@@ -448,6 +448,8 @@ export class ProvisionalItemIds {
  */
 export class DynamicItems {
     private readonly declared = new Map<string, DynamicItemDeclaration>();
+    /** For an item not yet canon: the players whose staged beats bring it in, who alone are sent it. */
+    private readonly stagedFor = new Map<string, Set<string>>();
     private readonly listeners: ((item: ItemDetails, previousId?: number) => void)[] = [];
 
     /**
@@ -483,6 +485,14 @@ export class DynamicItems {
         this.listeners.push(listener);
     }
 
+    /**
+     * Who an item is for: null when everyone (canon, or not a declared item), otherwise the players whose staged
+     * beats bring it in. A client is sent only the items it is for, and any it holds.
+     */
+    public playersFor(key: string): ReadonlySet<string> | null {
+        return this.stagedFor.get(key) ?? null;
+    }
+
     /** Every item declared so far, as the server has it now. */
     public all(): ItemDetails[] {
         return [...this.declared.keys()].map(key => this.items[key]).filter((item): item is ItemDetails => !!item);
@@ -513,9 +523,14 @@ export class DynamicItems {
     /**
      * Registers (or updates) a declared item. Canon declarations get the ledger's permanent id, given now if the key
      * has none; others keep a permanent id they already have, or get a provisional one.
+     * @param stagedFor for a declaration not canon, the players whose staged beats bring it in: only they are sent it.
      * @returns the item, or the problems that kept it out.
      */
-    public declare(declaration: DynamicItemDeclaration, canon: boolean): { item?: ItemDetails; problems: string[] } {
+    public declare(
+        declaration: DynamicItemDeclaration,
+        canon: boolean,
+        stagedFor: Iterable<string> = [],
+    ): { item?: ItemDetails; problems: string[] } {
         const problems = this.problems(declaration);
         if (problems.length) {
             return { problems };
@@ -523,8 +538,16 @@ export class DynamicItems {
         const id = canon
             ? this.ledger.allocate(declaration.key)
             : (this.ledger.idOf(declaration.key) ?? this.provisional.allocate(declaration.key));
+        const players = canon ? null : new Set(stagedFor);
+        const before = this.stagedFor.get(declaration.key) ?? null;
+        const sameAudience = JSON.stringify(before && [...before].sort()) === JSON.stringify(players && [...players].sort());
+        if (players) {
+            this.stagedFor.set(declaration.key, players);
+        } else {
+            this.stagedFor.delete(declaration.key);
+        }
         const current = this.items[declaration.key];
-        if (current?.gameId === id && JSON.stringify(this.declared.get(declaration.key)) === JSON.stringify(declaration)) {
+        if (current?.gameId === id && sameAudience && JSON.stringify(this.declared.get(declaration.key)) === JSON.stringify(declaration)) {
             return { item: current, problems: [] };
         }
         const previousId = current?.gameId;
@@ -555,5 +578,6 @@ export class DynamicItems {
             delete this.itemIds[id];
         }
         this.declared.delete(key);
+        this.stagedFor.delete(key);
     }
 }
