@@ -1,0 +1,26 @@
+[
+    {
+        "npc": "rs:border_guard",
+        "spawn_x": 3267,
+        "spawn_y": 3226,
+        "movement_radius": 0
+    },
+    {
+        "npc": "rs:border_guard",
+        "spawn_x": 3267,
+        "spawn_y": 3229,
+        "movement_radius": 0
+    },
+    {
+        "npc": "rs:border_guard:926",
+        "spawn_x": 3268,
+        "spawn_y": 3226,
+        "movement_radius": 0
+    },
+    {
+        "npc": "rs:border_guard:926",
+        "spawn_x": 3268,
+        "spawn_y": 3229,
+        "movement_radius": 0
+    }
+]
