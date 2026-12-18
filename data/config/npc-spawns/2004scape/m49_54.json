@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3145,
+        "spawn_y": 3481,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3148,
+        "spawn_y": 3478,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3149,
+        "spawn_y": 3482,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3173,
+        "spawn_y": 3478,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lucien",
+        "spawn_x": 3176,
+        "spawn_y": 3476,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3176,
+        "spawn_y": 3480,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3179,
+        "spawn_y": 3478,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:edmond",
+        "spawn_x": 2535,
+        "spawn_y": 9719,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

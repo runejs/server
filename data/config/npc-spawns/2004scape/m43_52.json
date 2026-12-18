@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:frincos",
+        "spawn_x": 2808,
+        "spawn_y": 3342,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

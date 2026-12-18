@@ -1,0 +1,207 @@
+[
+    {
+        "npc": "rs:cave_monk",
+        "spawn_x": 2822,
+        "spawn_y": 3374,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana:658",
+        "spawn_x": 2830,
+        "spawn_y": 3335,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana:658",
+        "spawn_x": 2835,
+        "spawn_y": 3336,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2838,
+        "spawn_y": 3370,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana:658",
+        "spawn_x": 2839,
+        "spawn_y": 3335,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:318",
+        "spawn_x": 2840,
+        "spawn_y": 3356,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:318",
+        "spawn_x": 2842,
+        "spawn_y": 3359,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk",
+        "spawn_x": 2843,
+        "spawn_y": 3346,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:318",
+        "spawn_x": 2845,
+        "spawn_y": 3356,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2846,
+        "spawn_y": 3374,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:entrana_fire_bird",
+        "spawn_x": 2847,
+        "spawn_y": 3386,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:318",
+        "spawn_x": 2849,
+        "spawn_y": 3361,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk",
+        "spawn_x": 2850,
+        "spawn_y": 3354,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2850,
+        "spawn_y": 3368,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2850,
+        "spawn_y": 3371,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2850,
+        "spawn_y": 3378,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk",
+        "spawn_x": 2851,
+        "spawn_y": 3345,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:high_priest",
+        "spawn_x": 2851,
+        "spawn_y": 3349,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2852,
+        "spawn_y": 3370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2853,
+        "spawn_y": 3368,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2853,
+        "spawn_y": 3373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2860,
+        "spawn_y": 3375,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2863,
+        "spawn_y": 3378,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:319",
+        "spawn_x": 2875,
+        "spawn_y": 3342,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:319",
+        "spawn_x": 2876,
+        "spawn_y": 3331,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:319",
+        "spawn_x": 2877,
+        "spawn_y": 3331,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:319",
+        "spawn_x": 2877,
+        "spawn_y": 3342,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk",
+        "spawn_x": 2851,
+        "spawn_y": 3342,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk",
+        "spawn_x": 2854,
+        "spawn_y": 3350,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

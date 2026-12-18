@@ -1,0 +1,10 @@
+[
+    {
+        "npc": "rs:ned",
+        "spawn_x": 3046,
+        "spawn_y": 9640,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

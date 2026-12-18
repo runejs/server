@@ -1,0 +1,191 @@
+[
+    {
+        "npc": "rs:claus_the_chef",
+        "spawn_x": 2566,
+        "spawn_y": 9670,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:clivet",
+        "spawn_x": 2566,
+        "spawn_y": 9683,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2567,
+        "spawn_y": 9680,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2569,
+        "spawn_y": 9681,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2573,
+        "spawn_y": 9690,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2576,
+        "spawn_y": 9689,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2576,
+        "spawn_y": 9691,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2577,
+        "spawn_y": 9689,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dungeon_rat",
+        "spawn_x": 2577,
+        "spawn_y": 9692,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2578,
+        "spawn_y": 9688,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2600,
+        "spawn_y": 9709,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2601,
+        "spawn_y": 9711,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hazeel_cultist",
+        "spawn_x": 2602,
+        "spawn_y": 9680,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2602,
+        "spawn_y": 9681,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2602,
+        "spawn_y": 9709,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hazeel_cultist",
+        "spawn_x": 2605,
+        "spawn_y": 9670,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2605,
+        "spawn_y": 9673,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2606,
+        "spawn_y": 9688,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2607,
+        "spawn_y": 9676,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hazeel_cultist",
+        "spawn_x": 2607,
+        "spawn_y": 9680,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hazeel_cultist",
+        "spawn_x": 2608,
+        "spawn_y": 9674,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2608,
+        "spawn_y": 9683,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:alomone",
+        "spawn_x": 2609,
+        "spawn_y": 9670,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hazeel_cultist",
+        "spawn_x": 2610,
+        "spawn_y": 9686,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2617,
+        "spawn_y": 9724,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2619,
+        "spawn_y": 9724,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2619,
+        "spawn_y": 9726,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

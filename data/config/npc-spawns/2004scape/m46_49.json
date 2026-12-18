@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:man",
+        "spawn_x": 2948,
+        "spawn_y": 3146,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:customs_officer",
+        "spawn_x": 2953,
+        "spawn_y": 3147,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:customs_officer",
+        "spawn_x": 2955,
+        "spawn_y": 3146,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:325",
+        "spawn_x": 2986,
+        "spawn_y": 3176,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 2995,
+        "spawn_y": 3191,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:325",
+        "spawn_x": 2996,
+        "spawn_y": 3158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 2999,
+        "spawn_y": 3194,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thurgo",
+        "spawn_x": 3001,
+        "spawn_y": 3144,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

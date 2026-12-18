@@ -1,0 +1,37 @@
+[
+    {
+        "npc": "rs:red_dragon",
+        "spawn_x": 3212,
+        "spawn_y": 3820,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:red_dragon",
+        "spawn_x": 3222,
+        "spawn_y": 3829,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3233,
+        "spawn_y": 3783,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3241,
+        "spawn_y": 3796,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3253,
+        "spawn_y": 3782,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    }
+]

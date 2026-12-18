@@ -1,0 +1,65 @@
+[
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2880,
+        "spawn_y": 9927,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2883,
+        "spawn_y": 9932,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2883,
+        "spawn_y": 9965,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2884,
+        "spawn_y": 9959,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2885,
+        "spawn_y": 9962,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2887,
+        "spawn_y": 9936,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2887,
+        "spawn_y": 9955,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2890,
+        "spawn_y": 9950,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2891,
+        "spawn_y": 9941,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

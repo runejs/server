@@ -1,0 +1,233 @@
+[
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2954,
+        "spawn_y": 3707,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2955,
+        "spawn_y": 3702,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2956,
+        "spawn_y": 3704,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2958,
+        "spawn_y": 3706,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2960,
+        "spawn_y": 3702,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 2962,
+        "spawn_y": 3689,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2966,
+        "spawn_y": 3691,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2967,
+        "spawn_y": 3688,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2967,
+        "spawn_y": 3694,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 2969,
+        "spawn_y": 3686,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 2971,
+        "spawn_y": 3690,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2973,
+        "spawn_y": 3686,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2973,
+        "spawn_y": 3690,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2973,
+        "spawn_y": 3694,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2974,
+        "spawn_y": 3705,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2976,
+        "spawn_y": 3697,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2977,
+        "spawn_y": 3700,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2981,
+        "spawn_y": 3699,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2982,
+        "spawn_y": 3683,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2985,
+        "spawn_y": 3677,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2987,
+        "spawn_y": 3683,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2987,
+        "spawn_y": 3687,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2988,
+        "spawn_y": 3679,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2989,
+        "spawn_y": 3684,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2989,
+        "spawn_y": 3686,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2990,
+        "spawn_y": 3688,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2991,
+        "spawn_y": 3692,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2992,
+        "spawn_y": 3689,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2993,
+        "spawn_y": 3684,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2996,
+        "spawn_y": 3700,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2997,
+        "spawn_y": 3702,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2999,
+        "spawn_y": 3700,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3000,
+        "spawn_y": 3703,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

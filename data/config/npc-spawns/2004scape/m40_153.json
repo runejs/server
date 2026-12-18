@@ -1,0 +1,373 @@
+[
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2564,
+        "spawn_y": 9834,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2565,
+        "spawn_y": 9835,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2566,
+        "spawn_y": 9849,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2568,
+        "spawn_y": 9844,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_helmet",
+        "spawn_x": 2569,
+        "spawn_y": 9847,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2570,
+        "spawn_y": 9845,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2570,
+        "spawn_y": 9850,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2573,
+        "spawn_y": 9805,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2575,
+        "spawn_y": 9803,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2578,
+        "spawn_y": 9806,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2579,
+        "spawn_y": 9804,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2579,
+        "spawn_y": 9841,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dungeon_rat",
+        "spawn_x": 2580,
+        "spawn_y": 9804,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2580,
+        "spawn_y": 9825,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2580,
+        "spawn_y": 9847,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_helmet",
+        "spawn_x": 2580,
+        "spawn_y": 9850,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2583,
+        "spawn_y": 9803,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2584,
+        "spawn_y": 9826,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_helmet",
+        "spawn_x": 2584,
+        "spawn_y": 9829,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_helmet",
+        "spawn_x": 2584,
+        "spawn_y": 9835,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dungeon_rat",
+        "spawn_x": 2585,
+        "spawn_y": 9801,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2585,
+        "spawn_y": 9804,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2585,
+        "spawn_y": 9830,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2586,
+        "spawn_y": 9832,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2587,
+        "spawn_y": 9803,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2587,
+        "spawn_y": 9837,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dungeon_rat",
+        "spawn_x": 2588,
+        "spawn_y": 9806,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2588,
+        "spawn_y": 9825,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2589,
+        "spawn_y": 9834,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2590,
+        "spawn_y": 9821,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2591,
+        "spawn_y": 9801,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_helmet",
+        "spawn_x": 2591,
+        "spawn_y": 9830,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_helmet",
+        "spawn_x": 2591,
+        "spawn_y": 9836,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2592,
+        "spawn_y": 9806,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_helmet",
+        "spawn_x": 2592,
+        "spawn_y": 9819,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2594,
+        "spawn_y": 9801,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dungeon_rat",
+        "spawn_x": 2594,
+        "spawn_y": 9803,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2594,
+        "spawn_y": 9826,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2595,
+        "spawn_y": 9821,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2596,
+        "spawn_y": 9836,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2599,
+        "spawn_y": 9803,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2599,
+        "spawn_y": 9812,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2599,
+        "spawn_y": 9837,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dungeon_rat",
+        "spawn_x": 2601,
+        "spawn_y": 9801,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2601,
+        "spawn_y": 9810,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2606,
+        "spawn_y": 9825,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2609,
+        "spawn_y": 9817,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2609,
+        "spawn_y": 9823,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2610,
+        "spawn_y": 9806,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2612,
+        "spawn_y": 9812,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2612,
+        "spawn_y": 9815,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2613,
+        "spawn_y": 9805,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2613,
+        "spawn_y": 9806,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

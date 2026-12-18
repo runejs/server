@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2783,
+        "spawn_y": 3466,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2791,
+        "spawn_y": 3460,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2804,
+        "spawn_y": 3507,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2811,
+        "spawn_y": 3506,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

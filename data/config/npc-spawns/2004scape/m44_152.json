@@ -1,0 +1,79 @@
+[
+    {
+        "npc": "rs:zombie:76",
+        "spawn_x": 2842,
+        "spawn_y": 9766,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:76",
+        "spawn_x": 2843,
+        "spawn_y": 9761,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:76",
+        "spawn_x": 2846,
+        "spawn_y": 9756,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:76",
+        "spawn_x": 2846,
+        "spawn_y": 9760,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:76",
+        "spawn_x": 2849,
+        "spawn_y": 9763,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_demon",
+        "spawn_x": 2854,
+        "spawn_y": 9776,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_demon",
+        "spawn_x": 2860,
+        "spawn_y": 9781,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 2861,
+        "spawn_y": 9747,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 2862,
+        "spawn_y": 9751,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_demon",
+        "spawn_x": 2863,
+        "spawn_y": 9769,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_demon",
+        "spawn_x": 2869,
+        "spawn_y": 9776,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    }
+]

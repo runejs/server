@@ -1,0 +1,184 @@
+[
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3075,
+        "spawn_y": 3748,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3076,
+        "spawn_y": 3774,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3078,
+        "spawn_y": 3742,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3078,
+        "spawn_y": 3754,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3078,
+        "spawn_y": 3764,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3080,
+        "spawn_y": 3750,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3080,
+        "spawn_y": 3759,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3081,
+        "spawn_y": 3770,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3083,
+        "spawn_y": 3766,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3085,
+        "spawn_y": 3742,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3085,
+        "spawn_y": 3757,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3085,
+        "spawn_y": 3773,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3087,
+        "spawn_y": 3752,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3088,
+        "spawn_y": 3758,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3088,
+        "spawn_y": 3765,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3089,
+        "spawn_y": 3770,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3092,
+        "spawn_y": 3756,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3092,
+        "spawn_y": 3763,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3094,
+        "spawn_y": 3746,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3094,
+        "spawn_y": 3772,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3096,
+        "spawn_y": 3767,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3097,
+        "spawn_y": 3756,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3097,
+        "spawn_y": 3761,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3099,
+        "spawn_y": 3770,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3105,
+        "spawn_y": 3763,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3107,
+        "spawn_y": 3758,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

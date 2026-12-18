@@ -1,0 +1,315 @@
+[
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2761,
+        "spawn_y": 3284,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bailey",
+        "spawn_x": 2763,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2766,
+        "spawn_y": 3277,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2766,
+        "spawn_y": 3288,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:702",
+        "spawn_x": 2768,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2768,
+        "spawn_y": 3277,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:703",
+        "spawn_x": 2768,
+        "spawn_y": 3285,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2768,
+        "spawn_y": 3290,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2769,
+        "spawn_y": 3279,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:702",
+        "spawn_x": 2772,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2774,
+        "spawn_y": 3291,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:702",
+        "spawn_x": 2775,
+        "spawn_y": 3285,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2778,
+        "spawn_y": 3285,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:704",
+        "spawn_x": 2778,
+        "spawn_y": 3291,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2781,
+        "spawn_y": 3278,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2781,
+        "spawn_y": 3285,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:holgart:699",
+        "spawn_x": 2782,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2783,
+        "spawn_y": 3275,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2784,
+        "spawn_y": 3279,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2785,
+        "spawn_y": 3276,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2785,
+        "spawn_y": 3287,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2788,
+        "spawn_y": 3274,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:316",
+        "spawn_x": 2789,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:316",
+        "spawn_x": 2790,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2793,
+        "spawn_y": 3275,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2793,
+        "spawn_y": 3280,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kent",
+        "spawn_x": 2793,
+        "spawn_y": 3321,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:703",
+        "spawn_x": 2794,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:316",
+        "spawn_x": 2794,
+        "spawn_y": 3283,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:316",
+        "spawn_x": 2795,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:holgart",
+        "spawn_x": 2799,
+        "spawn_y": 3320,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:703",
+        "spawn_x": 2766,
+        "spawn_y": 3285,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2767,
+        "spawn_y": 3282,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2769,
+        "spawn_y": 3282,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:704",
+        "spawn_x": 2771,
+        "spawn_y": 3282,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2780,
+        "spawn_y": 3283,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:702",
+        "spawn_x": 2781,
+        "spawn_y": 3290,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2783,
+        "spawn_y": 3286,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:703",
+        "spawn_x": 2784,
+        "spawn_y": 3277,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2784,
+        "spawn_y": 3279,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2785,
+        "spawn_y": 3282,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:702",
+        "spawn_x": 2785,
+        "spawn_y": 3284,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman:704",
+        "spawn_x": 2787,
+        "spawn_y": 3280,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

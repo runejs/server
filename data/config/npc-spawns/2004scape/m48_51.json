@@ -1,0 +1,59 @@
+[
+    {
+        "npc": "rs:morgan",
+        "spawn_x": 3098,
+        "spawn_y": 3268,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3100,
+        "spawn_y": 3273,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3100,
+        "spawn_y": 3277,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3100,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 3110,
+        "spawn_y": 3281,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:highwayman",
+        "spawn_x": 3110,
+        "spawn_y": 3295,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 3114,
+        "spawn_y": 3310,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman",
+        "spawn_x": 3097,
+        "spawn_y": 3269,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

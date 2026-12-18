@@ -1,0 +1,317 @@
+[
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2562,
+        "spawn_y": 9506,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2564,
+        "spawn_y": 9504,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2564,
+        "spawn_y": 9509,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2565,
+        "spawn_y": 9507,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2567,
+        "spawn_y": 9506,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2568,
+        "spawn_y": 9509,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2569,
+        "spawn_y": 9530,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2571,
+        "spawn_y": 9525,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2575,
+        "spawn_y": 9525,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2576,
+        "spawn_y": 9501,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2578,
+        "spawn_y": 9500,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2579,
+        "spawn_y": 9508,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2580,
+        "spawn_y": 9497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2580,
+        "spawn_y": 9502,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2583,
+        "spawn_y": 9493,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2583,
+        "spawn_y": 9499,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2584,
+        "spawn_y": 9491,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2587,
+        "spawn_y": 9492,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard_frumscone",
+        "spawn_x": 2588,
+        "spawn_y": 9489,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2588,
+        "spawn_y": 9498,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2590,
+        "spawn_y": 9491,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2590,
+        "spawn_y": 9493,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2591,
+        "spawn_y": 9492,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2593,
+        "spawn_y": 9491,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2593,
+        "spawn_y": 9492,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2594,
+        "spawn_y": 9498,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid_warrior",
+        "spawn_x": 2598,
+        "spawn_y": 9497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2599,
+        "spawn_y": 9485,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2600,
+        "spawn_y": 9480,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2601,
+        "spawn_y": 9478,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2602,
+        "spawn_y": 9484,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2607,
+        "spawn_y": 9485,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2611,
+        "spawn_y": 9483,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2611,
+        "spawn_y": 9487,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2612,
+        "spawn_y": 9488,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2613,
+        "spawn_y": 9482,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sigbert_the_adventurer",
+        "spawn_x": 2613,
+        "spawn_y": 9506,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2613,
+        "spawn_y": 9521,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:salarin_the_twisted",
+        "spawn_x": 2613,
+        "spawn_y": 9523,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2614,
+        "spawn_y": 9483,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2614,
+        "spawn_y": 9521,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2614,
+        "spawn_y": 9525,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2615,
+        "spawn_y": 9487,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2616,
+        "spawn_y": 9484,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2616,
+        "spawn_y": 9522,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

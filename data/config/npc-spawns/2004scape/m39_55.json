@@ -1,0 +1,107 @@
+[
+    {
+        "npc": "rs:barbarian",
+        "spawn_x": 2534,
+        "spawn_y": 3568,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gunnjorn",
+        "spawn_x": 2540,
+        "spawn_y": 3548,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian_guard:384",
+        "spawn_x": 2544,
+        "spawn_y": 3567,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian_guard:384",
+        "spawn_x": 2544,
+        "spawn_y": 3571,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian",
+        "spawn_x": 2544,
+        "spawn_y": 3577,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian",
+        "spawn_x": 2546,
+        "spawn_y": 3560,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian",
+        "spawn_x": 2546,
+        "spawn_y": 3565,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian_woman",
+        "spawn_x": 2548,
+        "spawn_y": 3558,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian",
+        "spawn_x": 2549,
+        "spawn_y": 3566,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian",
+        "spawn_x": 2549,
+        "spawn_y": 3570,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barbarian_woman",
+        "spawn_x": 2550,
+        "spawn_y": 3563,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kharid_scorpion:386",
+        "spawn_x": 2552,
+        "spawn_y": 3570,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2553,
+        "spawn_y": 3562,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2553,
+        "spawn_y": 3565,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2554,
+        "spawn_y": 3563,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

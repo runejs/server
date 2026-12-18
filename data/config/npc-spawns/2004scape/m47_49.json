@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3011,
+        "spawn_y": 3189,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3013,
+        "spawn_y": 3190,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3013,
+        "spawn_y": 3194,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wormbrain",
+        "spawn_x": 3014,
+        "spawn_y": 3186,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate",
+        "spawn_x": 3014,
+        "spawn_y": 3191,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3014,
+        "spawn_y": 3195,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3015,
+        "spawn_y": 3182,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight",
+        "spawn_x": 3019,
+        "spawn_y": 3182,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

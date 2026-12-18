@@ -1,0 +1,37 @@
+[
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 3088,
+        "spawn_y": 3700,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 3092,
+        "spawn_y": 3692,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 3097,
+        "spawn_y": 3700,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 3105,
+        "spawn_y": 3696,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 3113,
+        "spawn_y": 3689,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,205 @@
+[
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2498,
+        "spawn_y": 2968,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2500,
+        "spawn_y": 2959,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2502,
+        "spawn_y": 2969,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2504,
+        "spawn_y": 2965,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2504,
+        "spawn_y": 2984,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2506,
+        "spawn_y": 2959,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2509,
+        "spawn_y": 2964,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 2517,
+        "spawn_y": 2976,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2520,
+        "spawn_y": 2973,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2523,
+        "spawn_y": 2977,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2524,
+        "spawn_y": 2981,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2525,
+        "spawn_y": 2975,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2525,
+        "spawn_y": 2986,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2527,
+        "spawn_y": 2986,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2528,
+        "spawn_y": 2983,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2530,
+        "spawn_y": 2978,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2531,
+        "spawn_y": 2976,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2533,
+        "spawn_y": 2977,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2536,
+        "spawn_y": 2975,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2538,
+        "spawn_y": 2985,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2543,
+        "spawn_y": 2984,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2545,
+        "spawn_y": 2988,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2547,
+        "spawn_y": 2982,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2547,
+        "spawn_y": 2990,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2549,
+        "spawn_y": 2979,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 2550,
+        "spawn_y": 2981,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2551,
+        "spawn_y": 2955,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2551,
+        "spawn_y": 2985,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2552,
+        "spawn_y": 2961,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

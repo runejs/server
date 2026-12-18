@@ -1,0 +1,107 @@
+[
+    {
+        "npc": "rs:mining_instructor",
+        "spawn_x": 3081,
+        "spawn_y": 9504,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3098,
+        "spawn_y": 9519,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3099,
+        "spawn_y": 9514,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3100,
+        "spawn_y": 9517,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3100,
+        "spawn_y": 9521,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3102,
+        "spawn_y": 9513,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3103,
+        "spawn_y": 9518,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3103,
+        "spawn_y": 9521,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3104,
+        "spawn_y": 9512,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3105,
+        "spawn_y": 9514,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3105,
+        "spawn_y": 9518,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:combat_instructor",
+        "spawn_x": 3106,
+        "spawn_y": 9509,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3107,
+        "spawn_y": 9516,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3107,
+        "spawn_y": 9521,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:950",
+        "spawn_x": 3109,
+        "spawn_y": 9518,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    }
+]

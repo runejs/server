@@ -1,0 +1,152 @@
+[
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3276,
+        "spawn_y": 3930,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3276,
+        "spawn_y": 3933,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3278,
+        "spawn_y": 3927,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3281,
+        "spawn_y": 3934,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3284,
+        "spawn_y": 3929,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3285,
+        "spawn_y": 3933,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3285,
+        "spawn_y": 3939,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3287,
+        "spawn_y": 3930,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3291,
+        "spawn_y": 3932,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3292,
+        "spawn_y": 3924,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3288,
+        "spawn_y": 3931,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3289,
+        "spawn_y": 3930,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3286,
+        "spawn_y": 3939,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3287,
+        "spawn_y": 3929,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3289,
+        "spawn_y": 3932,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3290,
+        "spawn_y": 3931,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3293,
+        "spawn_y": 3933,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3296,
+        "spawn_y": 3934,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3281,
+        "spawn_y": 3934,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3282,
+        "spawn_y": 3938,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,157 @@
+[
+    {
+        "npc": "rs:shop_keeper:551",
+        "spawn_x": 3203,
+        "spawn_y": 3397,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thessalia",
+        "spawn_x": 3204,
+        "spawn_y": 3417,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_assistant:552",
+        "spawn_x": 3205,
+        "spawn_y": 3399,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_assistant",
+        "spawn_x": 3217,
+        "spawn_y": 3411,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_keeper:522",
+        "spawn_x": 3218,
+        "spawn_y": 3415,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3223,
+        "spawn_y": 3398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:5",
+        "spawn_x": 3223,
+        "spawn_y": 3401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bartender:733",
+        "spawn_x": 3226,
+        "spawn_y": 3399,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lowe",
+        "spawn_x": 3232,
+        "spawn_y": 3423,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tramp",
+        "spawn_x": 3235,
+        "spawn_y": 3401,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3237,
+        "spawn_y": 3406,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3238,
+        "spawn_y": 3392,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 3238,
+        "spawn_y": 3406,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3243,
+        "spawn_y": 3394,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3245,
+        "spawn_y": 3395,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 3252,
+        "spawn_y": 3418,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aubury",
+        "spawn_x": 3253,
+        "spawn_y": 3402,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 3254,
+        "spawn_y": 3417,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:curator",
+        "spawn_x": 3255,
+        "spawn_y": 3445,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:0",
+        "spawn_x": 3261,
+        "spawn_y": 3402,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:7",
+        "spawn_x": 3263,
+        "spawn_y": 3407,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 3231,
+        "spawn_y": 3399,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

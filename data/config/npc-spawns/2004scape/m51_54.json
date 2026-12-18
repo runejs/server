@@ -1,0 +1,67 @@
+[
+    {
+        "npc": "rs:bartender",
+        "spawn_x": 3277,
+        "spawn_y": 3488,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight",
+        "spawn_x": 3277,
+        "spawn_y": 3505,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:5",
+        "spawn_x": 3278,
+        "spawn_y": 3502,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman",
+        "spawn_x": 3279,
+        "spawn_y": 3496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 3283,
+        "spawn_y": 3501,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3285,
+        "spawn_y": 3501,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crate",
+        "spawn_x": 3311,
+        "spawn_y": 3511,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:johnathon",
+        "spawn_x": 3279,
+        "spawn_y": 3503,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gertrude_s_cat",
+        "spawn_x": 3306,
+        "spawn_y": 3512,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

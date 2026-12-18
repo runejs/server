@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:king_scorpion",
+        "spawn_x": 3075,
+        "spawn_y": 3848,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:king_scorpion",
+        "spawn_x": 3090,
+        "spawn_y": 3841,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 3091,
+        "spawn_y": 3861,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 3094,
+        "spawn_y": 3869,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    }
+]

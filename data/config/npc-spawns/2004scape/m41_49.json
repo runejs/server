@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:shop_keeper:555",
+        "spawn_x": 2641,
+        "spawn_y": 3171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_keeper:555",
+        "spawn_x": 2655,
+        "spawn_y": 3152,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:murphy",
+        "spawn_x": 2668,
+        "spawn_y": 3162,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    }
+]

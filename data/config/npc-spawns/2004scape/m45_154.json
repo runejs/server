@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2889,
+        "spawn_y": 9907,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2896,
+        "spawn_y": 9911,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2908,
+        "spawn_y": 9905,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2934,
+        "spawn_y": 9887,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2936,
+        "spawn_y": 9896,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2939,
+        "spawn_y": 9892,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

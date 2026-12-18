@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:fishing_spot:310",
+        "spawn_x": 2508,
+        "spawn_y": 3421,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hadley",
+        "spawn_x": 2516,
+        "spawn_y": 3428,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:310",
+        "spawn_x": 2527,
+        "spawn_y": 3412,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gerald",
+        "spawn_x": 2528,
+        "spawn_y": 3414,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:310",
+        "spawn_x": 2530,
+        "spawn_y": 3412,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:310",
+        "spawn_x": 2533,
+        "spawn_y": 3410,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:310",
+        "spawn_x": 2534,
+        "spawn_y": 3403,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:310",
+        "spawn_x": 2537,
+        "spawn_y": 3406,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2549,
+        "spawn_y": 3408,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2554,
+        "spawn_y": 3401,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2554,
+        "spawn_y": 3409,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2556,
+        "spawn_y": 3406,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2556,
+        "spawn_y": 3444,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,149 @@
+[
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3015,
+        "spawn_y": 10318,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3016,
+        "spawn_y": 10323,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3019,
+        "spawn_y": 10313,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3020,
+        "spawn_y": 10322,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3020,
+        "spawn_y": 10329,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3025,
+        "spawn_y": 10330,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3026,
+        "spawn_y": 10339,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3028,
+        "spawn_y": 10327,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3029,
+        "spawn_y": 10313,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3029,
+        "spawn_y": 10334,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3030,
+        "spawn_y": 10308,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3030,
+        "spawn_y": 10346,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3032,
+        "spawn_y": 10342,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3034,
+        "spawn_y": 10310,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3036,
+        "spawn_y": 10311,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_spider",
+        "spawn_x": 3039,
+        "spawn_y": 10343,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3046,
+        "spawn_y": 10341,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3047,
+        "spawn_y": 10344,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3049,
+        "spawn_y": 10338,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3052,
+        "spawn_y": 10347,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3053,
+        "spawn_y": 10338,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

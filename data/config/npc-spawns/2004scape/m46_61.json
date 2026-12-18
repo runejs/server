@@ -1,0 +1,261 @@
+[
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2947,
+        "spawn_y": 3921,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2947,
+        "spawn_y": 3934,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2948,
+        "spawn_y": 3917,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2949,
+        "spawn_y": 3926,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2950,
+        "spawn_y": 3932,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2952,
+        "spawn_y": 3913,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2952,
+        "spawn_y": 3936,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2954,
+        "spawn_y": 3921,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2955,
+        "spawn_y": 3945,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2956,
+        "spawn_y": 3930,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2959,
+        "spawn_y": 3917,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2960,
+        "spawn_y": 3925,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2961,
+        "spawn_y": 3920,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2962,
+        "spawn_y": 3915,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2962,
+        "spawn_y": 3933,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2963,
+        "spawn_y": 3923,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2963,
+        "spawn_y": 3929,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2964,
+        "spawn_y": 3944,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2965,
+        "spawn_y": 3927,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2965,
+        "spawn_y": 3931,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2970,
+        "spawn_y": 3947,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2971,
+        "spawn_y": 3938,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2977,
+        "spawn_y": 3953,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2978,
+        "spawn_y": 3942,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2978,
+        "spawn_y": 3956,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2982,
+        "spawn_y": 3947,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2984,
+        "spawn_y": 3933,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_wolf:97",
+        "spawn_x": 2988,
+        "spawn_y": 3921,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2989,
+        "spawn_y": 3944,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_wolf:97",
+        "spawn_x": 2991,
+        "spawn_y": 3924,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_wolf:97",
+        "spawn_x": 2992,
+        "spawn_y": 3917,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2992,
+        "spawn_y": 3942,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_wolf:97",
+        "spawn_x": 2995,
+        "spawn_y": 3921,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_wolf:97",
+        "spawn_x": 3001,
+        "spawn_y": 3924,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_wolf:97",
+        "spawn_x": 3004,
+        "spawn_y": 3917,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_wolf:97",
+        "spawn_x": 3005,
+        "spawn_y": 3926,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_wolf:97",
+        "spawn_x": 3006,
+        "spawn_y": 3921,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,251 @@
+[
+    {
+        "npc": "rs:fishing_spot:236",
+        "spawn_x": 2627,
+        "spawn_y": 3415,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:joshua",
+        "spawn_x": 2629,
+        "spawn_y": 3415,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot",
+        "spawn_x": 2630,
+        "spawn_y": 3435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:235",
+        "spawn_x": 2632,
+        "spawn_y": 3425,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:big_dave",
+        "spawn_x": 2634,
+        "spawn_y": 3425,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:234",
+        "spawn_x": 2637,
+        "spawn_y": 3444,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bonzo",
+        "spawn_x": 2641,
+        "spawn_y": 3439,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2650,
+        "spawn_y": 3441,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2650,
+        "spawn_y": 3442,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grandpa_jack",
+        "spawn_x": 2650,
+        "spawn_y": 3452,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2651,
+        "spawn_y": 3441,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2651,
+        "spawn_y": 3442,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2655,
+        "spawn_y": 3426,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2655,
+        "spawn_y": 3429,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ranging_guild_doorman",
+        "spawn_x": 2658,
+        "spawn_y": 3439,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ticket_merchant",
+        "spawn_x": 2659,
+        "spawn_y": 3429,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ticket_merchant",
+        "spawn_x": 2659,
+        "spawn_y": 3431,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2659,
+        "spawn_y": 3438,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribal_weapon_salesman",
+        "spawn_x": 2661,
+        "spawn_y": 3419,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2663,
+        "spawn_y": 3425,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2666,
+        "spawn_y": 3415,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:armour_salesman",
+        "spawn_x": 2667,
+        "spawn_y": 3436,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2669,
+        "spawn_y": 3415,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:competition_judge",
+        "spawn_x": 2669,
+        "spawn_y": 3418,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2669,
+        "spawn_y": 3441,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2670,
+        "spawn_y": 3438,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bow_and_arrow_salesman",
+        "spawn_x": 2673,
+        "spawn_y": 3434,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2673,
+        "spawn_y": 3439,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2675,
+        "spawn_y": 3428,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leatherworker",
+        "spawn_x": 2678,
+        "spawn_y": 3434,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:678",
+        "spawn_x": 2682,
+        "spawn_y": 3430,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_advisor:687",
+        "spawn_x": 2666,
+        "spawn_y": 3427,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_advisor",
+        "spawn_x": 2667,
+        "spawn_y": 3430,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_advisor:686",
+        "spawn_x": 2669,
+        "spawn_y": 3426,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_advisor:685",
+        "spawn_x": 2670,
+        "spawn_y": 3429,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

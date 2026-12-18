@@ -1,0 +1,163 @@
+[
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2387,
+        "spawn_y": 9685,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2389,
+        "spawn_y": 9683,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2394,
+        "spawn_y": 9707,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2395,
+        "spawn_y": 9683,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2396,
+        "spawn_y": 9710,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2397,
+        "spawn_y": 9684,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2397,
+        "spawn_y": 9702,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2398,
+        "spawn_y": 9704,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2398,
+        "spawn_y": 9707,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2399,
+        "spawn_y": 9712,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2400,
+        "spawn_y": 9682,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2400,
+        "spawn_y": 9701,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2401,
+        "spawn_y": 9714,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2402,
+        "spawn_y": 9680,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2405,
+        "spawn_y": 9713,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2406,
+        "spawn_y": 9709,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2407,
+        "spawn_y": 9702,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2408,
+        "spawn_y": 9712,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2409,
+        "spawn_y": 9704,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2410,
+        "spawn_y": 9707,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_carl",
+        "spawn_x": 2422,
+        "spawn_y": 9718,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_jerro",
+        "spawn_x": 2424,
+        "spawn_y": 9721,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_harry",
+        "spawn_x": 2426,
+        "spawn_y": 9718,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

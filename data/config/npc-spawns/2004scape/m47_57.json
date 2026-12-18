@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:noterazzo",
+        "spawn_x": 3025,
+        "spawn_y": 3701,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit",
+        "spawn_x": 3029,
+        "spawn_y": 3701,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit",
+        "spawn_x": 3031,
+        "spawn_y": 3685,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit",
+        "spawn_x": 3032,
+        "spawn_y": 3695,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit",
+        "spawn_x": 3033,
+        "spawn_y": 3705,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:speedy_keith",
+        "spawn_x": 3035,
+        "spawn_y": 3696,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_bandit",
+        "spawn_x": 3036,
+        "spawn_y": 3672,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fat_tony",
+        "spawn_x": 3036,
+        "spawn_y": 3707,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_bandit",
+        "spawn_x": 3037,
+        "spawn_y": 3661,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit",
+        "spawn_x": 3037,
+        "spawn_y": 3683,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_bandit",
+        "spawn_x": 3038,
+        "spawn_y": 3670,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:donny_the_lad",
+        "spawn_x": 3038,
+        "spawn_y": 3695,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_bandit",
+        "spawn_x": 3039,
+        "spawn_y": 3660,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_heather",
+        "spawn_x": 3039,
+        "spawn_y": 3700,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit",
+        "spawn_x": 3040,
+        "spawn_y": 3703,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 3049,
+        "spawn_y": 3691,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3049,
+        "spawn_y": 3695,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:326",
+        "spawn_x": 3050,
+        "spawn_y": 3704,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

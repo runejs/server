@@ -1,0 +1,86 @@
+[
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3039,
+        "spawn_y": 3950,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3039,
+        "spawn_y": 3955,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3039,
+        "spawn_y": 3958,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3040,
+        "spawn_y": 3955,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3041,
+        "spawn_y": 3950,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3041,
+        "spawn_y": 3951,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3041,
+        "spawn_y": 3953,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3041,
+        "spawn_y": 3956,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3043,
+        "spawn_y": 3950,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3043,
+        "spawn_y": 3951,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3043,
+        "spawn_y": 3956,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3043,
+        "spawn_y": 3958,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

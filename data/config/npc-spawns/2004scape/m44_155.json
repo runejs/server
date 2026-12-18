@@ -1,0 +1,114 @@
+[
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2819,
+        "spawn_y": 9950,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2824,
+        "spawn_y": 9934,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2827,
+        "spawn_y": 9925,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2828,
+        "spawn_y": 9956,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2834,
+        "spawn_y": 9940,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2836,
+        "spawn_y": 9953,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2844,
+        "spawn_y": 9944,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2857,
+        "spawn_y": 9969,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior:145",
+        "spawn_x": 2864,
+        "spawn_y": 9950,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior:145",
+        "spawn_x": 2865,
+        "spawn_y": 9951,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior:145",
+        "spawn_x": 2866,
+        "spawn_y": 9948,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_queen",
+        "spawn_x": 2866,
+        "spawn_y": 9956,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior:145",
+        "spawn_x": 2867,
+        "spawn_y": 9948,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior:145",
+        "spawn_x": 2867,
+        "spawn_y": 9951,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior:145",
+        "spawn_x": 2868,
+        "spawn_y": 9950,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2872,
+        "spawn_y": 9972,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]
