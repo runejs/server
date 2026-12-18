@@ -391,8 +391,9 @@ export const npcProjectileProblems = (key: string, combat: NpcCombatServerConfig
             problems.push(...projectileProfileProblems(projectile.profile, key));
         }
         // Only a spell brings its own graphic to fly; a shot seen only where it lands (Jad's rock) names its impact, and
-        // a ranged blow from beside the target (a dust devil's) flies nowhere, its profile only its timing
-        if (projectile && projectile.travel === undefined && !spell && impact === undefined && (range ?? 1) > 1) {
+        // a ranged blow stated to be made from beside the target (a dust devil's) flies nowhere, its profile only its
+        // timing
+        if (projectile && projectile.travel === undefined && !spell && impact === undefined && range !== 1) {
             problems.push(`${key}'s projectile names no travel graphic, and casts no spell that has one`);
         }
     }

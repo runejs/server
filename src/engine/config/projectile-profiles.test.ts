@@ -61,6 +61,8 @@ describe('projectile profiles in config', () => {
             [],
         );
         expect(npcProjectileProblems('rs:x', { attacks: [{ type: 'ranged', projectile: profileOnly }] })[0]).toContain('no travel graphic');
+        // A ranged blow from beside the target flies nowhere: its profile is only its timing (a dust devil's)
+        expect(npcProjectileProblems('rs:x', { attacks: [{ type: 'ranged', attack_range: 1, projectile: profileOnly }] })).toEqual([]);
     });
 
     it("checks an NPC's origin and every attack's profile", () => {
