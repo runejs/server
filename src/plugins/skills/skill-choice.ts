@@ -21,6 +21,15 @@ export const skillChoiceScreen = (): SkillChoiceScreen => widgets.skillChoice as
 interface PendingChoice {
     chosen: SkillName | null;
     onChoose: (skill: SkillName) => void;
+    refuse?: (skill: SkillName) => string | null;
+}
+
+export interface SkillChoiceOptions {
+    /**
+     * Why a skill may not be picked (a quest not done, a level too low), or null when it may. A refused pick says why
+     * and leaves nothing picked, as the game's lamp script does.
+     */
+    refuse?: (skill: SkillName) => string | null;
 }
 
 const pending = new WeakMap<Player, PendingChoice>();
@@ -29,9 +38,9 @@ const pending = new WeakMap<Player, PendingChoice>();
  * Opens the skill choice for a player. `onChoose` runs once, with the skill picked, when they confirm; the screen is
  * closed by then. A choice already open is replaced.
  */
-export const openSkillChoice = (player: Player, onChoose: (skill: SkillName) => void): void => {
+export const openSkillChoice = (player: Player, onChoose: (skill: SkillName) => void, options: SkillChoiceOptions = {}): void => {
     const screen = skillChoiceScreen();
-    const choice: PendingChoice = { chosen: null, onChoose };
+    const choice: PendingChoice = { chosen: null, onChoose, refuse: options.refuse };
     pending.set(player, choice);
     player.outgoingPackets.updateClientConfig(screen.selectionVarp, 0);
     player.interfaceState.openWidget(screen.widgetId, { slot: 'screen' });
@@ -54,7 +63,15 @@ export const pressSkillChoiceButton = (player: Player, buttonId: number): void =
     const screen = skillChoiceScreen();
     const place = screen.skills.findIndex(entry => entry.button === buttonId);
     if (place !== -1) {
-        choice.chosen = screen.skills[place].skill;
+        const skill = screen.skills[place].skill;
+        const refused = choice.refuse?.(skill) ?? null;
+        if (refused) {
+            player.sendMessage(refused);
+            choice.chosen = null;
+            player.outgoingPackets.updateClientConfig(screen.selectionVarp, 0);
+            return;
+        }
+        choice.chosen = skill;
         player.outgoingPackets.updateClientConfig(screen.selectionVarp, place + 1);
         return;
     }
