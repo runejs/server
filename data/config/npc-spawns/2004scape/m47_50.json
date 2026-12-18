@@ -1,0 +1,129 @@
+[
+    {
+        "npc": "rs:woman",
+        "spawn_x": 3011,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gerrant",
+        "spawn_x": 3013,
+        "spawn_y": 3225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grum",
+        "spawn_x": 3013,
+        "spawn_y": 3248,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wydin",
+        "spawn_x": 3014,
+        "spawn_y": 3204,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3014,
+        "spawn_y": 3232,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3016,
+        "spawn_y": 3232,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3017,
+        "spawn_y": 3238,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seaman_thresnor",
+        "spawn_x": 3026,
+        "spawn_y": 3217,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:captain_tobias",
+        "spawn_x": 3028,
+        "spawn_y": 3216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seaman_lorris",
+        "spawn_x": 3028,
+        "spawn_y": 3221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brian",
+        "spawn_x": 3028,
+        "spawn_y": 3250,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana",
+        "spawn_x": 3045,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rusty_anchor_bartender",
+        "spawn_x": 3045,
+        "spawn_y": 3257,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana",
+        "spawn_x": 3046,
+        "spawn_y": 3234,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:klarense",
+        "spawn_x": 3047,
+        "spawn_y": 3204,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana",
+        "spawn_x": 3049,
+        "spawn_y": 3235,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:redbeard_frank",
+        "spawn_x": 3053,
+        "spawn_y": 3250,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cabin_boy_jenkins",
+        "spawn_x": 3046,
+        "spawn_y": 3207,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -7,7 +7,7 @@ import { modelProblem } from '@engine/cache/model-check';
 import { type NpcDefinition, decodeNpcFile } from '@engine/cache/npc-codec';
 import { type ObjectDefinition, decodeObjectFile } from '@engine/cache/object-codec';
 import { frameFramemap } from '@engine/cache/rewriters';
-import { type SequenceDefinition, decodeSequenceFile } from '@engine/cache/sequence-codec';
+import { type SequenceDefinition, decodeSequenceFile, encodeSequenceFile } from '@engine/cache/sequence-codec';
 import { type SpotAnimDefinition, decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import { decodeVarbitFile } from '@engine/cache/var-codec';
 import { cacheBlockFromDefinition } from '@engine/config/item-cache-config';
@@ -20,6 +20,24 @@ import { ARCHIVE, CONFIG, type SourceCache } from './source';
 // The synths (sound effects): one per group, in the 435 and the OSRS caches alike
 const SYNTHS = 4;
 const digest = (data: Buffer): string => createHash('sha256').update(data).digest('hex');
+
+/**
+ * The file a mod's sequence is written as: the source's own bytes, unless the frame-sound check changed it, then its
+ * checked definition re-encoded. Re-encoding is allowed only where it is lossless: the source's definition, encoded
+ * and read back, must be the definition it was, or the import stops. Bytes are not compared: OSRS writes the opcodes
+ * in another order (5, 4, 3, 1, 13) than ours (1, 3, 4, 5, 13), the same content. An opcode the codec lacks cannot pass
+ * either way: the decoder refuses it.
+ */
+export const sequenceFileFor = (id: number, raw: Buffer, checked: SequenceDefinition, changed: boolean): Buffer => {
+    if (!changed) {
+        return raw;
+    }
+    const original = decodeSequenceFile(id, raw, 'newer');
+    if (!isDeepStrictEqual(decodeSequenceFile(id, encodeSequenceFile(original, 'newer'), 'newer'), original)) {
+        throw new Error(`Sequence ${id} cannot be re-encoded without loss, so its checked frame sounds cannot be written.`);
+    }
+    return encodeSequenceFile(checked, 'newer');
+};
 
 /**
  * A sequence's frame sounds, each checked against our synths by `ourSynthFor` (our id for the source's synth when ours
@@ -569,7 +587,15 @@ const writeFiles = (
             files.set(`cache/frames/${slug}/${file}.dat`, bytes);
         }
     }
-    for (const [id, slug] of imported.sequences) files.set(`cache/sequences/${slug}.dat`, source.config(CONFIG.sequences).get(id)!);
+    for (const [id, slug] of imported.sequences) {
+        // Its checked frame sounds, where the check dropped or moved any; its own bytes otherwise
+        const key = `sequences:${slug}`;
+        const changed = key in result.droppedFrameSounds || key in result.remappedFrameSounds;
+        files.set(
+            `cache/sequences/${slug}.dat`,
+            sequenceFileFor(id, source.config(CONFIG.sequences).get(id)!, definitions.sequences.get(id)!, changed),
+        );
+    }
     for (const [id, slug] of imported.varbits) files.set(`cache/varbits/${slug}.dat`, source.config(CONFIG.varbits).get(id)!);
     for (const [id, slug] of imported.varps) files.set(`cache/varps/${slug}.dat`, source.config(CONFIG.varps).get(id)!);
     for (const [id, slug] of imported.spotanims) {

@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:hudon",
+        "spawn_x": 2511,
+        "spawn_y": 3484,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:almera",
+        "spawn_x": 2522,
+        "spawn_y": 3498,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

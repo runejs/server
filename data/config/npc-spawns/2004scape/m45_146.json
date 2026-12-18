@@ -1,0 +1,142 @@
+[
+    {
+        "npc": "rs:undead_one",
+        "spawn_x": 2886,
+        "spawn_y": 9356,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:505",
+        "spawn_x": 2886,
+        "spawn_y": 9360,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:504",
+        "spawn_x": 2888,
+        "spawn_y": 9376,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one",
+        "spawn_x": 2888,
+        "spawn_y": 9381,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:504",
+        "spawn_x": 2889,
+        "spawn_y": 9363,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:503",
+        "spawn_x": 2891,
+        "spawn_y": 9366,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:503",
+        "spawn_x": 2892,
+        "spawn_y": 9384,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:504",
+        "spawn_x": 2894,
+        "spawn_y": 9358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one",
+        "spawn_x": 2895,
+        "spawn_y": 9349,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:503",
+        "spawn_x": 2896,
+        "spawn_y": 9362,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:505",
+        "spawn_x": 2898,
+        "spawn_y": 9365,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one",
+        "spawn_x": 2899,
+        "spawn_y": 9368,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:505",
+        "spawn_x": 2901,
+        "spawn_y": 9355,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:504",
+        "spawn_x": 2908,
+        "spawn_y": 9354,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:503",
+        "spawn_x": 2910,
+        "spawn_y": 9349,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:505",
+        "spawn_x": 2916,
+        "spawn_y": 9347,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:505",
+        "spawn_x": 2917,
+        "spawn_y": 9353,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:504",
+        "spawn_x": 2923,
+        "spawn_y": 9355,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:504",
+        "spawn_x": 2928,
+        "spawn_y": 9348,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_one:505",
+        "spawn_x": 2928,
+        "spawn_y": 9354,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

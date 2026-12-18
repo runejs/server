@@ -1,0 +1,65 @@
+[
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3160,
+        "spawn_y": 3568,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3167,
+        "spawn_y": 3576,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3171,
+        "spawn_y": 3579,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3172,
+        "spawn_y": 3561,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3175,
+        "spawn_y": 3572,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3179,
+        "spawn_y": 3564,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3184,
+        "spawn_y": 3580,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3189,
+        "spawn_y": 3563,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3190,
+        "spawn_y": 3570,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

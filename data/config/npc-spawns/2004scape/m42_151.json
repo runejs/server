@@ -1,0 +1,86 @@
+[
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2694,
+        "spawn_y": 9687,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2696,
+        "spawn_y": 9689,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2697,
+        "spawn_y": 9693,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2699,
+        "spawn_y": 9688,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2719,
+        "spawn_y": 9668,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2719,
+        "spawn_y": 9715,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2720,
+        "spawn_y": 9702,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2722,
+        "spawn_y": 9669,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2723,
+        "spawn_y": 9707,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2724,
+        "spawn_y": 9713,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hellhound",
+        "spawn_x": 2734,
+        "spawn_y": 9688,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hellhound",
+        "spawn_x": 2734,
+        "spawn_y": 9693,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

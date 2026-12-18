@@ -1,0 +1,135 @@
+[
+    {
+        "npc": "rs:master_chef",
+        "spawn_x": 3075,
+        "spawn_y": 3085,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3082,
+        "spawn_y": 3077,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:quest_guide",
+        "spawn_x": 3085,
+        "spawn_y": 3122,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3092,
+        "spawn_y": 3082,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:155",
+        "spawn_x": 3093,
+        "spawn_y": 3086,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:155",
+        "spawn_x": 3097,
+        "spawn_y": 3085,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:952",
+        "spawn_x": 3099,
+        "spawn_y": 3090,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:952",
+        "spawn_x": 3101,
+        "spawn_y": 3092,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:952",
+        "spawn_x": 3103,
+        "spawn_y": 3092,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:survival_expert",
+        "spawn_x": 3103,
+        "spawn_y": 3095,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3109,
+        "spawn_y": 3090,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3112,
+        "spawn_y": 3093,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:953",
+        "spawn_x": 3120,
+        "spawn_y": 3125,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:953",
+        "spawn_x": 3122,
+        "spawn_y": 3125,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 3125,
+        "spawn_y": 3084,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brother_brace",
+        "spawn_x": 3125,
+        "spawn_y": 3106,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:financial_advisor",
+        "spawn_x": 3127,
+        "spawn_y": 3124,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:155",
+        "spawn_x": 3129,
+        "spawn_y": 3091,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:155",
+        "spawn_x": 3135,
+        "spawn_y": 3084,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

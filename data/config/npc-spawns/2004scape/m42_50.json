@@ -1,0 +1,86 @@
+[
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2691,
+        "spawn_y": 3215,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2692,
+        "spawn_y": 3204,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2695,
+        "spawn_y": 3216,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2698,
+        "spawn_y": 3206,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2699,
+        "spawn_y": 3212,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2715,
+        "spawn_y": 3218,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2719,
+        "spawn_y": 3223,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2720,
+        "spawn_y": 3212,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2722,
+        "spawn_y": 3220,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2724,
+        "spawn_y": 3215,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2729,
+        "spawn_y": 3224,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2733,
+        "spawn_y": 3225,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    }
+]

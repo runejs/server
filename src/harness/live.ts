@@ -110,8 +110,17 @@ export class AdminClient {
         return this.call('truth', { username });
     }
 
-    public spawnNpc(npc: string | number, at: { x: number; y: number; level?: number }, face?: string) {
-        return this.call('spawn_npc', { npc, at, face });
+    /**
+     * Spawns an NPC, in a private instance when `instance` names one (from instanceCreate). A tile the NPC could not
+     * stand on is refused unless `force`.
+     */
+    public spawnNpc(
+        npc: string | number,
+        at: { x: number; y: number; level?: number },
+        face?: string,
+        options: { instance?: string; force?: boolean } = {},
+    ): Promise<{ index: number; id: number; key: string; instance: string }> {
+        return this.call('spawn_npc', { npc, at, face, ...options });
     }
 
     public spawnObject(object: { id: number; at: { x: number; y: number; level?: number }; type?: number; orientation?: number }) {
@@ -126,8 +135,35 @@ export class AdminClient {
         return this.call('set_skill', { username, skill, level });
     }
 
-    public teleport(username: string, at: { x: number; y: number; level?: number }) {
-        return this.call('teleport', { username, at });
+    /** Teleports a player; with `instance`, within their own private instance, which stays open. */
+    public teleport(username: string, at: { x: number; y: number; level?: number }, instance?: string) {
+        return this.call('teleport', { username, at, ...(instance === undefined ? {} : { instance }) });
+    }
+
+    /**
+     * Opens a private copy of the place around a tile for a player and puts them in it: what is spawned there with its
+     * id lives only there. It closes when they leave it or log out, or on instanceClose.
+     */
+    public instanceCreate(
+        username: string,
+        around: { x: number; y: number; level?: number },
+        size: { chunks?: number; width?: number; height?: number } = {},
+    ): Promise<{ id: string; owner: string; bounds: { x: number; y: number; w: number; h: number; level?: number } }> {
+        const { chunks, ...tiles } = size;
+        return this.call('instance_create', {
+            username,
+            around,
+            ...(chunks === undefined ? {} : { chunks }),
+            ...(Object.keys(tiles).length === 0 ? {} : { size: tiles }),
+        });
+    }
+
+    public instanceClose(id: string): Promise<{ closed: string }> {
+        return this.call('instance_close', { instance: id });
+    }
+
+    public instanceList(): Promise<Array<{ id: string; owner: string }>> {
+        return this.call('instance_list');
     }
 
     public message(username: string, text: string) {

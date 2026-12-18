@@ -1,0 +1,163 @@
+[
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2568,
+        "spawn_y": 2991,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2574,
+        "spawn_y": 2988,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2584,
+        "spawn_y": 2967,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2585,
+        "spawn_y": 2977,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2592,
+        "spawn_y": 2965,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2595,
+        "spawn_y": 2964,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2595,
+        "spawn_y": 2968,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2596,
+        "spawn_y": 2962,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2596,
+        "spawn_y": 2970,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2599,
+        "spawn_y": 2962,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2599,
+        "spawn_y": 2970,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2602,
+        "spawn_y": 2955,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2602,
+        "spawn_y": 2969,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2603,
+        "spawn_y": 2966,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2605,
+        "spawn_y": 2963,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2607,
+        "spawn_y": 2967,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2608,
+        "spawn_y": 2980,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2609,
+        "spawn_y": 2990,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2610,
+        "spawn_y": 2958,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2610,
+        "spawn_y": 2961,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2610,
+        "spawn_y": 2965,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2614,
+        "spawn_y": 2998,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2615,
+        "spawn_y": 2987,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

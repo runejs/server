@@ -1,0 +1,86 @@
+[
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2826,
+        "spawn_y": 9518,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2834,
+        "spawn_y": 9499,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2834,
+        "spawn_y": 9513,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2836,
+        "spawn_y": 9522,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2838,
+        "spawn_y": 9490,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2848,
+        "spawn_y": 9483,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2849,
+        "spawn_y": 9517,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2857,
+        "spawn_y": 9501,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2857,
+        "spawn_y": 9523,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2860,
+        "spawn_y": 9517,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2863,
+        "spawn_y": 9493,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2866,
+        "spawn_y": 9512,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,114 @@
+[
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2513,
+        "spawn_y": 9569,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2515,
+        "spawn_y": 9568,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2515,
+        "spawn_y": 9571,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2515,
+        "spawn_y": 9573,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:golrie",
+        "spawn_x": 2515,
+        "spawn_y": 9581,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2519,
+        "spawn_y": 9561,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2519,
+        "spawn_y": 9571,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2522,
+        "spawn_y": 9561,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2529,
+        "spawn_y": 9555,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2533,
+        "spawn_y": 9556,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2539,
+        "spawn_y": 9566,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2541,
+        "spawn_y": 9566,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2541,
+        "spawn_y": 9569,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2542,
+        "spawn_y": 9557,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2543,
+        "spawn_y": 9564,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2548,
+        "spawn_y": 9567,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    }
+]

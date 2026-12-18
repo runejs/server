@@ -1,0 +1,72 @@
+[
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2690,
+        "spawn_y": 9807,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2693,
+        "spawn_y": 9816,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2695,
+        "spawn_y": 9826,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2696,
+        "spawn_y": 9839,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2708,
+        "spawn_y": 9842,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:king_black_dragon",
+        "spawn_x": 2716,
+        "spawn_y": 9817,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2719,
+        "spawn_y": 9845,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2731,
+        "spawn_y": 9845,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2744,
+        "spawn_y": 9840,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_spider",
+        "spawn_x": 2745,
+        "spawn_y": 9829,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

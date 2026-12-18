@@ -18,7 +18,8 @@ describeWhenAsked('the cost of a busy tick', () => {
     const durations: number[] = [];
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 52 });
+        // The whole world, as the server spawns it: thousands of NPCs across the map, most far from the player
+        scene = await Scene.create({ seed: 52, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { ...CENTRE, level: 0 }, skills: { hitpoints: 99, defence: 99 } });
         const { time } = await scene.begin();
         const world = scene.world;

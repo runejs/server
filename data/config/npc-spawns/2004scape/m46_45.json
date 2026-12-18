@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2954,
+        "spawn_y": 2904,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2958,
+        "spawn_y": 2900,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2958,
+        "spawn_y": 2903,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2961,
+        "spawn_y": 2896,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    }
+]

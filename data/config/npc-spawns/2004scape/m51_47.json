@@ -1,0 +1,268 @@
+[
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3264,
+        "spawn_y": 3008,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3265,
+        "spawn_y": 3066,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3266,
+        "spawn_y": 3008,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3266,
+        "spawn_y": 3010,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3267,
+        "spawn_y": 3066,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3267,
+        "spawn_y": 3068,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3268,
+        "spawn_y": 3052,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mercenary_captain",
+        "spawn_x": 3270,
+        "spawn_y": 3029,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rowdy_guard",
+        "spawn_x": 3280,
+        "spawn_y": 3026,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3281,
+        "spawn_y": 3056,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3285,
+        "spawn_y": 3066,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave",
+        "spawn_x": 3287,
+        "spawn_y": 3016,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart_driver",
+        "spawn_x": 3287,
+        "spawn_y": 3022,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rowdy_guard",
+        "spawn_x": 3287,
+        "spawn_y": 3030,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3287,
+        "spawn_y": 3065,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3287,
+        "spawn_y": 3067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave",
+        "spawn_x": 3293,
+        "spawn_y": 3016,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rowdy_guard",
+        "spawn_x": 3296,
+        "spawn_y": 3026,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave",
+        "spawn_x": 3300,
+        "spawn_y": 3016,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave",
+        "spawn_x": 3302,
+        "spawn_y": 3016,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave",
+        "spawn_x": 3302,
+        "spawn_y": 3030,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave",
+        "spawn_x": 3303,
+        "spawn_y": 3023,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave",
+        "spawn_x": 3303,
+        "spawn_y": 3025,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3307,
+        "spawn_y": 3055,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3310,
+        "spawn_y": 3068,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3310,
+        "spawn_y": 3070,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3312,
+        "spawn_y": 3068,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3318,
+        "spawn_y": 3020,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3318,
+        "spawn_y": 3040,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3320,
+        "spawn_y": 3054,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3322,
+        "spawn_y": 3011,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3322,
+        "spawn_y": 3032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3322,
+        "spawn_y": 3052,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3323,
+        "spawn_y": 3055,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3324,
+        "spawn_y": 3013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3324,
+        "spawn_y": 3030,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3325,
+        "spawn_y": 3010,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3325,
+        "spawn_y": 3033,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,226 @@
+[
+    {
+        "npc": "rs:fishing_spot:330",
+        "spawn_x": 3267,
+        "spawn_y": 3148,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:496",
+        "spawn_x": 3267,
+        "spawn_y": 3164,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:497",
+        "spawn_x": 3267,
+        "spawn_y": 3166,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:496",
+        "spawn_x": 3267,
+        "spawn_y": 3167,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:497",
+        "spawn_x": 3267,
+        "spawn_y": 3168,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:496",
+        "spawn_x": 3267,
+        "spawn_y": 3169,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:camel",
+        "spawn_x": 3274,
+        "spawn_y": 3167,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:330",
+        "spawn_x": 3276,
+        "spawn_y": 3140,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tanner",
+        "spawn_x": 3276,
+        "spawn_y": 3193,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:16",
+        "spawn_x": 3277,
+        "spawn_y": 3187,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3280,
+        "spawn_y": 3145,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3282,
+        "spawn_y": 3176,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3284,
+        "spawn_y": 3170,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3284,
+        "spawn_y": 3174,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:16",
+        "spawn_x": 3284,
+        "spawn_y": 3199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:osman",
+        "spawn_x": 3286,
+        "spawn_y": 3180,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3288,
+        "spawn_y": 3168,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zeke",
+        "spawn_x": 3288,
+        "spawn_y": 3190,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3292,
+        "spawn_y": 3169,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:16",
+        "spawn_x": 3294,
+        "spawn_y": 3196,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3295,
+        "spawn_y": 3168,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3301,
+        "spawn_y": 3170,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3301,
+        "spawn_y": 3174,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:al_kharid_warrior",
+        "spawn_x": 3301,
+        "spawn_y": 3177,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hassan",
+        "spawn_x": 3302,
+        "spawn_y": 3163,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:16",
+        "spawn_x": 3303,
+        "spawn_y": 3199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_assistant:525",
+        "spawn_x": 3316,
+        "spawn_y": 3182,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_keeper:524",
+        "spawn_x": 3316,
+        "spawn_y": 3184,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3319,
+        "spawn_y": 3139,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:witch:177",
+        "spawn_x": 3321,
+        "spawn_y": 3139,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3322,
+        "spawn_y": 3141,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3324,
+        "spawn_y": 3138,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

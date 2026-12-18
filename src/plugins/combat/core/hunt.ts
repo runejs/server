@@ -78,7 +78,8 @@ export const startHunting = (npc: Npc, radius: number): void => {
     const hunt = async (): Promise<void> => {
         while (npc.exists) {
             try {
-                await npc.tickQueue.requestTicks({ ticks: 1 });
+                // Nobody near, nobody to find: the search may wait with the NPC's turn (Npc.mayPause)
+                await npc.tickQueue.requestTicks({ ticks: 1, pausable: true });
             } catch {
                 return;
             }

@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2561,
+        "spawn_y": 3355,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2561,
+        "spawn_y": 3357,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:311",
+        "spawn_x": 2561,
+        "spawn_y": 3374,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2563,
+        "spawn_y": 3355,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2563,
+        "spawn_y": 3358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:311",
+        "spawn_x": 2566,
+        "spawn_y": 3370,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 2567,
+        "spawn_y": 3384,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:edmond",
+        "spawn_x": 2568,
+        "spawn_y": 3334,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2569,
+        "spawn_y": 3387,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2572,
+        "spawn_y": 3383,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2572,
+        "spawn_y": 3388,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:alrena",
+        "spawn_x": 2573,
+        "spawn_y": 3333,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2575,
+        "spawn_y": 3384,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:718",
+        "spawn_x": 2582,
+        "spawn_y": 3329,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_335",
+        "spawn_x": 2592,
+        "spawn_y": 3336,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:farmer_brumty",
+        "spawn_x": 2600,
+        "spawn_y": 3358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2616,
+        "spawn_y": 3330,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2619,
+        "spawn_y": 3330,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

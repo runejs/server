@@ -1,0 +1,65 @@
+[
+    {
+        "npc": "rs:ungadulu",
+        "spawn_x": 2792,
+        "spawn_y": 9327,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:death_wing",
+        "spawn_x": 2796,
+        "spawn_y": 9304,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:death_wing",
+        "spawn_x": 2799,
+        "spawn_y": 9308,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:death_wing",
+        "spawn_x": 2800,
+        "spawn_y": 9301,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:death_wing",
+        "spawn_x": 2803,
+        "spawn_y": 9296,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:death_wing",
+        "spawn_x": 2806,
+        "spawn_y": 9292,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:death_wing",
+        "spawn_x": 2808,
+        "spawn_y": 9308,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:death_wing",
+        "spawn_x": 2811,
+        "spawn_y": 9296,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:death_wing",
+        "spawn_x": 2811,
+        "spawn_y": 9301,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

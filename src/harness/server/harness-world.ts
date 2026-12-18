@@ -5,6 +5,7 @@ import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import type { ModsConfig } from '@engine/mods/sources';
 
+import { npcSpawns } from '@engine/config/config-handler';
 import { loadPackets } from '@engine/net/inbound-packet-handler';
 import { seedRandom, unseedRandom } from '@engine/util/rng';
 import { activateGameWorld } from '@engine/world';
@@ -63,7 +64,19 @@ export interface HarnessWorldOptions {
      * whose release reads it (feature bit 2), and a `builtCacheDir` of the scene's own.
      */
     sequenceFormat?: '435' | 'newer';
+    /**
+     * Folders of data/config/npc-spawns whose spawns the world leaves out (DEFAULT_LEFT_OUT_NPC_SPAWNS unless given):
+     * a scene of one mechanic on quiet ground does without the map's imported crowd. [] spawns everything, as the
+     * server does.
+     */
+    leaveOutNpcSpawns?: string[];
 }
+
+/**
+ * The spawns a scene leaves out unless it asks for them: those the 2004scape import wrote, thousands across the map,
+ * which a scene of one mechanic would trip over (an aggressive goblin joining a duel, a man on the tile it clicks).
+ */
+export const DEFAULT_LEFT_OUT_NPC_SPAWNS = ['2004scape'];
 
 export interface HarnessWorld {
     readonly world: World;
@@ -147,6 +160,11 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
     if (!(await setupConfig(configDir))) {
         throw new Error('The harness server configuration could not be loaded.');
     }
+
+    // Spawns the scene does without, taken out of the loaded config before the world spawns anything
+    const leftOut = options.leaveOutNpcSpawns ?? DEFAULT_LEFT_OUT_NPC_SPAWNS;
+    const kept = npcSpawns.filter(spawn => !leftOut.some(folder => spawn.source?.startsWith(`${folder}/`)));
+    npcSpawns.splice(0, npcSpawns.length, ...kept);
 
     // The login server reads the game's live config at each login: a scene may set minimumClientRelease after the build
     const loginServer = launchLoginServer({

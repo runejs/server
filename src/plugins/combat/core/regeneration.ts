@@ -43,9 +43,9 @@ const stateOf = (actor: Actor): RegenerationState => {
  * Waits the ticks as a normal timer would: behind a modal interface and a delay, and never once the actor has
  * left the world. Resolves false when the wait ended for good.
  */
-const wait = async (actor: Actor, ticks: number): Promise<boolean> => {
+const wait = async (actor: Actor, ticks: number, pausable?: () => boolean): Promise<boolean> => {
     try {
-        await actor.tickQueue.requestTicks({ ticks });
+        await actor.tickQueue.requestTicks({ ticks, pausable });
         return true;
     } catch {
         return false;
@@ -57,7 +57,9 @@ const regenerateHitpoints = async (actor: Actor, run: number): Promise<void> => 
     while (state.hitpointsRun === run) {
         // Rapid Heal doubles the rate
         const ticks = isPlayer(actor) && isPraying(actor, 'rapid_heal') ? HITPOINTS_REGENERATION_TICKS / 2 : HITPOINTS_REGENERATION_TICKS;
-        if (!(await wait(actor, ticks))) {
+        // An NPC with nothing to restore may let the timer wait with its turn while nobody is near (Npc.mayPause);
+        // a hurt or drained one keeps healing, watched or not
+        if (!(await wait(actor, ticks, isNpc(actor) ? npcWholeCheck(actor) : undefined))) {
             return;
         }
         if (state.hitpointsRun !== run || isDying(actor)) {
@@ -71,6 +73,17 @@ const regenerateHitpoints = async (actor: Actor, run: number): Promise<void> => 
             restoreNpcStats(actor);
         }
     }
+};
+
+/**
+ * Whether an NPC has its hitpoints and every combat stat at their levels, nothing for regeneration to restore: a
+ * check asked every tick while the NPC waits unwatched, so its levels are looked up once, when the wait starts.
+ */
+const npcWholeCheck = (npc: Npc): (() => boolean) => {
+    const hitpoints = Skill.HITPOINTS;
+    const max = maxHitpointsOf(npc);
+    const bases = NPC_COMBAT_SKILLS.map(skill => [Skill[skill.toUpperCase() as keyof typeof Skill], baseLevelOf(npc, skill)] as const);
+    return () => npc.skills.get(hitpoints).level >= max && bases.every(([skill, base]) => npc.skills.get(skill).level >= base);
 };
 
 /**

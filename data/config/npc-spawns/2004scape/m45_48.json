@@ -1,0 +1,79 @@
+[
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2893,
+        "spawn_y": 3078,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2897,
+        "spawn_y": 3081,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2900,
+        "spawn_y": 3080,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2902,
+        "spawn_y": 3073,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2906,
+        "spawn_y": 3084,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2908,
+        "spawn_y": 3080,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2909,
+        "spawn_y": 3077,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:albatross",
+        "spawn_x": 2914,
+        "spawn_y": 3106,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cormorant",
+        "spawn_x": 2931,
+        "spawn_y": 3108,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:albatross",
+        "spawn_x": 2934,
+        "spawn_y": 3105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2937,
+        "spawn_y": 3104,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]
