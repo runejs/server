@@ -61,6 +61,15 @@ describe('a Barrows piece in a fight', () => {
         expect(self().equipment.items[MAIN_HAND]?.itemId).toBe(id('rs:dharoks_axe:1'));
     });
 
+    it("keeps the client in step through hits on a goblin with more hitpoints than the hit block's byte holds", async () => {
+        // The client holds a hit's hitpoints in a byte each; 5000 once broke the update and froze its view
+        await time.until({ observation: 'npc.hit', maxTicks: 20 });
+        const seen = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin')!;
+        expect(seen.hitpoints).not.toBeNull();
+        expect(seen.hitpoints!.max).toBeLessThanOrEqual(255);
+        expect(seen.hitpoints!.current).toBeGreaterThan(0);
+    });
+
     it('loses a point every 90 ticks it stays in combat', async () => {
         await time.advance(DEGRADE_EVERY_TICKS + 8);
         expect(helm()?.data?.durability).toBe(998);
