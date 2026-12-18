@@ -4436,7 +4436,50 @@
             "colours": [[5353, 918], [8, 918], [0, 7054], [8741, 7054], [25238, 7054]],
             "scale_x": 96,
             "scale_y": 96
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 67,
+            "strength": 7,
+            "defence": 30,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 20,
+            "slash": 20,
+            "crush": 20,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1542,
+            "death": 1541
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 1540,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
+        },
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Death spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Fiendish ashes"
     },
     "rs:abyssal_demon": {
         "cache": {

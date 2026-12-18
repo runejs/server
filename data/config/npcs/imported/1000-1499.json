@@ -14230,7 +14230,72 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10545, 10545], [12589, 12589], [12713, 12713], [6466, 6466], [6577, 6577], [6697, 6697]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 8,
+            "attack": 0,
+            "strength": 0,
+            "defence": 22,
+            "ranged": 5,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 10,
+            "strength": 10
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 30,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 1278,
+            "death": 1279
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1277,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 109,
+                        "profile": {
+                            "start_height": 8,
+                            "end_height": 31,
+                            "delay": 20,
+                            "slope": 10,
+                            "length": 26,
+                            "offset": 56,
+                            "step": 10
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:thin_snail",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Myre Blamish Snail#Round\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Blamish myre shell (round)"
     },
     "rs:blood_blamish_snail": {
         "cache": {
@@ -14258,7 +14323,72 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10545, 9653], [12589, 10671], [12713, 10667], [6466, 8875], [6577, 8759], [6697, 8772]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 0,
+            "strength": 0,
+            "defence": 18,
+            "ranged": 7,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 10,
+            "strength": 10
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 30,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 1278,
+            "death": 1279
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1277,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 109,
+                        "profile": {
+                            "start_height": 8,
+                            "end_height": 31,
+                            "delay": 20,
+                            "slope": 10,
+                            "length": 26,
+                            "offset": 56,
+                            "step": 10
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:thin_snail",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Ochre Blamish Snail#Round\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 10; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Blamish ochre shell (round)"
     },
     "rs:bruise_blamish_snail": {
         "cache": {
@@ -14286,7 +14416,77 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10545, 7983], [12589, 6955], [12713, 7077], [6466, 5945], [6577, 6061], [6697, 5033]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 0,
+            "strength": 0,
+            "defence": 20,
+            "ranged": 10,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 10,
+            "strength": 10
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 30,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 1278,
+            "death": 1279
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1277,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 109,
+                        "profile": {
+                            "start_height": 8,
+                            "end_height": 31,
+                            "delay": 20,
+                            "slope": 10,
+                            "length": 26,
+                            "offset": 56,
+                            "step": 10
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:blamish_bark_shell",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:lean_snail",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Bark Blamish Snail\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 15; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:myre_blamish_snail:1232": {
         "cache": {
@@ -14300,7 +14500,72 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10545, 10545], [12589, 12589], [12713, 12713], [7605, 7605], [7494, 7494]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 13,
+            "attack": 0,
+            "strength": 0,
+            "defence": 12,
+            "ranged": 8,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 10,
+            "strength": 10
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 30,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 1278,
+            "death": 1279
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1277,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 109,
+                        "profile": {
+                            "start_height": 8,
+                            "end_height": 31,
+                            "delay": 20,
+                            "slope": 10,
+                            "length": 26,
+                            "offset": 56,
+                            "step": 10
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:thin_snail",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Myre Blamish Snail#Pointed\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 10; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Blamish myre shell (pointed)"
     },
     "rs:blood_blamish_snail:1233": {
         "cache": {
@@ -14328,7 +14593,72 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10545, 9653], [12589, 10671], [12713, 10667], [7494, 8772], [7605, 8875]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 0,
+            "strength": 0,
+            "defence": 25,
+            "ranged": 8,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 10,
+            "strength": 10
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 30,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 1278,
+            "death": 1279
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1277,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 109,
+                        "profile": {
+                            "start_height": 8,
+                            "end_height": 31,
+                            "delay": 20,
+                            "slope": 10,
+                            "length": 26,
+                            "offset": 56,
+                            "step": 10
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:thin_snail",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Ochre Blamish Snail#Pointed\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 15; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Blamish ochre shell (pointed)"
     },
     "rs:bruise_blamish_snail:1235": {
         "cache": {

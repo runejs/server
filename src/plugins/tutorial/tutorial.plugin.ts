@@ -3,14 +3,11 @@ import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { findNpc, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import type { QuestJournalHandler } from '@engine/config/quest-config';
-import { questDialogueActionFactory } from '@engine/config/quest-config';
 import { tabIndex } from '@engine/interface/interface-state';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
-import { Quest } from '@engine/world/actor/player/quest';
 import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
@@ -19,8 +16,9 @@ import { Subject } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { v4 } from 'uuid';
 import { harlanDialogueHandler } from './melee-tutor-dialogue';
+import { setTutorialProgress, tutorialDialogueAction, tutorialProgress } from './progress';
 import { runescapeGuideDialogueHandler } from './runescape-guide-dialogue';
-import { goblinDiplomacyStageHandler } from './stage-handler';
+import { tutorialStageHandler } from './stage-handler';
 
 export const tutorialTabWidgetOrder = [
     [tabIndex['settings'], widgets.settingsTab],
@@ -57,7 +55,7 @@ export function showTabWidgetHint(
     player.outgoingPackets.blinkTabIcon(tabIndex);
 
     tabClickEvent.event.pipe(take(1)).subscribe(async () => {
-        player.setQuestProgress('tyn:goblin_diplomacy', finalProgress);
+        setTutorialProgress(player, finalProgress);
         tabClickEvent.event.complete();
         delete player.metadata.tabClickEvent;
         await tutorialHandler(player);
@@ -96,7 +94,7 @@ export function npcHint(player: Player, npcKey: string | number): void {
 }
 
 export const startTutorial = async (player: Player): Promise<void> => {
-    player.setQuestProgress('tyn:goblin_diplomacy', 0);
+    setTutorialProgress(player, 0);
 
     defaultPlayerTabWidgets().forEach((widgetId: number, tabIndex: number) => {
         if (widgetId !== -1) {
@@ -146,8 +144,8 @@ export async function spawnGoblinBoi(player: Player, spawnPoint: 'beginning' | '
 }
 
 export async function tutorialHandler(player: Player): Promise<void> {
-    const progress = player.getQuest('tyn:goblin_diplomacy').progress;
-    const handler = goblinDiplomacyStageHandler[progress];
+    const progress = tutorialProgress(player);
+    const handler = tutorialStageHandler[progress];
 
     defaultPlayerTabWidgets().forEach((widgetId: number, tabIndex: number) => {
         if (widgetId !== -1) {
@@ -161,7 +159,7 @@ export async function tutorialHandler(player: Player): Promise<void> {
     }
 }
 
-function spawnQuestNpcs(player: Player): void {
+function spawnTutors(player: Player): void {
     activeWorld.spawnNpc('rs:runescape_guide', new Position(3230, 3238), 'SOUTH', 2, player.instance.instanceId);
     activeWorld.spawnNpc('rs:melee_combat_tutor', new Position(3219, 3238), 'EAST', 1, player.instance.instanceId);
 }
@@ -170,7 +168,7 @@ const tutorialInitAction: playerInitActionHandler = async ({ player }) => {
     if (serverConfig.tutorialEnabled && !player.savedMetadata.tutorialComplete) {
         player.instance = new WorldInstance(v4());
         player.metadata.blockObjectInteractions = true;
-        spawnQuestNpcs(player);
+        spawnTutors(player);
         await tutorialHandler(player);
     } else {
         defaultPlayerTabWidgets().forEach((widgetId: number, tabIndex: number) => {
@@ -182,14 +180,14 @@ const tutorialInitAction: playerInitActionHandler = async ({ player }) => {
 };
 
 const trainingSwordEquipAction: equipmentChangeActionHandler = async ({ player, itemDetails }) => {
-    const progress = player.getQuest('tyn:goblin_diplomacy').progress;
+    const progress = tutorialProgress(player);
 
     if (progress === 85) {
         const swordEquipped = player.isItemEquipped(gameId('rs:training_sword'));
         const shieldEquipped = player.isItemEquipped(gameId('rs:training_shield'));
 
         if ((itemDetails.key === 'rs:training_sword' && shieldEquipped) || (itemDetails.key === 'rs:training_shield' && swordEquipped)) {
-            player.setQuestProgress('tyn:goblin_diplomacy', 90);
+            setTutorialProgress(player, 90);
             await tutorialHandler(player);
         }
     }
@@ -199,35 +197,13 @@ const createCharacterAction: buttonActionHandler = ({ player }): void => {
     player.interfaceState.closeAllSlots();
 };
 
-const journalHandler: QuestJournalHandler = {
-    0: `stinkyu hoomsn HAHA\n\n\nf1nglewuRt`,
-};
-
-const QUEST_ID = 'tyn:goblin_diplomacy';
-
-const QUEST = new Quest({
-    id: QUEST_ID,
-    questTabId: 28,
-    name: `Goblin Diplomacy`,
-    points: 1,
-    journalHandler,
-    onComplete: {
-        questCompleteWidget: {
-            rewardText: ['A training sword & shield'],
-            itemId: gameId('rs:training_sword'),
-            modelZoom: 200,
-            modelRotationX: 0,
-            modelRotationY: 180,
-        },
-    },
-});
-
 /**
- * Custom Goblin Diplomacy tutorial quest!
+ * The mini tutorial (Tynarus, 2020): a RuneScape Guide and a Melee Combat Tutor in a private copy of Lumbridge, for a
+ * new player when `tutorialEnabled` is set. Not a quest: it once borrowed the name Goblin Diplomacy and Demon Slayer's
+ * quest-tab line, which the real quests need.
  */
 export default {
-    pluginId: 'tyn:goblin_diplomacy_quest',
-    quests: [QUEST],
+    pluginId: 'tyn:mini_tutorial',
     hooks: [
         {
             type: 'player_init',
@@ -235,14 +211,14 @@ export default {
         },
         {
             type: 'npc_interaction',
-            handler: questDialogueActionFactory(QUEST_ID, runescapeGuideDialogueHandler, tutorialHandler),
+            handler: tutorialDialogueAction(runescapeGuideDialogueHandler, tutorialHandler),
             npcs: 'rs:runescape_guide',
             options: 'talk-to',
             walkTo: true,
         },
         {
             type: 'npc_interaction',
-            handler: questDialogueActionFactory(QUEST_ID, harlanDialogueHandler, tutorialHandler),
+            handler: tutorialDialogueAction(harlanDialogueHandler, tutorialHandler),
             npcs: 'rs:melee_combat_tutor',
             options: 'talk-to',
             walkTo: true,

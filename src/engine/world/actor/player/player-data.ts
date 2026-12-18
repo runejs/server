@@ -164,6 +164,32 @@ export function savePlayerData(player: Player): boolean {
     }
 }
 
+/**
+ * The quest id the mini tutorial kept its progress under until December 2026, when it stopped posing as a quest (it
+ * took Demon Slayer's quest-tab line). Anyone who ever spoke to the RuneScape Guide has an entry under it.
+ */
+const TUTORIAL_QUEST_ID = 'tyn:goblin_diplomacy';
+
+/**
+ * Brings a save written by an older server up to date. Moves the tutorial's old quest entry into the saved metadata
+ * the tutorial now reads (`tutorialProgress`, `tutorialComplete`), keeping whatever is there already, and drops it
+ * from the quest list. A save already current comes back unchanged.
+ */
+export function migrateSave(playerSave: PlayerSave): PlayerSave {
+    const questList = playerSave.questList ?? [];
+    const tutorial = questList.find(quest => quest.questId === TUTORIAL_QUEST_ID);
+    if (tutorial) {
+        const savedMetadata = (playerSave.savedMetadata ??= {});
+        if (tutorial.complete || tutorial.progress === 'complete') {
+            savedMetadata.tutorialComplete = true;
+        } else if (typeof tutorial.progress === 'number') {
+            savedMetadata.tutorialProgress = Math.max(savedMetadata.tutorialProgress ?? 0, tutorial.progress);
+        }
+        playerSave.questList = questList.filter(quest => quest.questId !== TUTORIAL_QUEST_ID);
+    }
+    return playerSave;
+}
+
 export function playerExists(username: string): boolean {
     return existsSync(saveFilePath(username));
 }
@@ -186,7 +212,7 @@ export function loadPlayerSave(username: string): PlayerSave | null {
         if (playerSave?.position?.level > 3) {
             playerSave.position.level = 0;
         }
-        return playerSave;
+        return migrateSave(playerSave);
     } catch (error) {
         logger.error(`Malformed player save data for ${username}.`);
         return null;

@@ -17,6 +17,12 @@ export type QuestJournalHandler = {
     [key in QuestKey]?: ((player: Player) => Promise<string>) | ((player: Player) => string) | string;
 };
 
+/** One value a quest sets in the client: a whole varp, or one varbit within a varp (the rest of it kept). */
+export type QuestVarpValue = { varp: number; value: number } | { varbit: number; value: number };
+
+/** What a quest sets in the client, derived from the player's saved progress and the quest's metadata. */
+export type QuestVarps = (quest: PlayerQuest, player: Player) => QuestVarpValue[];
+
 export interface QuestCompletion {
     questCompleteWidget: {
         rewardText?: string[];

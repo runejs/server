@@ -13737,6 +13737,51 @@
             "scale_x": 100,
             "scale_y": 100,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 112,
+            "attack": 130,
+            "strength": 130,
+            "defence": 131,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4301,
+            "death": 4302
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 4300,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 14
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2867
+            }
         }
     },
     "rs:cosmic_being": {

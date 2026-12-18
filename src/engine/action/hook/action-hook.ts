@@ -7,8 +7,10 @@ import { actionHookMap } from '@engine/plugins/loader';
  */
 export interface QuestRequirement {
     questId: string;
+    /** The one stage the hook applies at. */
     stage?: QuestKey;
-    stages?: number[];
+    /** The stages the hook applies at, `'complete'` among them if wanted; takes the place of `stage`. */
+    stages?: QuestKey[];
 }
 
 /**

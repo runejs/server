@@ -193,12 +193,12 @@ export default {
     hooks: [
         {
             type: 'npc_interaction',
-            npcs: 'rs:blue_moon_innk_bartender',
+            npcs: 'rs:blue_moon_inn_bartender',
             handler: talkToBartender,
         },
         {
             type: 'npc_interaction',
-            npcs: 'rs:blue_moon_inn_cook',
+            npcs: 'rs:blue_moon_inn_charlie',
             handler: talkToCook,
         },
     ],
