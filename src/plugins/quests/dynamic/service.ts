@@ -36,8 +36,12 @@ export interface FrontierRecord {
     status: FrontierStatus;
     createdAt: number;
     claimedAt?: number;
-    /** When a game master gave it back; it is queued again `DEFER_RETRY_MS` later. */
+    /** When a game master last gave it back. */
     deferredAt?: number;
+    /** How many times it has been given back since anything relevant changed: how long the next wait is. */
+    deferrals?: number;
+    /** What the game master who gave it back said to wait for, over the backed-off wait. */
+    until?: DeferUntil;
     beat?: string;
     /** For a ruling: the player whose staged beat answers it. */
     stagedBy?: string;
@@ -90,10 +94,68 @@ export interface QuestServiceHooks {
 /** A claim not answered within this long goes back to the queue. */
 export const CLAIM_TIMEOUT_MS = 10 * 60 * 1000;
 /**
- * A frontier a game master gave back is queued again after this long: whatever kept it from being answered (a saga
- * the keeper had to change, a beat another had to write first) has had time to change, and the player still waits.
+ * How long a frontier given back waits before it is queued again, by how many times it has been given back: whatever
+ * kept it from being answered may have changed, and the player still waits. Every wake is a game master's turn, so a
+ * frontier given back again waits longer, up to a day; anything relevant changing queues it at once instead.
  */
-export const DEFER_RETRY_MS = 30 * 60 * 1000;
+export const DEFER_BACKOFF_MS = [30 * 60 * 1000, 2 * 60 * 60 * 1000, 8 * 60 * 60 * 1000, 24 * 60 * 60 * 1000];
+
+/** The wait after the n-th time a frontier is given back (1 is the first). */
+export const deferWait = (deferrals: number): number => DEFER_BACKOFF_MS[Math.min(Math.max(deferrals, 1), DEFER_BACKOFF_MS.length) - 1];
+
+/**
+ * What a game master giving a frontier back says to wait for, in place of the backed-off wait: the player reaching
+ * an act, or a time.
+ */
+export interface DeferUntil {
+    act?: number;
+    /** Milliseconds since the epoch. */
+    at?: number;
+}
+
+/**
+ * Reads a game master's "until": `{ act }` or `{ at }`, "after act 2" or "act 2", or a time (an ISO date or epoch
+ * milliseconds). Throws on anything else, so a hint is never silently ignored.
+ */
+export const parseDeferUntil = (input: unknown): DeferUntil | undefined => {
+    if (input === undefined || input === null || input === '') {
+        return undefined;
+    }
+    if (typeof input === 'number' && Number.isFinite(input)) {
+        return { at: input };
+    }
+    if (typeof input === 'object') {
+        const { act, at } = input as { act?: unknown; at?: unknown };
+        const until: DeferUntil = {};
+        if (act !== undefined) {
+            if (!Number.isInteger(act) || (act as number) < 1) {
+                throw new Error('until.act is an act number, 1 or more');
+            }
+            until.act = act as number;
+        }
+        if (at !== undefined) {
+            const time = typeof at === 'number' ? at : Date.parse(String(at));
+            if (!Number.isFinite(time)) {
+                throw new Error('until.at is a time: an ISO date or epoch milliseconds');
+            }
+            until.at = time;
+        }
+        if (until.act === undefined && until.at === undefined) {
+            throw new Error('until names an act or a time: { "act": 2 } or { "at": "2026-12-19T12:00:00Z" }');
+        }
+        return until;
+    }
+    const text = String(input).trim();
+    const act = /^(?:after\s+)?act\s+(\d+)$/i.exec(text);
+    if (act) {
+        return parseDeferUntil({ act: Number(act[1]) });
+    }
+    const time = Date.parse(text);
+    if (Number.isFinite(time)) {
+        return { at: time };
+    }
+    throw new Error(`until "${text}" is neither "after act N" nor a time`);
+};
 
 export class QuestService {
     private readonly canon = new Map<string, LoadedQuest>();
@@ -175,6 +237,7 @@ export class QuestService {
     }
 
     public frontier(id: string): FrontierRecord | undefined {
+        this.reopenDue();
         return this.frontiers.get(id);
     }
 
@@ -277,8 +340,12 @@ export class QuestService {
         return { staged: true, beat: beat.id, errors: [] };
     }
 
-    /** Gives a frontier back: the game master could not answer it now. The NPC keeps deflecting. */
-    public defer(frontierId: string, reason: string): FrontierRecord {
+    /**
+     * Gives a frontier back: the game master could not answer it now. The NPC keeps deflecting. It is queued again
+     * after a wait that grows each time it is given back (`DEFER_BACKOFF_MS`), or at what `until` names, and at once
+     * when something relevant changes (`reopenDeferred`).
+     */
+    public defer(frontierId: string, reason: string, until?: DeferUntil): FrontierRecord {
         const record = this.frontiers.get(frontierId);
         if (!record) {
             throw new Error(`no frontier ${frontierId}`);
@@ -286,35 +353,96 @@ export class QuestService {
         record.status = 'deferred';
         record.reason = reason;
         record.deferredAt = this.now();
+        record.deferrals = (record.deferrals ?? 0) + 1;
+        if (until) {
+            record.until = until;
+        } else {
+            delete record.until;
+        }
         this.writeQueue();
         return record;
     }
 
+    /** When a deferred frontier is due back on its own: its `until` time, or the backed-off wait; never, for an act. */
+    private deferralDue(record: FrontierRecord): number {
+        if (record.until?.act !== undefined) {
+            return Number.POSITIVE_INFINITY;
+        }
+        if (record.until?.at !== undefined) {
+            return record.until.at;
+        }
+        return (record.deferredAt ?? record.createdAt) + deferWait(record.deferrals ?? 1);
+    }
+
     /**
      * Puts back in the queue what has waited long enough elsewhere: a claim nobody answered within `CLAIM_TIMEOUT_MS`
-     * and a frontier given back `DEFER_RETRY_MS` ago, so that `dq_next` and the director, who wake on queued
-     * frontiers, see them again. A deferral keeps its reason, for the next game master to read. Records from before
-     * deferrals were timed count from when they were reached.
+     * and a deferral whose wait is over, so that `dq_next` and the director, who wake on queued frontiers, see them
+     * again. A deferral keeps its reason, for the next game master to read, and its count, so that giving it back
+     * again waits longer. Records from before deferrals were timed count from when they were reached.
      */
     private reopenDue(): void {
         const now = this.now();
         let reopened = false;
         for (const record of this.frontiers.values()) {
             const claimExpired = record.status === 'claimed' && now - (record.claimedAt ?? 0) > CLAIM_TIMEOUT_MS;
-            const deferralOver = record.status === 'deferred' && now - (record.deferredAt ?? record.createdAt) > DEFER_RETRY_MS;
-            if (claimExpired || deferralOver) {
-                if (deferralOver) {
-                    record.reason = `deferred earlier: ${record.reason ?? 'no reason given'}`;
-                    delete record.deferredAt;
-                }
+            const deferralOver = record.status === 'deferred' && now > this.deferralDue(record);
+            if (claimExpired) {
                 record.status = 'queued';
                 delete record.claimedAt;
+                reopened = true;
+            } else if (deferralOver) {
+                this.requeueDeferred(record, null);
                 reopened = true;
             }
         }
         if (reopened) {
             this.writeQueue();
         }
+    }
+
+    /**
+     * Queues a deferred frontier again. One woken by a change (`because`) starts its backoff over: what it waited for
+     * may have happened. One whose wait ran out keeps its count.
+     */
+    private requeueDeferred(record: FrontierRecord, because: string | null): void {
+        const reason = (record.reason ?? 'no reason given').replace(/^deferred earlier: /, '');
+        record.reason = because ? `deferred earlier: ${reason}; queued again: ${because}` : `deferred earlier: ${reason}`;
+        record.status = 'queued';
+        delete record.deferredAt;
+        delete record.until;
+        if (because) {
+            delete record.deferrals;
+        }
+    }
+
+    /**
+     * Something a deferred frontier may have waited for happened: queues the quest's deferrals again at once (those
+     * of one player, when it is their progress), but for one waiting on an act the player has not reached.
+     */
+    private reopenDeferred(questId: string, because: string, player?: { name: string; act: number }): void {
+        let reopened = false;
+        for (const record of this.frontiers.values()) {
+            if (record.status !== 'deferred' || record.quest !== questId || (player && record.player !== player.name)) {
+                continue;
+            }
+            const waitsForAct = record.until?.act;
+            if (waitsForAct !== undefined && (!player || player.act < waitsForAct)) {
+                continue;
+            }
+            this.requeueDeferred(record, because);
+            reopened = true;
+        }
+        if (reopened) {
+            this.writeQueue();
+        }
+    }
+
+    /**
+     * A player moved on in a quest (an act started, the quest completed: its last act counts as reached): their
+     * frontiers in it that were given back are queued again, those waiting for an act once they are in it.
+     */
+    public progressed(player: string, questId: string, act: number): void {
+        this.reopenDeferred(questId, `${player} moved on to act ${act}`, { name: player, act });
     }
 
     /**
@@ -361,6 +489,7 @@ export class QuestService {
         this.canon.set(questId, { ...loaded, quest: merged });
         this.forget(questId);
         this.resolveWith(questId, player, file.beat);
+        this.reopenDeferred(questId, `beat ${beatId} was merged`);
         this.hooks.playChanged?.();
         return [];
     }
@@ -398,6 +527,7 @@ export class QuestService {
         writeFileSync(join(beats, `grown-${beat.id}.json`), `${JSON.stringify(beat, null, 4)}\n`);
         this.canon.set(questId, { ...loaded, quest: updated });
         this.forget(questId);
+        this.reopenDeferred(questId, `beat ${beat.supersedes} was superseded by ${beat.id}`);
         this.hooks.playChanged?.();
         return [];
     }
@@ -552,6 +682,7 @@ export class QuestService {
         writeFileSync(join(loaded.directory, 'saga.json'), `${JSON.stringify(saga, null, 4)}\n`);
         this.canon.set(questId, { ...loaded, quest });
         this.forget(questId);
+        this.reopenDeferred(questId, `item ${item.id} was added or changed`);
         this.hooks.playChanged?.();
         return [];
     }
@@ -565,6 +696,7 @@ export class QuestService {
     public reload(quests: LoadedQuest[]): { reloaded: string[]; dropped: string[] } {
         const loadedIds = new Set(quests.map(loaded => loaded.quest.id));
         const dropped = [...this.canon.keys()].filter(questId => !loadedIds.has(questId));
+        const before = new Map([...this.canon].map(([questId, loaded]) => [questId, fingerprint(loaded)]));
         for (const questId of dropped) {
             this.canon.delete(questId);
             this.forget(questId);
@@ -572,6 +704,10 @@ export class QuestService {
         for (const loaded of quests) {
             this.canon.set(loaded.quest.id, loaded);
             this.forget(loaded.quest.id);
+            // Only a reload that changed the quest is news to what was deferred in it
+            if (before.get(loaded.quest.id) !== fingerprint(loaded)) {
+                this.reopenDeferred(loaded.quest.id, 'its files changed (reload)');
+            }
         }
         this.hooks.playChanged?.();
         return { reloaded: [...loadedIds], dropped };
@@ -645,6 +781,7 @@ export class QuestService {
         rmSync(join(this.cutsceneStagingDirectory(questId, player), `${cutsceneId}.json`));
         this.canon.set(questId, { ...loaded, quest: merged });
         this.forget(questId);
+        this.reopenDeferred(questId, `cutscene ${cutsceneId} was merged`);
         this.hooks.playChanged?.();
         return [];
     }
@@ -964,5 +1101,9 @@ const spineProblem = (acts: number[], quest: DynamicQuest, beat: Beat): string |
     }
     return null;
 };
+
+/** What a reload compares to tell whether a quest changed: its saga, beats, cutscenes and world. */
+const fingerprint = (loaded: LoadedQuest): string =>
+    JSON.stringify([loaded.quest.saga, loaded.quest.list, loaded.quest.cutscenes, loaded.world]);
 
 const failure = (where: string, message: string): StageResult => ({ staged: false, errors: [{ severity: 'error', where, message }] });
