@@ -26,6 +26,8 @@ describe('an id, 2004scape against 435', () => {
     it('is another NPC, or a nameless one shown by a varbit, otherwise', () => {
         expect(classifyId({ name: 'Tree', models: [5] }, { name: 'Goblin', models: [6] })).toBe('other');
         expect(classifyId({ name: 'Reldo', models: [5] }, { name: null, models: [] })).toBe('unnamed');
+        expect(classifyId({ name: 'Reldo', models: [5] }, { name: null, models: [], forms: ['Reldo', 'Reldo'] })).toBe('transforms');
+        expect(classifyId({ name: 'Elena', models: [5] }, { name: null, models: [], forms: ['Someone else'] })).toBe('unnamed');
         // No models on either side say nothing about being the same NPC
         expect(classifyId({ name: 'Ghost', models: [] }, { name: 'Spirit', models: [] })).toBe('other');
     });
@@ -55,6 +57,10 @@ describe('a placement', () => {
         expect(exclusionOf({ ...facts, handSpawnAnywhere: true, placementsOfType: 1 })).toEqual({ reason: 'cast' });
         // A crowd (men, guards) placed by hand somewhere still gets 2004scape's others
         expect(exclusionOf({ ...facts, handSpawnAnywhere: true })).toBeNull();
+    });
+
+    it('is left out in an area held for a decision, saying why', () => {
+        expect(exclusionOf({ ...facts, held: 'waiting' })).toEqual({ reason: 'held', why: 'waiting' });
     });
 
     it('is left out where the game had dropped it by 2006, saying which source says so', () => {

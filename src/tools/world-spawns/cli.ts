@@ -10,7 +10,7 @@ import { Position } from '@engine/world/position';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { RENAMED, read2004scapeNpcs, readPack } from '../npc-combat-import';
-import { DUPLICATE_DISTANCE, type Exclusion, GONE_BY_2006, type IdClass, classifyId, exclusionOf, wanderOf } from './classify';
+import { DUPLICATE_DISTANCE, type Exclusion, GONE_BY_2006, HELD, type IdClass, classifyId, exclusionOf, wanderOf } from './classify';
 import { type Placement, readPlacements } from './placements';
 
 /**
@@ -128,7 +128,17 @@ const main = async (): Promise<void> => {
             const in435 = cache435.get(id);
             classes.set(
                 id,
-                in435 ? classifyId({ name: props.name, models }, { name: in435.name, models: in435.models }, RENAMED) : 'other',
+                in435
+                    ? classifyId(
+                          { name: props.name, models },
+                          {
+                              name: in435.name,
+                              models: in435.models,
+                              forms: (in435.transforms?.children ?? []).map(child => cache435.get(child)?.name),
+                          },
+                          RENAMED,
+                      )
+                    : 'other',
             );
         }
         return classes.get(id)!;
@@ -161,6 +171,8 @@ const main = async (): Promise<void> => {
             handSpawnAnywhere: handIds.has(placement.id),
             placementsOfType: placementsOfType.get(placement.id) ?? 0,
             goneBy2006: GONE_BY_2006.find(gone => gone.id === placement.id && gone.square === placement.square)?.source,
+            held: HELD.find(({ from, to }) => placement.x >= from.x && placement.x <= to.x && placement.y >= from.y && placement.y <= to.y)
+                ?.reason,
         });
         return {
             placement,
@@ -219,7 +231,9 @@ const reasonOf = (exclusion: Exclusion): string =>
         ? `id is ${exclusion.idClass === 'unnamed' ? 'nameless' : 'another NPC'} in 435`
         : exclusion.reason === 'era'
           ? `gone by 2006 (${exclusion.source})`
-          : exclusion.reason;
+          : exclusion.reason === 'held'
+            ? `held (${exclusion.why})`
+            : exclusion.reason;
 
 const summarise = (rows: Row[], imported: number): string => {
     const counts = new Map<string, number>();
@@ -252,6 +266,10 @@ const reviewReport = (rows: Row[], summary: string): string => {
     const renamed = rows.filter(row => !row.exclusion && row.idClass === 'renamed');
     if (renamed.length) {
         groups.set('imported, renamed by 2006: the same models, or a reviewed rename', renamed);
+    }
+    const transforming = rows.filter(row => !row.exclusion && row.idClass === 'transforms');
+    if (transforming.length) {
+        groups.set('imported, nameless in 435 but turning into an NPC of their 2004 name', transforming);
     }
     for (const row of rows.filter(row => row.exclusion)) {
         const reason = `left out: ${reasonOf(row.exclusion!)}`;
