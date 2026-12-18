@@ -138,13 +138,19 @@ export const breathe = (npc: Npc, player: Player): void => {
  * with it, `(51 - 5 + 10 × distance)` client cycles later; the same maximum as the breath at close range.
  */
 export const breatheFromAfar = (npc: Npc, player: Player): void => {
-    const rules = npcDetailsOf(npc)?.combat?.dragonfire?.rules ?? 'chromatic';
+    const dragonfire = npcDetailsOf(npc)?.combat?.dragonfire;
+    const rules = dragonfire?.rules ?? 'chromatic';
+    // Its own breath from afar if its config says how (the metal dragons'), else Elvarg's fire blast
+    const far = dragonfire?.farBreath;
     player.interfaceState.closeAllSlots();
-    npc.playAnimation(BREATH_ANIMATION);
+    npc.playAnimation(far?.animation ?? BREATH_ANIMATION);
     player.playSound(FAR_BREATH_SOUND);
     const distance = flightDistance(npc, player);
-    const cycles = fireProjectile(npc, player, FIREBLAST_TRAVEL, distance, DRAGONFIRE);
-    player.playGraphics({ id: FIREBLAST_IMPACT, delay: cycles, height: BREATH_HEIGHT });
+    const cycles = fireProjectile(npc, player, far?.travel ?? FIREBLAST_TRAVEL, distance, far?.profile ?? DRAGONFIRE);
+    const impact = far ? far.impact : FIREBLAST_IMPACT;
+    if (impact !== undefined) {
+        player.playGraphics({ id: impact, delay: cycles, height: BREATH_HEIGHT });
+    }
     const maxHit = dragonfireMaxHit(npc, player);
     if (rules === 'elvarg') {
         drainCurrentStat(player, 'prayer', 0, 10);

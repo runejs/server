@@ -2175,6 +2175,7 @@
         }
     },
     "rs:steel_dragon:3590": {
+        "extends": "rs:steel_dragon_base",
         "cache": {
             "name": "Steel dragon",
             "models": [14295, 14299, 14301, 14303],

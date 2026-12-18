@@ -1783,6 +1783,7 @@
         }
     },
     "rs:bronze_dragon": {
+        "extends": "rs:bronze_dragon_base",
         "cache": {
             "name": "Bronze dragon",
             "models": [14295, 14299, 14301],
@@ -1797,6 +1798,7 @@
         }
     },
     "rs:iron_dragon": {
+        "extends": "rs:iron_dragon_base",
         "cache": {
             "name": "Iron dragon",
             "models": [14295, 14299, 14301],
@@ -1811,6 +1813,7 @@
         }
     },
     "rs:steel_dragon": {
+        "extends": "rs:steel_dragon_base",
         "cache": {
             "name": "Steel dragon",
             "models": [14295, 14299, 14301],

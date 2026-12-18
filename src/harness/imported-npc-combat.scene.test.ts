@@ -221,3 +221,29 @@ describe.each([
         expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
     });
 });
+
+/**
+ * An iron dragon, which in 2006 breathed from afar as well as up close (a Tip.It guide of 14 October 2006): it
+ * breathes its own fire (81, flying 54) at a player out of its reach.
+ */
+describe('an iron dragon', () => {
+    const FAR_BREATH = 81;
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 151 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
+        await scene.spawnNpc('rs:iron_dragon', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        seen = (await time.until({ observation: 'npc.animation', where: { animation: FAR_BREATH }, maxTicks: 60 })).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('breathes its own fire at a player out of its reach', () => {
+        expect(npcAnimations(seen)).toContain(FAR_BREATH);
+    });
+});
