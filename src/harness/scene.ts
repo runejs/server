@@ -59,6 +59,12 @@ export interface SceneOptions {
      */
     clientCache?: 'built' | 'source';
     /**
+     * Has the first client present itself as a release with this id (YYMMDDNN) and download link, as a release jar
+     * built with them would (docs/CLIENT-RELEASES.md). Needs a client with the harness op `release`. Unset: the
+     * harness's development client, which sends no release id.
+     */
+    clientRelease?: { id: number; downloadUrl?: string };
+    /**
      * A WAV file for the first player's client to play its music into: the client starts its real MIDI player on
      * Java's software synthesizer, headless, and records what it plays at the pace of the wall clock.
      */
@@ -93,6 +99,8 @@ interface ClientStatus {
     inGame: boolean;
     loops: number;
     error: string | null;
+    /** The login screen's three message lines. */
+    loginMessage?: string[];
 }
 
 /**
@@ -255,6 +263,9 @@ export class Scene {
 
         for (let index = 0; index < links.length; index++) {
             await this.reachLoginScreen(time, index);
+            if (index === 0 && this.options.clientRelease) {
+                await links[index].client.call('release', this.options.clientRelease);
+            }
             await links[index].client.call('login');
             await this.reachGame(time, index);
         }
@@ -395,7 +406,9 @@ export class Scene {
                 return status;
             }
             if (status.gameStatus === LOGIN_SCREEN) {
-                throw new Error('The client was returned to the login screen; the login was refused.');
+                const { loginMessage } = await this.clientAt(index).call<ClientStatus>('status');
+                const message = (loginMessage ?? []).filter(line => line && line !== 'null').join(' / ');
+                throw new Error(`The client was returned to the login screen; the login was refused${message ? `: ${message}` : '.'}`);
             }
         }
         throw new Error(`The client had not ${what} within ${LOGIN_STEP_BUDGET} steps.`);
