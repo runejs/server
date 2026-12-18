@@ -2967,7 +2967,75 @@
             "scale_x": 170,
             "scale_y": 170,
             "ambient": 15
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 125,
+            "attack": 30,
+            "strength": 30,
+            "defence": 60,
+            "ranged": 70,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3726,
+            "death": 3727
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3724,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 628,
+                        "profile": {
+                            "start_height": 16,
+                            "end_height": 16,
+                            "delay": 30,
+                            "slope": 12,
+                            "length": -10,
+                            "offset": 75,
+                            "step": 5
+                        }
+                    },
+                    "impact": 629,
+                    "impact_height": 64,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790,
+                "defend": 789
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:snail_shell",
+                "frequency": "49/50",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant snail\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Perfect snail shell"
     },
     "rs:giant_snail:3613": {
         "cache": {
@@ -2984,7 +3052,75 @@
             "scale_x": 170,
             "scale_y": 170,
             "ambient": 15
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 150,
+            "attack": 30,
+            "strength": 30,
+            "defence": 75,
+            "ranged": 110,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3726,
+            "death": 3727
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3724,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 628,
+                        "profile": {
+                            "start_height": 16,
+                            "end_height": 16,
+                            "delay": 30,
+                            "slope": 12,
+                            "length": -10,
+                            "offset": 75,
+                            "step": 5
+                        }
+                    },
+                    "impact": 629,
+                    "impact_height": 64,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790,
+                "defend": 789
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:snail_shell",
+                "frequency": "49/50",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant snail\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 109; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Perfect snail shell"
     },
     "rs:giant_snail:3614": {
         "cache": {
@@ -3001,7 +3137,75 @@
             "scale_x": 170,
             "scale_y": 170,
             "ambient": 15
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 160,
+            "attack": 30,
+            "strength": 30,
+            "defence": 86,
+            "ranged": 160,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3726,
+            "death": 3727
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3724,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 628,
+                        "profile": {
+                            "start_height": 16,
+                            "end_height": 16,
+                            "delay": 30,
+                            "slope": 12,
+                            "length": -10,
+                            "offset": 75,
+                            "step": 5
+                        }
+                    },
+                    "impact": 629,
+                    "impact_height": 64,
+                    "weight": 1,
+                    "max_hit": 17
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790,
+                "defend": 789
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:snail_shell",
+                "frequency": "49/50",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant snail\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 139; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Perfect snail shell"
     },
     "rs:riyl_shadow:3615": {
         "cache": {
@@ -6827,6 +7031,77 @@
             "contrast": 15,
             "turn_speed": 15,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 30,
+            "strength": 100,
+            "defence": 80,
+            "ranged": 50,
+            "magic": 50
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3961
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3954,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 10,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 25,
+                            "delay": 2,
+                            "slope": 10,
+                            "length": 13,
+                            "offset": 3,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 11
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3956,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 500,
+                        "profile": {
+                            "start_height": 47,
+                            "end_height": 25,
+                            "delay": 0,
+                            "slope": 10,
+                            "length": 50,
+                            "offset": 10,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 11
+                }
+            ]
         }
     },
     "rs:captain_dalbur": {
@@ -8197,6 +8472,74 @@
                 "stand": 3989
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 100,
+            "strength": 70,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 150
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 100,
+            "strength": 40
+        },
+        "defensive_stats": {
+            "stab": 20,
+            "slash": 40,
+            "crush": 40,
+            "magic": 40
+        },
+        "animations": {
+            "defend": 3990,
+            "death": 3993
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 3991,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 16
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3992,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 161,
+                        "travel": 162,
+                        "profile": {
+                            "start_height": 55,
+                            "end_height": 25,
+                            "delay": 10,
+                            "slope": 20,
+                            "length": 31,
+                            "offset": 50,
+                            "step": 5
+                        }
+                    },
+                    "impact": 163,
+                    "weight": 2,
+                    "max_hit": 37
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 857,
+                "defend": 859,
+                "death": 858
+            }
         }
     },
     "rs:fishing_spot:3848": {

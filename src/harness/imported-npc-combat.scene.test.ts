@@ -206,6 +206,15 @@ describe.each([
     ['a fire wizard', 'rs:fire_wizard', 1162, 99, 'Fire Wizard'],
     // r231: a ranged blow from beside the player, nothing flying
     ['a dust devil', 'rs:dust_devil', 1557, 99, 'Dust devil'],
+    // Section 3f: the death spawn and gorak set upon a player; the icefiend and the tortoise's riders are struck first
+    ['a death spawn', 'rs:death_spawn', 1540, 99],
+    ['a gorak', 'rs:gorak', 4300, 99],
+    ['an icefiend', 'rs:icefiend', 1582, 99, 'Icefiend'],
+    ['a battle tortoise', 'rs:tortoise', 3954, 99, 'Tortoise'],
+    // Section 3f's second table; defence 1, so a spit or a bind lands within the turns watched
+    ['a blamish snail', 'rs:myre_blamish_snail', 1277, 1, 'Myre Blamish Snail'],
+    ['a broodoo victim', 'rs:broodoo_victim:2499', 710, 1, 'Broodoo victim'],
+    ['a giant snail', 'rs:giant_snail', 3724, 1, 'Giant snail'],
 ])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];
@@ -422,5 +431,45 @@ describe.each([
     it('attacks that way, and only that way', () => {
         expect(npcAnimations(seen)).toContain(made);
         expect(npcAnimations(seen)).not.toContain(never);
+    });
+});
+
+/**
+ * NPCs no recording shows attacking, drafted from Jagex's data (research's NPC-ATTACKS.md section 5): struck by a
+ * player, each fights back with one of its drafted attacks, and it lands. These check the drafts are whole and fit
+ * the NPCs; what each borrows is a guess, said in npc-combat-osrs.ts.
+ */
+describe.each([
+    ['the Imp Champion', 'rs:imp_champion', [2954, 2955], 'Imp Champion'],
+    ['the Goblin Champion', 'rs:goblin_champion', [2964], 'Goblin Champion'],
+    ['the Hobgoblin Champion', 'rs:hobgoblin_champion', [2959], 'Hobgoblin Champion'],
+    ['the Ghoul Champion', 'rs:ghoul_champion', [2967, 2968], 'Ghoul Champion'],
+    ['the Lesser Demon Champion', 'rs:lesser_demon_champion', [4680, 4630], 'Lesser Demon Champion'],
+    ['the Skeleton Champion', 'rs:skeleton_champion', [426], 'Skeleton Champion'],
+    ['a zygomite', 'rs:zygomite', [3326], 'Zygomite'],
+    ['the Giant Roc', 'rs:giant_roc', [5024, 5023, 5025], 'Giant Roc'],
+    ['the Sea Troll Queen', 'rs:sea_troll_queen', [3991, 3992], 'Sea Troll Queen'],
+])('%s (drafted)', (_name, key, attacks, name) => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 173 });
+        // Defence and magic 1, so what it throws lands
+        scene.placePlayer({ at: AT, skills: { defence: 1, magic: 1, hitpoints: 99 } });
+        await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const npc = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
+        await player.click(npc.ref, 'Attack');
+        seen = (await time.advance(30)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('fights with its drafted attacks, and they land', () => {
+        expect(npcAnimations(seen).some(animation => attacks.includes(animation))).toBe(true);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
     });
 });

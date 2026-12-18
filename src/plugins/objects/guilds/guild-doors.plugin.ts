@@ -228,7 +228,7 @@ const rangingGuild: objectInteractionActionHandler = async ({ player, object }) 
         return;
     }
     const across = leaving ? -2 : 2;
-    player.playSound(soundIds.openDoor, 7);
+    player.playSound(soundIds.openDoor);
     await stepTo(player, new Position(object.x - across / 2, object.y + across / 2, object.level));
     void swingDoor(player.instance, object, DESERT_DOOR_LEAF);
     const { x, y, level } = player.position;
@@ -264,7 +264,7 @@ const magicGuild: objectInteractionActionHandler = async ({ player, object }) =>
     const { object: other } = activeWorld.findObjectAtLocation(player, objectNumber(otherId)!, otherAt);
     const doorway = new Position(object.x, object.y, object.level);
 
-    player.playSound(soundIds.openDoor, 7);
+    player.playSound(soundIds.openDoor);
     let destination = doorway;
     if (entering) {
         if (!player.position.equals(doorway) && !player.position.equals(otherAt)) {

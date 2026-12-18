@@ -22,6 +22,10 @@ const WANDER_CHANCE = 1 / 8;
 /** An NPC that has gone this many wandering ticks without a step, off its spawn, is put back on it (2004Scape). */
 export const WANDER_HOME_TICKS = 500;
 
+/** How many tiles across an NPC stands, as its config (or else its cache definition) has it: one for most. */
+export const npcSizeOf = (details: NpcDetails | null, id: number): number =>
+    details?.rendering?.boundary || npcDefinition(id)?.rendering?.boundary || 1;
+
 /**
  * How near a player must be for a wandering NPC to bother: one nobody can see stands still, which saves the world
  * the walk. Its ticks without a step still count towards going home.
@@ -346,10 +350,10 @@ export class Npc extends Actor {
     /**
      * Plays a sound at the Npc's location for all nearby players.
      * @param soundId The ID of the sound effect.
-     * @param volume The volume to play the sound at.
+     * @param plays How many times it plays back to back: once by default.
      */
-    public playSound(soundId: number, volume: number): void {
-        activeWorld.playLocationSound(this.position, this.instance.instanceId, soundId, volume);
+    public playSound(soundId: number, plays: number = 1): void {
+        activeWorld.playLocationSound(this.position, this.instance.instanceId, soundId, plays);
     }
 
     /**
@@ -434,7 +438,7 @@ export class Npc extends Actor {
         }
         this.movementFacts = {
             id: this.id,
-            size: details?.rendering?.boundary || npcDefinition(this.id)?.rendering?.boundary || 1,
+            size: npcSizeOf(details, this.id),
             blockWalk: details?.blockWalk ?? 'npc',
         };
         return this.movementFacts;

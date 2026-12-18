@@ -40,7 +40,7 @@ const action: objectInteractionActionHandler = details => {
 
         player.instance.toggleGameObjects(metadata.originalMain, metadata.main, true);
         player.instance.toggleGameObjects(metadata.originalSecond, metadata.second, true);
-        player.playSound(soundIds.closeGate, 7);
+        player.playSound(soundIds.closeGate);
     } else {
         let details = gates.find(g => g.main === gate.objectId);
         let clickedSecondary = false;
@@ -229,7 +229,7 @@ const action: objectInteractionActionHandler = details => {
 
         player.instance.toggleGameObjects(newHinge, gate, !cacheOriginal);
         player.instance.toggleGameObjects(newSecond, secondGate, !cacheOriginal);
-        player.playSound(soundIds.openGate, 7);
+        player.playSound(soundIds.openGate);
     }
 };
 

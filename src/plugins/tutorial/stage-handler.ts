@@ -1,23 +1,16 @@
 import { findNpc } from '@engine/config/config-handler';
-import type { QuestStageHandler } from '@engine/config/quest-config';
+import { setTutorialProgress, type TutorialStageHandler } from './progress';
 import { tabIndex } from '@engine/interface/interface-state';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { schedule } from '@engine/world/task';
-import {
-    npcHint,
-    showTabWidgetHint,
-    spawnGoblinBoi,
-    startTutorial,
-    tutorialHandler,
-    unlockAvailableTabs,
-} from '@plugins/quests/goblin-diplomacy-tutorial/goblin-diplomacy-quest.plugin';
+import { npcHint, showTabWidgetHint, spawnGoblinBoi, startTutorial, tutorialHandler, unlockAvailableTabs } from './tutorial.plugin';
 
-export const goblinDiplomacyStageHandler: QuestStageHandler = {
+export const tutorialStageHandler: TutorialStageHandler = {
     0: async player => {
         await startTutorial(player);
-        player.setQuestProgress('tyn:goblin_diplomacy', 5);
+        setTutorialProgress(player, 5);
         await tutorialHandler(player);
     },
     5: async player => {
@@ -225,6 +218,6 @@ export const goblinDiplomacyStageHandler: QuestStageHandler = {
             activeWorld.findNpcsByKey('rs:goblin', player.instance.instanceId)[0].playAnimation(goblinAnim);
         }
 
-        player.playSound(soundIds.npc.human.maleDefence, 5);
+        player.playSound(soundIds.npc.human.maleDefence);
     },
 };

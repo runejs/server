@@ -89,7 +89,7 @@ const stepIntoPool = async (player: Player, pool: LandscapeObject): Promise<void
     }
     player.playAnimation(SMOKEPUFF_DISAPPEAR);
     player.playGraphics({ id: WATER_SPLASH, height: 0, delay: 20 });
-    player.playSound(POOL_PLOP, 10);
+    player.playSound(POOL_PLOP);
     if (!(await held(player, 2))) {
         return;
     }
@@ -121,7 +121,7 @@ const prayAtStatue = async (player: Player, statue: LandscapeObject): Promise<vo
     const before = new Position(statue.x, statue.y - 1, statue.level);
     player.instance.spawnWorldItem(gameId(god.cape), before, { owner: player, expires: CAPE_LIES_TICKS });
     player.instance.playGraphic(before, SMOKE, 60, 0);
-    player.playSound(SMOKE_SOUND, 10);
+    player.playSound(SMOKE_SOUND);
     await dialogue([player], [text => 'You feel a rush of energy charge through your veins. Suddenly a cape appears before you.']);
 };
 
@@ -235,7 +235,7 @@ setDropRule('god-capes', (player, item, slot) => {
     }
     player.inventory.remove(slot);
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, slot, null);
-    player.playSound(PUT_DOWN, 5);
+    player.playSound(PUT_DOWN);
     player.sendMessage(`${god.name} reclaims the cape as it touches the ground.`);
     return true;
 });

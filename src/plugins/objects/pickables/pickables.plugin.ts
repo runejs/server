@@ -48,7 +48,7 @@ export const action: objectInteractionActionHandler = async details => {
     player.sendMessage(
         `You ${option} the ${(objectConfig.name || '').toLowerCase()} and receive ${prefix} ${pickedItem.name.toLowerCase()}.`,
     );
-    player.playSound(PICK_SOUND, 7);
+    player.playSound(PICK_SOUND);
     if (objectConfig.name !== 'Flax' || random() < FLAX_DEPLETION_CHANCE) {
         player.instance.hideGameObjectTemporarily(object, REGROW_TICKS);
     }

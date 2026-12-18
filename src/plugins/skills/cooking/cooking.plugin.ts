@@ -79,7 +79,7 @@ const cookAll = async (
             player.sendMessage(lines.cooking);
         }
         player.playAnimation(source === 'fire' ? FIRE_ANIMATION : RANGE_ANIMATION);
-        player.playSound(FRY_SOUND, 10);
+        player.playSound(FRY_SOUND);
         if (!(await wait(player, COOK_TICKS)) || player.removeFirstItem(rawId) === -1) {
             return;
         }

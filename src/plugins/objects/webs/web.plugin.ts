@@ -26,7 +26,7 @@ const NO_BLADE = 'Only a sharp blade can cut through this sticky web.';
 
 const cut = async (player: Player, object: LandscapeObject, animation: number, chance: number): Promise<void> => {
     player.playAnimation(animation);
-    player.playSound(SLASH_SOUND, 7);
+    player.playSound(SLASH_SOUND);
     if (Math.floor(random() * chance) !== 0) {
         player.sendMessage('You fail to cut through it.');
         return;

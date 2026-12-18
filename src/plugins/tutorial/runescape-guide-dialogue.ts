@@ -1,10 +1,10 @@
-import type { QuestDialogueHandler } from '@engine/config/quest-config';
+import { completeTutorial, setTutorialProgress, type TutorialDialogueHandler } from './progress';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
 
-export const runescapeGuideDialogueHandler: QuestDialogueHandler = {
+export const runescapeGuideDialogueHandler: TutorialDialogueHandler = {
     5: async (player: Player, npc) => {
         await dialogue(
             [player, { npc, key: 'guide' }],
@@ -23,7 +23,7 @@ export const runescapeGuideDialogueHandler: QuestDialogueHandler = {
                             `We'll start with the Options menu. Click on the blinking spanner icon at the bottom right of your game screen.`,
                         ],
                         execute(() => {
-                            player.setQuestProgress('tyn:goblin_diplomacy', 10);
+                            setTutorialProgress(player, 10);
                         }),
                     ],
                     `I know how the game works already.`,
@@ -31,8 +31,7 @@ export const runescapeGuideDialogueHandler: QuestDialogueHandler = {
                         player => [Emote.HAPPY, `This isn't my first time here, I'm good.`],
                         guide => [Emote.HAPPY, `Oh good, I won't tell you what you already know then.`],
                         execute(() => {
-                            player.savedMetadata.tutorialComplete = true;
-                            player.setQuestProgress('tyn:goblin_diplomacy', 'complete');
+                            completeTutorial(player);
                             player.instance = null;
                             defaultPlayerTabWidgets().forEach((widgetId: number, tabIndex: number) => {
                                 if (widgetId !== -1) {
@@ -62,7 +61,7 @@ export const runescapeGuideDialogueHandler: QuestDialogueHandler = {
                     `Next we'll move on to the more social side of things. Click on the blinking icon to learn about the Friends List.`,
                 ],
                 execute(() => {
-                    player.setQuestProgress('tyn:goblin_diplomacy', 20);
+                    setTutorialProgress(player, 20);
                 }),
             ],
         );
@@ -96,7 +95,7 @@ export const runescapeGuideDialogueHandler: QuestDialogueHandler = {
                 player => [Emote.SAD, `Sorry, go on...`],
                 guide => [Emote.GENERIC, `Yes... As I was saying... Music can be accessed from the music tab.`],
                 execute(() => {
-                    player.setQuestProgress('tyn:goblin_diplomacy', 40);
+                    setTutorialProgress(player, 40);
                 }),
             ],
         );
@@ -116,7 +115,7 @@ export const runescapeGuideDialogueHandler: QuestDialogueHandler = {
                     `Oh well. Head on over to Harlan, the melee combat tutor, and I'm sure he'll show you how to kill something.`,
                 ],
                 execute(() => {
-                    player.setQuestProgress('tyn:goblin_diplomacy', 50);
+                    setTutorialProgress(player, 50);
                 }),
             ],
         );

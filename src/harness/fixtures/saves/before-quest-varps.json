@@ -1,0 +1,42 @@
+{
+    "username": "harness",
+    "passwordHash": "",
+    "rights": 0,
+    "position": { "x": 3222, "y": 3218, "level": 0 },
+    "lastLogin": { "date": "2026-12-18T12:00:00.000Z", "address": "127.0.0.1" },
+    "appearance": {
+        "gender": 0,
+        "head": 0,
+        "torso": 18,
+        "arms": 26,
+        "legs": 36,
+        "hands": 33,
+        "feet": 42,
+        "facialHair": 10,
+        "hairColor": 0,
+        "torsoColor": 0,
+        "legColor": 0,
+        "feetColor": 0,
+        "skinColor": 0
+    },
+    "inventory": [],
+    "bank": [],
+    "equipment": [],
+    "skills": [],
+    "settings": {},
+    "savedMetadata": { "tutorialProgress": 0, "tutorialComplete": true },
+    "questList": [
+        { "questId": "tyn:goblin_diplomacy", "progress": 5, "complete": false, "metadata": {} },
+        {
+            "questId": "rs:cooks_assistant",
+            "progress": "complete",
+            "complete": true,
+            "metadata": { "givenMilk": true, "givenFlour": true, "givenEgg": true }
+        },
+        { "questId": "test:varp_quest", "progress": 10, "complete": false, "metadata": { "doors": 5 } }
+    ],
+    "musicTracks": [],
+    "achievements": [],
+    "friendsList": [],
+    "ignoreList": []
+}

@@ -48,7 +48,7 @@ export const attemptToLight = async (player: Player, log: WorldItem): Promise<vo
         }
 
         if (tick % SOUND_EVERY_TICKS === 0) {
-            player.playSound(soundIds.lightingFire, 10, 0);
+            player.playSound(soundIds.lightingFire);
         }
 
         try {
@@ -59,7 +59,7 @@ export const attemptToLight = async (player: Player, log: WorldItem): Promise<vo
         }
     }
 
-    player.playSound(soundIds.fireLit, 7);
+    player.playSound(soundIds.fireLit);
     await player.delayManager.applyDelay(CATCH_TICKS);
     lightFire(player, player.position, log, logInfo.experienceGained);
 };

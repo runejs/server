@@ -189,20 +189,28 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public playSound(soundId: number, volume: number, delay: number = 0): void {
+    /**
+     * Plays a synth to this player: `plays` is how many times the client plays it back to back (it loops it `plays - 1`
+     * times, and plays nothing at 0; the 435 client has no volume here), once by default.
+     */
+    public playSound(soundId: number, plays: number = 1, delay: number = 0): void {
         const packet = new Packet(131);
         packet.put(soundId, 'SHORT');
-        packet.put(volume);
+        packet.put(plays);
         packet.put(delay, 'SHORT');
 
         this.queue(packet);
     }
 
+    /**
+     * Plays a synth at a tile to this player: `plays` (the low three bits, so up to 7) as for {@link playSound}, the
+     * radius in the high four.
+     */
     public playSoundAtPosition(
         soundId: number,
         soundX: number,
         soundY: number,
-        volume: number,
+        plays: number = 1,
         radius: number = 5,
         delay: number = 0,
     ): void {
@@ -210,7 +218,7 @@ export class OutboundPacketHandler {
         const offset = 0;
         packet.put(offset, 'BYTE');
         packet.put(soundId, 'SHORT');
-        packet.put((volume & 7) + (radius << 4), 'BYTE');
+        packet.put((plays & 7) + (radius << 4), 'BYTE');
         packet.put(delay, 'BYTE');
 
         this.queue(packet);

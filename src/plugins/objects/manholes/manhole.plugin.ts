@@ -63,7 +63,7 @@ const open: objectInteractionActionHandler = async ({ player, object, cacheOrigi
         return;
     }
     player.sendMessage('You pull back the cover from over the manhole.');
-    player.playSound(COVER_OFF_SOUND, 7);
+    player.playSound(COVER_OFF_SOUND);
     const manhole = {
         opening: ++lastOpening,
         original: object,

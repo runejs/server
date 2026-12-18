@@ -51,7 +51,7 @@ export const handler: itemInteractionActionHandler = ({ player, itemId, itemSlot
 
     inventory.remove(itemSlot);
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, itemSlot, null);
-    player.playSound(soundIds.dropItem, 5);
+    player.playSound(soundIds.dropItem);
     // A used degrading piece (Barrows) breaks as it leaves the player's hands.
     player.instance.spawnWorldItem(itemFamilies.dropped(item), player.position, { owner: player, expires: 300 });
 };

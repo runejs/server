@@ -1,4 +1,4 @@
-import type { PlayerQuest, QuestCompletion, QuestJournalHandler } from '@engine/config/quest-config';
+import type { PlayerQuest, QuestCompletion, QuestJournalHandler, QuestKey, QuestVarps } from '@engine/config/quest-config';
 
 /**
  * The quest points a player has earned: one entry per completed quest, worth what its definition says. Quests the
@@ -6,6 +6,25 @@ import type { PlayerQuest, QuestCompletion, QuestJournalHandler } from '@engine/
  */
 export const questPointsFor = (quests: PlayerQuest[], definitions: { [questId: string]: Pick<Quest, 'points'> | undefined }): number =>
     quests.filter(quest => quest.complete).reduce((points, quest) => points + (definitions[quest.questId]?.points ?? 0), 0);
+
+/**
+ * The journal entry for a stage: the stage's own entry, else the entry of the nearest stage below it (a quest whose
+ * progress counts something up, as Sheep Shearer's balls of wool do, writes one entry for the whole run). A completed
+ * quest shows only its `complete` entry. Undefined when there is nothing to show.
+ */
+export const journalEntryFor = (journal: QuestJournalHandler, progress: QuestKey): QuestJournalHandler[QuestKey] => {
+    if (progress === 'complete') {
+        return journal.complete;
+    }
+    if (journal[progress] !== undefined) {
+        return journal[progress];
+    }
+    const below = Object.keys(journal)
+        .map(Number)
+        .filter(stage => !Number.isNaN(stage) && stage <= progress)
+        .sort((a, b) => b - a);
+    return below.length > 0 ? journal[below[0]] : undefined;
+};
 
 export class Quest {
     public id: string;
@@ -21,6 +40,12 @@ export class Quest {
      * the cache. The line's hover and menu label stay the cache's: no packet changes a widget's option.
      */
     public questTabText?: string;
+    /**
+     * The varps and varbits the quest sets for the player, worked out from their progress and the quest's saved
+     * metadata: the objects it shows differently to this player (a coffin open, a lever down). Sent on login and
+     * after every stage change; nothing about them is saved but the quest's own state.
+     */
+    public varps?: QuestVarps;
 
     public constructor(options: {
         id: string;
@@ -30,6 +55,7 @@ export class Quest {
         journalHandler: QuestJournalHandler;
         onComplete: QuestCompletion;
         questTabText?: string;
+        varps?: QuestVarps;
     }) {
         this.id = options.id;
         this.questTabId = options.questTabId;
@@ -38,5 +64,6 @@ export class Quest {
         this.points = options.points;
         this.journalHandler = options.journalHandler;
         this.onComplete = options.onComplete;
+        this.varps = options.varps;
     }
 }

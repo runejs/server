@@ -87,7 +87,7 @@ const mine = async (player: Player, rock: LandscapeObject, ore: IHarvestable | R
             break;
         }
 
-        player.playSound(soundIds.pickaxeSwing, 7, 0);
+        player.playSound(soundIds.pickaxeSwing);
         player.playAnimation(tool.animation);
 
         const level = player.skills.mining.level;
@@ -137,7 +137,7 @@ const action: objectInteractionActionHandler = async details => {
 
     if (!ore) {
         player.sendMessage('There is current no ore available in this rock.');
-        player.playSound(soundIds.oreEmpty, 7, 0);
+        player.playSound(soundIds.oreEmpty);
         return;
     }
 

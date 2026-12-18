@@ -14840,7 +14840,82 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 106,
             "scale_y": 106
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 250,
+            "attack": 130,
+            "strength": 130,
+            "defence": 100,
+            "ranged": 130,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 150
+        },
+        "animations": {
+            "defend": 5026,
+            "death": 5027
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 5024,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 14
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 5023,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 14
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 5025,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 857,
+                        "travel": 856
+                    },
+                    "impact": 855,
+                    "weight": 1,
+                    "max_hit": 20
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 3195,
+                "defend": 3194,
+                "death": 3192
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant Roc\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 172; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Long bone, Curved bone"
     },
     "rs:shadow:4973": {
         "cache": {

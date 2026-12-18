@@ -175,9 +175,9 @@ export const action: objectInteractionActionHandler = ({ player, object: door, p
     }
 
     if (doorConfig.gate) {
-        player.playSound(opening ? soundIds.openGate : soundIds.closeGate, 7);
+        player.playSound(opening ? soundIds.openGate : soundIds.closeGate);
     } else {
-        player.playSound(opening ? soundIds.openDoor : soundIds.closeDoor, 7);
+        player.playSound(opening ? soundIds.openDoor : soundIds.closeDoor);
     }
 };
 
