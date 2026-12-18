@@ -384,7 +384,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:nazastarool:508": {
         "cache": {
@@ -458,7 +458,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:nazastarool:509": {
         "cache": {
@@ -524,7 +524,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:hajedy": {
         "cache": {
@@ -3088,7 +3088,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes, Crest part (Johnathon), Looting bag"
+        "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes, Looting bag; left out, no item id on the wiki to match by: Crest part (Johnathon)"
     },
     "rs:johnathon": {
         "cache": {
@@ -5118,7 +5118,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Wormbrain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Map part (Lozar)"
+        "drop_source": "OSRS wiki \"Wormbrain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Map part (Lozar)"
     },
     "rs:oracle": {
         "cache": {
@@ -5883,7 +5883,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Melzar the Mad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Key (magenta)"
     },
     "rs:cabin_boy_jenkins": {
         "cache": {
@@ -12642,7 +12643,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Jerro\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Paladin's badge (Sir Jerro)"
+        "drop_source": "OSRS wiki \"Sir Jerro\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Jerro)"
     },
     "rs:sir_carl": {
         "cache": {
@@ -12913,7 +12914,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Carl\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Paladin's badge (Sir Carl)"
+        "drop_source": "OSRS wiki \"Sir Carl\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Carl)"
     },
     "rs:sir_harry": {
         "cache": {
@@ -13184,7 +13185,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Harry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Paladin's badge (Sir Harry)"
+        "drop_source": "OSRS wiki \"Sir Harry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Harry)"
     },
     "rs:half_soulless": {
         "cache": {

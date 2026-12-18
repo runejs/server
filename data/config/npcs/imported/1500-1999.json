@@ -4665,7 +4665,331 @@
                 "walk": 1554
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 105,
+            "attack": 105,
+            "strength": 70,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1555,
+            "death": 1558
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1557,
+                    "attack_range": 1,
+                    "projectile": {
+                        "profile": {
+                            "start_height": 0,
+                            "end_height": 0,
+                            "delay": 0,
+                            "slope": 0,
+                            "length": 0,
+                            "offset": 0,
+                            "step": 0
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ]
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:adamant_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_dagger",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:red_d_hide_vamb",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_d_hide_vamb",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_battlestaff",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_battlestaff",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mystic_air_staff",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mystic_earth_staff",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_dagger",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_chainbody:3140",
+                "frequency": "1/32768",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dust_rune",
+                "frequency": "10/128",
+                "amount": 200,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "10/128",
+                "amount": 300,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 300,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "7/128",
+                "amount": 65,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "5/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:soul_rune",
+                "frequency": "4/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:soul_rune",
+                "frequency": "1/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/26.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/35.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/47.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/61.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/78.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/107.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/143.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/172.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/215.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/287.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/287.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "28/128",
+                "amount": 2000,
+                "amountMax": 4000,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ugthanki_kebab",
+                "frequency": "2/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_bar:noted",
+                "frequency": "3/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamantite_bar:noted",
+                "frequency": "1/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/46.55",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/93.09",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/186.18",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/496.48",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/744.73",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/1489.45",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/1489.45",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/1489.45",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/23831.27",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/47662.55",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/63550.06",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Dust devil#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Dust battlestaff, Brimstone key, Ancient shard, Dark totem base, Dark totem middle, Dark totem top"
     },
     "rs:smokedevil": {
         "cache": {
@@ -7592,7 +7916,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Undead chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Raw chicken (undead)"
+        "drop_source": "OSRS wiki \"Undead chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Raw chicken (undead)"
     },
     "rs:giant_lobster": {
         "cache": {

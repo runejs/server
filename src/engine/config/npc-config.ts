@@ -375,22 +375,24 @@ export const npcProjectileProblems = (key: string, combat: NpcCombatServerConfig
         problems.push(`${key}'s projectile_origin is "${combat.projectile_origin}"; known: ${PROJECTILE_ORIGINS.join(', ')}`);
     }
     const projectiles = [
-        { projectile: combat.projectile, spell: combat.spell, impact: undefined },
+        { projectile: combat.projectile, spell: combat.spell, impact: undefined, range: combat.attack_range },
         ...(combat.attacks ?? []).map(attack => ({
             projectile: attack.projectile,
             spell: attack.spell ?? combat.spell,
             impact: attack.impact,
+            range: attack.attack_range,
         })),
     ];
     if (combat.dragonfire?.far_breath?.profile !== undefined) {
         problems.push(...projectileProfileProblems(combat.dragonfire.far_breath.profile, key));
     }
-    for (const { projectile, spell, impact } of projectiles) {
+    for (const { projectile, spell, impact, range } of projectiles) {
         if (projectile?.profile !== undefined) {
             problems.push(...projectileProfileProblems(projectile.profile, key));
         }
-        // Only a spell brings its own graphic to fly; a shot seen only where it lands (Jad's rock) names its impact
-        if (projectile && projectile.travel === undefined && !spell && impact === undefined) {
+        // Only a spell brings its own graphic to fly; a shot seen only where it lands (Jad's rock) names its impact, and
+        // a ranged blow from beside the target (a dust devil's) flies nowhere, its profile only its timing
+        if (projectile && projectile.travel === undefined && !spell && impact === undefined && (range ?? 1) > 1) {
             problems.push(`${key}'s projectile names no travel graphic, and casts no spell that has one`);
         }
     }

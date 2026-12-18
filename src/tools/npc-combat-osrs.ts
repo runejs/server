@@ -480,6 +480,22 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // r233 (about 135 attacks): bite 2985, tail 2986, and the iceball 2989 whose impact 502 lands at once (its
     // projectile carries an end before its start, so its flight is never drawn); 6 ticks for every style. Its icy
     // breath (2988) is left out: it wants the elemental shield's rules, which are not built
+    // r231 (175 attacks, NPC-ATTACKS.md section 3e): 1557 every 4 ticks, nothing flying and no graphic: the wiki's
+    // "ranged melee", a ranged blow from beside the target that lands as a swing does. The wiki's 16 without a facemask
+    // is not written (no rule raises an NPC's max hit for what its target wears): it hits up to the wiki's 8
+    'dust devil': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 1557,
+                attack_range: 1,
+                projectile: { profile: { start_height: 0, end_height: 0, delay: 0, slope: 0, length: 0, offset: 0, step: 0 } },
+            },
+        ],
+        defend: 1555,
+        death: 1558,
+    },
     'skeletal wyvern': {
         attacks: [
             melee('stab', 2985),
@@ -556,7 +572,8 @@ const maxHitFor = (row: MonsterRow, style: 'melee' | 'ranged' | 'magic'): number
         style: (text.match(/\(([^)]+)\)/)?.[1] ?? '').toLowerCase(),
     }));
     const named = hits.find(hit => hit.style === style || (style === 'melee' && ['stab', 'slash', 'crush'].includes(hit.style)));
-    const value = named?.value ?? (hits.length === 1 ? hits[0].value : undefined);
+    // Else the one the wiki gives no condition (a dust devil's 8, beside its 16 without a facemask)
+    const value = named?.value ?? hits.find(hit => hit.style === '')?.value;
     return value !== undefined && Number.isFinite(value) ? value : undefined;
 };
 

@@ -204,6 +204,8 @@ describe.each([
     // Not aggressive: the player strikes first, and it fights back
     ['a pyrefiend', 'rs:pyrefiend', 1582, 99, 'Pyrefiend'],
     ['a fire wizard', 'rs:fire_wizard', 1162, 99, 'Fire Wizard'],
+    // r231: a ranged blow from beside the player, nothing flying
+    ['a dust devil', 'rs:dust_devil', 1557, 99, 'Dust devil'],
 ])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];

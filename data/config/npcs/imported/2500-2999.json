@@ -10395,7 +10395,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:zombie_swab:2844": {
         "cache": {
@@ -10712,7 +10712,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:zombie_swab:2845": {
         "cache": {
@@ -11029,7 +11029,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:zombie_swab:2846": {
         "cache": {
@@ -11346,7 +11346,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:zombie_swab:2847": {
         "cache": {
@@ -11663,7 +11663,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:zombie_swab:2848": {
         "cache": {
@@ -11980,7 +11980,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Zombie swab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 55; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
     },
     "rs:evil_spirit": {
         "cache": {

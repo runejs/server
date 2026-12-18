@@ -198,6 +198,7 @@ export const importOsrsDrops = (
         }
         const drops: DropTable[] = [];
         const notInCache = new Set<string>();
+        const unnamed = new Set<string>();
         let clues = false;
         let freeOnly = false;
         const questDrops = new Set<string>();
@@ -228,7 +229,9 @@ export const importOsrsDrops = (
             const noted = /noted/i.test(drop['Drop Quantity']);
             const found = itemKey(item, noted);
             if (!found) {
-                notInCache.add(item);
+                // Ids the wiki gives that our cache lacks, or no ids at all: a name the wiki gives only to its drop
+                // lines (a quest's "Key (magenta)"), which cannot be matched by id
+                (idsByName.has(item.toLowerCase()) ? notInCache : unnamed).add(item);
                 report.notInCache[item] = (report.notInCache[item] ?? 0) + 1;
                 continue;
             }
@@ -263,6 +266,7 @@ export const importOsrsDrops = (
             ...(freeOnly ? ['its free-to-play-only drops left out: ours is a members world'] : []),
             ...questDrops,
             ...(notInCache.size ? [`left out, not in the 435 cache: ${[...notInCache].join(', ')}`] : []),
+            ...(unnamed.size ? [`left out, no item id on the wiki to match by: ${[...unnamed].join(', ')}`] : []),
         ].join('; ');
         return { drops, source };
     };
