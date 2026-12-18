@@ -481,7 +481,7 @@ export class Interaction {
      * One tile straight at the target: the diagonal when both axes differ, else along whichever axis does, never
      * onto the target, and only where the step may be taken. Beside the target on a diagonal, the actor squares up
      * to an orthogonal tile instead. Footprints count, as the game counts them: a big NPC goes for the target's
-     * nearest side, never steps diagonally, and never steps on top of it.
+     * nearest side and never steps on top of it.
      */
     private stepTowards(target: Actor): void {
         const from = this.actor.position;
@@ -505,7 +505,7 @@ export class Interaction {
             const [offX, offY] = CARDINAL_STEPS[Math.floor(random() * CARDINAL_STEPS.length)];
             steps.push([offX, offY]);
         }
-        if (dx !== 0 && dy !== 0 && !besideOnDiagonal && size === 1) {
+        if (dx !== 0 && dy !== 0 && !besideOnDiagonal) {
             steps.push([dx, dy]);
         }
         if (dx !== 0) {

@@ -419,13 +419,9 @@ export class Pathfinding {
         if (dx === 0 && dy === 0) {
             return null;
         }
-        // A big NPC never steps diagonally: along x, then along y (2004Scape's takeStep for width > 1)
-        const tries: [number, number][] = this.actor.size > 1 ? [] : [[dx, dy]];
-        if (dx !== 0 && (dy !== 0 || this.actor.size > 1)) {
-            tries.push([dx, 0]);
-        }
-        if (dy !== 0 && (dx !== 0 || this.actor.size > 1)) {
-            tries.push([0, dy]);
+        const tries: [number, number][] = [[dx, dy]];
+        if (dx !== 0 && dy !== 0) {
+            tries.push([dx, 0], [0, dy]);
         }
         for (const [stepX, stepY] of tries) {
             const step = new Position(from.x + stepX, from.y + stepY, from.level);
@@ -439,9 +435,11 @@ export class Pathfinding {
     /**
      * Whether the actor may take the step, as the game checks a step when it is taken (rsmod's canTravel): the map
      * lets every tile of its footprint through, and nothing that stops it stands where it is stepping
-     * ({@link Occupancy}). A big NPC checks the edge it steps across, a tile per row, and never steps diagonally; a
-     * single tile's diagonal is stopped by something on either corner as well. The route a player plans ignores who
-     * stands where; only the steps are checked.
+     * ({@link Occupancy}). A big NPC checks the edge it steps across, a tile per row, and steps diagonally only where
+     * it could have gone either way round in two straight steps (live OSRS's blue dragons, King Scorpion and
+     * hellhounds step diagonally, against 2004Scape's straight-only rule); a single tile's diagonal is stopped by
+     * something on either corner as well. The route a player plans ignores who stands where; only the steps are
+     * checked.
      */
     public canStep(from: Position, to: Position): boolean {
         const dx = Math.sign(to.x - from.x);
@@ -453,7 +451,14 @@ export class Pathfinding {
 
         if (size > 1) {
             if (dx !== 0 && dy !== 0) {
-                return false;
+                const across = new Position(from.x + dx, from.y, from.level);
+                const up = new Position(from.x, from.y + dy, from.level);
+                return (
+                    this.canStep(from, across) &&
+                    this.canStep(across, new Position(across.x, across.y + dy, from.level)) &&
+                    this.canStep(from, up) &&
+                    this.canStep(up, new Position(up.x + dx, up.y, from.level))
+                );
             }
             for (let i = 0; i < size; i++) {
                 // The tile on the leading edge in this row (or column), and the one beyond it
