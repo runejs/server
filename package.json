@@ -33,6 +33,7 @@
         "harness:mcp": "node dist/harness/mcp/server.js 3>&1 1>&2",
         "items": "node dist/tools/item-config/cli.js 3>&1 1>&2",
         "npcs:import": "node dist/tools/npc-import.js",
+        "npcs:combat-2004scape": "node dist/tools/npc-combat-import.js",
         "mods:import": "node dist/tools/mods-import/cli.js",
         "mods:fetch": "node dist/tools/mods-remote/cli.js fetch",
         "mods:update": "node dist/tools/mods-remote/cli.js update",

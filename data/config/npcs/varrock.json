@@ -67,7 +67,38 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[25238, 43420], [8741, 10508], [43072, 4550]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 74,
+        "skills": {
+            "hitpoints": 8
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {},
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 6,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:dr_harlow": {
         "cache": {

@@ -29,7 +29,49 @@
                     },
                     "options": [null, "Attack", "Pickpocket", null, null],
                     "colours": [[11187, 54185], [5532, 82], [54397, 48064], [6798, 48064]]
-                }
+                },
+                "killable": true,
+                "respawn_time": 50,
+                "skills": {
+                    "hitpoints": 52,
+                    "attack": 38,
+                    "strength": 40,
+                    "defence": 31
+                },
+                "offensive_stats": {
+                    "speed": 5,
+                    "attack": 8,
+                    "strength": 10
+                },
+                "defensive_stats": {
+                    "stab": 39,
+                    "slash": 40,
+                    "crush": 36,
+                    "magic": -11,
+                    "ranged": 36
+                },
+                "animations": {
+                    "attack": 390,
+                    "defend": 388,
+                    "death": 836
+                },
+                "combat": {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "max_range": 17,
+                    "sounds": {
+                        "attack": 2548,
+                        "defend": 1972,
+                        "death": 512
+                    }
+                },
+                "drop_table": [
+                    {
+                        "itemKey": "rs:bones",
+                        "frequency": "always",
+                        "amount": 1
+                    }
+                ]
             },
             {
                 "suffix": 1,
@@ -46,7 +88,49 @@
                     },
                     "options": [null, "Attack", "Pickpocket", null, null],
                     "colours": [[11187, 54185], [5532, 82], [54397, 48064], [6798, 48064]]
-                }
+                },
+                "killable": true,
+                "respawn_time": 50,
+                "skills": {
+                    "hitpoints": 52,
+                    "attack": 38,
+                    "strength": 40,
+                    "defence": 31
+                },
+                "offensive_stats": {
+                    "speed": 5,
+                    "attack": 8,
+                    "strength": 10
+                },
+                "defensive_stats": {
+                    "stab": 39,
+                    "slash": 40,
+                    "crush": 36,
+                    "magic": -11,
+                    "ranged": 36
+                },
+                "animations": {
+                    "attack": 390,
+                    "defend": 388,
+                    "death": 836
+                },
+                "combat": {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "max_range": 17,
+                    "sounds": {
+                        "attack": 2548,
+                        "defend": 1972,
+                        "death": 512
+                    }
+                },
+                "drop_table": [
+                    {
+                        "itemKey": "rs:bones",
+                        "frequency": "always",
+                        "amount": 1
+                    }
+                ]
             }
         ]
     },
@@ -65,7 +149,49 @@
             },
             "options": [null, "Attack", "Pickpocket", null, null],
             "colours": [[70, 36133], [5532, 39234], [41, 39234], [61, 36133], [57, 36133], [4550, 4657]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 82,
+            "attack": 54,
+            "strength": 55,
+            "defence": 54
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 20,
+            "strength": 22
+        },
+        "defensive_stats": {
+            "stab": 87,
+            "slash": 84,
+            "crush": 76,
+            "magic": -10,
+            "ranged": 79
+        },
+        "animations": {
+            "attack": 390,
+            "defend": 403,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "max_range": 7,
+            "sounds": {
+                "attack": 2500,
+                "defend": 1973,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:silk_merchant": {
         "cache": {
