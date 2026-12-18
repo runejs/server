@@ -234,14 +234,14 @@
         "npc": "rs:fishing_spot:329",
         "spawn_x": 3238,
         "spawn_y": 3252,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:fishing_spot:329",
         "spawn_x": 3238,
         "spawn_y": 3252,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

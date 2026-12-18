@@ -1,4 +1,4 @@
-import { classifyId, exclusionOf } from './classify';
+import { classifyId, exclusionOf, wanderOf } from './classify';
 import { parseNpcSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
@@ -65,5 +65,14 @@ describe('a placement', () => {
         expect(exclusionOf({ ...facts, walkable: false })).toEqual({ reason: 'unwalkable' });
         expect(exclusionOf({ ...facts, walkable: false, name435: 'fishing spot' })).toBeNull();
         expect(exclusionOf({ ...facts, walkable: false, name435: 'duck' })).toBeNull();
+    });
+});
+
+describe("an NPC's wander range", () => {
+    it("is 2004scape's, 5 when unset, and none for a type that may not move", () => {
+        expect(wanderOf({ wanderrange: '27' })).toBe(27);
+        expect(wanderOf({})).toBe(5);
+        expect(wanderOf({ moverestrict: 'nomove' })).toBe(0);
+        expect(wanderOf({ moverestrict: 'nomove', wanderrange: '3' })).toBe(0);
     });
 });

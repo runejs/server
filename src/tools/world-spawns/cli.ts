@@ -10,7 +10,7 @@ import { Position } from '@engine/world/position';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { RENAMED, read2004scapeNpcs, readPack } from '../npc-combat-import';
-import { DUPLICATE_DISTANCE, type Exclusion, GONE_BY_2006, type IdClass, classifyId, exclusionOf } from './classify';
+import { DUPLICATE_DISTANCE, type Exclusion, GONE_BY_2006, type IdClass, classifyId, exclusionOf, wanderOf } from './classify';
 import { type Placement, readPlacements } from './placements';
 
 /**
@@ -22,7 +22,8 @@ import { type Placement, readPlacements } from './placements';
  * - A placement is left out on a tile the 435 map does not let anyone stand on (fishing spots and swimming birds
  *   excepted), within DUPLICATE_DISTANCE of a hand-placed spawn of the same NPC, or when it is one NPC (a person
  *   2004scape places at most twice) that we already place somewhere: hand-placed spawns always win.
- * - Wander ranges are 2004scape's (`wanderrange`, 5 when unset); every NPC faces south, as 2004scape's start.
+ * - Wander ranges are 2004scape's (`wanderrange`, 5 when unset; none for `moverestrict=nomove`); every NPC faces
+ *   south, as 2004scape's start. Its `indoors`/`outdoors` restrictions are not modelled.
  *
  * Writes data/config/npc-spawns/2004scape/m<x>_<y>.json, one file per map square, replacing what an earlier run
  * wrote there; everything else under npc-spawns is hand-placed and read, never written. Deterministic: the same
@@ -166,7 +167,7 @@ const main = async (): Promise<void> => {
             key: npcIdMap[placement.id] ?? null,
             name2004: props.name ?? null,
             name435,
-            wander: props.wanderrange !== undefined ? Number(props.wanderrange) : 5,
+            wander: wanderOf(props),
             idClass,
             exclusion,
         };

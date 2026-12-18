@@ -108,3 +108,10 @@ export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
     }
     return null;
 };
+
+/**
+ * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that
+ * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them.
+ */
+export const wanderOf = (props: Record<string, string>): number =>
+    props.moverestrict === 'nomove' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;
