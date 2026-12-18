@@ -62,7 +62,7 @@ export const teleportImp = (npc: Npc): void => {
     const target = combatStateOf(npc).target;
     npc.instance.playGraphic(npc.position.copy(), SMOKEPUFF, SMOKE_HEIGHT);
     if (target && isPlayer(target)) {
-        target.playSound(SMOKEPUFF_SOUND, 7);
+        target.playSound(SMOKEPUFF_SOUND);
     }
     npc.teleport(findSquare(npc));
     npc.instance.playGraphic(npc.position.copy(), SMOKEPUFF, SMOKE_HEIGHT);

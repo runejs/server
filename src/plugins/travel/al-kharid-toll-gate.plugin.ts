@@ -79,7 +79,7 @@ const enterThrough = async (player: Player, goingEast: boolean, gateRow: number 
     const { x, y } = player.position;
     const destination = goingEast ? new Position(x + 1, y, 0) : new Position(GATE_X - 1, gateRow ?? y, 0);
     openGate(player);
-    player.playSound(GATE_SOUND, 7);
+    player.playSound(GATE_SOUND);
     player.face(destination);
     player.teleport(destination);
     await pDelay(player, 0);
