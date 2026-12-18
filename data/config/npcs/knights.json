@@ -42,108 +42,6 @@
                 "magic": -11,
                 "ranged": 72
             },
-            "drop_table": [
-                {
-                    "itemKey": "rs:bones",
-                    "frequency": "always",
-                    "amount": 1
-                },
-                {
-                    "itemKey": "rs:coins",
-                    "frequency": "21/128",
-                    "amount": 35
-                },
-                {
-                    "itemKey": "rs:coins",
-                    "frequency": "14/128",
-                    "amount": 1
-                },
-                {
-                    "itemKey": "rs:coins",
-                    "frequency": "11/128",
-                    "amount": 6
-                },
-                {
-                    "itemKey": "rs:coins",
-                    "frequency": "10/128",
-                    "amount": 58
-                },
-                {
-                    "itemKey": "rs:coins",
-                    "frequency": "9/128",
-                    "amount": 12
-                },
-                {
-                    "itemKey": "rs:coins",
-                    "frequency": "2/128",
-                    "amount": 80
-                },
-                {
-                    "itemKey": "rs:iron_sword",
-                    "frequency": "4/128",
-                    "amount": 1
-                },
-                {
-                    "itemKey": "rs:iron_full_helm",
-                    "frequency": "2/128",
-                    "amount": 1
-                },
-                {
-                    "itemKey": "rs:steel_mace",
-                    "frequency": "1/128",
-                    "amount": 1
-                },
-                {
-                    "itemKey": "rs:mithril_arrow",
-                    "frequency": "4/128",
-                    "amount": 3
-                },
-                {
-                    "itemKey": "rs:body_rune",
-                    "frequency": "3/128",
-                    "amount": 9
-                },
-                {
-                    "itemKey": "rs:chaos_rune",
-                    "frequency": "3/128",
-                    "amount": 6
-                },
-                {
-                    "itemKey": "rs:earth_rune",
-                    "frequency": "3/128",
-                    "amount": 10
-                },
-                {
-                    "itemKey": "rs:death_rune",
-                    "frequency": "2/128",
-                    "amount": 2
-                },
-                {
-                    "itemKey": "rs:law_rune",
-                    "frequency": "2/128",
-                    "amount": 3
-                },
-                {
-                    "itemKey": "rs:cosmic_rune",
-                    "frequency": "1/128",
-                    "amount": 7
-                },
-                {
-                    "itemKey": "rs:mind_rune",
-                    "frequency": "1/128",
-                    "amount": 2
-                },
-                {
-                    "itemKey": "rs:tin_ore",
-                    "frequency": "1/128",
-                    "amount": 1
-                },
-                {
-                    "itemKey": "rs:bread",
-                    "frequency": "1/128",
-                    "amount": 1
-                }
-            ],
             "metadata": {
                 "level": 33,
                 "wikiId": "Black_Knight"
@@ -166,7 +64,151 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[70, 24], [5532, 10508], [41, 10508], [61, 24], [57, 24]]
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_sword",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_full_helm",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_mace",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "4/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "3/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "3/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "3/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "1/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "3/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pot_of_flour",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "21/128",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "14/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "11/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 58,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 80,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bread",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "2004scape \"drop tables/scripts/black_knight.rs2\" [ai_queue3,black_knight] → [label,black_knight_drops]; members"
     },
     "rs:black_knight_aggressive": {
         "extends": "rs:black_knight_base",
@@ -193,7 +235,151 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[70, 24], [5532, 10508], [41, 10508], [61, 24], [57, 24]]
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_sword",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_full_helm",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_mace",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "4/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "3/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "3/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "3/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "1/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "3/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pot_of_flour",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "21/128",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "14/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "11/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 58,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 80,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bread",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "2004scape \"drop tables/scripts/black_knight.rs2\" [ai_queue3,aggressive_black_knight] → [label,black_knight_drops]; members"
     },
     "rs:white_knight": {
         "extends": "rs:knight_base",
@@ -328,7 +514,8 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[6798, 926], [10128, 10508], [41, 10508], [61, 24], [57, 24]]
-        }
+        },
+        "drop_source": "OSRS wiki \"Renegade knight\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:sir_mordred": {
         "extends": "rs:knight_base",
@@ -385,7 +572,8 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[61, 0], [41, 8], [57, 0], [4626, 0], [11218, 55188], [47168, 20]]
-        }
+        },
+        "drop_source": "hand-written: King Arthur's/the Grail's design, kept out of the drop imports"
     },
     "rs:black_knight_titan": {
         "killable": true,
@@ -451,6 +639,7 @@
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[920, 0], [11200, 50105], [960, 41], [4550, 41], [39145, 0], [955, 33]]
         },
-        "block_walk": "all"
+        "block_walk": "all",
+        "drop_source": "hand-written: the Holy Grail's design, kept out of the drop imports"
     }
 }

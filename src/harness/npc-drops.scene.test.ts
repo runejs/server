@@ -8,8 +8,8 @@ import type { Lockstep } from './time';
 
 /**
  * NPCs given their loot by the drop imports, killed ten times each by a player with a seeded roll: 2004scape's read
- * from its drop scripts (`npm run npcs:drops-2004scape`: a goblin, hill giant, lesser demon, blue dragon and dark
- * wizard), one copied from its 2004scape twin of the same name and level (a later goblin), and the OSRS wiki's for an
+ * from its drop scripts (`npm run npcs:drops-2004scape`: a goblin, hill giant, lesser demon, blue dragon, dark
+ * wizard and black knight, whose twenty hand-written drops each rolled on their own), one copied from its 2004scape twin of the same name and level (a later goblin), and the OSRS wiki's for an
  * NPC 2004scape does not have (`npm run npcs:drops-osrs`: a Skeletal Wyvern). Everything that lands is something the
  * NPC's table can give (its own drops, or a shared table's it names, as the herb or gem table), and the kills give
  * more than the drops that always come. Before the imports these NPCs dropped their bones and nothing else.
@@ -24,6 +24,7 @@ const SAMPLE = [
     'rs:dark_wizard:0',
     'rs:goblin:1769',
     'rs:skeletal_wyvern',
+    'rs:black_knight',
 ];
 
 /** The items a table can give, through the shared tables it names. */
@@ -89,5 +90,13 @@ describe('NPCs with imported loot', () => {
             expect([...always].filter(item => !kill.includes(item))).toEqual([]);
         }
         expect(kills.flat().some(item => !always.has(item))).toBe(true);
+    });
+
+    // Its twenty hand-written drops each rolled on their own, so a kill could give several; 2004scape's table is one roll
+    it('gives a black knight one roll of its table a kill: its bones and at most one thing more', () => {
+        const bones = findItem('rs:bones')!.gameId;
+        for (const kill of landed.get('rs:black_knight')!) {
+            expect(kill.filter(item => item !== bones).length).toBeLessThanOrEqual(1);
+        }
     });
 });

@@ -71,7 +71,8 @@
                         "frequency": "always",
                         "amount": 1
                     }
-                ]
+                ],
+                "drop_source": "OSRS wiki \"Knight of Ardougne\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
             },
             {
                 "suffix": 1,
@@ -130,7 +131,8 @@
                         "frequency": "always",
                         "amount": 1
                     }
-                ]
+                ],
+                "drop_source": "OSRS wiki \"Knight of Ardougne\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
             }
         ]
     },
@@ -191,7 +193,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Hero\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 69; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:silk_merchant": {
         "cache": {

@@ -13188,12 +13188,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -13241,7 +13235,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4408": {
         "cache": {
@@ -17975,12 +17969,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -18028,7 +18016,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4480": {
         "cache": {
@@ -18238,12 +18226,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -18291,7 +18273,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4481": {
         "cache": {
@@ -18501,12 +18483,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -18554,7 +18530,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4482": {
         "cache": {
@@ -18764,12 +18740,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -18817,7 +18787,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4483": {
         "cache": {
@@ -19027,12 +18997,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -19080,7 +19044,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4484": {
         "cache": {
@@ -19290,12 +19254,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -19343,7 +19301,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4485": {
         "cache": {
@@ -19553,12 +19511,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -19606,7 +19558,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4486": {
         "cache": {
@@ -19816,12 +19768,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -19869,7 +19815,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4487": {
         "cache": {
@@ -20079,12 +20025,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -20132,7 +20072,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4488": {
         "cache": {
@@ -20342,12 +20282,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -20395,7 +20329,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4489": {
         "cache": {
@@ -20605,12 +20539,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -20658,7 +20586,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4490": {
         "cache": {
@@ -20868,12 +20796,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -20921,7 +20843,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4491": {
         "cache": {
@@ -21131,12 +21053,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -21184,7 +21100,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:goblin:4492": {
         "cache": {
@@ -21394,12 +21310,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -21447,7 +21357,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     },
     "rs:general_bentnoze:4493": {
         "cache": {
@@ -21761,12 +21671,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:energy_potion_2",
                 "frequency": "13/128",
                 "amount": 1,
@@ -21814,6 +21718,6 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
     }
 }

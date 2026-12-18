@@ -59,11 +59,13 @@ export interface DropImportPaths {
     dropTables: string;
 }
 
-// A table of more than a single drop that no import wrote (an import's says where it came from, in drop_source)
-const handWritten = (table: unknown, source: unknown): boolean => Array.isArray(table) && table.length > 1 && typeof source !== 'string';
 // Written by this import, so a run may write it again
 const ours = (source: unknown): boolean =>
     typeof source === 'string' && (source.startsWith('2004scape "') || source.startsWith('as its twin '));
+// Kept as it is: a table of more than a single drop that this import did not write, or any table whose drop_source
+// another hand or import wrote (a quest's boss marked as its quest's design)
+const handWritten = (table: unknown, source: unknown): boolean =>
+    typeof source === 'string' ? !ours(source) : Array.isArray(table) && table.length > 1;
 
 export const importNpcDrops = (paths: DropImportPaths, options: { write: boolean }): DropImportReport => {
     const report: DropImportReport = {

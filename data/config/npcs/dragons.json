@@ -463,6 +463,7 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 110,
             "scale_y": 110
-        }
+        },
+        "drop_source": "hand-written: Dragon Slayer's design, kept out of the drop imports"
     }
 }

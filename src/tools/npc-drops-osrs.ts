@@ -34,6 +34,7 @@ interface Drop {
     'Dropped from': string;
     'Drop level': string;
     'Drop type'?: string;
+    'Name Notes'?: string;
     Rarity: string;
     'Drop Quantity': string;
     'Quantity Low': number | string;
@@ -46,6 +47,9 @@ interface ItemRow {
     item_name: string;
     item_id?: string[];
 }
+
+// How this import's drop_source begins, so a rerun knows its own tables
+const OWN_SOURCE = 'OSRS wiki "';
 
 const fetchBucket = async <T>(bucket: string, fields: string[]): Promise<T[]> => {
     const rows: T[] = [];
@@ -189,11 +193,17 @@ export const importOsrsDrops = (
         const drops: DropTable[] = [];
         const notInCache = new Set<string>();
         let clues = false;
+        let freeOnly = false;
         let approximate = false;
         let rolls = 1;
         for (const drop of rows.filter(row => row['Dropped from'] === chosen)) {
             const item = drop['Dropped item'];
             if (/^nothing$/i.test(item)) continue;
+            // Ours is a members world: a drop the wiki marks free-to-play only does not come
+            if (/free-to-play-only/i.test(drop['Name Notes'] ?? '')) {
+                freeOnly = true;
+                continue;
+            }
             if (CLUE.test(item)) {
                 clues = true;
                 continue;
@@ -233,11 +243,12 @@ export const importOsrsDrops = (
             drops.push(...drops.filter(drop => drop.group === 'main').map(drop => ({ ...drop, group: `main${roll}` })));
         }
         const source = [
-            `OSRS wiki "${chosen}" drops (bucket dropsline, fetched ${options.fetched}), matched by name and level ${level}`,
+            `${OWN_SOURCE}${chosen}" drops (bucket dropsline, fetched ${options.fetched}), matched by name and level ${level}`,
             'the herb, gem and rare drop tables flattened into one main roll at their overall rates',
             ...(rolls > 1 ? [`its main roll made ${rolls} times`] : []),
             ...(approximate ? ['some rates the wiki marks approximate'] : []),
             ...(clues ? ['its clue scrolls left out: there are no treasure trails'] : []),
+            ...(freeOnly ? ['its free-to-play-only drops left out: ours is a members world'] : []),
             ...(notInCache.size ? [`left out, not in the 435 cache: ${[...notInCache].join(', ')}`] : []),
         ].join('; ');
         return { drops, source };
@@ -255,11 +266,14 @@ export const importOsrsDrops = (
         ): { drops: DropTable[]; source: string } | null => {
             const cache = resolved.cache as { name?: string; combat_level?: number } | undefined;
             const table = resolved.drop_table ?? inherited;
+            const source = resolved.drop_source;
+            // This import's own table is written again; another's, or one written by hand, is kept
+            const own = typeof source === 'string' && source.startsWith(OWN_SOURCE);
             if (
                 !cache?.name ||
                 !(resolved.combat || resolved.killable) ||
-                resolved.drop_source ||
-                (Array.isArray(table) && table.length > 1)
+                (source !== undefined && !own) ||
+                (!own && Array.isArray(table) && table.length > 1)
             ) {
                 return null;
             }
