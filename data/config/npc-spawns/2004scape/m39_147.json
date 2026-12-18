@@ -1,0 +1,170 @@
+[
+    {
+        "npc": "rs:scared_skavid",
+        "spawn_x": 2499,
+        "spawn_y": 9433,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skavid:867",
+        "spawn_x": 2500,
+        "spawn_y": 9451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2501,
+        "spawn_y": 9430,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2502,
+        "spawn_y": 9437,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skavid:868",
+        "spawn_x": 2503,
+        "spawn_y": 9415,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2505,
+        "spawn_y": 9461,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2509,
+        "spawn_y": 9457,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2509,
+        "spawn_y": 9464,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2514,
+        "spawn_y": 9462,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skavid:866",
+        "spawn_x": 2515,
+        "spawn_y": 9452,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2519,
+        "spawn_y": 9454,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mad_skavid",
+        "spawn_x": 2523,
+        "spawn_y": 9411,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2524,
+        "spawn_y": 9437,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2527,
+        "spawn_y": 9412,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skavid:865",
+        "spawn_x": 2530,
+        "spawn_y": 9465,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2533,
+        "spawn_y": 9451,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2534,
+        "spawn_y": 9441,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2540,
+        "spawn_y": 9425,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2543,
+        "spawn_y": 9415,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2543,
+        "spawn_y": 9460,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2546,
+        "spawn_y": 9418,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2547,
+        "spawn_y": 9461,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2548,
+        "spawn_y": 9413,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2548,
+        "spawn_y": 9421,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

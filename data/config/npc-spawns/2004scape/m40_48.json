@@ -1,0 +1,285 @@
+[
+    {
+        "npc": "rs:woman",
+        "spawn_x": 2566,
+        "spawn_y": 3084,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frenita",
+        "spawn_x": 2566,
+        "spawn_y": 3098,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:24",
+        "spawn_x": 2568,
+        "spawn_y": 3081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2580,
+        "spawn_y": 3117,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2582,
+        "spawn_y": 3122,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2588,
+        "spawn_y": 3090,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2588,
+        "spawn_y": 3119,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2589,
+        "spawn_y": 3084,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard_distentor",
+        "spawn_x": 2594,
+        "spawn_y": 3089,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2595,
+        "spawn_y": 3131,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 2596,
+        "spawn_y": 3104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 2596,
+        "spawn_y": 3106,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2597,
+        "spawn_y": 3120,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2604,
+        "spawn_y": 3114,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2606,
+        "spawn_y": 3126,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2608,
+        "spawn_y": 3134,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2614,
+        "spawn_y": 3116,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2615,
+        "spawn_y": 3091,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2616,
+        "spawn_y": 3126,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2621,
+        "spawn_y": 3133,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2622,
+        "spawn_y": 3118,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2567,
+        "spawn_y": 3109,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2572,
+        "spawn_y": 3109,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2586,
+        "spawn_y": 3089,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2593,
+        "spawn_y": 3084,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2595,
+        "spawn_y": 3073,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_store_owner",
+        "spawn_x": 2595,
+        "spawn_y": 3087,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2595,
+        "spawn_y": 3090,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2600,
+        "spawn_y": 3109,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2609,
+        "spawn_y": 3073,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2610,
+        "spawn_y": 3107,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2615,
+        "spawn_y": 3073,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2618,
+        "spawn_y": 3099,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2620,
+        "spawn_y": 3077,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2620,
+        "spawn_y": 3095,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2586,
+        "spawn_y": 3088,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2589,
+        "spawn_y": 3085,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2593,
+        "spawn_y": 3090,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

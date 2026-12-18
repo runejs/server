@@ -1,0 +1,332 @@
+[
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2499,
+        "spawn_y": 3330,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2500,
+        "spawn_y": 3331,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2503,
+        "spawn_y": 3330,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2503,
+        "spawn_y": 3332,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2508,
+        "spawn_y": 3330,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:6",
+        "spawn_x": 2508,
+        "spawn_y": 3370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4",
+        "spawn_x": 2510,
+        "spawn_y": 3378,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4",
+        "spawn_x": 2511,
+        "spawn_y": 3383,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:6",
+        "spawn_x": 2512,
+        "spawn_y": 3374,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2514,
+        "spawn_y": 3330,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2514,
+        "spawn_y": 3334,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_keeper:561",
+        "spawn_x": 2514,
+        "spawn_y": 3385,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4",
+        "spawn_x": 2515,
+        "spawn_y": 3356,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2517,
+        "spawn_y": 3332,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2518,
+        "spawn_y": 3329,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:6",
+        "spawn_x": 2518,
+        "spawn_y": 3371,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4",
+        "spawn_x": 2519,
+        "spawn_y": 3356,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:5",
+        "spawn_x": 2519,
+        "spawn_y": 3366,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2521,
+        "spawn_y": 3329,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4",
+        "spawn_x": 2521,
+        "spawn_y": 3383,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:374",
+        "spawn_x": 2523,
+        "spawn_y": 3373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:374",
+        "spawn_x": 2523,
+        "spawn_y": 3376,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4",
+        "spawn_x": 2524,
+        "spawn_y": 3362,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2525,
+        "spawn_y": 3334,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:5",
+        "spawn_x": 2525,
+        "spawn_y": 3369,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:6",
+        "spawn_x": 2525,
+        "spawn_y": 3380,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4",
+        "spawn_x": 2525,
+        "spawn_y": 3383,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:374",
+        "spawn_x": 2526,
+        "spawn_y": 3373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:374",
+        "spawn_x": 2526,
+        "spawn_y": 3376,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2529,
+        "spawn_y": 3328,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:374",
+        "spawn_x": 2529,
+        "spawn_y": 3373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:374",
+        "spawn_x": 2529,
+        "spawn_y": 3376,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:billy_rehnison",
+        "spawn_x": 2530,
+        "spawn_y": 3331,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2530,
+        "spawn_y": 3332,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ted_rehnison",
+        "spawn_x": 2531,
+        "spawn_y": 3331,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:martha_rehnison",
+        "spawn_x": 2531,
+        "spawn_y": 3333,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:5",
+        "spawn_x": 2531,
+        "spawn_y": 3368,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:374",
+        "spawn_x": 2531,
+        "spawn_y": 3376,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2532,
+        "spawn_y": 3330,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:374",
+        "spawn_x": 2532,
+        "spawn_y": 3373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2535,
+        "spawn_y": 3332,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner",
+        "spawn_x": 2543,
+        "spawn_y": 3329,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:717",
+        "spawn_x": 2546,
+        "spawn_y": 3330,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:348",
+        "spawn_x": 2550,
+        "spawn_y": 3332,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:348",
+        "spawn_x": 2553,
+        "spawn_y": 3328,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:348",
+        "spawn_x": 2554,
+        "spawn_y": 3331,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:milli_rehnison",
+        "spawn_x": 2531,
+        "spawn_y": 3330,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

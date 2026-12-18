@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2369,
+        "spawn_y": 3374,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2372,
+        "spawn_y": 3379,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2378,
+        "spawn_y": 3367,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2379,
+        "spawn_y": 3378,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2387,
+        "spawn_y": 3370,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2387,
+        "spawn_y": 3376,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2394,
+        "spawn_y": 3365,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2398,
+        "spawn_y": 3366,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2399,
+        "spawn_y": 3356,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2400,
+        "spawn_y": 3356,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2401,
+        "spawn_y": 3357,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2402,
+        "spawn_y": 3386,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2405,
+        "spawn_y": 3381,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2407,
+        "spawn_y": 3387,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2412,
+        "spawn_y": 3378,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2412,
+        "spawn_y": 3384,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2419,
+        "spawn_y": 3372,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2430,
+        "spawn_y": 3348,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    }
+]

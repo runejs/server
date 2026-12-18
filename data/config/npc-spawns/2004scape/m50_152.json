@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3237,
+        "spawn_y": 9769,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3238,
+        "spawn_y": 9764,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3245,
+        "spawn_y": 9769,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3245,
+        "spawn_y": 9772,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:straven",
+        "spawn_x": 3246,
+        "spawn_y": 9780,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3247,
+        "spawn_y": 9776,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3251,
+        "spawn_y": 9768,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    }
+]

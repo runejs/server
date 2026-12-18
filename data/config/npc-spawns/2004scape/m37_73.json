@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:boulder",
+        "spawn_x": 2373,
+        "spawn_y": 4692,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:san_tojalon",
+        "spawn_x": 2384,
+        "spawn_y": 4706,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder",
+        "spawn_x": 2386,
+        "spawn_y": 4689,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder",
+        "spawn_x": 2392,
+        "spawn_y": 4678,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:san_tojalon",
+        "spawn_x": 2393,
+        "spawn_y": 4713,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:san_tojalon",
+        "spawn_x": 2394,
+        "spawn_y": 4731,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:san_tojalon",
+        "spawn_x": 2395,
+        "spawn_y": 4721,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:irvig_senay",
+        "spawn_x": 2401,
+        "spawn_y": 4705,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:irvig_senay",
+        "spawn_x": 2405,
+        "spawn_y": 4712,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ranalph_devere",
+        "spawn_x": 2408,
+        "spawn_y": 4698,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2412,
+        "spawn_y": 4677,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:irvig_senay",
+        "spawn_x": 2412,
+        "spawn_y": 4723,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2413,
+        "spawn_y": 4681,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:irvig_senay",
+        "spawn_x": 2414,
+        "spawn_y": 4731,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2416,
+        "spawn_y": 4684,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ranalph_devere",
+        "spawn_x": 2417,
+        "spawn_y": 4699,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ranalph_devere",
+        "spawn_x": 2424,
+        "spawn_y": 4701,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ranalph_devere",
+        "spawn_x": 2428,
+        "spawn_y": 4696,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

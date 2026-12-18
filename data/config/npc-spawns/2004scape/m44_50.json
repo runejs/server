@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2820,
+        "spawn_y": 3259,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2824,
+        "spawn_y": 3237,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2827,
+        "spawn_y": 3246,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2831,
+        "spawn_y": 3243,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2832,
+        "spawn_y": 3234,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2834,
+        "spawn_y": 3242,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2840,
+        "spawn_y": 3238,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2846,
+        "spawn_y": 3249,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2850,
+        "spawn_y": 3247,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2850,
+        "spawn_y": 3256,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2852,
+        "spawn_y": 3260,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ned",
+        "spawn_x": 2854,
+        "spawn_y": 3235,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2854,
+        "spawn_y": 3249,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    }
+]

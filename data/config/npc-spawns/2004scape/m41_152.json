@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2648,
+        "spawn_y": 9761,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2653,
+        "spawn_y": 9764,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

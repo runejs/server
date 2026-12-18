@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 2984,
+        "spawn_y": 9575,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 2986,
+        "spawn_y": 9582,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 2990,
+        "spawn_y": 9571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 2991,
+        "spawn_y": 9583,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mugger",
+        "spawn_x": 2993,
+        "spawn_y": 9545,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mugger",
+        "spawn_x": 2995,
+        "spawn_y": 9548,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 2995,
+        "spawn_y": 9576,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mugger",
+        "spawn_x": 2997,
+        "spawn_y": 9544,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 2997,
+        "spawn_y": 9569,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 2998,
+        "spawn_y": 9572,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mugger",
+        "spawn_x": 2999,
+        "spawn_y": 9550,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 2999,
+        "spawn_y": 9584,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:184",
+        "spawn_x": 3000,
+        "spawn_y": 9579,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

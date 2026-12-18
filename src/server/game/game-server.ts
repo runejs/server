@@ -71,12 +71,17 @@ const readSoundbank = (path: string | undefined): Buffer | undefined => {
     return readFileSync(path);
 };
 
-export async function setupConfig(configDir?: string): Promise<boolean> {
+/**
+ * Reads the server config, the data and the source cache, without building a cache or saving a registry: what a
+ * tool that reads the game (its NPCs, its map) needs. {@link setupConfig} does this, then builds.
+ * @returns the source cache's directory, or null when there is no usable server config.
+ */
+export async function loadServerConfiguration(configDir?: string): Promise<string | null> {
     serverConfig = parseServerConfig<GameServerConfig>(configDir ? { configDir } : undefined);
 
     if (!serverConfig) {
         logger.error('Unable to start server due to missing or invalid server configuration.');
-        return false;
+        return null;
     }
 
     setDataDir(serverConfig.dataDir || 'data');
@@ -88,6 +93,14 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
     filestore = new Filestore(sourceCacheDir, { xteas: xteaRegions });
 
     await loadGameConfigurations();
+    return sourceCacheDir;
+}
+
+export async function setupConfig(configDir?: string): Promise<boolean> {
+    const sourceCacheDir = await loadServerConfiguration(configDir);
+    if (sourceCacheDir === null) {
+        return false;
+    }
     const builtCacheDir = serverConfig.builtCacheDir || DEFAULT_BUILT_CACHE_DIR;
     const built = buildCache({
         sourceCacheDir,

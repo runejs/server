@@ -18,6 +18,31 @@ describe('TickQueue', () => {
         queue = new TickQueue(actor);
     });
 
+    describe('work that may wait while nobody is near', () => {
+        it('lets the queue pause only while everything in it may, asking a function each time', () => {
+            const { actor: npc, wakeMock } = createMockActor('npc');
+            const npcQueue = new TickQueue(npc);
+            expect(npcQueue.onlyPausable).toBe(true);
+            track(npcQueue.requestTicks({ ticks: 1, pausable: true }));
+            expect(npcQueue.onlyPausable).toBe(true);
+            expect(wakeMock).not.toHaveBeenCalled();
+
+            let whole = true;
+            track(npcQueue.requestTicks({ ticks: 100, pausable: () => whole }));
+            expect(npcQueue.onlyPausable).toBe(true);
+            whole = false;
+            expect(npcQueue.onlyPausable).toBe(false);
+        });
+
+        it('wakes the actor for work that cannot wait', () => {
+            const { actor: npc, wakeMock } = createMockActor('npc');
+            const npcQueue = new TickQueue(npc);
+            track(npcQueue.requestTicks({ ticks: 0, type: QueueType.SOFT }));
+            expect(wakeMock).toHaveBeenCalledTimes(1);
+            expect(npcQueue.onlyPausable).toBe(false);
+        });
+    });
+
     describe('when requesting ticks', () => {
         describe('and the type is STRONG', () => {
             it('should reject any queued weak tasks immediately', async () => {

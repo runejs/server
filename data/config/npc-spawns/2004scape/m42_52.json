@@ -1,0 +1,141 @@
+[
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2691,
+        "spawn_y": 3341,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2692,
+        "spawn_y": 3333,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2694,
+        "spawn_y": 3344,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2698,
+        "spawn_y": 3331,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2702,
+        "spawn_y": 3344,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2706,
+        "spawn_y": 3330,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2708,
+        "spawn_y": 3336,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2716,
+        "spawn_y": 3336,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2718,
+        "spawn_y": 3330,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:radimus_erkle",
+        "spawn_x": 2724,
+        "spawn_y": 3368,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:radimus_erkle",
+        "spawn_x": 2724,
+        "spawn_y": 3378,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:legends_guard",
+        "spawn_x": 2726,
+        "spawn_y": 3349,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:legends_guard:399",
+        "spawn_x": 2731,
+        "spawn_y": 3348,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fionella",
+        "spawn_x": 2725,
+        "spawn_y": 3378,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:siegfried_erkle",
+        "spawn_x": 2725,
+        "spawn_y": 3381,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2731,
+        "spawn_y": 3377,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2732,
+        "spawn_y": 3379,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2732,
+        "spawn_y": 3381,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2733,
+        "spawn_y": 3377,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

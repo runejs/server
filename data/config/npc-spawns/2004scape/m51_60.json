@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 3282,
+        "spawn_y": 3880,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 3287,
+        "spawn_y": 3894,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 3296,
+        "spawn_y": 3872,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 3304,
+        "spawn_y": 3886,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 3311,
+        "spawn_y": 3845,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 3324,
+        "spawn_y": 3856,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    }
+]

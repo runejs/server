@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2752,
+        "spawn_y": 3396,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2752,
+        "spawn_y": 3409,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:candle_maker",
+        "spawn_x": 2800,
+        "spawn_y": 3439,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:arhein",
+        "spawn_x": 2803,
+        "spawn_y": 3430,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 2803,
+        "spawn_y": 3431,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 2805,
+        "spawn_y": 3428,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2809,
+        "spawn_y": 3443,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2811,
+        "spawn_y": 3444,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

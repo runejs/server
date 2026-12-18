@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:king_scorpion",
+        "spawn_x": 3070,
+        "spawn_y": 3829,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:king_scorpion",
+        "spawn_x": 3070,
+        "spawn_y": 3836,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

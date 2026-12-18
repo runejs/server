@@ -1,0 +1,163 @@
+[
+    {
+        "npc": "rs:jungle_forester:402",
+        "spawn_x": 2817,
+        "spawn_y": 2940,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oomlie_bird",
+        "spawn_x": 2820,
+        "spawn_y": 2900,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oomlie_bird",
+        "spawn_x": 2821,
+        "spawn_y": 2910,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_savage",
+        "spawn_x": 2821,
+        "spawn_y": 2927,
+        "movement_radius": 38,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_wolf",
+        "spawn_x": 2824,
+        "spawn_y": 2894,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_savage",
+        "spawn_x": 2824,
+        "spawn_y": 2907,
+        "movement_radius": 38,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_forester",
+        "spawn_x": 2824,
+        "spawn_y": 2940,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_wolf",
+        "spawn_x": 2827,
+        "spawn_y": 2924,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oomlie_bird",
+        "spawn_x": 2827,
+        "spawn_y": 2927,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oomlie_bird",
+        "spawn_x": 2834,
+        "spawn_y": 2911,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oomlie_bird",
+        "spawn_x": 2837,
+        "spawn_y": 2897,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_savage",
+        "spawn_x": 2837,
+        "spawn_y": 2918,
+        "movement_radius": 38,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_savage",
+        "spawn_x": 2840,
+        "spawn_y": 2899,
+        "movement_radius": 38,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_wolf",
+        "spawn_x": 2842,
+        "spawn_y": 2899,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_savage",
+        "spawn_x": 2845,
+        "spawn_y": 2928,
+        "movement_radius": 38,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oomlie_bird",
+        "spawn_x": 2859,
+        "spawn_y": 2904,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_savage",
+        "spawn_x": 2859,
+        "spawn_y": 2923,
+        "movement_radius": 38,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_wolf",
+        "spawn_x": 2861,
+        "spawn_y": 2907,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_wolf",
+        "spawn_x": 2862,
+        "spawn_y": 2899,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_savage",
+        "spawn_x": 2862,
+        "spawn_y": 2904,
+        "movement_radius": 38,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oomlie_bird",
+        "spawn_x": 2863,
+        "spawn_y": 2916,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_forester",
+        "spawn_x": 2863,
+        "spawn_y": 2941,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_forester:402",
+        "spawn_x": 2872,
+        "spawn_y": 2941,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

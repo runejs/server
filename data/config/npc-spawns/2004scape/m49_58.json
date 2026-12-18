@@ -1,0 +1,100 @@
+[
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3145,
+        "spawn_y": 3730,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3149,
+        "spawn_y": 3734,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3150,
+        "spawn_y": 3744,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3157,
+        "spawn_y": 3740,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3164,
+        "spawn_y": 3734,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3168,
+        "spawn_y": 3736,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3170,
+        "spawn_y": 3739,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3174,
+        "spawn_y": 3733,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3178,
+        "spawn_y": 3737,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3182,
+        "spawn_y": 3726,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3182,
+        "spawn_y": 3744,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3183,
+        "spawn_y": 3724,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3183,
+        "spawn_y": 3742,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3185,
+        "spawn_y": 3725,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

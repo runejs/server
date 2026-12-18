@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:king_scorpion",
+        "spawn_x": 3075,
+        "spawn_y": 3848,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:king_scorpion",
+        "spawn_x": 3090,
+        "spawn_y": 3841,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 3091,
+        "spawn_y": 3861,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3094,
+        "spawn_y": 3849,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 3094,
+        "spawn_y": 3869,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3104,
+        "spawn_y": 3875,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3110,
+        "spawn_y": 3854,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 3117,
+        "spawn_y": 3854,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

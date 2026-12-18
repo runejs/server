@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:bugs",
+        "spawn_x": 2640,
+        "spawn_y": 9391,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fycie",
+        "spawn_x": 2650,
+        "spawn_y": 9393,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

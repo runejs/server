@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:sedridor",
+        "spawn_x": 3103,
+        "spawn_y": 9571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 3109,
+        "spawn_y": 9558,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 3109,
+        "spawn_y": 9569,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

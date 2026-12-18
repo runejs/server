@@ -1,0 +1,121 @@
+[
+    {
+        "npc": "rs:fishing_spot:800",
+        "spawn_x": 2889,
+        "spawn_y": 9766,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:800",
+        "spawn_x": 2890,
+        "spawn_y": 9766,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:800",
+        "spawn_x": 2891,
+        "spawn_y": 9766,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2895,
+        "spawn_y": 9765,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2895,
+        "spawn_y": 9769,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2900,
+        "spawn_y": 9763,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 2915,
+        "spawn_y": 9760,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 2922,
+        "spawn_y": 9757,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 2925,
+        "spawn_y": 9769,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 2928,
+        "spawn_y": 9761,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2929,
+        "spawn_y": 9752,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 2932,
+        "spawn_y": 9784,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2934,
+        "spawn_y": 9775,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2935,
+        "spawn_y": 9758,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2935,
+        "spawn_y": 9769,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 2938,
+        "spawn_y": 9788,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_scorpion",
+        "spawn_x": 2941,
+        "spawn_y": 9779,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    }
+]

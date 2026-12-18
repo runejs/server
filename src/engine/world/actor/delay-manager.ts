@@ -61,6 +61,7 @@ export class DelayManager {
     public applyArriveDelay(ticks: number = 1): Promise<void> {
         // Only apply if no current delay
         if (!this.currentDelay) {
+            this.actor.wake();
             this.currentDelay = DelayType.ARRIVE;
             this.delayTicks = ticks;
             this.delayStartTick = this.actor.tickQueue.currentTick;
@@ -81,6 +82,7 @@ export class DelayManager {
         // A longer delay already running keeps its length; a shorter one never cuts it. A non-positive duration
         // clears the delay outright rather than leaving a type behind with no ticks, which would block every
         // later arrive delay.
+        this.actor.wake();
         this.currentDelay = ticks > 0 ? DelayType.NORMAL : null;
         this.delayTicks = ticks > 0 ? Math.max(this.delayTicks, ticks) : 0;
         this.delayStartTick = this.actor.tickQueue.currentTick;
