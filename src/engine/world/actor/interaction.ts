@@ -481,7 +481,7 @@ export class Interaction {
     /**
      * Whether the actor stands where the object is used from. `level` is the level the object was used on, not its
      * own: a loc on a bridge tile is stored a level above the one it stands and collides on, as the map stores
-     * bridges (the gangplank onto the Karamja ship at Port Sarim is on level 1, used from the quay on level 0).
+     * bridges.
      */
     private reachesObject(object: LandscapeObject, level: number): boolean {
         const { position, pathfinding } = this.actor;
