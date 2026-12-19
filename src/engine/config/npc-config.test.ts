@@ -296,12 +296,14 @@ describe('loadNpcConfigurations', () => {
 
             write({
                 sounds: { attack: 'gwd:general_graardor_attack', defend: 'rs:sound/511', death: 3087 },
-                attacks: [{ type: 'ranged', impact_sound: 'gwd:general_graardor_smash', miss_sound: 227 }],
+                attacks: [
+                    { type: 'ranged', sound: 'gwd:general_graardor_attack', impact_sound: 'gwd:general_graardor_smash', miss_sound: 227 },
+                ],
             });
             const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref);
             const combat = npcs['gwd:general_graardor'].combat!;
             expect(combat.sounds).toEqual({ attack: 3239, defend: 511, death: 3087 });
-            expect(combat.attacks[0]).toMatchObject({ impactSound: 3240, missSound: 227 });
+            expect(combat.attacks[0]).toMatchObject({ sound: 3239, impactSound: 3240, missSound: 227 });
 
             write({ sounds: { death: 3239 } });
             await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref)).rejects.toThrow(

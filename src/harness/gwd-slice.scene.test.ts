@@ -1,8 +1,9 @@
-import { cpSync, mkdtempSync, rmSync } from 'fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
-import { join } from 'path';
+import { join, resolve } from 'path';
 import { findItem, findNpc, kindRegistries, objectId } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
+import { Js5Store } from '@engine/cache/js5';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
@@ -53,6 +54,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         return heard;
     };
     const npcOf = (key: string) => scene.world.npcList.find(npc => npc?.key === key && !isDying(npc));
+    const soundOf = (key: string) => kindRegistries.sounds.idOf(key)!;
     const until = async (done: () => boolean, ticks: number) => {
         for (let tick = 0; tick < ticks && !done(); tick++) {
             await time.advance(1);
@@ -196,6 +198,23 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         graardor.skills.setLevel('hitpoints', hitpoints);
     });
 
+    it("serves GWD's own sounds from archive 4, each the mod's bytes at its number, to the client's cache too", () => {
+        const mod = lockedMod('gwd') as { dir: string };
+        const built = Js5Store.open(join(work, 'build'));
+        const client = Js5Store.open(resolve('.harness', 'client-cache'));
+        const sounds = readdirSync(join(mod.dir, 'cache', 'sounds')).map(file => file.replace(/\.dat$/, ''));
+        expect(sounds.length).toBe(9);
+        for (const slug of sounds) {
+            const id = soundOf(`gwd:${slug}`);
+            // Past the 435's 3,239: the registry's number, not OSRS's
+            expect(id).toBeGreaterThanOrEqual(3239);
+            const bytes = readFileSync(join(mod.dir, 'cache', 'sounds', `${slug}.dat`));
+            expect(built.groupFiles(4, id).get(0)).toEqual(bytes);
+            expect(client.groupFiles(4, id).get(0)).toEqual(bytes);
+        }
+        expect(builtArchives).toContain(4);
+    });
+
     it('fights General Graardor and his sergeants, and picks up what he drops', async () => {
         me().skills.setLevel('hitpoints', 99);
         await player.camera('up', 60);
@@ -264,8 +283,16 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             return expected.every(graphic => (Array.isArray(graphic) ? graphic.some(one => seen.has(one)) : seen.has(graphic)));
         }, 100);
         expect(allSeen).toBe(true);
-        // Strongstack's swing sounds as live: the goblins' attack, 469
+        // Strongstack's swing sounds as live: the goblins' attack, 469. Graardor's punch, Steelwill's cast and
+        // Grimspike's axe are GWD's own, the mod's sounds at the numbers its registry gave them
         expect(heard).toContain(469);
+        expect(heard).toEqual(
+            expect.arrayContaining([
+                soundOf('gwd:godwars_bandos_avatar_attack'),
+                soundOf('gwd:godwars_bandos_magic_cast'),
+                soundOf('gwd:godwars_axe_throw'),
+            ]),
+        );
         // Graardor's rock flies as captured: from his south-west tile and one each way, from the ground to the ground,
         // launched at cycle 31 and down at 60 and five a tile, at a slope from 8 to 23, 200 along its line
         expect(rocks.length).toBeGreaterThan(0);
@@ -280,6 +307,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             expect(rock.offset).toBe(200);
         }
         jest.restoreAllMocks();
+        const dying = listen();
         void die(graardor, me());
         const bones = findItem('rs:bones_big')!.gameId;
         // His death runs its ticks, then the big bones he always drops lie where he fell
@@ -289,6 +317,8 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             drop = (await player.look()).groundItems.find(item => item.id === bones);
         }
         expect(drop).toBeDefined();
+        expect(dying).toContain(soundOf('gwd:godwars_bandos_avatar_death'));
+        jest.restoreAllMocks();
         await player.click(drop!.ref, 'Take');
         expect(await until(() => me().inventory.has(bones), 20)).toBe(true);
         expect(me().savedMetadata['gwd:general_graardor_kills']).toBe(1);

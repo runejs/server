@@ -123,6 +123,11 @@ export interface NpcAttackServerConfig {
     impact_height?: number;
     /** The graphic on the target when the attack misses (85, the splash), where `impact` plays on a hit. */
     miss_impact?: CacheRef;
+    /**
+     * The sound the target hears as this attack is made, in place of the NPC's `sounds.attack` (Graardor's punch on his
+     * melee only, none with his smash), by number or key.
+     */
+    sound?: CacheRef;
     /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock), by number or key. */
     miss_sound?: CacheRef;
     ammunition?: string;
@@ -173,6 +178,8 @@ export interface NpcAttackConfig {
     impact?: number;
     impactHeight?: number;
     missImpact?: number;
+    /** The sound as the attack is made, in place of the NPC's attack sound. */
+    sound?: number;
     missSound?: number;
     ammunition?: string;
     animation?: number;
@@ -430,6 +437,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         area: attack.area,
         maxHit: attack.max_hit,
         minHit: attack.min_hit,
+        sound: attack.sound === undefined ? undefined : ref('sounds', attack.sound, `${where}'s attack sound`),
         missSound: attack.miss_sound === undefined ? undefined : ref('sounds', attack.miss_sound, `${where}'s miss sound`),
         drains: attack.drains,
         impactSound: attack.impact_sound === undefined ? undefined : ref('sounds', attack.impact_sound, `${where}'s impact sound`),
@@ -485,7 +493,7 @@ const namedRefKeys = (config: NpcServerConfig): string[] => {
         animations.defend,
         animations.death,
         ...Object.values(config.combat?.sounds ?? {}),
-        ...(config.combat?.attacks ?? []).flatMap(attack => [attack.miss_sound, attack.impact_sound]),
+        ...(config.combat?.attacks ?? []).flatMap(attack => [attack.sound, attack.miss_sound, attack.impact_sound]),
     ]);
 };
 
