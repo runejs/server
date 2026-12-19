@@ -8,23 +8,27 @@ import type { Lockstep } from '../time';
  * connection for dropped and logs in again.
  */
 export const clickInView = async (player: PlayerChannel, time: Lockstep, ref: string, option: string): Promise<void> => {
-    // From a high pitch down, then from other headings round about
-    for (let heading = 0; heading < 4; heading++) {
-        await player.camera('up', 80);
-        for (let step = 0; step < 8; step++) {
+    // From a high pitch down, at heading after heading until the camera has come full circle (the client's yaw runs
+    // 0 to 2047)
+    let turned = 0;
+    let yaw = (await player.camera('up', 80)).yaw;
+    while (turned < 2048) {
+        for (let step = 0; step < 12; step++) {
             await time.advance(1);
-            const offered = await player.menuFor(ref).then(
-                menu => menu.options.includes(option),
-                () => false,
-            );
-            if (offered) {
+            const menu = await player.menuFor(ref).catch(() => null);
+            if (menu?.options.includes(option)) {
                 await player.click(ref, option);
                 return;
             }
             await player.camera('down', 15);
         }
         await time.advance(1);
-        await player.camera('left', 40);
+        const next = (await player.camera('left', 25)).yaw;
+        const moved = Math.abs(next - yaw) % 2048;
+        turned += Math.max(1, Math.min(moved, 2048 - moved));
+        yaw = next;
+        await time.advance(1);
+        await player.camera('up', 80);
     }
     throw new Error(`${option} is not offered for ${ref} from any angle tried`);
 };

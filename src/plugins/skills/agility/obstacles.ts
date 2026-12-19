@@ -42,6 +42,7 @@ export const Sound = {
     MONKEYBARS_LOOP: 2466,
     MONKEYBARS_OFF: 2473,
     POOL_PLOP: 1658,
+    CLIMB_UNDER: 2452,
 } as const;
 
 /** The stumble a player gives as they lose their footing (human_walk_logbalance_stumble). */

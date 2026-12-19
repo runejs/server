@@ -71,7 +71,22 @@ describe('agility shortcuts', () => {
     });
 
     it('swings to Moss Giant Island', async () => {
-        expect(await shortcut([2707, 3209], 2322, [2705, 3209], 'Swing-on', [2704, 3209])).toBeCloseTo(3);
+        // The 435 client draws no rope here (only the tree it hangs from), so no mouse finds it reliably: the click is
+        // the one its packet would make, straight into the object interaction
+        self().teleport(new Position(2707, 3209, 0));
+        await time.advance(3);
+        const { activeWorld } = await import('@engine/world');
+        const { findObject } = await import('@engine/config/config-handler');
+        const rope = new Position(2705, 3209, 0);
+        const { object } = activeWorld.findObjectAtLocation(self(), 2322, rope);
+        const before = xp();
+        self().actionPipeline.call('object_interaction', self(), object, findObject(2322), rope, 'swing-on', true);
+        for (let tick = 0; tick < 15 && where() !== '2704,3209,0'; tick++) {
+            await time.advance(1);
+        }
+        expect(where()).toBe('2704,3209,0');
+        await time.advance(6);
+        expect(xp() - before).toBeCloseTo(3);
     });
 
     it("swings across Edgeville dungeon's monkey bars", async () => {

@@ -19,6 +19,7 @@ import {
     onObstacle,
     pDelay,
     stumbleAndFall,
+    tick,
     walkOver,
     walkOverTo,
 } from './obstacles';
@@ -35,6 +36,10 @@ const ROPE_ANIMATION = 497;
 const PIPE_SQUEEZE = 749;
 const CRUMBLED_WALL = 840;
 const STILE = 839;
+/** The underwall tunnel (OSRS's agilty_shortcut_enter_hole, tunnel_walk, exit_hole: in the 435 cache). */
+const TUNNEL_ENTER = 2589;
+const TUNNEL_WALK = 2590;
+const TUNNEL_EXIT = 2591;
 const STEPPING_STONE_JUMP = 769;
 const WOBBLE_AND_FALL_LEFT = 770;
 const WOBBLE_AND_FALL_RIGHT = 771;
@@ -404,22 +409,30 @@ const rubbleDown = ({ player }: ObjectInteractionAction) => {
 };
 
 /**
- * The underwall tunnels of September 2005, under Falador's south wall (26) and the Varrock-Edgeville wall (21): onto
- * the tunnel's mouth, through, and up on the far side (Lost City 377's scripts, which play no animation).
+ * The underwall tunnels of September 2005, under Falador's south wall (26) and the Varrock-Edgeville wall (21), where
+ * Lost City 377 has them on the 2006 map. The crossing is OSRS's, recorded (rune-js-research, research/MOVEMENT.md):
+ * two ticks after arriving the player drops onto the tunnel's mouth, the next tick comes up at the far mouth, and the
+ * tick after steps off it.
  */
 const tunnel =
-    (level: number, mouth: Position, through: [number, number], direction: number) =>
+    (level: number, mouth: Position, farMouth: Position, exit: Position, direction: number) =>
     ({ player }: ObjectInteractionAction) => {
         if (player.skills.getLevel('agility') < level) {
             player.sendMessage(`You need an agility level of ${level} to attempt to climb under this wall.`);
             return;
         }
         return onObstacle(player, async () => {
-            player.teleport(mouth);
-            await pDelay(0);
-            const end = new Position(mouth.x + through[0], mouth.y + through[1], mouth.level);
-            player.exactMove(end, 70, direction as 0 | 1 | 2 | 3, false, 45);
-            await pDelay(0);
+            const facing = direction as 0 | 1 | 2 | 3;
+            await pDelay(1);
+            player.playAnimation(TUNNEL_ENTER);
+            player.playSound(Sound.CLIMB_UNDER);
+            player.exactMove(mouth, 30, facing);
+            await tick();
+            player.playAnimation(TUNNEL_WALK);
+            player.exactMove(farMouth, 30, facing);
+            await tick();
+            player.playAnimation(TUNNEL_EXIT);
+            player.exactMove(exit, 30, facing);
         });
     };
 
@@ -445,10 +458,10 @@ export default {
         hook('rs:object/2303', 'walk-across', yanilleLedge),
         hook('rs:object/2317', 'climb-up', rubbleUp),
         hook('rs:object/2318', 'climb-down', rubbleDown),
-        hook('rs:object/9309', 'climb-into', tunnel(26, new Position(2948, 3309, 0), [0, 4], Glide.NORTH)),
-        hook('rs:object/9310', 'climb-into', tunnel(26, new Position(2948, 3313, 0), [0, -4], Glide.SOUTH)),
-        hook('rs:object/9311', 'climb-into', tunnel(21, new Position(3188, 3493, 0), [5, 0], Glide.EAST)),
-        hook('rs:object/9312', 'climb-into', tunnel(21, new Position(3193, 3493, 0), [-5, 0], Glide.WEST)),
+        hook('rs:object/9309', 'climb-into', tunnel(26, at([2948, 3310]), at([2948, 3312]), at([2948, 3313]), Glide.NORTH)),
+        hook('rs:object/9310', 'climb-into', tunnel(26, at([2948, 3312]), at([2948, 3310]), at([2948, 3309]), Glide.SOUTH)),
+        hook('rs:object/9311', 'climb-into', tunnel(21, at([3189, 3493]), at([3192, 3493]), at([3193, 3493]), Glide.EAST)),
+        hook('rs:object/9312', 'climb-into', tunnel(21, at([3192, 3493]), at([3189, 3493]), at([3188, 3493]), Glide.WEST)),
         ...data.ropeswings.swings.map(swing => hook(swing.object, 'swing-on', ropeswing(swing))),
         ...data.monkeybars.bars.map(bars => hook(bars.object, 'swing across', monkeybars(bars))),
     ],
