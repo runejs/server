@@ -398,6 +398,7 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         radiusChunks: definition.arena.radiusChunks,
         sealed: definition.arena.sealed,
         keeper: definition.keeper,
+        death: definition.death,
     });
     // Held in the arena until the fight is over: no walking, teleporting or logging out of it
     const hold = definition.arena.hold

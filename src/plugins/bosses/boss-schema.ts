@@ -97,8 +97,11 @@ export const BossSchema = z
         holdMessage: z.string().max(80).optional(),
         phases: z.array(PhaseSchema).min(1),
         // The NPC that keeps what the player loses dying in this fight, until they talk to it; none means a death
-        // here costs nothing
+        // here costs what `death` says
         keeper: ConfigKey.optional(),
+        // What dying here costs without a keeper: nothing (a saga's boss), or what any death costs (a classic quest's
+        // fight, as in 2006: items kept and lost as anywhere, the lost ones on the tile in the shared world)
+        death: z.enum(['free', 'ordinary']).default('free'),
         defeated: z.string().max(80).optional(),
         // The song that plays through the fight, in place of the area's; the area's comes back when it is over
         music: SongKeySchema.optional(),

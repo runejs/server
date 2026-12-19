@@ -1,5 +1,6 @@
 import { findItem, itemFamilies } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
+import type { WorldInstance } from '@engine/world/instances';
 import type { Item, ItemData } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
 import { isPraying } from '../prayer/prayers';
@@ -79,6 +80,8 @@ export interface DeathDropOptions {
     owner?: Player;
     // Takes what is lost in place of the ground, and no bones fall
     onLost?: (lost: Item[]) => void;
+    // Where what is lost falls: the player's instance unless said
+    instance?: WorldInstance;
 }
 
 /**
@@ -89,7 +92,7 @@ export interface DeathDropOptions {
 export const dropOnDeath = (
     player: Player,
     where: Position,
-    { skulled = false, owner, onLost }: DeathDropOptions = {},
+    { skulled = false, owner, onLost, instance = player.instance }: DeathDropOptions = {},
 ): { kept: Item[]; lost: Item[] } => {
     const divided = divideOnDeath(carried(player), keptCount(player, skulled));
 
@@ -105,11 +108,11 @@ export const dropOnDeath = (
         divided.lost = divided.lost.map(item => itemFamilies.dropped(item));
         // What cannot be traded is not dropped but gone, as 2004scape's inv_dropall deletes it
         for (const item of divided.lost.filter(lost => findItem(lost.itemId)?.tradable !== false)) {
-            player.instance.spawnWorldItem(item, where, { expires: DEATH_DROP_TICKS, owner });
+            instance.spawnWorldItem(item, where, { expires: DEATH_DROP_TICKS, owner });
         }
         const bones = findItem(BONES);
         if (bones) {
-            player.instance.spawnWorldItem({ itemId: bones.gameId, amount: 1 }, where, { expires: DEATH_DROP_TICKS, owner });
+            instance.spawnWorldItem({ itemId: bones.gameId, amount: 1 }, where, { expires: DEATH_DROP_TICKS, owner });
         }
     }
     for (const item of divided.kept) {

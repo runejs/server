@@ -1,8 +1,10 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { incantationOf, playArisVision, startDelrithEncounter } from '@plugins/quests/demon-slayer/set-pieces/api';
+import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Conversation } from './util/conversation';
 import { Scene } from './scene';
@@ -18,6 +20,12 @@ import type { Lockstep } from './time';
  * a hit closes the chatbox the incantation is said in, which is the game's way but not what is tested here.
  */
 const SILVERLIGHT = 2402;
+const RUNE_SCIMITAR = 1333;
+const MITHRIL_PLATEBODY = 1121;
+const IRON_PLATEBODY = 1115;
+const LOBSTER = 379;
+const BRONZE_DAGGER = 1205;
+const BONES = 526;
 const SONG_WALLY = 196;
 const SONG_DELRITH_SUMMONING = 195;
 const VORTEX = 'The vortex collapses. That was the wrong incantation.';
@@ -273,6 +281,7 @@ describe('the stone circle cut short', () => {
             at: { x: 3229, y: 3378 },
             skills: { hitpoints: 10 },
             equipment: { main_hand: SILVERLIGHT },
+            inventory: [RUNE_SCIMITAR, MITHRIL_PLATEBODY, IRON_PLATEBODY, LOBSTER, BRONZE_DAGGER],
             settings: { autoRetaliateEnabled: false },
         });
         ({ player, time } = await scene.begin());
@@ -291,11 +300,26 @@ describe('the stone circle cut short', () => {
         let second: string | null = null;
         void startDelrithEncounter(owner()).then(result => (second = result));
         await readThrough(new Conversation(player, time), time, delrithInFight, [], 120);
+        const { x, y, level } = owner().position;
         dealDamage(owner(), { damage: 50 });
         for (let tick = 0; tick < 30 && second === null; tick++) {
             await time.advance(1);
         }
-        seen.died = { outcome: second, delriths: delriths() - before };
+        await time.advance(2);
+        const onTheTile = scene.world.globalInstance
+            .getTileModifications(new Position(x, y, level))
+            .mods.worldItems.map(item => item.itemId);
+        seen.died = {
+            outcome: second,
+            delriths: delriths() - before,
+            respawned: { x: owner().position.x, y: owner().position.y },
+            kept: owner()
+                .inventory.items.filter(item => item !== null)
+                .map(item => item!.itemId)
+                .sort(),
+            dropped: onTheTile.sort(),
+            shared: owner().instance.instanceId === scene.world.globalInstance.instanceId,
+        };
     }, 600_000);
 
     afterAll(async () => {
@@ -306,7 +330,15 @@ describe('the stone circle cut short', () => {
         expect(seen.loggedOut).toEqual({ outcome: 'left', delriths: 0 });
     });
 
-    it('settles as died when the player dies in the fight, leaving no Delrith behind', () => {
-        expect(seen.died).toEqual({ outcome: 'died', delriths: 0 });
+    it('is an ordinary death: Lumbridge, three items kept, the rest on the tile of the death in the shared world', () => {
+        expect(seen.died).toEqual({
+            outcome: 'died',
+            delriths: 0,
+            respawned: { x: PLAYER_RESPAWN.x, y: PLAYER_RESPAWN.y },
+            kept: [RUNE_SCIMITAR, MITHRIL_PLATEBODY, IRON_PLATEBODY].sort(),
+            // Silverlight cannot be traded, so it is gone rather than dropped, as 2004scape's inv_dropall deletes it
+            dropped: [LOBSTER, BRONZE_DAGGER, BONES].sort(),
+            shared: true,
+        });
     });
 });

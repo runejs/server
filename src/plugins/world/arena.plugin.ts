@@ -3,6 +3,7 @@ import type { playerDeathRulesActionHandler } from '@engine/action/pipe/player-d
 import type { playerDeathActionHandler } from '@engine/action/pipe/player-death.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { activeWorld } from '@engine/world';
 import { holdItems, keepersOf, reclaimItems } from './held-items';
 
 /**
@@ -27,11 +28,17 @@ const dying: playerDeathActionHandler = ({ player }) => {
 
 /**
  * An arena's death: the player comes back where the arena opened, and what they lose goes to the arena's keeper
- * rather than the floor; an arena without a keeper takes nothing.
+ * rather than the floor; an arena without a keeper takes nothing. An `ordinary` arena's death is any death: the
+ * player comes back where any death brings them, and what they lose falls on the tile in the shared world, the copy
+ * being gone by the time they could walk back for it.
  */
 const arenaDeathRules: playerDeathRulesActionHandler = ({ player, rules }) => {
     const arena = player.arena;
     if (!arena) {
+        return;
+    }
+    if (!arena.keeper && arena.death === 'ordinary') {
+        rules.dropIn = activeWorld.globalInstance;
         return;
     }
     rules.respawnAt = arena.returnPosition;
