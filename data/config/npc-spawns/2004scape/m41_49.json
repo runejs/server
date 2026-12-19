@@ -19,5 +19,19 @@
         "spawn_y": 3162,
         "movement_radius": 2,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember:4652",
+        "spawn_x": 2674,
+        "spawn_y": 3144,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember:4654",
+        "spawn_x": 2674,
+        "spawn_y": 3146,
+        "movement_radius": 0,
+        "face": "SOUTH"
     }
 ]

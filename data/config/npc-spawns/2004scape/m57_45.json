@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:trader_crewmember:4653",
+        "spawn_x": 3671,
+        "spawn_y": 2930,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]
