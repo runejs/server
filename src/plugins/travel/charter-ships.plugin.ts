@@ -3,7 +3,8 @@ import type { ButtonAction } from '@engine/action/pipe/button.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import { findShop, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { fadeIn, fadeOut } from '@engine/interface/fade';
+import { setDarkness } from '@engine/interface/fade';
+import { activeWorld } from '@engine/world';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -12,9 +13,12 @@ import * as data from '../../../data/config/charter-ships.json';
 
 /**
  * Charter ships: Trader Stan and his crew sail a player between the ports on the 435 cache's charter map (widget 95)
- * for a fare. A port behind a quest is refused until that quest is completed. The voyage is ours, marked: no 2006
- * account of its screen was found, so the view blacks out under the sailing jingle for as long as the Karamja boats
- * are at sea, eight ticks.
+ * for a fare (Jagex's Knowledge Base of 2007). A port behind a quest is refused until that quest is completed.
+ *
+ * The voyage is modern OSRS's, marked: the 435 cache has no journey screen for most charter routes (widget 299 draws
+ * only the old Karamja boats' ports), and OSRS, recorded twice by rune-js-research, plays the short sailing jingle and
+ * fades to black as the player confirms, takes the fare and lands them two ticks later, and has faded back in by the
+ * fifth.
  */
 
 interface Port {
@@ -34,9 +38,13 @@ const CHARTER_MAP = 95;
 const SHIP_MODEL_OFFSET = 18;
 /** How near a dock a player must be to count as at that port. */
 const PORT_RADIUS = 30;
-const SAILING_JINGLE = 'rs:sailing_journey';
-/** At sea as long as the Karamja boats (ship.ts's p_delay(7)): ours, see the plugin's note. */
-const VOYAGE_TICKS = 8;
+const SAILING_JINGLE = 'rs:sailing_journey_short';
+/**
+ * The voyage tick by tick, as OSRS has it: the darkness each tick shows (fade.ts's levels, 4 black), and the tick the
+ * player lands on, in the dark.
+ */
+const VOYAGE_DARKNESS = [1, 3, 4, 3, 1, 0] as const;
+const LANDING_TICK = 2;
 const COINS = 'rs:coins';
 const RING_OF_CHAROS_A = 'rs:ring_of_charos_a';
 const CABIN_FEVER = 'rs:cabin_fever';
@@ -116,18 +124,23 @@ const sail = async (player: Player, to: Port, fare: number): Promise<void> => {
         await dialogue([player], [text => `You don't have enough coins to charter this ship.`]);
         return;
     }
-    player.sendMessage(`You pay ${fare.toLocaleString('en-US')} coins and sail to ${to.name}.`);
     player.music.jingle(SAILING_JINGLE);
-    await fadeOut(player);
-    try {
-        await player.delayManager.scriptDelay(VOYAGE_TICKS);
-    } catch {
-        // Left the world at sea: back where they boarded, their fare spent as it would be on any ship
-        return;
+    for (const [tick, darkness] of VOYAGE_DARKNESS.entries()) {
+        setDarkness(player, darkness);
+        if (tick === LANDING_TICK) {
+            player.sendMessage(`You pay ${fare.toLocaleString('en-US')} coins and sail to ${to.name}.`);
+            player.teleport(to.dock);
+        }
+        if (tick === VOYAGE_DARKNESS.length - 1) {
+            break;
+        }
+        // On the world's clock, as fade.ts paces a fade: a delay run from the dialogue would hold a tick more
+        await activeWorld.ticks(1);
+        if (!activeWorld.playerOnline(player)) {
+            // Left the world: before landing they log back in where they boarded, the fare spent as on any ship
+            return;
+        }
     }
-    player.teleport(to.dock);
-    await fadeIn(player);
-    player.sendMessage(`The ship arrives at ${to.name}.`);
 };
 
 /** A port picked on the map: refused, or offered at its fare. */

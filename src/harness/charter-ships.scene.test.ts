@@ -88,12 +88,19 @@ describe('charter ships', () => {
         await chat.click('Click here to continue');
         await chat.until('Okay');
         await chat.click('Okay');
-        expect(coins()).toBe(2000);
-        await waitFor(() => at(2792, 3414), 20);
+        // OSRS's voyage: landed in the dark two ticks after Okay (the click above spent one), faded back in by the fifth
+        let ticks = 1;
+        for (; ticks < 6 && !at(2792, 3414); ticks++) {
+            await time.advance(1);
+        }
         expect(at(2792, 3414)).toBe(true);
+        expect(ticks).toBeLessThanOrEqual(3);
+        expect(coins()).toBe(2000);
+        await waitFor(async () => (await player.look(0)).interfaces.walkable === null, 6);
+        expect((await player.look(0)).interfaces.walkable).toBeNull();
     });
 
-    it('refuses Port Phasmatys before Priest in Peril, taking nothing', async () => {
+    it('refuses Port Phasmatys before Ghosts Ahoy, taking nothing', async () => {
         await time.advance(6);
         const crew = npcNear('rs:trader_crewmember:4653', 2794, 3414);
         await player.click(crew, 'Charter');

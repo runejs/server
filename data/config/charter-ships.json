@@ -1,5 +1,5 @@
 {
-    "___source": "Fares: the OSRS wiki's 'Charter ship', revision 239864 (24 July 2014), rows the port sailed from; its fares to and from Mos le'Harmless are printed halved for Cabin Fever, which that port needs, and are stored here doubled so the discount halves them back. Ports, buttons and labels: the 435 cache's charter map, widget 95 (the ship markers 29-45 are inferred from where they sit). Docks: OpenRune's charter destinations (OSRS map), checked walkable on the 435 map. Requirements: the 2014 wiki's. No 2006-07 fare table was found; marked ours until one is.",
+    "___source": "Fares and requirements: Jagex's Knowledge Base, 'Transportation - By Water' (article 2318, Wayback 20 May 2007, seven months after our cache; rune-js-research, research/MOVEMENT.md), rows the port sailed from. Its fares to and from Mos le'Harmless are printed halved for Cabin Fever, which that port needs, and are stored here doubled so the discount halves them back. No charter between Port Phasmatys and Mos le'Harmless (Bill Teach sails it free), nor from Port Phasmatys to Port Khazard. Ports, buttons and labels: the 435 cache's charter map, widget 95. Docks: OpenRune's charter destinations (OSRS map), checked walkable on the 435 map.",
     "ports": {
         "port_tyras": {
             "name": "Port Tyras",
@@ -13,14 +13,14 @@
             },
             "quest": "rs:regicide",
             "fares": {
-                "brimhaven": 3200,
-                "catherby": 3200,
-                "karamja": 3200,
-                "mos_le_harmless": 3200,
+                "brimhaven": 8000,
+                "catherby": 8000,
+                "karamja": 8000,
+                "mos_le_harmless": 4000,
                 "port_khazard": 3200,
-                "port_phasmatys": 3200,
-                "port_sarim": 3200,
-                "shipyard": 3200
+                "port_phasmatys": 8000,
+                "port_sarim": 8000,
+                "shipyard": 8000
             }
         },
         "port_phasmatys": {
@@ -33,13 +33,13 @@
                 "y": 3503,
                 "level": 0
             },
-            "quest": "rs:priest_in_peril",
+            "quest": "rs:ghosts_ahoy",
             "fares": {
-                "brimhaven": 2900,
-                "catherby": 3500,
-                "karamja": 2900,
-                "port_khazard": 4100,
-                "port_sarim": 1300,
+                "brimhaven": 3650,
+                "catherby": 3250,
+                "karamja": 1850,
+                "port_sarim": 2050,
+                "shipyard": 1850,
                 "port_tyras": 3200
             }
         },
@@ -56,9 +56,9 @@
             "fares": {
                 "brimhaven": 480,
                 "karamja": 480,
-                "mos_le_harmless": 3500,
+                "mos_le_harmless": 1250,
                 "port_khazard": 1600,
-                "port_phasmatys": 2500,
+                "port_phasmatys": 3250,
                 "port_sarim": 1000,
                 "shipyard": 1600,
                 "port_tyras": 3200
@@ -74,13 +74,13 @@
                 "y": 3032,
                 "level": 0
             },
-            "quest": "rs:the_grand_tree",
             "fares": {
                 "brimhaven": 400,
                 "catherby": 1600,
                 "karamja": 200,
                 "mos_le_harmless": 450,
                 "port_khazard": 720,
+                "port_phasmatys": 1850,
                 "port_sarim": 400,
                 "port_tyras": 3200
             }
@@ -100,7 +100,7 @@
                 "catherby": 480,
                 "mos_le_harmless": 450,
                 "port_khazard": 400,
-                "port_phasmatys": 2900,
+                "port_phasmatys": 1850,
                 "shipyard": 200,
                 "port_tyras": 3200
             }
@@ -117,10 +117,10 @@
             },
             "fares": {
                 "catherby": 480,
-                "karamja": 200,
+                "karamja": 480,
                 "mos_le_harmless": 1950,
                 "port_khazard": 400,
-                "port_phasmatys": 2900,
+                "port_phasmatys": 3650,
                 "port_sarim": 1600,
                 "shipyard": 400,
                 "port_tyras": 3200
@@ -141,7 +141,7 @@
                 "catherby": 1600,
                 "karamja": 1600,
                 "mos_le_harmless": 2050,
-                "port_phasmatys": 4100,
+                "port_phasmatys": 4850,
                 "port_sarim": 1280,
                 "shipyard": 1600,
                 "port_tyras": 3200
@@ -162,7 +162,7 @@
                 "catherby": 1000,
                 "mos_le_harmless": 650,
                 "port_khazard": 1280,
-                "port_phasmatys": 1300,
+                "port_phasmatys": 650,
                 "shipyard": 400,
                 "port_tyras": 3200
             }
@@ -185,7 +185,7 @@
                 "port_khazard": 2050,
                 "port_sarim": 650,
                 "shipyard": 550,
-                "port_tyras": 3200
+                "port_tyras": 4000
             }
         }
     }
