@@ -79,3 +79,36 @@ describe('shared drop tables', () => {
         ).toEqual([]);
     });
 });
+
+describe("a quest drop, as the rat's tail for Witch's Potion", () => {
+    const tail: DropTable[] = [
+        {
+            itemKey: 'rs:rats_tail',
+            frequency: 'always',
+            questRequirement: { questId: 'rs:witchs_potion', stages: [50, 75] },
+            unlessHeld: true,
+        },
+    ];
+    const killer = (stage: number | 'complete' | null, holds: { inventory?: boolean; bank?: boolean } = {}) =>
+        ({
+            quests: stage === null ? [] : [{ questId: 'rs:witchs_potion', progress: stage, complete: stage === 'complete', metadata: {} }],
+            inventory: { has: () => holds.inventory === true },
+            bank: { has: () => holds.bank === true },
+        }) as unknown as Player;
+    const drops = (player: Player) => rollDrops(tail, player, () => 0).map(drop => drop.itemKey);
+
+    it('drops at either stage the quest names', () => {
+        expect(drops(killer(50))).toEqual(['rs:rats_tail']);
+        expect(drops(killer(75))).toEqual(['rs:rats_tail']);
+    });
+
+    it('drops nothing before the quest or after it', () => {
+        expect(drops(killer(null))).toEqual([]);
+        expect(drops(killer('complete'))).toEqual([]);
+    });
+
+    it('drops nothing to a player who already has one, carried or banked', () => {
+        expect(drops(killer(50, { inventory: true }))).toEqual([]);
+        expect(drops(killer(50, { bank: true }))).toEqual([]);
+    });
+});

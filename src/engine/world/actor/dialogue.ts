@@ -203,6 +203,15 @@ export const goto = (to: string | Function): GoToAction => new GoToAction(to);
 
 type ParsedDialogueTree = (DialogueAction | DialogueFunction | string)[];
 
+/** Wrapped lines split into chatbox pages of at most four lines each. */
+export const dialoguePages = (lines: string[]): string[][] => {
+    const pages: string[][] = [];
+    for (let start = 0; start < lines.length; start += 4) {
+        pages.push(lines.slice(start, start + 4));
+    }
+    return pages.length > 0 ? pages : [[]];
+};
+
 interface DialogueAction {
     tag: string;
     type: string;
@@ -256,7 +265,6 @@ interface SubDialogueTreeAction extends DialogueAction {
 function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], dialogueTree: DialogueTree): ParsedDialogueTree {
     const parsedDialogueTree: ParsedDialogueTree = [];
 
-    let carryoverDialogue: string[] = [];
     for (let i = 0; i < dialogueTree.length; i++) {
         const dialogueAction = dialogueTree[i];
 
@@ -417,53 +425,19 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             }
 
             const emote = dialogueDetails[0] as Emote;
-            const text = (carryoverDialogue.join(' ') + dialogueDetails[1]) as string;
-            carryoverDialogue = [];
-
-            let lines = wrapDialogueText(text, 'ACTOR');
-            // logger.info('length = ' + lines.length + ' - lines equals this: ' + lines);
-
-            const animation = nonLineEmotes.indexOf(emote) !== -1 ? EmoteAnimation[emote] : EmoteAnimation[`${emote}_${lines.length}LINE`];
+            const text = dialogueDetails[1] as string;
 
             if (!tag) {
                 logger.warn('No tag provided for npc dialogue.');
             }
 
-            if (dialogueType !== 'player') {
-                if (lines.length > 4) {
-                    while (lines.length > 4) {
-                        const copyOfLines = lines.slice(0, lines.length);
-                        lines = lines.slice(0, 4);
-
-                        const npcDialogueAction: NpcDialogueAction = {
-                            npcId: npc as number,
-                            name: npcName,
-                            animation,
-                            lines,
-                            tag: tag || '',
-                            type: 'NPC',
-                        };
-
-                        parsedDialogueTree.push(npcDialogueAction);
-
-                        lines = copyOfLines.slice(0, copyOfLines.length);
-                        carryoverDialogue = lines.slice(4, lines.length) as string[];
-                        lines = carryoverDialogue;
-
-                        if (i === dialogueTree.length - 1 && lines.length <= 4) {
-                            const npcDialogueAction: NpcDialogueAction = {
-                                npcId: npc as number,
-                                name: npcName,
-                                animation,
-                                lines,
-                                tag: tag || '',
-                                type: 'NPC',
-                            };
-
-                            parsedDialogueTree.push(npcDialogueAction);
-                        }
-                    }
-                } else {
+            // A line longer than the chatbox's four is said over as many pages as it needs, all by the same speaker,
+            // each with the head animation for its own number of lines. (It used to carry the rest into the next
+            // entry, which put it on another speaker's page, or lost it when the next entry was a choice.)
+            for (const lines of dialoguePages(wrapDialogueText(text, 'ACTOR'))) {
+                const animation =
+                    nonLineEmotes.indexOf(emote) !== -1 ? EmoteAnimation[emote] : EmoteAnimation[`${emote}_${lines.length}LINE`];
+                if (dialogueType !== 'player') {
                     const npcDialogueAction: NpcDialogueAction = {
                         npcId: npc as number,
                         name: npcName,
@@ -472,19 +446,17 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                         tag: tag || '',
                         type: 'NPC',
                     };
-
                     parsedDialogueTree.push(npcDialogueAction);
+                } else {
+                    const playerDialogueAction: PlayerDialogueAction = {
+                        player,
+                        animation,
+                        lines,
+                        tag: tag || '',
+                        type: 'PLAYER',
+                    };
+                    parsedDialogueTree.push(playerDialogueAction);
                 }
-            } else {
-                const playerDialogueAction: PlayerDialogueAction = {
-                    player,
-                    animation,
-                    lines,
-                    tag: tag || '',
-                    type: 'PLAYER',
-                };
-
-                parsedDialogueTree.push(playerDialogueAction);
             }
         }
     }

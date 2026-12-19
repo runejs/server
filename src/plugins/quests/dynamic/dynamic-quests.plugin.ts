@@ -3,7 +3,7 @@ import { ActionPipeline } from '@engine/action/action-pipeline';
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
-import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { PASS, type npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { TileCoords, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem, findNpc, findObject, useDynamicItems } from '@engine/config/config-handler';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
@@ -176,7 +176,24 @@ const answer = async (player: Player, npcKey: string, build: (role: string) => T
     }
 };
 
-const talk: npcInteractionActionHandler = ({ player, npc }) => {
+/** Whether any quest casting this NPC has a beat for this player's talk now. */
+const hasTalkBeat = (player: Player, npc: Npc): boolean =>
+    questsCasting(player, npc.key).some(({ quest, role }) => beatFor(quest, player, npc, { talk: role }) !== null);
+
+/** Whether the player is in the middle of a quest casting this NPC (started, not yet ended). */
+const underWayWith = (player: Player, npc: Npc): boolean =>
+    questsCasting(player, npc.key).some(({ quest }) => standing(player, quest) === 0);
+
+/**
+ * Talking to a cast member. When a classic quest's hook stands behind this one (`fallback`), no beat fits and the
+ * player is not in the middle of a quest casting this NPC, it passes, so the NPC's own lines answer and no frontier is
+ * raised for a conversation the player already had. While such a quest is under way it always answers, so a beat not
+ * written yet still raises its frontier.
+ */
+const talk: npcInteractionActionHandler = ({ player, npc, fallback }) => {
+    if (fallback && !hasTalkBeat(player, npc) && !underWayWith(player, npc)) {
+        return PASS;
+    }
     player.face(npc);
     void answer(player, npc.key, role => ({ talk: role }), npc);
 };
@@ -742,7 +759,7 @@ export default {
     hooks: [
         { type: 'player_init', handler: loggedIn },
         { type: 'npc_init', npcs: castKeys, handler: enteredWorld },
-        { type: 'npc_interaction', npcs: castKeys, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: castKeys, options: 'talk-to', walkTo: true, mayPass: true, handler: talk },
         { type: 'npc_death', npcs: castKeys, handler: kill },
         // No key filter: a cast member a quest turned has another NPC's key while it fights.
         { type: 'npc_defeat', handler: defeat },
