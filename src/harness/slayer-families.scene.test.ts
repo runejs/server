@@ -1,0 +1,108 @@
+import { findItem } from '@engine/config/config-handler';
+import type { Npc } from '@engine/world/actor/npc';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
+import type { Observation } from './clock';
+import { Scene } from './scene';
+
+/**
+ * Slayer families that had no fight, given one from LC 377 skill_slayer (#148) with the wiki's stats: one of each,
+ * struck first by a player who may (Slayer 99), fights back with its own attack sequence, and the blow lands (the
+ * player's Defence is 1). Kurask and turoth take nothing from the player's fists (slayer.plugin.ts) but still answer.
+ */
+const AT = { x: 3222, y: 3218 };
+
+describe.each([
+    ['an abyssal demon', 'rs:abyssal_demon', 'Abyssal demon', 1537],
+    ['a nechryael', 'rs:nechryael', 'Nechryael', 1528],
+    ['a gargoyle', 'rs:gargoyle', 'Gargoyle', 1517],
+    ['a kurask', 'rs:kurask', 'Kurask', 1512],
+    ['a turoth', 'rs:turoth:1627', 'Turoth', 1595],
+    ['a jelly', 'rs:jelly', 'Jelly', 1586],
+    ['a cave crawler', 'rs:cave_crawler', 'Cave crawler', 227],
+    ['a crawling hand', 'rs:crawling_hand', 'Crawling Hand', 1592],
+    ['a big crawling hand', 'rs:crawling_hand:1653', 'Crawling Hand', 1592],
+    ['a rockslug', 'rs:rockslug', 'Rockslug', 1567],
+    ['a desert lizard', 'rs:desert_lizard', 'Desert Lizard', 2776],
+    ['a small lizard', 'rs:small_lizard', 'Small Lizard', 2776],
+    ['a lizard', 'rs:lizard', 'Lizard', 2776],
+    ['an abyssal leech', 'rs:abyssal_leech', 'Abyssal leech', 2181],
+    ['an abyssal walker', 'rs:abyssal_walker', 'Abyssal walker', 2192],
+])('%s', (_name, key, name, attack) => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 281 });
+        scene.placePlayer({ at: AT, skills: { defence: 1, hitpoints: 99, slayer: 99 } });
+        await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 2000);
+        const npc = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
+        await player.click(npc.ref, 'Attack');
+        seen = (await time.until({ observation: 'npc.animation', where: { animation: attack }, maxTicks: 30 })).observations;
+        seen.push(...(await time.advance(6)).observations);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('fights back with its own attack, and it lands', () => {
+        expect(seen.some(o => o.type === 'npc.animation' && o.animation === attack)).toBe(true);
+        expect(seen.some(o => o.type === 'self.hit')).toBe(true);
+    });
+});
+
+/**
+ * The rock hammer on a gargoyle (slayer.plugin.ts, LC 377 gargoyle.rs2): every use pounds (401); too early the player
+ * is told so; at 10 hitpoints or fewer it cracks apart, broken (1611), with gargoyle_boom (1520), and is gone.
+ */
+describe.each([
+    ['not yet weak enough', 20, false],
+    ['weak enough', 5, true],
+])('the rock hammer on a gargoyle %s', (_name, hitpoints, cracks) => {
+    let scene: Scene;
+    let seen: Observation[];
+    let after: string[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 283 });
+        scene.placePlayer({
+            at: AT,
+            skills: { hitpoints: 99, slayer: 99 },
+            inventory: [{ itemId: findItem('rs:rock_hammer')!.gameId, amount: 1 }],
+        });
+        const gargoyle = await scene.spawnNpc('rs:gargoyle', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        setHitpoints(gargoyle as Npc, hitpoints);
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click('item:0', 'Use');
+        await time.advance(1);
+        const target = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === 'Gargoyle')!;
+        const row = (await player.menuFor(target.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        await player.click(target.ref, row.option);
+        seen = (await time.advance(8)).observations;
+        after = scene
+            .truth()
+            .npcs.filter(n => n.key.startsWith('rs:gargoyle'))
+            .map(n => n.key);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(cracks ? 'cracks apart and is gone' : 'is refused, and the gargoyle stands', () => {
+        const said = seen.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+        expect(seen.some(o => o.type === 'self.animation' && o.id === 401)).toBe(true);
+        if (cracks) {
+            expect(said).toContain('The gargoyle cracks apart.');
+            expect(seen.some(o => o.type === 'npc.animation' && o.animation === 1520)).toBe(true);
+            expect(after).toEqual([]);
+        } else {
+            expect(said).toContain("The gargoyle isn't weak enough to be harmed by the hammer.");
+            expect(after).toEqual(['rs:gargoyle']);
+        }
+    });
+});

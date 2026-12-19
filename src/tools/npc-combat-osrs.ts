@@ -169,6 +169,8 @@ interface CapturedNpc {
     sounds?: { attack?: number; defend?: number; death?: number };
     // Used though the wiki gives it melee only: an NPC no other borrows its looks from (the Barrows brothers)
     always?: boolean;
+    // The wiki row to take where several of its name and level differ, by its OSRS id: the one another source matches
+    prefer_row?: string;
 }
 
 // A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
@@ -649,6 +651,77 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 313,
         sounds: { attack: 470 },
     },
+    // Slayer families LC 377 skill_slayer (#148) configures whole (slayer_monsters.npc; the abyssal ones
+    // areas/area_abyss/configs/abyss.npc): their attack, defend and death sequences and sounds, each the same id in our
+    // cache under the same Jagex name; the wiki's styles, max hits and stats. Their extras (the abyssal demon's
+    // teleports, the nechryael's death spawn, salt and icy water) are slayer.plugin.ts's. The cave crawler's poison is
+    // left out: LC's severity gives a first poison hit of 8 against OSRS's 3
+    'abyssal demon': {
+        attacks: [melee('stab', 1537)],
+        defend: 2309,
+        death: 1538,
+        sounds: { attack: 276, defend: 278, death: 277 },
+        always: true,
+    },
+    nechryael: {
+        attacks: [melee('crush', 1528)],
+        defend: 1531,
+        death: 1530,
+        sounds: { attack: 645, defend: 647, death: 646 },
+        always: true,
+    },
+    // Its own death 1518 (framemap 805, as its stand); 1520 gargoyle_boom is the broken gargoyle's (1611, framemap 806),
+    // which the rock hammer turns it into
+    gargoyle: {
+        attacks: [melee('slash', 1517)],
+        defend: 1519,
+        death: 1518,
+        sounds: { attack: 428, defend: 430, death: 429 },
+        always: true,
+    },
+    kurask: { attacks: [melee('crush', 1512)], defend: 1514, death: 1513, sounds: { attack: 588, defend: 590, death: 589 }, always: true },
+    turoth: { attacks: [melee('stab', 1595)], defend: 1596, death: 1597, sounds: { attack: 873, defend: 875, death: 874 }, always: true },
+    jelly: { attacks: [melee('magic', 1586)], defend: 1585, death: 1587, sounds: { attack: 547, defend: 550, death: 549 }, always: true },
+    'cave crawler': {
+        attacks: [melee('stab', 227)],
+        defend: 1504,
+        death: 228,
+        sounds: { attack: 341, defend: 343, death: 342 },
+        always: true,
+    },
+    // The big hands' four wiki rows differ only in Defence (10, 9, 7, 7); LC's are 7, as OSRS 453's
+    'crawling hand': {
+        attacks: [melee('crush', 1592)],
+        defend: 1591,
+        death: 1590,
+        sounds: { attack: 377, defend: 379, death: 378 },
+        always: true,
+        prefer_row: '453',
+    },
+    rockslug: {
+        attacks: [melee('crush', 1567)],
+        defend: 1565,
+        death: 1568,
+        sounds: { attack: 729, defend: 731, death: 730 },
+        always: true,
+    },
+    'desert lizard': {
+        attacks: [melee('crush', 2776)],
+        defend: 2777,
+        death: 2778,
+        sounds: { attack: 605, defend: 607, death: 606 },
+        always: true,
+    },
+    'small lizard': {
+        attacks: [melee('crush', 2776)],
+        defend: 2777,
+        death: 2778,
+        sounds: { attack: 605, defend: 607, death: 606 },
+        always: true,
+    },
+    lizard: { attacks: [melee('crush', 2776)], defend: 2777, death: 2778, sounds: { attack: 605, defend: 607, death: 606 }, always: true },
+    'abyssal leech': { attacks: [melee('crush', 2181)], defend: 2182, death: 2183, sounds: { attack: 232 }, always: true },
+    'abyssal walker': { attacks: [melee('crush', 2192)], defend: 2193, death: 2194, sounds: { attack: 233 }, always: true },
     // The cockatrice and the basilisk, LC 377 skill_slayer (#148), slayer_monsters.npc: their melee at a player with a
     // mirror shield (the wiki's styles and max hits), and their gaze at one without, from up to 5 tiles (attackrange=5),
     // which slayer.plugin.ts makes the turn; the gaze's flight is LC's player_projectile call, marked "TODO: recheck
@@ -1125,11 +1198,13 @@ export const importOsrsCombat = (
             report.unmatched.push(`${key} (${cache.name} ${cache.combat_level})`);
             return null;
         }
-        if (new Set(rows.map(fightOf)).size !== 1 || !rows[0].hitpoints) {
+        const preferred = CAPTURED[ourName]?.prefer_row;
+        const chosen = preferred ? rows.filter(row => row.id?.includes(preferred)) : [];
+        if (chosen.length === 0 && (new Set(rows.map(fightOf)).size !== 1 || !rows[0].hitpoints)) {
             report.ambiguous.push(`${key} (${cache.name} ${cache.combat_level})`);
             return null;
         }
-        const row = rows[0];
+        const row = chosen[0] ?? rows[0];
         const styles = (row.attack_style ?? []).map(style => style.toLowerCase());
         const meleeStyles = styles.filter(style => MELEE[style]);
         // The recordings' attacks, for an NPC the wiki gives a ranged or magic style (a name's melee kinds, the

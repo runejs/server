@@ -9494,6 +9494,53 @@
             "ambient": 30,
             "contrast": 30,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 38,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 15,
+            "crush": 15,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2777,
+            "death": 2778
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2776,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 5
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 605,
+                "defend": 607,
+                "death": 606
+            }
         }
     },
     "rs:desert_lizard": {
@@ -9512,6 +9559,53 @@
             "scale_y": 69,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 20,
+            "strength": 22,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 15,
+            "crush": 15,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2777,
+            "death": 2778
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2776,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 605,
+                "defend": 607,
+                "death": 606
+            }
         }
     },
     "rs:desert_lizard:2805": {
@@ -9530,6 +9624,53 @@
             "scale_y": 82,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 20,
+            "strength": 22,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 15,
+            "crush": 15,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2777,
+            "death": 2778
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2776,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 605,
+                "defend": 607,
+                "death": 606
+            }
         }
     },
     "rs:desert_lizard:2806": {
@@ -9548,6 +9689,53 @@
             "scale_y": 76,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 20,
+            "strength": 22,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 15,
+            "crush": 15,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2777,
+            "death": 2778
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2776,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 605,
+                "defend": 607,
+                "death": 606
+            }
         }
     },
     "rs:small_lizard": {
@@ -9565,6 +9753,51 @@
             "scale_y": 40,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 15,
+            "attack": 10,
+            "strength": 10,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 5,
+            "crush": 5,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2777,
+            "death": 2778
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2776,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "sounds": {
+                "attack": 605,
+                "defend": 607,
+                "death": 606
+            }
         }
     },
     "rs:small_lizard:2808": {
@@ -9583,6 +9816,51 @@
             "scale_y": 40,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 15,
+            "attack": 10,
+            "strength": 10,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 5,
+            "crush": 5,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2777,
+            "death": 2778
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2776,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "sounds": {
+                "attack": 605,
+                "defend": 607,
+                "death": 606
+            }
         }
     },
     "rs:al_the_camel": {

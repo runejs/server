@@ -125,11 +125,15 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
  * A gargoyle never dies to a blow: it stays standing at a hitpoint, and is finished with the rock hammer at 10 or
  * fewer (the 2007 wiki, OSRS's rock hammer page and 2009scape; OSRS's gargoyle page and LC 377 skill_slayer (#148),
  * gargoyle.rs2:8, say 8: the coordinator kept 10, the nearest dated source, until a capture says). Recorded: "The gargoyle cracks
- * apart." (OSRS, 499 times), with 1520; too early, 2009scape's line (community).
+ * apart." (OSRS, 499 times); too early, 2009scape's line (community). LC's gargoyle.rs2: every use of the hammer, early
+ * or not, pounds (401) with warhammer_crush (2567); the crack turns it into the broken gargoyle (1611), which dies with
+ * its own gargoyle_boom (1520, on the broken model's skeleton, not the whole gargoyle's).
  */
 const GARGOYLES = keysOf('rs:gargoyle');
 const HAMMER_AT = 10;
-const CRACK_APART = 1520;
+const BROKEN = 'rs:gargoyle:1611';
+const POUND = 401;
+const WARHAMMER_CRUSH = 2567;
 // Gargoyles the rock hammer has finished, which then may die
 const hammered = new WeakSet<Npc>();
 export const gargoyleStands: npcDefeatActionHandler = ({ npc, spare }) => {
@@ -140,13 +144,15 @@ export const gargoyleStands: npcDefeatActionHandler = ({ npc, spare }) => {
     setHitpoints(npc, 1);
 };
 export const rockHammer: itemOnNpcActionHandler = ({ player, npc }) => {
+    player.playAnimation(POUND);
+    player.playSound(WARHAMMER_CRUSH);
     if (hitpointsOf(npc) > HAMMER_AT) {
         player.sendMessage("The gargoyle isn't weak enough to be harmed by the hammer.");
         return;
     }
     player.sendMessage('The gargoyle cracks apart.');
     hammered.add(npc);
-    npc.playAnimation(CRACK_APART);
+    npc.changeType(BROKEN);
     void die(npc, player);
 };
 

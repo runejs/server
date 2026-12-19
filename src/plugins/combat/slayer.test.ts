@@ -33,7 +33,7 @@ const player = (main?: number, quiver?: number) =>
         getEquippedItem: (slot: string) =>
             slot === 'main_hand' && main ? { itemId: main } : slot === 'quiver' && quiver ? { itemId: quiver } : null,
     }) as unknown as Actor;
-const npc = (key: string) => ({ type: 'npc', key, playAnimation: jest.fn() }) as unknown as Actor;
+const npc = (key: string) => ({ type: 'npc', key, playAnimation: jest.fn(), changeType: jest.fn() }) as unknown as Actor;
 const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction['combatType']): number[] => {
     const action = {
         stage: 'damage',
@@ -75,16 +75,21 @@ describe('a gargoyle', () => {
         expect(setTo).toEqual([1]);
     });
 
-    it('cracks apart under the rock hammer at 10 hitpoints or fewer, and then may die', () => {
+    it('cracks apart under the rock hammer at 10 hitpoints or fewer, broken, and then may die', () => {
         const sendMessage = jest.fn();
+        const player = { sendMessage, playAnimation: jest.fn(), playSound: jest.fn() };
         const gargoyle = npc('rs:gargoyle');
         hitpoints = 11;
-        rockHammer({ player: { sendMessage }, npc: gargoyle } as never);
+        rockHammer({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith("The gargoyle isn't weak enough to be harmed by the hammer.");
         expect(died).toEqual([]);
+        // The pound and its sound, early or not
+        expect(player.playAnimation).toHaveBeenLastCalledWith(401);
+        expect(player.playSound).toHaveBeenLastCalledWith(2567);
         hitpoints = 10;
-        rockHammer({ player: { sendMessage }, npc: gargoyle } as never);
+        rockHammer({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith('The gargoyle cracks apart.');
+        expect((gargoyle as unknown as { changeType: jest.Mock }).changeType).toHaveBeenCalledWith('rs:gargoyle:1611');
         expect(died).toEqual([gargoyle]);
         // Hammered, its death is no longer spared
         const spare = jest.fn();
