@@ -4,7 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
-import { type GoTo, converse } from './conversation';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { NEW_KEY_PRICE, hasDisguise, hasEscapeKit, lostTheKey } from './recipes';
 import {
     BLONDE_WIG,

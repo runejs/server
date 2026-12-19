@@ -6,7 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { type GoTo, converse } from './conversation';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { JOE_FIRST_BEERS, JOE_MORE_BEERS, enoughBeerForJoe } from './recipes';
 import { BEER, Stage, setStage, stageOf } from './stages';
 

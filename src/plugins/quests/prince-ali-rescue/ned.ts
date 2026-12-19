@@ -4,7 +4,7 @@ import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
-import { type GoTo, converse } from './conversation';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { ROPE_PRICE, ROPE_WOOL, WIG_WOOL, canMakeRope, canMakeWig } from './recipes';
 import { BALL_OF_WOOL, PLAIN_WIG, ROPE, Stage, giveOrDrop, stageBetween } from './stages';
 

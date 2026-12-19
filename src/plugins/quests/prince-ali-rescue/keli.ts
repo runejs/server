@@ -8,7 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { type GoTo, converse } from './conversation';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { JAIL_GUARD, KEY_PRINT, ROPE, SOFT_CLAY, Stage, carries, nearestNpc, setStage, stageOf } from './stages';
 
 /**

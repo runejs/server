@@ -6,7 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
 import { gameId } from '@engine/config/item-keys';
-import { type GoTo, converse } from './conversation';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { NEW_KEY_PRICE, lostTheKey, osmanCanMakeKey } from './recipes';
 import {
     BLONDE_WIG,
