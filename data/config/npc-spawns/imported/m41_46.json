@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:rantz",
+        "spawn_x": 2630,
+        "spawn_y": 2981,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3465",
+        "spawn_x": 2651,
+        "spawn_y": 2962,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

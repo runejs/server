@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3292,
+        "spawn_y": 3297,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:663",
+        "spawn_x": 3295,
+        "spawn_y": 3285,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3298,
+        "spawn_y": 3299,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3298,
+        "spawn_y": 3304,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3298,
+        "spawn_y": 3311,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3299,
+        "spawn_y": 3273,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3299,
+        "spawn_y": 3288,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3300,
+        "spawn_y": 3315,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3301,
+        "spawn_y": 3278,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3302,
+        "spawn_y": 3306,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3303,
+        "spawn_y": 3292,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:camel",
+        "spawn_x": 3310,
+        "spawn_y": 3269,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3321,
+        "spawn_y": 3321,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

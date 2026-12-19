@@ -1,0 +1,72 @@
+[
+    {
+        "npc": "rs:mountain_goat:1140",
+        "spawn_x": 2885,
+        "spawn_y": 3670,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1134",
+        "spawn_x": 2886,
+        "spawn_y": 3698,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat:1140",
+        "spawn_x": 2888,
+        "spawn_y": 3675,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thistle",
+        "spawn_x": 2891,
+        "spawn_y": 3676,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat:1140",
+        "spawn_x": 2892,
+        "spawn_y": 3685,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat:1140",
+        "spawn_x": 2893,
+        "spawn_y": 3678,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1132",
+        "spawn_x": 2893,
+        "spawn_y": 3700,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1131",
+        "spawn_x": 2898,
+        "spawn_y": 3698,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat:1140",
+        "spawn_x": 2900,
+        "spawn_y": 3671,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1130",
+        "spawn_x": 2902,
+        "spawn_y": 3696,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

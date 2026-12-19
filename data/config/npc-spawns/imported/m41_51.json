@@ -1,0 +1,142 @@
+[
+    {
+        "npc": "rs:guard_dog",
+        "spawn_x": 2624,
+        "spawn_y": 3319,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_dog",
+        "spawn_x": 2624,
+        "spawn_y": 3327,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2629,
+        "spawn_y": 3266,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2629,
+        "spawn_y": 3295,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2632,
+        "spawn_y": 3280,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2632,
+        "spawn_y": 3299,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2633,
+        "spawn_y": 3274,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2634,
+        "spawn_y": 3265,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:horacio",
+        "spawn_x": 2635,
+        "spawn_y": 3311,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_dog",
+        "spawn_x": 2641,
+        "spawn_y": 3315,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rpdt_employee",
+        "spawn_x": 2644,
+        "spawn_y": 3274,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rpdt_employee",
+        "spawn_x": 2644,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_dog",
+        "spawn_x": 2646,
+        "spawn_y": 3325,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rpdt_employee",
+        "spawn_x": 2647,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zenesha",
+        "spawn_x": 2653,
+        "spawn_y": 3295,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin:2256",
+        "spawn_x": 2653,
+        "spawn_y": 3315,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2657,
+        "spawn_y": 3280,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin:2256",
+        "spawn_x": 2657,
+        "spawn_y": 3307,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_381",
+        "spawn_x": 2679,
+        "spawn_y": 3275,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard_cromperty",
+        "spawn_x": 2683,
+        "spawn_y": 3326,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,240 @@
+[
+    {
+        "npc": "rs:crypt_rat",
+        "spawn_x": 3531,
+        "spawn_y": 9694,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_rat",
+        "spawn_x": 3532,
+        "spawn_y": 9696,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_rat",
+        "spawn_x": 3533,
+        "spawn_y": 9692,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_rat",
+        "spawn_x": 3534,
+        "spawn_y": 9690,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_rat",
+        "spawn_x": 3534,
+        "spawn_y": 9698,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_rat",
+        "spawn_x": 3535,
+        "spawn_y": 9695,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_rat",
+        "spawn_x": 3536,
+        "spawn_y": 9697,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_rat",
+        "spawn_x": 3537,
+        "spawn_y": 9692,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_rat",
+        "spawn_x": 3537,
+        "spawn_y": 9694,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_rat",
+        "spawn_x": 3539,
+        "spawn_y": 9695,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodworm",
+        "spawn_x": 3548,
+        "spawn_y": 9675,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:2036",
+        "spawn_x": 3548,
+        "spawn_y": 9709,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodworm",
+        "spawn_x": 3549,
+        "spawn_y": 9679,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:2036",
+        "spawn_x": 3549,
+        "spawn_y": 9713,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodworm",
+        "spawn_x": 3551,
+        "spawn_y": 9676,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:2037",
+        "spawn_x": 3551,
+        "spawn_y": 9714,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodworm",
+        "spawn_x": 3552,
+        "spawn_y": 9679,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodworm",
+        "spawn_x": 3552,
+        "spawn_y": 9682,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:2036",
+        "spawn_x": 3553,
+        "spawn_y": 9707,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:2037",
+        "spawn_x": 3554,
+        "spawn_y": 9713,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodworm",
+        "spawn_x": 3555,
+        "spawn_y": 9675,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodworm",
+        "spawn_x": 3555,
+        "spawn_y": 9679,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:2037",
+        "spawn_x": 3555,
+        "spawn_y": 9709,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_spider",
+        "spawn_x": 3566,
+        "spawn_y": 9693,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_spider",
+        "spawn_x": 3566,
+        "spawn_y": 9695,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_spider",
+        "spawn_x": 3567,
+        "spawn_y": 9691,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_spider",
+        "spawn_x": 3567,
+        "spawn_y": 9697,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_spider",
+        "spawn_x": 3567,
+        "spawn_y": 9698,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_spider",
+        "spawn_x": 3569,
+        "spawn_y": 9695,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_spider",
+        "spawn_x": 3570,
+        "spawn_y": 9691,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_spider",
+        "spawn_x": 3570,
+        "spawn_y": 9697,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_spider",
+        "spawn_x": 3571,
+        "spawn_y": 9692,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_crypt_spider",
+        "spawn_x": 3572,
+        "spawn_y": 9694,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crypt_spider",
+        "spawn_x": 3572,
+        "spawn_y": 9697,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

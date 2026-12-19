@@ -1,0 +1,107 @@
+[
+    {
+        "npc": "rs:unnamed_1836",
+        "spawn_x": 2824,
+        "spawn_y": 10168,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:120",
+        "spawn_x": 2826,
+        "spawn_y": 10152,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:120",
+        "spawn_x": 2837,
+        "spawn_y": 10148,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarven_ferryman",
+        "spawn_x": 2839,
+        "spawn_y": 10128,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarven_boatman:2205",
+        "spawn_x": 2842,
+        "spawn_y": 10129,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:120",
+        "spawn_x": 2854,
+        "spawn_y": 10125,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:120",
+        "spawn_x": 2854,
+        "spawn_y": 10164,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarven_ferryman:1844",
+        "spawn_x": 2855,
+        "spawn_y": 10144,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:120",
+        "spawn_x": 2861,
+        "spawn_y": 10167,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:120",
+        "spawn_x": 2866,
+        "spawn_y": 10126,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:derni",
+        "spawn_x": 2870,
+        "spawn_y": 10138,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dernu",
+        "spawn_x": 2870,
+        "spawn_y": 10139,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:miodvetnir",
+        "spawn_x": 2870,
+        "spawn_y": 10140,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:120",
+        "spawn_x": 2872,
+        "spawn_y": 10118,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1845",
+        "spawn_x": 2873,
+        "spawn_y": 10166,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,588 @@
+[
+    {
+        "npc": "rs:crawling_hand:1653",
+        "spawn_x": 3410,
+        "spawn_y": 3570,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3411,
+        "spawn_y": 3536,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1653",
+        "spawn_x": 3411,
+        "spawn_y": 3546,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1653",
+        "spawn_x": 3411,
+        "spawn_y": 3560,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3412,
+        "spawn_y": 3549,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3412,
+        "spawn_y": 3563,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3412,
+        "spawn_y": 3575,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3413,
+        "spawn_y": 3559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3413,
+        "spawn_y": 3571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1653",
+        "spawn_x": 3417,
+        "spawn_y": 3570,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3418,
+        "spawn_y": 3522,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1654",
+        "spawn_x": 3419,
+        "spawn_y": 3574,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3420,
+        "spawn_y": 3551,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1653",
+        "spawn_x": 3421,
+        "spawn_y": 3544,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3421,
+        "spawn_y": 3573,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1653",
+        "spawn_x": 3423,
+        "spawn_y": 3555,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3424,
+        "spawn_y": 3558,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3424,
+        "spawn_y": 3567,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3425,
+        "spawn_y": 3525,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1654",
+        "spawn_x": 3427,
+        "spawn_y": 3548,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3428,
+        "spawn_y": 3544,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3428,
+        "spawn_y": 3553,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1654",
+        "spawn_x": 3428,
+        "spawn_y": 3569,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3429,
+        "spawn_y": 3522,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banshee",
+        "spawn_x": 3429,
+        "spawn_y": 3564,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1653",
+        "spawn_x": 3429,
+        "spawn_y": 3574,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3430,
+        "spawn_y": 3571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3432,
+        "spawn_y": 3527,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banshee",
+        "spawn_x": 3433,
+        "spawn_y": 3552,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3434,
+        "spawn_y": 3521,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banshee",
+        "spawn_x": 3436,
+        "spawn_y": 3559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banshee",
+        "spawn_x": 3439,
+        "spawn_y": 3539,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banshee",
+        "spawn_x": 3439,
+        "spawn_y": 3544,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand",
+        "spawn_x": 3439,
+        "spawn_y": 3574,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banshee",
+        "spawn_x": 3440,
+        "spawn_y": 3560,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crawling_hand:1653",
+        "spawn_x": 3441,
+        "spawn_y": 3571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banshee",
+        "spawn_x": 3443,
+        "spawn_y": 3546,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banshee",
+        "spawn_x": 3444,
+        "spawn_y": 3537,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodveld:1619",
+        "spawn_x": 3409,
+        "spawn_y": 3571,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodveld:1619",
+        "spawn_x": 3411,
+        "spawn_y": 3576,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodveld:1619",
+        "spawn_x": 3412,
+        "spawn_y": 3560,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aberrant_specter",
+        "spawn_x": 3413,
+        "spawn_y": 3550,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodveld",
+        "spawn_x": 3417,
+        "spawn_y": 3565,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodveld",
+        "spawn_x": 3419,
+        "spawn_y": 3559,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aberrant_specter:1607",
+        "spawn_x": 3420,
+        "spawn_y": 3537,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodveld:1619",
+        "spawn_x": 3421,
+        "spawn_y": 3574,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aberrant_specter:1606",
+        "spawn_x": 3423,
+        "spawn_y": 3542,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aberrant_specter",
+        "spawn_x": 3424,
+        "spawn_y": 3551,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bloodveld",
+        "spawn_x": 3424,
+        "spawn_y": 3564,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aberrant_specter:1607",
+        "spawn_x": 3427,
+        "spawn_y": 3539,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage",
+        "spawn_x": 3434,
+        "spawn_y": 3563,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage:1646",
+        "spawn_x": 3434,
+        "spawn_y": 3570,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aberrant_specter:1606",
+        "spawn_x": 3435,
+        "spawn_y": 3545,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage:1646",
+        "spawn_x": 3435,
+        "spawn_y": 3559,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aberrant_specter:1605",
+        "spawn_x": 3438,
+        "spawn_y": 3549,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage:1644",
+        "spawn_x": 3439,
+        "spawn_y": 3575,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage:1644",
+        "spawn_x": 3440,
+        "spawn_y": 3564,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage:1647",
+        "spawn_x": 3442,
+        "spawn_y": 3556,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage:1645",
+        "spawn_x": 3443,
+        "spawn_y": 3560,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage:1645",
+        "spawn_x": 3443,
+        "spawn_y": 3572,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:infernal_mage",
+        "spawn_x": 3446,
+        "spawn_y": 3575,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2395",
+        "spawn_x": 3448,
+        "spawn_y": 3550,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_demon",
+        "spawn_x": 3412,
+        "spawn_y": 3562,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_demon",
+        "spawn_x": 3416,
+        "spawn_y": 3558,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_demon",
+        "spawn_x": 3418,
+        "spawn_y": 3566,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_demon",
+        "spawn_x": 3421,
+        "spawn_y": 3573,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_demon",
+        "spawn_x": 3423,
+        "spawn_y": 3565,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_demon",
+        "spawn_x": 3426,
+        "spawn_y": 3569,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gargoyle",
+        "spawn_x": 3435,
+        "spawn_y": 3548,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nechryael",
+        "spawn_x": 3435,
+        "spawn_y": 3572,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gargoyle",
+        "spawn_x": 3437,
+        "spawn_y": 3537,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nechryael",
+        "spawn_x": 3437,
+        "spawn_y": 3564,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gargoyle",
+        "spawn_x": 3443,
+        "spawn_y": 3548,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nechryael",
+        "spawn_x": 3443,
+        "spawn_y": 3570,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nechryael",
+        "spawn_x": 3444,
+        "spawn_y": 3566,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gargoyle",
+        "spawn_x": 3445,
+        "spawn_y": 3541,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nechryael",
+        "spawn_x": 3445,
+        "spawn_y": 3560,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gargoyle",
+        "spawn_x": 3446,
+        "spawn_y": 3535,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

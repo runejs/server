@@ -1,0 +1,121 @@
+[
+    {
+        "npc": "rs:border_guard",
+        "spawn_x": 3267,
+        "spawn_y": 3226,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:border_guard",
+        "spawn_x": 3267,
+        "spawn_y": 3229,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:border_guard:926",
+        "spawn_x": 3268,
+        "spawn_y": 3226,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:border_guard:926",
+        "spawn_x": 3268,
+        "spawn_y": 3229,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:captain_dalbur",
+        "spawn_x": 3284,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2813",
+        "spawn_x": 3285,
+        "spawn_y": 3201,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ollie_the_camel",
+        "spawn_x": 3290,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:16",
+        "spawn_x": 3293,
+        "spawn_y": 3205,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cam_the_camel",
+        "spawn_x": 3296,
+        "spawn_y": 3227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:16",
+        "spawn_x": 3298,
+        "spawn_y": 3206,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:silk_trader",
+        "spawn_x": 3299,
+        "spawn_y": 3204,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2818",
+        "spawn_x": 3303,
+        "spawn_y": 3204,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_morrisane",
+        "spawn_x": 3304,
+        "spawn_y": 3211,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elly_the_camel",
+        "spawn_x": 3311,
+        "spawn_y": 3208,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mubariz",
+        "spawn_x": 3314,
+        "spawn_y": 3240,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 3319,
+        "spawn_y": 3204,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3319,
+        "spawn_y": 3250,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

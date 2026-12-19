@@ -1,0 +1,216 @@
+[
+    {
+        "npc": "rs:man:1025",
+        "spawn_x": 3474,
+        "spawn_y": 3474,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fidelio",
+        "spawn_x": 3475,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1026",
+        "spawn_x": 3479,
+        "spawn_y": 3492,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1024",
+        "spawn_x": 3479,
+        "spawn_y": 3498,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1024",
+        "spawn_x": 3483,
+        "spawn_y": 3478,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:1029",
+        "spawn_x": 3483,
+        "spawn_y": 3495,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:1028",
+        "spawn_x": 3485,
+        "spawn_y": 3489,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1025",
+        "spawn_x": 3489,
+        "spawn_y": 3490,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1026",
+        "spawn_x": 3490,
+        "spawn_y": 3473,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1025",
+        "spawn_x": 3490,
+        "spawn_y": 3474,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sbott",
+        "spawn_x": 3490,
+        "spawn_y": 3503,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:roavar",
+        "spawn_x": 3493,
+        "spawn_y": 3471,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1025",
+        "spawn_x": 3496,
+        "spawn_y": 3476,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:1027",
+        "spawn_x": 3497,
+        "spawn_y": 3475,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:malak",
+        "spawn_x": 3497,
+        "spawn_y": 3478,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1024",
+        "spawn_x": 3497,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barker",
+        "spawn_x": 3499,
+        "spawn_y": 3506,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1024",
+        "spawn_x": 3501,
+        "spawn_y": 3493,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1026",
+        "spawn_x": 3502,
+        "spawn_y": 3487,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2020",
+        "spawn_x": 3503,
+        "spawn_y": 3477,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:1027",
+        "spawn_x": 3505,
+        "spawn_y": 3491,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rufus",
+        "spawn_x": 3507,
+        "spawn_y": 3496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1025",
+        "spawn_x": 3511,
+        "spawn_y": 3482,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mazchna",
+        "spawn_x": 3511,
+        "spawn_y": 3509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:1036",
+        "spawn_x": 3514,
+        "spawn_y": 3479,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:1036",
+        "spawn_x": 3514,
+        "spawn_y": 3481,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:1029",
+        "spawn_x": 3479,
+        "spawn_y": 3498,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:1028",
+        "spawn_x": 3490,
+        "spawn_y": 3472,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1026",
+        "spawn_x": 3498,
+        "spawn_y": 3472,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:1027",
+        "spawn_x": 3499,
+        "spawn_y": 3474,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

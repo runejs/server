@@ -1,0 +1,296 @@
+[
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3396,
+        "spawn_y": 3029,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3397,
+        "spawn_y": 3044,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3398,
+        "spawn_y": 3038,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3400,
+        "spawn_y": 3032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3402,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3404,
+        "spawn_y": 3060,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lizard",
+        "spawn_x": 3404,
+        "spawn_y": 3062,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_lizard:2805",
+        "spawn_x": 3405,
+        "spawn_y": 3059,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3406,
+        "spawn_y": 3014,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3407,
+        "spawn_y": 3067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3408,
+        "spawn_y": 3013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3408,
+        "spawn_y": 3016,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3408,
+        "spawn_y": 3060,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3410,
+        "spawn_y": 3015,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_lizard:2805",
+        "spawn_x": 3411,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3411,
+        "spawn_y": 3065,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3412,
+        "spawn_y": 3032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3412,
+        "spawn_y": 3049,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3414,
+        "spawn_y": 3029,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_lizard:2806",
+        "spawn_x": 3414,
+        "spawn_y": 3032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3417,
+        "spawn_y": 3036,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3418,
+        "spawn_y": 3032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3419,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3422,
+        "spawn_y": 3058,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3424,
+        "spawn_y": 3059,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3435,
+        "spawn_y": 3057,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3435,
+        "spawn_y": 3062,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_lizard",
+        "spawn_x": 3438,
+        "spawn_y": 3060,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3439,
+        "spawn_y": 3013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3439,
+        "spawn_y": 3065,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3440,
+        "spawn_y": 3016,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard",
+        "spawn_x": 3441,
+        "spawn_y": 3059,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lizard",
+        "spawn_x": 3441,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3443,
+        "spawn_y": 3012,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3443,
+        "spawn_y": 3017,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard",
+        "spawn_x": 3443,
+        "spawn_y": 3033,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3443,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3443,
+        "spawn_y": 3047,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard",
+        "spawn_x": 3443,
+        "spawn_y": 3059,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_lizard:2805",
+        "spawn_x": 3445,
+        "spawn_y": 3031,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lizard",
+        "spawn_x": 3445,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3446,
+        "spawn_y": 3014,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

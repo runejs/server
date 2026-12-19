@@ -1,0 +1,10 @@
+[
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2754,
+        "spawn_y": 9585,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,135 @@
+[
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2880,
+        "spawn_y": 3112,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2882,
+        "spawn_y": 3115,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2886,
+        "spawn_y": 3116,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2889,
+        "spawn_y": 3113,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2893,
+        "spawn_y": 3078,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2897,
+        "spawn_y": 3081,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1176",
+        "spawn_x": 2899,
+        "spawn_y": 3119,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2900,
+        "spawn_y": 3080,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2902,
+        "spawn_y": 3073,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2906,
+        "spawn_y": 3084,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:the_shaikahan",
+        "spawn_x": 2906,
+        "spawn_y": 3094,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2908,
+        "spawn_y": 3080,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2909,
+        "spawn_y": 3077,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2483",
+        "spawn_x": 2912,
+        "spawn_y": 3118,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1177",
+        "spawn_x": 2912,
+        "spawn_y": 3119,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:albatross:1181",
+        "spawn_x": 2914,
+        "spawn_y": 3106,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cormorant:1180",
+        "spawn_x": 2931,
+        "spawn_y": 3108,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:albatross:1181",
+        "spawn_x": 2934,
+        "spawn_y": 3105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1179",
+        "spawn_x": 2937,
+        "spawn_y": 3104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

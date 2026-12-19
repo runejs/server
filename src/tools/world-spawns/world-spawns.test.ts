@@ -28,6 +28,9 @@ describe('an id, 2004scape against 435', () => {
         expect(classifyId({ name: 'Reldo', models: [5] }, { name: null, models: [] })).toBe('unnamed');
         expect(classifyId({ name: 'Reldo', models: [5] }, { name: null, models: [], forms: ['Reldo', 'Reldo'] })).toBe('transforms');
         expect(classifyId({ name: 'Elena', models: [5] }, { name: null, models: [], forms: ['Someone else'] })).toBe('unnamed');
+        // Nameless and turning into others in both: the same NPC at the same id
+        expect(classifyId({ models: [], multi: true }, { name: null, models: [], forms: ['Reldo', 'Reldo'] })).toBe('transforms');
+        expect(classifyId({ models: [], multi: true }, { name: null, models: [] })).toBe('unnamed');
         // No models on either side say nothing about being the same NPC
         expect(classifyId({ name: 'Ghost', models: [] }, { name: 'Spirit', models: [] })).toBe('other');
     });
@@ -95,7 +98,7 @@ describe('a placement the game moved by 2006', () => {
         expect(placedBy2006({ id: 458, x: 3000, y: 3000, level: 0 })).toEqual({ id: 458, x: 3000, y: 3000, level: 0 });
         // A rework's own NPC in place of 2004scape's, which it was
         expect(placedBy2006({ id: 296, x: 2958, y: 3511, level: 0 })).toMatchObject({ id: 4493, was: 296, x: 2957, y: 3513 });
-        // Stopped wandering: its own tile, and the source's wander
-        expect(placedBy2006({ id: 288, x: 3110, y: 3366, level: 2 })).toMatchObject({ id: 288, x: 3110, y: 3366, wander: 0 });
+        // Stopped wandering: a new tile, and the source's wander
+        expect(placedBy2006({ id: 286, x: 3110, y: 3367, level: 2 })).toMatchObject({ id: 286, x: 3111, y: 3367, wander: 0 });
     });
 });

@@ -1,0 +1,163 @@
+[
+    {
+        "npc": "rs:bear_cub",
+        "spawn_x": 2689,
+        "spawn_y": 3612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bear_cub:1327",
+        "spawn_x": 2691,
+        "spawn_y": 3610,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2691,
+        "spawn_y": 3612,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bear_cub",
+        "spawn_x": 2691,
+        "spawn_y": 3614,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bear_cub:1327",
+        "spawn_x": 2693,
+        "spawn_y": 3612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bear_cub",
+        "spawn_x": 2719,
+        "spawn_y": 3643,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bear_cub:1327",
+        "spawn_x": 2721,
+        "spawn_y": 3641,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2721,
+        "spawn_y": 3643,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bear_cub:1327",
+        "spawn_x": 2721,
+        "spawn_y": 3646,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bear_cub",
+        "spawn_x": 2723,
+        "spawn_y": 3643,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fox",
+        "spawn_x": 2725,
+        "spawn_y": 3602,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bunny:1321",
+        "spawn_x": 2736,
+        "spawn_y": 3638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bunny:1321",
+        "spawn_x": 2737,
+        "spawn_y": 3635,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fox",
+        "spawn_x": 2738,
+        "spawn_y": 3597,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bunny",
+        "spawn_x": 2738,
+        "spawn_y": 3635,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bunny:1321",
+        "spawn_x": 2738,
+        "spawn_y": 3636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn_foal",
+        "spawn_x": 2739,
+        "spawn_y": 3605,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bunny:1321",
+        "spawn_x": 2739,
+        "spawn_y": 3635,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bunny",
+        "spawn_x": 2739,
+        "spawn_y": 3636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bunny",
+        "spawn_x": 2740,
+        "spawn_y": 3636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2741,
+        "spawn_y": 3605,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bunny:1321",
+        "spawn_x": 2741,
+        "spawn_y": 3638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn_foal",
+        "spawn_x": 2742,
+        "spawn_y": 3603,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

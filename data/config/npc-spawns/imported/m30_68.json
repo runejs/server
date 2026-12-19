@@ -1,0 +1,112 @@
+[
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1944,
+        "spawn_y": 4356,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1957,
+        "spawn_y": 4368,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1939,
+        "spawn_y": 4376,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1948,
+        "spawn_y": 4376,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1929,
+        "spawn_y": 4387,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1930,
+        "spawn_y": 4383,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1931,
+        "spawn_y": 4392,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1939,
+        "spawn_y": 4391,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1944,
+        "spawn_y": 4394,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1951,
+        "spawn_y": 4391,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1957,
+        "spawn_y": 4393,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1968,
+        "spawn_y": 4397,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1972,
+        "spawn_y": 4400,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1972,
+        "spawn_y": 4404,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

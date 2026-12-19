@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:spinolyp:2894",
+        "spawn_x": 2897,
+        "spawn_y": 4441,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth_supreme",
+        "spawn_x": 2906,
+        "spawn_y": 4448,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth_prime",
+        "spawn_x": 2911,
+        "spawn_y": 4451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth_rex",
+        "spawn_x": 2913,
+        "spawn_y": 4445,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

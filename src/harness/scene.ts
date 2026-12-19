@@ -65,7 +65,7 @@ export interface SceneOptions {
      */
     clientRelease?: { id: number; downloadUrl?: string };
     /**
-     * Folders of data/config/npc-spawns the world leaves out: the 2004scape import's unless given (harness-world's
+     * Folders of data/config/npc-spawns the world leaves out: the world's spawn import's unless given (harness-world's
      * DEFAULT_LEFT_OUT_NPC_SPAWNS). [] spawns everything, as the server does.
      */
     leaveOutNpcSpawns?: string[];

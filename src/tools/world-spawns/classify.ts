@@ -1,5 +1,5 @@
 /**
- * Whether a 2004scape NPC id is the same NPC in the 435 cache. Ids were mostly appended between 2004 and 2006, but
+ * Whether a source's NPC id (2004scape's, Lost City's) is the same NPC in the 435 cache. Ids were mostly appended between 2004 and 2006, but
  * not only: some were given to other NPCs, some renamed, some became an NPC that shows one of several by a varbit.
  */
 export type IdClass =
@@ -14,10 +14,10 @@ export type IdClass =
     | 'renamed'
     /**
      * No name in 435, but it turns into one of several NPCs by a varbit or varp (quest state), one of them under
-     * 2004scape's name: the same NPC (647, Reldo). Keyed by the 435 id; the client shows the form.
+     * the source's name: the same NPC (647, Reldo). Keyed by the 435 id; the client shows the form.
      */
     | 'transforms'
-    /** No name in 435, and none of its forms has 2004scape's name. Not imported. */
+    /** No name in 435, and none of its forms has the source's name. Not imported. */
     | 'unnamed'
     /** Another name and other models: another NPC, or one changed past telling. Not imported. */
     | 'other';
@@ -27,6 +27,8 @@ export interface NpcLook {
     models?: number[];
     /** The names of the NPCs it turns into, for one that has forms. */
     forms?: (string | null | undefined)[];
+    /** Whether it turns into others by a variable itself (the source's multivar/multinpc), with no name of its own. */
+    multi?: boolean;
 }
 
 export const IMPORTED_CLASSES: ReadonlySet<IdClass> = new Set(['same', 'remodelled', 'renamed', 'transforms']);
@@ -37,7 +39,7 @@ const sameModels = (a: number[] = [], b: number[] = []): boolean =>
     a.length > 0 && a.length === b.length && a.every((model, i) => model === b[i]);
 
 /**
- * @param renamed The renames known to be the same NPC, by the 435 name (lower case) to 2004scape's (npc-combat-import's
+ * @param renamed The renames known to be the same NPC, by the 435 name (lower case) to the source's (npc-combat-import's
  * RENAMED).
  */
 export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<string, string> = {}): IdClass => {
@@ -47,7 +49,13 @@ export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<st
     if (sameModels(from2004.models, in435.models) || sameName(renamed[(in435.name ?? '').trim().toLowerCase()], from2004.name)) {
         return 'renamed';
     }
-    if (!in435.name && (in435.forms ?? []).some(form => sameName(form, from2004.name))) {
+    // Nameless in 435 and turning into others: the same NPC where one of its forms has the source's name, or where the
+    // source's is a nameless NPC turning into others too, at the same id (Reldo 647 in both)
+    if (
+        !in435.name &&
+        (in435.forms ?? []).length &&
+        ((in435.forms ?? []).some(form => sameName(form, from2004.name)) || (from2004.multi && !from2004.name))
+    ) {
         return 'transforms';
     }
     return in435.name ? 'other' : 'unnamed';
@@ -60,21 +68,15 @@ export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<st
 export const ON_WATER: ReadonlySet<string> = new Set(['fishing spot', 'duck', 'swan', 'seagull', 'gull']);
 
 /**
- * 2004scape placements the game had dropped by 2006-07, each with the source that says so: the import follows the era,
- * not 2004 (an NPC by its 2004scape id, in a map square).
+ * The source's placements the game had dropped by 2006-07, each with the source that says so: the import follows the
+ * era (an NPC by the source's id, in a map square).
  */
-export const GONE_BY_2006: readonly { id: number; square: string; source: string }[] = [
-    {
-        id: 105,
-        square: '49_50',
-        source: 'OSRS wiki (the 2007 game), Grizzly bear and Black bear: no bears west of Lumbridge',
-    },
-];
+export const GONE_BY_2006: readonly { id: number; square: string; source: string }[] = [];
 
 /**
- * 2004scape placements the game had moved by 2006-07, each with where it went and the source: placed there instead
- * (an NPC by its 2004scape id, from the tile 2004scape gives it). `becomes` names the 435 NPC that stood there instead,
- * where a rework replaced it (it keeps 2004scape's wander); `wander` is how far it wanders by then, where the source
+ * The source's placements the game had moved by 2006-07, each with where it went and the source: placed there instead
+ * (an NPC by the source's id, from the tile the source gives it). `becomes` names the 435 NPC that stood there instead,
+ * where a rework replaced it (it keeps the source's wander); `wander` is how far it wanders by then, where the source
  * says (0: it stands still). An NPC that only stopped wandering moves to its own tile.
  */
 export const MOVED_BY_2006: readonly {
@@ -112,18 +114,11 @@ export const MOVED_BY_2006: readonly {
         wander: 0,
         source: "Ernest the Chicken, reworked 20 February 2006: Professor Oddenstein stands at his machine (2009scape's npc_spawns.json)",
     },
-    {
-        id: 288,
-        from: { x: 3110, y: 3366, level: 2 },
-        to: { x: 3110, y: 3366, level: 2 },
-        wander: 0,
-        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken, stands still by the machine (2009scape's npc_spawns.json)",
-    },
 ];
 
 /**
- * NPCs the game added by 2006-07 that 2004scape's map does not have, each where it stood and with the source that
- * says so: placed as if 2004scape had them, checked like any placement (an NPC by its 435 id; no wander unless the
+ * NPCs the game added by 2006-07 that the source's map does not have, each where it stood and with the source that
+ * says so (skipped where the source does place it, in the same square): placed as if the source had them, checked like any placement (an NPC by its 435 id; no wander unless the
  * source gives one).
  */
 export const ADDED_BY_2006: readonly {
@@ -132,6 +127,11 @@ export const ADDED_BY_2006: readonly {
     wander?: number;
     source: string;
 }[] = [
+    {
+        id: 288,
+        at: { x: 3110, y: 3366, level: 2 },
+        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken, stands still by the machine (2009scape's npc_spawns.json; not on Lost City 377's map)",
+    },
     {
         id: 3324,
         at: { x: 3159, y: 3433, level: 0 },
@@ -265,8 +265,8 @@ export const HELD: readonly { from: { x: number; y: number }; to: { x: number; y
 ];
 
 /**
- * 2004scape placements that content spawns itself, so the world must not: an NPC a quest summons for each player in a
- * private copy of its scene (an NPC by its 2004scape id, on the tile 2004scape gives it), each with the content.
+ * The source's placements that content spawns itself, so the world must not: an NPC a quest summons for each player in a
+ * private copy of its scene (an NPC by the source's id, on the tile the source gives it), each with the content.
  */
 export const LEFT_TO_CONTENT: readonly { id: number; at: { x: number; y: number; level: number }; content: string }[] = [
     {

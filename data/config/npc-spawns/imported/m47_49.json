@@ -1,0 +1,197 @@
+[
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3011,
+        "spawn_y": 3189,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab",
+        "spawn_x": 3013,
+        "spawn_y": 3141,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3013,
+        "spawn_y": 3183,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3013,
+        "spawn_y": 3190,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3013,
+        "spawn_y": 3194,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wormbrain",
+        "spawn_x": 3014,
+        "spawn_y": 3189,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:2695",
+        "spawn_x": 3014,
+        "spawn_y": 3191,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief:2696",
+        "spawn_x": 3014,
+        "spawn_y": 3195,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3015,
+        "spawn_y": 3182,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight:2698",
+        "spawn_x": 3018,
+        "spawn_y": 3180,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mugger:2697",
+        "spawn_x": 3018,
+        "spawn_y": 3189,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab",
+        "spawn_x": 3019,
+        "spawn_y": 3154,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab",
+        "spawn_x": 3020,
+        "spawn_y": 3146,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab",
+        "spawn_x": 3022,
+        "spawn_y": 3157,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab",
+        "spawn_x": 3025,
+        "spawn_y": 3156,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab",
+        "spawn_x": 3028,
+        "spawn_y": 3158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull:2707",
+        "spawn_x": 3037,
+        "spawn_y": 3146,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull:2708",
+        "spawn_x": 3037,
+        "spawn_y": 3153,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember:4656",
+        "spawn_x": 3038,
+        "spawn_y": 3192,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember:4653",
+        "spawn_x": 3040,
+        "spawn_y": 3192,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_stan",
+        "spawn_x": 3041,
+        "spawn_y": 3194,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2701",
+        "spawn_x": 3011,
+        "spawn_y": 3181,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2703",
+        "spawn_x": 3012,
+        "spawn_y": 3185,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2700",
+        "spawn_x": 3016,
+        "spawn_y": 3182,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2699",
+        "spawn_x": 3016,
+        "spawn_y": 3184,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2702",
+        "spawn_x": 3019,
+        "spawn_y": 3180,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2705",
+        "spawn_x": 3018,
+        "spawn_y": 3179,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

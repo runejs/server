@@ -1,0 +1,408 @@
+[
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3144,
+        "spawn_y": 9619,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3147,
+        "spawn_y": 9620,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3150,
+        "spawn_y": 9621,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3150,
+        "spawn_y": 9624,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1712",
+        "spawn_x": 3150,
+        "spawn_y": 9650,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1716",
+        "spawn_x": 3151,
+        "spawn_y": 9625,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3152,
+        "spawn_y": 9627,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3152,
+        "spawn_y": 9647,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1716",
+        "spawn_x": 3153,
+        "spawn_y": 9625,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1712",
+        "spawn_x": 3155,
+        "spawn_y": 9629,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3157,
+        "spawn_y": 9612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3157,
+        "spawn_y": 9642,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3158,
+        "spawn_y": 9611,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1712",
+        "spawn_x": 3158,
+        "spawn_y": 9629,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard",
+        "spawn_x": 3159,
+        "spawn_y": 9613,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3159,
+        "spawn_y": 9621,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3160,
+        "spawn_y": 9618,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3161,
+        "spawn_y": 9614,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard",
+        "spawn_x": 3161,
+        "spawn_y": 9616,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3161,
+        "spawn_y": 9632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard",
+        "spawn_x": 3161,
+        "spawn_y": 9638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1717",
+        "spawn_x": 3162,
+        "spawn_y": 9633,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1717",
+        "spawn_x": 3162,
+        "spawn_y": 9635,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3162,
+        "spawn_y": 9636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard",
+        "spawn_x": 3163,
+        "spawn_y": 9628,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3164,
+        "spawn_y": 9626,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3164,
+        "spawn_y": 9630,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3164,
+        "spawn_y": 9634,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_deacon",
+        "spawn_x": 3165,
+        "spawn_y": 9628,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3166,
+        "spawn_y": 9626,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3166,
+        "spawn_y": 9630,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1717",
+        "spawn_x": 3166,
+        "spawn_y": 9631,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3166,
+        "spawn_y": 9632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3166,
+        "spawn_y": 9636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard",
+        "spawn_x": 3167,
+        "spawn_y": 9628,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1717",
+        "spawn_x": 3167,
+        "spawn_y": 9633,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3167,
+        "spawn_y": 9634,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2081",
+        "spawn_x": 3169,
+        "spawn_y": 9627,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3169,
+        "spawn_y": 9632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3169,
+        "spawn_y": 9634,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard",
+        "spawn_x": 3169,
+        "spawn_y": 9638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:johanhus_ulsbrecht",
+        "spawn_x": 3171,
+        "spawn_y": 9620,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1712",
+        "spawn_x": 3171,
+        "spawn_y": 9629,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3172,
+        "spawn_y": 9622,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3172,
+        "spawn_y": 9646,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3172,
+        "spawn_y": 9651,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3173,
+        "spawn_y": 9648,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3173,
+        "spawn_y": 9655,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3174,
+        "spawn_y": 9643,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1711",
+        "spawn_x": 3175,
+        "spawn_y": 9640,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3175,
+        "spawn_y": 9646,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1712",
+        "spawn_x": 3177,
+        "spawn_y": 9617,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3177,
+        "spawn_y": 9630,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard:1712",
+        "spawn_x": 3178,
+        "spawn_y": 9644,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_guard",
+        "spawn_x": 3179,
+        "spawn_y": 9614,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1715",
+        "spawn_x": 3181,
+        "spawn_y": 9633,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member",
+        "spawn_x": 3182,
+        "spawn_y": 9630,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jimmy_the_chisel",
+        "spawn_x": 3184,
+        "spawn_y": 9610,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

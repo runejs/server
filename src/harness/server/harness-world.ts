@@ -73,10 +73,11 @@ export interface HarnessWorldOptions {
 }
 
 /**
- * The spawns a scene leaves out unless it asks for them: those the 2004scape import wrote, thousands across the map,
- * which a scene of one mechanic would trip over (an aggressive goblin joining a duel, a man on the tile it clicks).
+ * The spawns a scene leaves out unless it asks for them: those the world's spawn import wrote (npm run npcs:spawns),
+ * thousands across the map, which a scene of one mechanic would trip over (an aggressive goblin joining a duel, a man
+ * on the tile it clicks).
  */
-export const DEFAULT_LEFT_OUT_NPC_SPAWNS = ['2004scape'];
+export const DEFAULT_LEFT_OUT_NPC_SPAWNS = ['imported'];
 
 export interface HarnessWorld {
     readonly world: World;

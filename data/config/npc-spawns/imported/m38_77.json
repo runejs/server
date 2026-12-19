@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:sir_ren_itchood",
+        "spawn_x": 2443,
+        "spawn_y": 4956,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_kuam_ferentse",
+        "spawn_x": 2457,
+        "spawn_y": 4966,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lady_table",
+        "spawn_x": 2458,
+        "spawn_y": 4981,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:miss_cheevers",
+        "spawn_x": 2469,
+        "spawn_y": 4941,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_tinley",
+        "spawn_x": 2476,
+        "spawn_y": 4958,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_spishyus",
+        "spawn_x": 2488,
+        "spawn_y": 4973,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

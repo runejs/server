@@ -1,0 +1,343 @@
+[
+    {
+        "npc": "rs:fortress_guard",
+        "spawn_x": 3008,
+        "spawn_y": 3517,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3274",
+        "spawn_x": 3009,
+        "spawn_y": 3458,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fortress_guard",
+        "spawn_x": 3013,
+        "spawn_y": 3515,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3",
+        "spawn_x": 3015,
+        "spawn_y": 3459,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oracle",
+        "spawn_x": 3015,
+        "spawn_y": 3502,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fortress_guard",
+        "spawn_x": 3015,
+        "spawn_y": 3514,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fortress_guard",
+        "spawn_x": 3016,
+        "spawn_y": 3513,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fortress_guard",
+        "spawn_x": 3017,
+        "spawn_y": 3514,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3",
+        "spawn_x": 3018,
+        "spawn_y": 3456,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fortress_guard",
+        "spawn_x": 3018,
+        "spawn_y": 3516,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3022,
+        "spawn_y": 3513,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3275",
+        "spawn_x": 3023,
+        "spawn_y": 3458,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3023,
+        "spawn_y": 3517,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3272",
+        "spawn_x": 3024,
+        "spawn_y": 3463,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3",
+        "spawn_x": 3027,
+        "spawn_y": 3457,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:witch:611",
+        "spawn_x": 3027,
+        "spawn_y": 3506,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3027,
+        "spawn_y": 3512,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3028,
+        "spawn_y": 3514,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3029,
+        "spawn_y": 3517,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3273",
+        "spawn_x": 3030,
+        "spawn_y": 3464,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3030,
+        "spawn_y": 3502,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greldo",
+        "spawn_x": 3030,
+        "spawn_y": 3505,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3031,
+        "spawn_y": 3502,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3032,
+        "spawn_y": 3503,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:803",
+        "spawn_x": 3045,
+        "spawn_y": 3484,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:803",
+        "spawn_x": 3045,
+        "spawn_y": 3497,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brother_althric",
+        "spawn_x": 3049,
+        "spawn_y": 3507,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:803",
+        "spawn_x": 3050,
+        "spawn_y": 3491,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1763",
+        "spawn_x": 3050,
+        "spawn_y": 3518,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 3052,
+        "spawn_y": 3516,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 3052,
+        "spawn_y": 3519,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:803",
+        "spawn_x": 3054,
+        "spawn_y": 3491,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1763",
+        "spawn_x": 3054,
+        "spawn_y": 3517,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abbot_langley",
+        "spawn_x": 3058,
+        "spawn_y": 3484,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oziach",
+        "spawn_x": 3069,
+        "spawn_y": 3517,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3015,
+        "spawn_y": 3515,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3023,
+        "spawn_y": 3512,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3023,
+        "spawn_y": 3516,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3024,
+        "spawn_y": 3510,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:803",
+        "spawn_x": 3045,
+        "spawn_y": 3492,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brother_jered",
+        "spawn_x": 3046,
+        "spawn_y": 3488,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2386",
+        "spawn_x": 3052,
+        "spawn_y": 3496,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:803",
+        "spawn_x": 3056,
+        "spawn_y": 3497,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kharid_scorpion:387",
+        "spawn_x": 3058,
+        "spawn_y": 3488,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3014,
+        "spawn_y": 3516,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3023,
+        "spawn_y": 3514,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3026,
+        "spawn_y": 3507,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

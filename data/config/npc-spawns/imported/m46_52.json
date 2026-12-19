@@ -1,0 +1,598 @@
+[
+    {
+        "npc": "rs:herquin",
+        "spawn_x": 2944,
+        "spawn_y": 3334,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3229",
+        "spawn_x": 2944,
+        "spawn_y": 3376,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hairdresser",
+        "spawn_x": 2946,
+        "spawn_y": 3379,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2947,
+        "spawn_y": 3329,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3228",
+        "spawn_x": 2948,
+        "spawn_y": 3353,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:usi",
+        "spawn_x": 2950,
+        "spawn_y": 3379,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 2951,
+        "spawn_y": 3360,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flynn",
+        "spawn_x": 2951,
+        "spawn_y": 3386,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3230",
+        "spawn_x": 2953,
+        "spawn_y": 3382,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:emily",
+        "spawn_x": 2954,
+        "spawn_y": 3373,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_assistant:527",
+        "spawn_x": 2955,
+        "spawn_y": 3389,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2956,
+        "spawn_y": 3337,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kaylee",
+        "spawn_x": 2957,
+        "spawn_y": 3370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_keeper:526",
+        "spawn_x": 2957,
+        "spawn_y": 3386,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swan",
+        "spawn_x": 2958,
+        "spawn_y": 3358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swan",
+        "spawn_x": 2961,
+        "spawn_y": 3360,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2962,
+        "spawn_y": 3338,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3228",
+        "spawn_x": 2962,
+        "spawn_y": 3381,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3228",
+        "spawn_x": 2965,
+        "spawn_y": 3384,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3230",
+        "spawn_x": 2965,
+        "spawn_y": 3391,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2966,
+        "spawn_y": 3346,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swan",
+        "spawn_x": 2967,
+        "spawn_y": 3361,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:usi",
+        "spawn_x": 2968,
+        "spawn_y": 3379,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swan",
+        "spawn_x": 2970,
+        "spawn_y": 3359,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2972,
+        "spawn_y": 3345,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2973,
+        "spawn_y": 3347,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3230",
+        "spawn_x": 2973,
+        "spawn_y": 3379,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swan",
+        "spawn_x": 2975,
+        "spawn_y": 3358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2976,
+        "spawn_y": 3339,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire",
+        "spawn_x": 2977,
+        "spawn_y": 3342,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 2977,
+        "spawn_y": 3357,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2978,
+        "spawn_y": 3348,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck:45",
+        "spawn_x": 2978,
+        "spawn_y": 3356,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swan",
+        "spawn_x": 2978,
+        "spawn_y": 3358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cassie",
+        "spawn_x": 2979,
+        "spawn_y": 3383,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 2981,
+        "spawn_y": 3358,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 2981,
+        "spawn_y": 3378,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck:45",
+        "spawn_x": 2982,
+        "spawn_y": 3357,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2983,
+        "spawn_y": 3330,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2983,
+        "spawn_y": 3334,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2983,
+        "spawn_y": 3343,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2987,
+        "spawn_y": 3341,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3230",
+        "spawn_x": 2988,
+        "spawn_y": 3371,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swan",
+        "spawn_x": 2989,
+        "spawn_y": 3383,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck:45",
+        "spawn_x": 2989,
+        "spawn_y": 3384,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:3223",
+        "spawn_x": 2990,
+        "spawn_y": 3365,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:3226",
+        "spawn_x": 2990,
+        "spawn_y": 3384,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 2992,
+        "spawn_y": 3383,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck:45",
+        "spawn_x": 2992,
+        "spawn_y": 3384,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2996,
+        "spawn_y": 3342,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gardener",
+        "spawn_x": 2996,
+        "spawn_y": 3381,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:heskel",
+        "spawn_x": 3001,
+        "spawn_y": 3373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:drunken_man",
+        "spawn_x": 2956,
+        "spawn_y": 3369,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tina",
+        "spawn_x": 2956,
+        "spawn_y": 3373,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2958,
+        "spawn_y": 3341,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2961,
+        "spawn_y": 3351,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2963,
+        "spawn_y": 3336,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2969,
+        "spawn_y": 3329,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2969,
+        "spawn_y": 3338,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:apprentice_workman",
+        "spawn_x": 2970,
+        "spawn_y": 3369,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:workman",
+        "spawn_x": 2973,
+        "spawn_y": 3369,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2974,
+        "spawn_y": 3337,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2978,
+        "spawn_y": 3329,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2982,
+        "spawn_y": 3345,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2983,
+        "spawn_y": 3335,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3349",
+        "spawn_x": 2987,
+        "spawn_y": 3345,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2989,
+        "spawn_y": 3338,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3350",
+        "spawn_x": 2957,
+        "spawn_y": 3341,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_amik_varze",
+        "spawn_x": 2960,
+        "spawn_y": 3336,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3349",
+        "spawn_x": 2964,
+        "spawn_y": 3352,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3349",
+        "spawn_x": 2966,
+        "spawn_y": 3328,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2972,
+        "spawn_y": 3329,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3349",
+        "spawn_x": 2975,
+        "spawn_y": 3328,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight",
+        "spawn_x": 2981,
+        "spawn_y": 3339,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_vyvin",
+        "spawn_x": 2983,
+        "spawn_y": 3335,
+        "spawn_level": 2,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2984,
+        "spawn_y": 3350,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3348",
+        "spawn_x": 2985,
+        "spawn_y": 3343,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3349",
+        "spawn_x": 2990,
+        "spawn_y": 3346,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3350",
+        "spawn_x": 2960,
+        "spawn_y": 3338,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3349",
+        "spawn_x": 2963,
+        "spawn_y": 3340,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:3350",
+        "spawn_x": 2982,
+        "spawn_y": 3352,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

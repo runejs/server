@@ -1,0 +1,177 @@
+[
+    {
+        "npc": "rs:goblin_red_with_shield",
+        "spawn_x": 3142,
+        "spawn_y": 3297,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:farmer:1760",
+        "spawn_x": 3147,
+        "spawn_y": 3282,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:farmer",
+        "spawn_x": 3154,
+        "spawn_y": 3293,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 3154,
+        "spawn_y": 3325,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow:397",
+        "spawn_x": 3160,
+        "spawn_y": 3318,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_green_with_shield",
+        "spawn_x": 3162,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:farmer",
+        "spawn_x": 3165,
+        "spawn_y": 3324,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3169,
+        "spawn_y": 3270,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck:45",
+        "spawn_x": 3170,
+        "spawn_y": 3270,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow_calf",
+        "spawn_x": 3171,
+        "spawn_y": 3326,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 3173,
+        "spawn_y": 3323,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow_calf:1768",
+        "spawn_x": 3177,
+        "spawn_y": 3322,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 3185,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 3186,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 3187,
+        "spawn_y": 3278,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fred_the_farmer",
+        "spawn_x": 3189,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 3189,
+        "spawn_y": 3278,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 3191,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 3194,
+        "spawn_y": 3267,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 3195,
+        "spawn_y": 3265,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 3195,
+        "spawn_y": 3272,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 3196,
+        "spawn_y": 3275,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 3197,
+        "spawn_y": 3269,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 3197,
+        "spawn_y": 3320,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 3199,
+        "spawn_y": 3270,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:ice_wolf:1951",
+        "spawn_x": 2886,
+        "spawn_y": 3723,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1956",
+        "spawn_x": 2886,
+        "spawn_y": 3758,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1956",
+        "spawn_x": 2886,
+        "spawn_y": 3762,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1951",
+        "spawn_x": 2887,
+        "spawn_y": 3720,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1951",
+        "spawn_x": 2890,
+        "spawn_y": 3721,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1951",
+        "spawn_x": 2890,
+        "spawn_y": 3724,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1956",
+        "spawn_x": 2890,
+        "spawn_y": 3756,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1956",
+        "spawn_x": 2890,
+        "spawn_y": 3762,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1952",
+        "spawn_x": 2894,
+        "spawn_y": 3725,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1955",
+        "spawn_x": 2895,
+        "spawn_y": 3740,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1955",
+        "spawn_x": 2895,
+        "spawn_y": 3744,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1954",
+        "spawn_x": 2895,
+        "spawn_y": 3751,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1954",
+        "spawn_x": 2895,
+        "spawn_y": 3755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1953",
+        "spawn_x": 2897,
+        "spawn_y": 3737,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1955",
+        "spawn_x": 2898,
+        "spawn_y": 3740,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1954",
+        "spawn_x": 2898,
+        "spawn_y": 3751,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1954",
+        "spawn_x": 2898,
+        "spawn_y": 3755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1955",
+        "spawn_x": 2899,
+        "spawn_y": 3744,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

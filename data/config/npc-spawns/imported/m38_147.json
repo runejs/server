@@ -1,0 +1,222 @@
+[
+    {
+        "npc": "rs:zogre:2046",
+        "spawn_x": 2449,
+        "spawn_y": 9429,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2047",
+        "spawn_x": 2449,
+        "spawn_y": 9434,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2049",
+        "spawn_x": 2452,
+        "spawn_y": 9440,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2048",
+        "spawn_x": 2455,
+        "spawn_y": 9435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2046",
+        "spawn_x": 2436,
+        "spawn_y": 9452,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2046",
+        "spawn_x": 2436,
+        "spawn_y": 9465,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2047",
+        "spawn_x": 2437,
+        "spawn_y": 9429,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2047",
+        "spawn_x": 2440,
+        "spawn_y": 9438,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skogre:2057",
+        "spawn_x": 2442,
+        "spawn_y": 9436,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre",
+        "spawn_x": 2448,
+        "spawn_y": 9442,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2046",
+        "spawn_x": 2450,
+        "spawn_y": 9460,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2046",
+        "spawn_x": 2455,
+        "spawn_y": 9440,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2048",
+        "spawn_x": 2457,
+        "spawn_y": 9420,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2047",
+        "spawn_x": 2458,
+        "spawn_y": 9408,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skogre:2057",
+        "spawn_x": 2458,
+        "spawn_y": 9413,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2048",
+        "spawn_x": 2462,
+        "spawn_y": 9431,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre",
+        "spawn_x": 2465,
+        "spawn_y": 9454,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skogre:2057",
+        "spawn_x": 2470,
+        "spawn_y": 9435,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre",
+        "spawn_x": 2471,
+        "spawn_y": 9422,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skogre:2057",
+        "spawn_x": 2472,
+        "spawn_y": 9460,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2045",
+        "spawn_x": 2473,
+        "spawn_y": 9430,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2046",
+        "spawn_x": 2473,
+        "spawn_y": 9439,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2045",
+        "spawn_x": 2478,
+        "spawn_y": 9442,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2048",
+        "spawn_x": 2482,
+        "spawn_y": 9422,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2046",
+        "spawn_x": 2483,
+        "spawn_y": 9408,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skogre:2057",
+        "spawn_x": 2483,
+        "spawn_y": 9413,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skogre:2057",
+        "spawn_x": 2485,
+        "spawn_y": 9447,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2045",
+        "spawn_x": 2487,
+        "spawn_y": 9455,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

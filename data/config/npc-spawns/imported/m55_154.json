@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:agility_trainer",
+        "spawn_x": 3527,
+        "spawn_y": 9909,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:agility_trainer:1664",
+        "spawn_x": 3528,
+        "spawn_y": 9865,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:agility_trainer",
+        "spawn_x": 3533,
+        "spawn_y": 9912,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:agility_boss",
+        "spawn_x": 3540,
+        "spawn_y": 9873,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:agility_trainer",
+        "spawn_x": 3540,
+        "spawn_y": 9892,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:agility_trainer",
+        "spawn_x": 3540,
+        "spawn_y": 9902,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skullball_boss",
+        "spawn_x": 3549,
+        "spawn_y": 9867,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skullball_trainer",
+        "spawn_x": 3554,
+        "spawn_y": 9886,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skullball_trainer",
+        "spawn_x": 3560,
+        "spawn_y": 9908,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skullball_trainer",
+        "spawn_x": 3565,
+        "spawn_y": 9865,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skullball_trainer",
+        "spawn_x": 3572,
+        "spawn_y": 9908,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skullball_trainer",
+        "spawn_x": 3573,
+        "spawn_y": 9891,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skullball_trainer",
+        "spawn_x": 3577,
+        "spawn_y": 9875,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

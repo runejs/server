@@ -1,0 +1,142 @@
+[
+    {
+        "npc": "rs:ice_troll:1564",
+        "spawn_x": 2770,
+        "spawn_y": 10219,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1562",
+        "spawn_x": 2771,
+        "spawn_y": 10221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1563",
+        "spawn_x": 2773,
+        "spawn_y": 10220,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll",
+        "spawn_x": 2775,
+        "spawn_y": 10224,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1561",
+        "spawn_x": 2777,
+        "spawn_y": 10224,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1561",
+        "spawn_x": 2784,
+        "spawn_y": 10231,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll",
+        "spawn_x": 2784,
+        "spawn_y": 10233,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1562",
+        "spawn_x": 2785,
+        "spawn_y": 10201,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1566",
+        "spawn_x": 2786,
+        "spawn_y": 10199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1565",
+        "spawn_x": 2787,
+        "spawn_y": 10221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1562",
+        "spawn_x": 2787,
+        "spawn_y": 10232,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1563",
+        "spawn_x": 2788,
+        "spawn_y": 10198,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1563",
+        "spawn_x": 2789,
+        "spawn_y": 10220,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1566",
+        "spawn_x": 2789,
+        "spawn_y": 10222,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1564",
+        "spawn_x": 2789,
+        "spawn_y": 10231,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1561",
+        "spawn_x": 2791,
+        "spawn_y": 10222,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1564",
+        "spawn_x": 2798,
+        "spawn_y": 10216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1566",
+        "spawn_x": 2799,
+        "spawn_y": 10214,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1563",
+        "spawn_x": 2800,
+        "spawn_y": 10218,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_troll:1565",
+        "spawn_x": 2801,
+        "spawn_y": 10216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

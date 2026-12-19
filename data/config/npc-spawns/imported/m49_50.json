@@ -1,0 +1,471 @@
+[
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 3140,
+        "spawn_y": 3209,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1771",
+        "spawn_x": 3141,
+        "spawn_y": 3258,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1769",
+        "spawn_x": 3141,
+        "spawn_y": 3261,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1770",
+        "spawn_x": 3142,
+        "spawn_y": 3230,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1770",
+        "spawn_x": 3142,
+        "spawn_y": 3260,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 3143,
+        "spawn_y": 3210,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1771",
+        "spawn_x": 3143,
+        "spawn_y": 3227,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1773",
+        "spawn_x": 3144,
+        "spawn_y": 3231,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1774",
+        "spawn_x": 3144,
+        "spawn_y": 3233,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1774",
+        "spawn_x": 3144,
+        "spawn_y": 3259,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1772",
+        "spawn_x": 3145,
+        "spawn_y": 3229,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1775",
+        "spawn_x": 3146,
+        "spawn_y": 3234,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1774",
+        "spawn_x": 3146,
+        "spawn_y": 3260,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior",
+        "spawn_x": 3148,
+        "spawn_y": 3207,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:archer:649",
+        "spawn_x": 3149,
+        "spawn_y": 3205,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:651",
+        "spawn_x": 3151,
+        "spawn_y": 3207,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard:652",
+        "spawn_x": 3152,
+        "spawn_y": 3205,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 3155,
+        "spawn_y": 3253,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3157,
+        "spawn_y": 3225,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3158,
+        "spawn_y": 3225,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3159,
+        "spawn_y": 3223,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3162,
+        "spawn_y": 3225,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3163,
+        "spawn_y": 3222,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3163,
+        "spawn_y": 3226,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 3163,
+        "spawn_y": 3261,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3165,
+        "spawn_y": 3247,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3165,
+        "spawn_y": 3249,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3166,
+        "spawn_y": 3242,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3166,
+        "spawn_y": 3248,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 3167,
+        "spawn_y": 3205,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3167,
+        "spawn_y": 3247,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3168,
+        "spawn_y": 3245,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 3168,
+        "spawn_y": 3258,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3169,
+        "spawn_y": 3243,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3170,
+        "spawn_y": 3245,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3170,
+        "spawn_y": 3248,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 3173,
+        "spawn_y": 3204,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3175,
+        "spawn_y": 3226,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3178,
+        "spawn_y": 3228,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3179,
+        "spawn_y": 3226,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mugger",
+        "spawn_x": 3181,
+        "spawn_y": 3216,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3182,
+        "spawn_y": 3251,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1773",
+        "spawn_x": 3183,
+        "spawn_y": 3244,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1774",
+        "spawn_x": 3183,
+        "spawn_y": 3246,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 3183,
+        "spawn_y": 3254,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1762",
+        "spawn_x": 3185,
+        "spawn_y": 3219,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1776",
+        "spawn_x": 3185,
+        "spawn_y": 3244,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1773",
+        "spawn_x": 3185,
+        "spawn_y": 3246,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1764",
+        "spawn_x": 3186,
+        "spawn_y": 3218,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1774",
+        "spawn_x": 3187,
+        "spawn_y": 3244,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1776",
+        "spawn_x": 3187,
+        "spawn_y": 3246,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3191,
+        "spawn_y": 3204,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:446",
+        "spawn_x": 3192,
+        "spawn_y": 3207,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1773",
+        "spawn_x": 3192,
+        "spawn_y": 3245,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3193,
+        "spawn_y": 3205,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fayeth",
+        "spawn_x": 3193,
+        "spawn_y": 3233,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 3193,
+        "spawn_y": 3262,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:446",
+        "spawn_x": 3194,
+        "spawn_y": 3203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1771",
+        "spawn_x": 3194,
+        "spawn_y": 3248,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:446",
+        "spawn_x": 3195,
+        "spawn_y": 3207,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3196,
+        "spawn_y": 3206,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 3196,
+        "spawn_y": 3228,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 3196,
+        "spawn_y": 3259,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat:446",
+        "spawn_x": 3197,
+        "spawn_y": 3201,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3197,
+        "spawn_y": 3204,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1770",
+        "spawn_x": 3197,
+        "spawn_y": 3250,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:1769",
+        "spawn_x": 3198,
+        "spawn_y": 3255,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

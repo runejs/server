@@ -1,0 +1,196 @@
+[
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 3008,
+        "spawn_y": 3370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gardener:3234",
+        "spawn_x": 3011,
+        "spawn_y": 3386,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3220",
+        "spawn_x": 3012,
+        "spawn_y": 3337,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:382",
+        "spawn_x": 3017,
+        "spawn_y": 3340,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3295",
+        "spawn_x": 3018,
+        "spawn_y": 3337,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3221",
+        "spawn_x": 3019,
+        "spawn_y": 3333,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gardener",
+        "spawn_x": 3019,
+        "spawn_y": 3370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3294",
+        "spawn_x": 3021,
+        "spawn_y": 3338,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3219",
+        "spawn_x": 3025,
+        "spawn_y": 3347,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wyson_the_gardener",
+        "spawn_x": 3027,
+        "spawn_y": 3379,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3228",
+        "spawn_x": 3036,
+        "spawn_y": 3355,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3229",
+        "spawn_x": 3041,
+        "spawn_y": 3355,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:3224",
+        "spawn_x": 3047,
+        "spawn_y": 3365,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:3227",
+        "spawn_x": 3049,
+        "spawn_y": 3379,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3220",
+        "spawn_x": 3010,
+        "spawn_y": 3341,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3221",
+        "spawn_x": 3017,
+        "spawn_y": 3348,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nkuku",
+        "spawn_x": 3028,
+        "spawn_y": 3329,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:garai",
+        "spawn_x": 3031,
+        "spawn_y": 3389,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:3225",
+        "spawn_x": 3036,
+        "spawn_y": 3345,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:garai",
+        "spawn_x": 3038,
+        "spawn_y": 3329,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nkuku",
+        "spawn_x": 3039,
+        "spawn_y": 3388,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:garai",
+        "spawn_x": 3049,
+        "spawn_y": 3389,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nkuku",
+        "spawn_x": 3051,
+        "spawn_y": 3329,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nkuku",
+        "spawn_x": 3056,
+        "spawn_y": 3389,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:garai",
+        "spawn_x": 3059,
+        "spawn_y": 3330,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:garai",
+        "spawn_x": 3064,
+        "spawn_y": 3384,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

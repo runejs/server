@@ -1,0 +1,10 @@
+[
+    {
+        "npc": "rs:juna",
+        "spawn_x": 3252,
+        "spawn_y": 9517,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

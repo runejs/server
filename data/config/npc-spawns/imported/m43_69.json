@@ -1,0 +1,79 @@
+[
+    {
+        "npc": "rs:mine_cart:1544",
+        "spawn_x": 2781,
+        "spawn_y": 4462,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loading_crane",
+        "spawn_x": 2782,
+        "spawn_y": 4458,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1544",
+        "spawn_x": 2783,
+        "spawn_y": 4446,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1544",
+        "spawn_x": 2785,
+        "spawn_y": 4447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1544",
+        "spawn_x": 2785,
+        "spawn_y": 4456,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loading_crane",
+        "spawn_x": 2787,
+        "spawn_y": 4446,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loading_crane",
+        "spawn_x": 2787,
+        "spawn_y": 4451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1544",
+        "spawn_x": 2791,
+        "spawn_y": 4447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1544",
+        "spawn_x": 2791,
+        "spawn_y": 4456,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1544",
+        "spawn_x": 2793,
+        "spawn_y": 4446,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loading_crane",
+        "spawn_x": 2793,
+        "spawn_y": 4458,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

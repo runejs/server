@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:man:1086",
+        "spawn_x": 2959,
+        "spawn_y": 3307,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wayne",
+        "spawn_x": 2973,
+        "spawn_y": 3312,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:air_wizard",
+        "spawn_x": 2989,
+        "spawn_y": 3269,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:water_wizard",
+        "spawn_x": 2990,
+        "spawn_y": 3267,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:malignius_mortifer",
+        "spawn_x": 2991,
+        "spawn_y": 3269,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_wizard",
+        "spawn_x": 2991,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_wizard",
+        "spawn_x": 2993,
+        "spawn_y": 3269,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:highwayman:2677",
+        "spawn_x": 3007,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

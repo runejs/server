@@ -1,0 +1,382 @@
+[
+    {
+        "npc": "rs:black_guard:2131",
+        "spawn_x": 2822,
+        "spawn_y": 10212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard_berserker",
+        "spawn_x": 2823,
+        "spawn_y": 10220,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard_berserker:2135",
+        "spawn_x": 2825,
+        "spawn_y": 10209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:commander_veldaban",
+        "spawn_x": 2826,
+        "spawn_y": 10215,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:saro",
+        "spawn_x": 2827,
+        "spawn_y": 10199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard:2132",
+        "spawn_x": 2828,
+        "spawn_y": 10210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:santiri",
+        "spawn_x": 2828,
+        "spawn_y": 10229,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dromund",
+        "spawn_x": 2835,
+        "spawn_y": 10225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:2163",
+        "spawn_x": 2836,
+        "spawn_y": 10205,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gauss",
+        "spawn_x": 2838,
+        "spawn_y": 10195,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:2164",
+        "spawn_x": 2838,
+        "spawn_y": 10205,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barman:2179",
+        "spawn_x": 2841,
+        "spawn_y": 10197,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard:2133",
+        "spawn_x": 2847,
+        "spawn_y": 10190,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haera",
+        "spawn_x": 2850,
+        "spawn_y": 10223,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hegir",
+        "spawn_x": 2851,
+        "spawn_y": 10225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rind_the_gardener",
+        "spawn_x": 2854,
+        "spawn_y": 10195,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tombar",
+        "spawn_x": 2854,
+        "spawn_y": 10199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:myndill",
+        "spawn_x": 2855,
+        "spawn_y": 10224,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:librarian",
+        "spawn_x": 2858,
+        "spawn_y": 10225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:assistant",
+        "spawn_x": 2860,
+        "spawn_y": 10226,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:customer:2168",
+        "spawn_x": 2864,
+        "spawn_y": 10227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:odmar",
+        "spawn_x": 2865,
+        "spawn_y": 10194,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:audmann",
+        "spawn_x": 2866,
+        "spawn_y": 10206,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gunslik",
+        "spawn_x": 2869,
+        "spawn_y": 10190,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:agmundi",
+        "spawn_x": 2869,
+        "spawn_y": 10211,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wemund",
+        "spawn_x": 2870,
+        "spawn_y": 10200,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarven_engineer",
+        "spawn_x": 2871,
+        "spawn_y": 10198,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vigr",
+        "spawn_x": 2873,
+        "spawn_y": 10209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard_berserker:2136",
+        "spawn_x": 2827,
+        "spawn_y": 10212,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:supreme_commander",
+        "spawn_x": 2828,
+        "spawn_y": 10210,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2408",
+        "spawn_x": 2835,
+        "spawn_y": 10193,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2407",
+        "spawn_x": 2836,
+        "spawn_y": 10192,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:inn_keeper:2177",
+        "spawn_x": 2839,
+        "spawn_y": 10195,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:customer",
+        "spawn_x": 2862,
+        "spawn_y": 10225,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_opal_director",
+        "spawn_x": 2867,
+        "spawn_y": 10203,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:purple_pewter_secretary",
+        "spawn_x": 2868,
+        "spawn_y": 10194,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:yellow_fortune_director",
+        "spawn_x": 2868,
+        "spawn_y": 10209,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2403",
+        "spawn_x": 2869,
+        "spawn_y": 10189,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_opal_secretary",
+        "spawn_x": 2869,
+        "spawn_y": 10205,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2405",
+        "spawn_x": 2870,
+        "spawn_y": 10190,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:purple_pewter_director",
+        "spawn_x": 2870,
+        "spawn_y": 10196,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:yellow_fortune_secretary",
+        "spawn_x": 2870,
+        "spawn_y": 10209,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2404",
+        "spawn_x": 2872,
+        "spawn_y": 10189,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2406",
+        "spawn_x": 2872,
+        "spawn_y": 10190,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader:2110",
+        "spawn_x": 2875,
+        "spawn_y": 10198,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2125",
+        "spawn_x": 2877,
+        "spawn_y": 10195,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader",
+        "spawn_x": 2877,
+        "spawn_y": 10199,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader:2111",
+        "spawn_x": 2877,
+        "spawn_y": 10201,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader:2112",
+        "spawn_x": 2877,
+        "spawn_y": 10202,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2123",
+        "spawn_x": 2878,
+        "spawn_y": 10196,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader:2114",
+        "spawn_x": 2879,
+        "spawn_y": 10202,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]
