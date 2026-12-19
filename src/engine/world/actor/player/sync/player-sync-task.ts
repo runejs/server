@@ -358,6 +358,11 @@ export const appearanceBlock = (player: Player): ByteBuffer => {
         ];
     }
 
+    // A script's stance (a log balance's walk) is over both the weapon's and an NPC form's
+    if (player.stanceOverride) {
+        animations = player.stanceOverride;
+    }
+
     animations.forEach(animationId => appearanceData.put(animationId, 'SHORT'));
 
     appearanceData.put(stringToLong(player.username), 'LONG'); // Username
