@@ -7,8 +7,8 @@ import type { Lockstep } from './time';
 
 const id = (key: string) => findItem(key)!.gameId;
 const FIRE = 2732;
-// A one-tile range: a two-tile one (2728) spawned by a scene is not reached as the map's are
-const RANGE = 2729;
+// Two tiles long, used from its east side: the player walks round to it
+const RANGE = 2728;
 const LUMBRIDGE_RANGE = 114;
 /** "How many would you like to cook?" and its All. */
 const HOW_MANY = 307;
@@ -112,7 +112,10 @@ describe('cooking on fires and ranges', () => {
         await time.advance(1);
         const before = self().skills.get(Skill.COOKING).exp;
         await useOn(player, time, self().inventory.findIndex(id('rs:raw_shrimp')), range);
-        await time.advance(3);
+        // The box opens the tick after the player has walked round to the range's open side
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.dialogue !== HOW_MANY; tick++) {
+            await time.advance(1);
+        }
         expect((await player.look(0)).interfaces.dialogue).toBe(HOW_MANY);
         await player.click(`widget:${(HOW_MANY << 16) | ALL}`, 'Cook All');
         const seen: Observation[] = [];
