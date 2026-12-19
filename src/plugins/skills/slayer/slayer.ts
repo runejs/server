@@ -5,6 +5,8 @@ import * as data from '../../../../data/config/slayer-tasks.json';
 
 export interface SlayerTask {
     name: string;
+    /** What a master says when asked for a tip on it. */
+    tip?: string[];
     npcs: string[];
     combatLevel?: number;
     quest?: string;
@@ -30,6 +32,8 @@ export interface PlayerSlayerTask {
     task: string;
     remaining: number;
     master: string;
+    /** Turael has given this task in place of another's: he does that once a task. */
+    swapped?: boolean;
 }
 
 export const SLAYER_KEY = 'slayerTask';
@@ -111,6 +115,14 @@ export const eligibleFor = (player: Player, master: SlayerMaster): Assignment[] 
         slayerLevel: player.skills.getLevel('slayer'),
         questDone: quest => questDone(player, quest),
     });
+
+/**
+ * Whether Turael would give a player an easier task in place of this one: another master's, one he never sets himself,
+ * and not one he has already swapped (Jagex's Slayer FAQ, 2007: "He'll only do this if your task is something he'd
+ * never set himself"; once a task, as OSRS has it).
+ */
+export const turaelSwaps = (task: PlayerSlayerTask): boolean =>
+    task.master !== 'turael' && !task.swapped && !masters.turael.assigns.some(assignment => assignment.task === task.task);
 
 export const currentTask = (player: Player): PlayerSlayerTask | null => {
     const task = player.savedMetadata[SLAYER_KEY] as PlayerSlayerTask | undefined;

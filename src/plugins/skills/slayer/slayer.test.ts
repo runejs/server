@@ -12,6 +12,7 @@ import {
     slayerTask,
     slayerTaskOf,
     taskSlayerLevel,
+    turaelSwaps,
 } from './slayer';
 
 const npcKeys = (): Set<string> => {
@@ -71,6 +72,17 @@ describe('slayer', () => {
             each => each.task,
         );
         expect(noQuest).not.toContain('banshees');
+    });
+
+    it("swaps only another master's task Turael never sets himself, once", () => {
+        expect(turaelSwaps({ task: 'aberrant_spectres', remaining: 90, master: 'vannaka' })).toBe(true);
+        expect(turaelSwaps({ task: 'aberrant_spectres', remaining: 90, master: 'vannaka', swapped: true })).toBe(false);
+        expect(turaelSwaps({ task: 'goblins', remaining: 20, master: 'mazchna' })).toBe(false);
+        expect(turaelSwaps({ task: 'banshees', remaining: 20, master: 'turael' })).toBe(false);
+    });
+
+    it('has a tip for most tasks, from 2009scape', () => {
+        expect(slayerTask('banshees')?.tip?.join(' ')).toMatch(/earmuffs/);
     });
 
     it('picks by weight, and an amount in the range', () => {
