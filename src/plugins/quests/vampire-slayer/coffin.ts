@@ -98,11 +98,3 @@ export const closeCoffin: objectInteractionActionHandler = ({ player }) => showL
 export const searchCoffin: objectInteractionActionHandler = ({ player }) => {
     dialogue([player], [text => `There's only a pillow in here...`]);
 };
-
-/** 2004scape's stairs.rs2: the manor's stairs down (2616) and the basement's up (2617), no message. */
-const BASEMENT_LANDING = new Position(3077, 9771, 0);
-const MANOR_LANDING = new Position(3115, 3356, 0);
-
-export const walkDownToBasement: objectInteractionActionHandler = ({ player }) => player.teleport(BASEMENT_LANDING.copy());
-
-export const walkUpToManor: objectInteractionActionHandler = ({ player }) => player.teleport(MANOR_LANDING.copy());
