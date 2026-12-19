@@ -31,6 +31,7 @@ const run = (overrides: Partial<BarrowsRun> = {}): BarrowsRun => ({
     open: [],
     chestOpen: false,
     looted: false,
+    puzzleSolved: false,
     killCount: 0,
     levelSum: 0,
     ...overrides,

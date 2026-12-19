@@ -23,6 +23,7 @@ export interface Box {
 
 export interface BrotherData {
     npc: string;
+    items: string[];
     mound: Box;
     crypt: Tile;
     sarcophagus: number;
@@ -44,6 +45,7 @@ export interface BarrowsData {
     varps: { run: number; kills: number };
     brothers: Record<Brother, BrotherData>;
     tunnel: {
+        firstDoorVarbit: number;
         rooms: { x: number; y: number }[];
         chestRoom: number;
         roomHalfWidth: number;
@@ -65,7 +67,7 @@ export interface BarrowsData {
         levelSumCap: number;
         potentialPerBrother: number;
         table: ChestEntry[];
-        jingle: number;
+        jingle: string;
     };
     collapse: { everyTicks: number; minDamage: number; maxDamage: number };
 }
@@ -86,6 +88,8 @@ export interface BarrowsRun {
     /** The chest opened (its brother has come out) and looted. */
     chestOpen: boolean;
     looted: boolean;
+    /** The chest-room door's puzzle answered this run: the door opens freely until the doors change. */
+    puzzleSolved: boolean;
     /** Tunnel monsters killed this run, and the sum of their combat levels. */
     killCount: number;
     levelSum: number;
@@ -153,6 +157,7 @@ export const newRun = (data: BarrowsData, random: Random): BarrowsRun => {
         open: rollDoors(data, ladder, random),
         chestOpen: false,
         looted: false,
+        puzzleSolved: false,
         killCount: 0,
         levelSum: 0,
     };
