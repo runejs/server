@@ -73,6 +73,13 @@ const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Draynor Manor's panelled doors (the 2006 rework's; 2004Scape has none). As an OSRS recording has five of
+        // them open (rune-js-research, MOVEMENT.md): the open leaf one tile across the edge, turned clockwise
+        closed: 11470,
+        open: 11471,
+        hinge: 'RIGHT',
+    },
+    {
         // The wrought-iron double gates, Camelot's main gate among them: two leaves, each turning about its own
         // hinge like a double door's (2004Scape's loc_1557 and fencegate_l)
         closed: 1557,
@@ -204,6 +211,8 @@ export default {
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
+                'rs:object/11470',
+                'rs:object/11471',
                 'rs:object/1512',
                 'rs:object/1515',
             ],
