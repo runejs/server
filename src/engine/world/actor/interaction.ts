@@ -388,9 +388,10 @@ export class Interaction {
             this.walkTowards();
             return;
         }
-        // A target that has moved is planned for again only once the actor is on the last leg of its route, as
-        // 2004Scape's engine re-plans a player's chase (isLastOrNoWaypoint): until then the old route is walked on
-        if (chasing && this.targetMovedSincePlanned(current.target) && this.actor.walkingQueue.onLastLeg()) {
+        // A target that has moved is planned for again the tick it moved, wherever the actor is on its route: OSRS
+        // capture (MOVEMENT.md §7, 97/138); 2004scape re-plans on the last leg only. A target that has not moved
+        // would give the same route again, so it is not planned for again
+        if (chasing && this.targetMovedSincePlanned(current.target)) {
             this.walkTowards();
         } else if (!this.actor.walkingQueue.moving()) {
             // The route ran out short of reach. Something that does not move has no better route; a moving target

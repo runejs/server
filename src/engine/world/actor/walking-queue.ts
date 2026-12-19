@@ -54,24 +54,6 @@ export class WalkingQueue {
         return this.scripted ? this.actor.pathfinding.canMoveTo(from, to) : this.actor.pathfinding.canStep(from, to);
     }
 
-    /**
-     * Whether no turn is left in the walk: every step still to take goes the same way, as on the last waypoint of a
-     * route (2004Scape's isLastOrNoWaypoint), or there is no walk at all.
-     */
-    public onLastLeg(): boolean {
-        let from: { x: number; y: number } = this.actor.position;
-        let way: string | null = null;
-        for (const step of this.queue) {
-            const next = `${Math.sign(step.x - from.x)},${Math.sign(step.y - from.y)}`;
-            if (way !== null && next !== way) {
-                return false;
-            }
-            way = next;
-            from = step;
-        }
-        return true;
-    }
-
     public getLastPosition(): Position {
         if (this.queue.length === 0) {
             return this.actor.position;
