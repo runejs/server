@@ -6831,7 +6831,182 @@
                 "walk": 2184
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 30,
+            "strength": 90,
+            "defence": 30,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 15,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 70,
+            "slash": 70,
+            "crush": 0,
+            "magic": 150
+        },
+        "animations": {
+            "defend": 2188,
+            "death": 2189
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2187,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 11
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2186,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 407
+                    },
+                    "weight": 1,
+                    "max_hit": 11
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:air_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_talisman",
+                "frequency": "2/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "2/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "2/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:elemental_talisman",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:small_pouch",
+                "frequency": "1/8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:medium_pouch:5511",
+                "frequency": "1/8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:giant_pouch:5515",
+                "frequency": "1/8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "36/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence",
+                "frequency": "34/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "4/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "4/256",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "4/256",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:binding_necklace",
+                "frequency": "3/256",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Large pouch#New"
     },
     "rs:abyssal_walker": {
         "cache": {

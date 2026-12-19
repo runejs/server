@@ -453,6 +453,7 @@ describe.each([
     ['a zygomite', 'rs:zygomite', [3326], 'Zygomite'],
     ['the Giant Roc', 'rs:giant_roc', [5024, 5023, 5025], 'Giant Roc'],
     ['the Sea Troll Queen', 'rs:sea_troll_queen', [3991, 3992], 'Sea Troll Queen'],
+    ['an abyssal guardian', 'rs:abyssal_guardian', [2187, 2186], 'Abyssal guardian'],
 ])('%s (drafted)', (_name, key, attacks, name) => {
     let scene: Scene;
     let seen: Observation[];

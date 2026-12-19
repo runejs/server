@@ -615,6 +615,20 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 313,
         sounds: { attack: 470 },
     },
+    // The Abyss's guardian (ours 2264, OSRS 2585): Jagex's abyssal_pyramid sequences, ours by id from its stand (2185
+    // abyssal_pyramid_ready) and walk (2184), all on its skeleton (framemap 10): melee 2187, ranged 2186, block 2188,
+    // death 2189. Its missile is spot anim 407 pyramid_attack, model 7463 beside the guardian's own 7462; flown with no
+    // launch graphic (GUESS: none has its name). The wiki's stab and ranged, max 11 both, every 4 ticks; equal weights
+    // and a reach of 7 (GUESS). No sound has its name. Research's only recordings (r226) are not ported
+    'abyssal guardian': {
+        attacks: [
+            melee('stab', 2187),
+            { style: 'ranged', attack_type: 'ranged', animation: 2186, attack_range: 7, projectile: { travel: 407 } },
+        ],
+        defend: 2188,
+        death: 2189,
+        always: true,
+    },
     'hobgoblin champion': {
         attacks: [{ style: 'ranged', attack_type: 'ranged', animation: 2959, attack_range: 7, projectile: { launch: 490, travel: 491 } }],
         // The hobgoblin's block and death, on the champion's frame group (425)
