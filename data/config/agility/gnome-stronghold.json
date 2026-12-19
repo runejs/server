@@ -1,0 +1,13 @@
+{
+    "___source": "2004scape's skill_agility/scripts/gnome_course.rs2 (obstacles, order, XP in tenths there; unchanged by the November 2005 rebalance, the OSRS wiki agrees: 7.5/7.5/5/7.5/5/7.5/7.5, lap 39). Objects by their 435 ids on the 435 map; the pipes are the 2006 map's straight pipes (154, 4058), not 2004scape's.",
+    "lapBonus": 39,
+    "obstacles": [
+        { "name": "log balance", "objects": ["rs:object/2295"], "xp": 7.5 },
+        { "name": "obstacle net", "objects": ["rs:object/2285"], "xp": 7.5 },
+        { "name": "tree branch up", "objects": ["rs:object/2313"], "xp": 5 },
+        { "name": "balancing rope", "objects": ["rs:object/2312"], "xp": 7.5 },
+        { "name": "tree branch down", "objects": ["rs:object/2314", "rs:object/2315"], "xp": 5 },
+        { "name": "obstacle net", "objects": ["rs:object/2286"], "xp": 7.5 },
+        { "name": "obstacle pipe", "objects": ["rs:object/154", "rs:object/4058"], "xp": 7.5 }
+    ]
+}
