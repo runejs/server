@@ -1,0 +1,199 @@
+import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { Mood } from '@plugins/quests/mesanim';
+import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
+import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
+
+/**
+ * Aggie the witch in Draynor, who makes the dyes: 2004scape's aggie.rs2, whose script 2009scape's AggieDialogue cuts
+ * down (no way out of the dye menu, no choice before she makes one). 2009scape adds her dye-making: she turns to her
+ * cauldron and plays aggie_dye_making (4352, in the 435 cache).
+ *
+ * Only her dyes and small talk are here. Prince Ali Rescue's skin paste is that quest's: 2004scape offers
+ * "Could you think of a way to make skin paste?" first in her menu while %princequest is between
+ * ^prince_spoken_osman and ^prince_saved. When that quest is built, `topics` is where the option goes.
+ */
+
+const CAULDRON = new Position(3085, 3258, 0);
+const DYE_MAKING = 4352;
+const HUMAN_PICKPOCKET = 881;
+const PICK_SOUND = 2581;
+const DYE_PRICE = 5;
+
+interface Dye {
+    colour: string;
+    key: string;
+    ingredient: string;
+    needed: number;
+    /** As the ingredients are called when they are short, and when they are handed over. */
+    short: string;
+    handed: string;
+    recipe: string;
+}
+
+const DYES: Dye[] = [
+    {
+        colour: 'red',
+        key: RED_DYE,
+        ingredient: 'rs:redberries',
+        needed: 3,
+        short: 'berries',
+        handed: 'berries',
+        recipe: `3 lots of redberries and 5 coins to you.`,
+    },
+    {
+        colour: 'yellow',
+        key: YELLOW_DYE,
+        ingredient: 'rs:onion',
+        needed: 2,
+        short: 'onions',
+        handed: 'onions',
+        recipe: `Yellow is a strange colour to get, comes from onion skins. I need 2 onions and 5 coins to make yellow dye.`,
+    },
+    {
+        colour: 'blue',
+        key: BLUE_DYE,
+        ingredient: 'rs:woad_leaf',
+        needed: 2,
+        short: 'woad leaves',
+        handed: 'woad leaves',
+        recipe: `2 woad leaves and 5 coins to you.`,
+    },
+];
+
+/** 2004scape's @aggie_red_dye and the like: the ingredients and the coins are checked first, then she makes it. */
+const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
+    if (player.inventory.amount(gameId(dye.ingredient)) < dye.needed) {
+        return [text => `You don't have enough ${dye.short} to make the ${dye.colour} dye!`];
+    }
+    if (coinsHeld(player) < DYE_PRICE) {
+        return [text => `You don't have enough coins to pay for the dye!`];
+    }
+    return [
+        player => [Mood.neutral, `Okay, make me some ${dye.colour} dye please.`],
+        execute(() => {
+            payCoins(player, DYE_PRICE);
+            takeItems(player, gameId(dye.ingredient), dye.needed);
+            player.giveItem(dye.key);
+            npc.face(CAULDRON, false);
+            npc.playAnimation(DYE_MAKING);
+        }),
+        item => [
+            dye.key,
+            `You hand the ${dye.handed} and payment to Aggie. Aggie takes a ${dye.colour} bottle from nowhere and hands it to you.`,
+        ],
+    ];
+};
+
+const dyeMenu = (player: Player, npc: Npc): DialogueTree => [
+    options => [
+        ...DYES.flatMap(dye => [
+            `What do you need to make ${dye.colour} dye?`,
+            [
+                player => [Mood.quiz, `What do you need to make ${dye.colour} dye?`],
+                aggie => [Mood.neutral, dye.recipe],
+                options => [
+                    `Okay, make me some ${dye.colour} dye please.`,
+                    makes(player, npc, dye),
+                    `I don't think I have all the ingredients yet.`,
+                    [
+                        player => [Mood.confused, `I don't think I have all the ingredients yet.`],
+                        aggie => [Mood.neutral, `You know what you need to get now, come back when you have them. Goodbye for now.`],
+                    ],
+                    `I can do without dye at that price.`,
+                    [
+                        player => [Mood.angry, `I can do without dye at that price.`],
+                        aggie => [
+                            Mood.neutral,
+                            `That's your choice, but I would think you have killed for less. I can see it in your eyes.`,
+                        ],
+                    ],
+                ],
+            ],
+        ]),
+        `No thanks, I am happy the colour I am.`,
+        [
+            player => [Mood.neutral, `No thanks, I am happy the colour I am.`],
+            aggie => [Mood.neutral, `You are easily pleased with yourself then. When you need dyes, come to me.`],
+        ],
+    ],
+];
+
+/** 2004scape's @aggie_fine: coins from a player with more than 20, else a pot of flour, else a warning. */
+const fine = (player: Player, npc: Npc): DialogueTree => {
+    const coins = coinsHeld(player);
+    const waves = execute(() => {
+        npc.playAnimation(HUMAN_PICKPOCKET);
+        player.playSound(PICK_SOUND);
+    });
+    if (coins >= 21) {
+        const amount = coins >= 101 ? 20 : 5;
+        return [
+            aggie => [Mood.angry, `Oh, you like to call a witch names do you?`],
+            execute(() => payCoins(player, amount)),
+            waves,
+            item => ['rs:coins', `Aggie waves her hands about, and you seem to be ${amount} coins poorer.`],
+            aggie => [Mood.neutral, `That's a fine for insulting a witch. You should learn some respect.`],
+        ];
+    }
+    if (player.inventory.has('rs:pot_of_flour')) {
+        return [
+            aggie => [Mood.angry, `Oh, you like to call a witch names do you?`],
+            execute(() => player.removeFirstItem('rs:pot_of_flour')),
+            waves,
+            item => ['rs:pot_of_flour', `Aggie waves her hands near you, and you seem to have lost some flour.`],
+            aggie => [Mood.neutral, `Thank you for your kind present of flour. I am sure you never meant to insult me.`],
+        ];
+    }
+    return [aggie => [Mood.angry, `You should be careful about insulting a witch. You never know what shape you could wake up in.`]];
+};
+
+/** Her menu. Prince Ali Rescue's skin paste goes first, for a player part-way through it (see above). */
+const topics = (player: Player, npc: Npc): DialogueTree => [
+    options => [
+        `What could you make for me?`,
+        [
+            player => [Mood.quiz, `What could you make for me?`],
+            aggie => [
+                Mood.neutral,
+                `I mostly just make what I find pretty. I sometimes make dye for the women's clothes, brighten the place up. I can make red, yellow and blue dyes. Would you like some?`,
+            ],
+            ...dyeMenu(player, npc),
+        ],
+        `Cool, do you turn people into frogs?`,
+        [
+            player => [Mood.happy, `Cool, do you turn people into frogs?`],
+            aggie => [
+                Mood.neutral,
+                `Oh, not for years, but if you meet a talking chicken, you have probably met the professor in the manor north of here. A few years ago it was flying fish. That machine is a menace.`,
+            ],
+        ],
+        `You mad old witch, you can't help me.`,
+        [player => [Mood.angry, `You mad old witch, you can't help me.`], ...fine(player, npc)],
+        `Can you make dyes for me please?`,
+        [
+            player => [Mood.quiz, `Can you make dyes for me please?`],
+            aggie => [Mood.quiz, `What sort of dye would you like? Red, yellow or blue?`],
+            ...dyeMenu(player, npc),
+        ],
+    ],
+];
+
+export const talkToAggie: npcInteractionActionHandler = async ({ player, npc }) => {
+    await dialogue([player, { npc, key: 'aggie' }], [aggie => [Mood.happy, `What can I help you with?`], ...topics(player, npc)]);
+};
+
+/** 2004scape's opnpcu: onions, redberries or woad leaves handed to her are made into that dye straight away. */
+export const ingredientOnAggie: itemOnNpcActionHandler = async ({ player, npc, item }) => {
+    const dye = DYES.find(each => gameId(each.ingredient) === item.itemId);
+    if (dye) {
+        await dialogue([player, { npc, key: 'aggie' }], makes(player, npc, dye));
+    }
+};
+
+export const AGGIE_INGREDIENTS = DYES.map(dye => dye.ingredient);

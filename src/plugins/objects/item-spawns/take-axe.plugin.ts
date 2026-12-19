@@ -1,7 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { objectIds } from '@engine/world/config/object-ids';
 import { logger } from '@runejs/common';
-import { gameId } from '@engine/config/item-keys';
 
 const itemMappings: Record<number, number> = {
     [objectIds.lumbridgeAxeInLogs]: gameId('rs:bronze_axe'),

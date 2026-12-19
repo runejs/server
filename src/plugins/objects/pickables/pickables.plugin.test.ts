@@ -1,7 +1,7 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
 import { action } from './pickables.plugin';
-import { gameId } from '@engine/config/item-keys';
 
 jest.mock('@engine/config/config-handler', () => ({
     findItem: (itemId: number) => ({
