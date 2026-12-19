@@ -151,6 +151,9 @@ describe('playing a dynamic quest', () => {
         const line = tab.find(widget => widget.text === 'The Harness Errand');
         expect(line).toBeDefined();
 
+        // The fixture borrows a line far down the list (140, clear of the classic quests): scrolled to first
+        await player.scroll(line!.ref);
+        await time.advance(1);
         await player.click(line!.ref);
         await time.advance(2);
         const journal = ((await player.interfaces()).widgets.screen ?? []).map(widget => widget.text ?? '').join(' ');

@@ -1,0 +1,7 @@
+[
+    { "item": "rs:fish_food", "amount": 1, "spawn_x": 3108, "spawn_y": 3356, "spawn_level": 1, "instance": "global" },
+    { "item": "rs:poison", "amount": 1, "spawn_x": 3097, "spawn_y": 3366, "instance": "global" },
+    { "item": "rs:rubber_tube", "amount": 1, "spawn_x": 3111, "spawn_y": 3367, "instance": "global" },
+    { "item": "rs:spade", "amount": 1, "spawn_x": 3120, "spawn_y": 3359, "instance": "global" },
+    { "item": "rs:oil_can", "amount": 1, "spawn_x": 3092, "spawn_y": 9755, "instance": "global" }
+]
