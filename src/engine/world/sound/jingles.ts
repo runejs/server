@@ -44,6 +44,8 @@ const LevelUpSchema = z
         jingle: SongKeySchema,
         unlockJingle: SongKeySchema.optional(),
         unlockLevels: z.array(z.number().int().min(2).max(99)).default([]),
+        // Where the unlock levels come from, and what in them is a guess
+        note: z.string().optional(),
     })
     .strict()
     .refine(entry => entry.unlockJingle !== undefined || entry.unlockLevels.length === 0, 'unlockLevels needs an unlockJingle');
