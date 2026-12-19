@@ -89,6 +89,29 @@ export const MOVED_BY_2006: readonly {
     },
 ];
 
+/**
+ * NPCs the game added by 2006-07 that 2004scape's map does not have, each where it stood and with the source that
+ * says so: placed as if 2004scape had them, checked like any placement (an NPC by its 435 id; no wander unless the
+ * source gives one).
+ */
+export const ADDED_BY_2006: readonly {
+    id: number;
+    at: { x: number; y: number; level: number };
+    wander?: number;
+    source: string;
+}[] = [
+    {
+        id: 3324,
+        at: { x: 3159, y: 3433, level: 0 },
+        source: "Romeo & Juliet, reworked 7 March 2006: Draul Leptoc, Juliet's father, downstairs in her house (2009scape's npc_spawns.json)",
+    },
+    {
+        id: 3325,
+        at: { x: 3161, y: 3432, level: 1 },
+        source: "Romeo & Juliet, reworked 7 March 2006: Phillipa, Juliet's cousin, upstairs in her house (2009scape's npc_spawns.json)",
+    },
+];
+
 /** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
 export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(placement: P): P & { movedBy?: string } => {
     const move = MOVED_BY_2006.find(
