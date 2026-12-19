@@ -73,12 +73,16 @@ export const GONE_BY_2006: readonly { id: number; square: string; source: string
 
 /**
  * 2004scape placements the game had moved by 2006-07, each with where it went and the source: placed there instead
- * (an NPC by its 2004scape id, from the tile 2004scape gives it).
+ * (an NPC by its 2004scape id, from the tile 2004scape gives it). `becomes` names the 435 NPC that stood there instead,
+ * where a rework replaced it (it keeps 2004scape's wander); `wander` is how far it wanders by then, where the source
+ * says (0: it stands still). An NPC that only stopped wandering moves to its own tile.
  */
 export const MOVED_BY_2006: readonly {
     id: number;
     from: { x: number; y: number; level: number };
     to: { x: number; y: number; level: number };
+    becomes?: number;
+    wander?: number;
     source: string;
 }[] = [
     {
@@ -86,6 +90,34 @@ export const MOVED_BY_2006: readonly {
         from: { x: 3235, y: 3153, level: 0 },
         to: { x: 3147, y: 3175, level: 0 },
         source: "The Restless Ghost, reworked 22 May 2006: Father Urhney's shack is in the west of Lumbridge Swamp (the 435 map's door 15056 at 3147,3172; OSRS wiki); 2004scape's spot is the swamp mine's rocks",
+    },
+    {
+        id: 296,
+        from: { x: 2958, y: 3511, level: 0 },
+        to: { x: 2957, y: 3513, level: 0 },
+        becomes: 4493,
+        source: "Goblin Diplomacy, reworked 17 July 2006: the rework's General Bentnoze in the generals' hut (2009scape's npc_spawns.json and GoblinDiplomacy)",
+    },
+    {
+        id: 297,
+        from: { x: 2957, y: 3511, level: 0 },
+        to: { x: 2957, y: 3512, level: 0 },
+        becomes: 4494,
+        source: "Goblin Diplomacy, reworked 17 July 2006: the rework's General Wartface in the generals' hut (2009scape's npc_spawns.json and GoblinDiplomacy)",
+    },
+    {
+        id: 286,
+        from: { x: 3110, y: 3367, level: 2 },
+        to: { x: 3111, y: 3367, level: 2 },
+        wander: 0,
+        source: "Ernest the Chicken, reworked 20 February 2006: Professor Oddenstein stands at his machine (2009scape's npc_spawns.json)",
+    },
+    {
+        id: 288,
+        from: { x: 3110, y: 3366, level: 2 },
+        to: { x: 3110, y: 3366, level: 2 },
+        wander: 0,
+        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken, stands still by the machine (2009scape's npc_spawns.json)",
     },
 ];
 
@@ -195,14 +227,30 @@ export const ADDED_BY_2006: readonly {
         at: { x: 2795, y: 3414, level: 0 },
         source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Catherby (2009scape's npc_spawns.json; charters came after 2004scape)",
     },
+    {
+        id: 4495,
+        at: { x: 2956, y: 3513, level: 0 },
+        source: "Goblin Diplomacy, reworked 17 July 2006: Grubfoot, the generals' goblin (dressed by varp 62), in their hut (2009scape's npc_spawns.json has 2957,3512, Wartface's tile; beside it)",
+    },
 ];
 
 /** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
-export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(placement: P): P & { movedBy?: string } => {
+export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(
+    placement: P,
+): P & { movedBy?: string; was?: number; wander?: number } => {
     const move = MOVED_BY_2006.find(
         ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
     );
-    return move ? { ...placement, ...move.to, movedBy: move.source } : placement;
+    if (!move) {
+        return placement;
+    }
+    return {
+        ...placement,
+        ...move.to,
+        movedBy: move.source,
+        ...(move.becomes !== undefined ? { id: move.becomes, was: placement.id } : {}),
+        ...(move.wander !== undefined ? { wander: move.wander } : {}),
+    };
 };
 
 /**
