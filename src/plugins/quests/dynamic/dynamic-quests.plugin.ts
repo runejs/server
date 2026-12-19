@@ -180,12 +180,18 @@ const answer = async (player: Player, npcKey: string, build: (role: string) => T
 const hasTalkBeat = (player: Player, npc: Npc): boolean =>
     questsCasting(player, npc.key).some(({ quest, role }) => beatFor(quest, player, npc, { talk: role }) !== null);
 
+/** Whether the player is in the middle of a quest casting this NPC (started, not yet ended). */
+const underWayWith = (player: Player, npc: Npc): boolean =>
+    questsCasting(player, npc.key).some(({ quest }) => standing(player, quest) === 0);
+
 /**
- * Talking to a cast member. When a classic quest's hook stands behind this one (`fallback`) and no beat fits, it
- * passes, so the NPC's own lines answer and no frontier is raised for them.
+ * Talking to a cast member. When a classic quest's hook stands behind this one (`fallback`), no beat fits and the
+ * player is not in the middle of a quest casting this NPC, it passes, so the NPC's own lines answer and no frontier is
+ * raised for a conversation the player already had. While such a quest is under way it always answers, so a beat not
+ * written yet still raises its frontier.
  */
 const talk: npcInteractionActionHandler = ({ player, npc, fallback }) => {
-    if (fallback && !hasTalkBeat(player, npc)) {
+    if (fallback && !hasTalkBeat(player, npc) && !underWayWith(player, npc)) {
         return PASS;
     }
     player.face(npc);

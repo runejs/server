@@ -22,13 +22,15 @@ describe('Romeo, wanted by Romeo & Juliet and by a dynamic quest', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let said: string;
+    let romeoRef: string;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 89 });
         scene.placePlayer({ at: BESIDE_ROMEO, quests: { 'rs:romeo_and_juliet': 10 } });
         const romeo = await scene.spawnNpc('rs:romeo', { x: 3223, y: 3218 });
+        romeoRef = `npc:${romeo.worldIndex}`;
         ({ player, time } = await scene.begin());
-        await player.click(`npc:${romeo.worldIndex}`, 'Talk-to');
+        await player.click(romeoRef, 'Talk-to');
         said = await talkThrough(player, time, [], 30);
     }, 240_000);
 
@@ -43,5 +45,23 @@ describe('Romeo, wanted by Romeo & Juliet and by a dynamic quest', () => {
     it('does not let the saga answer as well', () => {
         expect(said).not.toContain(SAGA_OPENING);
         expect(said).not.toContain('Gudrun the Patient');
+    });
+
+    describe('for a player in the middle of the saga, with no beat written for this talk', () => {
+        let answered: string;
+
+        beforeAll(async () => {
+            // Romeo & Juliet not started; the saga in an act with no talk beat (the fixture has beats for acts 0 and 1)
+            const server = scene.world.findPlayer(scene.username)!;
+            server.getQuest('rs:romeo_and_juliet').progress = 0;
+            server.getQuest('dq:harness_errand').metadata.dynamic = { act: 2, flags: [], journal: [], played: [] };
+            await player.click(romeoRef, 'Talk-to');
+            answered = await talkThrough(player, time, [], 30);
+        }, 120_000);
+
+        it("answers with the saga's idle line, so a frontier can be raised, not with the classic quest's small talk", () => {
+            expect(answered).toContain('Gudrun the Patient');
+            expect(answered).toContain('Hm.');
+        });
     });
 });
