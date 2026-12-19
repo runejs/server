@@ -20,6 +20,9 @@ const messages = (observations: Observation[]): string[] =>
         .map(observation => String(observation.message));
 
 describe('a hill giant', () => {
+    // Its 2006 model's own block and death (giant_update_basic), not 2004scape's for its old rig (129, 131)
+    const GIANT_BLOCK = 4651;
+    const GIANT_DEATH = 4653;
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -36,7 +39,7 @@ describe('a hill giant', () => {
         ({ player, time } = await scene.begin());
         const giant = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Hill Giant')!;
         await player.click(giant.ref, 'Attack');
-        fight = (await time.until({ observation: 'npc.animation', where: { animation: 131 }, maxTicks: 120 })).observations;
+        fight = (await time.until({ observation: 'npc.animation', where: { animation: GIANT_DEATH }, maxTicks: 120 })).observations;
         fight.push(...(await time.advance(6)).observations);
     }, 240_000);
 
@@ -47,11 +50,11 @@ describe('a hill giant', () => {
     it("is fought, swinging and blocking with the giant's own animations", () => {
         expect(messages(fight)).not.toContain("You can't attack that.");
         expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
-        expect(npcAnimations(fight)).toEqual(expect.arrayContaining([129]));
+        expect(npcAnimations(fight)).toEqual(expect.arrayContaining([GIANT_BLOCK]));
     });
 
     it('dies as a giant does, and leaves big bones', async () => {
-        expect(npcAnimations(fight)).toContain(131);
+        expect(npcAnimations(fight)).toContain(GIANT_DEATH);
         const floor = (await player.look(3)).groundItems.map(item => item.id);
         expect(floor).toContain(id('rs:bones_big'));
     });
@@ -244,10 +247,10 @@ describe.each([
 
 /**
  * An iron dragon, which in 2006 breathed from afar as well as up close (a Tip.It guide of 14 October 2006): it
- * breathes its own fire (81, flying 54) at a player out of its reach.
+ * breathes its own fire (4682 on its own rig, flying 54) at a player out of its reach.
  */
 describe('an iron dragon', () => {
-    const FAR_BREATH = 81;
+    const FAR_BREATH = 4682;
     let scene: Scene;
     let seen: Observation[];
 
