@@ -4,6 +4,7 @@ import type { npcAttackActionHandler } from '@engine/action/pipe/npc-attack.acti
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
@@ -67,6 +68,37 @@ const dustDevilTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
 };
 
 /**
+ * An aberrant specter at a player without a nose peg: as its goo flies the player blocks with their forearms (425) and,
+ * that same tick, loses four fifths of Attack, Strength, Ranged and Magic and two fifths of Defence, Agility and
+ * Prayer, rounded down, of their current levels (recorded once: r227, research/SLAYER-2006.md section 4). The goo then
+ * goes through defence and protection prayers and hits up to 14, not 8 (the OSRS wiki; no 2006 source has numbers).
+ */
+const SPECTERS = keysOf('rs:aberrant_specter');
+const FOREARM_BLOCK = 425;
+const SPECTER_MAX_HIT = 14;
+const SPECTER_USUAL_MAX_HIT = 8;
+const unpegged = (attacker: Actor, defender: Actor): defender is Player =>
+    isNpc(attacker) && SPECTERS.includes(attacker.key) && isPlayer(defender) && !wears(defender, 'rs:nose_peg');
+const specterTurn: npcAttackActionHandler = ({ npc, target }) => {
+    if (!unpegged(npc, target)) {
+        return;
+    }
+    target.playAnimation(FOREARM_BLOCK);
+    for (const skill of ['attack', 'strength', 'ranged', 'magic'] as const) drainCurrentStat(target, skill, 0, 80);
+    for (const skill of ['defence', 'agility', 'prayer'] as const) drainCurrentStat(target, skill, 0, 40);
+};
+const specterThroughPrayer: combatModifierActionHandler = action => {
+    if (!unpegged(action.attacker, action.defender)) {
+        return;
+    }
+    if (action.stage === 'accuracy') {
+        action.throughDefence = true;
+    } else if (action.stage === 'maxHit') {
+        action.multipliers.push(SPECTER_MAX_HIT / SPECTER_USUAL_MAX_HIT);
+    }
+};
+
+/**
  * Turoth and kurask take harm only from a leaf-bladed spear, broad arrows or Magic Dart (the 2007 Knowledge Base; the
  * sword, battleaxe and broad bolts came later): any other blow does nothing, and no source has a message for it.
  * Magic Dart needs the Slayer staff, so a spell counts with the staff wielded (another spell cast with it slips by).
@@ -119,6 +151,8 @@ const plugin: ContentPlugin = {
     pluginId: 'rs:slayer',
     hooks: [
         { type: 'npc_attack', npcs: DUST_DEVILS, handler: dustDevilTurn },
+        { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
+        { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },
         { type: 'combat_modifier', stages: 'damage', handler: leafBladed },
         { type: 'npc_defeat', npcs: GARGOYLES, handler: gargoyleStands },
         { type: 'item_on_npc', npcs: GARGOYLES, itemIds: 'rs:rock_hammer', walkTo: true, handler: rockHammer },

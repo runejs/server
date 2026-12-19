@@ -89,3 +89,40 @@ describe.each([
         }
     });
 });
+
+/**
+ * An aberrant specter (Slayer 60) at a player without a nose peg: its goo takes four fifths of their Attack and two
+ * fifths of their Defence the tick it is thrown (recorded); with the peg it drains nothing.
+ */
+describe.each([
+    ['without a nose peg', false],
+    ['with a nose peg', true],
+])('an aberrant specter, a player %s', (_name, pegged) => {
+    let scene: Scene;
+    let levels: { attack: number; defence: number };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 227 });
+        scene.placePlayer({
+            at: AT,
+            skills: { attack: 60, strength: 60, defence: 60, hitpoints: 99, slayer: 60 },
+            equipment: pegged ? { head: { itemId: findItem('rs:nose_peg')!.gameId, amount: 1 } } : {},
+        });
+        await scene.spawnNpc('rs:aberrant_specter', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 2000);
+        // Its first goo
+        await time.until({ observation: 'npc.animation', where: { animation: 1507 }, maxTicks: 30 });
+        await time.advance(1);
+        const { skills } = scene.truth().player;
+        levels = { attack: skills.attack.level, defence: skills.defence.level };
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(pegged ? 'drains nothing' : 'takes four fifths of Attack and two fifths of Defence', () => {
+        expect(levels).toEqual(pegged ? { attack: 60, defence: 60 } : { attack: 12, defence: 36 });
+    });
+});

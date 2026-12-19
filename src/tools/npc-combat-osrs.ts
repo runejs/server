@@ -555,6 +555,31 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 3727,
         sounds: { attack: 790, defend: 789 },
     },
+    // Research's SLAYER-2006.md section 4 (105 attacks recorded; our 2006 cache spells it "specter"): the goo is its
+    // one attack, used whether the player wears a nose peg or not. 1507 with 334 on itself at 500, the goo flying (335;
+    // 244 -> 160, a projectile's quarter so 61 -> 40; start 32, angle 5, progress 0; 36 + 10 a tile, at least 56) and
+    // landing on the player (336 at 320; a graphic's height is the same in both). Without a peg its drain and its hit
+    // through prayers are slayer.plugin.ts's
+    'aberrant specter': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 1507,
+                attack_range: 8,
+                projectile: {
+                    launch: 334,
+                    travel: 335,
+                    profile: { start_height: 61, end_height: 40, delay: 32, slope: 5, length: 4, offset: 0, step: 10, launch_height: 500 },
+                },
+                impact: 336,
+                impact_height: 320,
+            },
+        ],
+        defend: 1509,
+        death: 1508,
+        sounds: { attack: 272, defend: 275, death: 274 },
+    },
     // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
     // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
     // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile
