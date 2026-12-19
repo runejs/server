@@ -74,13 +74,15 @@ export const GONE_BY_2006: readonly { id: number; square: string; source: string
 /**
  * 2004scape placements the game had moved by 2006-07, each with where it went and the source: placed there instead
  * (an NPC by its 2004scape id, from the tile 2004scape gives it). `becomes` names the 435 NPC that stood there instead,
- * where a rework replaced it (it keeps 2004scape's wander).
+ * where a rework replaced it (it keeps 2004scape's wander); `wander` is how far it wanders by then, where the source
+ * says (0: it stands still). An NPC that only stopped wandering moves to its own tile.
  */
 export const MOVED_BY_2006: readonly {
     id: number;
     from: { x: number; y: number; level: number };
     to: { x: number; y: number; level: number };
     becomes?: number;
+    wander?: number;
     source: string;
 }[] = [
     {
@@ -102,6 +104,20 @@ export const MOVED_BY_2006: readonly {
         to: { x: 2957, y: 3512, level: 0 },
         becomes: 4494,
         source: "Goblin Diplomacy, reworked 17 July 2006: the rework's General Wartface in the generals' hut (2009scape's npc_spawns.json and GoblinDiplomacy)",
+    },
+    {
+        id: 286,
+        from: { x: 3110, y: 3367, level: 2 },
+        to: { x: 3111, y: 3367, level: 2 },
+        wander: 0,
+        source: "Ernest the Chicken, reworked 20 February 2006: Professor Oddenstein stands at his machine (2009scape's npc_spawns.json)",
+    },
+    {
+        id: 288,
+        from: { x: 3110, y: 3366, level: 2 },
+        to: { x: 3110, y: 3366, level: 2 },
+        wander: 0,
+        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken, stands still by the machine (2009scape's npc_spawns.json)",
     },
 ];
 
@@ -136,7 +152,7 @@ export const ADDED_BY_2006: readonly {
 /** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
 export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(
     placement: P,
-): P & { movedBy?: string; was?: number } => {
+): P & { movedBy?: string; was?: number; wander?: number } => {
     const move = MOVED_BY_2006.find(
         ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
     );
@@ -148,6 +164,7 @@ export const placedBy2006 = <P extends { id: number; x: number; y: number; level
         ...move.to,
         movedBy: move.source,
         ...(move.becomes !== undefined ? { id: move.becomes, was: placement.id } : {}),
+        ...(move.wander !== undefined ? { wander: move.wander } : {}),
     };
 };
 

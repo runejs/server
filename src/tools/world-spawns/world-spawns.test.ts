@@ -91,5 +91,7 @@ describe('a placement the game moved by 2006', () => {
         expect(placedBy2006({ id: 458, x: 3000, y: 3000, level: 0 })).toEqual({ id: 458, x: 3000, y: 3000, level: 0 });
         // A rework's own NPC in place of 2004scape's, which it was
         expect(placedBy2006({ id: 296, x: 2958, y: 3511, level: 0 })).toMatchObject({ id: 4493, was: 296, x: 2957, y: 3513 });
+        // Stopped wandering: its own tile, and the source's wander
+        expect(placedBy2006({ id: 288, x: 3110, y: 3366, level: 2 })).toMatchObject({ id: 288, x: 3110, y: 3366, wander: 0 });
     });
 });

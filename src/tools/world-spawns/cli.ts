@@ -207,7 +207,9 @@ const main = async (): Promise<void> => {
             key: npcIdMap[placement.id] ?? null,
             name2004: props.name ?? null,
             name435,
-            wander: placement.addedBy ? (placement.wander ?? 0) : wanderOf(props),
+            // An added NPC wanders as its source says (none otherwise), a moved one as its entry says, any other as
+            // 2004scape's type
+            wander: placement.addedBy ? (placement.wander ?? 0) : (placement.wander ?? wanderOf(props)),
             idClass,
             exclusion,
         };
