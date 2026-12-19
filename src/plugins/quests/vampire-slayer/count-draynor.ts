@@ -1,4 +1,5 @@
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
+import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
@@ -205,3 +206,13 @@ export const countDefeated: npcDefeatActionHandler = ({ npc, killer, spare }) =>
 setAttackRule('vampire-slayer', (player, target) =>
     isNpc(target) && isCount(target) && stageOf(player) === 'complete' ? "You've done enough vampire slaying." : undefined,
 );
+
+/**
+ * The garlic's edge in the fight (2004scape's player_melee.rs2:22, player_ranged.rs2:37, player_magic.rs2:81): a
+ * player carrying garlic hits the Count up to 1 harder, with any style, added after the game's percentages.
+ */
+export const garlicMaxHit: combatModifierActionHandler = action => {
+    if (isPlayer(action.attacker) && isNpc(action.defender) && isCount(action.defender) && carries(action.attacker, GARLIC)) {
+        action.bonuses.push(1);
+    }
+};

@@ -1,4 +1,5 @@
-import { GARLIC_WEAKENS, STAKE_MESSAGES, garlicEffect, stakeOutcome } from './count-draynor';
+import type { CombatModifierAction } from '@engine/action/pipe/combat-modifier.action';
+import { GARLIC_WEAKENS, STAKE_MESSAGES, garlicEffect, garlicMaxHit, stakeOutcome } from './count-draynor';
 
 jest.mock('@engine/world', () => ({ activeWorld: {} }));
 
@@ -48,5 +49,24 @@ describe('garlic against Count Draynor', () => {
     it('does nothing when not carried', () => {
         expect(garlicEffect(false, 35, 35, 0)).toBe('none');
         expect(garlicEffect(false, 25, 35, 0)).toBe('none');
+    });
+});
+
+describe('garlic against the Count', () => {
+    const player = (garlic: boolean) => ({ type: 'player', inventory: { has: (key: string) => garlic && key === 'rs:garlic' } });
+    const count = { type: 'npc', key: 'rs:count_draynor' };
+    const bonuses = (attacker: unknown, defender: unknown): number[] => {
+        const action = { stage: 'maxHit', attacker, defender, multipliers: [], bonuses: [] } as unknown as CombatModifierAction;
+        garlicMaxHit(action);
+        return action.bonuses;
+    };
+
+    it('adds 1 to the max hit of a player carrying it, whatever the style', () => {
+        expect(bonuses(player(true), count)).toEqual([1]);
+    });
+
+    it('adds nothing without garlic, or against anyone else', () => {
+        expect(bonuses(player(false), count)).toEqual([]);
+        expect(bonuses(player(true), { type: 'npc', key: 'rs:man' })).toEqual([]);
     });
 });
