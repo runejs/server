@@ -44,8 +44,8 @@ export const talkThrough = async (player: PlayerChannel, time: Lockstep, choices
 };
 
 /**
- * Opens a quest's journal as a player does, from its line in the quest tab, and returns the lines the client drew,
- * each with whether it fits its widget (the client clips a centred line at both ends when it does not).
+ * Opens a quest's journal as a player does, from its line in the quest tab, and returns its lines as the client holds
+ * them, scrolled-off ones too, with those that do not fit their widget (the client clips a centred line at both ends).
  */
 export const readJournal = async (
     player: PlayerChannel,
@@ -64,8 +64,10 @@ export const readJournal = async (
     await time.advance(1);
     await player.click(entry.ref);
     await time.advance(2);
+    // Every line the journal holds, also those below the fold a player scrolls down to (`visible` means in the
+    // scroll layer's bounds now); only lines the journal hides do not count
     const lines = ((await player.interfaces()).widgets.screen ?? []).filter(
-        widget => widget.text && widget.visible && widget.textWidth !== undefined,
+        widget => widget.text && !widget.hidden && widget.textWidth !== undefined,
     );
     return {
         text: lines.map(line => line.text).join(' '),
