@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:hole_in_the_wall",
+        "spawn_x": 3161,
+        "spawn_y": 9547,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hole_in_the_wall",
+        "spawn_x": 3162,
+        "spawn_y": 9574,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hole_in_the_wall",
+        "spawn_x": 3164,
+        "spawn_y": 9556,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hole_in_the_wall",
+        "spawn_x": 3198,
+        "spawn_y": 9554,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hole_in_the_wall",
+        "spawn_x": 3198,
+        "spawn_y": 9572,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hole_in_the_wall",
+        "spawn_x": 3215,
+        "spawn_y": 9560,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hole_in_the_wall",
+        "spawn_x": 3216,
+        "spawn_y": 9588,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

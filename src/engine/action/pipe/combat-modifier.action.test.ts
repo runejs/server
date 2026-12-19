@@ -13,6 +13,7 @@ const roll = (overrides: Partial<CombatModifierAction> = {}): CombatModifierActi
     attacker: {} as Actor,
     defender: {} as Actor,
     multipliers: [],
+    bonuses: [],
     ...overrides,
 });
 

@@ -27,7 +27,8 @@ export type CombatStage = 'accuracy' | 'defence' | 'maxHit' | 'damage';
 
 /**
  * Defines a combat modifier hook: content that scales a roll, such as a prayer, a potion effect or a piece of
- * equipment with a set effect. Every matching hook runs; each pushes the multipliers it wants applied.
+ * equipment with a set effect, or adds to it. Every matching hook runs; each pushes the multipliers and bonuses it
+ * wants applied.
  */
 export interface CombatModifierActionHook extends ActionHook<CombatModifierAction, combatModifierActionHandler> {
     // The stage or stages the hook adjusts. Omit for all.
@@ -39,7 +40,9 @@ export interface CombatModifierActionHook extends ActionHook<CombatModifierActio
 export type combatModifierActionHandler = (action: CombatModifierAction) => void | Promise<void>;
 
 /**
- * A roll in progress. Hooks read the actors and push onto `multipliers`; the strategy multiplies them together.
+ * A roll in progress. Hooks read the actors and push onto `multipliers` and `bonuses`: the value at the stage becomes
+ * floor(value × every multiplier) + every bonus, so a bonus is added after the scaling, as the game adds a flat +1 to a
+ * max hit after its percentages (2004scape's garlic against Count Draynor).
  */
 export interface CombatModifierAction {
     stage: CombatStage;
@@ -48,6 +51,7 @@ export interface CombatModifierAction {
     attacker: Actor;
     defender: Actor;
     multipliers: number[];
+    bonuses: number[];
     /**
      * The swing lands whatever the defender rolls and whatever protects them (Verac's set): set by a hook at the
      * accuracy stage, and seen by the later stages of the same swing, so a protection prayer leaves it alone.

@@ -1,0 +1,90 @@
+{
+    "rs:shantays_shop": {
+        "___source": "2004scape's shantayshop (area_desert/configs/shantaypass.inv: stock, amount, restock), which 2004scape says it made OSRS's from a Runevillage page of Oct 2006, without the rope.",
+        "name": "Shantay Pass Shop",
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "stock": [
+            {
+                "itemKey": "rs:waterskin_4",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug_of_water",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bowl_of_water",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket_of_water",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:desert_shirt",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:desert_robe",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:desert_boots",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:feather",
+                "amount": 500,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shantay_pass",
+                "amount": 500,
+                "restock": 1
+            }
+        ]
+    }
+}

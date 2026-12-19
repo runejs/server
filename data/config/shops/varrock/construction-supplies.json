@@ -1,0 +1,35 @@
+{
+    "rs:construction_supplies": {
+        "___source": "The Sawmill operator's Trade, 'Construction supplies': the OSRS wiki's stock, selling at 130% of value and buying at 50% (Construction is 2006, after 2004scape; marked OSRS).",
+        "name": "Construction supplies",
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.5,
+        "stock": [
+            {
+                "itemKey": "rs:saw",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bolt_of_cloth",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_nails",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_nails",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_nails",
+                "amount": 1000,
+                "restock": 100
+            }
+        ]
+    }
+}

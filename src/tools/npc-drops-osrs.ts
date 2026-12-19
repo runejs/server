@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
-import type { DropTable } from '@engine/config/npc-config';
+import { type DropTable, type NpcPresetConfiguration, resolveNpcExtends } from '@engine/config/npc-config';
 import { walk } from './npc-combat-import';
 import { OSRS_NAMES } from './slayer-levels';
 
@@ -272,6 +272,10 @@ export const importOsrsDrops = (
         return { drops, source };
     };
 
+    const presets: NpcPresetConfiguration = {};
+    for (const file of walk(paths.npcsDir, '.json')) {
+        Object.assign(presets, (JSON.parse(readFileSync(file, 'utf8')) as { presets?: NpcPresetConfiguration }).presets ?? {});
+    }
     for (const file of walk(paths.npcsDir, '.json')) {
         const imported = relative(paths.npcsDir, file).startsWith('imported');
         const entries = JSON.parse(readFileSync(file, 'utf8')) as Record<string, Record<string, unknown>>;
@@ -283,13 +287,15 @@ export const importOsrsDrops = (
             inherited: unknown,
         ): { drops: DropTable[]; source: string } | null => {
             const cache = resolved.cache as { name?: string; combat_level?: number } | undefined;
-            const table = resolved.drop_table ?? inherited;
+            // As its config resolves through its presets: whether it fights, and the table it drops by
+            const full = resolveNpcExtends(resolved as never, presets) as unknown as Record<string, unknown>;
+            const table = resolved.drop_table ?? inherited ?? full.drop_table;
             const source = resolved.drop_source;
             // This import's own table is written again; another's, or one written by hand, is kept
             const own = typeof source === 'string' && source.startsWith(OWN_SOURCE);
             if (
                 !cache?.name ||
-                !(resolved.combat || resolved.killable) ||
+                !(full.combat || full.killable) ||
                 (source !== undefined && !own) ||
                 (!own && Array.isArray(table) && table.length > 1)
             ) {

@@ -580,6 +580,10 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 1508,
         sounds: { attack: 272, defend: 275, death: 274 },
     },
+    // Research's SLAYER-2006.md: the wall beast once out of its hole (1827), its claw 1802, defend 1803, death 1804, the
+    // swipe 897; the hole and its grab (1806 start, 1805 foiled by the spiny helmet, 1800/1801 appear and go) are
+    // wall-beast.plugin.ts's. The wiki gives it melee only, and no NPC has its look to borrow
+    'wall beast': { attacks: [melee('crush', 1802)], defend: 1803, death: 1804, sounds: { attack: 897 }, always: true },
     // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
     // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
     // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile
