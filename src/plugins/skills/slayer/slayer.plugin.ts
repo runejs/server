@@ -113,7 +113,7 @@ const activateGem: itemInteractionActionHandler = ({ player }) => {
 };
 
 export default {
-    pluginId: 'rs:slayer',
+    pluginId: 'rs:slayer_masters',
     hooks: [
         {
             type: 'npc_interaction',

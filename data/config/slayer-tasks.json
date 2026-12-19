@@ -1,5 +1,5 @@
 {
-    "___source": "Slayer is 2005, after 2004scape. The masters and which monsters each assigns follow the OSRS wiki: its late-2023 revisions (before the 2024 cuts to amounts) give every assignment's amount, weight, and Slayer, combat and quest requirement; tasks bought with Slayer points (2008 and later) are left out, and so is any task none of whose monsters is in the 435 cache. 2006's own weights were never published and its amounts are not in a source the builder could reach: these are OSRS's. A task's npcs are the NPC keys it counts, resolved from the monsters' 435 names; rune-js-combat's Slayer gates read the same table.",
+    "___source": "Slayer is 2005, after 2004scape. The 2006 shape is the old RuneScape wiki's Slayer page of 11 Nov 2006 (research/wiki-slayer): five masters, of whom only Chaeldar (combat 70) and Duradel (combat 100, Slayer 50) ask a level, and Duradel's tasks all 150 to 199; Slayer experience per kill is the monster's hitpoints; a first enchanted gem is free. Which monsters each master assigns, the other amounts and the weights are the OSRS wiki's of late 2023 (before the 2024 cuts), the same weights as 2009scape's Master.java (whose amounts cite Jagex's knowledge base of January 2009), without tasks bought with points (2008 on) or monsters the 435 cache lacks: marked OSRS, as no 2006 source gives them. A task's npcs are the NPC keys it counts, resolved from the monsters' 435 names (the 2006 spelling 'Aberrant specter' among them). The Slayer levels that gate attacking a monster are rune-js-combat's data/config/slayer.json.",
     "masters": {
         "turael": {
             "npc": "rs:turael",
@@ -202,7 +202,6 @@
         "mazchna": {
             "npc": "rs:mazchna",
             "where": "Canifis",
-            "combatLevel": 20,
             "quest": "Priest in Peril (to reach him)",
             "assigns": [
                 {
@@ -450,7 +449,6 @@
         "vannaka": {
             "npc": "rs:vannaka",
             "where": "Edgeville Dungeon",
-            "combatLevel": 40,
             "assigns": [
                 {
                     "task": "aberrant_spectres",
@@ -1208,208 +1206,208 @@
                 {
                     "task": "aberrant_spectres",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 7
                 },
                 {
                     "task": "abyssal_demons",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 12
                 },
                 {
                     "task": "ankou",
                     "amount": [
-                        50,
-                        80
+                        150,
+                        199
                     ],
                     "weight": 5
                 },
                 {
                     "task": "basilisks",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 7
                 },
                 {
                     "task": "black_demons",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 8
                 },
                 {
                     "task": "black_dragons",
                     "amount": [
-                        10,
-                        20
+                        150,
+                        199
                     ],
                     "weight": 9
                 },
                 {
                     "task": "bloodveld",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 8
                 },
                 {
                     "task": "blue_dragons",
                     "amount": [
-                        110,
-                        170
+                        150,
+                        199
                     ],
                     "weight": 4
                 },
                 {
                     "task": "cave_horrors",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 4
                 },
                 {
                     "task": "dagannoth",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 9
                 },
                 {
                     "task": "dark_beasts",
                     "amount": [
-                        10,
-                        20
+                        150,
+                        199
                     ],
                     "weight": 11
                 },
                 {
                     "task": "dust_devils",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 5
                 },
                 {
                     "task": "elves",
                     "amount": [
-                        100,
-                        170
+                        150,
+                        199
                     ],
                     "weight": 4
                 },
                 {
                     "task": "fire_giants",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 7
                 },
                 {
                     "task": "gargoyles",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 8
                 },
                 {
                     "task": "greater_demons",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 9
                 },
                 {
                     "task": "hellhounds",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 10
                 },
                 {
                     "task": "iron_dragons",
                     "amount": [
-                        40,
-                        60
+                        150,
+                        199
                     ],
                     "weight": 5
                 },
                 {
                     "task": "kalphite",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 9
                 },
                 {
                     "task": "kurask",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 4
                 },
                 {
                     "task": "mutated_zygomites",
                     "amount": [
-                        20,
-                        30
+                        150,
+                        199
                     ],
                     "weight": 2
                 },
                 {
                     "task": "nechryael",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 9
                 },
                 {
                     "task": "skeletal_wyverns",
                     "amount": [
-                        20,
-                        40
+                        150,
+                        199
                     ],
                     "weight": 7
                 },
                 {
                     "task": "steel_dragons",
                     "amount": [
-                        10,
-                        20
+                        150,
+                        199
                     ],
                     "weight": 7
                 },
                 {
                     "task": "suqah",
                     "amount": [
-                        60,
-                        90
+                        150,
+                        199
                     ],
                     "weight": 8
                 },
                 {
                     "task": "trolls",
                     "amount": [
-                        130,
-                        200
+                        150,
+                        199
                     ],
                     "weight": 6
                 }

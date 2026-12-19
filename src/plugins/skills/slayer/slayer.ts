@@ -1,6 +1,6 @@
 import { questMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
-import * as data from '../../../../data/config/slayer.json';
+import * as data from '../../../../data/config/slayer-tasks.json';
 
 export interface SlayerTask {
     name: string;
@@ -49,12 +49,6 @@ export const slayerNpcKeys = (): string[] => [...taskByNpc.keys()];
 
 /** The task an NPC counts for, if any. */
 export const slayerTaskOf = (npcKey: string): string | undefined => taskByNpc.get(npcKey);
-
-/** The Slayer level a task's monsters ask for, where they ask for one (rune-js-combat's gates read it). */
-export const slayerLevelOf = (npcKey: string): number | undefined => {
-    const id = slayerTaskOf(npcKey);
-    return id ? tasks[id].slayerLevel : undefined;
-};
 
 /**
  * Whether a quest a task or master names is done: a quest the server does not have yet counts as done, as
