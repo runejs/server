@@ -5965,18 +5965,12 @@
             "attack_type": "crush",
             "max_range": 7,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ]
+        "drop_source": "hand-written: Vampire Slayer's boss drops nothing (recording 3275; 2004scape's count_draynor dies through npc_death, no drop script)"
     },
     "rs:fred_the_farmer": {
         "cache": {
