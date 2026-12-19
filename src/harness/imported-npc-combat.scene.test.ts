@@ -218,6 +218,8 @@ describe.each([
     ['a blamish snail', 'rs:myre_blamish_snail', 1277, 1, 'Myre Blamish Snail'],
     ['a broodoo victim', 'rs:broodoo_victim:2499', 710, 1, 'Broodoo victim'],
     ['a giant snail', 'rs:giant_snail', 3724, 1, 'Giant snail'],
+    // The Barrows tunnels' bloodworm, which stood idle with no fight: its stab (2070, by its Jagex name) at a player beside it
+    ['a bloodworm', 'rs:bloodworm', 2070, 1],
 ])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];
