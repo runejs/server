@@ -1,0 +1,86 @@
+[
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2563,
+        "spawn_y": 9753,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2565,
+        "spawn_y": 9754,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2567,
+        "spawn_y": 9752,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2569,
+        "spawn_y": 9753,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2572,
+        "spawn_y": 9752,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2581,
+        "spawn_y": 9738,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2581,
+        "spawn_y": 9742,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2584,
+        "spawn_y": 9734,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2585,
+        "spawn_y": 9738,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2587,
+        "spawn_y": 9733,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2587,
+        "spawn_y": 9740,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2590,
+        "spawn_y": 9737,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

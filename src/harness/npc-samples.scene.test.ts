@@ -12,7 +12,8 @@ const BRONZE_DAGGER = 1205;
 
 describe.each([
     ['rs:cow', 'Cow', { attack: 59, death: 62, sound: 369 }],
-    ['rs:Giant_rat', 'Giant rat', { attack: 138, death: 141, sound: 710 }],
+    // Its 2006 model's own attack and death (giant_rat_update), not the old rig's 138 and 141
+    ['rs:Giant_rat', 'Giant rat', { attack: 4933, death: 4935, sound: 710 }],
 ])('%s from the sample definitions', (key, name, expected) => {
     let scene: Scene;
     let player: PlayerChannel;

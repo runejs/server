@@ -1,0 +1,114 @@
+[
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2631,
+        "spawn_y": 9695,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2636,
+        "spawn_y": 9697,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2641,
+        "spawn_y": 9698,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2642,
+        "spawn_y": 9712,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2644,
+        "spawn_y": 9696,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2644,
+        "spawn_y": 9708,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2645,
+        "spawn_y": 9711,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2647,
+        "spawn_y": 9701,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2647,
+        "spawn_y": 9716,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:Giant_rat",
+        "spawn_x": 2651,
+        "spawn_y": 9700,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2669,
+        "spawn_y": 9681,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2673,
+        "spawn_y": 9678,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2675,
+        "spawn_y": 9680,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2676,
+        "spawn_y": 9684,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2676,
+        "spawn_y": 9687,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2680,
+        "spawn_y": 9701,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

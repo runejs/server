@@ -17,7 +17,8 @@ describe('item families (Barrows pieces and their stages)', () => {
     });
 
     it('round-trips every id of every family: each decodes to one stack, which shows as that id', () => {
-        expect(families.ids().length).toBe(4 * 6);
+        // Six brothers, four pieces each; a piece shows as itself, four used stages and broken
+        expect(families.ids().length).toBe(6 * 4 * 6);
         for (const familyId of families.ids()) {
             const decoded = families.decode(familyId)!;
             expect([familyId, families.display(decoded.family, decoded.data)]).toEqual([familyId, familyId]);

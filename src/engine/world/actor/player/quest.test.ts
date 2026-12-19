@@ -1,5 +1,5 @@
 import { PlayerQuest } from '@engine/config/quest-config';
-import { questPointsFor } from './quest';
+import { journalEntryFor, questPointsFor } from './quest';
 
 describe('quest points', () => {
     const definitions = { 'rs:cooks_assistant': { points: 1 }, 'rs:dragon_slayer': { points: 2 } };
@@ -32,5 +32,26 @@ describe('quest points', () => {
         it('is zero', () => {
             expect(questPointsFor([], definitions)).toBe(0);
         });
+    });
+});
+
+describe('the journal entry for a stage', () => {
+    const journal = { 0: 'not started', 10: 'started', 50: 'nearly there', complete: 'done' };
+
+    it("is the stage's own entry when it has one", () => {
+        expect(journalEntryFor(journal, 10)).toBe('started');
+    });
+
+    it('falls back to the nearest stage below one without an entry', () => {
+        expect(journalEntryFor(journal, 37)).toBe('started');
+        expect(journalEntryFor(journal, 99)).toBe('nearly there');
+    });
+
+    it("is the 'complete' entry once the quest is complete", () => {
+        expect(journalEntryFor(journal, 'complete')).toBe('done');
+    });
+
+    it('is nothing below the first entry', () => {
+        expect(journalEntryFor({ 10: 'started' }, 5)).toBeUndefined();
     });
 });

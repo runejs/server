@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 3099,
+        "spawn_y": 3602,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 3100,
+        "spawn_y": 3594,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 3107,
+        "spawn_y": 3608,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    }
+]

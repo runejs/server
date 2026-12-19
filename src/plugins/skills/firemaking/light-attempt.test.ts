@@ -35,19 +35,19 @@ describe('lighting a log', () => {
 
         it('starts rubbing with the animation and the sound', () => {
             expect(lighter.player.playAnimation).toHaveBeenCalledWith(animationIds.lightingFire);
-            expect(lighter.player.playSound).toHaveBeenCalledWith(soundIds.lightingFire, 10, 0);
+            expect(lighter.player.playSound).toHaveBeenCalledWith(soundIds.lightingFire);
         });
 
         it('does not catch before the minimum rubbing', async () => {
             await lighter.advance(10);
 
-            expect(lighter.player.playSound).not.toHaveBeenCalledWith(soundIds.fireLit, 7);
+            expect(lighter.player.playSound).not.toHaveBeenCalledWith(soundIds.fireLit);
         });
 
         it('catches on the tick after the minimum, and holds the player', async () => {
             await lighter.advance(11);
 
-            expect(lighter.player.playSound).toHaveBeenCalledWith(soundIds.fireLit, 7);
+            expect(lighter.player.playSound).toHaveBeenCalledWith(soundIds.fireLit);
             expect(lighter.delayManager.isDelayed()).toBe(true);
             expect(lightFire).not.toHaveBeenCalled();
         });

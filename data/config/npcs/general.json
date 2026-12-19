@@ -8,8 +8,9 @@
                 "amountMax": 1,
                 "questRequirement": {
                     "questId": "rs:witchs_potion",
-                    "stage": 50
-                }
+                    "stages": [50, 75]
+                },
+                "unlessHeld": true
             },
             {
                 "itemKey": "rs:bones",
@@ -47,9 +48,9 @@
             }
         },
         "animations": {
-            "attack": 240,
-            "defend": 241,
-            "death": 243
+            "attack": 2705,
+            "defend": 2706,
+            "death": 2707
         },
         "metadata": {
             "level": 1,
@@ -121,9 +122,9 @@
             "aggression_radius": 3
         },
         "animations": {
-            "attack": 248,
+            "attack": 246,
             "defend": 247,
-            "death": 251
+            "death": 248
         },
         "metadata": {
             "level": 14,
@@ -175,9 +176,9 @@
             "poison_severity": 15
         },
         "animations": {
-            "attack": 248,
+            "attack": 246,
             "defend": 247,
-            "death": 251
+            "death": 248
         },
         "metadata": {
             "level": 20,

@@ -82,14 +82,20 @@ export class ChunkManager {
         return new Tile(position.x, position.y, tileLevel, tileSettings);
     }
 
+    /**
+     * Map squares that cannot be loaded, each tried once: void squares the cache does not have (beyond the map's
+     * edge, where a wall on a square's border still marks the tile past it), and squares whose files fail to decode.
+     * Their tiles answer as empty ground.
+     */
+    private readonly unloadableRegions = new Set<string>();
+
     public registerMapRegion(mapRegionX: number, mapRegionY: number): void {
         const key = `${mapRegionX},${mapRegionY}`;
 
-        if (this.regionMap.has(key)) {
-            // Map region already registered
+        if (this.regionMap.has(key) || this.unloadableRegions.has(key)) {
+            // Map region already registered, or known to have nothing to load
             return;
         }
-        this.regionMap.delete(key);
 
         let mapFile: MapFile | null = null;
         let landscapeFile: LandscapeFile | null = null;
@@ -97,7 +103,15 @@ export class ChunkManager {
         try {
             mapFile = filestore.regionStore.getMapFile(mapRegionX, mapRegionY);
         } catch (error) {
+            this.unloadableRegions.add(key);
             logger.error(`Error decoding map file ${mapRegionX},${mapRegionY}`);
+            return;
+        }
+        if (!mapFile) {
+            // Not in the cache: a void square, nothing to stand on and nothing placed there
+            this.unloadableRegions.add(key);
+            logger.debug(`Map square ${mapRegionX},${mapRegionY} is not in the cache: void.`);
+            return;
         }
         try {
             landscapeFile = filestore.regionStore.getLandscapeFile(mapRegionX, mapRegionY);
@@ -105,12 +119,8 @@ export class ChunkManager {
             logger.error(`Error decoding landscape file ${mapRegionX},${mapRegionY}`);
         }
 
-        if (!mapFile) {
-            logger.error(`No decoded map file ${mapRegionX},${mapRegionY}`);
-            return;
-        }
-
         if (!landscapeFile) {
+            this.unloadableRegions.add(key);
             logger.error(`No decoded landscape file ${mapRegionX},${mapRegionY}`);
             return;
         }

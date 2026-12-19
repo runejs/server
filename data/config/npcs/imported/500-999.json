@@ -4902,7 +4902,7 @@
             "colours": [[25238, 5921], [8741, 5652], [43072, 4550]]
         }
     },
-    "rs:bartender:733": {
+    "rs:blue_moon_inn_bartender": {
         "cache": {
             "name": "Bartender",
             "models": [235, 247, 299, 159, 176, 254, 181],
@@ -5185,9 +5185,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 138,
-            "defend": 139,
-            "death": 141
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
         },
         "combat": {
             "type": "melee",
@@ -5299,9 +5299,9 @@
             "ranged": 4
         },
         "animations": {
-            "attack": 260,
-            "defend": 261,
-            "death": 263
+            "attack": 422,
+            "defend": 424,
+            "death": 836
         },
         "combat": {
             "type": "melee",
@@ -10133,9 +10133,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 41,
-            "defend": 42,
-            "death": 44
+            "attack": 4925,
+            "defend": 4927,
+            "death": 4929
         },
         "combat": {
             "type": "melee",
@@ -11518,9 +11518,9 @@
             "crush": -100
         },
         "animations": {
-            "attack": 138,
-            "defend": 139,
-            "death": 141
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
         },
         "combat": {
             "type": "melee",
@@ -12194,9 +12194,9 @@
             "ranged": -24
         },
         "animations": {
-            "attack": 138,
-            "defend": 139,
-            "death": 141
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
         },
         "combat": {
             "type": "melee",

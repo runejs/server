@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3019,
+        "spawn_y": 3760,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3019,
+        "spawn_y": 3766,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3021,
+        "spawn_y": 3755,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_dwarf",
+        "spawn_x": 3025,
+        "spawn_y": 3763,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    }
+]

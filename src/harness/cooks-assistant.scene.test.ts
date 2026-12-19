@@ -1,0 +1,126 @@
+import { findItem } from '@engine/config/config-handler';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import { talkThrough } from './talk';
+import type { Lockstep } from './time';
+
+/**
+ * Cook's Assistant played through the client: the Cook's start (the options and lines of the 2006 rework, as
+ * recording 1718 has them), one ingredient handed in, a relog, the rest handed in, the quest scroll, and the Cook's
+ * talk once the quest is done (OSRS wiki, Transcript:Cook (Lumbridge)).
+ */
+describe("Cook's Assistant", () => {
+    const SEED = 53;
+    /** Beside the Cook, in Lumbridge Castle's kitchen. */
+    const IN_THE_KITCHEN = { x: 3209, y: 3214 };
+    const QUEST = 'rs:cooks_assistant';
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    const server = () => scene.world.findPlayer(scene.username)!;
+    const id = (key: string) => findItem(key)!.gameId;
+
+    const talkToCook = async (choices: string[] = []): Promise<string> => {
+        const cook = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Cook')!;
+        await player.click(cook.ref, 'Talk-to');
+        return talkThrough(player, time, choices);
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED });
+        scene.placePlayer({ at: IN_THE_KITCHEN, inventory: [id('rs:bucket_of_milk')] });
+        ({ player, time } = await scene.begin());
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    describe('starting it', () => {
+        let said: string;
+
+        beforeAll(async () => {
+            said = await talkToCook([
+                "What's wrong?",
+                "I'm always happy to help a cook in distress.",
+                'Actually, I know where to find this stuff.',
+            ]);
+        }, 120_000);
+
+        it('offers the four 2006 options, the cake one worded as it is spoken', () => {
+            expect(said).toContain('What am I to do?');
+            expect(said).toContain("You're a cook, why don't you bake me a cake?");
+            expect(said).toContain('Nice hat!');
+        });
+
+        it('has the player agree and the Cook name the ingredients', () => {
+            expect(said).toContain("Yes, I'll help you.");
+            expect(said).toContain(
+                "Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful if you can get them for me.",
+            );
+            expect(server().getQuest(QUEST).progress).toBe(50);
+        });
+
+        it('asks where the ingredients are, and can be told they are known', () => {
+            expect(said).toContain('So where do I find these ingredients then?');
+            expect(said).toContain("I've got all the information I need. Thanks.");
+        });
+    });
+
+    describe('handing in the milk, then relogging', () => {
+        beforeAll(async () => {
+            await talkToCook();
+            await scene.relog(time);
+            await time.advance(2);
+        }, 180_000);
+
+        it('keeps the milk as given', () => {
+            expect(server().getQuest(QUEST).metadata.givenMilk).toBe(true);
+            expect(server().hasItemInInventory(id('rs:bucket_of_milk'))).toBe(false);
+        });
+    });
+
+    describe('handing in the rest', () => {
+        let said: string;
+        let scroll: string[];
+
+        beforeAll(async () => {
+            server().giveItem(id('rs:pot_of_flour'));
+            server().giveItem(id('rs:egg'));
+            await time.advance(1);
+            said = await talkToCook();
+            scroll = ((await player.interfaces()).widgets.screen ?? []).map(widget => widget.text ?? '');
+        }, 120_000);
+
+        it('ends as the 2006 Cook ends it', () => {
+            expect(said).toContain("You've brought me everything I need! I am saved! Thank you!");
+            expect(said).toContain("Maybe, but I won't be holding my breath.");
+        });
+
+        it('completes the quest with its scroll', () => {
+            expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
+            expect(scroll).toContain("You have completed Cook's Assistant!");
+            expect(scroll).toContain("Access to the Cook's range");
+        });
+    });
+
+    describe('talking to the Cook afterwards', () => {
+        let said: string;
+
+        beforeAll(async () => {
+            // The reward's Cooking experience brings level-up messages, clicked through first
+            server().interfaceState.closeAllSlots();
+            await talkThrough(player, time, [], 30);
+            said = await talkToCook(['Can I use your range?']);
+        }, 120_000);
+
+        it('asks after the adventuring, and lets them use the Cook-o-matic 100', () => {
+            expect(said).toContain('How is the adventuring going, my friend?');
+            expect(said).toContain('I keep on dying.');
+            expect(said).toContain('Its called the Cook-o-matic 100.');
+            expect(said).toContain("Well, that's what the salesman told us anyway...");
+        });
+    });
+});

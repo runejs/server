@@ -33,11 +33,12 @@ import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
-import { getVarbitMorphIndex } from '@engine/util/varbits';
+import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
-import { questPointsFor } from '@engine/world/actor/player/quest';
+import { type Quest, questPointsFor } from '@engine/world/actor/player/quest';
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
@@ -155,7 +156,6 @@ export class Player extends Actor {
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
     public readonly numericInputEvent: Subject<number>;
-    public readonly dialogueInteractionEvent: Subject<number>;
     public readonly personalInstance = new WorldInstance(v4());
     public readonly interfaceState = new InterfaceState(this);
     /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */
@@ -244,7 +244,6 @@ export class Player extends Actor {
         this.queuedWidgets = [];
         this._carryWeight = 0;
         this._equipment = new ItemContainer(14);
-        this.dialogueInteractionEvent = new Subject<number>();
         this.numericInputEvent = new Subject<number>();
         this._nearbyChunks = [];
         this.friendsList = [];
@@ -753,12 +752,7 @@ export class Player extends Actor {
             logger.warn(`Quest data not found for ${questId}`);
             return true;
         }
-        let playerQuest = this.quests.find(quest => quest.questId === questId);
-        if (!playerQuest) {
-            playerQuest = new PlayerQuest(questId);
-            this.quests.push(playerQuest);
-        }
-        return playerQuest.progress === minimumStage || playerQuest.progress >= minimumStage;
+        return questStageReached(questProgressOf(this, questId), minimumStage);
     }
 
     /**
@@ -780,10 +774,16 @@ export class Player extends Actor {
             this.quests.push(playerQuest);
         }
 
-        if (playerQuest.progress === 0 && !playerQuest.complete) {
+        if (progress !== 'complete' || playerQuest.complete) {
+            // Under way (or set back after completion, which keeps it complete). The line turns yellow on the way
+            // out of stage 0.
+            const starting = playerQuest.progress === 0 && !playerQuest.complete && progress !== 0;
             playerQuest.progress = progress;
-            this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.yellow });
-        } else if (!playerQuest.complete && progress === 'complete') {
+            if (starting) {
+                this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.yellow });
+            }
+            this.sendQuestVarps(questData);
+        } else {
             playerQuest.complete = true;
             playerQuest.progress = 'complete';
             // The quest is complete already, so the total includes its points; adding them again showed 2 for a
@@ -835,11 +835,30 @@ export class Player extends Actor {
 
             this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.green });
 
+            this.sendQuestVarps(questData);
+
             if (questData.onComplete.giveRewards) {
                 questData.onComplete.giveRewards(this);
             }
-        } else {
-            playerQuest.progress = progress;
+        }
+    }
+
+    /**
+     * Sends the client the varps and varbits a quest derives from the player's progress in it (the state of the
+     * objects it changes for this player alone). Quests whose state changes outside a stage change (a lever pulled,
+     * stored in the quest's metadata) call this after the change.
+     */
+    public sendQuestVarps(quest: Quest | string): void {
+        const questData = typeof quest === 'string' ? findQuest(quest) : quest;
+        if (!questData?.varps) {
+            return;
+        }
+        for (const value of questData.varps(this.getQuest(questData.id), this)) {
+            if ('varbit' in value) {
+                setVarbit(this, value.varbit, value.value);
+            } else {
+                this.outgoingPackets.updateClientConfig(value.varp, value.value);
+            }
         }
     }
 
@@ -918,8 +937,8 @@ export class Player extends Actor {
      * @param volume The volume to play the sound at; defaults to 10 (max).
      * @param delay The delay after which to play the sound; defaults to 0 (no delay).
      */
-    public playSound(soundId: number, volume: number = 10, delay: number = 0): void {
-        this.outgoingPackets.playSound(soundId, volume, delay);
+    public playSound(soundId: number, plays: number = 1, delay: number = 0): void {
+        this.outgoingPackets.playSound(soundId, plays, delay);
     }
 
     /**
@@ -1593,6 +1612,11 @@ export class Player extends Actor {
                 textColor: color,
                 ...(questData.questTabText !== undefined ? { text: questData.questTabText } : {}),
             });
+
+            // Quest varps are not saved: each is worked out again from the saved progress.
+            if (playerQuest) {
+                this.sendQuestVarps(questData);
+            }
         });
     }
 

@@ -1,0 +1,271 @@
+import { gameId } from '@engine/config/item-keys';
+import type { Player as ServerPlayer } from '@engine/world/actor/player/player';
+import type { PlayerChannel as Player } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
+
+/**
+ * The ship between Port Sarim and Musa Point, as 2004Scape has it. A player with 100 coins and a bottle of Karamja
+ * rum pays Seaman Lorris 30 coins, sails to Karamja, crosses the gangplank ashore, has the rum confiscated by the
+ * customs officer, pays the officer 30 coins, sails back, and crosses ashore and aboard again at Port Sarim. Another
+ * pays both ways with Pay-fare, unsearched.
+ */
+const COINS = 995;
+const SHIP_JOURNEY = 299;
+const FRIENDS = 8;
+const IGNORE = 9;
+
+/** Server ticks from paying to arriving: the voyage's p_delay(7). */
+const VOYAGE_TICKS = 8;
+
+/** Each line was shown, wrapped over the chatbox's lines or not. */
+const expectSaid = (said: string[], lines: string[]): void => {
+    const shown = said.join(' ');
+    for (const line of lines) {
+        expect(shown).toContain(line);
+    }
+};
+
+const chatText = async (player: Player): Promise<string[]> => (await player.look(0)).chat.map(line => line.text);
+
+/**
+ * The crew the scene needs, where 2004Scape's maps put them: Seaman Lorris at Port Sarim, a customs officer at Musa
+ * Point. The world's own come from the 2004Scape spawn import.
+ */
+const LORRIS = 377;
+const CUSTOMS_OFFICER = 380;
+const crew = async (scene: Scene): Promise<void> => {
+    await scene.spawnNpc('rs:seaman_lorris', { x: 3028, y: 3221 });
+    await scene.spawnNpc('rs:customs_officer', { x: 2955, y: 3146 });
+};
+
+/**
+ * Talks to the nearest NPC with this id that the client draws on screen, and plays the conversation through with
+ * these choices.
+ */
+const talkTo = async (player: Player, chat: Conversation, npcId: number, choices: string[]): Promise<string[]> => {
+    const look = await player.look(10);
+    const { x, y } = look.self.position;
+    const npcs = look.entities
+        .filter(entity => entity.type === 'npc' && entity.id === npcId)
+        .sort((a, b) => Math.max(Math.abs(a.at.x - x), Math.abs(a.at.y - y)) - Math.max(Math.abs(b.at.x - x), Math.abs(b.at.y - y)));
+    for (const npc of npcs) {
+        try {
+            await player.click(npc.ref, 'Talk-to');
+        } catch (error) {
+            if (String(error).includes('not on screen')) {
+                continue;
+            }
+            throw error;
+        }
+        return chat.through(choices);
+    }
+    throw new Error(`no npc ${npcId} on screen`);
+};
+
+const crossPlank = async (player: Player, time: Lockstep, objectId: number): Promise<void> => {
+    const plank = (await player.look(6)).entities.find(entity => entity.type === 'object' && entity.id === objectId);
+    if (!plank) {
+        throw new Error(`no gangplank ${objectId} in sight`);
+    }
+    await player.click(plank.ref, 'Cross');
+    await time.advance(8);
+};
+
+describe('the Karamja ship', () => {
+    let scene: Scene;
+    let player: Player;
+    let time: Lockstep;
+    let me: ServerPlayer;
+    let chat: Conversation;
+
+    /** The server's messages to the player and its teleports of them, by tick. */
+    const messages: { tick: number; text: string }[] = [];
+    const moves: { tick: number; to: string }[] = [];
+
+    const coins = (): number => me.inventory.amount(COINS);
+    const at = (): string => `${me.position.x},${me.position.y},${me.position.level}`;
+
+    /**
+     * Follows a voyage paid with `paid`: what the player sees while at sea, and the ticks from the payment to their
+     * arrival on the deck.
+     */
+    const voyage = async (paid: string, deck: string): Promise<{ ticks: number; sea: { screen: number | null; tabs: number[] } }> => {
+        const shown = (await player.look(0)).interfaces;
+        const sea = { screen: shown.screen, tabs: shown.tabs };
+        for (let i = 0; i < 20 && at() !== deck; i++) {
+            await time.advance(1);
+        }
+        const paidAt = messages.find(message => message.text === paid)!.tick;
+        const arrivedAt = moves.find(move => move.to === deck && move.tick >= paidAt)!.tick;
+        return { ticks: arrivedAt - paidAt, sea };
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 31 });
+        await crew(scene);
+        scene.placePlayer({
+            at: { x: 3029, y: 3219 },
+            inventory: [
+                { itemId: COINS, amount: 100 },
+                { itemId: gameId('rs:karamjan_rum'), amount: 1 },
+            ],
+        });
+        ({ player, time } = await scene.begin());
+        me = scene.world.findPlayer(scene.username)!;
+        const sendMessage = me.sendMessage.bind(me) as (...args: unknown[]) => Promise<boolean>;
+        me.sendMessage = ((...args: unknown[]) => {
+            messages.push({ tick: time.tick, text: String(args[0]) });
+            return sendMessage(...args);
+        }) as ServerPlayer['sendMessage'];
+        const teleport = me.teleport.bind(me);
+        me.teleport = (...args: Parameters<ServerPlayer['teleport']>) => {
+            const [to] = args;
+            moves.push({ tick: time.tick, to: `${to.x},${to.y},${to.level}` });
+            return teleport(...args);
+        };
+        chat = new Conversation(player, time);
+        await time.advance(2);
+    }, 120_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    let out: { ticks: number; sea: { screen: number | null; tabs: number[] } };
+
+    it("pays Seaman Lorris 30 coins and sails to Karamja's deck, the ship journey shown and the tabs put away", async () => {
+        const said = await talkTo(player, chat, LORRIS, ['Yes please.']);
+        expectSaid(said, ['Do you want to go on a trip to Karamja?', 'The trip will cost you 30 coins.', 'Yes please.']);
+        expect(coins()).toBe(70);
+        out = await voyage('You pay the 30 coins...', '2956,3143,1');
+        expect(at()).toBe('2956,3143,1');
+        expect(out.sea.screen).toBe(SHIP_JOURNEY);
+        expect(out.sea.tabs.filter((tab, index) => tab !== -1 && index !== FRIENDS && index !== IGNORE)).toEqual([]);
+        expect(await chatText(player)).toEqual(expect.arrayContaining(['You pay the 30 coins...', 'and board the ship.']));
+    }, 120_000);
+
+    it('is at sea for p_delay(7), eight ticks', () => {
+        expect(out.ticks).toBe(VOYAGE_TICKS);
+    });
+
+    it('arrives to "The ship arrives at Karamja.", the tabs back', async () => {
+        await chat.until('The ship arrives at Karamja.');
+        const shown = (await player.look(0)).interfaces;
+        expect(shown.screen).toBeNull();
+        expect(shown.tabs.filter(tab => tab !== -1).length).toBeGreaterThan(2);
+        await chat.click('Click here to continue');
+    }, 60_000);
+
+    it('crosses the gangplank ashore at Musa Point', async () => {
+        await crossPlank(player, time, 2082);
+        expect(at()).toBe('2956,3146,0');
+    }, 60_000);
+
+    it('has the rum confiscated by the customs officer, and does not sail', async () => {
+        const said = await talkTo(player, chat, CUSTOMS_OFFICER, ['Can I journey on this ship?', 'Search away, I have nothing to hide.']);
+        expectSaid(said, ['Aha, trying to smuggle rum are we?', "Umm... it's for personal use?"]);
+        expect(me.inventory.has(gameId('rs:karamjan_rum'))).toBe(false);
+        expect(await chatText(player)).toEqual(
+            expect.arrayContaining([
+                'The customs officer confiscates your rum.',
+                'You will need to find some way to smuggle it off the island...',
+            ]),
+        );
+        expect(coins()).toBe(70);
+        expect(at()).toBe('2956,3146,0');
+    }, 120_000);
+
+    it('pays the customs officer 30 coins, searched with nothing to hide, and sails to Port Sarim', async () => {
+        const said = await talkTo(player, chat, CUSTOMS_OFFICER, [
+            'Can I journey on this ship?',
+            'Why?',
+            'Search away, I have nothing to hide.',
+            'Ok.',
+        ]);
+        expectSaid(said, ['You need to be searched before you can board.']);
+        expect(coins()).toBe(40);
+        const back = await voyage('You pay 30 coins...', '3032,3217,1');
+        expect(at()).toBe('3032,3217,1');
+        expect(back.ticks).toBe(VOYAGE_TICKS);
+        expect(await chatText(player)).toEqual(expect.arrayContaining(['You pay 30 coins...']));
+        await chat.until('The ship arrives at Port Sarim.');
+        await chat.click('Click here to continue');
+    }, 120_000);
+
+    it('crosses ashore at Port Sarim, and aboard again without sailing', async () => {
+        await crossPlank(player, time, 2084);
+        expect(at()).toBe('3029,3217,0');
+        await crossPlank(player, time, 2083);
+        expect(at()).toBe('3032,3217,1');
+        expect(await chatText(player)).toEqual(
+            expect.arrayContaining(['You board the ship.', 'You must speak to one of the sailors before it will set sail.']),
+        );
+    }, 60_000);
+});
+
+describe('the Karamja ship, short of the fare', () => {
+    let scene: Scene;
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('turns down a player with fewer than 30 coins, who stays ashore', async () => {
+        scene = await Scene.create({ seed: 32 });
+        await crew(scene);
+        scene.placePlayer({ at: { x: 3029, y: 3219 }, inventory: [{ itemId: COINS, amount: 29 }] });
+        const { player, time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        await time.advance(2);
+        const said = await talkTo(player, new Conversation(player, time), LORRIS, ['Yes please.']);
+        expect(said.join(' ')).toContain("Oh dear, I don't actually seem to have enough money.");
+        await time.advance(10);
+        expect(me.inventory.amount(COINS)).toBe(29);
+        expect(me.position.level).toBe(0);
+    }, 180_000);
+});
+
+describe('the Karamja ship, paid with Pay-fare', () => {
+    let scene: Scene;
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes the fare without a word either way, and the customs officer does not search for the rum', async () => {
+        scene = await Scene.create({ seed: 33 });
+        await crew(scene);
+        scene.placePlayer({
+            at: { x: 3029, y: 3219 },
+            inventory: [
+                { itemId: COINS, amount: 60 },
+                { itemId: gameId('rs:karamjan_rum'), amount: 1 },
+            ],
+        });
+        const { player, time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        const chat = new Conversation(player, time);
+        const at = (): string => `${me.position.x},${me.position.y},${me.position.level}`;
+        const payFare = async (npcId: number, deck: string, arrival: string): Promise<void> => {
+            const npc = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.id === npcId)!;
+            await player.click(npc.ref, 'Pay-fare');
+            for (let i = 0; i < 20 && at() !== deck; i++) {
+                await time.advance(1);
+            }
+            await chat.until(arrival);
+            await chat.click('Click here to continue');
+        };
+        await time.advance(2);
+
+        await payFare(LORRIS, '2956,3143,1', 'The ship arrives at Karamja.');
+        expect(me.inventory.amount(COINS)).toBe(30);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You pay 30 coins and board the ship.');
+
+        await crossPlank(player, time, 2082);
+        await payFare(CUSTOMS_OFFICER, '3032,3217,1', 'The ship arrives at Port Sarim.');
+        expect(me.inventory.amount(COINS)).toBe(0);
+        expect(me.inventory.has(gameId('rs:karamjan_rum'))).toBe(true);
+    }, 240_000);
+});

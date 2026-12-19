@@ -20,6 +20,9 @@ const messages = (observations: Observation[]): string[] =>
         .map(observation => String(observation.message));
 
 describe('a hill giant', () => {
+    // Its 2006 model's own block and death (giant_update_basic), not 2004scape's for its old rig (129, 131)
+    const GIANT_BLOCK = 4651;
+    const GIANT_DEATH = 4653;
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -36,7 +39,7 @@ describe('a hill giant', () => {
         ({ player, time } = await scene.begin());
         const giant = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Hill Giant')!;
         await player.click(giant.ref, 'Attack');
-        fight = (await time.until({ observation: 'npc.animation', where: { animation: 131 }, maxTicks: 120 })).observations;
+        fight = (await time.until({ observation: 'npc.animation', where: { animation: GIANT_DEATH }, maxTicks: 120 })).observations;
         fight.push(...(await time.advance(6)).observations);
     }, 240_000);
 
@@ -47,11 +50,11 @@ describe('a hill giant', () => {
     it("is fought, swinging and blocking with the giant's own animations", () => {
         expect(messages(fight)).not.toContain("You can't attack that.");
         expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
-        expect(npcAnimations(fight)).toEqual(expect.arrayContaining([129]));
+        expect(npcAnimations(fight)).toEqual(expect.arrayContaining([GIANT_BLOCK]));
     });
 
     it('dies as a giant does, and leaves big bones', async () => {
-        expect(npcAnimations(fight)).toContain(131);
+        expect(npcAnimations(fight)).toContain(GIANT_DEATH);
         const floor = (await player.look(3)).groundItems.map(item => item.id);
         expect(floor).toContain(id('rs:bones_big'));
     });
@@ -206,13 +209,23 @@ describe.each([
     ['a fire wizard', 'rs:fire_wizard', 1162, 99, 'Fire Wizard'],
     // r231: a ranged blow from beside the player, nothing flying
     ['a dust devil', 'rs:dust_devil', 1557, 99, 'Dust devil'],
+    // Section 3f: the death spawn and gorak set upon a player; the icefiend and the tortoise's riders are struck first
+    ['a death spawn', 'rs:death_spawn', 1540, 99],
+    ['a gorak', 'rs:gorak', 4300, 99],
+    ['an icefiend', 'rs:icefiend', 1582, 99, 'Icefiend'],
+    ['a battle tortoise', 'rs:tortoise', 3954, 99, 'Tortoise'],
+    // Section 3f's second table; defence 1, so a spit or a bind lands within the turns watched
+    ['a blamish snail', 'rs:myre_blamish_snail', 1277, 1, 'Myre Blamish Snail'],
+    ['a broodoo victim', 'rs:broodoo_victim:2499', 710, 1, 'Broodoo victim'],
+    ['a giant snail', 'rs:giant_snail', 3724, 1, 'Giant snail'],
 ])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 149 });
-        scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99 } });
+        // Slayer 99: some are slayer monsters a player below their level may not strike (slayer.plugin.ts)
+        scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99, slayer: 99 } });
         await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
         if (strikeFirst) {
@@ -235,10 +248,10 @@ describe.each([
 
 /**
  * An iron dragon, which in 2006 breathed from afar as well as up close (a Tip.It guide of 14 October 2006): it
- * breathes its own fire (81, flying 54) at a player out of its reach.
+ * breathes its own fire (4682 on its own rig, flying 54) at a player out of its reach.
  */
 describe('an iron dragon', () => {
-    const FAR_BREATH = 81;
+    const FAR_BREATH = 4682;
     let scene: Scene;
     let seen: Observation[];
 
@@ -422,5 +435,46 @@ describe.each([
     it('attacks that way, and only that way', () => {
         expect(npcAnimations(seen)).toContain(made);
         expect(npcAnimations(seen)).not.toContain(never);
+    });
+});
+
+/**
+ * NPCs no recording shows attacking, drafted from Jagex's data (research's NPC-ATTACKS.md section 5): struck by a
+ * player, each fights back with one of its drafted attacks, and it lands. These check the drafts are whole and fit
+ * the NPCs; what each borrows is a guess, said in npc-combat-osrs.ts.
+ */
+describe.each([
+    ['the Imp Champion', 'rs:imp_champion', [2954, 2955], 'Imp Champion'],
+    ['the Goblin Champion', 'rs:goblin_champion', [2964], 'Goblin Champion'],
+    ['the Hobgoblin Champion', 'rs:hobgoblin_champion', [2959], 'Hobgoblin Champion'],
+    ['the Ghoul Champion', 'rs:ghoul_champion', [2967, 2968], 'Ghoul Champion'],
+    ['the Lesser Demon Champion', 'rs:lesser_demon_champion', [4680, 4630], 'Lesser Demon Champion'],
+    ['the Skeleton Champion', 'rs:skeleton_champion', [426], 'Skeleton Champion'],
+    ['a zygomite', 'rs:zygomite', [3326], 'Zygomite'],
+    ['the Giant Roc', 'rs:giant_roc', [5024, 5023, 5025], 'Giant Roc'],
+    ['the Sea Troll Queen', 'rs:sea_troll_queen', [3991, 3992], 'Sea Troll Queen'],
+])('%s (drafted)', (_name, key, attacks, name) => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 173 });
+        // Defence and magic 1, so what it throws lands
+        // Slayer 99 for the zygomite, a slayer monster
+        scene.placePlayer({ at: AT, skills: { defence: 1, magic: 1, hitpoints: 99, slayer: 99 } });
+        await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const npc = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
+        await player.click(npc.ref, 'Attack');
+        seen = (await time.advance(30)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('fights with its drafted attacks, and they land', () => {
+        expect(npcAnimations(seen).some(animation => attacks.includes(animation))).toBe(true);
+        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
     });
 });

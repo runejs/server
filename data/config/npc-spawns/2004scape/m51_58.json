@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3264,
+        "spawn_y": 3727,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3267,
+        "spawn_y": 3729,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3272,
+        "spawn_y": 3731,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3274,
+        "spawn_y": 3726,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3280,
+        "spawn_y": 3727,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3310,
+        "spawn_y": 3769,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 3313,
+        "spawn_y": 3769,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

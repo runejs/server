@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3208,
+        "spawn_y": 3032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3217,
+        "spawn_y": 3064,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3223,
+        "spawn_y": 3011,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3223,
+        "spawn_y": 3035,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3224,
+        "spawn_y": 3013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3225,
+        "spawn_y": 3011,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3225,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3226,
+        "spawn_y": 3060,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3228,
+        "spawn_y": 3060,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3238,
+        "spawn_y": 3015,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3250,
+        "spawn_y": 3057,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3251,
+        "spawn_y": 3059,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3258,
+        "spawn_y": 3063,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

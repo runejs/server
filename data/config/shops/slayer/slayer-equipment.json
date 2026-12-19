@@ -1,0 +1,106 @@
+{
+    "rs:slayer_equipment": {
+        "___source": "The Slayer masters' shop: the OSRS wiki's 'Slayer Equipment' stock and amounts (the page has no revision before 2015), less what the 435 cache lacks (the Slayer bell, broad arrowheads and unfinished broad bolts and their packs, the rock thrownhammer, boots of stone) and the unlocks. Jagex's knowledge base of 2007 lists this equipment; the old RuneScape wiki of Nov 2006 has gems at 1 coin. Prices are the items' values (OSRS's shop prices equal them); the gem and ice cooler, of value 0 in the 435 cache, sell at the shop minimum of 1.",
+        "name": "Slayer Equipment",
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.0,
+        "stock": [
+            {
+                "itemKey": "rs:enchanted_gem",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mirror_shield",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:leaf_bladed_spear",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:broad_arrows",
+                "amount": 50000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bag_of_salt",
+                "amount": 5000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rock_hammer",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:face_mask",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ear_muffs",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:nose_peg",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:slayer_staff",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:spiny_helmet",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fishing_explosive:6664",
+                "amount": 5000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ice_cooler",
+                "amount": 5000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:slayer_gloves:6720",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:harpie_bug_lanterns",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:insulated_boots",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fungicide_spray_10",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fungicide",
+                "amount": 5000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:witchwood_icon",
+                "amount": 50,
+                "restock": 100
+            }
+        ]
+    }
+}

@@ -1,0 +1,65 @@
+[
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 3073,
+        "spawn_y": 3961,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 3074,
+        "spawn_y": 3952,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 3075,
+        "spawn_y": 3955,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3076,
+        "spawn_y": 3916,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 3076,
+        "spawn_y": 3961,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 3077,
+        "spawn_y": 3949,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue",
+        "spawn_x": 3079,
+        "spawn_y": 3909,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 3079,
+        "spawn_y": 3957,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 3080,
+        "spawn_y": 3961,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,135 @@
+{
+    "rs:trader_stans_trading_post": {
+        "___source": "Trader Stan's Trading Post, the Trade option on Trader Stan and his crew: OSRS stock and rates (OpenRune's trader_stan_shop: sells at 250%, buys at 15%), marked OSRS; its packs, newcomer map, security book and bronze cannonballs are later than 2006 and left out. Items matched by id.",
+        "name": "Trader Stan's Trading Post",
+        "shop_sell_rate": 2.5,
+        "shop_buy_rate": 0.15,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 2,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pineapple",
+                "amount": 15,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:banana",
+                "amount": 15,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:orange",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket_of_slime",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:glassblowing_pipe",
+                "amount": 15,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket_of_sand",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:soda_ash",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:lobster_pot",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fishing_rod",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:swamp_paste",
+                "amount": 30,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tyras_helm",
+                "amount": 25,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:raw_rabbit",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:eye_patch",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    }
+}

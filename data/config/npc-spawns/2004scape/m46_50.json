@@ -1,0 +1,109 @@
+[
+    {
+        "npc": "rs:rommik",
+        "spawn_x": 2946,
+        "spawn_y": 3205,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2995,
+        "spawn_y": 3209,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2996,
+        "spawn_y": 3201,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2997,
+        "spawn_y": 3216,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2998,
+        "spawn_y": 3205,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2999,
+        "spawn_y": 3208,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2999,
+        "spawn_y": 3211,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3001,
+        "spawn_y": 3202,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3002,
+        "spawn_y": 3206,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3002,
+        "spawn_y": 3210,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3003,
+        "spawn_y": 3205,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3004,
+        "spawn_y": 3201,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3004,
+        "spawn_y": 3209,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 2967,
+        "spawn_y": 3210,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman",
+        "spawn_x": 2967,
+        "spawn_y": 3213,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

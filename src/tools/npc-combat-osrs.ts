@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
 import { type Definition, read2004scapeNpcs, readPack, walk } from './npc-combat-import';
+import { OSRS_NAMES } from './slayer-levels';
 
 /**
  * `npm run npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt>
@@ -134,6 +135,9 @@ const humanDefaults = (seqs: Map<string, number>, sounds: Map<string, number>) =
  */
 interface CapturedAttack {
     style: 'melee' | 'ranged' | 'magic';
+    // The wiki's max hit labelled with this style, where it labels the attack otherwise (a zygomite's spores, a magic
+    // attack its "magical ranged", have their max as "(Ranged)")
+    max_from?: 'melee' | 'ranged' | 'magic';
     attack_type: 'stab' | 'slash' | 'crush' | 'ranged' | 'magic';
     animation: number;
     weight?: number;
@@ -161,6 +165,10 @@ interface CapturedNpc {
     attacks: CapturedAttack[];
     defend?: number;
     death?: number;
+    // Its own sounds, recorded or named by Jagex, over any it borrows
+    sounds?: { attack?: number; defend?: number; death?: number };
+    // Used though the wiki gives it melee only: an NPC no other borrows its looks from (the Barrows brothers)
+    always?: boolean;
 }
 
 // A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
@@ -176,6 +184,25 @@ const melee = (attack_type: 'stab' | 'slash' | 'crush' | 'magic', animation: num
  * The NPCs whose ranged or magic attacks the recordings show (research/NPC-ATTACKS.md, sections 2 and 3), by name.
  * Weights where an NPC has several are not in the recordings: equal, unless noted.
  */
+// Blamish snails: all three colours spit alike (the recording has all three)
+const BLAMISH_SNAIL: CapturedNpc = {
+    attacks: [
+        {
+            style: 'ranged',
+            attack_type: 'ranged',
+            animation: 1277,
+            attack_range: 7,
+            projectile: {
+                travel: 109,
+                profile: { start_height: 8, end_height: 31, delay: 20, slope: 10, length: 26, offset: 56, step: 10 },
+            },
+        },
+    ],
+    defend: 1278,
+    death: 1279,
+    sounds: { attack: 790 },
+};
+
 const CAPTURED: Record<string, CapturedNpc> = {
     // cap3276: fireballs 448 three ticks after 2656 (the 90 cycles of that wait are the delay), 2+8 per tile; launch
     // 447 on Jad; 157 on the player. The rock (2652): 451 on the player three ticks after, the hit five (34 of 34);
@@ -480,6 +507,285 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // r233 (about 135 attacks): bite 2985, tail 2986, and the iceball 2989 whose impact 502 lands at once (its
     // projectile carries an end before its start, so its flight is never drawn); 6 ticks for every style. Its icy
     // breath (2988) is left out: it wants the elemental shield's rules, which are not built
+    // Section 3f's second table (all ids ours). Blamish snails (r231, 366 spits): 1277 every 6 ticks, spitting the
+    // curse graphic (109; 32 -> 124, so 8 -> 31 here; start 20, angle 10, progress 56, 46 + 10 a tile), sound 790
+    'myre blamish snail': BLAMISH_SNAIL,
+    'ochre blamish snail': BLAMISH_SNAIL,
+    'bark blamish snail': BLAMISH_SNAIL,
+    // Broodoo victims (35 casts): Entangle's cast (710) with its glow (177 at 92), the bind's flight (178; 180 -> 0, so
+    // 45 -> 0; start 75, angle 16, progress 64, 46 + 10 a tile) and impact (181 at 124), sound 151, hit 1266. Which of
+    // the three drains what (OSRS's broodoo colours) is not written
+    'broodoo victim': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 710,
+                attack_range: 8,
+                projectile: {
+                    launch: 177,
+                    travel: 178,
+                    profile: { start_height: 45, end_height: 0, delay: 75, slope: 16, length: -29, offset: 64, step: 10 },
+                },
+                impact: 181,
+                impact_height: 124,
+            },
+        ],
+        sounds: { attack: 151, defend: 1266 },
+    },
+    // Giant snails: their spit (3724; 628 at 64 -> 64, so 16; start 30, angle 12, progress 75, 20 + 5 a tile; impact
+    // 629 at 64), sounds 790/789. Their melee 3723 is recorded too, but the wiki gives them ranged only and how often
+    // they bite is not known, so it is not written
+    'giant snail': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 3724,
+                attack_range: 7,
+                projectile: {
+                    travel: 628,
+                    profile: { start_height: 16, end_height: 16, delay: 30, slope: 12, length: -10, offset: 75, step: 5 },
+                },
+                impact: 629,
+                impact_height: 64,
+            },
+        ],
+        defend: 3726,
+        death: 3727,
+        sounds: { attack: 790, defend: 789 },
+    },
+    // Research's SLAYER-2006.md section 4 (105 attacks recorded; our 2006 cache spells it "specter"): the goo is its
+    // one attack, used whether the player wears a nose peg or not. 1507 with 334 on itself at 500, the goo flying (335;
+    // 244 -> 160, a projectile's quarter so 61 -> 40; start 32, angle 5, progress 0; 36 + 10 a tile, at least 56) and
+    // landing on the player (336 at 320; a graphic's height is the same in both). Without a peg its drain and its hit
+    // through prayers are slayer.plugin.ts's
+    'aberrant specter': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 1507,
+                attack_range: 8,
+                projectile: {
+                    launch: 334,
+                    travel: 335,
+                    profile: { start_height: 61, end_height: 40, delay: 32, slope: 5, length: 4, offset: 0, step: 10, launch_height: 500 },
+                },
+                impact: 336,
+                impact_height: 320,
+            },
+        ],
+        defend: 1509,
+        death: 1508,
+        sounds: { attack: 272, defend: 275, death: 274 },
+    },
+    // Research's SLAYER-2006.md: the wall beast once out of its hole (1827), its claw 1802, defend 1803, death 1804, the
+    // swipe 897; the hole and its grab (1806 start, 1805 foiled by the spiny helmet, 1800/1801 appear and go) are
+    // wall-beast.plugin.ts's. The wiki gives it melee only, and no NPC has its look to borrow
+    'wall beast': { attacks: [melee('crush', 1802)], defend: 1803, death: 1804, sounds: { attack: 897 }, always: true },
+    // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
+    // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
+    // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile
+    // timing is known for any of them); weights where an NPC has two ways are equal (a guess) unless said
+    'imp champion': {
+        attacks: [
+            melee('stab', 2954),
+            { style: 'ranged', attack_type: 'ranged', animation: 2955, attack_range: 7, projectile: { launch: 493, travel: 494 } },
+        ],
+        // The imp's block and death: on the champion's frame group (426), so they fit
+        defend: 170,
+        death: 172,
+    },
+    // Its glow on itself and the drain's impact on the target, nothing flying; the wiki's prayer drain is not written
+    // (by how much is not known)
+    'goblin champion': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2964,
+                attack_range: 7,
+                projectile: { launch: 488 },
+                impact: 489,
+            },
+        ],
+        // The goblin's block and death, on the champion's frame group (421)
+        defend: 312,
+        death: 313,
+        sounds: { attack: 470 },
+    },
+    'hobgoblin champion': {
+        attacks: [{ style: 'ranged', attack_type: 'ranged', animation: 2959, attack_range: 7, projectile: { launch: 490, travel: 491 } }],
+        // The hobgoblin's block and death, on the champion's frame group (425)
+        defend: 165,
+        death: 167,
+        sounds: { defend: 473 },
+    },
+    // Its club fits our model probably, not provably (its stand is the plain ghoul's); it keeps its distance if the
+    // player keeps theirs, as its farthest reach is its throw
+    'ghoul champion': {
+        attacks: [
+            melee('crush', 2967),
+            { style: 'ranged', attack_type: 'ranged', animation: 2968, attack_range: 7, projectile: { launch: 495, travel: 496 } },
+        ],
+        // The only block and death on its attacks' frame group (223) are the zombie champion's: a probable fit
+        defend: 2926,
+        death: 2925,
+        sounds: { attack: 441 },
+    },
+    // Remodelled before our build (29 Aug 2006): the updated demon's sequences, not the champions_lesserdemon_* made for
+    // the old model. GUESS: the fireball flies as Ahrim's Fire Wave does
+    'lesser demon champion': {
+        attacks: [
+            melee('slash', 4680),
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 4630,
+                attack_range: 7,
+                projectile: {
+                    launch: 497,
+                    travel: 498,
+                    profile: { start_height: 43, end_height: 31, delay: 51, slope: 16, length: -5, offset: 64, step: 10 },
+                },
+            },
+        ],
+        defend: 4676,
+        death: 4677,
+        sounds: { attack: 396, defend: 402, death: 401 },
+    },
+    // GUESS, all of it: no champion sequence exists for our model (a human archer), so a human bow shot (426) and a
+    // bronze arrow (10), with a human's block and death
+    'skeleton champion': {
+        attacks: [{ style: 'ranged', attack_type: 'ranged', animation: 426, attack_range: 7, projectile: { travel: 10 } }],
+        defend: 425,
+        death: 836,
+    },
+    // Mostly the headbutt, sometimes spores (GUESS: three to one, from the wiki's "occasionally"). GUESS: the spores
+    // (576) are a graphic on the target, as the player's fungicide spray's model is, not a projectile. Its emerging from
+    // the fungus (3330 with 577/578) is not written; both sizes take the adult's sounds
+    zygomite: {
+        attacks: [
+            melee('magic', 3326, 3),
+            { style: 'magic', attack_type: 'magic', animation: 3326, attack_range: 1, weight: 1, impact: 576, max_from: 'ranged' },
+        ],
+        defend: 3325,
+        death: 3327,
+        sounds: { attack: 1968, defend: 1970, death: 1969 },
+    },
+    // Peck, wing buffet and rock (GUESS: equally). Not written: the buffet's knockback and stun, and the rock's being
+    // dodged (it is aimed at a tile in OSRS; here at the player). GUESS: the rock flies as a thrown weapon does
+    'giant roc': {
+        attacks: [
+            melee('crush', 5024),
+            melee('crush', 5023),
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 5025,
+                attack_range: 7,
+                projectile: { launch: 857, travel: 856 },
+                impact: 855,
+            },
+        ],
+        defend: 5026,
+        death: 5027,
+        sounds: { attack: 3195, defend: 3194, death: 3192 },
+    },
+    // Her spell "more often" than her blow (GUESS: two to one). No graphics of hers exist and the wiki likens the spell
+    // to Water Wave, so GUESS: Water Wave's (161 cast, 162 flight, 163 impact), flying as Dagannoth Prime's 162 does.
+    // The prayer she drains from one who stands off with a protection prayer on is not written
+    'sea troll queen': {
+        attacks: [
+            melee('crush', 3991),
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3992,
+                attack_range: 8,
+                weight: 2,
+                projectile: {
+                    launch: 161,
+                    travel: 162,
+                    profile: { start_height: 55, end_height: 25, delay: 10, slope: 20, length: 31, offset: 50, step: 5 },
+                },
+                impact: 163,
+            },
+        ],
+        defend: 3990,
+        death: 3993,
+        sounds: { attack: 857, defend: 859, death: 858 },
+    },
+    // The Barrows brothers' melee (research/BARROWS-SETS.md: r234 and r227 recordings, ids ours): one attack each, its
+    // style the wiki's; every brother is struck with 1339 and dies with 1338 (wight_hit, wight_death). Their effects
+    // (Dharok's rising damage, Verac through prayer, Guthan's heal, Torag's drain) are barrows-sets.plugin.ts's
+    'dharok the wretched': {
+        attacks: [melee('slash', 2067)],
+        defend: 424,
+        death: 836,
+        sounds: { attack: 1319, defend: 1339, death: 1338 },
+        always: true,
+    },
+    // Recorded with the spear stab 2080 though the wiki gives his style as crush
+    'guthan the infested': {
+        attacks: [melee('crush', 2080)],
+        defend: 430,
+        death: 836,
+        sounds: { attack: 1325, defend: 1339, death: 1338 },
+        always: true,
+    },
+    // 2062, which Jagex named barrow_guthan_crush, is the flail Verac swings
+    'verac the defiled': {
+        attacks: [melee('stab', 2062)],
+        defend: 2063,
+        death: 836,
+        sounds: { attack: 1333, defend: 1339, death: 1338 },
+        always: true,
+    },
+    // His hammers (2068), not the human punch a fallback gave him
+    'torag the corrupted': {
+        attacks: [melee('crush', 2068)],
+        defend: 424,
+        death: 836,
+        sounds: { attack: 1330, defend: 1339, death: 1338 },
+        always: true,
+    },
+    // Section 3f, every transcript scanned (r224-r238): melee from beside the player, nothing flying, every 4 ticks.
+    // The death spawn's and the gorak's "100% prayer penetration" (protection prayers do not stop them) is not written
+    'death spawn': { attacks: [melee('slash', 1540)], defend: 1542, death: 1541 },
+    // The icefiend fights with the pyrefiend's sequences, a magical melee; its own sound 531
+    icefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580, sounds: { attack: 531 } },
+    gorak: { attacks: [melee('crush', 4300)], defend: 4301, death: 4302, sounds: { attack: 2867 } },
+    // The battle tortoise's riders (r238, a few samples each, so one point each for the flight): the gnome archer's
+    // bronze arrow (10; 180 -> 100, so 45 -> 25 here; start 2, angle 10, progress 3; 50 at seven tiles, fitted to 5 a
+    // tile) and the mage's iceball (500; 190 -> 100; start 0, angle 10, progress 10; 75 at five tiles). Which of the
+    // tortoise's own sequences (3957-3960) is its crush is not known, so its bite is not written; the riders equally
+    tortoise: {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 3954,
+                attack_range: 7,
+                projectile: {
+                    travel: 10,
+                    profile: { start_height: 45, end_height: 25, delay: 2, slope: 10, length: 13, offset: 3, step: 5 },
+                },
+            },
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3956,
+                attack_range: 7,
+                projectile: {
+                    travel: 500,
+                    profile: { start_height: 47, end_height: 25, delay: 0, slope: 10, length: 50, offset: 10, step: 5 },
+                },
+            },
+        ],
+        defend: 3961,
+    },
     // r231 (175 attacks, NPC-ATTACKS.md section 3e): 1557 every 4 ticks, nothing flying and no graphic: the wiki's
     // "ranged melee", a ranged blow from beside the target that lands as a swing does. The wiki's 16 without a facemask
     // is not written (no rule raises an NPC's max hit for what its target wears): it hits up to the wiki's 8
@@ -573,7 +879,7 @@ const maxHitFor = (row: MonsterRow, style: 'melee' | 'ranged' | 'magic'): number
     }));
     const named = hits.find(hit => hit.style === style || (style === 'melee' && ['stab', 'slash', 'crush'].includes(hit.style)));
     // Else the one the wiki gives no condition (a dust devil's 8, beside its 16 without a facemask)
-    const value = named?.value ?? hits.find(hit => hit.style === '')?.value;
+    const value = named?.value ?? hits.find(hit => hit.style === '' || hit.style === 'normal')?.value;
     return value !== undefined && Number.isFinite(value) ? value : undefined;
 };
 
@@ -736,7 +1042,9 @@ export const importOsrsCombat = (
         if (id === undefined || definitions.has(id)) {
             return null;
         }
-        const rows = (byName.get((cache.name ?? '').toLowerCase()) ?? []).filter(row => row.combat_level === cache.combat_level);
+        // By OSRS's spelling where our 2006 cache spells the name otherwise
+        const ourName = (cache.name ?? '').toLowerCase();
+        const rows = (byName.get(OSRS_NAMES[ourName] ?? ourName) ?? []).filter(row => row.combat_level === cache.combat_level);
         if (rows.length === 0) {
             report.unmatched.push(`${key} (${cache.name} ${cache.combat_level})`);
             return null;
@@ -750,7 +1058,8 @@ export const importOsrsCombat = (
         const meleeStyles = styles.filter(style => MELEE[style]);
         // The recordings' attacks, for an NPC the wiki gives a ranged or magic style (a name's melee kinds, the
         // Dagannoths that only bite, go the melee way)
-        const captured = meleeStyles.length !== styles.length ? CAPTURED[(cache.name ?? '').toLowerCase()] : undefined;
+        const named = CAPTURED[(cache.name ?? '').toLowerCase()];
+        const captured = meleeStyles.length !== styles.length || named?.always ? named : undefined;
         if (!captured && (meleeStyles.length === 0 || meleeStyles.length !== styles.length)) {
             report.notMelee.push(`${key} (${cache.name} ${cache.combat_level}: ${styles.join('/') || 'no style'})`);
             return null;
@@ -813,13 +1122,23 @@ export const importOsrsCombat = (
                 attacks: captured?.attacks.map(({ style, weight, ...attack }) =>
                     // The wiki's max hit for its style, over a spell's own where it gives one (a low dark wizard's
                     // Water Strike hits up to 2)
-                    prune({ type: style, ...attack, weight: weight ?? 1, max_hit: maxHitFor(row, style) }),
+                    prune({
+                        type: style,
+                        ...attack,
+                        max_from: undefined,
+                        weight: weight ?? 1,
+                        max_hit: maxHitFor(row, attack.max_from ?? style),
+                    }),
                 ),
                 aggressive: aggressive ? true : undefined,
                 aggression_radius: aggressive ? 1 : undefined,
                 demon: attributes.includes('demon') ? true : undefined,
                 undead: attributes.includes('undead') ? true : undefined,
-                sounds: Object.keys(looks.sounds).length ? looks.sounds : undefined,
+                sounds: captured?.sounds
+                    ? { ...looks.sounds, ...captured.sounds }
+                    : Object.keys(looks.sounds).length
+                      ? looks.sounds
+                      : undefined,
             }),
         });
     };

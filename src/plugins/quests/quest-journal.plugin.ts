@@ -1,9 +1,9 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { widgets } from '@engine/config/config-handler';
-import type { QuestKey } from '@engine/config/quest-config';
+import { questProgressOf } from '@engine/action/hook/hook-filters';
 import { questMap } from '@engine/plugins/loader';
 import { wrapText } from '@engine/util/strings';
-import type { Quest } from '@engine/world/actor/player/quest';
+import { type Quest, journalEntryFor } from '@engine/world/actor/player/quest';
 
 /**
  * The width of the journal's text lines (widget 275's line children), which is what the client clips to. Wrapping
@@ -17,30 +17,7 @@ export const handler: buttonActionHandler = async ({ player, buttonId }) => {
         return;
     }
 
-    const [playerQuest] = player.quests.filter(playerQuest => playerQuest.questId === quest.id);
-
-    let playerStage: QuestKey = 0;
-    if (playerQuest && playerQuest.progress !== undefined) {
-        playerStage = playerQuest.progress;
-    }
-
-    const journalHandler = quest.journalHandler[playerStage];
-    if (journalHandler === undefined) {
-        const questJournalStages = Object.keys(quest.journalHandler);
-        let journalEntry;
-        for (const stage of questJournalStages) {
-            const stageNum = parseInt(stage, 10);
-            if (isNaN(stageNum) || playerStage === 'complete') {
-                continue;
-            }
-
-            if (stageNum <= playerStage) {
-                journalEntry = stage;
-            } else {
-                break;
-            }
-        }
-    }
+    const journalHandler = journalEntryFor(quest.journalHandler, questProgressOf(player, quest.id));
 
     const color = 128;
     let text: string = '';

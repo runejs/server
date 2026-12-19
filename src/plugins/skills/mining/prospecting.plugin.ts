@@ -21,7 +21,7 @@ const action: objectInteractionActionHandler = async details => {
 
     player.sendMessage('You examine the rock for ores.');
     player.face(details.position);
-    player.playSound(soundIds.oreEmpty, 7, 0);
+    player.playSound(soundIds.oreEmpty);
     await player.delayManager.applyDelay(PROSPECT_TICKS);
 
     const oreName = oreItem.name.toLowerCase().replace(' ore', '');

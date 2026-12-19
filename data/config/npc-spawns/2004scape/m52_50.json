@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:dalal",
+        "spawn_x": 3329,
+        "spawn_y": 3233,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ima",
+        "spawn_x": 3329,
+        "spawn_y": 3234,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jadid",
+        "spawn_x": 3359,
+        "spawn_y": 3222,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sabeil",
+        "spawn_x": 3360,
+        "spawn_y": 3242,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jeed",
+        "spawn_x": 3361,
+        "spawn_y": 3242,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afrah",
+        "spawn_x": 3385,
+        "spawn_y": 3204,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

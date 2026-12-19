@@ -2854,7 +2854,7 @@
             "ranged": -42
         },
         "animations": {
-            "attack": 422,
+            "attack": 8,
             "defend": 8,
             "death": 9
         },
@@ -2901,7 +2901,7 @@
             "ranged": -42
         },
         "animations": {
-            "attack": 422,
+            "attack": 8,
             "defend": 8,
             "death": 9
         },
@@ -2950,7 +2950,7 @@
             "ranged": -42
         },
         "animations": {
-            "attack": 422,
+            "attack": 8,
             "defend": 8,
             "death": 9
         },
@@ -5268,9 +5268,9 @@
             "ranged": 8
         },
         "animations": {
-            "attack": 30,
-            "defend": 31,
-            "death": 36
+            "attack": 4915,
+            "defend": 4916,
+            "death": 4917
         },
         "combat": {
             "type": "melee",
@@ -5323,9 +5323,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 30,
-            "defend": 31,
-            "death": 36
+            "attack": 4915,
+            "defend": 4916,
+            "death": 4917
         },
         "combat": {
             "type": "melee",
@@ -5950,9 +5950,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 138,
-            "defend": 139,
-            "death": 141
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
         },
         "combat": {
             "type": "melee",
@@ -6006,9 +6006,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 138,
-            "defend": 139,
-            "death": 141
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
         },
         "combat": {
             "type": "melee",
@@ -7317,9 +7317,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 41,
-            "defend": 42,
-            "death": 44
+            "attack": 4925,
+            "defend": 4927,
+            "death": 4929
         },
         "combat": {
             "type": "melee",
@@ -7377,9 +7377,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 41,
-            "defend": 42,
-            "death": 44
+            "attack": 4925,
+            "defend": 4927,
+            "death": 4929
         },
         "combat": {
             "type": "melee",
@@ -7491,9 +7491,9 @@
             "crush": 2
         },
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4666,
+            "defend": 4664,
+            "death": 4668
         },
         "combat": {
             "type": "melee",
@@ -7669,9 +7669,9 @@
             "crush": 2
         },
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4672,
+            "defend": 4671,
+            "death": 4673
         },
         "combat": {
             "type": "melee",
@@ -7870,9 +7870,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4658,
+            "defend": 4657,
+            "death": 4659
         },
         "combat": {
             "type": "melee",
@@ -8659,9 +8659,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4652,
+            "defend": 4651,
+            "death": 4653
         },
         "combat": {
             "type": "melee",
@@ -16146,9 +16146,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 138,
-            "defend": 139,
-            "death": 141
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
         },
         "combat": {
             "type": "melee",
@@ -24739,9 +24739,9 @@
             "ranged": 5
         },
         "animations": {
-            "attack": 260,
-            "defend": 261,
-            "death": 263
+            "attack": 422,
+            "defend": 424,
+            "death": 836
         },
         "combat": {
             "type": "melee",

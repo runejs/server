@@ -17,7 +17,7 @@
             "colours": [[25238, 38852], [8741, 38852], [6798, 10508], [4550, 6806]]
         }
     },
-    "rs:blue_moon_inn_bartender": {
+    "rs:rusty_anchor_bartender": {
         "cache": {
             "name": "Bartender",
             "models": [217, 305, 151, 176, 259, 246],

@@ -1,0 +1,368 @@
+[
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3200,
+        "spawn_y": 3238,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3202,
+        "spawn_y": 3253,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3203,
+        "spawn_y": 3239,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3205,
+        "spawn_y": 3203,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3205,
+        "spawn_y": 3204,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3205,
+        "spawn_y": 3209,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3206,
+        "spawn_y": 3202,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3206,
+        "spawn_y": 3204,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3206,
+        "spawn_y": 3209,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3206,
+        "spawn_y": 3252,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3207,
+        "spawn_y": 3202,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3207,
+        "spawn_y": 3203,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3207,
+        "spawn_y": 3227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman",
+        "spawn_x": 3217,
+        "spawn_y": 3205,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3217,
+        "spawn_y": 3226,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 3217,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 3221,
+        "spawn_y": 3219,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3222,
+        "spawn_y": 3215,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:0",
+        "spawn_x": 3223,
+        "spawn_y": 3240,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 3224,
+        "spawn_y": 3262,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3229,
+        "spawn_y": 3223,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3229,
+        "spawn_y": 3239,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3231,
+        "spawn_y": 3207,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:6",
+        "spawn_x": 3231,
+        "spawn_y": 3240,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3232,
+        "spawn_y": 3229,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:155",
+        "spawn_x": 3233,
+        "spawn_y": 3216,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman",
+        "spawn_x": 3235,
+        "spawn_y": 3206,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:0",
+        "spawn_x": 3235,
+        "spawn_y": 3219,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3235,
+        "spawn_y": 3259,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3236,
+        "spawn_y": 3222,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck:45",
+        "spawn_x": 3238,
+        "spawn_y": 3238,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3238,
+        "spawn_y": 3244,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck:45",
+        "spawn_x": 3238,
+        "spawn_y": 3246,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:329",
+        "spawn_x": 3238,
+        "spawn_y": 3252,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:329",
+        "spawn_x": 3238,
+        "spawn_y": 3252,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck:45",
+        "spawn_x": 3239,
+        "spawn_y": 3235,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3241,
+        "spawn_y": 3230,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3241,
+        "spawn_y": 3234,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3243,
+        "spawn_y": 3228,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:father_aereck",
+        "spawn_x": 3244,
+        "spawn_y": 3206,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:6",
+        "spawn_x": 3244,
+        "spawn_y": 3211,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3244,
+        "spawn_y": 3236,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3246,
+        "spawn_y": 3232,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3247,
+        "spawn_y": 3221,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3248,
+        "spawn_y": 3220,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:155",
+        "spawn_x": 3254,
+        "spawn_y": 3230,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 3254,
+        "spawn_y": 3258,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 3258,
+        "spawn_y": 3260,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duck",
+        "spawn_x": 3259,
+        "spawn_y": 3212,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 3261,
+        "spawn_y": 3259,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3206,
+        "spawn_y": 3219,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duke_horacio",
+        "spawn_x": 3212,
+        "spawn_y": 3220,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:jaraah",
+        "spawn_x": 3358,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:a_abla",
+        "spawn_x": 3362,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sabreen",
+        "spawn_x": 3368,
+        "spawn_y": 3278,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zahwa",
+        "spawn_x": 3372,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hamid",
+        "spawn_x": 3375,
+        "spawn_y": 3285,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fadli",
+        "spawn_x": 3383,
+        "spawn_y": 3269,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    }
+]

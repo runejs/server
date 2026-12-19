@@ -1,0 +1,920 @@
+[
+    {
+        "npc": "rs:tracker_gnome_3",
+        "spawn_x": 2496,
+        "spawn_y": 3235,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome:138",
+        "spawn_x": 2500,
+        "spawn_y": 3226,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2502,
+        "spawn_y": 3243,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tracker_gnome_1",
+        "spawn_x": 2502,
+        "spawn_y": 3261,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2506,
+        "spawn_y": 3229,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2507,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2507,
+        "spawn_y": 3211,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2508,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2509,
+        "spawn_y": 3241,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_commander",
+        "spawn_x": 2509,
+        "spawn_y": 3254,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2510,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2511,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2511,
+        "spawn_y": 3241,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2512,
+        "spawn_y": 3233,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2512,
+        "spawn_y": 3246,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2513,
+        "spawn_y": 3216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2514,
+        "spawn_y": 3235,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2515,
+        "spawn_y": 3216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2515,
+        "spawn_y": 3230,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2516,
+        "spawn_y": 3236,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2516,
+        "spawn_y": 3246,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2517,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2517,
+        "spawn_y": 3242,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2518,
+        "spawn_y": 3217,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2518,
+        "spawn_y": 3248,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2518,
+        "spawn_y": 3255,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2519,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2519,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2519,
+        "spawn_y": 3243,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2519,
+        "spawn_y": 3248,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2520,
+        "spawn_y": 3218,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2520,
+        "spawn_y": 3232,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2520,
+        "spawn_y": 3242,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2521,
+        "spawn_y": 3218,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2522,
+        "spawn_y": 3215,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2522,
+        "spawn_y": 3234,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2522,
+        "spawn_y": 3238,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:commander_montai",
+        "spawn_x": 2523,
+        "spawn_y": 3211,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2524,
+        "spawn_y": 3214,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome:138",
+        "spawn_x": 2524,
+        "spawn_y": 3234,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tracker_gnome_2",
+        "spawn_x": 2524,
+        "spawn_y": 3257,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2525,
+        "spawn_y": 3204,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2525,
+        "spawn_y": 3221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2526,
+        "spawn_y": 3218,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2526,
+        "spawn_y": 3226,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2527,
+        "spawn_y": 3203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2527,
+        "spawn_y": 3239,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2528,
+        "spawn_y": 3237,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2528,
+        "spawn_y": 3239,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2528,
+        "spawn_y": 3248,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2529,
+        "spawn_y": 3217,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2529,
+        "spawn_y": 3220,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2529,
+        "spawn_y": 3225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2529,
+        "spawn_y": 3227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2529,
+        "spawn_y": 3235,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2529,
+        "spawn_y": 3236,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2529,
+        "spawn_y": 3237,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2529,
+        "spawn_y": 3239,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2529,
+        "spawn_y": 3252,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome:138",
+        "spawn_x": 2530,
+        "spawn_y": 3217,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2530,
+        "spawn_y": 3226,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2530,
+        "spawn_y": 3227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2530,
+        "spawn_y": 3235,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2530,
+        "spawn_y": 3243,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2531,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2531,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2531,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2531,
+        "spawn_y": 3227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2531,
+        "spawn_y": 3235,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2532,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2532,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2532,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome:138",
+        "spawn_x": 2532,
+        "spawn_y": 3217,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2532,
+        "spawn_y": 3220,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2532,
+        "spawn_y": 3225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2532,
+        "spawn_y": 3226,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2532,
+        "spawn_y": 3227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2532,
+        "spawn_y": 3244,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2533,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2533,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2533,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2533,
+        "spawn_y": 3226,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2534,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2534,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2534,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome:138",
+        "spawn_x": 2534,
+        "spawn_y": 3217,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2534,
+        "spawn_y": 3220,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2534,
+        "spawn_y": 3238,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2535,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2536,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2536,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2536,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2536,
+        "spawn_y": 3215,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2536,
+        "spawn_y": 3218,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2536,
+        "spawn_y": 3234,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2536,
+        "spawn_y": 3248,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2537,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2537,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2537,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome:138",
+        "spawn_x": 2537,
+        "spawn_y": 3236,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2537,
+        "spawn_y": 3241,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2537,
+        "spawn_y": 3249,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2538,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2538,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2538,
+        "spawn_y": 3241,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2539,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2539,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2539,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2539,
+        "spawn_y": 3243,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2540,
+        "spawn_y": 3219,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2540,
+        "spawn_y": 3224,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2541,
+        "spawn_y": 3243,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2542,
+        "spawn_y": 3222,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2543,
+        "spawn_y": 3217,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper",
+        "spawn_x": 2543,
+        "spawn_y": 3246,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2544,
+        "spawn_y": 3225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_trooper:476",
+        "spawn_x": 2544,
+        "spawn_y": 3247,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2545,
+        "spawn_y": 3228,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2546,
+        "spawn_y": 3211,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2547,
+        "spawn_y": 3221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2548,
+        "spawn_y": 3227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2550,
+        "spawn_y": 3228,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2551,
+        "spawn_y": 3222,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2551,
+        "spawn_y": 3230,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2552,
+        "spawn_y": 3232,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2553,
+        "spawn_y": 3220,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2553,
+        "spawn_y": 3224,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2554,
+        "spawn_y": 3233,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2555,
+        "spawn_y": 3225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2556,
+        "spawn_y": 3226,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_commander",
+        "spawn_x": 2503,
+        "spawn_y": 3255,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    }
+]

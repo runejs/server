@@ -32,6 +32,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 10917], [6585, 8879], [35047, 4930], [35047, 7997], [119, 4930], [37444, 4663]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 0,
+            "strength": 0,
+            "defence": 26,
+            "ranged": 1,
+            "magic": 60
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 20,
+            "slash": 20,
+            "crush": 20,
+            "magic": 0
+        },
+        "animations": {},
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 710,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 177,
+                        "travel": 178,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 0,
+                            "delay": 75,
+                            "slope": 16,
+                            "length": -29,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "impact": 181,
+                    "impact_height": 124,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 151,
+                "defend": 1266
+            }
         }
     },
     "rs:broodoo_victim:2502": {
@@ -66,6 +123,63 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 64], [43072, 64]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 0,
+            "strength": 0,
+            "defence": 26,
+            "ranged": 1,
+            "magic": 60
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 20,
+            "slash": 20,
+            "crush": 20,
+            "magic": 0
+        },
+        "animations": {},
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 710,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 177,
+                        "travel": 178,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 0,
+                            "delay": 75,
+                            "slope": 16,
+                            "length": -29,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "impact": 181,
+                    "impact_height": 124,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 151,
+                "defend": 1266
+            }
         }
     },
     "rs:unnamed_2504": {
@@ -4042,9 +4156,9 @@
             "ranged": -42
         },
         "animations": {
-            "attack": 240,
-            "defend": 241,
-            "death": 243
+            "attack": 2705,
+            "defend": 2706,
+            "death": 2707
         },
         "combat": {
             "type": "melee",
@@ -7080,9 +7194,9 @@
             "ranged": 4
         },
         "animations": {
-            "attack": 260,
-            "defend": 261,
-            "death": 263
+            "attack": 422,
+            "defend": 424,
+            "death": 836
         },
         "combat": {
             "type": "melee",
@@ -7275,9 +7389,9 @@
             "ranged": 4
         },
         "animations": {
-            "attack": 260,
-            "defend": 261,
-            "death": 263
+            "attack": 422,
+            "defend": 424,
+            "death": 836
         },
         "combat": {
             "type": "melee",

@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:frincos",
+        "spawn_x": 2808,
+        "spawn_y": 3342,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 2809,
+        "spawn_y": 3376,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

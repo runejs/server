@@ -1,0 +1,106 @@
+[
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2149,
+        "spawn_y": 4646,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2150,
+        "spawn_y": 4648,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2153,
+        "spawn_y": 4646,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2153,
+        "spawn_y": 4649,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2156,
+        "spawn_y": 4646,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2157,
+        "spawn_y": 4649,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2159,
+        "spawn_y": 4635,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2159,
+        "spawn_y": 4642,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2159,
+        "spawn_y": 4646,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2159,
+        "spawn_y": 4650,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2160,
+        "spawn_y": 4662,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2163,
+        "spawn_y": 4653,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2163,
+        "spawn_y": 4660,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

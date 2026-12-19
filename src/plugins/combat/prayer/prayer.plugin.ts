@@ -1,6 +1,6 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
-import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
+import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
 import type { playerDeathActionHandler } from '@engine/action/pipe/player-death.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -64,11 +64,12 @@ const accuracy: combatModifierActionHandler = ({ attacker, defender, combatType,
  */
 const PROTECTION_AGAINST_PLAYERS = 0.6;
 
-const maxHit: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
+const maxHit: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers, throughDefence }) => {
     if (isPlayer(attacker) && combatType === 'melee') {
         multipliers.push(prayerMultiplier(attacker, 'strength'));
     }
-    if (isPlayer(attacker) && isPlayer(defender) && protectsFrom(defender, combatType)) {
+    // A blow through defence (Verac's) is not lessened by a protection prayer either
+    if (isPlayer(attacker) && isPlayer(defender) && protectsFrom(defender, combatType) && !throughDefence) {
         multipliers.push(PROTECTION_AGAINST_PLAYERS);
     }
 };

@@ -963,6 +963,62 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4626, 10460], [4550, 10460], [25238, 10401], [908, 5272], [933, 10446]]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 60,
+            "strength": 80,
+            "defence": 60,
+            "ranged": 60,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2926,
+            "death": 2925
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2967,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 9
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2968,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 495,
+                        "travel": 496
+                    },
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 441
+            }
         }
     },
     "rs:goblin_champion": {
@@ -976,6 +1032,52 @@
                 "walk": 1738
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 32,
+            "attack": 1,
+            "strength": 1,
+            "defence": 14,
+            "ranged": 1,
+            "magic": 26
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 312,
+            "death": 313
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2964,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 488
+                    },
+                    "impact": 489,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "sounds": {
+                "attack": 470
+            }
         }
     },
     "rs:hobgoblin_champion": {
@@ -991,6 +1093,54 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 160,
             "scale_y": 160
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 58,
+            "attack": 44,
+            "strength": 48,
+            "defence": 48,
+            "ranged": 44,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 165,
+            "death": 167
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2959,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 490,
+                        "travel": 491
+                    },
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "defend": 473
+            }
         }
     },
     "rs:imp_champion": {
@@ -1004,6 +1154,59 @@
                 "walk": 168
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 5,
+            "strength": 5,
+            "defence": 5,
+            "ranged": 5,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 170,
+            "death": 172
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2954,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 1
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2955,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 493,
+                        "travel": 494
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:jogre_champion": {
@@ -1032,6 +1235,74 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 86,
             "scale_y": 86
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 148,
+            "attack": 136,
+            "strength": 140,
+            "defence": 142,
+            "ranged": 1,
+            "magic": 136
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4676,
+            "death": 4677
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 4680,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 15
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 4630,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 497,
+                        "travel": 498,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 14
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "demon": true,
+            "sounds": {
+                "attack": 396,
+                "defend": 402,
+                "death": 401
+            }
         }
     },
     "rs:skeleton_champion": {
@@ -1048,6 +1319,51 @@
                 "turn_left_quarter": 822
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 58,
+            "attack": 1,
+            "strength": 1,
+            "defence": 34,
+            "ranged": 36,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 426,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 10
+                    },
+                    "weight": 1,
+                    "max_hit": 5
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true
         }
     },
     "rs:zombies_champion": {
@@ -3216,9 +3532,9 @@
             "crush": 2
         },
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4672,
+            "defend": 4671,
+            "death": 4673
         },
         "combat": {
             "type": "melee",
@@ -14634,9 +14950,9 @@
             "ranged": 4
         },
         "animations": {
-            "attack": 260,
-            "defend": 261,
-            "death": 263
+            "attack": 422,
+            "defend": 424,
+            "death": 836
         },
         "combat": {
             "type": "melee",
@@ -15708,7 +16024,249 @@
             "ambient": 10,
             "contrast": 10,
             "turn_speed": 900
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 65,
+            "attack": 65,
+            "strength": 65,
+            "defence": 65,
+            "ranged": 65,
+            "magic": 65
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 30,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 10,
+            "magic": 20
+        },
+        "animations": {
+            "defend": 3325,
+            "death": 3327
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 3326,
+                    "attack_range": 1,
+                    "weight": 3,
+                    "max_hit": 7
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3326,
+                    "attack_range": 1,
+                    "impact": 576,
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "sounds": {
+                "attack": 1968,
+                "defend": 1970,
+                "death": 1969
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "3/143",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_2h_sword",
+                "frequency": "3/143",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_full_helm",
+                "frequency": "1/143",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "30/143",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "5/143",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "6/143",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "2/143",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/143",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "11/143",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:potato_seed",
+                "frequency": "1/143",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "8/429",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/143",
+                "amount": 24,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "39/143",
+                "amount": 64,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/143",
+                "amount": 120,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/143",
+                "amount": 250,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:super_compost:noted",
+                "frequency": "6/143",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mort_myre_fungi",
+                "frequency": "8/429",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:clay",
+                "frequency": "7/143",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fungicide",
+                "frequency": "8/429",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/114.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/228.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/457.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1220.27",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1830.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3660.8",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/3660.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/3660.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/58572.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/117145.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/156194.13",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zygomite#Level 74\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 74; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
     },
     "rs:zygomite:3347": {
         "cache": {
@@ -15726,7 +16284,250 @@
             "ambient": 10,
             "contrast": 10,
             "turn_speed": 900
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 75,
+            "attack": 75,
+            "strength": 75,
+            "defence": 75,
+            "ranged": 75,
+            "magic": 75
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 30,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 10,
+            "magic": 20
+        },
+        "animations": {
+            "defend": 3325,
+            "death": 3327
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 3326,
+                    "attack_range": 1,
+                    "weight": 3,
+                    "max_hit": 8
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3326,
+                    "attack_range": 1,
+                    "impact": 576,
+                    "weight": 1,
+                    "max_hit": 10
+                }
+            ],
+            "sounds": {
+                "attack": 1968,
+                "defend": 1970,
+                "death": 1969
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "3/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_2h_sword",
+                "frequency": "6/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_full_helm",
+                "frequency": "1/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "3/146",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "5/146",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_snapdragon",
+                "frequency": "6/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "2/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "11/146",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:potato_seed",
+                "frequency": "1/146",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "4/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "30/146",
+                "amount": 44,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "39/146",
+                "amount": 102,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/146",
+                "amount": 220,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/146",
+                "amount": 460,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:super_compost:noted",
+                "frequency": "6/146",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mort_myre_fungi",
+                "frequency": "4/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:clay",
+                "frequency": "7/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fungicide",
+                "frequency": "4/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/146",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/292",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/584",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1557.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2336",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/4672",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/4672",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/4672",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/74752",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/149504",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/199338.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zygomite#Level 86\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 86; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
     },
     "rs:white_knight:3348": {
         "cache": {
@@ -16686,7 +17487,154 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
-        }
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 15,
+            "attack": 10,
+            "strength": 10,
+            "defence": 12,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1581,
+            "death": 1580
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "magic",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 1582,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "demon": true,
+            "sounds": {
+                "attack": 531
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "1/128",
+                "amount": 1,
+                "amountMax": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "4/128",
+                "amount": 1,
+                "amountMax": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 1,
+                "amountMax": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 1,
+                "amountMax": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/170.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/341.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/1820.44",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1820.44",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2730.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/5461.33",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/87381.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/174762.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/233016.89",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Icefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:general_wartface:3407": {
         "cache": {

@@ -1,0 +1,615 @@
+[
+    {
+        "npc": "rs:mourner:372",
+        "spawn_x": 2561,
+        "spawn_y": 3303,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:372",
+        "spawn_x": 2561,
+        "spawn_y": 3305,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ceril_carnillean",
+        "spawn_x": 2565,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:philipe_carnillean",
+        "spawn_x": 2565,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butler_jones",
+        "spawn_x": 2569,
+        "spawn_y": 3272,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:887",
+        "spawn_x": 2570,
+        "spawn_y": 3275,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:henryeta_carnillean",
+        "spawn_x": 2571,
+        "spawn_y": 3269,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2572,
+        "spawn_y": 3303,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lucien:273",
+        "spawn_x": 2573,
+        "spawn_y": 3321,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2575,
+        "spawn_y": 3296,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bartender:738",
+        "spawn_x": 2575,
+        "spawn_y": 3320,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2577,
+        "spawn_y": 3308,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2581,
+        "spawn_y": 3286,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2581,
+        "spawn_y": 3299,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:knight:0",
+        "spawn_x": 2582,
+        "spawn_y": 3297,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2583,
+        "spawn_y": 3292,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2584,
+        "spawn_y": 3305,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2585,
+        "spawn_y": 3289,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior_woman",
+        "spawn_x": 2587,
+        "spawn_y": 3291,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2592,
+        "spawn_y": 3269,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2594,
+        "spawn_y": 3271,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2596,
+        "spawn_y": 3269,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2598,
+        "spawn_y": 3277,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2600,
+        "spawn_y": 3275,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2600,
+        "spawn_y": 3279,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2601,
+        "spawn_y": 3269,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 2602,
+        "spawn_y": 3267,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 2603,
+        "spawn_y": 3270,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2603,
+        "spawn_y": 3279,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2603,
+        "spawn_y": 3281,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zoo_keeper",
+        "spawn_x": 2603,
+        "spawn_y": 3284,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2604,
+        "spawn_y": 3272,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2604,
+        "spawn_y": 3277,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2605,
+        "spawn_y": 3268,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2606,
+        "spawn_y": 3271,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 2607,
+        "spawn_y": 3268,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2610,
+        "spawn_y": 3275,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zoo_keeper",
+        "spawn_x": 2611,
+        "spawn_y": 3269,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2611,
+        "spawn_y": 3275,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2611,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:25",
+        "spawn_x": 2612,
+        "spawn_y": 3316,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jerico",
+        "spawn_x": 2612,
+        "spawn_y": 3324,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aemad",
+        "spawn_x": 2613,
+        "spawn_y": 3294,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:doctor_orbon",
+        "spawn_x": 2614,
+        "spawn_y": 3306,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:24",
+        "spawn_x": 2614,
+        "spawn_y": 3318,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:camel",
+        "spawn_x": 2615,
+        "spawn_y": 3266,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kortan",
+        "spawn_x": 2615,
+        "spawn_y": 3292,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2616,
+        "spawn_y": 3275,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2616,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2616,
+        "spawn_y": 3283,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:councillor_halgrive",
+        "spawn_x": 2617,
+        "spawn_y": 3299,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:priest",
+        "spawn_x": 2617,
+        "spawn_y": 3308,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:camel",
+        "spawn_x": 2619,
+        "spawn_y": 3265,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zoo_keeper",
+        "spawn_x": 2619,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2620,
+        "spawn_y": 3283,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:camel",
+        "spawn_x": 2621,
+        "spawn_y": 3266,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:24",
+        "spawn_x": 2621,
+        "spawn_y": 3293,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2622,
+        "spawn_y": 3272,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cyclops",
+        "spawn_x": 2622,
+        "spawn_y": 3277,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2571,
+        "spawn_y": 3307,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2572,
+        "spawn_y": 3292,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ceril_carnillean",
+        "spawn_x": 2573,
+        "spawn_y": 3268,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butler_jones",
+        "spawn_x": 2573,
+        "spawn_y": 3269,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:25",
+        "spawn_x": 2573,
+        "spawn_y": 3322,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2576,
+        "spawn_y": 3293,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2578,
+        "spawn_y": 3285,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:king_lathas",
+        "spawn_x": 2578,
+        "spawn_y": 3293,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2581,
+        "spawn_y": 3286,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2581,
+        "spawn_y": 3307,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2582,
+        "spawn_y": 3306,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2584,
+        "spawn_y": 3288,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2584,
+        "spawn_y": 3304,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2585,
+        "spawn_y": 3290,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2586,
+        "spawn_y": 3289,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2586,
+        "spawn_y": 3303,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2587,
+        "spawn_y": 3291,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:paladin",
+        "spawn_x": 2588,
+        "spawn_y": 3301,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:25",
+        "spawn_x": 2621,
+        "spawn_y": 3293,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:archer",
+        "spawn_x": 2572,
+        "spawn_y": 3284,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:archer",
+        "spawn_x": 2572,
+        "spawn_y": 3309,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:archer",
+        "spawn_x": 2582,
+        "spawn_y": 3284,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:archer",
+        "spawn_x": 2582,
+        "spawn_y": 3309,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:archer",
+        "spawn_x": 2588,
+        "spawn_y": 3290,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:archer",
+        "spawn_x": 2588,
+        "spawn_y": 3303,
+        "spawn_level": 2,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

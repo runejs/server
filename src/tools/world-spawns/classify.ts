@@ -1,0 +1,326 @@
+/**
+ * Whether a 2004scape NPC id is the same NPC in the 435 cache. Ids were mostly appended between 2004 and 2006, but
+ * not only: some were given to other NPCs, some renamed, some became an NPC that shows one of several by a varbit.
+ */
+export type IdClass =
+    /** The same name and models. */
+    | 'same'
+    /** The same name, other models: the NPC's look remade by 2006 (the 435 definition governs it). */
+    | 'remodelled'
+    /**
+     * Another name, the same NPC: the same models (Jakut → Jukat), or a rename the game made with new models that
+     * the combat import's reviewed list names (Giant → Hill Giant).
+     */
+    | 'renamed'
+    /**
+     * No name in 435, but it turns into one of several NPCs by a varbit or varp (quest state), one of them under
+     * 2004scape's name: the same NPC (647, Reldo). Keyed by the 435 id; the client shows the form.
+     */
+    | 'transforms'
+    /** No name in 435, and none of its forms has 2004scape's name. Not imported. */
+    | 'unnamed'
+    /** Another name and other models: another NPC, or one changed past telling. Not imported. */
+    | 'other';
+
+export interface NpcLook {
+    name?: string | null;
+    models?: number[];
+    /** The names of the NPCs it turns into, for one that has forms. */
+    forms?: (string | null | undefined)[];
+}
+
+export const IMPORTED_CLASSES: ReadonlySet<IdClass> = new Set(['same', 'remodelled', 'renamed', 'transforms']);
+
+const sameName = (a?: string | null, b?: string | null): boolean => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
+
+const sameModels = (a: number[] = [], b: number[] = []): boolean =>
+    a.length > 0 && a.length === b.length && a.every((model, i) => model === b[i]);
+
+/**
+ * @param renamed The renames known to be the same NPC, by the 435 name (lower case) to 2004scape's (npc-combat-import's
+ * RENAMED).
+ */
+export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<string, string> = {}): IdClass => {
+    if (sameName(from2004.name, in435.name)) {
+        return sameModels(from2004.models, in435.models) ? 'same' : 'remodelled';
+    }
+    if (sameModels(from2004.models, in435.models) || sameName(renamed[(in435.name ?? '').trim().toLowerCase()], from2004.name)) {
+        return 'renamed';
+    }
+    if (!in435.name && (in435.forms ?? []).some(form => sameName(form, from2004.name))) {
+        return 'transforms';
+    }
+    return in435.name ? 'other' : 'unnamed';
+};
+
+/**
+ * NPCs placed on water on purpose, kept where the map says no one can walk: fishing spots and the birds that swim.
+ * By the 435 name.
+ */
+export const ON_WATER: ReadonlySet<string> = new Set(['fishing spot', 'duck', 'swan', 'seagull', 'gull']);
+
+/**
+ * 2004scape placements the game had dropped by 2006-07, each with the source that says so: the import follows the era,
+ * not 2004 (an NPC by its 2004scape id, in a map square).
+ */
+export const GONE_BY_2006: readonly { id: number; square: string; source: string }[] = [
+    {
+        id: 105,
+        square: '49_50',
+        source: 'OSRS wiki (the 2007 game), Grizzly bear and Black bear: no bears west of Lumbridge',
+    },
+];
+
+/**
+ * 2004scape placements the game had moved by 2006-07, each with where it went and the source: placed there instead
+ * (an NPC by its 2004scape id, from the tile 2004scape gives it). `becomes` names the 435 NPC that stood there instead,
+ * where a rework replaced it (it keeps 2004scape's wander); `wander` is how far it wanders by then, where the source
+ * says (0: it stands still). An NPC that only stopped wandering moves to its own tile.
+ */
+export const MOVED_BY_2006: readonly {
+    id: number;
+    from: { x: number; y: number; level: number };
+    to: { x: number; y: number; level: number };
+    becomes?: number;
+    wander?: number;
+    source: string;
+}[] = [
+    {
+        id: 458,
+        from: { x: 3235, y: 3153, level: 0 },
+        to: { x: 3147, y: 3175, level: 0 },
+        source: "The Restless Ghost, reworked 22 May 2006: Father Urhney's shack is in the west of Lumbridge Swamp (the 435 map's door 15056 at 3147,3172; OSRS wiki); 2004scape's spot is the swamp mine's rocks",
+    },
+    {
+        id: 296,
+        from: { x: 2958, y: 3511, level: 0 },
+        to: { x: 2957, y: 3513, level: 0 },
+        becomes: 4493,
+        source: "Goblin Diplomacy, reworked 17 July 2006: the rework's General Bentnoze in the generals' hut (2009scape's npc_spawns.json and GoblinDiplomacy)",
+    },
+    {
+        id: 297,
+        from: { x: 2957, y: 3511, level: 0 },
+        to: { x: 2957, y: 3512, level: 0 },
+        becomes: 4494,
+        source: "Goblin Diplomacy, reworked 17 July 2006: the rework's General Wartface in the generals' hut (2009scape's npc_spawns.json and GoblinDiplomacy)",
+    },
+    {
+        id: 286,
+        from: { x: 3110, y: 3367, level: 2 },
+        to: { x: 3111, y: 3367, level: 2 },
+        wander: 0,
+        source: "Ernest the Chicken, reworked 20 February 2006: Professor Oddenstein stands at his machine (2009scape's npc_spawns.json)",
+    },
+    {
+        id: 288,
+        from: { x: 3110, y: 3366, level: 2 },
+        to: { x: 3110, y: 3366, level: 2 },
+        wander: 0,
+        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken, stands still by the machine (2009scape's npc_spawns.json)",
+    },
+];
+
+/**
+ * NPCs the game added by 2006-07 that 2004scape's map does not have, each where it stood and with the source that
+ * says so: placed as if 2004scape had them, checked like any placement (an NPC by its 435 id; no wander unless the
+ * source gives one).
+ */
+export const ADDED_BY_2006: readonly {
+    id: number;
+    at: { x: number; y: number; level: number };
+    wander?: number;
+    source: string;
+}[] = [
+    {
+        id: 3324,
+        at: { x: 3159, y: 3433, level: 0 },
+        source: "Romeo & Juliet, reworked 7 March 2006: Draul Leptoc, Juliet's father, downstairs in her house (2009scape's npc_spawns.json)",
+    },
+    {
+        id: 3325,
+        at: { x: 3161, y: 3432, level: 1 },
+        source: "Romeo & Juliet, reworked 7 March 2006: Phillipa, Juliet's cousin, upstairs in her house (2009scape's npc_spawns.json)",
+    },
+    {
+        id: 4650,
+        at: { x: 3041, y: 3194, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): Trader Stan at Port Sarim's dock (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4651,
+        at: { x: 2143, y: 3121, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Tyras (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4651,
+        at: { x: 2760, y: 3239, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Brimhaven (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4652,
+        at: { x: 2674, y: 3144, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Khazard (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4652,
+        at: { x: 3701, y: 3501, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Phasmatys (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4653,
+        at: { x: 3671, y: 2930, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Mos le'Harmless (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4653,
+        at: { x: 2954, y: 3154, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Musa Point (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4653,
+        at: { x: 3040, y: 3192, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Sarim (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4653,
+        at: { x: 2794, y: 3414, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Catherby (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4654,
+        at: { x: 2145, y: 3122, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Tyras (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4654,
+        at: { x: 2674, y: 3146, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Khazard (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4654,
+        at: { x: 3001, y: 3033, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of the Shipyard (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4655,
+        at: { x: 3701, y: 3503, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Phasmatys (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4655,
+        at: { x: 2954, y: 3157, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Musa Point (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4656,
+        at: { x: 3038, y: 3192, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Sarim (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4656,
+        at: { x: 2760, y: 3238, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Brimhaven (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4656,
+        at: { x: 2795, y: 3414, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Catherby (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4495,
+        at: { x: 2956, y: 3513, level: 0 },
+        source: "Goblin Diplomacy, reworked 17 July 2006: Grubfoot, the generals' goblin (dressed by varp 62), in their hut (2009scape's npc_spawns.json has 2957,3512, Wartface's tile; beside it)",
+    },
+];
+
+/** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
+export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(
+    placement: P,
+): P & { movedBy?: string; was?: number; wander?: number } => {
+    const move = MOVED_BY_2006.find(
+        ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
+    );
+    if (!move) {
+        return placement;
+    }
+    return {
+        ...placement,
+        ...move.to,
+        movedBy: move.source,
+        ...(move.becomes !== undefined ? { id: move.becomes, was: placement.id } : {}),
+        ...(move.wander !== undefined ? { wander: move.wander } : {}),
+    };
+};
+
+/**
+ * Areas whose placements wait on a decision about the content there: left out, saying why, until it is made.
+ */
+export const HELD: readonly { from: { x: number; y: number }; to: { x: number; y: number }; reason: string }[] = [
+    {
+        from: { x: 2756, y: 3390 },
+        to: { x: 2780, y: 3412 },
+        reason: "Keep Le Faye: how the classic quests' keep and The Unholy Grail's share it is still to be decided",
+    },
+];
+
+/** Why a placement is left out, when it is. */
+export type Exclusion =
+    | { reason: 'id'; idClass: IdClass }
+    | { reason: 'unwalkable' }
+    | { reason: 'near-hand-spawn' }
+    | { reason: 'cast' }
+    | { reason: 'era'; source: string }
+    | { reason: 'held'; why: string };
+
+/** How near, in tiles, a hand-placed spawn of the same NPC makes a placement a duplicate of it. */
+export const DUPLICATE_DISTANCE = 8;
+/** A type 2004scape places at most this often is one NPC (a named person), not a crowd. */
+export const UNIQUE_PLACEMENTS = 2;
+
+export interface PlacementFacts {
+    idClass: IdClass;
+    /** The 435 name, lower case. */
+    name435: string | null;
+    walkable: boolean;
+    /** A hand-placed spawn of the same NPC within DUPLICATE_DISTANCE, on the same level. */
+    handSpawnNear: boolean;
+    /** A hand-placed spawn of the same NPC anywhere. */
+    handSpawnAnywhere: boolean;
+    /** How many times 2004scape places this type. */
+    placementsOfType: number;
+    /** Gone by 2006 (GONE_BY_2006): the source that says so. */
+    goneBy2006?: string;
+    /** In an area held for a decision (HELD): why. */
+    held?: string;
+}
+
+/** Why a placement is left out, or null when it is imported. Hand-placed spawns always win. */
+export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
+    if (!IMPORTED_CLASSES.has(facts.idClass)) {
+        return { reason: 'id', idClass: facts.idClass };
+    }
+    if (facts.held) {
+        return { reason: 'held', why: facts.held };
+    }
+    if (facts.goneBy2006) {
+        return { reason: 'era', source: facts.goneBy2006 };
+    }
+    if (facts.handSpawnNear) {
+        return { reason: 'near-hand-spawn' };
+    }
+    if (facts.handSpawnAnywhere && facts.placementsOfType <= UNIQUE_PLACEMENTS) {
+        return { reason: 'cast' };
+    }
+    if (!facts.walkable && !ON_WATER.has(facts.name435 ?? '')) {
+        return { reason: 'unwalkable' };
+    }
+    return null;
+};
+
+/**
+ * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that
+ * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them.
+ */
+export const wanderOf = (props: Record<string, string>): number =>
+    props.moverestrict === 'nomove' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;

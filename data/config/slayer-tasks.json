@@ -1,0 +1,2892 @@
+{
+    "___source": "Slayer is 2005, after 2004scape. The 2006 shape is the old RuneScape wiki's Slayer page of 11 Nov 2006 (research/wiki-slayer): five masters, of whom only Chaeldar (combat 70) and Duradel (combat 100, Slayer 50) ask a level, and Duradel's tasks all 150 to 199; Slayer experience per kill is the monster's hitpoints; a first enchanted gem is free. Which monsters each master assigns, the other amounts and the weights are the OSRS wiki's of late 2023 (before the 2024 cuts), the same weights as 2009scape's Master.java (whose amounts cite Jagex's knowledge base of January 2009), without tasks bought with points (2008 on) or monsters the 435 cache lacks: marked OSRS, as no 2006 source gives them. A task's npcs are the NPC keys it counts, resolved from the monsters' 435 names (the 2006 spelling 'Aberrant specter' among them). The Slayer levels that gate attacking a monster are rune-js-combat's data/config/slayer.json.",
+    "___tips": "A task's tip is what its master says when asked for one (the gem's 'Got any tips for me?'): 2009scape's Tasks.java (a community recreation of 2009), as no 2006 source quotes them.",
+    "masters": {
+        "turael": {
+            "npc": "rs:turael",
+            "where": "Burthorpe",
+            "assigns": [
+                {
+                    "task": "banshees",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "bats",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "birds",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "bears",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "cave_bugs",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "cave_crawlers",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "cave_slime",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "cows",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "crawling_hands",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "dogs",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "dwarves",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "ghosts",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "goblins",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "icefiends",
+                    "amount": [
+                        15,
+                        20
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "kalphite",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "lizards",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "minotaurs",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "monkeys",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "rats",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "scorpions",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "skeletons",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "spiders",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "wolves",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "zombies",
+                    "amount": [
+                        15,
+                        50
+                    ],
+                    "weight": 7
+                }
+            ]
+        },
+        "mazchna": {
+            "npc": "rs:mazchna",
+            "where": "Canifis",
+            "quest": "Priest in Peril (to reach him)",
+            "assigns": [
+                {
+                    "task": "banshees",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "bats",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "bears",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "catablepon",
+                    "amount": [
+                        20,
+                        30
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "cave_bugs",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "cave_crawlers",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "cave_slime",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "cockatrice",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "crawling_hands",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "dogs",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "earth_warriors",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "flesh_crawlers",
+                    "amount": [
+                        15,
+                        25
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "ghosts",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "ghouls",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "hill_giants",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "hobgoblins",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "ice_warriors",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "kalphite",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "killerwatts",
+                    "amount": [
+                        30,
+                        80
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "lizards",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "mogres",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "pyrefiends",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "rockslugs",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "scorpions",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "shades",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "skeletons",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "vampires",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "wall_beasts",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "wolves",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "zombies",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
+                }
+            ]
+        },
+        "vannaka": {
+            "npc": "rs:vannaka",
+            "where": "Edgeville Dungeon",
+            "assigns": [
+                {
+                    "task": "aberrant_spectres",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "abyssal_demons",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "ankou",
+                    "amount": [
+                        25,
+                        35
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "banshees",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "basilisks",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "bloodveld",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "blue_dragons",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "bronze_dragons",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "cave_bugs",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "cave_crawlers",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "cave_slime",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "cockatrice",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "crawling_hands",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "crocodiles",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "dagannoth",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "dust_devils",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "earth_warriors",
+                    "amount": [
+                        40,
+                        80
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "elves",
+                    "amount": [
+                        40,
+                        100
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "fever_spiders",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "fire_giants",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "gargoyles",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "ghouls",
+                    "amount": [
+                        10,
+                        40
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "green_dragons",
+                    "amount": [
+                        40,
+                        80
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "harpie_bug_swarms",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "hellhounds",
+                    "amount": [
+                        40,
+                        80
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "hill_giants",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "hobgoblins",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "ice_giants",
+                    "amount": [
+                        40,
+                        80
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "ice_warriors",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "infernal_mages",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "jellies",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "jungle_horrors",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "kalphite",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "killerwatts",
+                    "amount": [
+                        30,
+                        80
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "kurask",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "lizards",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "lesser_demons",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "mogres",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "moss_giants",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "nechryael",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "ogres",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "otherworldly_beings",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "pyrefiends",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "rockslugs",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "shades",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "sea_snakes",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "shadow_warriors",
+                    "amount": [
+                        40,
+                        80
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "trolls",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "turoth",
+                    "amount": [
+                        60,
+                        120
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "vampires",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "wall_beasts",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "werewolves",
+                    "amount": [
+                        40,
+                        80
+                    ],
+                    "weight": 7
+                }
+            ]
+        },
+        "chaeldar": {
+            "npc": "rs:chaeldar",
+            "where": "Zanaris",
+            "combatLevel": 70,
+            "quest": "Lost City (to reach her)",
+            "assigns": [
+                {
+                    "task": "aberrant_spectres",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "abyssal_demons",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 12
+                },
+                {
+                    "task": "banshees",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "basilisks",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "black_demons",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 10
+                },
+                {
+                    "task": "bloodveld",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "blue_dragons",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "bronze_dragons",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 11
+                },
+                {
+                    "task": "cave_crawlers",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "cave_horrors",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 10
+                },
+                {
+                    "task": "cave_slime",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "cockatrice",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "dagannoth",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 11
+                },
+                {
+                    "task": "dust_devils",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "elves",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "fever_spiders",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "fire_giants",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 12
+                },
+                {
+                    "task": "gargoyles",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 11
+                },
+                {
+                    "task": "greater_demons",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "harpie_bug_swarms",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "hellhounds",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "infernal_mages",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "iron_dragons",
+                    "amount": [
+                        25,
+                        45
+                    ],
+                    "weight": 12
+                },
+                {
+                    "task": "jellies",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 10
+                },
+                {
+                    "task": "jungle_horrors",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 10
+                },
+                {
+                    "task": "kalphite",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 11
+                },
+                {
+                    "task": "kurask",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 12
+                },
+                {
+                    "task": "lesser_demons",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "lizards",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "mogres",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "mutated_zygomites",
+                    "amount": [
+                        8,
+                        15
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "nechryael",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 12
+                },
+                {
+                    "task": "pyrefiends",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "rockslugs",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "shadow_warriors",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "skeletal_wyverns",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "steel_dragons",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "trolls",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 11
+                },
+                {
+                    "task": "turoth",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 10
+                },
+                {
+                    "task": "wall_beasts",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 6
+                }
+            ]
+        },
+        "duradel": {
+            "npc": "rs:duradel",
+            "where": "Shilo Village",
+            "combatLevel": 100,
+            "slayerLevel": 50,
+            "quest": "Shilo Village (to reach him)",
+            "assigns": [
+                {
+                    "task": "aberrant_spectres",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "abyssal_demons",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 12
+                },
+                {
+                    "task": "ankou",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "basilisks",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "black_demons",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "black_dragons",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "bloodveld",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "blue_dragons",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 4
+                },
+                {
+                    "task": "cave_horrors",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 4
+                },
+                {
+                    "task": "dagannoth",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "dark_beasts",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 11
+                },
+                {
+                    "task": "dust_devils",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "elves",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 4
+                },
+                {
+                    "task": "fire_giants",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "gargoyles",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "greater_demons",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "hellhounds",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 10
+                },
+                {
+                    "task": "iron_dragons",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 5
+                },
+                {
+                    "task": "kalphite",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "kurask",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 4
+                },
+                {
+                    "task": "mutated_zygomites",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 2
+                },
+                {
+                    "task": "nechryael",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 9
+                },
+                {
+                    "task": "skeletal_wyverns",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "steel_dragons",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 7
+                },
+                {
+                    "task": "suqah",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 8
+                },
+                {
+                    "task": "trolls",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 6
+                }
+            ]
+        }
+    },
+    "tasks": {
+        "aberrant_spectres": {
+            "name": "aberrant spectres",
+            "npcs": [
+                "rs:aberrant_specter",
+                "rs:aberrant_specter:1605",
+                "rs:aberrant_specter:1606",
+                "rs:aberrant_specter:1607"
+            ],
+            "combatLevel": 65,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Aberrant Spectres are fetid, vile ghosts. The very",
+                "smell of them will paralyse and harm you. A nose peg",
+                "will help ignore their stink."
+            ]
+        },
+        "abyssal_demons": {
+            "name": "abyssal demons",
+            "npcs": [
+                "rs:abyssal_demon",
+                "rs:abyssal_demon:4230"
+            ],
+            "combatLevel": 85,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Abyssal Demons are nasty creatures to fight. They",
+                "aren't really part of this realm, and are able to",
+                "move very quickly to trap their prey."
+            ]
+        },
+        "ankou": {
+            "name": "ankou",
+            "npcs": [
+                "rs:ankou",
+                "rs:ankou:4382",
+                "rs:ankou:4383"
+            ],
+            "combatLevel": 40,
+            "tip": [
+                "Ankou are undead skeletal ghosts. They'll fight you",
+                "up close but make sure to take advantage out of their",
+                "limited defence."
+            ]
+        },
+        "banshees": {
+            "name": "banshees",
+            "npcs": [
+                "rs:banshee"
+            ],
+            "combatLevel": 20,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Banshees use a piercing scream to shock their enemies.",
+                "You'll need some earmuffs to protect yourself from them."
+            ]
+        },
+        "basilisks": {
+            "name": "basilisks",
+            "npcs": [
+                "rs:basilisk",
+                "rs:basilisk:1617",
+                "rs:basilisk:4228"
+            ],
+            "combatLevel": 40,
+            "tip": [
+                "Basilisks, like Cockatrice, have a gaze which will",
+                "paralyse and harm their prey. You'll need a Mirror",
+                "Shield to protect you."
+            ]
+        },
+        "bats": {
+            "name": "bats",
+            "npcs": [
+                "rs:bat",
+                "rs:giant_bat",
+                "rs:giant_bat:1005",
+                "rs:giant_bat:2482"
+            ],
+            "combatLevel": 5,
+            "tip": [
+                "Bats are rarely found on the ground, so you'll have",
+                "to fight them while they're airborne, which won't be",
+                "easy for melee."
+            ]
+        },
+        "bears": {
+            "name": "bears",
+            "npcs": [
+                "rs:bear_cub",
+                "rs:bear_cub:1327",
+                "rs:black_bear",
+                "rs:grizzly_bear",
+                "rs:grizzly_bear:1195",
+                "rs:grizzly_bear_cub",
+                "rs:grizzly_bear_cub:1197"
+            ],
+            "combatLevel": 13,
+            "tip": [
+                "Bears are tough creatures and fierce fighters, watch",
+                "out for their powerful claws."
+            ]
+        },
+        "birds": {
+            "name": "birds",
+            "npcs": [
+                "rs:chicken",
+                "rs:chicken:1017",
+                "rs:chicken:1401",
+                "rs:chicken:1402",
+                "rs:chicken:2313",
+                "rs:chicken:2314",
+                "rs:chicken:2315",
+                "rs:chicken:288",
+                "rs:chicken:951",
+                "rs:duck",
+                "rs:duck:45",
+                "rs:penguin",
+                "rs:rooster",
+                "rs:rooster:1403",
+                "rs:rooster:2312",
+                "rs:seagull",
+                "rs:seagull:2694",
+                "rs:seagull:2707",
+                "rs:seagull:2708",
+                "rs:terrorbird"
+            ],
+            "tip": [
+                "Birds aren't the most intelligent of creatures, but",
+                "watch out for their sharp stabbing beaks."
+            ]
+        },
+        "black_demons": {
+            "name": "black demons",
+            "npcs": [
+                "rs:black_demon",
+                "rs:black_demon:4702",
+                "rs:black_demon:4703",
+                "rs:black_demon:4704",
+                "rs:black_demon:4705",
+                "rs:black_demon:677"
+            ],
+            "combatLevel": 80,
+            "tip": [
+                "Black Demons are magic creatures that are weak",
+                "to magic attacks. They're a very strong",
+                "demon and very dangerous."
+            ]
+        },
+        "black_dragons": {
+            "name": "black dragons",
+            "npcs": [
+                "rs:baby_black_dragon",
+                "rs:black_dragon",
+                "rs:black_dragon:4673",
+                "rs:black_dragon:4674",
+                "rs:black_dragon:4675",
+                "rs:black_dragon:4676"
+            ],
+            "combatLevel": 80,
+            "quest": "Dragon Slayer",
+            "tip": [
+                "Black dragons are the strongest dragons;",
+                "watch out for their fiery breath."
+            ]
+        },
+        "bloodveld": {
+            "name": "bloodveld",
+            "npcs": [
+                "rs:bloodveld",
+                "rs:bloodveld:1619"
+            ],
+            "combatLevel": 50,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Bloodvelds are strange demonic creatures, they use their",
+                "long rasping tongue to feed on just about",
+                "anything they can find."
+            ]
+        },
+        "blue_dragons": {
+            "name": "blue dragons",
+            "npcs": [
+                "rs:blue_dragon",
+                "rs:blue_dragon:4681",
+                "rs:blue_dragon:4682",
+                "rs:blue_dragon:4683",
+                "rs:blue_dragon:4684"
+            ],
+            "combatLevel": 65,
+            "quest": "Dragon Slayer",
+            "tip": [
+                "Blue dragons aren't as strong as other dragons but they're",
+                "still very powerful, watch out for their fiery breath."
+            ]
+        },
+        "bronze_dragons": {
+            "name": "bronze dragons",
+            "npcs": [
+                "rs:bronze_dragon"
+            ],
+            "combatLevel": 75,
+            "quest": "Dragon Slayer",
+            "tip": [
+                "Bronze Dragons are the weakest of the metallic",
+                "dragons, their bronze scales are far thicker than",
+                "normal bronze armour."
+            ]
+        },
+        "catablepon": {
+            "name": "catablepon",
+            "npcs": [
+                "rs:catablepon",
+                "rs:catablepon:4398",
+                "rs:catablepon:4399"
+            ],
+            "combatLevel": 35,
+            "tip": [
+                "Catablepon are mythical, cow like, magical creatures",
+                "Beware their weakening glare."
+            ]
+        },
+        "cave_bugs": {
+            "name": "cave bugs",
+            "npcs": [
+                "rs:cave_bug"
+            ],
+            "tip": [
+                "Cave Bugs are like Cave Crawlers, except smaller and",
+                "easier to squish, though they still have a fondness",
+                "for plants."
+            ]
+        },
+        "cave_crawlers": {
+            "name": "cave crawlers",
+            "npcs": [
+                "rs:cave_crawler",
+                "rs:cave_crawler:1601",
+                "rs:cave_crawler:1602",
+                "rs:cave_crawler:1603"
+            ],
+            "combatLevel": 10,
+            "tip": [
+                "Cave Crawlers are small and fast, often hiding in",
+                "ambush. Avoid their barbed tongue or you'll",
+                "get poisoned."
+            ]
+        },
+        "cave_horrors": {
+            "name": "cave horrors",
+            "npcs": [
+                "rs:cave_horror",
+                "rs:cave_horror:4354",
+                "rs:cave_horror:4355",
+                "rs:cave_horror:4356",
+                "rs:cave_horror:4357"
+            ],
+            "combatLevel": 85,
+            "quest": "Cabin Fever",
+            "tip": [
+                "Cave Horrors can be found under Mos Le'Harmless. You",
+                "will need a Witchwood Icon to fight them effectively."
+            ]
+        },
+        "cave_slime": {
+            "name": "cave slimes",
+            "npcs": [
+                "rs:cave_slime"
+            ],
+            "combatLevel": 15,
+            "tip": [
+                "Cave Slimes are the lesser cousins of Jellies, though",
+                "don't be fooled they can still be dangerous as",
+                "they're often poisonous."
+            ]
+        },
+        "cockatrice": {
+            "name": "cockatrice",
+            "npcs": [
+                "rs:cockatrice",
+                "rs:cockatrice:1621",
+                "rs:cockatrice:4227"
+            ],
+            "combatLevel": 25,
+            "tip": [
+                "Cockatrice, like Basilisks, have a gaze which will",
+                "paralyse and harm their prey. You'll need a Mirror",
+                "Shield to protect you."
+            ]
+        },
+        "cows": {
+            "name": "cows",
+            "npcs": [
+                "rs:cow",
+                "rs:cow:1767",
+                "rs:cow:3309",
+                "rs:cow:397",
+                "rs:cow:955",
+                "rs:cow_calf",
+                "rs:cow_calf:1768",
+                "rs:cow_calf:2310"
+            ],
+            "combatLevel": 5,
+            "tip": [
+                "Cows are bigger than you, so they'll often hit fairly",
+                "hard but are usually fairly slow to react."
+            ]
+        },
+        "crawling_hands": {
+            "name": "crawling hands",
+            "npcs": [
+                "rs:crawling_hand",
+                "rs:crawling_hand:1649",
+                "rs:crawling_hand:1650",
+                "rs:crawling_hand:1651",
+                "rs:crawling_hand:1652",
+                "rs:crawling_hand:1653",
+                "rs:crawling_hand:1654",
+                "rs:crawling_hand:1655",
+                "rs:crawling_hand:1656",
+                "rs:crawling_hand:1657",
+                "rs:crawling_hand:4226"
+            ],
+            "quest": "Priest in Peril",
+            "tip": [
+                "Crawling Hands are undead severed hands, fast and",
+                "dexterous they claw their victims."
+            ]
+        },
+        "crocodiles": {
+            "name": "crocodiles",
+            "npcs": [
+                "rs:crocodile"
+            ],
+            "combatLevel": 50,
+            "tip": [
+                "Crocodiles are large reptiles which live near water.",
+                "You'll want to have a stabbing weapon handy for",
+                "puncturing their thick scaly hides."
+            ]
+        },
+        "dagannoth": {
+            "name": "dagannoth",
+            "npcs": [
+                "rs:dagannoth",
+                "rs:dagannoth:1339",
+                "rs:dagannoth:1340",
+                "rs:dagannoth:1341",
+                "rs:dagannoth:1342",
+                "rs:dagannoth:1343",
+                "rs:dagannoth:1344",
+                "rs:dagannoth:1345",
+                "rs:dagannoth:1346",
+                "rs:dagannoth:1347",
+                "rs:dagannoth:2455",
+                "rs:dagannoth:2456",
+                "rs:dagannoth:2887",
+                "rs:dagannoth:2888",
+                "rs:dagannoth:3591"
+            ],
+            "combatLevel": 75,
+            "quest": "Horror from the Deep",
+            "tip": [
+                "Dagannoth are large sea dwelling creatures which are",
+                "very aggressive. You'll often find them in caves",
+                "near sea water."
+            ]
+        },
+        "dark_beasts": {
+            "name": "dark beasts",
+            "npcs": [
+                "rs:dark_beast"
+            ],
+            "combatLevel": 90,
+            "quest": "Mourning's End Part II",
+            "tip": [
+                "Dark Beasts are large, dog-like predators.",
+                "Their massively muscled bodies protect",
+                "them from crushing weapons."
+            ]
+        },
+        "dogs": {
+            "name": "dogs",
+            "npcs": [
+                "rs:guard_dog",
+                "rs:guard_dog:3582",
+                "rs:jackal",
+                "rs:wild_dog",
+                "rs:wild_dog:1594"
+            ],
+            "combatLevel": 15,
+            "tip": [
+                "Dogs are much like Wolves, they are",
+                "pack creatures which will hunt in groups."
+            ]
+        },
+        "dust_devils": {
+            "name": "dust devils",
+            "npcs": [
+                "rs:dust_devil"
+            ],
+            "combatLevel": 70,
+            "quest": "Desert Treasure",
+            "tip": [
+                "Dust Devils use clouds of dust, sand, ash and whatever",
+                "else they can inhale to blind and disorientate",
+                "their victims."
+            ]
+        },
+        "dwarves": {
+            "name": "dwarves",
+            "npcs": [
+                "rs:chaos_dwarf",
+                "rs:chaos_dwarf:2423",
+                "rs:dwarf",
+                "rs:dwarf:120",
+                "rs:dwarf:121",
+                "rs:dwarf:3219",
+                "rs:dwarf:3220",
+                "rs:dwarf:3221",
+                "rs:dwarf:3268",
+                "rs:dwarf:3269",
+                "rs:dwarf:3270",
+                "rs:dwarf:3271",
+                "rs:dwarf:3272",
+                "rs:dwarf:3273",
+                "rs:dwarf:3274",
+                "rs:dwarf:3275",
+                "rs:dwarf:3294",
+                "rs:dwarf:3295",
+                "rs:dwarf:382",
+                "rs:dwarf:4316",
+                "rs:dwarf:582"
+            ],
+            "combatLevel": 6,
+            "tip": [
+                "Dwarves are a small but tough race of miners, often",
+                "using pickaxes to pierce their opponents armour."
+            ]
+        },
+        "earth_warriors": {
+            "name": "earth warriors",
+            "npcs": [
+                "rs:earth_warrior"
+            ],
+            "combatLevel": 35,
+            "tip": [
+                "Earth Warriors are a kind of earth elemental,",
+                "grind them to dust with blunt weapons."
+            ]
+        },
+        "elves": {
+            "name": "elves",
+            "npcs": [
+                "rs:arvel",
+                "rs:elf_warrior",
+                "rs:elf_warrior:1184",
+                "rs:elf_warrior:1201",
+                "rs:elf_warrior:2359",
+                "rs:elf_warrior:2360",
+                "rs:elf_warrior:2361",
+                "rs:elf_warrior:2362",
+                "rs:goreu",
+                "rs:kelyn",
+                "rs:mawrth",
+                "rs:ysgawyn"
+            ],
+            "combatLevel": 70,
+            "quest": "Regicide",
+            "tip": [
+                "Elves are quick, agile, and vicious fighters which",
+                "often favour bows and polearms."
+            ]
+        },
+        "fever_spiders": {
+            "name": "fever spiders",
+            "npcs": [
+                "rs:fever_spider"
+            ],
+            "combatLevel": 40,
+            "quest": "Rum Deal",
+            "tip": [
+                "Fever Spiders are giant spiders that carry the deadly",
+                "Spider Fever. If you don't want to catch it I suggest",
+                "you wear Slayer Gloves to fight them."
+            ]
+        },
+        "fire_giants": {
+            "name": "fire giants",
+            "npcs": [
+                "rs:fire_giant",
+                "rs:fire_giant:1582",
+                "rs:fire_giant:1583",
+                "rs:fire_giant:1584",
+                "rs:fire_giant:1585",
+                "rs:fire_giant:1586"
+            ],
+            "combatLevel": 65,
+            "tip": [
+                "Like other giants, Fire Giants often wield large weapons",
+                "learn to recognise what kind of weapon it is,",
+                "and act accordingly."
+            ]
+        },
+        "flesh_crawlers": {
+            "name": "flesh crawlers",
+            "npcs": [
+                "rs:flesh_crawler",
+                "rs:flesh_crawler:4390",
+                "rs:flesh_crawler:4391"
+            ],
+            "combatLevel": 15,
+            "tip": [
+                "Flesh Crawlers are scavengers and will eat you - and",
+                "anyone else, given the chance."
+            ]
+        },
+        "gargoyles": {
+            "name": "gargoyles",
+            "npcs": [
+                "rs:gargoyle",
+                "rs:gargoyle:1611"
+            ],
+            "combatLevel": 80,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Gargoyles are winged creatures of stone. You'll need",
+                "to fight them to near death before breaking them apart",
+                "with a rock hammer."
+            ]
+        },
+        "ghosts": {
+            "name": "ghosts",
+            "npcs": [
+                "rs:ghost",
+                "rs:ghost:104",
+                "rs:ghost:1541",
+                "rs:ghost:1549",
+                "rs:ghost:2716",
+                "rs:ghost:2931",
+                "rs:ghost:4387",
+                "rs:ghost:4388",
+                "rs:ghost:491",
+                "rs:ghost:749"
+            ],
+            "combatLevel": 13,
+            "tip": [
+                "Ghosts are undead so magic is your best bet against",
+                "them, there is even a spell specially for fighting",
+                "the undead."
+            ]
+        },
+        "ghouls": {
+            "name": "ghouls",
+            "npcs": [
+                "rs:ghoul"
+            ],
+            "combatLevel": 25,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Ghouls aren't undead but they are stronger and",
+                "tougher than they look. However they're also very",
+                "cowardly and will run if they're losing a fight."
+            ]
+        },
+        "goblins": {
+            "name": "goblins",
+            "npcs": [
+                "rs:cave_goblin_guard",
+                "rs:cave_goblin_guard:2074",
+                "rs:goblin",
+                "rs:goblin:1769",
+                "rs:goblin:1770",
+                "rs:goblin:1771",
+                "rs:goblin:1772",
+                "rs:goblin:1773",
+                "rs:goblin:1774",
+                "rs:goblin:1775",
+                "rs:goblin:1776",
+                "rs:goblin:2274",
+                "rs:goblin:2275",
+                "rs:goblin:2276",
+                "rs:goblin:2277",
+                "rs:goblin:2278",
+                "rs:goblin:2279",
+                "rs:goblin:2280",
+                "rs:goblin:2281",
+                "rs:goblin:2678",
+                "rs:goblin:2679",
+                "rs:goblin:2680",
+                "rs:goblin:2681",
+                "rs:goblin:3264",
+                "rs:goblin:3265",
+                "rs:goblin:3266",
+                "rs:goblin:3267",
+                "rs:goblin:4261",
+                "rs:goblin:4262",
+                "rs:goblin:4263",
+                "rs:goblin:4264",
+                "rs:goblin:4265",
+                "rs:goblin:4266",
+                "rs:goblin:4267",
+                "rs:goblin:4268",
+                "rs:goblin:4269",
+                "rs:goblin:4270",
+                "rs:goblin:4271",
+                "rs:goblin:4272",
+                "rs:goblin:4273",
+                "rs:goblin:4274",
+                "rs:goblin:4275",
+                "rs:goblin:4276",
+                "rs:goblin:4407",
+                "rs:goblin:4408",
+                "rs:goblin:4409",
+                "rs:goblin:4410",
+                "rs:goblin:4411",
+                "rs:goblin:4412",
+                "rs:goblin:4479",
+                "rs:goblin:4480",
+                "rs:goblin:4481",
+                "rs:goblin:4482",
+                "rs:goblin:4483",
+                "rs:goblin:4484",
+                "rs:goblin:4485",
+                "rs:goblin:4486",
+                "rs:goblin:4487",
+                "rs:goblin:4488",
+                "rs:goblin:4489",
+                "rs:goblin:4490",
+                "rs:goblin:4491",
+                "rs:goblin:4492",
+                "rs:goblin:4499",
+                "rs:goblin:4633",
+                "rs:goblin:4634",
+                "rs:goblin:4635",
+                "rs:goblin:4636",
+                "rs:goblin:4637",
+                "rs:goblin_green_with_shield",
+                "rs:goblin_green_with_sprear",
+                "rs:goblin_red_with_shield",
+                "rs:goblin_red_with_sprear",
+                "rs:goblin_with_helmet",
+                "rs:goblin_with_spear"
+            ],
+            "tip": [
+                "Goblins are mostly just annoying, but they can be vicious.",
+                "Watch out for the spears they sometimes carry."
+            ]
+        },
+        "greater_demons": {
+            "name": "greater demons",
+            "npcs": [
+                "rs:greater_demon",
+                "rs:greater_demon:4698",
+                "rs:greater_demon:4699",
+                "rs:greater_demon:4700",
+                "rs:greater_demon:4701"
+            ],
+            "combatLevel": 75,
+            "tip": [
+                "Greater Demons are magic creatures so they are weak",
+                "to magical attacks. Though not the strongest demon,",
+                "they are still dangerous."
+            ]
+        },
+        "green_dragons": {
+            "name": "green dragons",
+            "npcs": [
+                "rs:green_dragon",
+                "rs:green_dragon:4677",
+                "rs:green_dragon:4678",
+                "rs:green_dragon:4679",
+                "rs:green_dragon:4680"
+            ],
+            "combatLevel": 52,
+            "quest": "Dragon Slayer",
+            "tip": [
+                "Green Dragons are the weakest dragon but still very",
+                "powerful, watch out for their fiery breath."
+            ]
+        },
+        "harpie_bug_swarms": {
+            "name": "harpie bug swarms",
+            "npcs": [
+                "rs:harpie_bug_swarm"
+            ],
+            "combatLevel": 45,
+            "tip": [
+                "Harpie Bug Swarms are pesky critters that are hard to",
+                "hit. You need a lit bug lantern to distract them with",
+                "its hypnotic light."
+            ]
+        },
+        "hellhounds": {
+            "name": "hellhounds",
+            "npcs": [
+                "rs:hellhound",
+                "rs:hellhound:3586"
+            ],
+            "combatLevel": 75,
+            "tip": [
+                "Hellhounds are a cross between Dogs and Demons, they",
+                "are dangerous with a fierce bite."
+            ]
+        },
+        "hill_giants": {
+            "name": "hill giants",
+            "npcs": [
+                "rs:hill_giant",
+                "rs:hill_giant:4689",
+                "rs:hill_giant:4690",
+                "rs:hill_giant:4691",
+                "rs:hill_giant:4692",
+                "rs:hill_giant:4693"
+            ],
+            "combatLevel": 25,
+            "tip": [
+                "Hill Giants often wield large weapons, learn to",
+                "recognise what kind of weapon it is and",
+                "act accordingly."
+            ]
+        },
+        "hobgoblins": {
+            "name": "hobgoblins",
+            "npcs": [
+                "rs:hobgoblin",
+                "rs:hobgoblin:123",
+                "rs:hobgoblin:2685",
+                "rs:hobgoblin:2686",
+                "rs:hobgoblin:2687",
+                "rs:hobgoblin:2688",
+                "rs:hobgoblin:3583",
+                "rs:hobgoblin:4898"
+            ],
+            "combatLevel": 20,
+            "tip": [
+                "Hobgoblins are sneaky underhanded creatures, they",
+                "often wield spears and some times carry javelins too."
+            ]
+        },
+        "ice_giants": {
+            "name": "ice giants",
+            "npcs": [
+                "rs:ice_giant",
+                "rs:ice_giant:3072",
+                "rs:ice_giant:4685",
+                "rs:ice_giant:4686",
+                "rs:ice_giant:4687"
+            ],
+            "combatLevel": 50,
+            "tip": [
+                "Like other giants, Ice Giants often wield large",
+                "weapons, learn to recognise what kind of weapon it is",
+                "and act accordingly."
+            ]
+        },
+        "ice_warriors": {
+            "name": "ice warriors",
+            "npcs": [
+                "rs:ice_warrior",
+                "rs:ice_warrior:145",
+                "rs:ice_warrior:3073"
+            ],
+            "combatLevel": 45,
+            "tip": [
+                "Ice Warriors are a kind of ice elemental, shatter them",
+                "with blunt weapons or melt them with fire."
+            ]
+        },
+        "icefiends": {
+            "name": "icefiends",
+            "npcs": [
+                "rs:icefiend"
+            ],
+            "combatLevel": 20,
+            "tip": [
+                "Icefiends are beings of ice and freezing rock, they're",
+                "quick and agile so you'll want to be careful when",
+                "getting close to them."
+            ]
+        },
+        "infernal_mages": {
+            "name": "infernal mages",
+            "npcs": [
+                "rs:infernal_mage",
+                "rs:infernal_mage:1644",
+                "rs:infernal_mage:1645",
+                "rs:infernal_mage:1646",
+                "rs:infernal_mage:1647"
+            ],
+            "combatLevel": 40,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Infernal Mages are dangerous spell users, beware of",
+                "their magic spells and go properly prepared"
+            ]
+        },
+        "iron_dragons": {
+            "name": "iron dragons",
+            "npcs": [
+                "rs:iron_dragon"
+            ],
+            "combatLevel": 80,
+            "quest": "Dragon Slayer",
+            "tip": [
+                "Iron Dragons are some of the weaker metallic dragons,",
+                "their iron scales are far thicker than normal",
+                "iron armour."
+            ]
+        },
+        "jellies": {
+            "name": "jellies",
+            "npcs": [
+                "rs:jelly",
+                "rs:jelly:1638",
+                "rs:jelly:1639",
+                "rs:jelly:1640",
+                "rs:jelly:1641",
+                "rs:jelly:1642"
+            ],
+            "combatLevel": 57,
+            "tip": [
+                "Jellies are nasty cube-like gelatinous creatures which",
+                "absorb everything they come across into themselves."
+            ]
+        },
+        "jungle_horrors": {
+            "name": "jungle horrors",
+            "npcs": [
+                "rs:jungle_horror",
+                "rs:jungle_horror:4349",
+                "rs:jungle_horror:4350",
+                "rs:jungle_horror:4351",
+                "rs:jungle_horror:4352"
+            ],
+            "combatLevel": 65,
+            "quest": "Cabin Fever",
+            "tip": [
+                "Jungle Horrors can be found all over Mos Le'Harmless.",
+                "They are strong and aggressive, so watch out!"
+            ]
+        },
+        "kalphite": {
+            "name": "kalphite",
+            "npcs": [
+                "rs:kalphite_guardian",
+                "rs:kalphite_guardian:1157",
+                "rs:kalphite_queen",
+                "rs:kalphite_queen:1159",
+                "rs:kalphite_queen:1160",
+                "rs:kalphite_queen:3835",
+                "rs:kalphite_queen:3836",
+                "rs:kalphite_queen:4234",
+                "rs:kalphite_soldier",
+                "rs:kalphite_soldier:3589",
+                "rs:kalphite_worker",
+                "rs:kalphite_worker:1156"
+            ],
+            "combatLevel": 15,
+            "tip": [
+                "Kalphites are large insects which live in great hives",
+                "under the desert sands."
+            ]
+        },
+        "killerwatts": {
+            "name": "killerwatts",
+            "npcs": [
+                "rs:killerwatt",
+                "rs:killerwatt:3202"
+            ],
+            "combatLevel": 50,
+            "quest": "Ernest the Chicken",
+            "tip": [
+                "Killerwatts store huge amounts of energy in their",
+                "bodies, which is released if they are touched. You'll",
+                "need to wear heavily insulated boots to counter this",
+                "shocking effect."
+            ]
+        },
+        "kurask": {
+            "name": "kurask",
+            "npcs": [
+                "rs:kurask",
+                "rs:kurask:1609",
+                "rs:kurask:4229"
+            ],
+            "combatLevel": 65,
+            "tip": [
+                "Kurasks are large brutal creatures with very thick",
+                "hides. You'll need a Leaf-Tipped Spear Sword or",
+                "Battle-axe, Broad Arrows, or a Magic Dart to harm them."
+            ]
+        },
+        "lesser_demons": {
+            "name": "lesser demons",
+            "npcs": [
+                "rs:lesser_demon",
+                "rs:lesser_demon:4694",
+                "rs:lesser_demon:4695",
+                "rs:lesser_demon:4696",
+                "rs:lesser_demon:4697",
+                "rs:lesser_demon:752"
+            ],
+            "combatLevel": 60,
+            "tip": [
+                "Lesser Demons are magic creatures so they are weak to",
+                "magical attacks. Though they're relatively weak they",
+                "are still dangerous."
+            ]
+        },
+        "lizards": {
+            "name": "lizards",
+            "npcs": [
+                "rs:desert_lizard",
+                "rs:desert_lizard:2805",
+                "rs:desert_lizard:2806",
+                "rs:lizard",
+                "rs:small_lizard",
+                "rs:small_lizard:2808"
+            ],
+            "tip": [
+                "Lizards are large reptiles with tough skin. Those",
+                "found in the desert will need you to douse them with",
+                "freezing water to finish them off after a tough battle."
+            ]
+        },
+        "minotaurs": {
+            "name": "minotaurs",
+            "npcs": [
+                "rs:minotaur",
+                "rs:minotaur:4405",
+                "rs:minotaur:4406"
+            ],
+            "combatLevel": 7,
+            "tip": [
+                "Minotaurs are large manlike creatures but you'll",
+                "want to be careful of their horns."
+            ]
+        },
+        "mogres": {
+            "name": "mogres",
+            "npcs": [
+                "rs:mogre"
+            ],
+            "combatLevel": 30,
+            "quest": "Skippy and the Mogres",
+            "tip": [
+                "Mogres are a type of aquatic Ogre that is",
+                "often mistaken for a giant mudskipper. You have to force",
+                "them out of the water with a fishing explosive."
+            ]
+        },
+        "monkeys": {
+            "name": "monkeys",
+            "npcs": [
+                "rs:monkey",
+                "rs:monkey:1463",
+                "rs:monkey:1464",
+                "rs:monkey:1487",
+                "rs:monkey:1488",
+                "rs:monkey:1489",
+                "rs:monkey:1490",
+                "rs:monkey:1491",
+                "rs:monkey:1492",
+                "rs:monkey:1493",
+                "rs:monkey:1494",
+                "rs:monkey:1495",
+                "rs:monkey:1496",
+                "rs:monkey:1497",
+                "rs:monkey:1498",
+                "rs:monkey:1499",
+                "rs:monkey:1500",
+                "rs:monkey:1501",
+                "rs:monkey:1502",
+                "rs:monkey:1503",
+                "rs:monkey:1504",
+                "rs:monkey:1505",
+                "rs:monkey:1506",
+                "rs:monkey:1507",
+                "rs:monkey:1508",
+                "rs:monkey:1509",
+                "rs:monkey:1510",
+                "rs:monkey:2301",
+                "rs:monkey:4344",
+                "rs:monkey:4363",
+                "rs:monkey_archer",
+                "rs:monkey_archer:1457",
+                "rs:monkey_archer:1458",
+                "rs:monkey_guard",
+                "rs:monkey_guard:1459",
+                "rs:monkey_guard:1460",
+                "rs:monkey_zombie",
+                "rs:monkey_zombie:1466",
+                "rs:monkey_zombie:1467"
+            ],
+            "tip": [
+                "Monkeys are tricky creatures, they are agile and",
+                "fairly fast. Learn to anticipate their movements."
+            ]
+        },
+        "moss_giants": {
+            "name": "moss giants",
+            "npcs": [
+                "rs:moss_giant",
+                "rs:moss_giant:1587",
+                "rs:moss_giant:1588",
+                "rs:moss_giant:1681",
+                "rs:moss_giant:4534",
+                "rs:moss_giant:4688",
+                "rs:moss_giant:4706"
+            ],
+            "combatLevel": 40,
+            "tip": [
+                "Like other giants, Moss Giants often wield large",
+                "weapons, learn to recognise what kind of weapon it is",
+                "and act accordingly."
+            ]
+        },
+        "mutated_zygomites": {
+            "name": "mutated zygomites",
+            "npcs": [
+                "rs:zygomite",
+                "rs:zygomite:3347"
+            ],
+            "combatLevel": 60,
+            "quest": "Lost City",
+            "tip": [
+                "Mutated Zygomites are hard to destroy. They regenerate",
+                "quickly so you will need to finish them with fungicide."
+            ]
+        },
+        "nechryael": {
+            "name": "nechryael",
+            "npcs": [
+                "rs:nechryael"
+            ],
+            "combatLevel": 85,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Nechryael are demons of decay which summon small",
+                "winged beings to help them fight their victims."
+            ]
+        },
+        "ogres": {
+            "name": "ogres",
+            "npcs": [
+                "rs:ogre",
+                "rs:ogre:115",
+                "rs:ogre:3587",
+                "rs:ogre:374"
+            ],
+            "combatLevel": 40,
+            "tip": [
+                "Ogres are brutal creatures, favouring large blunt",
+                "maces and clubs they often attack without warning."
+            ]
+        },
+        "otherworldly_beings": {
+            "name": "otherworldly beings",
+            "npcs": [
+                "rs:otherworldly_being"
+            ],
+            "combatLevel": 40,
+            "quest": "Lost City"
+        },
+        "pyrefiends": {
+            "name": "pyrefiends",
+            "npcs": [
+                "rs:pyrefiend",
+                "rs:pyrefiend:1634",
+                "rs:pyrefiend:1635",
+                "rs:pyrefiend:1636"
+            ],
+            "combatLevel": 25,
+            "tip": [
+                "Pyrefiends are beings of fire and molten rock,",
+                "they're quick and agile so you'll want to be careful",
+                "when getting close to them."
+            ]
+        },
+        "rockslugs": {
+            "name": "rockslugs",
+            "npcs": [
+                "rs:rockslug",
+                "rs:rockslug:1623"
+            ],
+            "combatLevel": 20,
+            "tip": [
+                "Rockslugs are strange stoney slugs. You'll need to",
+                "fight them to near death before finishing them off",
+                "with Salt."
+            ]
+        },
+        "scorpions": {
+            "name": "scorpions",
+            "npcs": [
+                "rs:king_scorpion",
+                "rs:king_scorpion:1523",
+                "rs:pit_scorpion",
+                "rs:poison_scorpion",
+                "rs:scorpion",
+                "rs:scorpion:1477",
+                "rs:scorpion:4402",
+                "rs:scorpion:4403"
+            ],
+            "combatLevel": 7,
+            "tip": [
+                "Scorpions are almost always poisonous, their hard",
+                "carapace makes them resistant to crushing and",
+                "stabbing attacks."
+            ]
+        },
+        "sea_snakes": {
+            "name": "sea snakes",
+            "npcs": [
+                "rs:giant_sea_snake",
+                "rs:sea_snake_hatchling",
+                "rs:sea_snake_young"
+            ],
+            "combatLevel": 50,
+            "quest": "Royal Trouble",
+            "tip": [
+                "Sea Snakes are long and slithery with a venomous bite.",
+                "The larger ones are more poisonous, so keep an eye on",
+                "your health."
+            ]
+        },
+        "shades": {
+            "name": "shades",
+            "npcs": [
+                "rs:asyn_shade",
+                "rs:fiyr_shade",
+                "rs:loar_shade",
+                "rs:phrin_shade",
+                "rs:riyl_shade",
+                "rs:shade",
+                "rs:shade:3617",
+                "rs:shade:426",
+                "rs:shade:427",
+                "rs:shade:428",
+                "rs:shade:429",
+                "rs:shade:430"
+            ],
+            "combatLevel": 30,
+            "tip": [
+                "Shades are undead so magic is your best best against",
+                "them, you can find Shades at Mort'ton."
+            ]
+        },
+        "shadow_warriors": {
+            "name": "shadow warriors",
+            "npcs": [
+                "rs:shadow_warrior"
+            ],
+            "combatLevel": 60,
+            "quest": "Legends' Quest",
+            "tip": [
+                "Shadow Warriors are dark and mysterious, they hide in",
+                "the shadows so be wary of ambushes."
+            ]
+        },
+        "skeletal_wyverns": {
+            "name": "skeletal wyverns",
+            "npcs": [
+                "rs:skeletal_wyvern",
+                "rs:skeletal_wyvern:3069",
+                "rs:skeletal_wyvern:3070",
+                "rs:skeletal_wyvern:3071"
+            ],
+            "combatLevel": 70,
+            "quest": "Elemental Workshop I",
+            "tip": [
+                "Skeletal Wyverns are extremely dangerous and they are",
+                "hard to hit with arrows as they slip right through.",
+                "To stand a good chance of surviving you'll need some",
+                "elemental shielding from its icy breath."
+            ]
+        },
+        "skeletons": {
+            "name": "skeletons",
+            "npcs": [
+                "rs:skeleton",
+                "rs:skeleton:1471",
+                "rs:skeleton:1515",
+                "rs:skeleton:2036",
+                "rs:skeleton:2037",
+                "rs:skeleton:2715",
+                "rs:skeleton:2724",
+                "rs:skeleton:2725",
+                "rs:skeleton:3151",
+                "rs:skeleton:3291",
+                "rs:skeleton:3581",
+                "rs:skeleton:4384",
+                "rs:skeleton:4385",
+                "rs:skeleton:4386",
+                "rs:skeleton:459",
+                "rs:skeleton:750",
+                "rs:skeleton:91",
+                "rs:skeleton:92",
+                "rs:skeleton:93",
+                "rs:skeleton_mage",
+                "rs:skeleton_mage:2717",
+                "rs:skeleton_mage:3844",
+                "rs:skeleton_mage:3850",
+                "rs:skeleton_mage:3851"
+            ],
+            "combatLevel": 15,
+            "tip": [
+                "Skeletons are undead so magic is your best bet against",
+                "them, there is even a spell specially for fighting the undead."
+            ]
+        },
+        "spiders": {
+            "name": "spiders",
+            "npcs": [
+                "rs:deadly_red_spider",
+                "rs:giant_crypt_spider",
+                "rs:giant_spider",
+                "rs:giant_spider:4400",
+                "rs:giant_spider:60",
+                "rs:jungle_spider",
+                "rs:jungle_spider:1478",
+                "rs:jungle_spider:1524",
+                "rs:jungle_spider:2491",
+                "rs:jungle_spider:2492",
+                "rs:poison_spider",
+                "rs:poison_spider:1009",
+                "rs:shadow_spider",
+                "rs:spider",
+                "rs:spider:1004",
+                "rs:spider:1221",
+                "rs:spider:1473",
+                "rs:spider:1474",
+                "rs:spider:4401"
+            ],
+            "tip": [
+                "Spiders are often poisonous, and many varieties are",
+                "camouflaged too."
+            ]
+        },
+        "steel_dragons": {
+            "name": "steel dragons",
+            "npcs": [
+                "rs:steel_dragon",
+                "rs:steel_dragon:3590"
+            ],
+            "combatLevel": 85,
+            "quest": "Dragon Slayer",
+            "tip": [
+                "Steel dragons are dangerous and metallic, with steel",
+                "scales that are far thicker than normal steel armour. As",
+                "you are an accomplished slayer, I am sure you'll be",
+                "able to deal with them easily."
+            ]
+        },
+        "suqah": {
+            "name": "suqah",
+            "npcs": [
+                "rs:suqah",
+                "rs:suqah:4528",
+                "rs:suqah:4529",
+                "rs:suqah:4530",
+                "rs:suqah:4531",
+                "rs:suqah:4532",
+                "rs:suqah:4533"
+            ],
+            "combatLevel": 85,
+            "quest": "Lunar Diplomacy"
+        },
+        "trolls": {
+            "name": "trolls",
+            "npcs": [
+                "rs:ice_troll",
+                "rs:ice_troll:1561",
+                "rs:ice_troll:1562",
+                "rs:ice_troll:1563",
+                "rs:ice_troll:1564",
+                "rs:ice_troll:1565",
+                "rs:ice_troll:1566",
+                "rs:ice_troll:1935",
+                "rs:ice_troll:1936",
+                "rs:ice_troll:1937",
+                "rs:ice_troll:1938",
+                "rs:ice_troll:1939",
+                "rs:ice_troll:1940",
+                "rs:ice_troll:1941",
+                "rs:ice_troll:1942",
+                "rs:mountain_troll",
+                "rs:mountain_troll:1107",
+                "rs:mountain_troll:1108",
+                "rs:mountain_troll:1109",
+                "rs:mountain_troll:1110",
+                "rs:mountain_troll:1111",
+                "rs:mountain_troll:1112",
+                "rs:mountain_troll:1138",
+                "rs:thrower_troll",
+                "rs:thrower_troll:1102",
+                "rs:thrower_troll:1103",
+                "rs:thrower_troll:1104",
+                "rs:thrower_troll:1105",
+                "rs:thrower_troll:1130",
+                "rs:thrower_troll:1131",
+                "rs:thrower_troll:1132",
+                "rs:thrower_troll:1133",
+                "rs:thrower_troll:1134",
+                "rs:troll",
+                "rs:troll:3584"
+            ],
+            "combatLevel": 60,
+            "tip": [
+                "Trolls regenerate damage quickly but are still",
+                "vulnerable to poisons, they usually use crushing",
+                "weapons."
+            ]
+        },
+        "turoth": {
+            "name": "turoth",
+            "npcs": [
+                "rs:turoth",
+                "rs:turoth:1627",
+                "rs:turoth:1628",
+                "rs:turoth:1629",
+                "rs:turoth:1630",
+                "rs:turoth:1631",
+                "rs:turoth:1632"
+            ],
+            "combatLevel": 60,
+            "tip": [
+                "Turoth are large vicious creatures with thick hides.",
+                "You'll need a Leaf-Tipped Spear Sword or Battle-axe,",
+                "Broad Arrows, or a Magic Dart to harm them."
+            ]
+        },
+        "vampires": {
+            "name": "vampires",
+            "npcs": [
+                "rs:vampire",
+                "rs:vampire:1220",
+                "rs:vampire:1223",
+                "rs:vampire:1225"
+            ],
+            "combatLevel": 35,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Vampires are extremely powerful beings. They feed on",
+                "the blood of the living so watch out you don't",
+                "get bitten."
+            ]
+        },
+        "wall_beasts": {
+            "name": "wall beasts",
+            "npcs": [
+                "rs:wall_beast"
+            ],
+            "combatLevel": 30,
+            "tip": [
+                "Wall Beasts are really much larger creatures but",
+                "you'll only see their arms. You'll want something",
+                "sharp on your head to stop them grabbing you."
+            ]
+        },
+        "werewolves": {
+            "name": "werewolves",
+            "npcs": [
+                "rs:werewolf"
+            ],
+            "combatLevel": 60,
+            "quest": "Priest in Peril",
+            "tip": [
+                "Werewolves are feral creatures, they are strong and",
+                "tough with sharp claws and teeth."
+            ]
+        },
+        "wolves": {
+            "name": "wolves",
+            "npcs": [
+                "rs:big_wolf",
+                "rs:desert_wolf",
+                "rs:dire_wolf",
+                "rs:jungle_wolf",
+                "rs:white_wolf",
+                "rs:white_wolf:97",
+                "rs:wolf",
+                "rs:wolf:1330",
+                "rs:wolf:142",
+                "rs:wolf:4413",
+                "rs:wolf:4414"
+            ],
+            "combatLevel": 20,
+            "tip": [
+                "Wolves are pack animals, so you'll always find them",
+                "in groups. Watch out for their bite, it can be nasty."
+            ]
+        },
+        "zombies": {
+            "name": "zombies",
+            "npcs": [
+                "rs:zombie",
+                "rs:zombie:2058",
+                "rs:zombie:2714",
+                "rs:zombie:2863",
+                "rs:zombie:2866",
+                "rs:zombie:2869",
+                "rs:zombie:2878",
+                "rs:zombie:3622",
+                "rs:zombie:419",
+                "rs:zombie:420",
+                "rs:zombie:421",
+                "rs:zombie:422",
+                "rs:zombie:423",
+                "rs:zombie:424",
+                "rs:zombie:4392",
+                "rs:zombie:4393",
+                "rs:zombie:4394",
+                "rs:zombie:74",
+                "rs:zombie:75",
+                "rs:zombie:751",
+                "rs:zombie:76"
+            ],
+            "combatLevel": 10,
+            "tip": [
+                "Zombies are undead so magic is your best bet against",
+                "them, there is even a spell specially for",
+                "fighting the undead."
+            ]
+        },
+        "rats": {
+            "name": "rats",
+            "npcs": [
+                "rs:Giant_rat",
+                "rs:Giant_rat_2",
+                "rs:dungeon_rat",
+                "rs:dungeon_rat:224",
+                "rs:dungeon_rat:4928",
+                "rs:dungeon_rat:4929",
+                "rs:dungeon_rat:4936",
+                "rs:dungeon_rat:4937",
+                "rs:giant_rat",
+                "rs:giant_rat:2722",
+                "rs:giant_rat:2723",
+                "rs:giant_rat:4395",
+                "rs:giant_rat:446",
+                "rs:giant_rat:4922",
+                "rs:giant_rat:4923",
+                "rs:giant_rat:4925",
+                "rs:giant_rat:4926",
+                "rs:giant_rat:4927",
+                "rs:giant_rat:4942",
+                "rs:giant_rat:4943",
+                "rs:giant_rat:4944",
+                "rs:giant_rat:4945",
+                "rs:giant_rat:748",
+                "rs:giant_rat:950",
+                "rs:rat",
+                "rs:rat:2682",
+                "rs:rat:2980",
+                "rs:rat:2981",
+                "rs:rat:3007",
+                "rs:rat:3008",
+                "rs:rat:3009",
+                "rs:rat:3010",
+                "rs:rat:3011",
+                "rs:rat:3012",
+                "rs:rat:3013",
+                "rs:rat:3014",
+                "rs:rat:3015",
+                "rs:rat:3016",
+                "rs:rat:3017",
+                "rs:rat:3018",
+                "rs:rat:4396",
+                "rs:rat:4415"
+            ]
+        }
+    }
+}

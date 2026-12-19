@@ -1,4 +1,5 @@
-import type { ActionHook } from '@engine/action/hook/action-hook';
+import type { ActionHook, QuestRequirement } from '@engine/action/hook/action-hook';
+import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 
 export const stringHookFilter = (expected: string | string[], input: string): boolean => {
@@ -59,37 +60,44 @@ export const advancedNumberHookFilter = (
 };
 
 /**
- * A quest requirement filter for hooks that uses the hook's `questRequirements` object.
+ * A quest requirement filter for hooks that uses the hook's `questRequirement` object: the hook applies when the
+ * player's progress in the quest is the named `stage`, or one of the named `stages`. A quest the player has never
+ * touched is at stage 0, and a completed one at `'complete'`. A requirement that names neither applies to nobody.
  * @param player The player involved with the hook.
  * @param actionHook The action hook definition to filter.
  */
 export function questHookFilter(player: Player, actionHook: ActionHook): boolean {
-    if (!actionHook.questRequirement) {
+    const requirement = actionHook.questRequirement;
+    if (!requirement) {
         return true;
     }
 
-    const questId = actionHook.questRequirement.questId;
+    return questStageMatches(questProgressOf(player, requirement.questId), requirement);
+}
+
+/** The player's progress in a quest as hooks see it: 0 if never started, `'complete'` once complete. */
+export function questProgressOf(player: Pick<Player, 'quests'>, questId: string): QuestKey {
     const playerQuest = player.quests.find(quest => quest.questId === questId);
     if (!playerQuest) {
-        // @TODO quest requirements
-        return actionHook.questRequirement.stage === 0;
+        return 0;
     }
+    return playerQuest.complete ? 'complete' : playerQuest.progress;
+}
 
-    if (actionHook.questRequirement.stage === 'complete') {
-        return playerQuest.progress === 'complete';
+export function questStageMatches(progress: QuestKey, requirement: Pick<QuestRequirement, 'stage' | 'stages'>): boolean {
+    if (requirement.stages !== undefined) {
+        return requirement.stages.includes(progress);
     }
-
-    if (typeof playerQuest.progress === 'number') {
-        if (actionHook.questRequirement.stage !== undefined) {
-            if (!numberHookFilter(actionHook.questRequirement.stage, playerQuest.progress)) {
-                return false;
-            }
-        } else if (actionHook.questRequirement.stages !== undefined) {
-            if (!numberHookFilter(actionHook.questRequirement.stages, playerQuest.progress)) {
-                return false;
-            }
-        }
+    if (requirement.stage !== undefined) {
+        return progress === requirement.stage;
     }
+    return false;
+}
 
-    return playerQuest.progress === actionHook.questRequirement.stage;
+/** Whether progress is at or past a stage: a completed quest is past every stage, one under way is past none of `'complete'`. */
+export function questStageReached(progress: QuestKey, minimumStage: QuestKey): boolean {
+    if (progress === 'complete') {
+        return true;
+    }
+    return minimumStage !== 'complete' && progress >= minimumStage;
 }

@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2691,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2691,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2692,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2695,
+        "spawn_y": 3274,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:caroline",
+        "spawn_x": 2716,
+        "spawn_y": 3302,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:holgart:700",
+        "spawn_x": 2720,
+        "spawn_y": 3306,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    }
+]

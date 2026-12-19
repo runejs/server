@@ -10,7 +10,8 @@ import type { PendingHit } from './hits';
 import { npcDetailsOf } from './npc-details';
 
 /**
- * What content may scale: the product of every `combat_modifier` hook's multipliers for a stage.
+ * What content may change at a stage: the product of every `combat_modifier` hook's multipliers, and the sum of their
+ * bonuses, added after the multiplying (`apply`).
  */
 const modifier = async (
     stage: CombatStage,
@@ -18,10 +19,22 @@ const modifier = async (
     attackType: AttackType,
     attacker: Actor,
     defender: Actor,
-): Promise<number> => {
-    const action: CombatModifierAction = { stage, combatType, attackType, attacker, defender, multipliers: [] };
+    throughDefence?: boolean,
+): Promise<{ apply: (value: number) => number; throughDefence?: boolean }> => {
+    const action: CombatModifierAction = {
+        stage,
+        combatType,
+        attackType,
+        attacker,
+        defender,
+        multipliers: [],
+        bonuses: [],
+        throughDefence,
+    };
     await attacker.actionPipeline.call('combat_modifier', action);
-    return product(action.multipliers);
+    const multiplier = product(action.multipliers);
+    const bonus = action.bonuses.reduce((sum, add) => sum + add, 0);
+    return { apply: value => Math.max(0, Math.floor(value * multiplier) + bonus), throughDefence: action.throughDefence };
 };
 
 /**
@@ -156,19 +169,21 @@ export const resolveSwing = async (
     delay = 0,
     options: SwingOptions = {},
 ): Promise<PendingHit> => {
-    const accuracy = Math.floor(swing.attackRoll * (await modifier('accuracy', combatType, swing.attackType, attacker, defender)));
-    const defence = Math.floor(
-        defenceRoll(defender, swing.attackType) * (await modifier('defence', combatType, swing.attackType, attacker, defender)),
+    const aimed = await modifier('accuracy', combatType, swing.attackType, attacker, defender);
+    // A swing that goes through defence (Verac's) says so to the stages after
+    const through = aimed.throughDefence === true;
+    const accuracy = aimed.apply(swing.attackRoll);
+    const defence = (await modifier('defence', combatType, swing.attackType, attacker, defender, through)).apply(
+        defenceRoll(defender, swing.attackType),
     );
-    const max = Math.floor(swing.maxHit * (await modifier('maxHit', combatType, swing.attackType, attacker, defender)));
+    const max = (await modifier('maxHit', combatType, swing.attackType, attacker, defender, through)).apply(swing.maxHit);
 
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
-    const accurate = options.guaranteed || randomBetween(0, accuracy) > randomBetween(0, defence);
+    const accurate = options.guaranteed || through || randomBetween(0, accuracy) > randomBetween(0, defence);
     if (accurate) {
-        damage = Math.floor(
-            randomBetween(Math.min(swing.minHit ?? 0, max), max) *
-                (await modifier('damage', combatType, swing.attackType, attacker, defender)),
+        damage = (await modifier('damage', combatType, swing.attackType, attacker, defender, through)).apply(
+            randomBetween(Math.min(swing.minHit ?? 0, max), max),
         );
     }
 

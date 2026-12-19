@@ -181,6 +181,12 @@ cache group, the digest of each build to its version.
   build in `builds` by its digest; a build new to the registry gets a version past every one recorded, so a version
   is never given to two contents, and a client holding an older build is told to restart. A read-only server whose
   build is not recorded refuses to start, naming the settings to run a writable build with.
+- So a change to anything the cache is built from (an item, NPC or object config, a mod or its pinned commit in
+  `mods.lock.json`, a mod's cache files) must come with the deployed server's build: run a writable build with its
+  settings and commit the registries it records. `deploy/host/deploy.sh` checks this before it syncs anything: it
+  builds here, read-only, with the host's mods, sequence format and client minimums (`dist/tools/host-build-check.js`),
+  and refuses to deploy when a group's build is not recorded, printing the command that records it (the same check
+  with `--write`).
 
 ## Sequences and the client
 

@@ -2561,7 +2561,297 @@
             "colours": [[61, 39987], [33, 40103], [41, 40107]],
             "scale_x": 96,
             "scale_y": 96
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "always",
+                "amount": 5
+            },
+            {
+                "itemKey": "rs:dragon_plateskirt",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_platelegs",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_dart:p",
+                "frequency": "7/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_mace",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_kiteshield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_knife",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_full_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "19/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bolt",
+                "frequency": "6/128",
+                "amount": 2,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:soul_rune",
+                "frequency": "5/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "17/128",
+                "amount": 470,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "5/128",
+                "amount": 650,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:super_attack_3",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_limbs",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:super_defence_2",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:curry",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:curry",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/195.05",
+                "amount": 3000,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/110.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/193.61",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/193.61",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/221.41",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/442.81",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bar",
+                "frequency": "1/819.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/1365.33",
+                "amount": 67,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_2h_sword",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_battleaxe",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/2048",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/2048",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "1/2048",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "1/2048",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_javelin",
+                "frequency": "1/2048",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_sq_shield",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragonstone",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore:noted",
+                "frequency": "1/2048",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1180.83",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1771.24",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_kiteshield",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_med_helm",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/4056.39",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3542.49",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/8112.77",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/10817.03",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
     },
     "rs:dagannoth:3591": {
         "cache": {
@@ -2967,7 +3257,75 @@
             "scale_x": 170,
             "scale_y": 170,
             "ambient": 15
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 125,
+            "attack": 30,
+            "strength": 30,
+            "defence": 60,
+            "ranged": 70,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3726,
+            "death": 3727
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3724,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 628,
+                        "profile": {
+                            "start_height": 16,
+                            "end_height": 16,
+                            "delay": 30,
+                            "slope": 12,
+                            "length": -10,
+                            "offset": 75,
+                            "step": 5
+                        }
+                    },
+                    "impact": 629,
+                    "impact_height": 64,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790,
+                "defend": 789
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:snail_shell",
+                "frequency": "49/50",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant snail\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Perfect snail shell"
     },
     "rs:giant_snail:3613": {
         "cache": {
@@ -2984,7 +3342,75 @@
             "scale_x": 170,
             "scale_y": 170,
             "ambient": 15
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 150,
+            "attack": 30,
+            "strength": 30,
+            "defence": 75,
+            "ranged": 110,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3726,
+            "death": 3727
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3724,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 628,
+                        "profile": {
+                            "start_height": 16,
+                            "end_height": 16,
+                            "delay": 30,
+                            "slope": 12,
+                            "length": -10,
+                            "offset": 75,
+                            "step": 5
+                        }
+                    },
+                    "impact": 629,
+                    "impact_height": 64,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790,
+                "defend": 789
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:snail_shell",
+                "frequency": "49/50",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant snail\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 109; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Perfect snail shell"
     },
     "rs:giant_snail:3614": {
         "cache": {
@@ -3001,7 +3427,75 @@
             "scale_x": 170,
             "scale_y": 170,
             "ambient": 15
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 160,
+            "attack": 30,
+            "strength": 30,
+            "defence": 86,
+            "ranged": 160,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3726,
+            "death": 3727
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3724,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 628,
+                        "profile": {
+                            "start_height": 16,
+                            "end_height": 16,
+                            "delay": 30,
+                            "slope": 12,
+                            "length": -10,
+                            "offset": 75,
+                            "step": 5
+                        }
+                    },
+                    "impact": 629,
+                    "impact_height": 64,
+                    "weight": 1,
+                    "max_hit": 17
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 790,
+                "defend": 789
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:snail_shell",
+                "frequency": "49/50",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant snail\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 139; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Perfect snail shell"
     },
     "rs:riyl_shadow:3615": {
         "cache": {
@@ -6827,6 +7321,77 @@
             "contrast": 15,
             "turn_speed": 15,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 30,
+            "strength": 100,
+            "defence": 80,
+            "ranged": 50,
+            "magic": 50
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 3961
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3954,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 10,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 25,
+                            "delay": 2,
+                            "slope": 10,
+                            "length": 13,
+                            "offset": 3,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 11
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3956,
+                    "attack_range": 7,
+                    "projectile": {
+                        "travel": 500,
+                        "profile": {
+                            "start_height": 47,
+                            "end_height": 25,
+                            "delay": 0,
+                            "slope": 10,
+                            "length": 50,
+                            "offset": 10,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 11
+                }
+            ]
         }
     },
     "rs:captain_dalbur": {
@@ -8197,6 +8762,74 @@
                 "stand": 3989
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 100,
+            "strength": 70,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 150
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 100,
+            "strength": 40
+        },
+        "defensive_stats": {
+            "stab": 20,
+            "slash": 40,
+            "crush": 40,
+            "magic": 40
+        },
+        "animations": {
+            "defend": 3990,
+            "death": 3993
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 3991,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 16
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3992,
+                    "attack_range": 8,
+                    "projectile": {
+                        "launch": 161,
+                        "travel": 162,
+                        "profile": {
+                            "start_height": 55,
+                            "end_height": 25,
+                            "delay": 10,
+                            "slope": 20,
+                            "length": 31,
+                            "offset": 50,
+                            "step": 5
+                        }
+                    },
+                    "impact": 163,
+                    "weight": 2,
+                    "max_hit": 37
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 857,
+                "defend": 859,
+                "death": 858
+            }
         }
     },
     "rs:fishing_spot:3848": {

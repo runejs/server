@@ -86,7 +86,7 @@ export const pullLever = async (player: Player, lever: LandscapeObject, pull: Le
     ];
     if (pull.soundAt !== undefined) {
         const soundAt = pull.soundAt;
-        steps.push({ at: soundAt, run: () => player.playSound(LEVER_SOUND, 10) });
+        steps.push({ at: soundAt, run: () => player.playSound(LEVER_SOUND) });
     }
     steps.sort((a, b) => a.at - b.at);
 
@@ -107,5 +107,5 @@ export const pullLever = async (player: Player, lever: LandscapeObject, pull: Le
 const castTeleport = (player: Player): void => {
     player.playAnimation(TELEPORT_ANIMATION);
     player.playGraphics({ id: TELEPORT_GRAPHIC, delay: 0, height: TELEPORT_GRAPHIC_HEIGHT });
-    player.playSound(TELEPORT_SOUND, 10);
+    player.playSound(TELEPORT_SOUND);
 };

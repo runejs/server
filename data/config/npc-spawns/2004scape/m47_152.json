@@ -1,0 +1,100 @@
+[
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3038,
+        "spawn_y": 9771,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3039,
+        "spawn_y": 9790,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:king_scorpion",
+        "spawn_x": 3040,
+        "spawn_y": 9775,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3041,
+        "spawn_y": 9781,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3044,
+        "spawn_y": 9787,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:382",
+        "spawn_x": 3045,
+        "spawn_y": 9758,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3045,
+        "spawn_y": 9777,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3046,
+        "spawn_y": 9767,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:382",
+        "spawn_x": 3047,
+        "spawn_y": 9758,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3047,
+        "spawn_y": 9784,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:king_scorpion",
+        "spawn_x": 3048,
+        "spawn_y": 9770,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3049,
+        "spawn_y": 9777,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3054,
+        "spawn_y": 9773,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3056,
+        "spawn_y": 9778,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    }
+]

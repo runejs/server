@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2994,
+        "spawn_y": 10346,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2998,
+        "spawn_y": 10342,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2998,
+        "spawn_y": 10350,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3002,
+        "spawn_y": 10356,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3003,
+        "spawn_y": 10347,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3004,
+        "spawn_y": 10362,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3006,
+        "spawn_y": 10352,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3006,
+        "spawn_y": 10357,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    }
+]

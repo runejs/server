@@ -1,0 +1,156 @@
+[
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2830,
+        "spawn_y": 9657,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2832,
+        "spawn_y": 9661,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2834,
+        "spawn_y": 9650,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2834,
+        "spawn_y": 9655,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2834,
+        "spawn_y": 9658,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2835,
+        "spawn_y": 9602,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2837,
+        "spawn_y": 9623,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2838,
+        "spawn_y": 9610,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2838,
+        "spawn_y": 9653,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2839,
+        "spawn_y": 9604,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2840,
+        "spawn_y": 9628,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2840,
+        "spawn_y": 9638,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2840,
+        "spawn_y": 9649,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2841,
+        "spawn_y": 9643,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2842,
+        "spawn_y": 9632,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2843,
+        "spawn_y": 9645,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2844,
+        "spawn_y": 9628,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2845,
+        "spawn_y": 9612,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2845,
+        "spawn_y": 9636,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elvarg",
+        "spawn_x": 2852,
+        "spawn_y": 9637,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2860,
+        "spawn_y": 9635,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2862,
+        "spawn_y": 9638,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2945,
+        "spawn_y": 3866,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2946,
+        "spawn_y": 3857,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2947,
+        "spawn_y": 3895,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2948,
+        "spawn_y": 3878,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2948,
+        "spawn_y": 3886,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2952,
+        "spawn_y": 3874,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2952,
+        "spawn_y": 3902,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2953,
+        "spawn_y": 3858,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2953,
+        "spawn_y": 3889,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2954,
+        "spawn_y": 3877,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2954,
+        "spawn_y": 3883,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2954,
+        "spawn_y": 3894,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2957,
+        "spawn_y": 3887,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2958,
+        "spawn_y": 3866,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant",
+        "spawn_x": 2958,
+        "spawn_y": 3898,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2959,
+        "spawn_y": 3876,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2962,
+        "spawn_y": 3883,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 2963,
+        "spawn_y": 3874,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

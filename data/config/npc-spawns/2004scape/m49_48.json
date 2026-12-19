@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:chicken:951",
+        "spawn_x": 3138,
+        "spawn_y": 3093,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:951",
+        "spawn_x": 3138,
+        "spawn_y": 3095,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:951",
+        "spawn_x": 3140,
+        "spawn_y": 3093,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:951",
+        "spawn_x": 3140,
+        "spawn_y": 3094,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:951",
+        "spawn_x": 3140,
+        "spawn_y": 3096,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_instructor",
+        "spawn_x": 3141,
+        "spawn_y": 3088,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    }
+]

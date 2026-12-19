@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3227,
+        "spawn_y": 3533,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3227,
+        "spawn_y": 3547,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3236,
+        "spawn_y": 3549,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3242,
+        "spawn_y": 3530,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3248,
+        "spawn_y": 3553,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3251,
+        "spawn_y": 3528,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3256,
+        "spawn_y": 3541,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    }
+]

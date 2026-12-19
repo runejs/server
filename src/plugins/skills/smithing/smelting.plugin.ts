@@ -59,7 +59,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
         player.giveItem(bar.barId);
         player.skills.addExp(Skill.SMITHING, bar.experience);
         player.playAnimation(animationIds.smelting);
-        player.outgoingPackets.playSound(soundIds.smelting, 5);
+        player.outgoingPackets.playSound(soundIds.smelting);
 
         if (smelted + 1 < amount) {
             try {
@@ -80,8 +80,6 @@ export const openSmeltingInterface: objectInteractionActionHandler = details => 
 
 // We need to tell the widget what the bars actually look like.
 const loadSmeltingInterface = (details: ObjectInteractionAction) => {
-    const theKnightsSwordQuest = details.player.quests.find(quest => quest.questId === 'theKnightsSword');
-
     // Send the items to the widget.
     widgetItems.forEach(item => {
         details.player.outgoingPackets.setItemOnWidget(widgets.furnace.widgetId, item.slot.modelId, item.bar.barId, 125);
@@ -93,7 +91,8 @@ const loadSmeltingInterface = (details: ObjectInteractionAction) => {
 
         // TODO (Jameskmonger) I don't think that this logic is correct.. it targets all items, not just those related to the quest.
         // Check if the player has completed 'The Knight's Sword' quest, even if the level is okay.
-        if (Boolean(item.bar.quest) && (!theKnightsSwordQuest || theKnightsSwordQuest.complete)) {
+        const barQuest = item.bar.quest ? details.player.quests.find(quest => quest.questId === item.bar.quest) : undefined;
+        if (Boolean(item.bar.quest) && (!barQuest || barQuest.complete)) {
             details.player.modifyWidget(widgets.furnace.widgetId, { childId: item.slot.titleId, textColor: colors.red });
         }
     });
@@ -109,7 +108,7 @@ export const buttonClicked: buttonActionHandler = details => {
     const smeltable = widgetButtonIds.get(details.buttonId);
 
     // TODO (Jameskmonger) check for quest-specific items, e.g. the knights sword
-    // const theKnightsSwordQuest: PlayerQuest = details.player.quests.find(quest => quest.questId === 'theKnightsSword');
+    // const theKnightsSwordQuest: PlayerQuest = details.player.quests.find(quest => quest.questId === 'rs:the_knights_sword');
     // if (bar.quest !== undefined && (theKnightsSwordQuest == undefined || theKnightsSwordQuest.complete)) {
     //     details.player.sendMessage(`You need to complete The Knight's Sword quest first.`, true);
     //     return;

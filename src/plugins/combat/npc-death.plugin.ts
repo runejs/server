@@ -1,3 +1,4 @@
+import { questProgressOf, questStageMatches } from '@engine/action/hook/hook-filters';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import { findItem } from '@engine/config/config-handler';
 import { type SharedDropTable, sharedDropTables } from '@engine/config/drop-tables';
@@ -29,12 +30,16 @@ const chanceOf = (frequency: string): number => {
     return numerator / denominator;
 };
 
+/**
+ * Whether the killer may have this drop: at the quest stage(s) it names, and, for a quest item marked `unlessHeld`,
+ * only while they have none carried or banked (2004scape's quest drops, the rat's tail for one).
+ */
 const eligible = (drop: DropTable, killer: Player): boolean => {
-    if (drop.questRequirement) {
-        const quest = killer.getQuest(drop.questRequirement.questId);
-        if (quest.progress !== drop.questRequirement.stage) {
-            return false;
-        }
+    if (drop.questRequirement && !questStageMatches(questProgressOf(killer, drop.questRequirement.questId), drop.questRequirement)) {
+        return false;
+    }
+    if (drop.unlessHeld && drop.itemKey && (killer.inventory.has(drop.itemKey) || killer.bank.has(drop.itemKey))) {
+        return false;
     }
     return true;
 };

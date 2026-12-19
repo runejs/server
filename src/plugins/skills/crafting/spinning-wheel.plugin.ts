@@ -122,7 +122,7 @@ async function spinProduct(player: Player, spinnable: Spinnable, count: number):
 
             // Play animation and sound each time
             player.playAnimation(animationIds.spinSpinningWheel);
-            player.playSound(soundIds.spinWool, 5);
+            player.playSound(soundIds.spinWool);
 
             // Process the spin
             if (!processSpin(player, spinnable)) {

@@ -8,7 +8,7 @@ import { logger } from '@runejs/common';
 import type { ParentWidget, TextWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
-import { filter } from 'rxjs/operators';
+import { take } from 'rxjs/operators';
 
 export enum Emote {
     POMPOUS = 'POMPOUS',
@@ -203,6 +203,15 @@ export const goto = (to: string | Function): GoToAction => new GoToAction(to);
 
 type ParsedDialogueTree = (DialogueAction | DialogueFunction | string)[];
 
+/** Wrapped lines split into chatbox pages of at most four lines each. */
+export const dialoguePages = (lines: string[]): string[][] => {
+    const pages: string[][] = [];
+    for (let start = 0; start < lines.length; start += 4) {
+        pages.push(lines.slice(start, start + 4));
+    }
+    return pages.length > 0 ? pages : [[]];
+};
+
 interface DialogueAction {
     tag: string;
     type: string;
@@ -256,7 +265,6 @@ interface SubDialogueTreeAction extends DialogueAction {
 function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], dialogueTree: DialogueTree): ParsedDialogueTree {
     const parsedDialogueTree: ParsedDialogueTree = [];
 
-    let carryoverDialogue: string[] = [];
     for (let i = 0; i < dialogueTree.length; i++) {
         const dialogueAction = dialogueTree[i];
 
@@ -417,53 +425,19 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             }
 
             const emote = dialogueDetails[0] as Emote;
-            const text = (carryoverDialogue.join(' ') + dialogueDetails[1]) as string;
-            carryoverDialogue = [];
-
-            let lines = wrapDialogueText(text, 'ACTOR');
-            // logger.info('length = ' + lines.length + ' - lines equals this: ' + lines);
-
-            const animation = nonLineEmotes.indexOf(emote) !== -1 ? EmoteAnimation[emote] : EmoteAnimation[`${emote}_${lines.length}LINE`];
+            const text = dialogueDetails[1] as string;
 
             if (!tag) {
                 logger.warn('No tag provided for npc dialogue.');
             }
 
-            if (dialogueType !== 'player') {
-                if (lines.length > 4) {
-                    while (lines.length > 4) {
-                        const copyOfLines = lines.slice(0, lines.length);
-                        lines = lines.slice(0, 4);
-
-                        const npcDialogueAction: NpcDialogueAction = {
-                            npcId: npc as number,
-                            name: npcName,
-                            animation,
-                            lines,
-                            tag: tag || '',
-                            type: 'NPC',
-                        };
-
-                        parsedDialogueTree.push(npcDialogueAction);
-
-                        lines = copyOfLines.slice(0, copyOfLines.length);
-                        carryoverDialogue = lines.slice(4, lines.length) as string[];
-                        lines = carryoverDialogue;
-
-                        if (i === dialogueTree.length - 1 && lines.length <= 4) {
-                            const npcDialogueAction: NpcDialogueAction = {
-                                npcId: npc as number,
-                                name: npcName,
-                                animation,
-                                lines,
-                                tag: tag || '',
-                                type: 'NPC',
-                            };
-
-                            parsedDialogueTree.push(npcDialogueAction);
-                        }
-                    }
-                } else {
+            // A line longer than the chatbox's four is said over as many pages as it needs, all by the same speaker,
+            // each with the head animation for its own number of lines. (It used to carry the rest into the next
+            // entry, which put it on another speaker's page, or lost it when the next entry was a choice.)
+            for (const lines of dialoguePages(wrapDialogueText(text, 'ACTOR'))) {
+                const animation =
+                    nonLineEmotes.indexOf(emote) !== -1 ? EmoteAnimation[emote] : EmoteAnimation[`${emote}_${lines.length}LINE`];
+                if (dialogueType !== 'player') {
                     const npcDialogueAction: NpcDialogueAction = {
                         npcId: npc as number,
                         name: npcName,
@@ -472,19 +446,17 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                         tag: tag || '',
                         type: 'NPC',
                     };
-
                     parsedDialogueTree.push(npcDialogueAction);
+                } else {
+                    const playerDialogueAction: PlayerDialogueAction = {
+                        player,
+                        animation,
+                        lines,
+                        tag: tag || '',
+                        type: 'PLAYER',
+                    };
+                    parsedDialogueTree.push(playerDialogueAction);
                 }
-            } else {
-                const playerDialogueAction: PlayerDialogueAction = {
-                    player,
-                    animation,
-                    lines,
-                    tag: tag || '',
-                    type: 'PLAYER',
-                };
-
-                parsedDialogueTree.push(playerDialogueAction);
             }
         }
     }
@@ -872,81 +844,40 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
         );
     });
 
-    return new Promise((resolve, reject) => {
-        player.interfaceState.openWidget(widgetId, {
-            slot: 'chatbox',
-            multi: true,
+    player.interfaceState.openWidget(widgetId, { slot: 'chatbox', multi: true });
+
+    // A choice closes the chatbox with the child clicked (item-selection.plugin.ts); walking off or anything else
+    // closes it with none
+    const closed = await player.interfaceState.widgetClosed('chatbox');
+    const childId = closed.data;
+    const options = itemSelectionDialogues[widgetId].options;
+    const choiceIndex = typeof childId === 'number' ? options.findIndex(row => row.includes(childId)) : -1;
+    if (choiceIndex === -1) {
+        throw new Error('No item was chosen');
+    }
+    const itemId = items[choiceIndex].itemId;
+    const amount = itemSelectionDialogueAmounts[options[choiceIndex].indexOf(childId as number)];
+    if (amount === 'All') {
+        // As many as the inventory holds of the item shown
+        return { itemId, amount: player.inventory.findAll(itemId).length };
+    }
+    if (typeof amount === 'number') {
+        return { itemId, amount };
+    }
+
+    player.outgoingPackets.showNumberInputDialogue();
+    const input = await new Promise<number>((resolve, reject) => {
+        const inputSub = player.numericInputEvent.pipe(take(1)).subscribe(value => {
+            interruptSub.unsubscribe();
+            resolve(value);
         });
-
-        let actionsSub = player.interrupted$.pipe(filter(reason => reason !== 'interface')).subscribe(() => {
-            actionsSub.unsubscribe();
-            reject('Pending Actions Cancelled');
-        });
-
-        const interactionSub = player.dialogueInteractionEvent.subscribe(childId => {
-            if (!player.interfaceState.widgetOpen('chatbox', widgetId)) {
-                interactionSub.unsubscribe();
-                actionsSub.unsubscribe();
-                reject('Active Widget Mismatch');
-                return;
-            }
-
-            const options = itemSelectionDialogues[widgetId].options;
-
-            const choiceIndex = options.findIndex(arr => arr.indexOf(childId) !== -1);
-
-            if (choiceIndex === -1) {
-                interactionSub.unsubscribe();
-                actionsSub.unsubscribe();
-                reject('Choice Index Not Found');
-                return;
-            }
-
-            const optionIndex = options[choiceIndex].indexOf(childId);
-
-            if (optionIndex === -1) {
-                interactionSub.unsubscribe();
-                actionsSub.unsubscribe();
-                reject('Option Index Not Found');
-                return;
-            }
-
-            const itemId = items[choiceIndex].itemId;
-            let amount = itemSelectionDialogueAmounts[optionIndex];
-
-            if (amount === 'X') {
-                actionsSub.unsubscribe();
-
-                player.outgoingPackets.showNumberInputDialogue();
-
-                actionsSub = player.interrupted$.pipe(filter(reason => reason !== 'interface')).subscribe(() => {
-                    actionsSub.unsubscribe();
-                    reject('Pending Actions Cancelled');
-                });
-
-                const inputSub = player.numericInputEvent.subscribe(input => {
-                    inputSub.unsubscribe();
-                    actionsSub.unsubscribe();
-                    interactionSub.unsubscribe();
-
-                    if (input < 1 || input > 2147483647) {
-                        player.interfaceState.closeWidget('chatbox');
-                        reject('Invalid User Amount Input');
-                    } else {
-                        player.interfaceState.closeWidget('chatbox');
-                        resolve({ itemId, amount: input } as ItemSelection);
-                    }
-                });
-            } else {
-                if (amount === 'All') {
-                    amount = player.inventory.findAll(itemId).length;
-                }
-
-                actionsSub.unsubscribe();
-                interactionSub.unsubscribe();
-                player.interfaceState.closeWidget('chatbox');
-                resolve({ itemId, amount } as ItemSelection);
-            }
+        const interruptSub = player.interrupted$.pipe(take(1)).subscribe(() => {
+            inputSub.unsubscribe();
+            reject(new Error('No amount was entered'));
         });
     });
+    if (input < 1) {
+        throw new Error('No amount was entered');
+    }
+    return { itemId, amount: input };
 }
