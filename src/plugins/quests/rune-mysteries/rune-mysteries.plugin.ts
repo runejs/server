@@ -5,7 +5,7 @@ import { Quest } from '@engine/world/actor/player/quest';
 import type { Npc } from '@engine/world/actor/npc';
 import { packageOnAubury, talkToAubury, tradeWithAubury } from './aubury';
 import { talkToDuke } from './duke-horacio';
-import { teleportToEssenceMine, usePortal, type EssenceMineExit } from './essence-mine';
+import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { RUNE_MYSTERIES_JOURNAL } from './journal';
 import { notesOnSedridor, talkToSedridor } from './sedridor';
 import { QUEST_ID } from './stages';
@@ -16,13 +16,13 @@ import { QUEST_ID } from './stages';
  * The refusal before then is not recorded anywhere we have; it is worded as the game's other quest gates are.
  */
 const teleportOption =
-    (exit: EssenceMineExit): npcInteractionActionHandler =>
+    (exit: keyof typeof ESSENCE_MINE_EXITS): npcInteractionActionHandler =>
     async ({ player, npc }) => {
         if (!player.getQuest(QUEST_ID).complete) {
             player.sendMessage('You need to have completed the Rune Mysteries Quest to use this feature.');
             return;
         }
-        await teleportToEssenceMine(player, npc, exit);
+        await teleportToEssenceMine(player, npc, ESSENCE_MINE_EXITS[exit]);
     };
 
 export default {
@@ -64,6 +64,5 @@ export default {
             walkTo: true,
             handler: ({ player, npc }: { player: Player; npc: Npc }) => packageOnAubury(player, npc),
         },
-        { type: 'object_interaction', objectIds: 'rs:object/2492', options: 'use', walkTo: true, handler: usePortal },
     ],
 };

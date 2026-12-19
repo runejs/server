@@ -4,7 +4,7 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
-import { teleportToEssenceMine } from './essence-mine';
+import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
 
 /**
@@ -421,7 +421,7 @@ export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc 
         player.setQuestProgress(QUEST_ID, 'complete');
     }
     if (teleport) {
-        await teleportToEssenceMine(player, npc, 'sedridor');
+        await teleportToEssenceMine(player, npc, ESSENCE_MINE_EXITS.sedridor);
     }
 };
 
