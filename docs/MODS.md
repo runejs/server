@@ -234,11 +234,14 @@ npm run mods:import -- --source <folder> --namespace <ns> --select <selection.js
 
 - `<folder>` holds the source as OpenRS2 gives it: `disk/cache/` and `keys.json`.
 - `selection.json` names the roots: `squares` (`"44_83"`), `npcs`, `objects`, `items` (source numbers),
-  `sequences` and `spotanims` (`{ "<slug>": <source number> }`). The importer follows everything they reach
-  (models, animations, frames, framemaps, graphics, variables, the objects a square places) and reports what is
-  new and what the game already has.
-- Keys are slugs of names (`general_graardor`, `ork_2`); a root in `sequences`/`spotanims` takes the slug it is
-  given. A re-import keeps every key the previous one gave (from `imported.json`), and refuses a root that names an
+  `sequences`, `spotanims` and `sounds` (`{ "<slug>": <source number> }`). The importer follows everything they reach
+  (models, animations, frames, framemaps, graphics, variables, the objects a square places, the sounds a sequence's
+  frames play) and reports what is new and what the game already has.
+- A sound is the game's when the 435 has the same bytes: at the same number it stays that number, under another it
+  is moved there. Any other a frame plays is imported as the mod's own, named after the sequence; one the source lacks
+  is dropped. Sounds content names by key (a fighter's swing as captured) go in the selection's `sounds`.
+- Keys are slugs of names (`general_graardor`, `ork_2`); a root in `sequences`/`spotanims`/`sounds` takes the slug it
+  is given. A re-import keeps every key the previous one gave (from `imported.json`), and refuses a root that names an
   already imported number differently.
 - `--write` writes the mod: `cache/`, `config/<kind>/imported.json`, `imported.json` (the source's SHA-256s, the
   selection, every key's source number) and a `mod.json` if there is none. It replaces only what an import writes.

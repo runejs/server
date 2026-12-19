@@ -8,6 +8,7 @@ import { type NpcDefinition, decodeNpcFile } from '@engine/cache/npc-codec';
 import { type ObjectDefinition, decodeObjectFile } from '@engine/cache/object-codec';
 import { frameFramemap } from '@engine/cache/rewriters';
 import { type SequenceDefinition, decodeSequenceFile, encodeSequenceFile } from '@engine/cache/sequence-codec';
+import { soundFileProblem } from '@engine/cache/sound-codec';
 import { type SpotAnimDefinition, decodeSpotAnimFile } from '@engine/cache/spotanim-codec';
 import { decodeVarbitFile } from '@engine/cache/var-codec';
 import { cacheBlockFromDefinition } from '@engine/config/item-cache-config';
@@ -41,27 +42,33 @@ export const sequenceFileFor = (id: number, raw: Buffer, checked: SequenceDefini
 
 /**
  * A sequence's frame sounds, each checked against our synths by `ourSynthFor` (our id for the source's synth when ours
- * is the same sound, else null): kept, moved to our id, or dropped (0, no sound on that frame). The synth's id is the
- * high sixteen bits, how it plays (loops, distance) the low eight, which are kept.
+ * is the same sound, null when none of ours is, undefined when the source has no such synth): kept, moved to our id,
+ * kept at the source's id for the mod to bring (`imported`), or dropped (0, no sound on that frame). The synth's id is
+ * the high sixteen bits, how it plays (loops, distance) the low eight, which are kept.
  */
 export const checkedFrameSounds = (
     frameSounds: number[],
-    ourSynthFor: (sourceId: number) => number | null,
-): { sounds: number[]; removed: number[]; moved: [number, number][] } => {
+    ourSynthFor: (sourceId: number) => number | null | undefined,
+): { sounds: number[]; removed: number[]; moved: [number, number][]; imported: number[] } => {
     const removed: number[] = [];
     const moved: [number, number][] = [];
+    const imported: number[] = [];
     const sounds = frameSounds.map(sound => {
         if (sound === 0) return 0;
         const sourceId = sound >>> 8;
         const ourId = ourSynthFor(sourceId);
-        if (ourId === null) {
+        if (ourId === undefined) {
             removed.push(sourceId);
             return 0;
+        }
+        if (ourId === null) {
+            if (!imported.includes(sourceId)) imported.push(sourceId);
+            return sound;
         }
         if (ourId !== sourceId) moved.push([sourceId, ourId]);
         return (ourId << 8) | (sound & 0xff);
     });
-    return { sounds, removed, moved };
+    return { sounds, removed, moved, imported };
 };
 
 /** What a mod imports from: map squares, NPC, object and item ids, in the source's numbers. */
@@ -77,9 +84,22 @@ export interface Selection {
     sequences?: Record<string, number>;
     /** Spot anims (graphics) no definition names, a fighter's projectile or impact, each with its key's slug. */
     spotanims?: Record<string, number>;
+    /** Sound effects no definition names, a fighter's swing or death as captured, each with its key's slug. */
+    sounds?: Record<string, number>;
 }
 
-export type ImportKind = 'npcs' | 'objects' | 'items' | 'models' | 'sequences' | 'frames' | 'framemaps' | 'varbits' | 'varps' | 'spotanims';
+export type ImportKind =
+    | 'npcs'
+    | 'objects'
+    | 'items'
+    | 'models'
+    | 'sequences'
+    | 'frames'
+    | 'framemaps'
+    | 'varbits'
+    | 'varps'
+    | 'spotanims'
+    | 'sounds';
 
 /** The kinds in the order they are named and written. */
 export const IMPORT_KINDS: ImportKind[] = [
@@ -93,6 +113,7 @@ export const IMPORT_KINDS: ImportKind[] = [
     'framemaps',
     'varbits',
     'varps',
+    'sounds',
 ];
 
 /** One thing the closure reached that is not ours: its source number, its key's slug, and what made it. */
@@ -120,8 +141,9 @@ export interface ImportResult {
     /** Opcodes the 435 lacks, dropped from each definition, by key. */
     dropped: Record<string, { opcode: number; meaning: string }[]>;
     /**
-     * Frame sounds an imported sequence carried that no 435 synth is the same sound as (by their bytes), dropped, as
-     * the source's synth ids, by key: a frame sound is never played by an id that means another sound in our cache.
+     * Frame sounds an imported sequence carried whose synth the source lacks, dropped, as the source's ids, by key. One
+     * no 435 synth is the same sound as (by their bytes) is imported as the mod's own sound instead: a frame sound is
+     * never played by an id that means another sound in our cache.
      */
     droppedFrameSounds: Record<string, number[]>;
     /** Frame sounds whose synth our cache has under another id, moved to it: source id to ours, by key. */
@@ -141,6 +163,7 @@ const singular: Record<ImportKind, string> = {
     varbits: 'varbit',
     varps: 'varp',
     spotanims: 'spot anim',
+    sounds: 'sound',
 };
 
 const definitionKind: Partial<Record<ImportKind, DefinitionKind>> = { npcs: 'npc', objects: 'object', items: 'item' };
@@ -185,9 +208,9 @@ export const importSelection = (
     const remappedFrameSounds: ImportResult['remappedFrameSounds'] = {};
     // Our synths by their bytes' hash, read once: a source synth matches ours only where the bytes are the same
     let ourSynths: Map<string, number> | null = null;
-    const ourSynthFor = (sourceId: number): number | null => {
+    const ourSynthFor = (sourceId: number): number | null | undefined => {
         const file = source.single(SYNTHS, sourceId);
-        if (!file) return null;
+        if (!file) return undefined;
         ourSynths ??= new Map(
             [...ours.referenceTable(SYNTHS).groups.keys()].flatMap(id => {
                 const ourFile = ours.groupFiles(SYNTHS, id).get(0);
@@ -200,13 +223,13 @@ export const importSelection = (
         if (same && digest(same) === wanted) return sourceId;
         return ourSynths.get(wanted) ?? null;
     };
-    const checkFrameSounds = (sequence: SequenceDefinition): { removed: number[]; moved: [number, number][] } => {
-        if (!sequence.frameSounds) return { removed: [], moved: [] };
+    const checkFrameSounds = (sequence: SequenceDefinition): { removed: number[]; moved: [number, number][]; imported: number[] } => {
+        if (!sequence.frameSounds) return { removed: [], moved: [], imported: [] };
         const checked = checkedFrameSounds(sequence.frameSounds, ourSynthFor);
         sequence.frameSounds = checked.sounds;
         return checked;
     };
-    const frameSoundsOf = new Map<number, { removed: number[]; moved: [number, number][] }>();
+    const frameSoundsOf = new Map<number, { removed: number[]; moved: [number, number][]; imported: number[] }>();
     const definitions = {
         npcs: new Map<number, NpcDefinition>(),
         objects: new Map<number, ObjectDefinition>(),
@@ -259,6 +282,10 @@ export const importSelection = (
                 const file = ourFiles.sequences.get(id);
                 return file !== undefined && isDeepStrictEqual(decodeSequenceFile(id, file, '435'), definition);
             }
+            case 'sounds': {
+                const mine = ours.referenceTable(SYNTHS).groups.has(id) ? ours.groupFiles(SYNTHS, id).get(0) : undefined;
+                return mine !== undefined && mine.equals(source.single(SYNTHS, id)!);
+            }
             case 'models':
             case 'framemaps': {
                 const archive = kind === 'models' ? ARCHIVE.models : ARCHIVE.framemaps;
@@ -306,6 +333,15 @@ export const importSelection = (
                 throw new Error(`The source has no spot anim ${id}.`);
             }
             definition = decodeSpotAnimFile(id, translateSpotAnim(id, file));
+        } else if (kind === 'sounds') {
+            const file = source.single(SYNTHS, id);
+            if (!file) {
+                throw new Error(`The source has no sound ${id}.`);
+            }
+            const problem = soundFileProblem(file);
+            if (problem) {
+                throw new Error(`Sound ${id} cannot be imported: the 435 client cannot read it (${problem}).`);
+            }
         } else if (kind === 'models' || kind === 'framemaps') {
             const file = source.single(kind === 'models' ? ARCHIVE.models : ARCHIVE.framemaps, id);
             if (!file) {
@@ -392,6 +428,9 @@ export const importSelection = (
             for (const group of [...new Set(groups)]) {
                 reach('frames', group, () => slug);
             }
+            for (const sound of frameSoundsOf.get(id)?.imported ?? []) {
+                reach('sounds', sound, () => slug);
+            }
         } else if (kind === 'frames') {
             const framemaps = [...source.store.groupFiles(ARCHIVE.frames, id).values()].map(frameFramemap);
             for (const framemap of [...new Set(framemaps)]) {
@@ -413,6 +452,14 @@ export const importSelection = (
     const objectSlug = (id: number) => namedSlug('objects', id);
     const itemSlug = (id: number) => namedSlug('items', id);
 
+    // The selection's sounds first, so the names it gives them win over a frame sound's sequence's
+    for (const [slug, sound] of Object.entries(selection.sounds ?? {}).sort(([a], [b]) => a.localeCompare(b))) {
+        reach('sounds', sound, () => slug);
+        const named = imported.sounds.get(sound);
+        if (named !== undefined && named !== slug) {
+            throw new Error(`The selection names sound ${sound} ${slug}, but it is already ${namespace}:${named}.`);
+        }
+    }
     // The roots, in a fixed order: squares by name, then NPCs, objects and items by number
     const squares = new Map<string, { map: Buffer; locs: Buffer }>();
     for (const square of [...(selection.squares ?? [])].sort()) {
@@ -601,6 +648,7 @@ const writeFiles = (
     for (const [id, slug] of imported.spotanims) {
         files.set(`cache/spotanims/${slug}.dat`, translateSpotAnim(id, source.config(CONFIG.spotanims).get(id)!));
     }
+    for (const [id, slug] of imported.sounds) files.set(`cache/sounds/${slug}.dat`, source.single(SYNTHS, id)!);
     for (const [square, { map, locs }] of result.squares) {
         files.set(`cache/maps/m${square}.dat`, map);
         files.set(`cache/maps/l${square}.dat`, locs);
