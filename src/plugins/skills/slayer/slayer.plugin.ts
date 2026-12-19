@@ -1,6 +1,7 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { findShop } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
@@ -22,9 +23,12 @@ import {
     slayerNpcKeys,
     slayerTask,
     slayerTaskOf,
+    turaelSwaps,
 } from './slayer';
 
 const ENCHANTED_GEM = 'rs:enchanted_gem';
+/** Every master sells the same Slayer equipment (data/config/shops/slayer). */
+const SHOP = 'rs:slayer_equipment';
 
 const hasGem = (player: Player): boolean => player.inventory.has(gameId(ENCHANTED_GEM)) || player.bank.has(gameId(ENCHANTED_GEM));
 
@@ -46,7 +50,8 @@ const assign = async (player: Player, npc: Npc, masterId: string): Promise<void>
         return;
     }
     const running = currentTask(player);
-    if (running) {
+    const swapping = masterId === 'turael' && running !== null && turaelSwaps(running);
+    if (running && !swapping) {
         await speak(
             `You're still hunting ${slayerTask(running.task)?.name}; you have ${running.remaining} to go. Come back when you've finished your task.`,
         );
@@ -57,10 +62,22 @@ const assign = async (player: Player, npc: Npc, masterId: string): Promise<void>
         await speak("I haven't got anything you can hunt yet. Come back when you're stronger.");
         return;
     }
-    const task: PlayerSlayerTask = { task: picked.task, remaining: picked.amount, master: masterId };
+    const task: PlayerSlayerTask = {
+        task: picked.task,
+        remaining: picked.amount,
+        master: masterId,
+        ...(swapping ? { swapped: true } : {}),
+    };
     player.savedMetadata[SLAYER_KEY] = task;
     const name = slayerTask(picked.task)!.name;
-    await speak(`Excellent, you're doing great. Your new task is to kill ${picked.amount} ${name}.`, Emote.HAPPY);
+    if (swapping) {
+        // No 2006 source quotes his words for it
+        await speak(
+            `${slayerTask(running!.task)?.name} sounds too tough for you. I'll give you something easier: kill ${picked.amount} ${name}.`,
+        );
+    } else {
+        await speak(`Excellent, you're doing great. Your new task is to kill ${picked.amount} ${name}.`, Emote.HAPPY);
+    }
     if (!hasGem(player) && player.inventory.hasSpace()) {
         player.giveItem(gameId(ENCHANTED_GEM));
         await speak("You'll also need this enchanted gem: it lets Slayer Masters like myself tell you how your task is going.");
@@ -73,6 +90,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
     let wantsTask = false;
+    let wantsShop = false;
     await dialogue(
         [player, { npc, key: 'master' }],
         [
@@ -80,6 +98,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             options => [
                 'I need another assignment.',
                 [player => [Emote.GENERIC, 'I need another assignment.'], execute(() => (wantsTask = true))],
+                'Do you have anything for trade?',
+                [player => [Emote.GENERIC, 'Do you have anything for trade?'], execute(() => (wantsShop = true))],
                 'Er... nothing...',
                 [player => [Emote.GENERIC, 'Er... nothing...']],
             ],
@@ -87,6 +107,14 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     );
     if (wantsTask) {
         await assign(player, npc, masterId);
+    } else if (wantsShop) {
+        findShop(SHOP)?.open(player);
+    }
+};
+
+const trade: npcInteractionActionHandler = ({ player, npc }) => {
+    if (masterByNpc(npc.key)) {
+        findShop(SHOP)?.open(player);
     }
 };
 
@@ -106,10 +134,36 @@ const kill: npcDeathActionHandler = ({ npc, killer }) => {
     }
 };
 
-/** The enchanted gem: what the player is hunting and how many are left. */
-const activateGem: itemInteractionActionHandler = ({ player }) => {
+/**
+ * The enchanted gem puts the player through to a Slayer master (the one who gave the task; Turael when none did): how
+ * the task goes, who and where the master is, a tip for the task (2006 wiki: "These allow you to contact your slayer
+ * master, ask for tips, ask who the master is and where they are located, and most importantly see how many monsters
+ * you still have to kill"). The tips are 2009scape's; the other lines, which no 2006 source quotes, are ours.
+ */
+const activateGem: itemInteractionActionHandler = async ({ player }) => {
     const task = currentTask(player);
-    player.sendMessage(task ? progressLine(task) : 'You need something new to hunt.');
+    const masterId = task?.master ?? 'turael';
+    const master = slayerMaster(masterId)!;
+    const name = masterId.charAt(0).toUpperCase() + masterId.slice(1);
+    const tip = task ? slayerTask(task.task)?.tip : undefined;
+    await dialogue(
+        [player, { npc: master.npc, key: 'master' }],
+        [
+            master => [Emote.GENERIC, 'Hello there, what can I help you with?'],
+            options => [
+                'How am I doing so far?',
+                [master => [Emote.GENERIC, task ? progressLine(task) : 'You need something new to hunt.']],
+                'Who are you?',
+                [master => [Emote.GENERIC, `My name's ${name}, I'm a Slayer Master.`]],
+                'Where are you?',
+                [master => [Emote.GENERIC, `You'll find me in ${master.where}.`]],
+                'Got any tips for me?',
+                [master => [Emote.GENERIC, tip ? tip.join(' ') : task ? "I've no tips for that one." : 'Get a task first.']],
+                'Nothing really.',
+                [player => [Emote.GENERIC, 'Nothing really.']],
+            ],
+        ],
+    );
 };
 
 export default {
@@ -121,6 +175,13 @@ export default {
             options: 'talk-to',
             walkTo: true,
             handler: talk,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: slayerMasterIds().map(id => slayerMaster(id)!.npc),
+            options: 'trade',
+            walkTo: true,
+            handler: trade,
         },
         { type: 'npc_death', npcs: slayerNpcKeys(), handler: kill },
         { type: 'item_interaction', itemIds: ENCHANTED_GEM, options: 'activate', handler: activateGem },

@@ -83,12 +83,41 @@ describe('Slayer masters and tasks', () => {
         expect(await messages()).toContain("You've completed your task; return to a Slayer master.");
     });
 
-    it('tells from the gem how many are left', async () => {
-        self().savedMetadata.slayerTask = { task: 'goblins', remaining: 7, master: 'turael' };
+    const gem = async (option: string, expected: string) => {
         await player.openTab(3);
         await time.advance(1);
         await player.click(`item:${self().inventory.findIndex(findItem('rs:enchanted_gem')!.gameId)}`, 'Activate');
-        await time.advance(2);
-        expect(await messages()).toContain("You're assigned to kill goblins; only 7 more to go.");
+        await chat.until('Hello there, what can I help you with?');
+        await chat.click('Click here to continue');
+        await chat.until(option);
+        await chat.click(option);
+        const shown = await chat.until(expected);
+        await chat.click('Click here to continue');
+        return shown;
+    };
+
+    it('tells from the gem how many are left, and gives a tip', async () => {
+        self().savedMetadata.slayerTask = { task: 'goblins', remaining: 7, master: 'turael' };
+        expect(await gem('How am I doing so far?', "You're assigned to kill goblins; only 7 more to go.")).toBeDefined();
+        expect(await gem('Got any tips for me?', 'Goblins are mostly just annoying')).toBeDefined();
+    });
+
+    it("gets an easier task from Turael in place of another master's he never sets, once", async () => {
+        self().savedMetadata.slayerTask = { task: 'aberrant_spectres', remaining: 90, master: 'vannaka' };
+        expect(await askForTask(turael, "I'll give you something easier")).toBeDefined();
+        await chat.click('Click here to continue');
+        expect(task()).toMatchObject({ master: 'turael', swapped: true });
+        expect(task()?.task).not.toBe('aberrant_spectres');
+    });
+
+    it("opens the masters' Slayer equipment shop on Trade", async () => {
+        await player.click(turael, 'Trade');
+        for (let tick = 0; tick < 6 && !(await player.look(0)).interfaces.screen; tick++) {
+            await time.advance(1);
+        }
+        const shop = ((await player.interfaces()).widgets.screen ?? [])
+            .filter(widget => widget.visible && widget.text)
+            .map(widget => widget.text);
+        expect(shop).toContain('Slayer Equipment');
     });
 });
