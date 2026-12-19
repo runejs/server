@@ -572,7 +572,7 @@ export class Player extends Actor {
     }
 
     public async tick(): Promise<void> {
-        super.tick();
+        await super.tick();
         this.updateRunEnergy();
 
         return new Promise<void>(resolve => {

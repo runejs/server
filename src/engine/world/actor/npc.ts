@@ -307,7 +307,7 @@ export class Npc extends Actor {
     }
 
     public async tick(): Promise<void> {
-        super.tick();
+        await super.tick();
 
         return new Promise<void>(resolve => {
             resolve();
