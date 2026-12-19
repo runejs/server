@@ -59,6 +59,10 @@ describe('a placement', () => {
         expect(exclusionOf({ ...facts, handSpawnAnywhere: true })).toBeNull();
     });
 
+    it('is left out where content spawns the NPC itself, saying which', () => {
+        expect(exclusionOf({ ...facts, leftToContent: 'a quest' })).toEqual({ reason: 'content', content: 'a quest' });
+    });
+
     it('is left out in an area held for a decision, saying why', () => {
         expect(exclusionOf({ ...facts, held: 'waiting' })).toEqual({ reason: 'held', why: 'waiting' });
     });
