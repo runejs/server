@@ -143,6 +143,91 @@ export const ADDED_BY_2006: readonly {
         source: "Romeo & Juliet, reworked 7 March 2006: Phillipa, Juliet's cousin, upstairs in her house (2009scape's npc_spawns.json)",
     },
     {
+        id: 4650,
+        at: { x: 3041, y: 3194, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): Trader Stan at Port Sarim's dock (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4651,
+        at: { x: 2143, y: 3121, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Tyras (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4651,
+        at: { x: 2760, y: 3239, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Brimhaven (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4652,
+        at: { x: 2674, y: 3144, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Khazard (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4652,
+        at: { x: 3701, y: 3501, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Phasmatys (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4653,
+        at: { x: 3671, y: 2930, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Mos le'Harmless (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4653,
+        at: { x: 2954, y: 3154, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Musa Point (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4653,
+        at: { x: 3040, y: 3192, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Sarim (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4653,
+        at: { x: 2794, y: 3414, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Catherby (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4654,
+        at: { x: 2145, y: 3122, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Tyras (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4654,
+        at: { x: 2674, y: 3146, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Khazard (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4654,
+        at: { x: 3001, y: 3033, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of the Shipyard (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4655,
+        at: { x: 3701, y: 3503, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Phasmatys (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4655,
+        at: { x: 2954, y: 3157, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Musa Point (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4656,
+        at: { x: 3038, y: 3192, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Port Sarim (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4656,
+        at: { x: 2760, y: 3238, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Brimhaven (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
+        id: 4656,
+        at: { x: 2795, y: 3414, level: 0 },
+        source: "Charter ships (in the 435 cache's charter map, widget 95): a Trader Crewmember at the dock of Catherby (2009scape's npc_spawns.json; charters came after 2004scape)",
+    },
+    {
         id: 4495,
         at: { x: 2956, y: 3513, level: 0 },
         source: "Goblin Diplomacy, reworked 17 July 2006: Grubfoot, the generals' goblin (dressed by varp 62), in their hut (2009scape's npc_spawns.json has 2957,3512, Wartface's tile; beside it)",

@@ -140,6 +140,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:trader_crewmember:4654",
+        "spawn_x": 3001,
+        "spawn_y": 3033,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:shipyard_worker:39",
         "spawn_x": 3001,
         "spawn_y": 3049,

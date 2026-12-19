@@ -76,3 +76,45 @@ describe('a swing a hook sends through defence', () => {
         ]);
     });
 });
+
+describe('a hook that adds to a stage', () => {
+    beforeEach(() => {
+        rolled.length = 0;
+    });
+
+    /** An attacker whose hooks push these at the max hit stage. */
+    const withMaxHit = (multipliers: number[], bonuses: number[]): Actor =>
+        ({
+            ...npc,
+            actionPipeline: {
+                call: async (_name: string, action: { stage: string; multipliers: number[]; bonuses: number[] }) => {
+                    if (action.stage === 'maxHit') {
+                        action.multipliers.push(...multipliers);
+                        action.bonuses.push(...bonuses);
+                    }
+                },
+            },
+        }) as unknown as Actor;
+
+    it('adds its bonus to the max hit (garlic against Count Draynor, +1)', async () => {
+        await resolveSwing(withMaxHit([], [1]), npc, { attackRoll: 100, maxHit: 10, attackType: 'crush' }, 'melee', 0, {
+            guaranteed: true,
+        });
+        expect(rolled).toEqual([[0, 11]]);
+    });
+
+    it('adds it after the multipliers, which it is not scaled by', async () => {
+        // floor(15 × 1.15) = 17, then +1
+        await resolveSwing(withMaxHit([1.15], [1]), npc, { attackRoll: 100, maxHit: 15, attackType: 'crush' }, 'melee', 0, {
+            guaranteed: true,
+        });
+        expect(rolled).toEqual([[0, 18]]);
+    });
+
+    it('never takes a stage below nothing', async () => {
+        await resolveSwing(withMaxHit([], [-5]), npc, { attackRoll: 100, maxHit: 3, attackType: 'crush' }, 'melee', 0, {
+            guaranteed: true,
+        });
+        expect(rolled).toEqual([[0, 0]]);
+    });
+});

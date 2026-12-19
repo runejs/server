@@ -1,5 +1,19 @@
 [
     {
+        "npc": "rs:trader_crewmember:4656",
+        "spawn_x": 2760,
+        "spawn_y": 3238,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember",
+        "spawn_x": 2760,
+        "spawn_y": 3239,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:jungle_spider",
         "spawn_x": 2767,
         "spawn_y": 3204,

@@ -355,6 +355,13 @@ const useBankBoothAction: objectInteractionActionHandler = async details => {
 export default {
     pluginId: 'rs:banking',
     hooks: [
+        // Any NPC that offers Bank (the bankers, Fadli, Arnold Lydspor) opens it: nothing answered that option before
+        {
+            type: 'npc_interaction',
+            options: 'bank',
+            walkTo: true,
+            handler: ({ player }) => openBankInterface({ player } as Parameters<typeof openBankInterface>[0]),
+        },
         {
             type: 'object_interaction',
             objectIds: objectIds.bankBooth,
