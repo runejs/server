@@ -8,8 +8,8 @@ import type { Lockstep } from './time';
  * confirm screen (334). Declining either screen, a full inventory and an untradeable item move nothing; nor does a
  * logout between the two confirm accepts, in the live world or in the save.
  *
- * The harness clicks an item in a trade panel by its place on screen (it points at items by ref only in the inventory
- * tab), and only with a left click, so items are offered and taken back one at a time.
+ * The harness clicks an item in a trade panel by its place on screen, as it points at items by ref only in the inventory
+ * tab: a left click (press) for Offer 1 and Remove 1, the right-click menu (menuPick) for the other amounts.
  */
 const OFFER_SCREEN = 335;
 const SIDE_PANEL = 336;
@@ -71,6 +71,19 @@ const clickSlot = async (pair: Pair, channel: PlayerChannel, panel: number, slot
         throw new Error(`A click on slot ${slot} would do ${JSON.stringify(menu[0])}, not ${option}`);
     }
     await channel.press(x, y);
+    await pair.time.advance(CLICK_TICKS);
+};
+
+/** Chooses an option from an item slot's right-click menu (Offer 5, Remove X, ...). */
+const pickSlot = async (pair: Pair, channel: PlayerChannel, panel: number, slot: number, option: string): Promise<void> => {
+    const widget = await widgetById(channel, panel);
+    await channel.menuPick(widget.x + (slot % 4) * 42 + 16, widget.y + Math.floor(slot / 4) * 36 + 16, option);
+    await pair.time.advance(CLICK_TICKS);
+};
+
+/** Answers the amount prompt an X option opens, as a player types it. */
+const typeAmount = async (pair: Pair, channel: PlayerChannel, amount: number): Promise<void> => {
+    await channel.say(String(amount));
     await pair.time.advance(CLICK_TICKS);
 };
 
@@ -194,6 +207,29 @@ describe('a trade between two players', () => {
             clientInventory: (await player.look(1)).inventory.map(item => [item.id, item.amount]),
         };
 
+        // The right-click amounts, chosen as a player chooses them: Offer 5, Offer All, Remove 5, Remove X, Offer X
+        const beforeAmounts = { first: held(pair, first), second: held(pair, other) };
+        await startTrade(pair);
+        const coinsOffered = async (): Promise<number> =>
+            ((await widgetById(second, THEIR_OFFER)).items ?? [])
+                .filter(item => item.id === COINS)
+                .reduce((sum, item) => sum + item.amount, 0);
+        const amounts: Record<string, number> = {};
+        await pickSlot(pair, player, PANEL, 0, 'Offer-5');
+        amounts.offer5 = await coinsOffered();
+        await pickSlot(pair, player, PANEL, 0, 'Offer-All');
+        amounts.offerAll = await coinsOffered();
+        await pickSlot(pair, player, YOUR_OFFER, 0, 'Remove-5');
+        amounts.remove5 = await coinsOffered();
+        await pickSlot(pair, player, YOUR_OFFER, 0, 'Remove-X');
+        await typeAmount(pair, player, 45);
+        amounts.removeX45 = await coinsOffered();
+        await pickSlot(pair, player, PANEL, 0, 'Offer-X');
+        await typeAmount(pair, player, 10);
+        amounts.offerX10 = await coinsOffered();
+        await click(pair, second, OFFER_DECLINE);
+        seen.amounts = { amounts, before: beforeAmounts, after: { first: held(pair, first), second: held(pair, other) } };
+
         // A dupe attempt: the first accepts the confirm screen and logs out before the other accepts
         await startTrade(pair);
         for (let coin = 0; coin < 5; coin++) {
@@ -270,6 +306,13 @@ describe('a trade between two players', () => {
             [BRONZE_SWORD, 1],
         ]);
         expect(made.clientInventory).toEqual(made.first);
+    });
+
+    it('offers and takes back the amounts of the right-click menu, typed ones included', () => {
+        const { amounts, before, after } = seen.amounts as { amounts: Record<string, number>; before: unknown; after: unknown };
+        // 498 coins held after the trade before
+        expect(amounts).toEqual({ offer5: 5, offerAll: 498, remove5: 493, removeX45: 448, offerX10: 458 });
+        expect(after).toEqual(before);
     });
 
     it('a logout between the confirm accepts ends the trade: nothing moves, live or saved', () => {

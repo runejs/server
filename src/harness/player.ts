@@ -109,6 +109,11 @@ export interface Menu {
     menu: MenuRow[];
 }
 
+export interface MenuPick extends Menu {
+    /** The row chosen. */
+    clicked: MenuRow;
+}
+
 export interface AnimationView {
     id: number;
     exists: boolean;
@@ -370,6 +375,16 @@ export class PlayerChannel {
      */
     public menuAt(x: number, y: number): Promise<Menu> {
         return this.client.call<Menu>('menu_at', { x, y });
+    }
+
+    /**
+     * Right-clicks a screen position and chooses a row of the menu there, as a player would: by its option
+     * ("Offer 5"; a hyphen matches a space, so "Offer-5" works too), its whole line ("Offer 5 Coins"), or its
+     * place from the top of the menu (0 is the left-click default). Rejects, naming the menu, when the option is
+     * not offered. Find the position with `menuAt`. (Wrapper drafted by rune-js-gpu-render with the command.)
+     */
+    public menuPick(x: number, y: number, option: string | number): Promise<MenuPick> {
+        return this.client.call<MenuPick>('menu_pick', { x, y, option });
     }
 
     /**
