@@ -106,6 +106,8 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/1746',
     'rs:object/1747',
     'rs:object/1748',
+    // laddertop_norim: down from the Barbarian Outpost agility course's ledge
+    'rs:object/3205',
     'rs:object/12964',
     'rs:object/12965',
     'rs:object/12966',

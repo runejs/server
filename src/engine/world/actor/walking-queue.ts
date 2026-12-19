@@ -41,6 +41,7 @@ export class WalkingQueue {
         this.queue = [];
         this.blocked = false;
         this.scripted = false;
+        this.forced = false;
     }
 
     /**
@@ -49,8 +50,18 @@ export class WalkingQueue {
      */
     public scripted = false;
 
-    /** Whether the step may be taken: the map's say for a scripted walk, the game's step check otherwise. */
+    /**
+     * Whether the walk is forced: its steps are taken as given, over tiles the map would refuse (a log across a
+     * river, a rope between platforms), as 2004Scape's agility walk steps a player one tile a tick. Cleared with
+     * the walk.
+     */
+    public forced = false;
+
+    /** Whether the step may be taken: any for a forced walk, the map's say for a scripted one, the game's otherwise. */
     private stepAllowed(from: Position, to: Position): boolean {
+        if (this.forced) {
+            return true;
+        }
         return this.scripted ? this.actor.pathfinding.canMoveTo(from, to) : this.actor.pathfinding.canStep(from, to);
     }
 
@@ -65,7 +76,7 @@ export class WalkingQueue {
     /**
      * Adds the steps from the end of the walk to a tile, a tile at a time, straight then diagonal as the client
      * draws a waypoint. A step that cannot be taken ends the walk there: the actor walks up to it and stops, and
-     * later waypoints are ignored, since they lay beyond it.
+     * later waypoints are ignored, since they lay beyond it. A forced walk takes every step (set `forced` first).
      */
     public add(x: number, y: number, positionMetadata?: { [key: string]: any }): void {
         if (this.blocked) {
@@ -90,7 +101,7 @@ export class WalkingQueue {
 
             const newPosition = new Position(x - diffX, y - diffY, this.actor.position.level);
 
-            if (!this.actor.pathfinding.canMoveTo(lastPosition, newPosition)) {
+            if (!this.forced && !this.actor.pathfinding.canMoveTo(lastPosition, newPosition)) {
                 this.blocked = true;
                 return;
             }

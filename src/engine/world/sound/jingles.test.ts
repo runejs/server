@@ -90,6 +90,26 @@ describe('jingles', () => {
             expect(idOf(game.levelUp('magic', 4))).toBe(51);
         });
 
+        it("plays Slayer's, Farming's and Construction's second jingles at their 2006 unlocks", () => {
+            // Dark beasts (90) are in the 435 cache; molanisks (39) are not
+            expect(idOf(game.levelUp('slayer', 90))).toBe(62);
+            expect(idOf(game.levelUp('slayer', 39))).toBe(61);
+            // The scarecrow (23) unlocks; nothing does at 37, where OSRS plays the first jingle too
+            expect(idOf(game.levelUp('farming', 23))).toBe(11);
+            expect(idOf(game.levelUp('farming', 37))).toBe(10);
+            // The one level OSRS plays Construction's second jingle at, of those captured
+            expect(idOf(game.levelUp('construction', 40))).toBe(32);
+            expect(idOf(game.levelUp('construction', 25))).toBe(31);
+        });
+
+        it('says where every unlock list comes from', () => {
+            for (const [skill, entry] of Object.entries(file.levelUp)) {
+                if (entry.unlockJingle) {
+                    expect([skill, entry.note]).toEqual([skill, expect.any(String)]);
+                }
+            }
+        });
+
         it('refuses a jingle name that a song already has', () => {
             expect(() => new SongRegistry(regions, [], 'data/music', 'cache', [{ id: 1, name: 'lightwalk' }])).toThrow(
                 'jingle 1 is named rs:lightwalk, which song 74 already is',

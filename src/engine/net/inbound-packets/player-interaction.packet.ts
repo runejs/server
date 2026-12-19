@@ -10,6 +10,8 @@ const playerInteractionPacket = (player: Player, packet: PacketData) => {
     const packetReaders: Record<number, () => number> = {
         68: () => buffer.get('short', 'u', 'le'),
         211: () => buffer.get('short', 'u', 'le'),
+        220: () => buffer.get('short', 'u'),
+        96: () => buffer.get('short', 'u'),
     };
 
     const playerIndex = packetReaders[packetId]() - 1;
@@ -34,6 +36,9 @@ const playerInteractionPacket = (player: Player, packet: PacketData) => {
     const actions = {
         68: 0,
         211: 1,
+        220: 2,
+        // Also what the client sends for "Accept trade" on a trade request in the chatbox
+        96: 3,
     };
 
     const playerOption = playerOptions.find(playerOption => playerOption.index === actions[packetId]);
@@ -54,6 +59,16 @@ export default [
     },
     {
         opcode: 211,
+        size: 2,
+        handler: playerInteractionPacket,
+    },
+    {
+        opcode: 220,
+        size: 2,
+        handler: playerInteractionPacket,
+    },
+    {
+        opcode: 96,
         size: 2,
         handler: playerInteractionPacket,
     },

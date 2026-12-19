@@ -7480,7 +7480,75 @@
                 "walk": 189
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 6,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": -30,
+            "slash": -30,
+            "crush": -30,
+            "magic": -30
+        },
+        "animations": {
+            "defend": 193,
+            "death": 196
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2693,
+                "defend": 455,
+                "death": 454
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Gnome Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_driver": {
         "cache": {

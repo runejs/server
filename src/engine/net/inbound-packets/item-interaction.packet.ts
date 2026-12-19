@@ -42,6 +42,18 @@ const option5 = buffer => {
     return { widgetId, containerId, itemId, slot };
 };
 
+/**
+ * The fifth option on an item in an interface (Offer X, Remove X): the slot big-endian, then the widget and container
+ * as a little-endian int, then the item big-endian (the client's WidgetV1ItemInteraction).
+ */
+const option5V1 = buffer => {
+    const slot = buffer.get('short', 'u');
+    const containerId = buffer.get('short', 's', 'le');
+    const widgetId = buffer.get('short', 's', 'le');
+    const itemId = buffer.get('short', 'u');
+    return { widgetId, containerId, itemId, slot };
+};
+
 export const inventoryOption1 = buffer => {
     const slot = buffer.get('short', 'u', 'le');
     const itemId = buffer.get('short', 'u', 'le');
@@ -77,6 +89,7 @@ const itemInteractionPacket = (player: Player, packet: PacketData) => {
         228: { packetDef: option2, optionNumber: 2 },
         26: { packetDef: option3, optionNumber: 3 },
         147: { packetDef: option4, optionNumber: 4 },
+        124: { packetDef: option5V1, optionNumber: 5 },
         102: { packetDef: option5, optionNumber: 2 },
         98: { packetDef: inventoryOption4, optionNumber: 4 },
         240: { packetDef: inventoryOption1, optionNumber: 1 },
@@ -116,6 +129,11 @@ export default [
     },
     {
         opcode: 147,
+        size: 8,
+        handler: itemInteractionPacket,
+    },
+    {
+        opcode: 124,
         size: 8,
         handler: itemInteractionPacket,
     },

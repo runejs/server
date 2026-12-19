@@ -220,6 +220,9 @@ describe.each([
     ['a giant snail', 'rs:giant_snail', 3724, 1, 'Giant snail'],
     // The Barrows tunnels' bloodworm, which stood idle with no fight: its stab (2070, by its Jagex name) at a player beside it
     ['a bloodworm', 'rs:bloodworm', 2070, 1],
+    // Section 6: the gnomes' bow (190) and captured arrow; struck first, as neither sets upon a player this strong
+    ['a gnome troop', 'rs:gnome_troop:2247', 190, 1, 'Gnome troop'],
+    ['a Gnome Archer', 'rs:gnome_archer', 190, 1, 'Gnome Archer'],
 ])('%s', (_name, key, attack, defence, strikeFirst?: string) => {
     let scene: Scene;
     let seen: Observation[];
@@ -455,6 +458,8 @@ describe.each([
     ['a zygomite', 'rs:zygomite', [3326], 'Zygomite'],
     ['the Giant Roc', 'rs:giant_roc', [5024, 5023, 5025], 'Giant Roc'],
     ['the Sea Troll Queen', 'rs:sea_troll_queen', [3991, 3992], 'Sea Troll Queen'],
+    ['an abyssal guardian', 'rs:abyssal_guardian', [2187, 2186], 'Abyssal guardian'],
+    ['a gnome', 'rs:gnome:2249', [191, 190], 'Gnome'],
 ])('%s (drafted)', (_name, key, attacks, name) => {
     let scene: Scene;
     let seen: Observation[];
