@@ -373,6 +373,14 @@ export class PlayerChannel {
     }
 
     /**
+     * A left click at a screen position, as the mouse makes one: the client does whatever the top row of its menu
+     * there is (for a chatbox line, a trade request's "Accept trade"). Find the position with `menuAt`.
+     */
+    public async press(x: number, y: number): Promise<void> {
+        await this.client.call('press', { x, y });
+    }
+
+    /**
      * Every widget of every open interface, laid out where the client draws it, with its text. This is how a
      * dialogue, a quest journal or a side tab is read, and where `widget:<id>` references come from.
      */

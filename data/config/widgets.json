@@ -41,6 +41,30 @@
             }
         }
     },
+    "trade": {
+        "offerScreen": {
+            "widgetId": 335,
+            "yourOffer": 91,
+            "theirOffer": 92,
+            "tradingWith": 93,
+            "accept": 96,
+            "status": 107
+        },
+        "sidePanel": {
+            "widgetId": 336,
+            "containerId": 0
+        },
+        "confirmScreen": {
+            "widgetId": 334,
+            "question": 91,
+            "accept": 101,
+            "yourNothing": 112,
+            "theirNothing": 113,
+            "tradingWith": 117,
+            "yourItems": { "oneColumn": 98, "twoColumns": 94 },
+            "theirItems": { "oneColumn": 88, "twoColumns": 95 }
+        }
+    },
     "anvil": {
         "widgetId": 312
     },
