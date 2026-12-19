@@ -15348,7 +15348,8 @@
             },
             "turn_speed": 0,
             "minimap": false
-        }
+        },
+        "respawn_time": 1
     },
     "rs:wall_beast": {
         "cache": {
@@ -15403,7 +15404,9 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 897
-            }
+            },
+            "death_ticks": 1,
+            "max_range": 0
         },
         "drop_table": [
             {
