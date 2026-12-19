@@ -42,6 +42,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:draul_leptoc",
+        "spawn_x": 3159,
+        "spawn_y": 3433,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:guard:0",
         "spawn_x": 3173,
         "spawn_y": 3429,
@@ -117,6 +124,14 @@
         "spawn_y": 3425,
         "spawn_level": 1,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phillipa",
+        "spawn_x": 3161,
+        "spawn_y": 3432,
+        "spawn_level": 1,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

@@ -11,6 +11,7 @@ import { ManualTickDriver } from '@engine/world/tick-driver';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { RENAMED, read2004scapeNpcs, readPack } from '../npc-combat-import';
 import {
+    ADDED_BY_2006,
     DUPLICATE_DISTANCE,
     type Exclusion,
     GONE_BY_2006,
@@ -122,9 +123,20 @@ const main = async (): Promise<void> => {
     const models2004 = readPack(join(source, 'pack', 'model.pack'));
     const cache435 = new Map([...Js5Store.open(sourceCacheDir).groupFiles(2, 9)].map(([id, file]) => [id, decodeNpcFile(id, file)]));
     // Where the game had them by 2006: a moved placement goes to its new tile and square, and is checked there
-    const placements = readPlacements(source)
-        .map(placedBy2006)
-        .map(placement => (placement.movedBy ? { ...placement, square: `${placement.x >> 6}_${placement.y >> 6}` } : placement));
+    // Where the game had them by 2006: a moved placement goes to its new tile and square, and is checked there; the
+    // NPCs added by then join, under their 435 ids
+    const placements: (Placement & { movedBy?: string; addedBy?: string; wander?: number })[] = [
+        ...readPlacements(source)
+            .map(placedBy2006)
+            .map(placement => (placement.movedBy ? { ...placement, square: `${placement.x >> 6}_${placement.y >> 6}` } : placement)),
+        ...ADDED_BY_2006.map(({ id, at, wander, source: addedBy }) => ({
+            id,
+            ...at,
+            square: `${at.x >> 6}_${at.y >> 6}`,
+            addedBy,
+            wander: wander ?? 0,
+        })),
+    ];
     const placementsOfType = new Map<number, number>();
     for (const { id } of placements) {
         placementsOfType.set(id, (placementsOfType.get(id) ?? 0) + 1);
@@ -167,9 +179,10 @@ const main = async (): Promise<void> => {
     };
 
     const rows: Row[] = placements.map(placement => {
-        const idClass = classOf(placement.id);
+        // An added NPC is the 435's by its id; a 2004scape one is checked
+        const idClass: IdClass = placement.addedBy ? 'same' : classOf(placement.id);
         const name435 = cache435.get(placement.id)?.name ?? null;
-        const props = definitions2004.get(placement.id)?.props ?? {};
+        const props = placement.addedBy ? {} : (definitions2004.get(placement.id)?.props ?? {});
         const exclusion = exclusionOf({
             idClass,
             name435: name435?.toLowerCase() ?? null,
@@ -192,7 +205,7 @@ const main = async (): Promise<void> => {
             key: npcIdMap[placement.id] ?? null,
             name2004: props.name ?? null,
             name435,
-            wander: wanderOf(props),
+            wander: placement.addedBy ? (placement.wander ?? 0) : wanderOf(props),
             idClass,
             exclusion,
         };
@@ -279,6 +292,10 @@ const reviewReport = (rows: Row[], summary: string): string => {
     const renamed = rows.filter(row => !row.exclusion && row.idClass === 'renamed');
     if (renamed.length) {
         groups.set('imported, renamed by 2006: the same models, or a reviewed rename', renamed);
+    }
+    const added = rows.filter(row => (row.placement as { addedBy?: string }).addedBy);
+    if (added.length) {
+        groups.set("added by 2006, not on 2004scape's map (ADDED_BY_2006, each with its source)", added);
     }
     const moved = rows.filter(row => !row.exclusion && (row.placement as { movedBy?: string }).movedBy);
     if (moved.length) {
