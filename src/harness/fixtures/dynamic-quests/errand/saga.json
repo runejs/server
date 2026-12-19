@@ -1,7 +1,7 @@
 {
     "id": "dq:harness_errand",
     "title": "The Harness Errand",
-    "questTabId": 33,
+    "questTabId": 140,
     "points": 1,
     "premise": "A barbarian needs a bucket and will trade her pot for one.",
     "tone": "plain",

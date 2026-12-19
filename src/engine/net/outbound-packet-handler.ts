@@ -393,9 +393,10 @@ export class OutboundPacketHandler {
         }
         metadata.configs[configId] = value;
 
-        // A config packs several varbits into one signed 32-bit word, so a value using the top lane is negative and
-        // needs the full-width packet as much as a large positive one does.
-        if (value < 0 || value > 128) {
+        // The short packet carries the value in one signed byte, so 0 to 127 only: 128 arrived as -128. A config packs
+        // several varbits into one signed 32-bit word, so a value using the top lane is negative and needs the
+        // full-width packet as much as a large positive one does.
+        if (value < 0 || value > 127) {
             packet = new Packet(2);
             packet.put(value, 'INT');
             packet.put(configId, 'SHORT');

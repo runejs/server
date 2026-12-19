@@ -8,10 +8,22 @@ import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } fr
 
 /**
  * Staircases whose script waits the arrive delay itself, as 2004Scape's do for 1722 and 1723 (p_arrivedelay): a
- * player who walked up stands at the foot two ticks. The others (Camelot's 1725 and 1726, Lumbridge's 1738 to 1740
- * among them) are climbed the tick after the player gets there, as any scenery is used.
+ * player who walked up stands at the foot two ticks. Draynor Manor's 11498, 11499 and 9584 do too, two ticks after
+ * the last step in an OSRS recording (its spiral up, 11511, one), and its basement stairs, 2616 and 2617, as 2004Scape's. The others (Camelot's 1725 and 1726, Lumbridge's
+ * 1738 to 1740 among them) are climbed the tick after the player gets there, as any scenery is used.
  */
-const SCRIPT_ARRIVE_DELAYED_IDS = ['rs:object/1722', 'rs:object/1723'];
+const SCRIPT_ARRIVE_DELAYED_IDS = [
+    'rs:object/1722',
+    'rs:object/1723',
+    'rs:object/2616',
+    'rs:object/2617',
+    'rs:object/9584',
+    'rs:object/11498',
+    'rs:object/11499',
+];
+
+/** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */
+const OPTIONS = ['climb', 'climb-up', 'climb-down', 'walk-up', 'walk-down'];
 
 type Way = 'up' | 'down';
 
@@ -30,8 +42,10 @@ export const landingFor = (stairs: Staircase, from: Position, way: Way = 'up'): 
 /**
  * The jump to the far end, at once, as 2004scape's p_telejump.
  */
-const climb = (player: Player, landing: Position, way: Way, name: string): void => {
-    player.sendMessage(`You climb ${way} the ${name}.`);
+const climb = (player: Player, landing: Position, way: Way, name: string, silent = false): void => {
+    if (!silent) {
+        player.sendMessage(`You climb ${way} the ${name}.`);
+    }
     player.teleport(landing);
 };
 
@@ -66,14 +80,14 @@ export const action: objectInteractionActionHandler = ({ player, object, objectC
                 d.close();
                 if (d.action === 1 || d.action === 2) {
                     const chosen: Way = d.action === 1 ? 'up' : 'down';
-                    climb(player, landing(chosen), chosen, name);
+                    climb(player, landing(chosen), chosen, name, stairs?.silent);
                 }
             });
         return;
     }
 
-    const way: Way = option === 'climb-down' ? 'down' : 'up';
-    climb(player, landing(way), way, name);
+    const way: Way = option === 'climb-down' || option === 'walk-down' ? 'down' : 'up';
+    climb(player, landing(way), way, name, stairs?.silent);
 };
 
 export default {
@@ -82,7 +96,7 @@ export default {
         {
             type: 'object_interaction',
             objectIds: SCRIPT_ARRIVE_DELAYED_IDS,
-            options: ['climb', 'climb-up', 'climb-down'],
+            options: OPTIONS,
             walkTo: true,
             scriptArriveDelay: true,
             handler: action,
@@ -90,7 +104,7 @@ export default {
         {
             type: 'object_interaction',
             objectIds: STAIRCASE_IDS.filter(id => !objectNumbers(SCRIPT_ARRIVE_DELAYED_IDS).includes(id)),
-            options: ['climb', 'climb-up', 'climb-down'],
+            options: OPTIONS,
             walkTo: true,
             handler: action,
         },
