@@ -90,6 +90,11 @@ describe('agility shortcuts', () => {
         expect(await shortcut([2580, 9512], 2303, [2580, 9513], 'Walk-across', [2580, 9520])).toBeCloseTo(22);
     });
 
+    it("crawls through Falador's underwall tunnel and the Varrock-Edgeville one", async () => {
+        expect(await shortcut([2948, 3308], 9309, [2948, 3310], 'Climb-into', [2948, 3313])).toBe(0);
+        expect(await shortcut([3187, 3493], 9311, [3189, 3493], 'Climb-into', [3193, 3493])).toBe(0);
+    });
+
     it("climbs the Yanille dungeon's rubble up and down", async () => {
         expect(await shortcut([2617, 9572], 2317, [2616, 9572], 'Climb-up', [2615, 9506])).toBeCloseTo(6);
         expect(await shortcut([2615, 9505], 2318, [2615, 9504], 'Climb-down', [2616, 9571])).toBe(0);

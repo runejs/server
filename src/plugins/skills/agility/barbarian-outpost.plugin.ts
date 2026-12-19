@@ -12,6 +12,7 @@ import * as course from '../../../../data/config/agility/barbarian-outpost.json'
 import {
     Glide,
     LOG_BALANCE,
+    Sound,
     climb,
     courseObstacle,
     fall,
@@ -115,6 +116,7 @@ const pipe = ({ player, position }: ObjectInteractionAction) => {
         }
         const end = new Position(start.x, start.y + (fromOutpost ? -3 : 3), start.level);
         await glide(player, PIPE_SQUEEZE, 30, end, 30, 126, fromOutpost ? Glide.SOUTH : Glide.NORTH, 3);
+        player.playSound(Sound.SQUEEZE_IN);
         player.skills.addExp('agility', course.pipeXp);
         await pDelay(0);
     });
@@ -146,6 +148,7 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
         player.instance.animateGameObject(object, ROPE_ANIMATION);
         await glide(player, ROPESWING, 20, new Position(start.x, start.y - 5, start.level), 45, 70, Glide.SOUTH, 0);
         player.sendMessage('You skillfully swing across.');
+        player.playSound(Sound.SWING_ACROSS);
         player.skills.addExp('agility', obstacle(0).xp);
         done(player, 0);
     });
@@ -157,14 +160,18 @@ const log = ({ player, position }: ObjectInteractionAction) =>
         await pDelay(0);
         player.sendMessage('You walk carefully across the slippery log...');
         player.overrideStance(LOG_BALANCE);
-        await walkOver(player, -6, 0);
+        await walkOver(player, -2, 0);
+        player.playSound(Sound.LOG_BALANCE, 4);
+        await walkOver(player, -4, 0);
         if (!keepsFooting(player, 185, 260)) {
             const { x, y, level } = player.position;
             player.sendMessage('...You lose your footing and fall into the water.');
             player.playAnimation(STUMBLE);
+            player.playSound(Sound.STUMBLE_LOOP, 10);
             player.face(new Position(x, y - 2, level), false, false, false);
             await pDelay(0);
             player.sendMessage('Something in the water bites you!');
+            player.playSound(Sound.WATERSPLASH);
             player.exactMove(new Position(x, y - 1, level), 5, Glide.SOUTH);
             player.overrideStance(SWIMMING);
             await pDelay(0);
@@ -175,6 +182,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
             dealDamage(player, { damage: fallDamage(player, 0.09) });
             return;
         }
+        player.playSound(Sound.LOG_BALANCE, 2);
         await walkOver(player, -3, 0);
         player.sendMessage('...You make it safely to the other side.');
         await walkOver(player, -1, 0);
@@ -200,9 +208,12 @@ const ledge = ({ player }: ObjectInteractionAction) =>
         player.sendMessage('You put your foot on the ledge and try to edge across...');
         player.playAnimation(INTO_SIDESTEP);
         player.overrideStance(SIDESTEP);
-        await walkOver(player, -2, 0);
+        await walkOver(player, -1, 0);
+        player.playSound(Sound.BALANCING_LEDGE, 2, 10);
+        await walkOver(player, -1, 0);
         if (!keepsFooting(player, 210, 260)) {
             player.playAnimation(STUMBLE);
+            player.playSound(Sound.STUMBLE_LOOP, 10);
             player.sendMessage('You slip and fall onto the spikes below.');
             await pDelay(0);
             const { x, y, level } = player.position;
@@ -214,7 +225,9 @@ const ledge = ({ player }: ObjectInteractionAction) =>
             await pDelay(0);
             return;
         }
+        player.playSound(Sound.BALANCING_LEDGE);
         await walkOver(player, -2, 0);
+        player.playSound(Sound.BALANCING_LEDGE);
         player.overrideStance(null);
         const { x, y, level } = player.position;
         player.teleport(new Position(x, y - 1, level));
@@ -234,6 +247,7 @@ const wall = ({ player, position }: ObjectInteractionAction) => {
         const start = new Position(position.x - 1, position.y, position.level);
         await pDelay(0);
         await walkOverTo(player, start);
+        player.playSound(Sound.CLIMB_WALL, 1, 40);
         await glide(player, CRUMBLED_WALL, 30, new Position(start.x + 2, start.y, start.level), 30, 100, Glide.EAST, 2);
         player.skills.addExp('agility', obstacle(4).xp);
         if (position.equals(LAST_WALL)) {

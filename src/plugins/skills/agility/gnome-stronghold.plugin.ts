@@ -4,7 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import * as course from '../../../../data/config/agility/gnome-stronghold.json';
-import { Glide, LOG_BALANCE, climb, courseObstacle, forceWalk, glide, onObstacle, pDelay, walkOverTo } from './obstacles';
+import { Glide, LOG_BALANCE, Sound, climb, courseObstacle, forceWalk, glide, onObstacle, pDelay, walkOverTo } from './obstacles';
 
 /**
  * The Gnome Stronghold agility course, after 2004Scape's gnome_course.rs2 obstacle by obstacle, each starting the
@@ -55,6 +55,7 @@ const logBalance = ({ player }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         trainerSays(player, 'Okay get over that log, quick quick!');
         player.sendMessage('You walk carefully across the slippery log...');
+        player.playSound(Sound.LOG_BALANCE, 4);
         await forceWalk(player, 0, -7, LOG_BALANCE, obstacle(0).xp);
         player.sendMessage('...You make it safely to the other side.');
         done(player, 0);
@@ -87,6 +88,7 @@ const rope = ({ player }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         player.sendMessage('You carefully cross the tightrope.');
         trainerSays(player, 'Come on scaredy cat, get across that rope!');
+        player.playSound(Sound.TIGHTROPE, 5);
         await forceWalk(player, 6, 0, LOG_BALANCE, obstacle(3).xp);
         done(player, 3);
     });
@@ -133,9 +135,11 @@ const pipe = ({ player, position }: ObjectInteractionAction) => {
             return;
         }
         await glide(player, PIPE_SQUEEZE, 30, new Position(mouth.x, mouth.y + 3, mouth.level), 30, 126, Glide.NORTH, 3);
+        player.playSound(Sound.SQUEEZE_IN);
         player.teleport(new Position(mouth.x, FAR_PIPE_Y - 1, mouth.level));
         await pDelay(0);
         await glide(player, PIPE_SQUEEZE, 30, new Position(mouth.x, FAR_PIPE_Y + 2, mouth.level), 30, 126, Glide.NORTH, 3);
+        player.playSound(Sound.SQUEEZE_IN);
         player.skills.addExp('agility', obstacle(6).xp);
         done(player, 6);
     });

@@ -9,6 +9,7 @@ import {
     CLIMBING,
     Glide,
     LOG_BALANCE,
+    Sound,
     courseObstacle,
     fall,
     fallDamage,
@@ -82,6 +83,7 @@ const ridge = async (player: Player, dy: number): Promise<boolean> => {
     }
     player.overrideStance([FALLING, FALLING, FALLING, FALLING, FALLING, FALLING, FALLING]);
     player.playAnimation(764);
+    player.playSound(Sound.STUMBLE_LOOP, 10);
     player.sendMessage('You lose your footing and fall into the wolf pit.');
     player.face(new Position(player.position.x - 2, player.position.y, player.position.level), false, false, false);
     await pDelay(0);
@@ -133,6 +135,7 @@ const northGates = ({ player, object }: ObjectInteractionAction) =>
         player.sendMessage('You skillfully balance across the ridge...');
         await pDelay(0);
         player.skills.addExp('agility', course.ridgeXp);
+        player.playSound(Sound.DOOR_OPEN);
         const { x, y, level } = player.position;
         player.teleport(new Position(x, y - 2, level));
     });
@@ -157,12 +160,14 @@ const pipe = ({ player, position }: ObjectInteractionAction) => {
         }
         await pDelay(0);
         await glide(player, PIPE_SQUEEZE, 30, new Position(position.x, position.y + 2, position.level), 30, 126, Glide.NORTH, 3);
+        player.playSound(Sound.SQUEEZE_IN);
         await pDelay(0);
         // Out at the far end's mouth, and through the far pipe
         const farMouth = new Position(position.x, position.y + 9, position.level);
         player.teleport(farMouth);
         await pDelay(0);
         await glide(player, PIPE_SQUEEZE, 30, new Position(farMouth.x, farMouth.y + 3, farMouth.level), 30, 126, Glide.NORTH, 3);
+        player.playSound(Sound.SQUEEZE_IN);
         player.skills.addExp('agility', obstacle(0).xp);
         done(player, 0);
     });
@@ -192,6 +197,7 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
         player.instance.animateGameObject(object, ROPE_ANIMATION);
         await glide(player, ROPESWING, 20, new Position(start.x, start.y + 5, start.level), 45, 70, Glide.NORTH, 0);
         player.sendMessage('You skillfully swing across.');
+        player.playSound(Sound.SWING_ACROSS);
         player.skills.addExp('agility', obstacle(1).xp);
         done(player, 1);
     });
@@ -200,8 +206,10 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
 const steppingStones = ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         player.sendMessage('You carefully start crossing the stepping stones...');
-        const jumpTo = async (stones: number) =>
-            glide(player, SPOT_JUMP, 0, new Position(position.x - stones, position.y, position.level), 15, 30, Glide.WEST, 1);
+        const jumpTo = async (stones: number) => {
+            player.playSound(Sound.JUMP_NO_LAND);
+            await glide(player, SPOT_JUMP, 0, new Position(position.x - stones, position.y, position.level), 15, 30, Glide.WEST, 1);
+        };
         for (const stones of [0, 1, 2]) {
             await jumpTo(stones);
         }
@@ -214,6 +222,7 @@ const steppingStones = ({ player, position }: ObjectInteractionAction) =>
                 fallDamage(player, 0.2),
                 '...You lose your footing and fall into the lava.',
             );
+            player.playSound(Sound.SIZZLE);
             return;
         }
         for (const stones of [3, 4, 5]) {
@@ -230,6 +239,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
         await pDelay(0);
         player.sendMessage('You walk carefully across the slippery log...');
         player.overrideStance(LOG_BALANCE);
+        player.playSound(Sound.LOG_BALANCE, 3);
         await walkOver(player, -4, 0);
         if (!keepsFooting(player, 200, 250)) {
             const { x, y, level } = player.position;
@@ -245,8 +255,10 @@ const log = ({ player, position }: ObjectInteractionAction) =>
             player.teleport(new Position(landed.x, landed.y - 1, landed.level));
             return;
         }
+        player.playSound(Sound.LOG_BALANCE, 2);
         await walkOver(player, -3, 0);
         player.sendMessage('You skillfully edge across the gap.');
+        player.playSound(Sound.LOG_BALANCE, 2);
         await walkOver(player, -1, 0);
         player.overrideStance(null);
         player.skills.addExp('agility', obstacle(3).xp);
@@ -257,6 +269,7 @@ const rocks = ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         await pDelay(0);
         player.overrideStance(CLIMBING);
+        player.playSound(Sound.CLIMBING_LOOP, 7);
         await walkOverTo(player, new Position(position.x, position.y, player.position.level));
         await walkOver(player, 0, -3);
         player.overrideStance(null);
