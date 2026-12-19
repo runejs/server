@@ -1,3 +1,4 @@
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldInstance } from '@engine/world/instances';
@@ -103,4 +104,50 @@ export const walkThroughDoor = async (player: Player, door: LandscapeObject, lea
     player.teleport(destination);
     void swingDoor(player.instance, door, leafId);
     player.playSound(soundIds.openDoor);
+};
+
+/** A double door's two leaves: the closed left and right doors' object numbers, and the open leaf each swings to. */
+export interface DoubleDoorLeaves {
+    left: number;
+    right: number;
+    leftOpen: number;
+    rightOpen: number;
+}
+
+/**
+ * Takes the player through a double door as 2004Scape's `~open_and_close_double_door2` does: one entering is put on
+ * the clicked leaf's tile (held there unless already in the doorway) and goes through to the tile it swings to; one
+ * leaving steps onto the leaf's tile. Both leaves swing open for {@link DOOR_SWING_TICKS}, turning opposite ways.
+ */
+export const walkThroughDoubleDoor = async (
+    player: Player,
+    door: LandscapeObject,
+    leaves: DoubleDoorLeaves,
+    entering: boolean,
+): Promise<void> => {
+    const left = door.objectId === leaves.left;
+    const [cx, cy] = doorCloseOffset(door);
+    const otherAt = new Position(door.x + (left ? cx : -cx), door.y + (left ? cy : -cy), door.level);
+    const otherId = left ? leaves.right : leaves.left;
+    const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
+    const doorway = new Position(door.x, door.y, door.level);
+
+    player.playSound(soundIds.openDoor);
+    let destination = doorway;
+    if (entering) {
+        if (!player.position.equals(doorway) && !player.position.equals(otherAt)) {
+            player.teleport(doorway);
+            await player.delayManager.applyDelay(ONTO_DOOR_TICKS);
+        }
+        const [dx, dy] = doorOpenOffset(door);
+        destination = new Position(door.x + dx, door.y + dy, door.level);
+    }
+    player.teleport(destination);
+
+    // The left leaf turns back a quarter and the right on a quarter, each the other way for the other leaf
+    const turn = (quarters: number) => (door.orientation + quarters) & 3;
+    void swingDoor(player.instance, door, left ? leaves.leftOpen : leaves.rightOpen, turn(left ? 3 : 1));
+    if (other) {
+        void swingDoor(player.instance, other, left ? leaves.rightOpen : leaves.leftOpen, turn(left ? 1 : 3));
+    }
 };
