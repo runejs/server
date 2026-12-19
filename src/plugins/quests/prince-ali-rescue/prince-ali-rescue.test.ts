@@ -68,17 +68,20 @@ describe('Prince Ali Rescue', () => {
 
     it('writes the key’s journal line by the key’s status, and strikes the kit carried', () => {
         const carrying = (items: string[]) => (itemKey: string) => items.includes(itemKey);
+        // The 2006 screenshot's page: the kidnapping struck, plain steps without full stops, red only on Leela's
         const none = gatheringJournal(KeyStatus.none, carrying([]));
-        expect(none).toContain('<col=800000>draynor village.</col>');
-        expect(none).toContain('<col=800000>duplicate</col>');
-        expect(none).toContain('Get some <col=800000>rope</col>');
+        expect(none).toContain('<str>Prince Ali has been kidnapped');
+        expect(none).toContain('Talk to <col=800000>Leela</col> near <col=800000>Draynor Village</col> for advice\n');
+        expect(none).toContain('Get a duplicate of the key that is imprisoning the prince\n');
+        expect(none).toContain("Get some rope to tie up the Princes' kidnapper\n");
+        expect(none).not.toContain('I started this quest by speaking to Hassan');
         const made = gatheringJournal(KeyStatus.made, carrying(['rs:rope', 'rs:wig']));
-        expect(made).toContain('I have duplicated a key, I need to get it from <col=800000>Leela.</col>');
-        expect(made).toContain('<str>I have some rope with me.</str>');
-        expect(made).toContain('<str>I have a wig suitable for disguise with me.</str>');
-        expect(made).not.toContain('Get a <col=800000>Wig</col>');
+        expect(made).toContain('I have duplicated a key, I need to get it from <col=800000>Leela</col>');
+        expect(made).toContain('<str>I have some rope with me</str>');
+        expect(made).toContain('<str>I have a wig suitable for disguise with me</str>');
+        expect(made).not.toContain('Get a Wig');
         expect(gatheringJournal(KeyStatus.claimed, carrying([]))).toContain(
-            '<str>I have duplicated a key, I need to get it from Leela.</str>',
+            '<str>I have duplicated a key, I need to get it from Leela</str>',
         );
     });
 

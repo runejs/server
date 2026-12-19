@@ -37,7 +37,7 @@ export const materialsJournal = (swordMade: boolean): string =>
                   `I should return it to the ${red('Squire')} for my ${red('reward')}`,
               ]
             : [
-                  `according to ${red('Thurgo')} to make a ${red('replica sword')} he will need ${red('two Iron Bars')} and some ${red('Blurite Ore. Blurite Ore')} can only be found ${red("deep in the caves below Thurgo's house")}`,
+                  `According to ${red('Thurgo')} to make a ${red('replica sword')} he will need ${red('two Iron Bars')} and some ${red('Blurite Ore. Blurite Ore')} can only be found ${red("deep in the caves below Thurgo's house")}`,
               ]),
     );
 

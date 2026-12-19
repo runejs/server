@@ -12,8 +12,6 @@ import { BLONDE_WIG, KeyStatus, type KeyStatusValue, PASTE, PINK_SKIRT, ROPE, St
 
 const hassan = done(`I started this quest by speaking to Hassan in Al-Kharid Palace. He told me I should speak to Osman the spymaster.`);
 const osman = done(`I should go and speak to Osman for details on the quest.`);
-const kidnapped = (village: string): string =>
-    `${red('Prince Ali')} has been ${red('kidnapped')} but luckily the spy ${red('Leela')} has found he is being held near ${red(village)} I will need to ${red('disguise')} the ${red('Prince')} and ${red('tie')} up his ${red('captor')} to ${red('free')} him from their ${red('clutches.')}`;
 const kidnappedDone = done(
     `Prince Ali has been kidnapped but luckily the spy Leela has found he is being held near Draynor Village. I will need to disguise the Prince and tie up his captor to free him from their clutches.`,
 );
@@ -26,37 +24,36 @@ const kit = `the ${red('Skin Potion')}, ${red('Pink Skirt')}, ${red('Rope')}, ${
 
 const keyLine = (status: KeyStatusValue): string => {
     if (status === KeyStatus.made) {
-        return `I have duplicated a key, I need to get it from ${red('Leela.')}`;
+        return `I have duplicated a key, I need to get it from ${red('Leela')}`;
     }
     if (status === KeyStatus.claimed) {
-        return done(`I have duplicated a key, I need to get it from Leela.`);
+        return done(`I have duplicated a key, I need to get it from Leela`);
     }
-    return `Get a ${red('duplicate')} of the ${red('key')} that is ${red('imprisoning')} the ${red('prince.')}`;
+    return `Get a duplicate of the key that is imprisoning the prince`;
 };
 
-/** The rescue kit's lines, each struck while the player carries the piece. */
+/** The rescue kit's lines, each struck while the player carries the piece (2009scape's; the screenshot shows none carried). */
 const kitLines = (carrying: (itemKey: string) => boolean): string[] => [
-    carrying(ROPE) ? done(`I have some rope with me.`) : `Get some ${red('rope')} to tie up the Princes' ${red('kidnapper.')}`,
+    carrying(ROPE) ? done(`I have some rope with me`) : `Get some rope to tie up the Princes' kidnapper`,
     carrying(PASTE)
-        ? done(`I have some skin paste suitable for disguise with me.`)
-        : `Get something to ${red('colour')} the ${red("Princes' skin")} as a ${red('disguise.')}`,
-    carrying(PINK_SKIRT)
-        ? done(`I have a skirt suitable for a disguise with me.`)
-        : `Get a ${red('skirt')} similar to his ${red('kidnapper')} as ${red('disguise.')}`,
-    carrying(BLONDE_WIG)
-        ? done(`I have a wig suitable for disguise with me.`)
-        : `Get a ${red('Wig')} to ${red('help disguise')} the ${red('prince.')}`,
+        ? done(`I have some skin paste suitable for disguise with me`)
+        : `Get something to colour the Princes' skin as disguise`,
+    carrying(PINK_SKIRT) ? done(`I have a skirt suitable for a disguise with me`) : `Get a skirt similar to his kidnapper as disguise`,
+    carrying(BLONDE_WIG) ? done(`I have a wig suitable for disguise with me`) : `Get a Wig to help disguise the prince`,
 ];
 
-/** The journal while Osman's instructions are being followed, by what the player has of the kit. */
+/**
+ * The journal while Osman's instructions are followed, as a 2006 screenshot of it has it (Indio3's quest-journals
+ * qpar_01, which Lost City 377's prince_journal.rs2 copies): the kidnapping struck through, then the steps in plain
+ * blue without full stops, red only on Leela and Draynor Village; no Hassan or Osman lines above. The key's states,
+ * which the screenshot cannot show, and the struck pieces of the kit carried, are 2009scape's.
+ */
 export const gatheringJournal = (status: KeyStatusValue, carrying: (itemKey: string) => boolean): string =>
     journal(
-        hassan,
-        osman,
-        // 2009scape's own lower case before the key is made, the authentic typo
-        kidnapped(status === KeyStatus.none ? 'draynor village.' : 'Draynor Village.'),
-        `To do this I should:-`,
-        `Talk to ${red('Leela')} near ${red('Draynor Village')} for advice.`,
+        done(
+            `Prince Ali has been kidnapped but luckily the spy Leela has found he is being held near draynor village. I will need to disguise the Prince and tie up his captor to free him from their clutches. To do this I should:`,
+        ),
+        `Talk to ${red('Leela')} near ${red('Draynor Village')} for advice`,
         keyLine(status),
         ...kitLines(carrying),
     );

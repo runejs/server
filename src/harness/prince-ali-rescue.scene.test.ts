@@ -235,7 +235,7 @@ describe('Prince Ali Rescue', () => {
         expect(said).toContain('Osman takes the key imprint and the bronze bar.');
         expect([held('rs:key_print'), held('rs:bronze_bar')]).toEqual([0, 0]);
         expect(quest().metadata.keyStatus).toBe(1);
-        expect((await journal()).text).toContain('I have duplicated a key, I need to get it from Leela.');
+        expect((await journal()).text).toContain('I have duplicated a key, I need to get it from Leela');
     }, 180_000);
 
     it("has Thessalia's clothes shop in Varrock, where the pink skirt is sold", async () => {
