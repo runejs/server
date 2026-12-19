@@ -3532,9 +3532,9 @@
             "crush": 2
         },
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4672,
+            "defend": 4671,
+            "death": 4673
         },
         "combat": {
             "type": "melee",
@@ -14950,9 +14950,9 @@
             "ranged": 4
         },
         "animations": {
-            "attack": 260,
-            "defend": 261,
-            "death": 263
+            "attack": 422,
+            "defend": 424,
+            "death": 836
         },
         "combat": {
             "type": "melee",

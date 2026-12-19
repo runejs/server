@@ -360,7 +360,8 @@ describe('dying to a scorpion', () => {
  */
 describe('a scorpion that sees a weak player', () => {
     const SEED = 16;
-    const SCORPION_ATTACK = 248;
+    // 248, once written as its attack, holds its last frame: the death (npc-sequence-skeletons.ts)
+    const SCORPION_ATTACK = 246;
     const START = { x: 3223, y: 3221 };
     const SCORPION_TILE = { x: 3226, y: 3221 };
 
@@ -384,7 +385,7 @@ describe('a scorpion that sees a weak player', () => {
     });
 
     it('has attack, block and death animations the client knows', async () => {
-        for (const id of [SCORPION_ATTACK, 247, 251]) {
+        for (const id of [SCORPION_ATTACK, 247, 248]) {
             expect((await player.animation(id)).exists).toBe(true);
         }
     });

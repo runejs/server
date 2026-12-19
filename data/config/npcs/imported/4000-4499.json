@@ -12688,9 +12688,9 @@
             "ranged": -42
         },
         "animations": {
-            "attack": 240,
-            "defend": 241,
-            "death": 243
+            "attack": 2705,
+            "defend": 2706,
+            "death": 2707
         },
         "combat": {
             "type": "melee",
@@ -13662,9 +13662,9 @@
             "ranged": -42
         },
         "animations": {
-            "attack": 240,
-            "defend": 241,
-            "death": 243
+            "attack": 2705,
+            "defend": 2706,
+            "death": 2707
         },
         "combat": {
             "type": "melee",

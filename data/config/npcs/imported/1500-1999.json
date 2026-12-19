@@ -3061,9 +3061,9 @@
             "crush": 2
         },
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4666,
+            "defend": 4664,
+            "death": 4668
         },
         "combat": {
             "type": "melee",
@@ -3301,9 +3301,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4658,
+            "defend": 4657,
+            "death": 4659
         },
         "combat": {
             "type": "melee",
@@ -3501,9 +3501,9 @@
         },
         "defensive_stats": {},
         "animations": {
-            "attack": 128,
-            "defend": 129,
-            "death": 131
+            "attack": 4658,
+            "defend": 4657,
+            "death": 4659
         },
         "combat": {
             "type": "melee",
@@ -3703,6 +3703,19 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[61, 8107], [33, 6055], [41, 6061]]
+        },
+        "animations": {
+            "attack": 4636,
+            "defend": 4637,
+            "death": 4641
+        },
+        "combat": {
+            "dragonfire": {
+                "animation": 4640,
+                "far_breath": {
+                    "animation": 4682
+                }
+            }
         }
     },
     "rs:iron_dragon": {
@@ -3718,6 +3731,19 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[61, 32811], [33, 32798], [41, 32803]]
+        },
+        "animations": {
+            "attack": 4636,
+            "defend": 4637,
+            "death": 4641
+        },
+        "combat": {
+            "dragonfire": {
+                "animation": 4640,
+                "far_breath": {
+                    "animation": 4682
+                }
+            }
         }
     },
     "rs:steel_dragon": {
@@ -3733,6 +3759,19 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[61, 39987], [33, 40103], [41, 40107]]
+        },
+        "animations": {
+            "attack": 4636,
+            "defend": 4637,
+            "death": 4641
+        },
+        "combat": {
+            "dragonfire": {
+                "animation": 4640,
+                "far_breath": {
+                    "animation": 4682
+                }
+            }
         }
     },
     "rs:wild_dog": {

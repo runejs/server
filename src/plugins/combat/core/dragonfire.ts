@@ -120,9 +120,10 @@ export const breathesThisTurn = (npc: Npc, target: Actor): boolean => {
  * protection prayer turns aside; Elvarg's also takes a tenth of the player's prayer.
  */
 export const breathe = (npc: Npc, player: Player): void => {
-    const rules = npcDetailsOf(npc)?.combat?.dragonfire?.rules ?? 'chromatic';
+    const dragonfire = npcDetailsOf(npc)?.combat?.dragonfire;
+    const rules = dragonfire?.rules ?? 'chromatic';
     player.interfaceState.closeAllSlots();
-    npc.playAnimation(BREATH_ANIMATION);
+    npc.playAnimation(dragonfire?.animation ?? BREATH_ANIMATION);
     npc.playGraphics({ id: BREATH_GRAPHIC, delay: 0, height: BREATH_HEIGHT });
     player.playSound(BREATH_SOUND);
     const maxHit = dragonfireMaxHit(npc, player);
