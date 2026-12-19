@@ -1,74 +1,10 @@
 [
     {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2120,
-        "spawn_y": 4708,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2121,
-        "spawn_y": 4714,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2122,
-        "spawn_y": 4695,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2122,
-        "spawn_y": 4720,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2123,
-        "spawn_y": 4701,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:giant_bat:1005",
         "spawn_x": 2127,
         "spawn_y": 4679,
         "spawn_level": 1,
         "movement_radius": 8,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2128,
-        "spawn_y": 4719,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2129,
-        "spawn_y": 4698,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2129,
-        "spawn_y": 4707,
-        "spawn_level": 1,
-        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -80,75 +16,11 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2129,
-        "spawn_y": 4725,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2134,
-        "spawn_y": 4702,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2136,
-        "spawn_y": 4718,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2137,
-        "spawn_y": 4725,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2139,
-        "spawn_y": 4697,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2141,
-        "spawn_y": 4709,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:giant_bat:1005",
         "spawn_x": 2145,
         "spawn_y": 4676,
         "spawn_level": 1,
         "movement_radius": 8,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2145,
-        "spawn_y": 4703,
-        "spawn_level": 1,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:half_soulless",
-        "spawn_x": 2145,
-        "spawn_y": 4721,
-        "spawn_level": 1,
-        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
