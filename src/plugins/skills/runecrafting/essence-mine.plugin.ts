@@ -1,8 +1,10 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { randomBetween } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import { projectileLockOn } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { fireProjectile, flightDistance } from '@plugins/combat/core/projectiles';
 
@@ -60,6 +62,13 @@ const TELEPORT_SOUND = 200;
 /** As 2004scape's `~player_projectile(npc_coord, coord, uid, curse_travel, 31, 31, 61, 16, 0, 128, 5)`. */
 const CURSE_TRAVEL = { startHeight: 31, endHeight: 31, delay: 61, slope: 16, length: 0, offset: 128, step: 5 };
 const TELEPORT_TICKS = 4;
+/**
+ * The portal's curse: 2004scape's `~player_projectile(loc_coord, coord, uid, curse_travel, 15, 31, 0, 16, 0, 128, 5)`,
+ * flying the 30 cycles its OSRS capture notes.
+ */
+const PORTAL_TRAVEL = { startHeight: 15, endHeight: 31, slope: 16, offset: 128, cycles: 30 };
+/** The players who see the portal's curse: those within the client's view of it. */
+const VIEW_SIDE = 31;
 
 const wait = async (player: Player, ticks: number): Promise<boolean> => {
     try {
@@ -96,8 +105,27 @@ export const essenceMineExit = (player: Player): Position => {
     return saved ? new Position(saved.x, saved.y, saved.level) : ESSENCE_MINE_EXITS.sedridor;
 };
 
-/** A portal out: the curse's impact on the player, the teleport sound, a tick, then back where they came from. */
-const leave: objectInteractionActionHandler = async ({ player }) => {
+/**
+ * A portal out: the curse flies from the portal to the player and lands on them, the teleport sound, a tick, then back
+ * where they came from.
+ */
+const leave: objectInteractionActionHandler = async ({ player, position }) => {
+    const portal = new Position(position.x, position.y, position.level);
+    for (const viewer of activeWorld.findNearbyPlayers(portal, VIEW_SIDE, player.instance.instanceId)) {
+        viewer.outgoingPackets.sendProjectile(
+            portal,
+            player.position.x - portal.x,
+            player.position.y - portal.y,
+            TRAVEL,
+            PORTAL_TRAVEL.startHeight,
+            PORTAL_TRAVEL.endHeight,
+            PORTAL_TRAVEL.cycles,
+            projectileLockOn(player),
+            0,
+            PORTAL_TRAVEL.slope,
+            PORTAL_TRAVEL.offset,
+        );
+    }
     player.playGraphics({ id: IMPACT, height: 124, delay: 30 });
     player.playSound(TELEPORT_SOUND, 10);
     if (!(await wait(player, 1))) {
