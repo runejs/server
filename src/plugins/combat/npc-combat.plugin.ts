@@ -30,7 +30,27 @@ const enterTheWorld: npcInitActionHandler = ({ npc }) => {
 };
 
 /**
- * An NPC that is hit while not already fighting turns on whoever hit it, if its config lets it.
+ * How long after an NPC's last action (the tick it could next have attacked) a hit finds it ready to flinch again,
+ * though it is still fighting: 2004Scape's `npc_retal_ready`, `%npc_action_delay + 8 < map_clock`.
+ */
+export const RETALIATE_READY_TICKS = 8;
+
+/**
+ * Whether a hit turns the NPC on whoever hit it, as 2004Scape's `npc_retal_ready` decides: when it is not fighting,
+ * or when it is fighting but has not acted for a while (held where it cannot reach, chasing in vain). Anything else
+ * it is busy with (a conversation, a script) it is left to.
+ */
+export const readyToRetaliate = (npc: Npc): boolean => {
+    if (!npc.interaction.active) {
+        return true;
+    }
+    const state = combatStateOf(npc);
+    return state.target !== null && state.nextAttackTick + RETALIATE_READY_TICKS < npc.tickQueue.currentTick;
+};
+
+/**
+ * An NPC that is hit turns on whoever hit it, if its config lets it and it is ready to (`readyToRetaliate`), and
+ * flinches: its first swing comes half its attack rate after the hit, not at once.
  */
 const retaliate: combatHitActionHandler = ({ source, target }) => {
     const npc = target as Npc;
@@ -43,11 +63,10 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
         retreat(npc, source);
         return;
     }
-    if (!combat.retaliates || npc.interaction.active || isRetreating(npc)) {
+    if (!combat.retaliates || isRetreating(npc) || !readyToRetaliate(npc)) {
         return;
     }
     npc.haltRandomMovement();
-    // The flinch: the first swing back comes after half the attack rate, not at once
     const state = combatStateOf(npc);
     state.nextAttackTick = Math.max(state.nextAttackTick, npc.tickQueue.currentTick + retaliationDelay(npc));
     startCombat(npc, source, npcStrategy(npc));
