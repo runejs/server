@@ -18,12 +18,22 @@ export interface NpcInteractionActionHook extends ActionHook<NpcInteractionActio
     options?: string | string[];
     // Whether or not the player needs to walk to this NPC before performing the action.
     walkTo: boolean;
+    /**
+     * The handler may answer {@link PASS} to let the next matching hook answer instead. When any hook that matches
+     * a click declares this, the matching hooks run one after another in their order (quest-gated first, then by
+     * descending `priority`) until one does not pass; otherwise every matching hook runs, as always.
+     */
+    mayPass?: boolean;
 }
 
+/** What an NPC hook's handler returns to let the next matching hook answer the click instead. */
+export const PASS = 'pass' as const;
+
 /**
- * The npc action hook handler function to be called when the hook's conditions are met.
+ * The npc action hook handler function to be called when the hook's conditions are met. A hook declared
+ * `mayPass` may return (or resolve to) {@link PASS}.
  */
-export type npcInteractionActionHandler = (npcInteractionAction: NpcInteractionAction) => void;
+export type npcInteractionActionHandler = (npcInteractionAction: NpcInteractionAction) => unknown;
 
 /**
  * Details about an npc action being performed.
@@ -37,7 +47,22 @@ export interface NpcInteractionAction {
     position: Position;
     // The option used when interacting with the NPC
     option: string;
+    /** In a chain of hooks that may pass: whether another hook would answer if this one passed. */
+    fallback?: boolean;
 }
+
+/**
+ * Runs hooks one after another until one answers, that is does not return {@link PASS}. Each is told whether another
+ * stands behind it. If the last one passes too, nothing answers the click.
+ */
+const answerInTurn = async (hooks: NpcInteractionActionHook[], action: NpcInteractionAction): Promise<void> => {
+    for (let i = 0; i < hooks.length; i++) {
+        const answer = await hooks[i].handler?.({ ...action, fallback: i < hooks.length - 1 });
+        if (answer !== PASS) {
+            return;
+        }
+    }
+};
 
 /**
  * The pipe that the game engine hands npc actions off to.
@@ -93,7 +118,10 @@ const npcInteractionActionPipe = (
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
             arriveDelay: false,
-            run: () => settled(walkToPlugins.map(plugin => plugin.handler?.({ player, npc, position: npc.position, option }))),
+            run: () =>
+                walkToPlugins.some(plugin => plugin.mayPass)
+                    ? answerInTurn(walkToPlugins, { player, npc, position: npc.position, option })
+                    : settled(walkToPlugins.map(plugin => plugin.handler?.({ player, npc, position: npc.position, option }))),
         });
 
         return null;

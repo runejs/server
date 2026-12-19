@@ -3,6 +3,7 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import { Quest } from '@engine/world/actor/player/quest';
+import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { talkToApothecary } from './apothecary';
 import { talkToFatherLawrence } from './father-lawrence';
 import { ROMEO_AND_JULIET_JOURNAL } from './journal';
@@ -40,12 +41,12 @@ export default {
         }),
     ],
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:romeo', options: 'talk-to', walkTo: true, handler: talkToRomeo },
-        { type: 'npc_interaction', npcs: 'rs:juliet', options: 'talk-to', walkTo: true, handler: talkToJuliet },
-        { type: 'npc_interaction', npcs: 'rs:father_lawrence', options: 'talk-to', walkTo: true, handler: talkToFatherLawrence },
-        { type: 'npc_interaction', npcs: 'rs:apothecary', options: 'talk-to', walkTo: true, handler: talkToApothecary },
-        { type: 'npc_interaction', npcs: 'rs:draul_leptoc', options: 'talk-to', walkTo: true, handler: talkToDraul },
-        { type: 'npc_interaction', npcs: 'rs:phillipa', options: 'talk-to', walkTo: true, handler: talkToPhillipa },
+        ...classicTalkHooks('rs:romeo', QUEST_ID, talkToRomeo),
+        ...classicTalkHooks('rs:juliet', QUEST_ID, talkToJuliet),
+        ...classicTalkHooks('rs:father_lawrence', QUEST_ID, talkToFatherLawrence),
+        ...classicTalkHooks('rs:apothecary', QUEST_ID, talkToApothecary),
+        ...classicTalkHooks('rs:draul_leptoc', QUEST_ID, talkToDraul),
+        ...classicTalkHooks('rs:phillipa', QUEST_ID, talkToPhillipa),
         {
             type: 'item_interaction',
             widgets: widgets.inventory,
