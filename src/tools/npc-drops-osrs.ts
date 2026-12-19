@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
 import type { DropTable } from '@engine/config/npc-config';
 import { walk } from './npc-combat-import';
+import { OSRS_NAMES } from './slayer-levels';
 
 /**
  * `npm run npcs:drops-osrs -- --drops <snapshot.json> --items <snapshot.json> [--fetch] [--write] [--hand]`: gives
@@ -299,7 +300,8 @@ export const importOsrsDrops = (
                 report.handWritten.push(`${key} (${relative(paths.npcsDir, file)})`);
                 return null;
             }
-            return tableFor(cache.name, cache.combat_level, key);
+            // By OSRS's spelling where our 2006 cache spells the name otherwise
+            return tableFor(OSRS_NAMES[cache.name.toLowerCase()] ?? cache.name, cache.combat_level, key);
         };
         const write = (key: string, target: Record<string, unknown>, found: { drops: DropTable[]; source: string } | null) => {
             if (!found) return;

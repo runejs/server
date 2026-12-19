@@ -573,6 +573,11 @@
                     },
                     "options": ["Talk-to", "Attack", null, null, null],
                     "colours": [[61, 12], [57, 12], [37, 12], [7054, 28]]
+                },
+                "animations": {
+                    "attack": 99,
+                    "defend": 100,
+                    "death": 102
                 }
             },
             {

@@ -38,6 +38,7 @@
         "npcs:combat-twins": "node dist/tools/npc-combat-twins.js",
         "npcs:drops-2004scape": "node dist/tools/npc-drops-2004scape.js",
         "npcs:drops-osrs": "node dist/tools/npc-drops-osrs.js",
+        "npcs:slayer-levels": "node dist/tools/slayer-levels.js",
         "npcs:spawns-2004scape": "node dist/tools/world-spawns/cli.js",
         "mods:import": "node dist/tools/mods-import/cli.js",
         "mods:fetch": "node dist/tools/mods-remote/cli.js fetch",

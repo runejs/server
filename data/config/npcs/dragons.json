@@ -214,6 +214,7 @@
             "combat": {
                 "aggressive": true,
                 "aggression_radius": 8,
+                "projectile_origin": "centre",
                 "dragonfire": {
                     "chance": 0.25,
                     "range": 8,

@@ -82,6 +82,11 @@
                 "walk": 4931
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
         }
     },
     "rs:Giant_rat_2": {
@@ -97,6 +102,11 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10295, 32836], [10291, 32844], [10287, 32836], [10283, 32840], [10279, 32832], [10275, 32827]]
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
         }
     }
 }
