@@ -7,6 +7,9 @@ import { tileFlagsIn } from '@engine/world/map/standing';
 import { logger } from '@runejs/common';
 import { Position } from '../position';
 
+/** The highest map level; a level above it does not exist. */
+const TOP_LEVEL = 3;
+
 export interface PathingOptions {
     pathingSearchRadius?: number;
     ignoreDestination?: boolean;
@@ -434,11 +437,12 @@ export class Pathfinding {
     }
 
     public findLocalCornerChunk(cornerX: number, cornerY: number, origin: Position): { localX: number; localY: number; chunk: Chunk } {
-        const cornerPosition: Position = new Position(cornerX, cornerY, origin.level + 1);
+        // A bridge is mapped a level above where it is walked; the top level (3) has nothing above it
+        const cornerPosition: Position = new Position(cornerX, cornerY, Math.min(origin.level + 1, TOP_LEVEL));
         let cornerChunk: Chunk = activeWorld.chunkManager.getChunkForWorldPosition(cornerPosition);
-        const tileAbove: Tile = activeWorld.chunkManager.getTile(cornerPosition);
+        const tileAbove: Tile | null = origin.level < TOP_LEVEL ? activeWorld.chunkManager.getTile(cornerPosition) : null;
         if (!tileAbove?.bridge) {
-            cornerPosition.level = cornerPosition.level - 1;
+            cornerPosition.level = origin.level;
             cornerChunk = activeWorld.chunkManager.getChunkForWorldPosition(cornerPosition);
         }
         const localX: number = cornerX - cornerChunk.collisionMap.insetX;
