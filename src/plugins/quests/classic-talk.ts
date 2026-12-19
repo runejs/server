@@ -32,6 +32,8 @@ export const classicTalkHooks = (
             options: 'talk-to',
             walkTo: true,
             priority: -10,
+            // In the turn order too, so it answers only when the hooks before it passed; it never passes itself
+            mayPass: true,
             handler,
         },
     ];

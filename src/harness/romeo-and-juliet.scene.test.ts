@@ -56,20 +56,23 @@ describe('Romeo & Juliet', () => {
             said.push(await talkThrough(player, time, [], 4));
             const where = server().position;
             for (const seen of (await player.look(12)).entities) {
-                staged.set(`${seen.type}:${seen.name}`, {
-                    x: seen.at.x,
-                    y: seen.at.y,
-                    level: where.level,
-                    playerX: where.x,
-                    playerY: where.y,
-                });
+                const key = `${seen.type}:${seen.name}`;
+                staged.set(key, [
+                    ...(staged.get(key) ?? []),
+                    { x: seen.at.x, y: seen.at.y, level: where.level, playerX: where.x, playerY: where.y },
+                ]);
             }
         }
         await time.advance(2);
         return said.join(' ');
     };
-    /** What the client last saw of each NPC and object during a cutscene, and where the player stood then. */
-    const staged = new Map<string, { x: number; y: number; level: number; playerX: number; playerY: number }>();
+    /**
+     * Every place the client saw each NPC and object during a cutscene, and where the player stood then. A name may
+     * be seen twice: the world's own Phillipa stands in Juliet's house beside the cutscene's.
+     */
+    const staged = new Map<string, { x: number; y: number; level: number; playerX: number; playerY: number }[]>();
+    const seenAt = (key: string, at: { x: number; y: number; level: number }): boolean =>
+        (staged.get(key) ?? []).some(seen => seen.x === at.x && seen.y === at.y && seen.level === at.level);
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
@@ -157,8 +160,8 @@ describe('Romeo & Juliet', () => {
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(false);
         expect(server().position.level).toBe(1);
         // Draul came through the balcony door the cutscene took away, to the tile north of the player
-        expect(staged.get('npc:Draul Leptoc')).toMatchObject({ x: 3166, y: 3432, level: 1 });
-        expect(staged.get('npc:Phillipa')).toMatchObject({ x: 3165, y: 3430, level: 1 });
+        expect(seenAt('npc:Draul Leptoc', { x: 3166, y: 3432, level: 1 })).toBe(true);
+        expect(seenAt('npc:Phillipa', { x: 3165, y: 3430, level: 1 })).toBe(true);
     }, 240_000);
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
@@ -169,7 +172,7 @@ describe('Romeo & Juliet', () => {
         expect(said).toContain("Who's Juliet?");
         await time.advance(3);
         // The crypt is the cutscene's own map, with Juliet lying on her tomb as scenery
-        expect(staged.get('object:Juliet')).toMatchObject({ x: 2322, y: 4642, level: 0 });
+        expect(seenAt('object:Juliet', { x: 2322, y: 4642, level: 0 })).toBe(true);
         expect(staged.has('npc:Phillipa')).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);

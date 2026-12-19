@@ -19,9 +19,9 @@ export interface NpcInteractionActionHook extends ActionHook<NpcInteractionActio
     // Whether or not the player needs to walk to this NPC before performing the action.
     walkTo: boolean;
     /**
-     * The handler may answer {@link PASS} to let the next matching hook answer instead. When any hook that matches
-     * a click declares this, the matching hooks run one after another in their order (quest-gated first, then by
-     * descending `priority`) until one does not pass; otherwise every matching hook runs, as always.
+     * The hook answers the click in turn with the other hooks that declare this: they run one after another in their
+     * order (quest-gated first, then by descending `priority`) until one does not return {@link PASS}. Hooks without
+     * it run alongside, as always (a hook that hands something back, say, whoever answers).
      */
     mayPass?: boolean;
 }
@@ -52,8 +52,8 @@ export interface NpcInteractionAction {
 }
 
 /**
- * Runs hooks one after another until one answers, that is does not return {@link PASS}. Each is told whether another
- * stands behind it. If the last one passes too, nothing answers the click.
+ * Runs the hooks that answer in turn, one after another until one does not return {@link PASS}. Each is told whether
+ * another stands behind it. If the last one passes too, none of them answers the click.
  */
 const answerInTurn = async (hooks: NpcInteractionActionHook[], action: NpcInteractionAction): Promise<void> => {
     for (let i = 0; i < hooks.length; i++) {
@@ -118,10 +118,13 @@ const npcInteractionActionPipe = (
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
             arriveDelay: false,
-            run: () =>
-                walkToPlugins.some(plugin => plugin.mayPass)
-                    ? answerInTurn(walkToPlugins, { player, npc, position: npc.position, option })
-                    : settled(walkToPlugins.map(plugin => plugin.handler?.({ player, npc, position: npc.position, option }))),
+            run: () => {
+                const action = { player, npc, position: npc.position, option };
+                const inTurn = walkToPlugins.filter(plugin => plugin.mayPass);
+                const alongside = walkToPlugins.filter(plugin => !plugin.mayPass);
+                const answers = alongside.map(plugin => plugin.handler?.(action));
+                return settled(inTurn.length ? [...answers, answerInTurn(inTurn, action)] : answers);
+            },
         });
 
         return null;
