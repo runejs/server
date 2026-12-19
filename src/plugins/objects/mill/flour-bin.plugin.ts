@@ -1,10 +1,10 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
+import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { ObjectConfig } from '@runejs/filestore';
-import { gameId } from '@engine/config/item-keys';
 
 function flourBin(details: { objectConfig: ObjectConfig; player: Player }): void {
     const { player, objectConfig } = details;
