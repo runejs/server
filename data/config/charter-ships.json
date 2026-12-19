@@ -1,0 +1,192 @@
+{
+    "___source": "Fares: the OSRS wiki's 'Charter ship', revision 239864 (24 July 2014), rows the port sailed from; its fares to and from Mos le'Harmless are printed halved for Cabin Fever, which that port needs, and are stored here doubled so the discount halves them back. Ports, buttons and labels: the 435 cache's charter map, widget 95 (the ship markers 29-45 are inferred from where they sit). Docks: OpenRune's charter destinations (OSRS map), checked walkable on the 435 map. Requirements: the 2014 wiki's. No 2006-07 fare table was found; marked ours until one is.",
+    "ports": {
+        "port_tyras": {
+            "name": "Port Tyras",
+            "button": 19,
+            "label": 10,
+            "marker": 29,
+            "dock": {
+                "x": 2142,
+                "y": 3122,
+                "level": 0
+            },
+            "quest": "rs:regicide",
+            "fares": {
+                "brimhaven": 3200,
+                "catherby": 3200,
+                "karamja": 3200,
+                "mos_le_harmless": 3200,
+                "port_khazard": 3200,
+                "port_phasmatys": 3200,
+                "port_sarim": 3200,
+                "shipyard": 3200
+            }
+        },
+        "port_phasmatys": {
+            "name": "Port Phasmatys",
+            "button": 20,
+            "label": 11,
+            "marker": 31,
+            "dock": {
+                "x": 3702,
+                "y": 3503,
+                "level": 0
+            },
+            "quest": "rs:priest_in_peril",
+            "fares": {
+                "brimhaven": 2900,
+                "catherby": 3500,
+                "karamja": 2900,
+                "port_khazard": 4100,
+                "port_sarim": 1300,
+                "port_tyras": 3200
+            }
+        },
+        "catherby": {
+            "name": "Catherby",
+            "button": 21,
+            "label": 12,
+            "marker": 33,
+            "dock": {
+                "x": 2792,
+                "y": 3414,
+                "level": 0
+            },
+            "fares": {
+                "brimhaven": 480,
+                "karamja": 480,
+                "mos_le_harmless": 3500,
+                "port_khazard": 1600,
+                "port_phasmatys": 2500,
+                "port_sarim": 1000,
+                "shipyard": 1600,
+                "port_tyras": 3200
+            }
+        },
+        "shipyard": {
+            "name": "the Shipyard",
+            "button": 22,
+            "label": 13,
+            "marker": 35,
+            "dock": {
+                "x": 3001,
+                "y": 3032,
+                "level": 0
+            },
+            "quest": "rs:the_grand_tree",
+            "fares": {
+                "brimhaven": 400,
+                "catherby": 1600,
+                "karamja": 200,
+                "mos_le_harmless": 450,
+                "port_khazard": 720,
+                "port_sarim": 400,
+                "port_tyras": 3200
+            }
+        },
+        "karamja": {
+            "name": "Karamja",
+            "button": 23,
+            "label": 14,
+            "marker": 37,
+            "dock": {
+                "x": 2954,
+                "y": 3158,
+                "level": 0
+            },
+            "fares": {
+                "brimhaven": 200,
+                "catherby": 480,
+                "mos_le_harmless": 450,
+                "port_khazard": 400,
+                "port_phasmatys": 2900,
+                "shipyard": 200,
+                "port_tyras": 3200
+            }
+        },
+        "brimhaven": {
+            "name": "Brimhaven",
+            "button": 24,
+            "label": 15,
+            "marker": 39,
+            "dock": {
+                "x": 2760,
+                "y": 3238,
+                "level": 0
+            },
+            "fares": {
+                "catherby": 480,
+                "karamja": 200,
+                "mos_le_harmless": 1950,
+                "port_khazard": 400,
+                "port_phasmatys": 2900,
+                "port_sarim": 1600,
+                "shipyard": 400,
+                "port_tyras": 3200
+            }
+        },
+        "port_khazard": {
+            "name": "Port Khazard",
+            "button": 25,
+            "label": 16,
+            "marker": 41,
+            "dock": {
+                "x": 2674,
+                "y": 3144,
+                "level": 0
+            },
+            "fares": {
+                "brimhaven": 1600,
+                "catherby": 1600,
+                "karamja": 1600,
+                "mos_le_harmless": 2050,
+                "port_phasmatys": 4100,
+                "port_sarim": 1280,
+                "shipyard": 1600,
+                "port_tyras": 3200
+            }
+        },
+        "port_sarim": {
+            "name": "Port Sarim",
+            "button": 26,
+            "label": 17,
+            "marker": 43,
+            "dock": {
+                "x": 3038,
+                "y": 3192,
+                "level": 0
+            },
+            "fares": {
+                "brimhaven": 1600,
+                "catherby": 1000,
+                "mos_le_harmless": 650,
+                "port_khazard": 1280,
+                "port_phasmatys": 1300,
+                "shipyard": 400,
+                "port_tyras": 3200
+            }
+        },
+        "mos_le_harmless": {
+            "name": "Mos le'Harmless",
+            "button": 27,
+            "label": 18,
+            "marker": 45,
+            "dock": {
+                "x": 3671,
+                "y": 2931,
+                "level": 0
+            },
+            "quest": "rs:cabin_fever",
+            "fares": {
+                "brimhaven": 1450,
+                "catherby": 1250,
+                "karamja": 2050,
+                "port_khazard": 2050,
+                "port_sarim": 650,
+                "shipyard": 550,
+                "port_tyras": 3200
+            }
+        }
+    }
+}
