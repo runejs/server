@@ -1,6 +1,7 @@
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The Barbarian Outpost agility course: the outpost's gate (Barcrawl), the pipe in (35), and a lap from the
@@ -24,27 +25,6 @@ describe('the Barbarian Outpost agility course', () => {
         await time.advance(2);
     };
 
-    /**
-     * Clicks an object's option, turning the camera a little at a time until the client offers it, with the world
-     * ticking between: a client turning its camera for hundreds of loops while no tick comes thinks it was dropped.
-     */
-    const clickInView = async (ref: string, option: string): Promise<void> => {
-        await player.camera('up', 80);
-        for (let step = 0; step < 8; step++) {
-            await time.advance(1);
-            const offered = await player.menuFor(ref).then(
-                menu => menu.options.includes(option),
-                () => false,
-            );
-            if (offered) {
-                await player.click(ref, option);
-                return;
-            }
-            await player.camera('down', 15);
-        }
-        throw new Error(`${option} is not offered for ${ref} from any pitch tried`);
-    };
-
     /** Clicks the object at this tile and waits for the player to stand at `to`; returns the XP gained. */
     const obstacle = async (objectId: number, tile: { x: number; y: number }, option: string, to: [number, number, number?]) => {
         const object = (await player.look(15)).entities.find(
@@ -54,7 +34,7 @@ describe('the Barbarian Outpost agility course', () => {
             throw new Error(`no object ${objectId} at ${tile.x},${tile.y} in view from ${where()}`);
         }
         const before = xp();
-        await clickInView(object.ref, option);
+        await clickInView(player, time, object.ref, option);
         for (let tick = 0; tick < 25 && !at(to[0], to[1], to[2] ?? 0); tick++) {
             await time.advance(1);
         }
@@ -77,7 +57,7 @@ describe('the Barbarian Outpost agility course', () => {
 
     it("keeps out of the outpost anyone who hasn't done the Barcrawl", async () => {
         const gate = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
-        await clickInView(gate.ref, 'Open');
+        await clickInView(player, time, gate.ref, 'Open');
         await time.advance(6);
         // The gate closes its tile's east edge: a player refused stands on its tile at most
         expect(self().position.x).toBeLessThanOrEqual(2545);
@@ -89,7 +69,7 @@ describe('the Barbarian Outpost agility course', () => {
         barcrawl.complete = true;
         self().quests.push(barcrawl);
         const gate = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
-        await clickInView(gate.ref, 'Open');
+        await clickInView(player, time, gate.ref, 'Open');
         for (let tick = 0; tick < 8 && !at(2546, 3570); tick++) {
             await time.advance(1);
         }
@@ -101,7 +81,7 @@ describe('the Barbarian Outpost agility course', () => {
     it('lets nobody under 35 squeeze into the course', async () => {
         await walkTo(2552, 3562);
         const pipe = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2287)!;
-        await clickInView(pipe.ref, 'Squeeze-through');
+        await clickInView(player, time, pipe.ref, 'Squeeze-through');
         for (let tick = 0; tick < 6 && !(await player.look(0)).interfaces.chatbox; tick++) {
             await time.advance(1);
         }
@@ -135,7 +115,7 @@ describe('the Barbarian Outpost agility course', () => {
 
     it('climbs down the ladder and over the three crumbling walls, the last for the lap bonus', async () => {
         const ladder = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 3205)!;
-        await clickInView(ladder.ref, 'Climb-down');
+        await clickInView(player, time, ladder.ref, 'Climb-down');
         for (let tick = 0; tick < 8 && self().position.level !== 0; tick++) {
             await time.advance(1);
         }

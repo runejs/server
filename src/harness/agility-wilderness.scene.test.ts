@@ -1,6 +1,7 @@
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The Wilderness agility course: the level gates, a lap from the ridge to the rocks with each obstacle's landing and
@@ -40,7 +41,7 @@ describe('the Wilderness agility course', () => {
             throw new Error(`no object ${objectId} at ${tile.x},${tile.y} in view from ${where()}`);
         }
         const before = xp();
-        await clickInView(object.ref, option);
+        await clickInView(player, time, object.ref, option);
         for (let tick = 0; tick < ticks && !at(...to); tick++) {
             await time.advance(1);
         }
@@ -48,30 +49,6 @@ describe('the Wilderness agility course', () => {
         // A glide has the player on its end tile at once; the obstacle finishes (and pays) a few ticks on
         await time.advance(6);
         return xp() - before;
-    };
-
-    /**
-     * Clicks an object's option, turning the camera a little at a time until the client offers it: a rope hanging
-     * high or a log lying flat is only clickable from some angles, as a player finds.
-     */
-    const clickInView = async (ref: string, option: string): Promise<void> => {
-        const offered = () =>
-            player.menuFor(ref).then(
-                menu => menu.options.includes(option),
-                () => false,
-            );
-        // From a high pitch down, a little at a time, with the world ticking between: a client turning its camera
-        // for hundreds of loops while no tick comes thinks its connection has dropped
-        await player.camera('up', 80);
-        for (let step = 0; step < 8; step++) {
-            await time.advance(1);
-            if (await offered()) {
-                await player.click(ref, option);
-                return;
-            }
-            await player.camera('down', 15);
-        }
-        throw new Error(`${option} is not offered for ${ref} from any pitch tried`);
     };
 
     beforeAll(async () => {
