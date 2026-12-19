@@ -85,6 +85,19 @@ const untilScreen = async (player: PlayerChannel, time: Lockstep, screen: number
     return false;
 };
 
+/**
+ * Sends away the monsters the doors brought out for the scene's player: a hit closes the screen it lands on, the
+ * puzzle's too, and the puzzle is what is tested here (combat is tested on its own).
+ */
+const clearDoorSpawns = (scene: Scene): void => {
+    const owner = scene.world.findPlayer(scene.username)!;
+    for (const npc of scene.world.npcList) {
+        if (npc && npc.instanceId === owner.personalInstance.instanceId) {
+            npc.despawn();
+        }
+    }
+};
+
 /** Where a player stands, as a tile. */
 const tileOf = (scene: Scene) => {
     const { x, y, level } = scene.world.findPlayer(scene.username)!.position;
@@ -277,6 +290,8 @@ describe('the Barrows tunnels', () => {
         // The puzzle door is clicked from two tiles off: the camera cannot point at a door on the player's own tile
         await player.walkTo(3560, 9694);
         await time.advance(6);
+        clearDoorSpawns(scene);
+        await time.advance(1);
         await player.click(J_WEST, 'Open');
         const shown = await untilScreen(player, time, data.puzzle.widget);
         const asked = puzzleOf(owner());
@@ -295,6 +310,8 @@ describe('the Barrows tunnels', () => {
         showRun(owner());
         await player.walkTo(3560, 9694);
         await time.advance(4);
+        clearDoorSpawns(scene);
+        await time.advance(1);
         await player.click(J_WEST, 'Open');
         await untilScreen(player, time, data.puzzle.widget);
         const again = puzzleOf(owner());
