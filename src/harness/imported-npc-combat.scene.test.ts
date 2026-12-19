@@ -221,7 +221,8 @@ describe.each([
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 149 });
-        scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99 } });
+        // Slayer 99: some are slayer monsters a player below their level may not strike (slayer.plugin.ts)
+        scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99, slayer: 99 } });
         await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
         if (strikeFirst) {
@@ -456,7 +457,8 @@ describe.each([
     beforeAll(async () => {
         scene = await Scene.create({ seed: 173 });
         // Defence and magic 1, so what it throws lands
-        scene.placePlayer({ at: AT, skills: { defence: 1, magic: 1, hitpoints: 99 } });
+        // Slayer 99 for the zygomite, a slayer monster
+        scene.placePlayer({ at: AT, skills: { defence: 1, magic: 1, hitpoints: 99, slayer: 99 } });
         await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
         const npc = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
