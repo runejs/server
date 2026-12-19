@@ -598,6 +598,10 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // swipe 897; the hole and its grab (1806 start, 1805 foiled by the spiny helmet, 1800/1801 appear and go) are
     // wall-beast.plugin.ts's. The wiki gives it melee only, and no NPC has its look to borrow
     'wall beast': { attacks: [melee('crush', 1802)], defend: 1803, death: 1804, sounds: { attack: 897 }, always: true },
+    // The Barrows tunnels' bloodworm (2031, OSRS 1678): its sequences by their Jagex names, the same ids as ours (stand
+    // 2071 bloodworm_ready, walk 2069), attack 2070, block 2072, death 2073, all on its own skeleton. The wiki gives a
+    // stab only; no sound has its name, so it has none. 2004scape predates Barrows
+    bloodworm: { attacks: [melee('stab', 2070)], defend: 2072, death: 2073, always: true },
     // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
     // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
     // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile

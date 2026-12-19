@@ -853,6 +853,48 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4940, 9899], [2756, 8099], [2749, 7070], [1837, 5012], [3980, 22404]]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 80,
+            "strength": 20,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2072,
+            "death": 2073
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2070,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:crypt_rat": {
