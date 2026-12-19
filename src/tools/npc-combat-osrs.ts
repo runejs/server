@@ -203,6 +203,20 @@ const BLAMISH_SNAIL: CapturedNpc = {
     sounds: { attack: 790 },
 };
 
+/** A gnome's bow shot (research's NPC-ATTACKS.md section 6), the same for every gnome that shoots. */
+const GNOME_ARROW = {
+    style: 'ranged',
+    attack_type: 'ranged',
+    animation: 190,
+    attack_range: 7,
+    projectile: {
+        launch: 18,
+        travel: 9,
+        profile: { start_height: 25, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5, launch_height: 48 },
+    },
+} as const;
+const GNOME_SOUNDS = { attack: 2693, defend: 455, death: 454 };
+
 const CAPTURED: Record<string, CapturedNpc> = {
     // cap3276: fireballs 448 three ticks after 2656 (the 90 cycles of that wait are the delay), 2+8 per tile; launch
     // 447 on Jad; 157 on the player. The rock (2652): 451 on the player three ticks after, the hit five (34 of 34);
@@ -615,6 +629,16 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 313,
         sounds: { attack: 470 },
     },
+    // The level-3 gnomes (ours 2249/2251 = OSRS 5968/5970), the gnome troops (2247/2248 = 5966/5967) and the Gnome
+    // Archer (3814 = 6097), research's NPC-ATTACKS.md section 6, matched by name and level (OSRS remodelled them). One
+    // skeleton (stand 195): the bow 190 (Jagex's 2004 midget_attackbow), the punch 191, block 193, death 196. The arrow
+    // is captured (cap4155, 821, 822, OSRS troop and archer; 2004scape the same): 18 on the gnome at 48, 9 flying from
+    // 100 to 146, a projectile's quarter so 25 -> 36; start 41, angle 15, progress 11, 46 + 5 a tile. Sounds by name:
+    // arrowlaunch2 2693, gnome_hit 455, gnome_death 454. The wiki's styles, max hits and speeds (the capture's interval
+    // of 4 fits all but the archer, which the wiki gives 6, kept); the reach of 7 and the gnomes' equal weights GUESS
+    gnome: { attacks: [melee('crush', 191), GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
+    'gnome troop': { attacks: [GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
+    'gnome archer': { attacks: [GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
     // The Abyss's guardian (ours 2264, OSRS 2585): Jagex's abyssal_pyramid sequences, ours by id from its stand (2185
     // abyssal_pyramid_ready) and walk (2184), all on its skeleton (framemap 10): melee 2187, ranged 2186, block 2188,
     // death 2189. Its missile is spot anim 407 pyramid_attack, model 7463 beside the guardian's own 7462; flown with no

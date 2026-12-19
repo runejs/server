@@ -6341,7 +6341,74 @@
                 "walk": 189
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 3,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 5,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 2,
+            "strength": 3
+        },
+        "defensive_stats": {
+            "stab": 3,
+            "slash": 4,
+            "crush": 5,
+            "magic": 2
+        },
+        "animations": {
+            "defend": 193,
+            "death": 196
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "sounds": {
+                "attack": 2693,
+                "defend": 455,
+                "death": 454
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:2248": {
         "cache": {
@@ -6356,7 +6423,74 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 5916], [4541, 5916], [4541, 5916], [4537, 5916]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 3,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 5,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 2,
+            "strength": 3
+        },
+        "defensive_stats": {
+            "stab": 3,
+            "slash": 4,
+            "crush": 5,
+            "magic": 2
+        },
+        "animations": {
+            "defend": 193,
+            "death": 196
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "sounds": {
+                "attack": 2693,
+                "defend": 455,
+                "death": 454
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome:2249": {
         "cache": {
@@ -6371,7 +6505,82 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[22422, 6942]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 3,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 5,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -42,
+            "strength": -42
+        },
+        "defensive_stats": {
+            "stab": -42,
+            "slash": -42,
+            "crush": -42,
+            "magic": -42
+        },
+        "animations": {
+            "defend": 193,
+            "death": 196
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 191,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 1
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "sounds": {
+                "attack": 2693,
+                "defend": 455,
+                "death": 454
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Gnome\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome:2250": {
         "cache": {
@@ -6442,7 +6651,82 @@
                 "walk": 189
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 3,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 5,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -42,
+            "strength": -42
+        },
+        "defensive_stats": {
+            "stab": -42,
+            "slash": -42,
+            "crush": -42,
+            "magic": -42
+        },
+        "animations": {
+            "defend": 193,
+            "death": 196
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 7,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 191,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 1
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 7,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "sounds": {
+                "attack": 2693,
+                "defend": 455,
+                "death": 454
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Gnome\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mounted_terrorbird_gnome:2252": {
         "cache": {
