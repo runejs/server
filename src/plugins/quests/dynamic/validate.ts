@@ -563,6 +563,14 @@ const checkCutsceneIds = (
             }
             return;
         }
+        if ('dialogue' in step) {
+            step.dialogue.forEach((line, lineIndex) => {
+                if (line.npc !== undefined && !catalog.npcExists(line.npc)) {
+                    error(`${where}.dialogue.${lineIndex}.npc`, `${line.npc} is not a configured NPC`);
+                }
+            });
+            return;
+        }
         if ('object' in step) {
             const change = step.object;
             if ('add' in change) {

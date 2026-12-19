@@ -396,7 +396,8 @@ class CutsceneRun {
      */
     private async speak(lines: DialogueLine[]): Promise<void> {
         for (const line of lines) {
-            const speaker = line.actor ? this.actors.get(line.actor) : undefined;
+            // An actor on stage speaks with their own face; a narrator off stage by their config's
+            const speaker = line.actor ? this.actors.get(line.actor) : line.npc;
             const participants = speaker ? [this.player, { npc: speaker, key: 'npc' }] : [this.player];
             let shown: boolean;
             try {
