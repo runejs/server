@@ -33,7 +33,15 @@ const player = (main?: number, quiver?: number) =>
     }) as unknown as Actor;
 const npc = (key: string) => ({ type: 'npc', key, playAnimation: jest.fn() }) as unknown as Actor;
 const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction['combatType']): number[] => {
-    const action = { stage: 'damage', combatType, attackType: 'stab', attacker, defender, multipliers: [] } as CombatModifierAction;
+    const action = {
+        stage: 'damage',
+        combatType,
+        attackType: 'stab',
+        attacker,
+        defender,
+        multipliers: [],
+        bonuses: [],
+    } as CombatModifierAction;
     leafBladed(action);
     return action.multipliers;
 };
