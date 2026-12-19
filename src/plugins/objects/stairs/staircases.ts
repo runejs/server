@@ -17,9 +17,11 @@ export interface Staircase {
     down?: [x: number, y: number, level: number];
     by?: { dx: number; dy: number; dlevel: number };
     where?: string;
+    /** Climbed without the "You climb up the stairs." line, as OSRS climbs it. */
+    silent?: boolean;
 }
 
-export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1740];
+export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1740, 9584, 11498, 11499, 11511];
 
 /**
  * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province, the Warriors' Guild,
@@ -166,4 +168,10 @@ export const STAIRCASES: Staircase[] = [
     { id: 1740, at: [3083, 3124, 1], to: [3084, 3124, 0], where: 'Tutorial island Quest Guide house - 1st floor' },
     { id: 1740, at: [3116, 3107, 1], to: [3117, 3107, 0], where: 'Tutorial Church - upper floor' },
     { id: 1740, at: [3222, 3472, 3], to: [3222, 3471, 2], where: 'Varrock castle east tower - level 3' },
+    // Draynor Manor's, from the 2006 rework (2004Scape's manor has others): the landings, and no message, as an OSRS
+    // recording climbs all four (rune-js-research, MOVEMENT.md "Draynor Manor stairs and doors")
+    { id: 11498, at: [3108, 3362, 0], to: [3109, 3366, 1], where: 'Draynor Manor - hall', silent: true },
+    { id: 11499, at: [3108, 3364, 1], to: [3108, 3361, 0], where: 'Draynor Manor - level 1', silent: true },
+    { id: 11511, at: [3104, 3362, 1], to: [3105, 3364, 2], where: 'Draynor Manor - level 1, spiral', silent: true },
+    { id: 9584, at: [3105, 3363, 2], to: [3106, 3363, 1], where: 'Draynor Manor - level 2, spiral', silent: true },
 ];
