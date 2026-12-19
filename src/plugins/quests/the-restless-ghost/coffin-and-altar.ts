@@ -22,8 +22,9 @@ export const OPEN_COFFIN = 15061;
 const COFFIN_OPEN_TICKS = 300;
 const OPEN_CHEST_ANIMATION = 536;
 const CLOSE_CHEST_ANIMATION = 535;
-const COFFIN_OPEN_SOUND = 300;
-const COFFIN_CLOSE_SOUND = 301;
+/** coffin_open and coffin_close as the 435 cache numbers them (Jagex's names; 2004scape's own numbering has 300/301). */
+const COFFIN_OPEN_SOUND = 54;
+const COFFIN_CLOSE_SOUND = 53;
 /** The skeleton that rises from the altar's corner (loc 15060), and how long it stays (2004scape: 500 ticks). */
 const SKELETON = 'rs:skeleton:459';
 const SKELETON_AT = new Position(3120, 9569, 0);
