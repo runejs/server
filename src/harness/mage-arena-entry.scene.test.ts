@@ -156,7 +156,11 @@ describe('getting to the Mage Arena', () => {
         await walkUpTo('Lundail');
         const lundail = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.name === 'Lundail')!;
         await player.click(lundail.ref, 'Trade');
-        await time.advance(6);
+        // Traded with from beside him, square on: a barrel stands south of his spawn, so that may be round him
+        for (let tick = 0; tick < 12 && self().metadata.lastOpenedShopKey === undefined; tick++) {
+            await time.advance(1);
+        }
+        await time.advance(1);
         expect(self().metadata.lastOpenedShopKey).toBe('rs:lundails_arena_side_rune_shop');
         expect((await player.interfaces()).interfaces.screen).toBe(SHOP_SCREEN);
         self().interfaceState.closeAllSlots();
