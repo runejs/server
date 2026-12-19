@@ -91,6 +91,16 @@ export const playerOptions: { option: string; index: number; placement: 'TOP' | 
     },
 ];
 
+/**
+ * Offers another option on players, from content (a plugin's "Trade with"): players logging in from then on are shown
+ * it in its place in the menu. A place already taken keeps what it has.
+ */
+export const registerPlayerOption = (option: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }): void => {
+    if (!playerOptions.some(existing => existing.index === option.index)) {
+        playerOptions.push(option);
+    }
+};
+
 export const defaultPlayerTabWidgets = () => [
     -1,
     widgets.skillsTab,
@@ -189,6 +199,7 @@ export class Player extends Actor {
     private _inCipher: Isaac;
     private _outCipher: Isaac;
     private _linkDead = false;
+    private readonly logoutListeners = new Set<() => void>();
     private readonly _outgoingPackets: OutboundPacketHandler;
     private readonly _equipment: ItemContainer;
     private _rights: Rights;
@@ -415,6 +426,15 @@ export class Player extends Actor {
         logger.info(`${this.username} reconnected.`);
     }
 
+    /**
+     * Calls the listener once when the player logs out, while they are still in the world and before they are saved.
+     * Returns a function that takes the listener off again.
+     */
+    public onLogout(listener: () => void): () => void {
+        this.logoutListeners.add(listener);
+        return () => this.logoutListeners.delete(listener);
+    }
+
     public overhead(text: string): void {
         this.updateFlags.overheadText = text;
     }
@@ -437,6 +457,12 @@ export class Player extends Actor {
 
         // Whatever held the player (a cutscene, an encounter) stops and cleans up while they are still in the world
         this.lock.breakAll('logout');
+
+        // Whatever the player was part of with someone else (a trade) ends for both, before the save
+        for (const listener of [...this.logoutListeners]) {
+            listener();
+        }
+        this.logoutListeners.clear();
 
         // A player who logs out in an arena is saved where they were before it opened
         const arena = this._arena;
