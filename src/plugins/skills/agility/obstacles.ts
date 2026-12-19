@@ -2,6 +2,8 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
+import { statRandom } from '@engine/world/skill-util/stat-random';
+import { dealDamage } from '@plugins/combat/core/hits';
 
 /**
  * What every agility obstacle does, after 2004Scape's skill_agility/scripts/agility.rs2: climbing like a ladder,
@@ -14,8 +16,27 @@ export const CLIMB = 828;
 /** The log-balance gait (human_walk_logbalance_ready, human_walk_logbalance), on logs and tightropes alike. */
 export const LOG_BALANCE = scriptedStance(763, 762);
 
+/** The climbing gait over rocks (human_climbing_ready, human_climbing). */
+export const CLIMBING = scriptedStance(738, 737);
+
+/** The stumble a player gives as they lose their footing (human_walk_logbalance_stumble). */
+const STUMBLE = 764;
+
+/** Glide directions, as the client takes them (2004Scape's ^exact_north and friends). */
+export const Glide = { NORTH: 0, EAST: 1, SOUTH: 2, WEST: 3 } as const;
+
 /** One server tick. */
 export const tick = (): Promise<void> => activeWorld.ticks(1);
+
+/** 2004Scape's `p_delay(n)` in a script: `n + 1` ticks. */
+export const pDelay = (n: number): Promise<void> => activeWorld.ticks(n + 1);
+
+/** Whether the player keeps their footing, by their Agility level (2004Scape's `stat_random(agility, low, high)`). */
+export const keepsFooting = (player: Player, low: number, high: number): boolean =>
+    statRandom(player.skills.getLevel('agility'), low, high);
+
+/** A fall's damage: a share of the player's hitpoints now, plus one (the OSRS wiki's ⌊hitpoints × share⌋ + 1). */
+export const fallDamage = (player: Player, share: number): number => Math.floor(player.skills.getLevel('hitpoints') * share) + 1;
 
 /**
  * Runs an obstacle with the player held: they cannot walk off, click or log out until it is over, though the
@@ -42,12 +63,11 @@ export const climb = async (player: Player, xp: number, to: Position): Promise<v
 };
 
 /**
- * 2004Scape's `~agility_force_move`: walks the player `dx`, `dy` tiles a tile a tick in a gait of the obstacle's,
- * whatever the map says about the tiles between, then takes the gait off and gives the XP.
+ * 2004Scape's `~forcemove`: walks the player `dx`, `dy` tiles, a tile a tick, whatever the map says about the tiles
+ * between, in whatever stance they have on. Resolves as they land on the last tile.
  */
-export const forceWalk = async (player: Player, dx: number, dy: number, stance: readonly number[], xp: number): Promise<void> => {
+export const walkOver = async (player: Player, dx: number, dy: number): Promise<void> => {
     const steps = Math.max(Math.abs(dx), Math.abs(dy));
-    player.overrideStance(stance);
     const queue = player.walkingQueue;
     queue.clear();
     queue.valid = true;
@@ -65,6 +85,19 @@ export const forceWalk = async (player: Player, dx: number, dy: number, stance: 
     }
     queue.clear();
     queue.speed = null;
+};
+
+/** {@link walkOver} to a tile. */
+export const walkOverTo = (player: Player, to: Position): Promise<void> =>
+    walkOver(player, to.x - player.position.x, to.y - player.position.y);
+
+/**
+ * 2004Scape's `~agility_force_move`: walks the player `dx`, `dy` tiles a tile a tick in a gait of the obstacle's,
+ * whatever the map says about the tiles between, then takes the gait off and gives the XP.
+ */
+export const forceWalk = async (player: Player, dx: number, dy: number, stance: readonly number[], xp: number): Promise<void> => {
+    player.overrideStance(stance);
+    await walkOver(player, dx, dy);
     player.overrideStance(null);
     player.skills.addExp('agility', xp);
 };
@@ -84,4 +117,44 @@ export const courseObstacle = (player: Player, course: string, obstacle: number,
         progress = 0;
     }
     player.savedMetadata[key] = progress;
+};
+
+/**
+ * 2004Scape's `~agility_exactmove`: the animation (after `animDelay` client cycles), the glide from where the player
+ * stands to `to` between `startCycle` and `endCycle`, and the script's p_delay(`delay`) after it.
+ */
+export const glide = async (
+    player: Player,
+    animation: number,
+    animDelay: number,
+    to: Position,
+    startCycle: number,
+    endCycle: number,
+    direction: number,
+    delay: number,
+): Promise<void> => {
+    player.playAnimation({ id: animation, delay: animDelay });
+    player.exactMove(to, endCycle, direction as 0 | 1 | 2 | 3, false, startCycle);
+    await pDelay(delay);
+};
+
+/**
+ * 2004Scape's `~agility_delay_fail`: the stumble, facing the fall, and two ticks later the player is down where
+ * they fell, hurt, and told how.
+ */
+export const stumbleAndFall = async (player: Player, face: Position, landing: Position, damage: number, message: string): Promise<void> => {
+    player.playAnimation(STUMBLE);
+    player.face(face, false, false, false);
+    await pDelay(1);
+    player.teleport(landing);
+    dealDamage(player, { damage });
+    player.sendMessage(message);
+    await pDelay(0);
+};
+
+/** 2004Scape's `~agility_instant_fail`: the player is down where they fell at once, hurt, and told how. */
+export const fall = (player: Player, landing: Position, damage: number, message: string): void => {
+    player.teleport(landing);
+    dealDamage(player, { damage });
+    player.sendMessage(message);
 };

@@ -1,0 +1,14 @@
+{
+    "___source": "2004scape's skill_agility/scripts/wilderness_course.rs2 (obstacles, levels, fails; its objects stand where the 435 map has them). XP agrees with the OSRS wiki: pipe 12.5, ropeswing, stepping stones and log 20, the rocks only the lap bonus of 498.9. The ridge past the gates is 2004scape's (15 XP each way; the wiki says nothing of it). Fall damage is the OSRS wiki's: 15% of hitpoints + 1 (ropeswing, log, which drop into the pit below), 20% + 1 for the stepping stones (2004scape: 21.6%).",
+    "gateLevel": 52,
+    "pipeLevel": 49,
+    "ridgeXp": 15,
+    "lapBonus": 498.9,
+    "obstacles": [
+        { "name": "obstacle pipe", "objects": ["rs:object/2288"], "xp": 12.5 },
+        { "name": "ropeswing", "objects": ["rs:object/2283"], "xp": 20 },
+        { "name": "stepping stones", "objects": ["rs:object/2311"], "xp": 20 },
+        { "name": "log balance", "objects": ["rs:object/2297"], "xp": 20 },
+        { "name": "rocks", "objects": ["rs:object/2328"], "xp": 0 }
+    ]
+}
