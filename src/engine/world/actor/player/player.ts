@@ -37,8 +37,7 @@ import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
-import { type Quest, questPointsFor } from '@engine/world/actor/player/quest';
-import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
+import { type Quest, meetsQuestRequirement, questPointsFor } from '@engine/world/actor/player/quest';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
@@ -719,14 +718,10 @@ export class Player extends Actor {
      * Checks if the player has unlocked the required stage of a quest
      * @param questId The ID of the quest to find the player's status on.
      * @param minimumStage The minimum quest stage required, defaults to completed
-     * @return boolean if the player has reached the required stage, if the quest does not exist it defaults to true
+     * @return whether the player has reached the stage; never for a quest this server does not define
      */
     public hasQuestRequirement(questId: string, minimumStage: QuestKey = 'complete'): boolean {
-        if (!questMap[questId]) {
-            logger.warn(`Quest data not found for ${questId}`);
-            return true;
-        }
-        return questStageReached(questProgressOf(this, questId), minimumStage);
+        return meetsQuestRequirement(this.quests, questMap, questId, minimumStage);
     }
 
     /**
