@@ -159,6 +159,7 @@ export class Interaction {
      * Makes this the actor's interaction, replacing any other, and starts them walking towards it.
      */
     public start(request: InteractionRequest): void {
+        this.actor.wake();
         this.current = {
             distance: 1,
             arriveDelay: true,
@@ -348,7 +349,7 @@ export class Interaction {
         }
         if (target.kind === 'object') {
             if (distance === 1) {
-                return this.reachesObject(target.object);
+                return this.reachesObject(target.object, target.position.level);
             }
             return this.actor.position.withinInteractionDistance(target.object, distance);
         }
@@ -465,9 +466,10 @@ export class Interaction {
         if (target.kind === 'object' && current.distance === 1) {
             // To the nearest tile the object is used from, as the game routes a click on it
             const { object } = target;
+            const { level } = target.position;
             const footprint = objectFootprint(object);
             this.actor.pathfinding.walkToReach(
-                (x, y) => reachesObject((fromX, fromY) => this.actor.pathfinding.tileFlags(fromX, fromY, object.level), { x, y }, object),
+                (x, y) => reachesObject((fromX, fromY) => this.actor.pathfinding.tileFlags(fromX, fromY, level), { x, y }, object),
                 Math.max(OBJECT_SEARCH_RADIUS, searchRadius),
                 // Out of reach altogether: as near to it as the actor can get, and "I can't reach that!" there
                 { x: footprint.x, y: footprint.y, width: footprint.width, length: footprint.height },
@@ -478,14 +480,16 @@ export class Interaction {
     }
 
     /**
-     * Whether the actor stands where the object is used from.
+     * Whether the actor stands where the object is used from. `level` is the level the object was used on, not its
+     * own: a loc on a bridge tile is stored a level above the one it stands and collides on, as the map stores
+     * bridges.
      */
-    private reachesObject(object: LandscapeObject): boolean {
+    private reachesObject(object: LandscapeObject, level: number): boolean {
         const { position, pathfinding } = this.actor;
-        if (position.level !== object.level) {
+        if (position.level !== level) {
             return false;
         }
-        return reachesObject((x, y) => pathfinding.tileFlags(x, y, object.level), position, object);
+        return reachesObject((x, y) => pathfinding.tileFlags(x, y, level), position, object);
     }
 
     /**

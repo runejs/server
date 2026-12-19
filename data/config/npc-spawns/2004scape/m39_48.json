@@ -1,0 +1,349 @@
+[
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2496,
+        "spawn_y": 3092,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2497,
+        "spawn_y": 3089,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2500,
+        "spawn_y": 3092,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2500,
+        "spawn_y": 3097,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2502,
+        "spawn_y": 3114,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2503,
+        "spawn_y": 3095,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2504,
+        "spawn_y": 3133,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2505,
+        "spawn_y": 3111,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:og",
+        "spawn_x": 2506,
+        "spawn_y": 3116,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2507,
+        "spawn_y": 3108,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2508,
+        "spawn_y": 3119,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2509,
+        "spawn_y": 3087,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2510,
+        "spawn_y": 3084,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grew",
+        "spawn_x": 2513,
+        "spawn_y": 3084,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2513,
+        "spawn_y": 3087,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2514,
+        "spawn_y": 3081,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:colonel_radick",
+        "spawn_x": 2535,
+        "spawn_y": 3091,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_guard",
+        "spawn_x": 2540,
+        "spawn_y": 3090,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2540,
+        "spawn_y": 3102,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2542,
+        "spawn_y": 3094,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2543,
+        "spawn_y": 3088,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2545,
+        "spawn_y": 3094,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_guard",
+        "spawn_x": 2545,
+        "spawn_y": 3113,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2546,
+        "spawn_y": 3085,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_guard",
+        "spawn_x": 2546,
+        "spawn_y": 3116,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2547,
+        "spawn_y": 3091,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_guard",
+        "spawn_x": 2549,
+        "spawn_y": 3112,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tower_guard",
+        "spawn_x": 2554,
+        "spawn_y": 3117,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bartender:739",
+        "spawn_x": 2556,
+        "spawn_y": 3078,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2533,
+        "spawn_y": 3086,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2533,
+        "spawn_y": 3094,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2534,
+        "spawn_y": 3097,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2535,
+        "spawn_y": 3088,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2537,
+        "spawn_y": 3078,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2537,
+        "spawn_y": 3102,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2539,
+        "spawn_y": 3107,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchman",
+        "spawn_x": 2544,
+        "spawn_y": 3112,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchman",
+        "spawn_x": 2545,
+        "spawn_y": 3116,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchman",
+        "spawn_x": 2549,
+        "spawn_y": 3112,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchman",
+        "spawn_x": 2549,
+        "spawn_y": 3116,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2551,
+        "spawn_y": 3109,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2553,
+        "spawn_y": 3073,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2558,
+        "spawn_y": 3073,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchtower_wizard",
+        "spawn_x": 2544,
+        "spawn_y": 3112,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchtower_wizard",
+        "spawn_x": 2544,
+        "spawn_y": 3117,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchtower_wizard",
+        "spawn_x": 2549,
+        "spawn_y": 3112,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchtower_wizard",
+        "spawn_x": 2549,
+        "spawn_y": 3116,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

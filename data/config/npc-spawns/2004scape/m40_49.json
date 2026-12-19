@@ -1,0 +1,355 @@
+[
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2564,
+        "spawn_y": 3146,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_barman",
+        "spawn_x": 2566,
+        "spawn_y": 3140,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lady_servil",
+        "spawn_x": 2566,
+        "spawn_y": 3199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2567,
+        "spawn_y": 3149,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2570,
+        "spawn_y": 3142,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2577,
+        "spawn_y": 3162,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2579,
+        "spawn_y": 3171,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2580,
+        "spawn_y": 3166,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2583,
+        "spawn_y": 3149,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:local",
+        "spawn_x": 2583,
+        "spawn_y": 3171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard",
+        "spawn_x": 2584,
+        "spawn_y": 3141,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:joe",
+        "spawn_x": 2587,
+        "spawn_y": 3142,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kelvin",
+        "spawn_x": 2589,
+        "spawn_y": 3142,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2589,
+        "spawn_y": 3193,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard",
+        "spawn_x": 2591,
+        "spawn_y": 3139,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2592,
+        "spawn_y": 3182,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2592,
+        "spawn_y": 3185,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2593,
+        "spawn_y": 3179,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2594,
+        "spawn_y": 3176,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard",
+        "spawn_x": 2595,
+        "spawn_y": 3139,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fightslave",
+        "spawn_x": 2595,
+        "spawn_y": 3142,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2596,
+        "spawn_y": 3184,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hengrad",
+        "spawn_x": 2598,
+        "spawn_y": 3142,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2598,
+        "spawn_y": 3182,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2599,
+        "spawn_y": 3193,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:justin_servil",
+        "spawn_x": 2601,
+        "spawn_y": 3168,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jeremy_servil:266",
+        "spawn_x": 2602,
+        "spawn_y": 3154,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:general_khazard",
+        "spawn_x": 2606,
+        "spawn_y": 3154,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2606,
+        "spawn_y": 3171,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2607,
+        "spawn_y": 3183,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2607,
+        "spawn_y": 3185,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_scorpion",
+        "spawn_x": 2608,
+        "spawn_y": 3159,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bouncer",
+        "spawn_x": 2608,
+        "spawn_y": 3162,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_ogre",
+        "spawn_x": 2608,
+        "spawn_y": 3165,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2608,
+        "spawn_y": 3186,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2609,
+        "spawn_y": 3149,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2610,
+        "spawn_y": 3149,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:255",
+        "spawn_x": 2610,
+        "spawn_y": 3193,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard",
+        "spawn_x": 2614,
+        "spawn_y": 3150,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:256",
+        "spawn_x": 2614,
+        "spawn_y": 3186,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:254",
+        "spawn_x": 2615,
+        "spawn_y": 3141,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fightslave",
+        "spawn_x": 2616,
+        "spawn_y": 3160,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fightslave",
+        "spawn_x": 2616,
+        "spawn_y": 3163,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jeremy_servil",
+        "spawn_x": 2616,
+        "spawn_y": 3168,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard",
+        "spawn_x": 2616,
+        "spawn_y": 3170,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard",
+        "spawn_x": 2618,
+        "spawn_y": 3159,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard",
+        "spawn_x": 2618,
+        "spawn_y": 3166,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:general_khazard",
+        "spawn_x": 2610,
+        "spawn_y": 3143,
+        "spawn_level": 2,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard:254",
+        "spawn_x": 2592,
+        "spawn_y": 3163,
+        "spawn_level": 3,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:khazard_guard",
+        "spawn_x": 2594,
+        "spawn_y": 3162,
+        "spawn_level": 3,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

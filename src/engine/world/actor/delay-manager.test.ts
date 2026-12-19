@@ -1,5 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { DelayManager, DelayType } from '@engine/world/actor/delay-manager';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { createMockActor, flushPromises, track } from '@engine/world/actor/utils/_testing';
 
 describe('DelayManager', () => {
@@ -229,6 +230,60 @@ describe('DelayManager', () => {
             } finally {
                 process.off('unhandledRejection', onUnhandled);
             }
+        });
+    });
+
+    describe("when a script delays as 2004Scape's p_delay", () => {
+        /** The countdowns the actor takes until the script resumes. */
+        const countdownsUntilResumed = async (resumed: { resolved: boolean }): Promise<number> => {
+            let countdowns = 0;
+            while (!resumed.resolved && countdowns < 20) {
+                turnClock.tick++;
+                turnClock.inProgress = true;
+                delayManager.tick();
+                turnClock.inProgress = false;
+                countdowns++;
+                await flushPromises();
+            }
+            return countdowns;
+        };
+
+        beforeEach(() => {
+            turnClock.tick = 5;
+            turnClock.inProgress = false;
+        });
+
+        afterEach(() => {
+            turnClock.tick = 0;
+            turnClock.inProgress = false;
+        });
+
+        it('resumes n + 1 ticks on, run in its own turn after the countdown', async () => {
+            turnClock.inProgress = true;
+            delayManager.tick();
+            const resumed = track(delayManager.scriptDelay(7));
+            turnClock.inProgress = false;
+
+            expect(await countdownsUntilResumed(resumed)).toBe(8);
+        });
+
+        it('is held through the coming countdown too, run between ticks: that is its own tick', async () => {
+            const resumed = track(delayManager.scriptDelay(7));
+
+            expect(await countdownsUntilResumed(resumed)).toBe(9);
+        });
+
+        it('is held through the coming countdown too, run in a tick before its turn', async () => {
+            delayManager.tick();
+            turnClock.tick++;
+            turnClock.inProgress = true;
+            const resumed = track(delayManager.scriptDelay(0));
+            delayManager.tick();
+            turnClock.inProgress = false;
+            await flushPromises();
+
+            expect(resumed.resolved).toBe(false);
+            expect(await countdownsUntilResumed(resumed)).toBe(1);
         });
     });
 });

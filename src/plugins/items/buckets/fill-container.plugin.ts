@@ -24,7 +24,7 @@ export const handler: itemOnObjectActionHandler = details => {
     }
 
     player.playAnimation(animationIds.fillContainerWithWater);
-    player.playSound(soundIds.fillContainerWithWater, 7);
+    player.playSound(soundIds.fillContainerWithWater);
     player.removeFirstItem(item.itemId);
     switch (item.itemId) {
         case gameId('rs:bucket'):

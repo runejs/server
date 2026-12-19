@@ -38,7 +38,7 @@ export const bleat = async (npc: Npc): Promise<void> => {
     while (await npcWait(npc, randomBetween(WOOL_MIN_TICKS, WOOL_MAX_TICKS))) {
         if (random() < BLEAT_CHANCE) {
             npc.say(`Baa!`);
-            npc.playSound(soundIds.sheepBaa, 4);
+            npc.playSound(soundIds.sheepBaa);
         }
     }
 };
@@ -49,7 +49,7 @@ const initAction: npcInitActionHandler = ({ npc }) => {
 
 export const shearAction: itemOnNpcActionHandler = async ({ player, npc }) => {
     player.playAnimation(animationIds.shearSheep);
-    player.playSound(soundIds.shearSheep, 5);
+    player.playSound(soundIds.shearSheep);
     // Face the player so it does not look odd once they walk away.
     npc.face(player.position);
     await player.delayManager.applyDelay(SHEAR_TICKS);
@@ -63,7 +63,7 @@ export const shearAction: itemOnNpcActionHandler = async ({ player, npc }) => {
     player.sendMessage('You get some wool.');
     player.giveItem(gameId('rs:wool'));
     npc.say('Baa!');
-    npc.playSound(soundIds.sheepBaa, 4);
+    npc.playSound(soundIds.sheepBaa);
     npc.transformInto('rs:naked_sheep');
     if (await npcWait(npc, randomBetween(WOOL_MIN_TICKS, WOOL_MAX_TICKS))) {
         npc.transformInto('rs:sheep');

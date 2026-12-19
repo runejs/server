@@ -1,4 +1,5 @@
 import { Actor } from '@engine/world/actor/actor';
+import { turnClock } from '@engine/world/actor/tick-queue';
 
 /**
  * Types of delays that can be applied to actors
@@ -43,6 +44,9 @@ export class DelayManager {
     /** Tick when current delay started */
     private delayStartTick: number = 0;
 
+    /** The world tick whose countdown this actor last took, for {@link scriptDelay} */
+    private countedTick: number | null = null;
+
     /** Scripts waiting for the current delay to end */
     private waiters: { resolve: () => void; reject: (reason: string) => void }[] = [];
 
@@ -57,6 +61,7 @@ export class DelayManager {
     public applyArriveDelay(ticks: number = 1): Promise<void> {
         // Only apply if no current delay
         if (!this.currentDelay) {
+            this.actor.wake();
             this.currentDelay = DelayType.ARRIVE;
             this.delayTicks = ticks;
             this.delayStartTick = this.actor.tickQueue.currentTick;
@@ -77,6 +82,7 @@ export class DelayManager {
         // A longer delay already running keeps its length; a shorter one never cuts it. A non-positive duration
         // clears the delay outright rather than leaving a type behind with no ticks, which would block every
         // later arrive delay.
+        this.actor.wake();
         this.currentDelay = ticks > 0 ? DelayType.NORMAL : null;
         this.delayTicks = ticks > 0 ? Math.max(this.delayTicks, ticks) : 0;
         this.delayStartTick = this.actor.tickQueue.currentTick;
@@ -86,6 +92,18 @@ export class DelayManager {
         }
 
         return this.whenFree();
+    }
+
+    /**
+     * 2004Scape's `p_delay(n)`: holds the actor and resumes the script `n + 1` ticks after the tick it runs in, wherever
+     * in the tick that is. A script in the actor's own turn runs after the turn's countdown, so that is
+     * `applyDelay(n + 1)`. One run between ticks (a dialogue option or a button clicked) runs in the next tick, as
+     * the game takes input at the start of its cycle, and one run before the actor's turn comes runs ahead of the
+     * turn's countdown: both have a countdown still to come in their own tick, and are held one tick more for it.
+     */
+    public scriptDelay(n: number): Promise<void> {
+        const counted = turnClock.inProgress && this.countedTick === turnClock.tick;
+        return this.applyDelay(n + (counted ? 1 : 2));
     }
 
     /**
@@ -111,6 +129,7 @@ export class DelayManager {
      * Process delays on each game tick
      */
     public tick(): void {
+        this.countedTick = turnClock.tick;
         if (this.delayTicks > 0) {
             this.delayTicks--;
             if (this.delayTicks === 0) {

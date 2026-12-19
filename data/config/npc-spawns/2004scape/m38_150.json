@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:koftik:976",
+        "spawn_x": 2443,
+        "spawn_y": 9607,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

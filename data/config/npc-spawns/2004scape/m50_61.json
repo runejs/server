@@ -1,0 +1,79 @@
+[
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 3207,
+        "spawn_y": 3919,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 3218,
+        "spawn_y": 3924,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3225,
+        "spawn_y": 3943,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 3229,
+        "spawn_y": 3917,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3231,
+        "spawn_y": 3940,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3235,
+        "spawn_y": 3946,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3239,
+        "spawn_y": 3942,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 3241,
+        "spawn_y": 3921,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3246,
+        "spawn_y": 3945,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3249,
+        "spawn_y": 3949,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion",
+        "spawn_x": 3256,
+        "spawn_y": 3954,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    }
+]

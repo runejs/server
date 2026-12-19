@@ -1,0 +1,184 @@
+[
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2313,
+        "spawn_y": 9853,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:niloof",
+        "spawn_x": 2315,
+        "spawn_y": 9806,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2315,
+        "spawn_y": 9851,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2318,
+        "spawn_y": 9847,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2319,
+        "spawn_y": 9852,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2322,
+        "spawn_y": 9846,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:klank",
+        "spawn_x": 2323,
+        "spawn_y": 9804,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2323,
+        "spawn_y": 9843,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2323,
+        "spawn_y": 9852,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kamen",
+        "spawn_x": 2325,
+        "spawn_y": 9799,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2326,
+        "spawn_y": 9848,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2331,
+        "spawn_y": 9852,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2333,
+        "spawn_y": 9851,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2334,
+        "spawn_y": 9853,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2335,
+        "spawn_y": 9847,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2338,
+        "spawn_y": 9844,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2338,
+        "spawn_y": 9851,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2340,
+        "spawn_y": 9848,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2341,
+        "spawn_y": 9852,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2342,
+        "spawn_y": 9840,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2342,
+        "spawn_y": 9841,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2343,
+        "spawn_y": 9849,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2345,
+        "spawn_y": 9851,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2346,
+        "spawn_y": 9854,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2347,
+        "spawn_y": 9854,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
+        "spawn_x": 2348,
+        "spawn_y": 9843,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,114 @@
+[
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 2955,
+        "spawn_y": 9795,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boot",
+        "spawn_x": 2967,
+        "spawn_y": 9811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2984,
+        "spawn_y": 9807,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2992,
+        "spawn_y": 9844,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:582",
+        "spawn_x": 2993,
+        "spawn_y": 9828,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2994,
+        "spawn_y": 9826,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2995,
+        "spawn_y": 9805,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2998,
+        "spawn_y": 9841,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nurmof",
+        "spawn_x": 2998,
+        "spawn_y": 9844,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2999,
+        "spawn_y": 9817,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3000,
+        "spawn_y": 9809,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3000,
+        "spawn_y": 9826,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3001,
+        "spawn_y": 9796,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3001,
+        "spawn_y": 9844,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3002,
+        "spawn_y": 9829,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3005,
+        "spawn_y": 9799,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    }
+]

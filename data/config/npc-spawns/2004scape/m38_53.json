@@ -1,0 +1,449 @@
+[
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2434,
+        "spawn_y": 3436,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:terrorbird",
+        "spawn_x": 2436,
+        "spawn_y": 3434,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2437,
+        "spawn_y": 3426,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2437,
+        "spawn_y": 3442,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2437,
+        "spawn_y": 3451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2438,
+        "spawn_y": 3422,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2438,
+        "spawn_y": 3427,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2439,
+        "spawn_y": 3433,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2441,
+        "spawn_y": 3411,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2441,
+        "spawn_y": 3449,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2442,
+        "spawn_y": 3428,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2446,
+        "spawn_y": 3396,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2446,
+        "spawn_y": 3403,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2449,
+        "spawn_y": 3421,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2450,
+        "spawn_y": 3416,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2450,
+        "spawn_y": 3419,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard",
+        "spawn_x": 2451,
+        "spawn_y": 3414,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2456,
+        "spawn_y": 3425,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2457,
+        "spawn_y": 3393,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard:164",
+        "spawn_x": 2459,
+        "spawn_y": 3392,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard",
+        "spawn_x": 2459,
+        "spawn_y": 3395,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2459,
+        "spawn_y": 3421,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard",
+        "spawn_x": 2459,
+        "spawn_y": 3438,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard:164",
+        "spawn_x": 2461,
+        "spawn_y": 3422,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard:164",
+        "spawn_x": 2462,
+        "spawn_y": 3392,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard",
+        "spawn_x": 2462,
+        "spawn_y": 3395,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2462,
+        "spawn_y": 3431,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2463,
+        "spawn_y": 3393,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2466,
+        "spawn_y": 3449,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2468,
+        "spawn_y": 3441,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2469,
+        "spawn_y": 3423,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2469,
+        "spawn_y": 3434,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2470,
+        "spawn_y": 3397,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2470,
+        "spawn_y": 3399,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2470,
+        "spawn_y": 3426,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2472,
+        "spawn_y": 3400,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2473,
+        "spawn_y": 3412,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2476,
+        "spawn_y": 3454,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2477,
+        "spawn_y": 3426,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2479,
+        "spawn_y": 3396,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2479,
+        "spawn_y": 3427,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2480,
+        "spawn_y": 3406,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2481,
+        "spawn_y": 3408,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2482,
+        "spawn_y": 3397,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2482,
+        "spawn_y": 3422,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2489,
+        "spawn_y": 3401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2489,
+        "spawn_y": 3423,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2489,
+        "spawn_y": 3427,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2490,
+        "spawn_y": 3435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_banker",
+        "spawn_x": 2443,
+        "spawn_y": 3423,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_banker",
+        "spawn_x": 2443,
+        "spawn_y": 3424,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_banker",
+        "spawn_x": 2443,
+        "spawn_y": 3426,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard",
+        "spawn_x": 2445,
+        "spawn_y": 3429,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_banker",
+        "spawn_x": 2448,
+        "spawn_y": 3424,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_banker",
+        "spawn_x": 2448,
+        "spawn_y": 3427,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2458,
+        "spawn_y": 3417,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop:480",
+        "spawn_x": 2460,
+        "spawn_y": 3417,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2475,
+        "spawn_y": 3422,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman",
+        "spawn_x": 2479,
+        "spawn_y": 3407,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2480,
+        "spawn_y": 3406,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_woman:169",
+        "spawn_x": 2486,
+        "spawn_y": 3400,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_trainer",
+        "spawn_x": 2475,
+        "spawn_y": 3421,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

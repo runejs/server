@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:boulder:986",
+        "spawn_x": 2396,
+        "spawn_y": 9595,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

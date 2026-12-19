@@ -326,6 +326,12 @@ export abstract class Actor {
     }
 
     /**
+     * Something gave the actor work that cannot wait (a queued task that is not pausable, a delay, an interaction):
+     * an NPC that skipped its turns while nobody was near takes them again (Npc.mayPause). Nothing for a player.
+     */
+    public wake(): void {}
+
+    /**
      * Wanders at random, a step considered every tick, for as long as the actor is in the world and nothing has
      * called {@link haltRandomMovement}.
      */
@@ -339,7 +345,8 @@ export abstract class Actor {
             while (this.active && this.wandering) {
                 this.moveSomewhere();
                 try {
-                    await this.tickQueue.requestTicks({ ticks: 1 });
+                    // May wait while nobody is near: wandering unseen changes nothing anyone sees
+                    await this.tickQueue.requestTicks({ ticks: 1, pausable: true });
                 } catch {
                     return;
                 }

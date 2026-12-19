@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:doric",
+        "spawn_x": 2952,
+        "spawn_y": 3451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:0",
+        "spawn_x": 2955,
+        "spawn_y": 3451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 2966,
+        "spawn_y": 3398,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:0",
+        "spawn_x": 2987,
+        "spawn_y": 3426,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2998,
+        "spawn_y": 3445,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2999,
+        "spawn_y": 3453,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    }
+]

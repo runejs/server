@@ -1,0 +1,170 @@
+/**
+ * Whether a 2004scape NPC id is the same NPC in the 435 cache. Ids were mostly appended between 2004 and 2006, but
+ * not only: some were given to other NPCs, some renamed, some became an NPC that shows one of several by a varbit.
+ */
+export type IdClass =
+    /** The same name and models. */
+    | 'same'
+    /** The same name, other models: the NPC's look remade by 2006 (the 435 definition governs it). */
+    | 'remodelled'
+    /**
+     * Another name, the same NPC: the same models (Jakut → Jukat), or a rename the game made with new models that
+     * the combat import's reviewed list names (Giant → Hill Giant).
+     */
+    | 'renamed'
+    /**
+     * No name in 435, but it turns into one of several NPCs by a varbit or varp (quest state), one of them under
+     * 2004scape's name: the same NPC (647, Reldo). Keyed by the 435 id; the client shows the form.
+     */
+    | 'transforms'
+    /** No name in 435, and none of its forms has 2004scape's name. Not imported. */
+    | 'unnamed'
+    /** Another name and other models: another NPC, or one changed past telling. Not imported. */
+    | 'other';
+
+export interface NpcLook {
+    name?: string | null;
+    models?: number[];
+    /** The names of the NPCs it turns into, for one that has forms. */
+    forms?: (string | null | undefined)[];
+}
+
+export const IMPORTED_CLASSES: ReadonlySet<IdClass> = new Set(['same', 'remodelled', 'renamed', 'transforms']);
+
+const sameName = (a?: string | null, b?: string | null): boolean => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
+
+const sameModels = (a: number[] = [], b: number[] = []): boolean =>
+    a.length > 0 && a.length === b.length && a.every((model, i) => model === b[i]);
+
+/**
+ * @param renamed The renames known to be the same NPC, by the 435 name (lower case) to 2004scape's (npc-combat-import's
+ * RENAMED).
+ */
+export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<string, string> = {}): IdClass => {
+    if (sameName(from2004.name, in435.name)) {
+        return sameModels(from2004.models, in435.models) ? 'same' : 'remodelled';
+    }
+    if (sameModels(from2004.models, in435.models) || sameName(renamed[(in435.name ?? '').trim().toLowerCase()], from2004.name)) {
+        return 'renamed';
+    }
+    if (!in435.name && (in435.forms ?? []).some(form => sameName(form, from2004.name))) {
+        return 'transforms';
+    }
+    return in435.name ? 'other' : 'unnamed';
+};
+
+/**
+ * NPCs placed on water on purpose, kept where the map says no one can walk: fishing spots and the birds that swim.
+ * By the 435 name.
+ */
+export const ON_WATER: ReadonlySet<string> = new Set(['fishing spot', 'duck', 'swan', 'seagull', 'gull']);
+
+/**
+ * 2004scape placements the game had dropped by 2006-07, each with the source that says so: the import follows the era,
+ * not 2004 (an NPC by its 2004scape id, in a map square).
+ */
+export const GONE_BY_2006: readonly { id: number; square: string; source: string }[] = [
+    {
+        id: 105,
+        square: '49_50',
+        source: 'OSRS wiki (the 2007 game), Grizzly bear and Black bear: no bears west of Lumbridge',
+    },
+];
+
+/**
+ * 2004scape placements the game had moved by 2006-07, each with where it went and the source: placed there instead
+ * (an NPC by its 2004scape id, from the tile 2004scape gives it).
+ */
+export const MOVED_BY_2006: readonly {
+    id: number;
+    from: { x: number; y: number; level: number };
+    to: { x: number; y: number; level: number };
+    source: string;
+}[] = [
+    {
+        id: 458,
+        from: { x: 3235, y: 3153, level: 0 },
+        to: { x: 3147, y: 3175, level: 0 },
+        source: "The Restless Ghost, reworked 22 May 2006: Father Urhney's shack is in the west of Lumbridge Swamp (the 435 map's door 15056 at 3147,3172; OSRS wiki); 2004scape's spot is the swamp mine's rocks",
+    },
+];
+
+/** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
+export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(placement: P): P & { movedBy?: string } => {
+    const move = MOVED_BY_2006.find(
+        ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
+    );
+    return move ? { ...placement, ...move.to, movedBy: move.source } : placement;
+};
+
+/**
+ * Areas whose placements wait on a decision about the content there: left out, saying why, until it is made.
+ */
+export const HELD: readonly { from: { x: number; y: number }; to: { x: number; y: number }; reason: string }[] = [
+    {
+        from: { x: 2756, y: 3390 },
+        to: { x: 2780, y: 3412 },
+        reason: "Keep Le Faye: how the classic quests' keep and The Unholy Grail's share it is still to be decided",
+    },
+];
+
+/** Why a placement is left out, when it is. */
+export type Exclusion =
+    | { reason: 'id'; idClass: IdClass }
+    | { reason: 'unwalkable' }
+    | { reason: 'near-hand-spawn' }
+    | { reason: 'cast' }
+    | { reason: 'era'; source: string }
+    | { reason: 'held'; why: string };
+
+/** How near, in tiles, a hand-placed spawn of the same NPC makes a placement a duplicate of it. */
+export const DUPLICATE_DISTANCE = 8;
+/** A type 2004scape places at most this often is one NPC (a named person), not a crowd. */
+export const UNIQUE_PLACEMENTS = 2;
+
+export interface PlacementFacts {
+    idClass: IdClass;
+    /** The 435 name, lower case. */
+    name435: string | null;
+    walkable: boolean;
+    /** A hand-placed spawn of the same NPC within DUPLICATE_DISTANCE, on the same level. */
+    handSpawnNear: boolean;
+    /** A hand-placed spawn of the same NPC anywhere. */
+    handSpawnAnywhere: boolean;
+    /** How many times 2004scape places this type. */
+    placementsOfType: number;
+    /** Gone by 2006 (GONE_BY_2006): the source that says so. */
+    goneBy2006?: string;
+    /** In an area held for a decision (HELD): why. */
+    held?: string;
+}
+
+/** Why a placement is left out, or null when it is imported. Hand-placed spawns always win. */
+export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
+    if (!IMPORTED_CLASSES.has(facts.idClass)) {
+        return { reason: 'id', idClass: facts.idClass };
+    }
+    if (facts.held) {
+        return { reason: 'held', why: facts.held };
+    }
+    if (facts.goneBy2006) {
+        return { reason: 'era', source: facts.goneBy2006 };
+    }
+    if (facts.handSpawnNear) {
+        return { reason: 'near-hand-spawn' };
+    }
+    if (facts.handSpawnAnywhere && facts.placementsOfType <= UNIQUE_PLACEMENTS) {
+        return { reason: 'cast' };
+    }
+    if (!facts.walkable && !ON_WATER.has(facts.name435 ?? '')) {
+        return { reason: 'unwalkable' };
+    }
+    return null;
+};
+
+/**
+ * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that
+ * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them.
+ */
+export const wanderOf = (props: Record<string, string>): number =>
+    props.moverestrict === 'nomove' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;

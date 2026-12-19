@@ -16,7 +16,7 @@ export const handler: itemInteractionActionHandler = details => {
     }
 
     inventory.remove(itemSlot);
-    player.playSound(soundIds.emptyBucket, 5);
+    player.playSound(soundIds.emptyBucket);
     switch (itemId) {
         case gameId('rs:jug_of_water'):
             player.giveItem(gameId('rs:jug'));

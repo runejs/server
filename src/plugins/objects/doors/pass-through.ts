@@ -38,6 +38,6 @@ export const isAcrossEdge = (door: LandscapeObject, at: Position, player: Player
  */
 export const passThroughDoor = (player: Player, door: LandscapeObject, at: Position): void => {
     const destination = isAcrossEdge(door, at, player) ? new Position(at.x, at.y, at.level) : acrossEdgeOf(door, at);
-    player.playSound(DOOR_OPEN_SOUND, 7);
+    player.playSound(DOOR_OPEN_SOUND);
     player.teleport(destination);
 };

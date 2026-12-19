@@ -108,9 +108,10 @@ export const read2004scapeCasters = (source: string): Set<string> => {
 };
 
 /**
- * NPCs the game renamed between 2004 and late 2006, the same id the same NPC: the 435 name, and 2004scape's.
+ * NPCs the game renamed between 2004 and late 2006, the same id the same NPC: the 435 name, and 2004scape's. Their
+ * models were remade too, so only a person's judgement says they are the same; the spawn import uses this list.
  */
-const RENAMED: Record<string, string> = {
+export const RENAMED: Record<string, string> = {
     'hill giant': 'giant',
     'grizzly bear': 'bear',
     'black bear': 'bear',

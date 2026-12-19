@@ -1,0 +1,135 @@
+[
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2831,
+        "spawn_y": 9562,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2834,
+        "spawn_y": 9568,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2834,
+        "spawn_y": 9580,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2834,
+        "spawn_y": 9584,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2836,
+        "spawn_y": 9558,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2836,
+        "spawn_y": 9576,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2837,
+        "spawn_y": 9565,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2838,
+        "spawn_y": 9582,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2840,
+        "spawn_y": 9552,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2841,
+        "spawn_y": 9559,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2842,
+        "spawn_y": 9583,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2843,
+        "spawn_y": 9557,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2848,
+        "spawn_y": 9581,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2853,
+        "spawn_y": 9573,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2856,
+        "spawn_y": 9575,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2859,
+        "spawn_y": 9572,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2860,
+        "spawn_y": 9577,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2861,
+        "spawn_y": 9568,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2864,
+        "spawn_y": 9568,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

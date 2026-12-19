@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:archaeological_expert",
+        "spawn_x": 3355,
+        "spawn_y": 3333,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3356,
+        "spawn_y": 3385,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:examiner",
+        "spawn_x": 3360,
+        "spawn_y": 3343,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:examiner",
+        "spawn_x": 3364,
+        "spawn_y": 3339,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:examiner",
+        "spawn_x": 3364,
+        "spawn_y": 3342,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3370,
+        "spawn_y": 3387,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:panning_guide",
+        "spawn_x": 3376,
+        "spawn_y": 3377,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

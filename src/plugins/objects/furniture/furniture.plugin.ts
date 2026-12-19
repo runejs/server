@@ -59,7 +59,7 @@ const open =
     ({ player, object }) => {
         player.playAnimation(animation);
         if (sound !== undefined) {
-            player.playSound(sound, 7);
+            player.playSound(sound);
         }
         void player.instance.replaceGameObject(openId(object), object, ticks);
     };
@@ -69,7 +69,7 @@ const shut =
     ({ player, object }) => {
         player.playAnimation(CLOSE_ANIMATION);
         if (sound !== undefined) {
-            player.playSound(sound, 7);
+            player.playSound(sound);
         }
         player.instance.despawnGameObject(object);
         player.instance.showGameObject({ ...object, objectId: closedId });

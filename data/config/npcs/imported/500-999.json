@@ -4902,7 +4902,7 @@
             "colours": [[25238, 5921], [8741, 5652], [43072, 4550]]
         }
     },
-    "rs:bartender:733": {
+    "rs:blue_moon_inn_bartender": {
         "cache": {
             "name": "Bartender",
             "models": [235, 247, 299, 159, 176, 254, 181],

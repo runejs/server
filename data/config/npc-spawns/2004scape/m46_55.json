@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:dark_wizard:0",
+        "spawn_x": 2976,
+        "spawn_y": 3570,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_wizard:0",
+        "spawn_x": 2977,
+        "spawn_y": 3565,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_wizard:0",
+        "spawn_x": 2980,
+        "spawn_y": 3575,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_wizard:1",
+        "spawn_x": 2981,
+        "spawn_y": 3562,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_wizard:0",
+        "spawn_x": 2984,
+        "spawn_y": 3568,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_wizard:0",
+        "spawn_x": 2985,
+        "spawn_y": 3575,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_wizard:1",
+        "spawn_x": 2987,
+        "spawn_y": 3569,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_wizard:1",
+        "spawn_x": 2988,
+        "spawn_y": 3563,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

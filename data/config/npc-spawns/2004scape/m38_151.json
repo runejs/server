@@ -1,0 +1,240 @@
+[
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2432,
+        "spawn_y": 9723,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2433,
+        "spawn_y": 9686,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2433,
+        "spawn_y": 9692,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2433,
+        "spawn_y": 9720,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2434,
+        "spawn_y": 9688,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2434,
+        "spawn_y": 9693,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2434,
+        "spawn_y": 9722,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2434,
+        "spawn_y": 9725,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2435,
+        "spawn_y": 9690,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2435,
+        "spawn_y": 9724,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2436,
+        "spawn_y": 9722,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2436,
+        "spawn_y": 9724,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2437,
+        "spawn_y": 9692,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2438,
+        "spawn_y": 9687,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2438,
+        "spawn_y": 9695,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2438,
+        "spawn_y": 9698,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2438,
+        "spawn_y": 9699,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2438,
+        "spawn_y": 9722,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2439,
+        "spawn_y": 9689,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blessed_spider",
+        "spawn_x": 2440,
+        "spawn_y": 9690,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2440,
+        "spawn_y": 9697,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2441,
+        "spawn_y": 9698,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:koftik:973",
+        "spawn_x": 2449,
+        "spawn_y": 9716,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2452,
+        "spawn_y": 9684,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2453,
+        "spawn_y": 9680,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2455,
+        "spawn_y": 9677,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2455,
+        "spawn_y": 9680,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2468,
+        "spawn_y": 9696,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2471,
+        "spawn_y": 9693,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:koftik:974",
+        "spawn_x": 2479,
+        "spawn_y": 9679,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2486,
+        "spawn_y": 9704,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2488,
+        "spawn_y": 9703,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2490,
+        "spawn_y": 9698,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2491,
+        "spawn_y": 9705,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

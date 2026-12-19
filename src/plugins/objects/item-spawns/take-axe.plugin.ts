@@ -19,7 +19,7 @@ export const action: objectInteractionActionHandler = details => {
         case 'take-axe':
             player.playAnimation(827);
             player.sendMessage(`You take the axe.`);
-            player.playSound(2581, 7);
+            player.playSound(2581);
             player.giveItem(itemMappings[details.object.objectId]);
             return;
         default:

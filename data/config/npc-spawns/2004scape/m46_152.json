@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 2955,
+        "spawn_y": 9775,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 2956,
+        "spawn_y": 9790,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 2957,
+        "spawn_y": 9780,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 2962,
+        "spawn_y": 9791,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 2966,
+        "spawn_y": 9775,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 2966,
+        "spawn_y": 9787,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]
