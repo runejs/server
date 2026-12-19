@@ -18,7 +18,7 @@ import { LiveRegistry, hoursSincePull, liveRegistryPath, settleLiveNumbers } fro
 import { NpcRegistry, npcRegistryOptionsFromEnv } from '@engine/config/npc-registry';
 import { ObjectRegistry, objectRegistryOptionsFromEnv } from '@engine/config/object-registry';
 import { loadObjectConfigurations } from '@engine/config/object-config';
-import { type RefResolver, kindRefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
+import { type CacheRef, type RefResolver, kindRefResolver, nativeRefsOnly } from '@engine/config/cache-refs';
 import { type BossOverlay, loadBossOverlays } from '@engine/mods/boss-overlays';
 import { placeModSquares, squareClaimProblems } from '@engine/mods/map-squares';
 import { modScenerySpawns } from '@engine/world/config/scenery-spawns';
@@ -723,6 +723,12 @@ export const findObject = (objectId: number): ObjectConfig | null => {
     }
     return objectMap[objectId];
 };
+
+/**
+ * A sound effect's id: a number is one of the 435's, a key a mod's (`gwd:general_graardor_smash`) or the 435's by number
+ * (`rs:sound/71`). Throws, saying why, for one that names no sound.
+ */
+export const soundId = (sound: CacheRef, where: string = 'A sound'): number => cacheRef('sounds', sound, where);
 
 /** The id of an object content defines, by key; a 435 object is named by number (`rs:object/<id>`). */
 export const objectId = (key: string): number | undefined =>

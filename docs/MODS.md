@@ -110,7 +110,10 @@ name the same key again, without a `cache` block, to add the server's facts (com
 
 Configs name cache content by reference: a number names one of the game's own (`7018` only where the game has it), a
 key names a mod's (`gwd:general_graardor_attack`), and `rs:<kind>/<number>` names one of the game's in a key's place
-(`rs:model/1234`, `rs:sequence/808`, `rs:spotanim/85`).
+(`rs:model/1234`, `rs:sequence/808`, `rs:spotanim/85`, `rs:sound/71`). Sound effects are named so wherever a config
+names one: an NPC's `combat.sounds` and its attacks' `miss_sound` and `impact_sound`, a weapon's `attack_sound`, an
+object's `ambient_sound` and `random_sounds`. Hooks play one by number or key too (`player.playSound`,
+`npc.playSound`, `world.playLocationSound`).
 
 ## hooks/
 
@@ -140,20 +143,21 @@ Each file is named by its slug, so its key is `<namespace>:<slug>` in its kind:
 | `sequences/<slug>.dat` | An animation sequence, in the newer format (see [Sequences and the client](#sequences-and-the-client)). |
 | `spotanims/<slug>.dat` | A graphic (config group 13), naming its model and sequence. |
 | `varbits/<slug>.dat`, `varps/<slug>.dat` | Variables (config groups 14 and 16). |
+| `sounds/<slug>.dat` | A sound effect (archive 4), in the 435's synth format, which OSRS's are in too: copied, never converted. One the 435 client cannot read to its last byte refuses the mod. |
 | `maps/m<x>_<y>.dat`, `maps/l<x>_<y>.dat` | A map square's terrain and objects, unencrypted (see [Map squares](#map-squares)). |
 | `music/<slug>.mid`, `music/songs.json` | Songs and jingles (see [Music](#music)). |
 | `numbers.json` | `{ <kind>: { <slug>: <number> } }`: the numbers these had in their source, which the files use to name each other. |
 
-Inside the files, content names other content by its source number (a sequence its frame groups, a graphic its model
-and sequence, a square its objects); `numbers.json` says which key each number is, and the build rewrites every such
+Inside the files, content names other content by its source number (a sequence its frame groups and frame sounds, a
+graphic its model and sequence, a square its objects); `numbers.json` says which key each number is, and the build rewrites every such
 reference to the numbers the registries gave.
 
 ## Numbering
 
 Content names things by key; the client and the protocol need numbers. A **registry** per kind says which number
 each key has: `data/config/item-registry.json`, `npc-registry.json` and `object-registry.json`, and
-`data/config/registry/<kind>.json` for models, frames, framemaps, sequences, songs, jingles, varbits, varps and spot
-anims. Each holds `ids` (key to number), `next_id` (one past the highest number given), and `builds`: for its built
+`data/config/registry/<kind>.json` for models, frames, framemaps, sequences, songs, jingles, varbits, varps, spot
+anims and sounds. Each holds `ids` (key to number), `next_id` (one past the highest number given), and `builds`: for its built
 cache group, the digest of each build to its version.
 
 - The game's own content keeps the 435 cache's numbers. Its items and NPCs have keys (`rs:abyssal_whip`), held in

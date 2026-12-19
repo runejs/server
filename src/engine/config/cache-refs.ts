@@ -1,13 +1,14 @@
 import { CACHE_KINDS, type KindRegistry } from '@engine/config/kind-registries';
 
 /**
- * A config's reference to a model or a sequence (docs/MODS.md#config): a number names one of the 435's, a key one
+ * A config's reference to a model, a sequence or another cache kind, a sound effect among them (docs/MODS.md#config):
+ * a number names one of the 435's, a key one
  * a mod brings (`gwd:general_graardor`), or a 435 one by its number (`rs:model/1234`). Content never spells the number
  * of a mod's: that is the registry's to give.
  */
 export type CacheRef = number | string;
 
-export type RefKind = 'models' | 'sequences' | 'varbits' | 'varps' | 'spotanims';
+export type RefKind = 'models' | 'sequences' | 'varbits' | 'varps' | 'spotanims' | 'sounds';
 
 /** The id a reference names, or an error saying why it names none; `where` says what names it. */
 export type RefResolver = (kind: RefKind, ref: CacheRef, where: string) => number;

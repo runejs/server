@@ -172,6 +172,7 @@ describe('loadNpcConfigurations', () => {
             const ref = kindRefResolver({
                 models,
                 sequences,
+                sounds: new KindRegistry('sounds'),
                 varbits: new KindRegistry('varbits'),
                 varps: new KindRegistry('varps'),
                 spotanims: new KindRegistry('spotanims'),
@@ -225,6 +226,7 @@ describe('loadNpcConfigurations', () => {
             const ref = kindRefResolver({
                 models: new KindRegistry('models'),
                 sequences: new KindRegistry('sequences'),
+                sounds: new KindRegistry('sounds'),
                 varbits: new KindRegistry('varbits'),
                 varps: new KindRegistry('varps'),
                 spotanims,
@@ -265,6 +267,54 @@ describe('loadNpcConfigurations', () => {
                 minHit: 15,
                 maxHit: 35,
             });
+        } finally {
+            rmSync(modDir, { recursive: true, force: true });
+        }
+    });
+
+    it("resolves its sounds by key or the 435's number, and refuses a sound that is neither or another mod's", async () => {
+        const modDir = mkdtempSync(join(tmpdir(), 'npc-mod-sounds-'));
+        try {
+            const sounds = new KindRegistry('sounds');
+            sounds.seed('gwd:general_graardor_attack', 3239);
+            sounds.seed('gwd:general_graardor_smash', 3240);
+            sounds.seed('other:roar', 3241);
+            const ref = kindRefResolver({
+                models: new KindRegistry('models'),
+                sequences: new KindRegistry('sequences'),
+                sounds,
+                varbits: new KindRegistry('varbits'),
+                varps: new KindRegistry('varps'),
+                spotanims: new KindRegistry('spotanims'),
+            });
+            const write = (combat: object) =>
+                writeFileSync(
+                    join(modDir, 'npcs.json'),
+                    JSON.stringify({ 'gwd:general_graardor': { cache: { name: 'General Graardor' }, combat } }),
+                );
+            const mod = { namespace: 'gwd', dir: modDir, visible: new Set(['rs', 'gwd']) };
+
+            write({
+                sounds: { attack: 'gwd:general_graardor_attack', defend: 'rs:sound/511', death: 3087 },
+                attacks: [{ type: 'ranged', impact_sound: 'gwd:general_graardor_smash', miss_sound: 227 }],
+            });
+            const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref);
+            const combat = npcs['gwd:general_graardor'].combat!;
+            expect(combat.sounds).toEqual({ attack: 3239, defend: 511, death: 3087 });
+            expect(combat.attacks[0]).toMatchObject({ impactSound: 3240, missSound: 227 });
+
+            write({ sounds: { death: 3239 } });
+            await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref)).rejects.toThrow(
+                "gwd:general_graardor's death sound names sound 3239, which the 435 cache does not have: name a mod's by its key.",
+            );
+            write({ sounds: { death: 'gwd:general_graardor_roar' } });
+            await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref)).rejects.toThrow(
+                "gwd:general_graardor's death sound names gwd:general_graardor_roar, which is no sound",
+            );
+            write({ sounds: { death: 'other:roar' } });
+            await expect(loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref)).rejects.toThrow(
+                /gwd names other:roar in .*, but does not depend on other/,
+            );
         } finally {
             rmSync(modDir, { recursive: true, force: true });
         }
