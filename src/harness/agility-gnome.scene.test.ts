@@ -4,7 +4,7 @@ import type { Lockstep } from './time';
 
 /**
  * The Gnome Stronghold agility course, obstacle by obstacle: where each lands the player, when, with how much XP,
- * and the lap bonus for a lap run in order.
+ * and the lap bonus the pipe pays for a lap run in order.
  */
 describe('the Gnome Stronghold agility course', () => {
     let scene: Scene;
@@ -38,8 +38,8 @@ describe('the Gnome Stronghold agility course', () => {
             await time.advance(1);
         }
         expect(where()).toBe(to.join(','));
-        // Let the obstacle finish (the XP and the gait come off as the last step lands)
-        await time.advance(2);
+        // Let the obstacle finish: a glide has the player on its end tile at once, and pays a few ticks on
+        await time.advance(6);
         return xp() - before;
     };
 
@@ -94,5 +94,10 @@ describe('the Gnome Stronghold agility course', () => {
         }
         expect(await obstacle(2286, { x: 2485, y: 3426 }, 'Climb-over', [2486, 3427, 0])).toBeCloseTo(7.5);
         expect(self().savedMetadata['agility:gnome_stronghold']).toBe(6);
+    });
+
+    it('squeezes through the pipe, for the lap bonus', async () => {
+        expect(await obstacle(154, { x: 2484, y: 3431 }, 'Squeeze-through', [2484, 3437, 0], 30)).toBeCloseTo(7.5 + 39);
+        expect(self().savedMetadata['agility:gnome_stronghold']).toBe(0);
     });
 });

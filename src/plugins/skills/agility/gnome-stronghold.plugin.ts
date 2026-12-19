@@ -4,7 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import * as course from '../../../../data/config/agility/gnome-stronghold.json';
-import { LOG_BALANCE, climb, courseObstacle, forceWalk, onObstacle } from './obstacles';
+import { Glide, LOG_BALANCE, climb, courseObstacle, forceWalk, glide, onObstacle, pDelay, walkOverTo } from './obstacles';
 
 /**
  * The Gnome Stronghold agility course, after 2004Scape's gnome_course.rs2 obstacle by obstacle, each starting the
@@ -16,6 +16,22 @@ const COURSE = 'gnome_stronghold';
 const TRAINER = 'rs:gnome_trainer';
 /** Where a player lands climbing down from the top platform (2004Scape's 0_38_53_55_28). */
 const BRANCH_LANDING = new Position(2487, 3420, 0);
+/** The pipes' near and far mouths' rows (the 2006 map's objects). */
+const NEAR_PIPE_Y = 3431;
+const FAR_PIPE_Y = 3435;
+const PIPE_SQUEEZE = 749;
+
+/** A pipe one player at a time squeezes through: busy until the world's tick in the map, per instance. */
+const busyUntil = new Map<string, number>();
+const inUse = (player: Player, what: string, ticks: number): boolean => {
+    const key = `${player.instance.instanceId}:${what}`;
+    const now = activeWorld.currentTick;
+    if ((busyUntil.get(key) ?? -1) >= now) {
+        return true;
+    }
+    busyUntil.set(key, now + ticks);
+    return false;
+};
 
 const obstacle = (index: number) => course.obstacles[index];
 
@@ -97,6 +113,34 @@ const netOver = ({ player, position }: ObjectInteractionAction) => {
     });
 };
 
+/**
+ * The obstacle pipes: the 2006 map's two straight pipes, each a pair (154 at x 2484, 4058 at x 2487) with their mouths
+ * at y 3431 and 3435, entered from the south. No Gnome lap is recorded (rune-js-research); the squeeze is OSRS's
+ * recorded one at the Barbarian pipe (human_doublepipesqueeze over client cycles 30 to 126, the XP four ticks on),
+ * and a pair is passed as 2004Scape's Wilderness pipes are: through the near pipe, out at the far one's mouth, through.
+ */
+const pipe = ({ player, position }: ObjectInteractionAction) => {
+    if (player.position.y > position.y) {
+        player.sendMessage("You can't enter the pipe from this side.");
+        return;
+    }
+    return onObstacle(player, async () => {
+        const mouth = new Position(position.x, NEAR_PIPE_Y - 1, position.level);
+        await pDelay(0);
+        await walkOverTo(player, mouth);
+        if (inUse(player, `pipe ${position.x}`, 5)) {
+            player.sendMessage('The pipe is being used');
+            return;
+        }
+        await glide(player, PIPE_SQUEEZE, 30, new Position(mouth.x, mouth.y + 3, mouth.level), 30, 126, Glide.NORTH, 3);
+        player.teleport(new Position(mouth.x, FAR_PIPE_Y - 1, mouth.level));
+        await pDelay(0);
+        await glide(player, PIPE_SQUEEZE, 30, new Position(mouth.x, FAR_PIPE_Y + 2, mouth.level), 30, 126, Glide.NORTH, 3);
+        player.skills.addExp('agility', obstacle(6).xp);
+        done(player, 6);
+    });
+};
+
 const hook = (index: number, options: string | string[], handler: (action: ObjectInteractionAction) => unknown) => ({
     type: 'object_interaction',
     objectIds: obstacle(index).objects,
@@ -115,5 +159,6 @@ export default {
         hook(3, 'walk-on', rope),
         hook(4, 'climb-down', branchDown),
         hook(5, 'climb-over', netOver),
+        hook(6, 'squeeze-through', pipe),
     ],
 };
