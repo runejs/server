@@ -104,11 +104,11 @@ const startQuestAction: npcInteractionActionHandler = details => {
     dialogue(
         [player, { npc, key: 'cook' }],
         [
-            cook => [Emote.WORRIED, `What am I to do?`],
+            cook => [Emote.SAD, `What am I to do?`],
             options => [
                 `What's wrong?`,
                 [],
-                `Can you make me a cake?`,
+                `You're a cook, why don't you bake me a cake?`,
                 [
                     player => [Emote.HAPPY, `You're a cook, why don't you bake me a cake?`],
                     cook => [Emote.SAD, `*sniff* Don't talk to me about cakes...`],
@@ -155,14 +155,14 @@ const startQuestAction: npcInteractionActionHandler = details => {
                     ],
                 ],
             ],
-            player => [Emote.HAPPY, `What's wrong?`],
+            player => [Emote.GENERIC, `What's wrong?`],
             cook => [
                 Emote.WORRIED,
                 `Oh dear, oh dear, oh dear, I'm in a terrible terrible ` +
-                    ` mess! It's the Duke's birthday today, and I should be making him a lovely big birthday cake.`,
+                    `mess! It's the Duke's birthday today, and I should be making him a lovely big birthday cake.`,
             ],
             cook => [
-                Emote.WORRIED,
+                Emote.SAD,
                 `I've forgotten to buy the ingredients. I'll never get ` +
                     `them in time now. He'll sack me! What will I do? I have four children and a goat to ` +
                     `look after. Would you help me? Please?`,
@@ -173,7 +173,7 @@ const startQuestAction: npcInteractionActionHandler = details => {
                     execute(() => {
                         player.setQuestProgress('rs:cooks_assistant', 50);
                     }),
-                    player => [Emote.GENERIC, `Yes, I'll help you.`],
+                    player => [Emote.HAPPY, `Yes, I'll help you.`],
                     cook => [
                         Emote.HAPPY,
                         `Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful ` + `if you can get them for me.`,
@@ -257,10 +257,10 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
         }),
         (subtree, tag_ALL_INGREDIENTS) => [
             cook => [Emote.HAPPY, `You've brought me everything I need! I am saved! Thank you!`],
-            player => [Emote.WONDERING, `So do I get to go to the Duke's Party?`],
+            player => [Emote.HAPPY, `So do I get to go to the Duke's Party?`],
             cook => [Emote.SAD, `I'm afraid not, only the big cheeses get to dine with the Duke.`],
             player => [Emote.GENERIC, `Well, maybe one day I'll be important enough to sit on the Duke's table.`],
-            cook => [Emote.SKEPTICAL, `Maybe, but I won't be holding my breath.`],
+            cook => [Emote.GENERIC, `Maybe, but I won't be holding my breath.`],
             execute(() => {
                 questComplete = true;
             }),
@@ -290,6 +290,38 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
     }
 };
 
+/**
+ * The Cook after the quest: the OSRS (August 2007) shape of 2004scape's cook.rs2 after-chat, from the OSRS wiki's
+ * Transcript:Cook (Lumbridge). Left out: "Do you have any other quests for me?", which leads into Recipe for Disaster
+ * (2007), and 2004scape's "Nice hat!", which the 2006 rework dropped. No recording has this conversation.
+ */
+const afterQuestAction: npcInteractionActionHandler = ({ player, npc }) => {
+    dialogue(
+        [player, { npc, key: 'cook' }],
+        [
+            cook => [Emote.HAPPY, `How is the adventuring going, my friend?`],
+            options => [
+                `I am getting strong and mighty.`,
+                [player => [Emote.HAPPY, `I am getting strong and mighty. Grrr`], cook => [Emote.HAPPY, `Glad to hear it.`]],
+                `I keep on dying.`,
+                [player => [Emote.SAD, `I keep on dying.`], cook => [Emote.HAPPY, `Ah well, at least you keep coming back to life!`]],
+                `Can I use your range?`,
+                [
+                    player => [Emote.GENERIC, `Can I use your range?`],
+                    cook => [Emote.HAPPY, `Go ahead - it's a very good range. It's easier to use than most other ranges.`],
+                    cook => [
+                        Emote.HAPPY,
+                        `Its called the Cook-o-matic 100. It uses a combination of state of the art temperature regulation and magic.`,
+                    ],
+                    player => [Emote.WONDERING, `Will it mean my food will burn less often?`],
+                    cook => [Emote.GENERIC, `Well, that's what the salesman told us anyway...`],
+                    player => [Emote.SKEPTICAL, `Thanks?`],
+                ],
+            ],
+        ],
+    );
+};
+
 export default {
     pluginId: 'rs:cooks_assistant_quest',
     quests: [
@@ -301,7 +333,8 @@ export default {
             journalHandler,
             onComplete: {
                 questCompleteWidget: {
-                    rewardText: ['300 Cooking XP'],
+                    // The 2006 scroll's wording is unrecorded; the reward itself is the OSRS wiki's (permission to use the range)
+                    rewardText: ['300 Cooking XP', "Access to the Cook's range"],
                     itemId: gameId('rs:cake:0'),
                     modelZoom: 240,
                     modelRotationX: 180,
@@ -333,6 +366,17 @@ export default {
             options: 'talk-to',
             walkTo: true,
             handler: handInIngredientsAction,
+        },
+        {
+            type: 'npc_interaction',
+            questRequirement: {
+                questId: 'rs:cooks_assistant',
+                stage: 'complete',
+            },
+            npcs: 'rs:lumbridge_castle_cook',
+            options: 'talk-to',
+            walkTo: true,
+            handler: afterQuestAction,
         },
     ],
 };

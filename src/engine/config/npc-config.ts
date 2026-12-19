@@ -59,6 +59,8 @@ export interface DropTable {
     amount?: number;
     amountMax?: number;
     questRequirement?: QuestRequirement;
+    /** A quest item dropped only to a killer who has none carried or banked. */
+    unlessHeld?: boolean;
     /**
      * Drops sharing a group are one roll among them, at most one dropping (a main table, as OSRS's 1 in 127 parts);
      * a drop without one is rolled on its own, as always and tertiary drops are.
