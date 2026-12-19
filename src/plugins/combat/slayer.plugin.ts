@@ -12,9 +12,11 @@ import table from '../../../data/config/slayer.json';
 import { setAttackRule } from './core/attack-rules';
 import { hitpointsOf, setHitpoints } from './core/combat-state';
 import { die } from './core/death';
-import { drainCurrentStat, setStat } from './core/effects';
-import { queueHit } from './core/hits';
-import { npcAttacksOf } from './core/npc-attacks';
+import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
+import { dealDamage, queueHit } from './core/hits';
+import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
+import { fireProjectile, flightDistance } from './core/projectiles';
+import { protectsFrom } from './prayer/prayers';
 
 /**
  * Slayer as of late 2006 (gap 15): the monsters a player cannot fight below their Slayer level, by any means, and
@@ -121,7 +123,8 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
 
 /**
  * A gargoyle never dies to a blow: it stays standing at a hitpoint, and is finished with the rock hammer at 10 or
- * fewer (the 2007 wiki and OSRS's rock hammer page; OSRS's gargoyle page says 8). Recorded: "The gargoyle cracks
+ * fewer (the 2007 wiki, OSRS's rock hammer page and 2009scape; OSRS's gargoyle page and LC 377 skill_slayer (#148),
+ * gargoyle.rs2:8, say 8: the coordinator kept 10, the nearest dated source, until a capture says). Recorded: "The gargoyle cracks
  * apart." (OSRS, 499 times), with 1520; too early, 2009scape's line (community).
  */
 const GARGOYLES = keysOf('rs:gargoyle');
@@ -147,9 +150,87 @@ export const rockHammer: itemOnNpcActionHandler = ({ player, npc }) => {
     void die(npc, player);
 };
 
+/**
+ * A banshee, cockatrice or basilisk at a player without what protects them (LC 377 skill_slayer (#148): banshee.rs2,
+ * cockatrice.rs2, basilisk.rs2): from up to 5 tiles, every 4 ticks, no roll. It hits a share of the player's base
+ * Hitpoints, rounded down, nothing under Protect from Melee, and drains a share of their current levels, rounded down,
+ * whether or not the prayer is up; the hit lands at once, not with the projectile. With the item it closes in and
+ * strikes as any other (its melee, the wiki's). Its gaze is the magic attack in its config, the only one it uses at an
+ * unprotected player and never at a protected one (an attack rule); the flight is LC's, which LC marks TODO (GUESS).
+ */
+interface Gaze {
+    protection: string;
+    // Of base Hitpoints
+    damagePercent: number;
+    // Of current levels: Attack, Strength, Ranged and Magic; Defence and Prayer; Agility
+    drains: { offence: number; defence: number; agility: number };
+    sound: number;
+    // On the player, as the banshee's screech makes their ears bleed
+    playerAnimation?: number;
+}
+const GAZE_TICKS = 4;
+const GAZES: [string[], Gaze][] = [
+    // The sound: LC plays banshee_attack_earmuffs (283) for both; banshee_attack (282) unmuffled is a GUESS by name
+    [
+        keysOf('rs:banshee'),
+        {
+            protection: 'rs:ear_muffs',
+            damagePercent: 10,
+            drains: { offence: 20, defence: 10, agility: 0 },
+            sound: 282,
+            playerAnimation: 1572,
+        },
+    ],
+    [
+        keysOf('rs:cockatrice'),
+        { protection: 'rs:mirror_shield', damagePercent: 12, drains: { offence: 40, defence: 20, agility: 20 }, sound: 363 },
+    ],
+    // basilisk_attack2, which LC plays for the gaze rather than its attack sound
+    [
+        keysOf('rs:basilisk'),
+        { protection: 'rs:mirror_shield', damagePercent: 13, drains: { offence: 60, defence: 30, agility: 30 }, sound: 288 },
+    ],
+];
+const gazeOf = (npc: Npc): Gaze | undefined => GAZES.find(([keys]) => keys.includes(npc.key))?.[1];
+const unprotected = (target: Actor, gaze: Gaze): target is Player => isPlayer(target) && !wears(target, gaze.protection);
+
+// At a player without the item only its gaze, at one with it only its melee
+setNpcAttackRule('slayer_gaze', (npc, target, attack) => {
+    const gaze = gazeOf(npc);
+    if (!gaze || !isPlayer(target)) {
+        return true;
+    }
+    return (attack.type === 'magic') === unprotected(target, gaze);
+});
+
+const gazeTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    const gaze = gazeOf(npc);
+    if (!gaze || !unprotected(target, gaze)) {
+        return;
+    }
+    const attack = npcAttacksOf(npc).find(each => each.type === 'magic');
+    replace(
+        () => {
+            if (attack?.animation !== undefined) npc.playAnimation(attack.animation);
+            if (gaze.playerAnimation !== undefined) target.playAnimation(gaze.playerAnimation);
+            if (attack?.projectile?.travel !== undefined && attack.projectile.profile) {
+                fireProjectile(npc, target, attack.projectile.travel, flightDistance(npc, target), attack.projectile.profile);
+            }
+            npc.playSound(gaze.sound);
+            const damage = protectsFrom(target, 'melee') ? 0 : Math.floor((baseLevelOf(target, 'hitpoints') * gaze.damagePercent) / 100);
+            for (const skill of ['attack', 'strength', 'ranged', 'magic'] as const) drainCurrentStat(target, skill, 0, gaze.drains.offence);
+            for (const skill of ['defence', 'prayer'] as const) drainCurrentStat(target, skill, 0, gaze.drains.defence);
+            if (gaze.drains.agility > 0) drainCurrentStat(target, 'agility', 0, gaze.drains.agility);
+            dealDamage(target, { damage, source: npc });
+        },
+        { speed: GAZE_TICKS },
+    );
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:slayer',
     hooks: [
+        { type: 'npc_attack', npcs: GAZES.flatMap(([keys]) => keys), handler: gazeTurn },
         { type: 'npc_attack', npcs: DUST_DEVILS, handler: dustDevilTurn },
         { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },

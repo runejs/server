@@ -12,7 +12,7 @@ import { IN_COMBAT_TICKS, combatStateOf, isDying, underAttackBy } from '../comba
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, drainStat, isDrained } from '../effects';
 import { queueHit, showBlock } from '../hits';
-import { chooseAttack, drainsAllowed, farthestReach, npcAttacksOf } from '../npc-attacks';
+import { chooseAttack, drainsAllowed, farthestReach, npcAttacksOf, usableAttacks } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import {
     type ProjectileProfile,
@@ -252,7 +252,9 @@ export const areaTargets = (npc: Npc, target: Actor, attack: NpcAttackConfig): A
 export const npcStrategy = (npc: Npc): AttackStrategy => {
     const details = npcDetailsOf(npc);
     const attacks = npcAttacksOf(npc);
-    const range = farthestReach(attacks);
+    // How far it reaches this target: with the attacks content allows against it, asked each time, so a player who puts
+    // on or takes off what a rule looks at changes the fight at once
+    const rangeAgainst = (target: Actor): number => farthestReach(usableAttacks(npc, target, attacks));
     // How far from its spawn an NPC will pursue: its wander radius and a little, as the game defaults it
     const maxRange = details?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
     const speed = details?.offensiveStats?.speed || DEFAULT_NPC_SPEED;
@@ -267,10 +269,10 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
 
     return {
         reach: (attacker: Actor, target: Actor): boolean =>
-            withinMeleeReach(attacker, target, keepingDistance() ? (breathRange ?? range) : range),
+            withinMeleeReach(attacker, target, keepingDistance() ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target)),
 
         approach: (attacker: Actor, target: Actor): Position[] =>
-            range === 1 && !keepingDistance() ? meleeApproachTiles(attacker, target) : [],
+            rangeAgainst(target) === 1 && !keepingDistance() ? meleeApproachTiles(attacker, target) : [],
 
         pursuit: 'direct',
 
@@ -285,7 +287,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             const dx = Math.abs(target.position.x - home.x);
             const dy = Math.abs(target.position.y - home.y);
             // A dragon keeping its distance reaches as far as its breath
-            const reach = keepingDistance() ? (breathRange ?? range) : range;
+            const reach = keepingDistance() ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target);
             if (reach > 1) {
                 return Math.max(dx, dy) <= reachFromHome + reach;
             }

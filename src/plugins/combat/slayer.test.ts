@@ -17,9 +17,11 @@ jest.mock('./core/combat-state', () => ({
 const died: unknown[] = [];
 jest.mock('./core/death', () => ({ die: (npc: unknown) => died.push(npc) }));
 jest.mock('./core/attack-rules', () => ({ setAttackRule: () => undefined }));
-jest.mock('./core/effects', () => ({ drainCurrentStat: () => undefined, setStat: () => undefined }));
-jest.mock('./core/hits', () => ({ queueHit: () => undefined }));
-jest.mock('./core/npc-attacks', () => ({ npcAttacksOf: () => [] }));
+jest.mock('./core/effects', () => ({ baseLevelOf: () => 1, drainCurrentStat: () => undefined, setStat: () => undefined }));
+jest.mock('./core/hits', () => ({ dealDamage: () => undefined, queueHit: () => undefined }));
+jest.mock('./core/npc-attacks', () => ({ npcAttacksOf: () => [], setNpcAttackRule: () => undefined }));
+jest.mock('./core/projectiles', () => ({ fireProjectile: () => 0, flightDistance: () => 1 }));
+jest.mock('./prayer/prayers', () => ({ protectsFrom: () => false }));
 
 import type { CombatModifierAction } from '@engine/action/pipe/combat-modifier.action';
 import type { Actor } from '@engine/world/actor/actor';

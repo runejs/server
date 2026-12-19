@@ -203,6 +203,22 @@ const BLAMISH_SNAIL: CapturedNpc = {
     sounds: { attack: 790 },
 };
 
+/**
+ * A slayer monster's gaze or screech at a player without the item that protects them (LC 377 skill_slayer, #148): from
+ * up to 5 tiles, flying as LC's player_projectile call has it, 32 high at the player (GUESS: LC marks every one TODO).
+ */
+const gaze = (animation: number, travel: number, startHeight: number) =>
+    ({
+        style: 'magic',
+        attack_type: 'magic',
+        animation,
+        attack_range: 5,
+        projectile: {
+            travel,
+            profile: { start_height: startHeight, end_height: 32, delay: 0, slope: 0, length: 0, offset: 16, step: 2 },
+        },
+    }) as const;
+
 /** A gnome's bow shot (research's NPC-ATTACKS.md section 6), the same for every gnome that shoots. */
 const GNOME_ARROW = {
     style: 'ranged',
@@ -632,6 +648,24 @@ const CAPTURED: Record<string, CapturedNpc> = {
         defend: 312,
         death: 313,
         sounds: { attack: 470 },
+    },
+    // The cockatrice and the basilisk, LC 377 skill_slayer (#148), slayer_monsters.npc: their melee at a player with a
+    // mirror shield (the wiki's styles and max hits), and their gaze at one without, from up to 5 tiles (attackrange=5),
+    // which slayer.plugin.ts makes the turn; the gaze's flight is LC's player_projectile call, marked "TODO: recheck
+    // this" there (GUESS). Same ids in our cache: cockatrice 1562/1560/1563, zap 75; basilisk 1546/1547/1548, zap 324
+    cockatrice: {
+        attacks: [melee('stab', 1562), gaze(1562, 75, 23)],
+        defend: 1560,
+        death: 1563,
+        sounds: { attack: 363, defend: 365, death: 364 },
+        always: true,
+    },
+    basilisk: {
+        attacks: [melee('slash', 1546), gaze(1546, 324, 16)],
+        defend: 1547,
+        death: 1548,
+        sounds: { attack: 287, defend: 290, death: 289 },
+        always: true,
     },
     // The level-3 gnomes (ours 2249/2251 = OSRS 5968/5970), the gnome troops (2247/2248 = 5966/5967) and the Gnome
     // Archer (3814 = 6097), research's NPC-ATTACKS.md section 6, matched by name and level (OSRS remodelled them). One
