@@ -73,12 +73,14 @@ export const GONE_BY_2006: readonly { id: number; square: string; source: string
 
 /**
  * 2004scape placements the game had moved by 2006-07, each with where it went and the source: placed there instead
- * (an NPC by its 2004scape id, from the tile 2004scape gives it).
+ * (an NPC by its 2004scape id, from the tile 2004scape gives it). `becomes` names the 435 NPC that stood there instead,
+ * where a rework replaced it (it keeps 2004scape's wander).
  */
 export const MOVED_BY_2006: readonly {
     id: number;
     from: { x: number; y: number; level: number };
     to: { x: number; y: number; level: number };
+    becomes?: number;
     source: string;
 }[] = [
     {
@@ -86,6 +88,20 @@ export const MOVED_BY_2006: readonly {
         from: { x: 3235, y: 3153, level: 0 },
         to: { x: 3147, y: 3175, level: 0 },
         source: "The Restless Ghost, reworked 22 May 2006: Father Urhney's shack is in the west of Lumbridge Swamp (the 435 map's door 15056 at 3147,3172; OSRS wiki); 2004scape's spot is the swamp mine's rocks",
+    },
+    {
+        id: 296,
+        from: { x: 2958, y: 3511, level: 0 },
+        to: { x: 2957, y: 3513, level: 0 },
+        becomes: 4493,
+        source: "Goblin Diplomacy, reworked 17 July 2006: the rework's General Bentnoze in the generals' hut (2009scape's npc_spawns.json and GoblinDiplomacy)",
+    },
+    {
+        id: 297,
+        from: { x: 2957, y: 3511, level: 0 },
+        to: { x: 2957, y: 3512, level: 0 },
+        becomes: 4494,
+        source: "Goblin Diplomacy, reworked 17 July 2006: the rework's General Wartface in the generals' hut (2009scape's npc_spawns.json and GoblinDiplomacy)",
     },
 ];
 
@@ -110,14 +126,29 @@ export const ADDED_BY_2006: readonly {
         at: { x: 3161, y: 3432, level: 1 },
         source: "Romeo & Juliet, reworked 7 March 2006: Phillipa, Juliet's cousin, upstairs in her house (2009scape's npc_spawns.json)",
     },
+    {
+        id: 4495,
+        at: { x: 2956, y: 3513, level: 0 },
+        source: "Goblin Diplomacy, reworked 17 July 2006: Grubfoot, the generals' goblin (dressed by varp 62), in their hut (2009scape's npc_spawns.json has 2957,3512, Wartface's tile; beside it)",
+    },
 ];
 
 /** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
-export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(placement: P): P & { movedBy?: string } => {
+export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(
+    placement: P,
+): P & { movedBy?: string; was?: number } => {
     const move = MOVED_BY_2006.find(
         ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
     );
-    return move ? { ...placement, ...move.to, movedBy: move.source } : placement;
+    if (!move) {
+        return placement;
+    }
+    return {
+        ...placement,
+        ...move.to,
+        movedBy: move.source,
+        ...(move.becomes !== undefined ? { id: move.becomes, was: placement.id } : {}),
+    };
 };
 
 /**

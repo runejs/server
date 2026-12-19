@@ -125,7 +125,7 @@ const main = async (): Promise<void> => {
     // Where the game had them by 2006: a moved placement goes to its new tile and square, and is checked there
     // Where the game had them by 2006: a moved placement goes to its new tile and square, and is checked there; the
     // NPCs added by then join, under their 435 ids
-    const placements: (Placement & { movedBy?: string; addedBy?: string; wander?: number })[] = [
+    const placements: (Placement & { movedBy?: string; was?: number; addedBy?: string; wander?: number })[] = [
         ...readPlacements(source)
             .map(placedBy2006)
             .map(placement => (placement.movedBy ? { ...placement, square: `${placement.x >> 6}_${placement.y >> 6}` } : placement)),
@@ -180,9 +180,11 @@ const main = async (): Promise<void> => {
 
     const rows: Row[] = placements.map(placement => {
         // An added NPC is the 435's by its id; a 2004scape one is checked
-        const idClass: IdClass = placement.addedBy ? 'same' : classOf(placement.id);
+        // An added NPC, or one a rework replaced, is the 435's by its id; a 2004scape one is checked
+        const idClass: IdClass = placement.addedBy || placement.was !== undefined ? 'same' : classOf(placement.id);
         const name435 = cache435.get(placement.id)?.name ?? null;
-        const props = placement.addedBy ? {} : (definitions2004.get(placement.id)?.props ?? {});
+        // A replaced NPC wanders as 2004scape's did
+        const props = placement.addedBy ? {} : (definitions2004.get(placement.was ?? placement.id)?.props ?? {});
         const exclusion = exclusionOf({
             idClass,
             name435: name435?.toLowerCase() ?? null,
