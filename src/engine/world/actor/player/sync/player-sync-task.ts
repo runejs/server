@@ -37,8 +37,12 @@ export class PlayerSyncTask extends SyncTask<void> {
                 playerUpdatePacket.putBits(1, this.player.metadata.teleporting ? 1 : 0); // Whether or not the client should discard the current walking queue (1 if teleporting, 0 if not)
                 playerUpdatePacket.putBits(2, this.player.position.level); // Player Height
                 playerUpdatePacket.putBits(1, updateFlags.updateBlockRequired ? 1 : 0); // Whether or not an update flag block follows
-                playerUpdatePacket.putBits(7, this.player.position.chunkLocalX); // Player Local Chunk X
-                playerUpdatePacket.putBits(7, this.player.position.chunkLocalY); // Player Local Chunk Y
+                // The tile in the region the client will have: the new one with a region update, else the one it has
+                // loaded. A move within it (a jump, an agility glide) sends no new region, and a tile counted from its
+                // own region would land the player up to 8 tiles off
+                const base = updateFlags.mapRegionUpdateRequired ? this.player.position : this.player.lastMapRegionUpdatePosition;
+                playerUpdatePacket.putBits(7, this.player.position.x - base.chunkX * 8); // Player Local X
+                playerUpdatePacket.putBits(7, this.player.position.y - base.chunkY * 8); // Player Local Y
             } else {
                 appendMovement(this.player, playerUpdatePacket);
             }
