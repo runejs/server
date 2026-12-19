@@ -1,0 +1,183 @@
+{
+    "sources": "Plans: plans/server/BARROWS-PLAN.md. [435] our cache; [2006] Tip.It Barrows guide (Wayback, Apr 2006 and Jan 2007) and the 2007 wikia page; [OSRS] the OSRS wiki and a real OSRS run (research/captures/cap3275.txt). Where a value is marked assumed, no source has it.",
+    "region": { "minX": 3520, "minY": 9664, "maxX": 3583, "maxY": 9727, "cryptLevel": 3, "tunnelLevel": 0 },
+    "varps": { "run": 452, "kills": 453 },
+    "brothers": {
+        "ahrim": {
+            "npc": "rs:ahrim_the_blighted",
+            "mound": { "minX": 3562, "minY": 3285, "maxX": 3568, "maxY": 3292 },
+            "crypt": { "x": 3557, "y": 9703, "level": 3 },
+            "sarcophagus": 6821,
+            "stairs": 6702,
+            "surface": { "x": 3563, "y": 3291, "level": 0 },
+            "spawn": { "x": 3555, "y": 9701, "level": 3 },
+            "killedBit": 0
+        },
+        "dharok": {
+            "npc": "rs:dharok_the_wretched",
+            "mound": { "minX": 3572, "minY": 3294, "maxX": 3578, "maxY": 3301 },
+            "crypt": { "x": 3556, "y": 9718, "level": 3 },
+            "sarcophagus": 6771,
+            "stairs": 6703,
+            "surface": { "x": 3573, "y": 3295, "level": 0 },
+            "spawn": { "x": 3555, "y": 9716, "level": 3 },
+            "killedBit": 1
+        },
+        "guthan": {
+            "npc": "rs:guthan_the_infested",
+            "mound": { "minX": 3574, "minY": 3279, "maxX": 3584, "maxY": 3285 },
+            "crypt": { "x": 3534, "y": 9704, "level": 3 },
+            "sarcophagus": 6773,
+            "stairs": 6704,
+            "surface": { "x": 3578, "y": 3282, "level": 0 },
+            "spawn": { "x": 3535, "y": 9704, "level": 3 },
+            "killedBit": 2
+        },
+        "karil": {
+            "npc": "rs:karil_the_tainted",
+            "mound": { "minX": 3564, "minY": 3273, "maxX": 3568, "maxY": 3278 },
+            "crypt": { "x": 3546, "y": 9684, "level": 3 },
+            "sarcophagus": 6822,
+            "stairs": 6705,
+            "surface": { "x": 3564, "y": 3276, "level": 0 },
+            "spawn": { "x": 3549, "y": 9684, "level": 3 },
+            "killedBit": 3
+        },
+        "torag": {
+            "npc": "rs:torag_the_corrupted",
+            "mound": { "minX": 3550, "minY": 3280, "maxX": 3556, "maxY": 3284 },
+            "crypt": { "x": 3568, "y": 9683, "level": 3 },
+            "sarcophagus": 6772,
+            "stairs": 6706,
+            "surface": { "x": 3552, "y": 3280, "level": 0 },
+            "spawn": { "x": 3567, "y": 9685, "level": 3 },
+            "killedBit": 4
+        },
+        "verac": {
+            "npc": "rs:verac_the_defiled",
+            "mound": { "minX": 3553, "minY": 3294, "maxX": 3560, "maxY": 3301 },
+            "crypt": { "x": 3578, "y": 9706, "level": 3 },
+            "sarcophagus": 6823,
+            "stairs": 6707,
+            "surface": { "x": 3558, "y": 3295, "level": 0 },
+            "spawn": { "x": 3575, "y": 9707, "level": 3 },
+            "killedBit": 5
+        }
+    },
+    "brothersNotes": "Mounds, sarcophagi, stairs and their tiles [435]; crypt landings, surface tiles and spawn tiles from the OSRS run, except Karil's and Dharok's spawns (assumed: beside the sarcophagus; Dharok's run spawn was the landing tile itself). Mound dig boxes assumed, around RuneLite's mound points.",
+    "tunnel": {
+        "rooms": [
+            { "x": 3534, "y": 9712 },
+            { "x": 3551, "y": 9712 },
+            { "x": 3568, "y": 9712 },
+            { "x": 3534, "y": 9695 },
+            { "x": 3551, "y": 9695 },
+            { "x": 3568, "y": 9695 },
+            { "x": 3534, "y": 9678 },
+            { "x": 3551, "y": 9678 },
+            { "x": 3568, "y": 9678 }
+        ],
+        "chestRoom": 4,
+        "roomHalfWidth": 6,
+        "ladders": [
+            { "loc": 6709, "room": 0, "bit": 6, "landing": { "x": 3532, "y": 9712, "level": 0 } },
+            { "loc": 6710, "room": 2, "bit": 7, "landing": { "x": 3566, "y": 9712, "level": 0 } },
+            { "loc": 6711, "room": 6, "bit": 8, "landing": { "x": 3532, "y": 9678, "level": 0 } },
+            { "loc": 6712, "room": 8, "bit": 9, "landing": { "x": 3566, "y": 9678, "level": 0 } }
+        ],
+        "connections": [
+            { "name": "a", "bit": 10, "rooms": [0, 2] },
+            { "name": "b", "bit": 11, "rooms": [0, 6] },
+            { "name": "c", "bit": 12, "rooms": [0, 3] },
+            { "name": "d", "bit": 13, "rooms": [0, 1] },
+            { "name": "e", "bit": 14, "rooms": [1, 4] },
+            { "name": "f", "bit": 15, "rooms": [1, 2] },
+            { "name": "g", "bit": 16, "rooms": [2, 5] },
+            { "name": "h", "bit": 17, "rooms": [2, 8] },
+            { "name": "i", "bit": 18, "rooms": [3, 4] },
+            { "name": "j", "bit": 19, "rooms": [4, 5] },
+            { "name": "k", "bit": 20, "rooms": [3, 6] },
+            { "name": "l", "bit": 21, "rooms": [4, 7] },
+            { "name": "m", "bit": 22, "rooms": [5, 8] },
+            { "name": "n", "bit": 23, "rooms": [6, 7] },
+            { "name": "o", "bit": 24, "rooms": [7, 8] },
+            { "name": "p", "bit": 25, "rooms": [6, 8] }
+        ],
+        "doorLocs": { "first": 6716, "last": 6731, "secondFirst": 6735, "secondLast": 6750 },
+        "chest": { "loc": 10284, "bit": 16 },
+        "hiddenBrotherSpawn": { "x": 3551, "y": 9692, "level": 0 },
+        "notes": "Rooms, ladders, doors (varbits 469-484 = bits 10-25 of varp 452: 0 shows Door [Open], 1 a door without it), chest (varbit 1394 = bit 16 of varp 453) [435]; ladder landings two tiles west of the ladder [OSRS run]; the hidden brother's tile assumed."
+    },
+    "kills": { "levelSumShift": 6, "levelSumBits": 10, "killCountShift": 17, "killCountBits": 15 },
+    "messages": {
+        "dig": "You've broken into a crypt!",
+        "nothing": "You don't find anything.",
+        "tunnelQuestion": "You've found a hidden tunnel, do you want to enter?",
+        "tunnelYes": "Yeah I'm fearless!",
+        "tunnelNo": "No way, that looks scary!",
+        "awake": "You dare disturb my rest!",
+        "robbed": "You dare steal from us!",
+        "later": "We'll finish this later...",
+        "puzzleLocked": "The door is locked with a strange puzzle.",
+        "puzzleSolved": "You hear the doors' locking mechanism grind open.",
+        "puzzleWrong": "You got the puzzle wrong! You can hear the catacombs moving around you.",
+        "collapse": "The cave begins to collapse!",
+        "notes": "All [OSRS] (the run and the wiki) but puzzleWrong and collapse, which no source records (assumed)."
+    },
+    "puzzle": {
+        "widget": 25,
+        "sequence": [1, 2, 3],
+        "answers": [6, 7, 8],
+        "modelSets": [6713, 6719, 6725, 6731],
+        "notes": "Interface 25 and its models [435]; per set of six, the first three are the answers and the last three the sequence; the right answer is the first sequence model less 3 [OSRS, RuneLite]."
+    },
+    "overlay": 24,
+    "prayerDrain": {
+        "base": 8,
+        "perBrother": 1,
+        "intervalTicks": 30,
+        "notes": "8 + brothers killed [2006 and OSRS]; every 30 ticks as measured in the OSRS run; the 2006 guides say 'every 15 seconds' and 'ten seconds or so'."
+    },
+    "doorSpawns": {
+        "outOf": 128,
+        "brother": 12,
+        "npcs": [
+            { "npc": "rs:skeleton:2036", "weight": 26 },
+            { "npc": "rs:skeleton:2037", "weight": 26 },
+            { "npc": "rs:bloodworm", "weight": 32 },
+            { "npc": "rs:crypt_rat", "weight": 32 }
+        ],
+        "roomLimit": 11,
+        "notes": "A door opened may bring out a monster or a brother not yet killed [2006]; the odds and the limit [OSRS]. The two skeletons split OSRS's 52."
+    },
+    "chest": {
+        "maxRolls": 7,
+        "barrowsChance": { "base": 450, "perBrother": 58 },
+        "levelSumCap": 1000,
+        "potentialPerBrother": 2,
+        "table": [
+            { "from": 1, "item": "rs:coins", "min": 2, "max": 774 },
+            { "from": 381, "item": "rs:mind_rune", "min": 253, "max": 336 },
+            { "from": 506, "item": "rs:chaos_rune", "min": 112, "max": 139 },
+            { "from": 631, "item": "rs:death_rune", "min": 70, "max": 83 },
+            { "from": 756, "item": "rs:blood_rune", "min": 37, "max": 43 },
+            { "from": 881, "item": "rs:bolt_rack", "min": 35, "max": 40 },
+            {
+                "from": 1006,
+                "item": ["rs:half_of_a_key:987", "rs:half_of_a_key"],
+                "itemNotes": "loop half (987) or tooth half (985), by id",
+                "min": 1,
+                "max": 1
+            },
+            { "from": 1012, "item": "rs:dragon_med_helm", "min": 1, "max": 1 }
+        ],
+        "jingle": 77,
+        "notes": "Rolls 1 + brothers killed, each a Barrows item of a killed brother at 1/(450 - 58N), never twice, else the table by reward potential (levels killed, at most 1000, + 2 per brother) [OSRS, from the 2007 code; 2006: 'one reward per brother', the same items and about these amounts]. Into the inventory, the floor when full [2006]."
+    },
+    "collapse": {
+        "everyTicks": 10,
+        "minDamage": 1,
+        "maxDamage": 5,
+        "notes": "The tunnels shake and collapse once the chest is looted [2006]; how often and how hard is recorded nowhere for 2006 or OSRS (assumed)."
+    }
+}
