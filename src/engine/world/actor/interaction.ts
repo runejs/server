@@ -5,7 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { objectFootprint } from '@engine/world/map/object-footprint';
-import { reachesObject } from '@engine/world/map/reach';
+import { reachesEntity, reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -354,7 +354,22 @@ export class Interaction {
             return this.actor.position.withinInteractionDistance(target.object, distance);
         }
 
+        if (target.kind === 'actor' && distance === 1) {
+            return this.reachesActor(target.actor);
+        }
         return this.actor.position.withinInteractionDistance(this.targetPosition(target), distance);
+    }
+
+    /**
+     * Whether the actor stands where it can use another (talk to an NPC, trade a player): beside the other's footprint,
+     * square on, with no wall between (`reachesEntity`, rsmod's shape -2).
+     */
+    private reachesActor(other: Actor): boolean {
+        const { position, pathfinding } = this.actor;
+        if (position.level !== other.position.level) {
+            return false;
+        }
+        return reachesEntity((x, y) => pathfinding.tileFlags(x, y, position.level), position, this.actor.size, other.position, other.size);
     }
 
     /**
@@ -448,6 +463,22 @@ export class Interaction {
                 return;
             }
             this.actor.walkingQueue.clear();
+            if (current.distance === 1 && !current.reach) {
+                // To the nearest tile it is used from, beside it and square on, as the game routes to an entity
+                const other = target.actor;
+                const level = this.actor.position.level;
+                const reached = (x: number, y: number): boolean =>
+                    reachesEntity(
+                        (fx, fy) => this.actor.pathfinding.tileFlags(fx, fy, level),
+                        { x, y },
+                        this.actor.size,
+                        other.position,
+                        other.size,
+                    );
+                if (this.actor.pathfinding.walkToReach(reached, searchRadius)) {
+                    return;
+                }
+            }
             this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius, ignoreDestination: true });
             if (!this.actor.walkingQueue.moving()) {
                 // No way to them: as near to them as the actor can get
