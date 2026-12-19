@@ -25,6 +25,10 @@ const LANDINGS: { id: number; at: [x: number, y: number, level: number]; to: [x:
     { id: 2147, at: [3104, 3162, 0], to: [3104, 9576, 0] },
     // wizards_tower_ladder: up into the tower
     { id: 2148, at: [3103, 9576, 0], to: [3105, 3162, 0] },
+    // The goblin village watchtower (the 2006 Goblin Diplomacy rework): ground straight to the top and back, the
+    // middle floor's ladder (16557) having no option; both ends land east of the ladder, open on both floors
+    { id: 16450, at: [2954, 3497, 0], to: [2955, 3497, 2] },
+    { id: 16556, at: [2954, 3497, 2], to: [2955, 3497, 0] },
 ];
 
 const landingAt = (id: number, at: Position): Position | null => {
@@ -109,9 +113,9 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
 
 /**
  * The Wizards' Tower ladders (2147, 2148), whose script does not: climbed the tick after the player gets there, as
- * any scenery is used.
+ * any scenery is used, and the goblin village watchtower's (16450, 16556).
  */
-const OTHER_IDS = ['rs:object/2147', 'rs:object/2148'];
+const OTHER_IDS = ['rs:object/2147', 'rs:object/2148', 'rs:object/16450', 'rs:object/16556'];
 
 const hook = (objectIds: ObjectRef[], scriptArriveDelay: boolean) => ({
     type: 'object_interaction' as const,
