@@ -7,9 +7,10 @@ import type { Lockstep } from './time';
 /**
  * Draynor Manor walked as a player walks it, for Ernest the Chicken: from the front hall, through the panelled door,
  * up the main staircase, up the spiral to the top floor, through the whistle door and back, through Professor
- * Oddenstein's door into his room, and back down both staircases. No teleports but the stairs'. The landings, the
- * doors' swing and the stairs' silence are an OSRS recording's (rune-js-research, MOVEMENT.md "Draynor Manor stairs
- * and doors").
+ * Oddenstein's door into his room, back down both staircases, then through the north door and round to the
+ * vampire's basement and up again. No teleports but the stairs'. The landings, the doors' swing and the stairs'
+ * silence are an OSRS recording's (rune-js-research, MOVEMENT.md "Draynor Manor stairs and doors"), the basement
+ * stairs' 2004Scape's.
  */
 describe('Draynor Manor, walked', () => {
     const HALL = { x: 3108, y: 3356 };
@@ -133,50 +134,21 @@ describe('Draynor Manor, walked', () => {
         await use(11499, 3108, 3364, 'Climb-down', arrivedAt('3108,3361,0'));
         expect(at()).toBe('3108,3361,0');
     }, 120_000);
-});
 
-/**
- * The stairs down to the vampire's basement and back up (Vampire Slayer). Their room has one door, on its east side
- * (3120,3356): it opens off the part of the ground floor behind the back door, not off the hall, so the player
- * starts in the room.
- */
-describe("Draynor Manor's basement stairs", () => {
-    let scene: Scene;
-
-    afterAll(async () => {
-        await scene.destroy();
-    });
-
-    it('walks down to the basement and back up, two ticks after the last step each way, without a word', async () => {
-        scene = await Scene.create({ seed: 72 });
-        scene.placePlayer({ at: { x: 3114, y: 3355 } });
-        const { player, time } = await scene.begin();
-        const me = scene.world.findPlayer(scene.username)!;
-        const at = (): string => `${me.position.x},${me.position.y},${me.position.level}`;
-        await time.advance(2);
-
-        /** Takes the stairs by their own option, and the ticks from the last step to the landing. */
-        const take = async (id: number, landing: string): Promise<number> => {
-            const stairs = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === id)!;
-            const trail: { tick: number; at: string }[] = [{ tick: time.tick, at: at() }];
-            await player.click(stairs.ref, stairs.options[0]);
-            for (let tick = 0; tick < 20 && at() !== landing; tick++) {
-                await time.advance(1);
-                trail.push({ tick: time.tick, at: at() });
-            }
-            await time.advance(1);
-            const arrived = trail.findIndex(entry => entry.at === landing);
-            let lastStep = arrived - 1;
-            while (lastStep > 0 && trail[lastStep].at === trail[lastStep - 1].at) {
-                lastStep--;
-            }
-            return arrived === -1 ? -1 : trail[arrived].tick - trail[lastStep].tick;
-        };
-
-        expect(await take(2616, '3077,9771,0')).toBe(2);
+    it("opens the north door off the hall, walks round to the vampire's basement stairs, down and back up", async () => {
+        await use(PANELLED_DOOR, 3106, 3368, 'Open', () => openLeaf(3106, 3369, 0) !== null);
+        expect(openLeaf(3106, 3369, 0)).not.toBeNull();
+        // Along the north corridor and down to the stairs' room, which opens off it, not off the hall
+        await walk(3118, 3358, 30);
+        expect(at()).toBe('3118,3358,0');
+        await use(2616, 3115, 3357, 'Walk-Down', arrivedAt('3077,9771,0'));
         expect(at()).toBe('3077,9771,0');
-        expect(await take(2617, '3115,3356,0')).toBe(2);
+        // Two ticks after the last step, as 2004Scape's cryptstairsdown waits the arrive delay
+        expect(ticksFromLastStepTo('3077,9771,0')).toBe(2);
+        const up = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === 2617)!;
+        await use(2617, 3077, 9768, up.options[0], arrivedAt('3115,3356,0'));
         expect(at()).toBe('3115,3356,0');
+        expect(ticksFromLastStepTo('3115,3356,0')).toBe(2);
         expect((await player.look(0)).chat.some(line => line.text.startsWith('You climb'))).toBe(false);
-    }, 180_000);
+    }, 120_000);
 });
