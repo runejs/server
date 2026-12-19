@@ -11,6 +11,7 @@ import {
     slayerMasterIds,
     slayerTask,
     slayerTaskOf,
+    taskSlayerLevel,
 } from './slayer';
 
 const npcKeys = (): Set<string> => {
@@ -42,6 +43,9 @@ describe('slayer', () => {
         expect(slayerTaskOf('rs:goblin')).toBe('goblins');
         expect(slayerTaskOf('rs:cave_crawler')).toBe('cave_crawlers');
         expect(slayerTaskOf('rs:lumbridge_castle_cook')).toBeUndefined();
+        // A task's Slayer level is the highest its monsters ask, in rune-js-combat's levels
+        expect(taskSlayerLevel(slayerTask('cave_crawlers')!)).toBe(10);
+        expect(taskSlayerLevel(slayerTask('goblins')!)).toBe(1);
     });
 
     it("refuses a player below a master's combat or Slayer level", () => {

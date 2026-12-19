@@ -1,11 +1,11 @@
 import { questMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
+import { slayerLevelOf } from '@plugins/combat/slayer.plugin';
 import * as data from '../../../../data/config/slayer-tasks.json';
 
 export interface SlayerTask {
     name: string;
     npcs: string[];
-    slayerLevel?: number;
     combatLevel?: number;
     quest?: string;
 }
@@ -50,6 +50,9 @@ export const slayerNpcKeys = (): string[] => [...taskByNpc.keys()];
 /** The task an NPC counts for, if any. */
 export const slayerTaskOf = (npcKey: string): string | undefined => taskByNpc.get(npcKey);
 
+/** The Slayer level a task needs: the highest its monsters ask (rune-js-combat's levels), 1 where none does. */
+export const taskSlayerLevel = (task: SlayerTask): number => Math.max(1, ...task.npcs.map(npc => slayerLevelOf(npc) ?? 1));
+
 /**
  * Whether a quest a task or master names is done: a quest the server does not have yet counts as done, as
  * `hasQuestRequirement` has it, so a task is not held back by a quest nobody can play.
@@ -80,7 +83,7 @@ export const eligibleAssignments = (
 ): Assignment[] =>
     master.assigns.filter(assignment => {
         const task = tasks[assignment.task];
-        return !!task && slayerLevel >= (task.slayerLevel ?? 1) && combatLevel >= (task.combatLevel ?? 1) && done(task.quest);
+        return !!task && slayerLevel >= taskSlayerLevel(task) && combatLevel >= (task.combatLevel ?? 1) && done(task.quest);
     });
 
 /** One assignment by weight, and an amount in its range; `roll(lo, hi)` gives a whole number between, inclusive. */
