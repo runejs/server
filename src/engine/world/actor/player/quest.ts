@@ -1,3 +1,4 @@
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { PlayerQuest, QuestCompletion, QuestJournalHandler, QuestKey, QuestVarps } from '@engine/config/quest-config';
 
 /**
@@ -6,6 +7,22 @@ import type { PlayerQuest, QuestCompletion, QuestJournalHandler, QuestKey, Quest
  */
 export const questPointsFor = (quests: PlayerQuest[], definitions: { [questId: string]: Pick<Quest, 'points'> | undefined }): number =>
     quests.filter(quest => quest.complete).reduce((points, quest) => points + (definitions[quest.questId]?.points ?? 0), 0);
+
+/**
+ * Whether a player has reached a stage of a quest (by default, completed it). A quest the loaded plugins do not define
+ * is never reached: an unbuilt quest must not unlock what waits for it (an item, a door, a skill).
+ */
+export const meetsQuestRequirement = (
+    quests: PlayerQuest[],
+    definitions: { [questId: string]: unknown },
+    questId: string,
+    minimumStage: QuestKey = 'complete',
+): boolean => {
+    if (!definitions[questId]) {
+        return false;
+    }
+    return questStageReached(questProgressOf({ quests }, questId), minimumStage);
+};
 
 /**
  * The journal entry for a stage: the stage's own entry, else the entry of the nearest stage below it (a quest whose
