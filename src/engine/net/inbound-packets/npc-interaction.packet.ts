@@ -11,8 +11,9 @@ const npcInteractionPacket = (player: Player, packet: PacketData) => {
         63: () => buffer.get('short', 'u', 'le'),
         116: () => buffer.get('short', 'u', 'le'),
         57: () => buffer.get('short', 'u'),
-        /*42: 'readUnsignedShortLE',
-        8: 'readUnsignedShortLE'*/
+        // The fourth and fifth options, as the 435 client encodes them (NPCInteractionMessageEncoder)
+        0: () => buffer.get('short', 'u'),
+        153: () => buffer.get('short', 'u', 'le'),
     };
     const npcIndex = packetReaders[packetId]();
 
@@ -38,8 +39,8 @@ const npcInteractionPacket = (player: Player, packet: PacketData) => {
         63: 0, // Usually the Talk-to option
         57: 1, // Usually the Attack option
         116: 2, // Usually the Pickpocket option
-        /*42: 3,
-        8: 4*/
+        0: 3, // Usually Trade, on a shopkeeper with Talk-to first
+        153: 4,
     };
 
     const morphedNpc = player.getMorphedNpcDetails(npc);
@@ -84,6 +85,16 @@ export default [
     },
     {
         opcode: 57,
+        size: 2,
+        handler: npcInteractionPacket,
+    },
+    {
+        opcode: 0,
+        size: 2,
+        handler: npcInteractionPacket,
+    },
+    {
+        opcode: 153,
         size: 2,
         handler: npcInteractionPacket,
     },

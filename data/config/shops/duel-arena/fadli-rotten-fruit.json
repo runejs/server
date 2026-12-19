@@ -1,0 +1,15 @@
+{
+    "rs:duel_rotten_fruit": {
+        "___source": "2004scape's duel_rottenfruitshop (game_duelarena/configs/duelarena.inv), opened by Fadli's fourth option (fadli.rs2 opnpc4).",
+        "name": "Shop of Distaste",
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "stock": [
+            {
+                "itemKey": "rs:rotten_tomato",
+                "amount": 2000,
+                "restock": 10
+            }
+        ]
+    }
+}

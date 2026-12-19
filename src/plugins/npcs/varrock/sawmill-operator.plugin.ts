@@ -1,5 +1,5 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findItem, widgets } from '@engine/config/config-handler';
+import { findItem, findShop, widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
@@ -107,5 +107,13 @@ export default {
     hooks: [
         { type: 'npc_interaction', npcs: 'rs:sawmill_operator', options: 'talk-to', walkTo: true, handler: talkTo },
         { type: 'npc_interaction', npcs: 'rs:sawmill_operator', options: 'buy-plank', walkTo: true, handler: buyPlank },
+        // His fourth option, the Construction supplies shop (OSRS, marked in its data)
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:sawmill_operator',
+            options: 'trade',
+            walkTo: true,
+            handler: ({ player }) => findShop('rs:construction_supplies')?.open(player),
+        },
     ],
 } as ContentPlugin;
