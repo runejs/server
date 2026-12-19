@@ -14,6 +14,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:trader_crewmember:4653",
+        "spawn_x": 2794,
+        "spawn_y": 3414,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember:4656",
+        "spawn_x": 2795,
+        "spawn_y": 3414,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:candle_maker",
         "spawn_x": 2800,
         "spawn_y": 3439,
