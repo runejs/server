@@ -725,10 +725,11 @@ export const findObject = (objectId: number): ObjectConfig | null => {
 };
 
 /**
- * A sound effect's id: a number is one of the 435's, a key a mod's (`gwd:general_graardor_smash`) or the 435's by number
- * (`rs:sound/71`). Throws, saying why, for one that names no sound.
+ * A sound effect's id as code plays it: a number is an id already (the 435's, or one a config's key resolved to), a key
+ * a mod's (`gwd:godwars_bandos_avatar_death`) or the 435's by number (`rs:sound/71`). Throws, saying why, for a key that
+ * names no sound. Configs are checked as they load (cache-refs), where a number may only be the 435's.
  */
-export const soundId = (sound: CacheRef, where: string = 'A sound'): number => cacheRef('sounds', sound, where);
+export const soundId = (sound: CacheRef, where: string = 'A sound'): number => (typeof sound === 'number' ? sound : cacheRef('sounds', sound, where));
 
 /** The id of an object content defines, by key; a 435 object is named by number (`rs:object/<id>`). */
 export const objectId = (key: string): number | undefined =>
