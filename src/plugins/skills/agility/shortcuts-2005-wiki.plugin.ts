@@ -2,14 +2,13 @@ import { questProgressOf, questStageReached } from '@engine/action/hook/hook-fil
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
+import { onObstacle, pDelay, walkOverTo } from './obstacles';
 import {
     Seq,
     balanceLog,
     directionOf,
     hasAgility,
     hopStones,
-    hurt,
     jumpOver,
     scramble,
     squeezeCrevice,
@@ -20,8 +19,8 @@ import {
 /**
  * UNRECORDED: the agility shortcuts of 2005 and 2006 nobody was recorded using. Where the 2006 map has them, on the 435
  * cache's ids, they run from end to end as OSRS's transports have them (the Shortest Path data, by Jagex's names), at
- * the OSRS wiki's levels, XP and slip rates, each with the move of the recorded shortcut most like it. What a slip does
- * beyond the hurt the wiki gives, and where the wiki gives no hurt, the hurt itself, are this file's stand-ins.
+ * the OSRS wiki's levels and XP, each with the move of the recorded shortcut most like it. No slip is built: no
+ * recording shows one and no source gives what a slip does (needs-source).
  */
 
 type Move =
@@ -45,16 +44,10 @@ interface Crossing {
     levelBack?: number;
     xp: number;
     move: Move;
-    /** The OSRS wiki's slip rate, and the hurt and XP of a slip. */
-    slip?: { low: number; high: number; hurt: [number, number]; xp: number };
     oneWay?: boolean;
     /** A quest the shortcut wants: done, or begun. */
     quest?: { id: string; stage: 'complete' | 'started' };
 }
-
-/** A slip's hurt where the wiki gives none: the Trollheim scrambles', the hurt the wiki does give. */
-const STAND_IN_HURT: [number, number] = [1, 4];
-const TROLLHEIM_SLIP = { low: 170, high: 253, xp: 0 };
 
 const SHORTCUTS: Record<string, Crossing[]> = {
     // Trollheim's cliffside scrambles (troll_mountain_climbrock_2/3/4, trollheim_wildy_climb_rocks)
@@ -72,7 +65,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 43,
             xp: 8,
             move: { kind: 'scramble', ticks: 4 },
-            slip: { ...TROLLHEIM_SLIP, hurt: [1, 4] },
         },
     ],
     'rs:object/9305': [
@@ -89,7 +81,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 44,
             xp: 8,
             move: { kind: 'scramble', ticks: 4 },
-            slip: { ...TROLLHEIM_SLIP, hurt: [1, 4] },
         },
     ],
     'rs:object/9306': [
@@ -106,7 +97,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 47,
             xp: 8,
             move: { kind: 'scramble', ticks: 4 },
-            slip: { ...TROLLHEIM_SLIP, hurt: [1, 3] },
         },
     ],
     // The way down off Trollheim into the Wilderness: three climbs, the last only down
@@ -261,7 +251,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 80,
             xp: 12.5,
             move: { kind: 'jump' },
-            slip: { low: 0, high: 220, hurt: STAND_IN_HURT, xp: 0 },
         },
     ],
     // The jutting walls on the way south from Zanaris to the Cosmic Altar (fairy_sc_juttingwall): one medium, and the
@@ -277,7 +266,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 46,
             xp: 9.9,
             move: { kind: 'jutting-wall' },
-            slip: { low: 50, high: 254, hurt: STAND_IN_HURT, xp: 6 },
         },
         {
             name: 'Zanaris advanced, south',
@@ -289,7 +277,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 66,
             xp: 9.9,
             move: { kind: 'jutting-wall' },
-            slip: { low: 50, high: 254, hurt: STAND_IN_HURT, xp: 6 },
         },
         {
             name: 'Zanaris advanced, north',
@@ -301,7 +288,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 66,
             xp: 9.9,
             move: { kind: 'jutting-wall' },
-            slip: { low: 50, high: 254, hurt: STAND_IN_HURT, xp: 6 },
         },
     ],
     // The Arandar pass's three scrambles (elves_overpass_sc_rocks_top/bottom), Regicide done
@@ -432,12 +418,6 @@ const cross = ({ player, position }: ObjectInteractionAction, crossings: Crossin
             await walkOverTo(player, from);
         }
         await travel(player, crossing, from, to);
-        if (crossing.slip && !keepsFooting(player, crossing.slip.low, crossing.slip.high)) {
-            player.sendMessage('You slip and hurt yourself.');
-            hurt(player, crossing.slip.hurt);
-            player.skills.addExp('agility', crossing.slip.xp);
-            return;
-        }
         player.skills.addExp('agility', crossing.xp);
     });
 };
