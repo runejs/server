@@ -1,3 +1,4 @@
+import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
@@ -51,7 +52,7 @@ export const hasAgility = (player: Player, needed: number): boolean => {
 
 /** A hurt of `min` to `max` hitpoints, as a slip on a shortcut deals. */
 export const hurt = (player: Player, [min, max]: readonly [number, number]): void => {
-    dealDamage(player, { damage: min + Math.floor(Math.random() * (max - min + 1)) });
+    dealDamage(player, { damage: randomBetween(min, max) });
 };
 
 /** The fence jump (1995, jump_blades): two ticks' run-up, then over to `to` in the next. */
