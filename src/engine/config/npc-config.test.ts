@@ -169,6 +169,7 @@ describe('loadNpcConfigurations', () => {
             models.seed('gwd:general_graardor', 27660);
             sequences.seed('gwd:general_graardor_walk', 7016);
             sequences.seed('gwd:general_graardor_attack', 7018);
+            sequences.seed('gwd:general_graardor_smash', 7021);
             const ref = kindRefResolver({
                 models,
                 sequences,
@@ -223,9 +224,12 @@ describe('loadNpcConfigurations', () => {
             const spotanims = new KindRegistry('spotanims');
             spotanims.seed('gwd:general_graardor_projectile', 1202);
             spotanims.seed('gwd:general_graardor_impact', 1203);
+            const sequences = new KindRegistry('sequences');
+            sequences.seed('gwd:general_graardor_attack', 7018);
+            sequences.seed('gwd:general_graardor_smash', 7021);
             const ref = kindRefResolver({
                 models: new KindRegistry('models'),
-                sequences: new KindRegistry('sequences'),
+                sequences,
                 sounds: new KindRegistry('sounds'),
                 varbits: new KindRegistry('varbits'),
                 varps: new KindRegistry('varps'),
@@ -238,9 +242,10 @@ describe('loadNpcConfigurations', () => {
                         cache: { name: 'General Graardor' },
                         combat: {
                             attacks: [
-                                { type: 'melee' },
+                                { type: 'melee', animation: 'gwd:general_graardor_attack' },
                                 {
                                     type: 'ranged',
+                                    animation: 'gwd:general_graardor_smash',
                                     projectile: { launch: 'rs:spotanim/24', travel: 'gwd:general_graardor_projectile' },
                                     impact: 'gwd:general_graardor_impact',
                                     impact_height: 0,
@@ -258,7 +263,10 @@ describe('loadNpcConfigurations', () => {
             const { npcs } = await loadNpcConfigurations(dir, new NpcRegistry(), [mod], ref);
             const [melee, smash] = npcs['gwd:general_graardor'].combat!.attacks;
             expect(melee.impactHeight).toBeUndefined();
+            // An attack's own animation resolves like its graphics: a key sent raw went out as sequence 0
+            expect(melee.animation).toBe(7018);
             expect(smash).toMatchObject({
+                animation: 7021,
                 projectile: { launch: 24, travel: 1202 },
                 impact: 1203,
                 impactHeight: 0,
