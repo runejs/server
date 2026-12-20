@@ -387,6 +387,34 @@ the game's own (`rs:lightwalk`, `rs:jingle_12`) or a mod's namespace.
 | `minimap` | `"normal"`, `"locked"` or `"black"` | The minimap as usual, drawn but not clickable, or blacked out. Put back to normal at the end if changed. |
 | `tabs`    | `"shown"` or `"hidden"` | Hides every side tab, or shows them again. Shown again at the end if hidden. |
 
+### Porting RuneScript camera work
+
+Lost City's and 2004scape's scripts move the camera with `cam_moveto(coord, height, rate, rate2)`,
+`cam_lookat(coord, height, rate, rate2)`, `cam_shake(axis, random, amplitude, rate)` and `cam_reset`. They send the
+packets this client reads, so their numbers carry over one for one: `rate` and `rate2` are a camera step's `speed`
+`base` and `scale`, a `rate2` of 100 or more is at once (no speed), and `cam_shake`'s axis is the client's 0 to 4
+(`x`, `height`, `y`, `yaw`, `pitch`). `cutscene/runescript.ts` writes the steps from those arguments:
+
+```ts
+camMoveTo(0, '0_40_49_45_24', 270, 0, 100),   // cam_moveto(0_40_49_45_24, 270, 0, 100);
+camLookAt(2, '0_40_49_43_15', 270, 1, 1),     // cam_lookat(0_40_49_43_15, 270, 1, 1);
+camShake(3, 4, 0, 30, 2),                     // cam_shake(4, 0, 30, 2);
+camReset(9),                                  // cam_reset;
+```
+
+`rsCoord('0_40_49_45_24')` reads RuneScript's `level_mx_mz_lx_lz` as a tile.
+
+`npm run cam-bridge -- <script.rs2> <block>` lays a whole block out as a cutscene's steps. It counts the ticks the
+script waits: `p_delay(n)` and `delay(n)` hold it n + 1 ticks, `~forcemove` walks the player a tile a tick, and chat
+and boxes wait for the click. Camera calls come out as the builders above, the player's teleports and forced walks as
+steps, and chat as dialogue. Every other line stays a comment at its tick, as do the script's own comments: a door, an
+NPC, a condition, left for whoever ports the script. Branches are not followed, so a branch's camera work is there to
+keep or to cut. `--from x,y,level` says where the player stands as the block starts (the script's `coord`), and
+`--loc x,y,level` the object it is about (`loc_coord`). Without them, calls placed by those are listed rather than
+guessed. The output names the file, its last commit and whether its history has Lost City's "(377)" tag. Some of
+Lost City's camera numbers are their own estimates, and their comments say so. `--all <scripts dir>` reports every
+block in a clone that moves the camera.
+
 ## Validation
 
 A cutscene is checked in three layers. The schema (the field types and limits above) refuses a file that does not
