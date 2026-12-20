@@ -233,3 +233,88 @@ describe.each([
         expect(after).toEqual(finishes ? [] : [key]);
     });
 });
+
+/**
+ * An abyssal demon struck (slayer.plugin.ts, LC 377 abyssal_demon.rs2): of the hits that land, about one in six
+ * teleports it beside the player and, of the rest, one in three the player beside it, with its teleport graphic (409).
+ */
+describe('an abyssal demon struck', () => {
+    let scene: Scene;
+    let teleports: number;
+    let besideAfterEach: boolean;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 317 });
+        scene.placePlayer({ at: AT, skills: { attack: 99, strength: 1, defence: 99, hitpoints: 99, slayer: 99 } });
+        const demon = await scene.spawnNpc('rs:abyssal_demon', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 2000);
+        const target = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Abyssal demon')!;
+        await player.click(target.ref, 'Attack');
+        teleports = 0;
+        besideAfterEach = true;
+        for (let tick = 0; tick < 40; tick++) {
+            const step = await time.advance(1);
+            // Either teleport sounds grim_reaper_appear (2398) to the player
+            if (step.observations.some(o => /PlaySound/.test(o.type) && o.soundId === 2398)) {
+                teleports++;
+                const truth = scene.truth();
+                const now = truth.npcs.find(n => n.index === demon.worldIndex)!.position;
+                const me = truth.player.position;
+                besideAfterEach &&= Math.max(Math.abs(now.x - me.x), Math.abs(now.y - me.y)) <= 1;
+            }
+        }
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('teleports itself or the player, and they land beside each other', () => {
+        expect(teleports).toBeGreaterThan(0);
+        expect(besideAfterEach).toBe(true);
+    });
+});
+
+/**
+ * A nechryael (slayer.plugin.ts, LC 377 necharyael.rs2): three of fifty turns it summons a death spawn (1529) a tile
+ * or two off, which sets upon the player.
+ */
+describe('a nechryael fighting', () => {
+    let scene: Scene;
+    let summoned: boolean;
+    let spawn: { position: { x: number; y: number }; target: string | null } | undefined;
+    let nechryaelAt: { x: number; y: number };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 331 });
+        scene.placePlayer({
+            at: AT,
+            skills: { attack: 1, strength: 1, defence: 99, hitpoints: 99, slayer: 99 },
+            settings: { autoRetaliateEnabled: false },
+        });
+        await scene.spawnNpc('rs:nechryael', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 5000);
+        const target = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Nechryael')!;
+        await player.click(target.ref, 'Attack');
+        summoned = (await time.until({ observation: 'npc.animation', where: { animation: 1529 }, maxTicks: 200 })).matched;
+        await time.advance(4);
+        const truth = scene.truth();
+        nechryaelAt = truth.npcs.find(n => n.key === 'rs:nechryael')!.position;
+        spawn = truth.npcs.find(n => n.key === 'rs:death_spawn');
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('summons a death spawn a tile or two off, which sets upon the player', () => {
+        expect(summoned).toBe(true);
+        expect(spawn).toBeDefined();
+        const off = Math.max(Math.abs(spawn!.position.x - nechryaelAt.x), Math.abs(spawn!.position.y - nechryaelAt.y));
+        expect(off).toBeGreaterThanOrEqual(1);
+        expect(off).toBeLessThanOrEqual(3);
+        expect(spawn!.target).toBe(scene.username);
+    });
+});

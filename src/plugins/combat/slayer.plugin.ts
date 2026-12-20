@@ -1,21 +1,28 @@
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcAttackActionHandler } from '@engine/action/pipe/npc-attack.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
+import { random } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import type { Position } from '@engine/world/position';
 import table from '../../../data/config/slayer.json';
 import { setAttackRule } from './core/attack-rules';
-import { combatStateOf, hitpointsOf, setHitpoints } from './core/combat-state';
+import { combatStateOf, hitpointsOf, isDying, setHitpoints } from './core/combat-state';
 import { die } from './core/death';
 import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
 import { dealDamage, queueHit } from './core/hits';
 import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
+import { npcDetailsOf } from './core/npc-details';
 import { fireProjectile, flightDistance } from './core/projectiles';
+import { freeTileAround } from './core/squares';
+import { turnOn } from './core/turn-on';
 import { protectsFrom } from './prayer/prayers';
 
 /**
@@ -308,10 +315,81 @@ const gazeTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     );
 };
 
+/**
+ * An abyssal demon struck (LC 377 skill_slayer (#148), abyssal_demon.rs2): each hit that lands and leaves it standing,
+ * nothing included, may teleport it, one time in six, to a free tile beside the player; failing that, one time in
+ * three, the player to a free tile beside it. Its teleport graphic (409) where it leaves and where it lands, or on the
+ * player, with grim_reaper_appear (2398).
+ */
+const ABYSSAL_DEMONS = keysOf('rs:abyssal_demon');
+const DEMON_TELEPORT = 409;
+const DEMON_TELEPORT_SOUND = 2398;
+const abyssalTeleport: combatHitActionHandler = ({ source, target }) => {
+    if (!isNpc(target) || !source || !isPlayer(source) || isDying(target) || hitpointsOf(target) <= 0) {
+        return;
+    }
+    if (random() < 1 / 6) {
+        const to = freeTileAround(target, source.position, 1, 1);
+        if (!to) return;
+        target.instance.playGraphic(target.position.copy(), DEMON_TELEPORT);
+        source.playSound(DEMON_TELEPORT_SOUND);
+        target.teleport(to);
+        target.instance.playGraphic(to.copy(), DEMON_TELEPORT);
+    } else if (random() < 1 / 3) {
+        const to = freeTileAround(source, target.position, 1, 1);
+        if (!to) return;
+        source.playGraphics({ id: DEMON_TELEPORT, delay: 0, height: 0 });
+        source.playSound(DEMON_TELEPORT_SOUND);
+        source.teleport(to);
+    }
+};
+
+/**
+ * A nechryael's turn (LC 377 skill_slayer (#148), necharyael.rs2): three times in fifty it summons a death spawn rather
+ * than striking ("18 times in 300 testing on OSRS", LC's note). It raises its arms (1529) with its attack sound, and the
+ * spawn rises through its portal (333, at 92) on a free tile one or two from it that isn't the player's, sets upon the
+ * player, and is gone after 100 ticks. Its next turn comes four ticks on.
+ */
+const NECHRYAELS = keysOf('rs:nechryael');
+const SUMMON_CHANCE = 3 / 50;
+const BRING_DEAD = 1529;
+const SPAWN = 'rs:death_spawn';
+const SPAWN_PORTAL = 333;
+const SPAWN_LIFE_TICKS = 100;
+const SUMMON_TICKS = 4;
+const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target) || random() >= SUMMON_CHANCE) {
+        return;
+    }
+    replace(
+        async () => {
+            let at: Position | null = null;
+            for (let i = 0; i < 10 && (!at || at.equals(target.position)); i++) {
+                at = freeTileAround(npc, npc.position, 1, 2);
+            }
+            npc.playAnimation(BRING_DEAD);
+            const sound = npcDetailsOf(npc)?.combat?.sounds?.attack;
+            if (sound !== undefined) npc.playSound(sound);
+            if (!at || at.equals(target.position)) return;
+            const spawn = await activeWorld.spawnNpc(SPAWN, at, 'SOUTH', 0, npc.instance, { respawn: false });
+            if (!spawn) return;
+            npc.instance.playGraphic(at.copy(), SPAWN_PORTAL, 92);
+            turnOn(spawn, target);
+            void spawn.tickQueue.requestTicks({ ticks: SPAWN_LIFE_TICKS }).then(
+                () => spawn.exists && spawn.despawn(),
+                () => undefined,
+            );
+        },
+        { speed: SUMMON_TICKS },
+    );
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:slayer',
     hooks: [
         { type: 'npc_attack', npcs: GAZES.flatMap(([keys]) => keys), handler: gazeTurn },
+        { type: 'npc_attack', npcs: NECHRYAELS, handler: nechryaelTurn },
+        { type: 'combat_hit', targets: 'npc', npcs: ABYSSAL_DEMONS, handler: abyssalTeleport },
         { type: 'npc_attack', npcs: DUST_DEVILS, handler: dustDevilTurn },
         { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },

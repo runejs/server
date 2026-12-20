@@ -11294,7 +11294,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "ignores_single_way": true
         },
         "drop_table": [],
         "drop_source": "OSRS wiki \"Death spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Fiendish ashes"

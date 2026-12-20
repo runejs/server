@@ -300,7 +300,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 retreat(npc, target);
                 return 'end';
             }
-            if (!inMultiwayArea(npc.position)) {
+            if (!inMultiwayArea(npc.position) && !details?.combat?.ignoresSingleWay) {
                 // Single-way combat: a target someone else is fighting, NPC or player, is left alone
                 if (underAttackBy(target).some(other => other !== attacker)) {
                     return 'end';

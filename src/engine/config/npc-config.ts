@@ -249,6 +249,9 @@ export interface NpcCombatServerConfig {
     // Hunts players however much stronger than it they are (2004scape's check_nottoostrong=off: the Mage Arena's
     // battle mages); an aggressive NPC otherwise leaves alone those over twice its level
     hunts_any_level?: boolean;
+    // Fights whoever it is set upon though they are fighting something else outside a multi-way area (a nechryael's
+    // death spawn, which LC 377's script runs with no in-combat checks)
+    ignores_single_way?: boolean;
 }
 
 export interface NpcCombatConfig {
@@ -283,6 +286,7 @@ export interface NpcCombatConfig {
     peacefulToWearers?: string[];
     ignoresTolerance: boolean;
     huntsAnyLevel: boolean;
+    ignoresSingleWay: boolean;
 }
 
 /**
@@ -526,6 +530,7 @@ export function translateNpcServerConfig(
                   peacefulToWearers: config.combat.peaceful_to_wearers,
                   ignoresTolerance: config.combat.ignores_tolerance ?? false,
                   huntsAnyLevel: config.combat.hunts_any_level ?? false,
+                  ignoresSingleWay: config.combat.ignores_single_way ?? false,
               }
             : undefined,
         offensiveStats: config.offensive_stats
