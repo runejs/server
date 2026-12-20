@@ -89,6 +89,10 @@ describe("a quest's state across a relog", () => {
             expect(await doors()).toBe(5);
         });
 
+        it("shows Cook's Assistant's quest point at login", async () => {
+            expect((await player.varp(QUEST_POINTS_VARP)).value).toBe(1);
+        });
+
         it("takes the tutorial's old entry out of the quest list and keeps its stage", () => {
             const ids = server().quests.map(quest => quest.questId);
             expect(ids).toEqual(expect.arrayContaining(['rs:cooks_assistant', VARP_QUEST]));
@@ -143,6 +147,12 @@ describe("a quest's state across a relog", () => {
         });
 
         it("counts its points with Cook's Assistant's", async () => {
+            expect((await player.varp(QUEST_POINTS_VARP)).value).toBe(3);
+        });
+
+        it('keeps the quest points over a relog', async () => {
+            await scene.relog(time);
+            await time.advance(2);
             expect((await player.varp(QUEST_POINTS_VARP)).value).toBe(3);
         });
 
