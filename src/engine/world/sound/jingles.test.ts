@@ -103,9 +103,11 @@ describe('jingles', () => {
             expect(idOf(game.levelUp('prayer', 52))).toBe(56);
         });
 
-        it("plays Construction's first jingle at every level: its second has no 2006 unlock levels (needs-source)", () => {
-            expect(file.levelUp.construction.unlockJingle).toBeUndefined();
-            for (const level of [2, 25, 40, 99]) {
+        it("plays Construction's second jingle at every tenth level, as recorded (156 level-ups), its first at every other", () => {
+            for (const level of [10, 40, 90]) {
+                expect(idOf(game.levelUp('construction', level))).toBe(32);
+            }
+            for (const level of [2, 25, 41, 98]) {
                 expect(idOf(game.levelUp('construction', level))).toBe(31);
             }
         });

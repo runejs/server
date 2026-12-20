@@ -193,7 +193,9 @@
         },
         "construction": {
             "jingle": "rs:advance_carpentry",
-            "note": "Its second jingle (advance_carpentry2) has no 2006 unlock levels: Lost City 377 has no Construction level-up, and OSRS captures show one level (40) only. On the review's needs-source list (music.md M5); until a source turns up, the first jingle plays at every level."
+            "unlockJingle": "rs:advance_carpentry2",
+            "unlockLevels": [10, 20, 30, 40, 50, 60, 70, 80, 90],
+            "note": "Recorded (rune-js-research, needs-source NS-25): in 156 Construction level-ups from 2 to 98 in OSRS captures (r234 3275 and 3271, r227 75 and 86, r237 1108), advance_carpentry2 (32) plays at every tenth level and advance_carpentry (31) at every other, without exception. Construction came in February 2006; nothing suggests 2006 differed."
         }
     },
     "questComplete": [
